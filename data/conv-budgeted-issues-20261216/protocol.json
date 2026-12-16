@@ -1,0 +1,19 @@
+{
+    "archives": [
+        ["LTX-128/9", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz", "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"],
+        ["LTX-256/9", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz", "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"],
+        ["SANA/4", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz", "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"],
+        ["SANA/8", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz", "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"],
+        ["SANA/16", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz", "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"]
+    ],
+    "patch_limit": 2,
+    "position_starts": [[0, 0], [2, 2]],
+    "temporal_slices": [1],
+    "channels_per_band": 256,
+    "channel_groups": [256],
+    "widths": [4, 8],
+    "budget_denominators": [16, 32, 64, 128],
+    "weight_families": ["positive", "signed"],
+    "active_outputs": 4,
+    "scope": "A finite matched receiver study on archived 256-channel spatial input slices with deterministic synthetic signed or positive dense filters, four active outputs in one conditional N128 panel. One 256-lane covering-POT nearest-even signed integer group uses one conditional K256 issue instead of two exact-reference K128 issues. im2col uses separate packed windows; Winograd rounds after exact F(2,3) preparation. Exact weights, sums and inverse, with common ReLU biases. Evaluate fixed prefix choices under equal absolute L-infinity receiving budgets normalized by the common pre-bias reference amplitude. Covers observer arithmetic summaries and padded LHS, exponent, local and per-issue return counts. No hardware accumulator rounding, calibration claims, measured cycles, energy, or realistic network accuracy."
+}
