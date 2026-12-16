@@ -74,9 +74,12 @@ short schedules.
 ## Results
 
 The table gives earliest final spatial output at a 12 KiB shared
-raw/prepared cap. Each pair of timings uses the same archived mask and
-raw schedule within its lowering. The three timed cases are 0, 2 and
-6 extra ticks per selected descriptor.
+raw/prepared cap. Each row keeps the same captured tiles and read schedule.
+The two coallocated rows use identical LTX-128/9 activations and the same
+positive synthetic filter family, so they give the paired comparison between
+lowerings. The fixed and cache-fixed rows use LTX-128/9 for im2col and
+LTX-256/9 for Winograd. The three timed cases are 0, 2 and 6 extra ticks
+per selected descriptor.
 
 | Lowering and read schedule | Wide reference | Compact, 0 | Compact, 2 | Compact, 6 |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,14 +100,41 @@ Winograd profiles miss the tested horizon at 10 KiB while wide Winograd
 remains feasible. This illustrates how the same mask can reduce LHS traffic
 and increase the required shared capacity at a specified deadline.
 
-Winograd finishes earlier here for the declared calendars and stage rates.
-The observed margins include its longer downstream service, and depend on
-the assumed bank schedule, return rate, and transform and reconstruction
-capacities. The issue counts and the byte frontiers can be used as inputs to
-a cost model with measured per-stage coefficients. An energy comparison
-would need those coefficients for reads, writes, metadata, transforms and
-the array. The results are modeled ticks, transferred LHS bytes and shared
-buffer capacity for a finite input trace.
+## When the paired Winograd advantage disappears
+
+For the matched coallocated compact replay with zero extra descriptor
+service, the im2col array completes its two tiles at ticks 138 and 203.
+Winograd completes them at ticks 106 and 138. The final spatial outputs
+are ready at 215 and 186 respectively.
+
+Hold these matrix milestones fixed and let `r` and `v` be additional
+nonnegative ticks of Winograd return and inverse-transform service per
+tile. The two-tile pipeline finishes at
+
+```text
+186 + r + v + max(r, v - 16).
+```
+
+The first two increments extend the last tile's own path. The maximum term
+is queued work from the first tile. The nominal return already uses all 32
+ticks between the two matrix completions. A longer return therefore costs
+two ticks of final latency per additional tick of service when the inverse
+rate is fixed. With return held fixed, the inverse transform has 16 ticks
+of headroom before this queue effect begins.
+
+The replayed Winograd schedule stays ahead of im2col if
+`r + v + max(r, v - 16) < 29`. With only the return slower, 14 additional
+ticks retain the lead and 15 reverse it. With only the inverse transform
+slower, the corresponding values are 22 and 23 ticks. This comparison
+conditions on the recorded matrix milestones and independent stage storage.
+It leaves the bank schedule, forward transform, and output-buffer
+backpressure fixed. A change to any of these requires a new joint schedule.
+
+The issue counts and the byte frontiers can be used as inputs to a cost
+model with measured per-stage coefficients. An energy comparison needs
+those coefficients for reads, writes, metadata, transforms and the array.
+The results are modeled ticks, transferred LHS bytes and shared buffer
+capacity for a finite input trace.
 
 The [archive index](index.json) binds the two hosted logs and the evidence
 capsule. The [successful replay](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49908515108)
