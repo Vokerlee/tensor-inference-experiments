@@ -1,0 +1,293 @@
+conv-tile-overlap	Set up job	﻿2026-12-16T02:22:50.0148513Z Current runner version: '2.338.2'
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0171926Z ##[group]Runner Image Provisioner
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0172671Z Hosted Compute Agent
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0173306Z Version: 20261111.635
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0173856Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0174458Z Build Date: 2026-11-11T01:49:01Z
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0175098Z Worker ID: {7b7bfc32-8f17-45b2-a1b0-8757a9d21c67}
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0175714Z Region: westus2
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0176249Z Cloud: Azure
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0176723Z ##[endgroup]
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0177827Z ##[group]Operating System
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0178407Z Ubuntu
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0178918Z 24.04.5
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0179453Z LTS
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0179920Z ##[endgroup]
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0180567Z ##[group]Runner Image
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0181190Z Image: ubuntu-24.04
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0181692Z Version: 20261129.29.1
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0182586Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0184082Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0185258Z ##[endgroup]
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0186248Z ##[group]GITHUB_TOKEN Permissions
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0187948Z Contents: read
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0188472Z Metadata: read
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0188934Z ##[endgroup]
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0191232Z Secret source: Actions
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0192066Z Cache mode: write
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0192866Z Prepare workflow directory
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0509786Z Prepare all required actions
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.0564118Z Getting action download info
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.5016702Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.6232916Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+conv-tile-overlap	Set up job	2026-12-16T02:22:50.8427850Z Complete job name: conv-tile-overlap
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:22:50.9129221Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9130060Z with:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9130587Z   persist-credentials: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9130996Z   fetch-depth: 1
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9131371Z   sparse-checkout-cone-mode: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9132970Z   sparse-checkout: /.github/workflows/conv-tile-overlap.yml
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/conv-tile-overlap-20261216/protocol.json
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/conv_tile_overlap.py
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_conv_tile_overlap.py
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-11-30-decoder-geometry/ltx-decoder-meta-20261130-clean.json.gz
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9134632Z   repository: Vokerlee/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9137679Z   token: ***
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9138027Z   ssh-strict: true
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9138390Z   ssh-user: git
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9138727Z   clean: true
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9139056Z   fetch-tags: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9139412Z   show-progress: true
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9139793Z   lfs: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9140160Z   submodules: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9140605Z   set-safe-directory: true
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9141020Z   allow-unsafe-pr-checkout: false
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9141615Z env:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9141964Z   PYTHONDONTWRITEBYTECODE: 1
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:50.9142351Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1453434Z Syncing repository: Vokerlee/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1456115Z ##[group]Getting Git version info
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1457082Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1458228Z [command]/usr/bin/git version
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1508245Z git version 2.56.1
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1527359Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1540125Z Temporarily overriding HOME='/home/runner/work/_temp/2c2ae949-a08a-4b37-a971-e72a2975f1c8' before making global git config changes
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1542392Z Adding repository directory to the temporary git global config as a safe directory
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1545034Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1598047Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1602202Z ##[group]Determining repository object format
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1603992Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1604863Z ##[group]Initializing the repository
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1608580Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1698330Z hint: Using 'master' as the name for the initial branch. This default branch name
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1700236Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1701862Z hint: to use in all of your new repositories, which will suppress this warning,
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1703075Z hint: call:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1703914Z hint:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1704719Z hint: 	git config --global init.defaultBranch <name>
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1705460Z hint:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1706210Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1707304Z hint: 'development'. The just-created branch can be renamed via this command:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1708145Z hint:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1708633Z hint: 	git branch -m <name>
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1709170Z hint:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1709905Z hint: Disable this message with "git config set advice.defaultBranchName false"
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1711616Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1721747Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1797142Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1798099Z ##[group]Disabling automatic garbage collection
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1801809Z [command]/usr/bin/git config --local gc.auto 0
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1839495Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1841477Z ##[group]Setting up auth
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1842161Z Removing SSH command configuration
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1847648Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.1886727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2227409Z Removing HTTP extra header
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2234915Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2281039Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2505908Z Removing includeIf entries pointing to credentials config files
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2507010Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2545821Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2762548Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2805820Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2843592Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2881466Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2919143Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2953943Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2954840Z ##[group]Fetching the repository
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.2962507Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +f7559b9c0b8a36fd22af92d178e13dd4d634626c:refs/remotes/origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.5965638Z From https://github.com/Vokerlee/tensor-inference-experiments
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.5967337Z  * [new ref]         f7559b9c0b8a36fd22af92d178e13dd4d634626c -> origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.5970113Z [command]/usr/bin/git branch --list --remote origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.5972050Z   origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.5982355Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6015065Z f7559b9c0b8a36fd22af92d178e13dd4d634626c
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6027248Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6028541Z ##[group]Determining the checkout info
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6029826Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6031523Z ##[group]Setting up sparse checkout
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6032824Z [command]/usr/bin/git config core.sparseCheckout true
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6068154Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6095411Z .git/info/sparse-checkout
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6102431Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6103293Z ##[group]Checking out the ref
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:51.6106668Z [command]/usr/bin/git checkout --progress --force -B ci/conv-tile-overlap-20261216 refs/remotes/origin/ci/conv-tile-overlap-20261216
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0158231Z Switched to a new branch 'ci/conv-tile-overlap-20261216'
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0160748Z branch 'ci/conv-tile-overlap-20261216' set up to track 'origin/ci/conv-tile-overlap-20261216'.
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0172091Z ##[endgroup]
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0221327Z [command]/usr/bin/git log -1 --format=%H
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0252790Z f7559b9c0b8a36fd22af92d178e13dd4d634626c
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0262997Z ##[group]Removing auth
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0263958Z Removing SSH command configuration
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0267163Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.0308208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2315475Z Removing HTTP extra header
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2319353Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2361606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2623720Z Removing includeIf entries pointing to credentials config files
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2626480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2665727Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2666652Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2667472Z includeif.gitdir:/github/workspace/.git.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2667994Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2675214Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2705062Z /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2714470Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2755951Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2787046Z /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2795993Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2836277Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2865890Z /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2872705Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2908754Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2936851Z /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2943491Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.2981121Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.3239018Z Removing credentials config '/home/runner/work/_temp/git-credentials-1153ef01-d2d8-4db2-95a0-5267d0facab7.config'
+conv-tile-overlap	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:52.3247633Z ##[endgroup]
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:22:52.3469040Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3469440Z with:
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3469656Z   python-version: 3.12.16
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3469902Z   check-latest: false
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3472015Z   token: ***
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3472241Z   update-environment: true
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3472493Z   allow-prereleases: false
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3472730Z   freethreaded: false
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3472950Z env:
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3473157Z   PYTHONDONTWRITEBYTECODE: 1
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.3473392Z ##[endgroup]
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.4651211Z ##[group]Installed versions
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.4682329Z Successfully set up CPython (3.12.16)
+conv-tile-overlap	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:22:52.4683150Z ##[endgroup]
+conv-tile-overlap	Evaluate finite tile overlap	﻿2026-12-16T02:22:52.4847080Z ##[group]Run ulimit -v 524288
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4847607Z [36;1mulimit -v 524288[0m
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4848002Z [36;1mulimit -t 150[0m
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4848721Z [36;1m/usr/bin/time -v timeout 180s python scripts/conv_tile_overlap.py --output results/conv-tile-overlap[0m
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4917158Z shell: /usr/bin/bash -e {0}
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4917655Z env:
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4917994Z   PYTHONDONTWRITEBYTECODE: 1
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4918459Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4919096Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4919716Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4920550Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4921139Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4921711Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:52.4922202Z ##[endgroup]
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4475492Z Evaluated 32 finite tile overlap cases
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4529849Z 	Command being timed: "timeout 180s python scripts/conv_tile_overlap.py --output results/conv-tile-overlap"
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4531570Z 	User time (seconds): 0.89
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4532096Z 	System time (seconds): 0.01
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4532448Z 	Percent of CPU this job got: 96%
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4532830Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.94
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4533221Z 	Average shared text size (kbytes): 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4533553Z 	Average unshared data size (kbytes): 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4533881Z 	Average stack size (kbytes): 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4534198Z 	Average total size (kbytes): 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4534510Z 	Maximum resident set size (kbytes): 17664
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4534856Z 	Average resident set size (kbytes): 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4535182Z 	Major (requiring I/O) page faults: 64
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4535531Z 	Minor (reclaiming a frame) page faults: 2193
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4535889Z 	Voluntary context switches: 155
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4536202Z 	Involuntary context switches: 9
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4536399Z 	Swaps: 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4536618Z 	File system inputs: 19608
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4536821Z 	File system outputs: 24
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4537081Z 	Socket messages sent: 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4537593Z 	Socket messages received: 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4537888Z 	Signals delivered: 0
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4538147Z 	Page size (bytes): 4096
+conv-tile-overlap	Evaluate finite tile overlap	2026-12-16T02:22:53.4538397Z 	Exit status: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	﻿2026-12-16T02:22:53.4574883Z ##[group]Run ulimit -v 524288
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4575137Z [36;1mulimit -v 524288[0m
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4575338Z [36;1mulimit -t 150[0m
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4575731Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_conv_tile_overlap.py --directory results/conv-tile-overlap[0m
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4615859Z shell: /usr/bin/bash -e {0}
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4616103Z env:
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4616315Z   PYTHONDONTWRITEBYTECODE: 1
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4616580Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4616921Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4617273Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4617579Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4617881Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4618188Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:53.4618447Z ##[endgroup]
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0581652Z Verified 32 cases and 28352 explicit epochs
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0637350Z 	Command being timed: "timeout 180s python scripts/audit_conv_tile_overlap.py --directory results/conv-tile-overlap"
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0638048Z 	User time (seconds): 0.58
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0638342Z 	System time (seconds): 0.00
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0638786Z 	Percent of CPU this job got: 99%
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0639184Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.59
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0639565Z 	Average shared text size (kbytes): 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0639899Z 	Average unshared data size (kbytes): 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0640273Z 	Average stack size (kbytes): 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0640738Z 	Average total size (kbytes): 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0641058Z 	Maximum resident set size (kbytes): 18780
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0641406Z 	Average resident set size (kbytes): 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0641736Z 	Major (requiring I/O) page faults: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0642080Z 	Minor (reclaiming a frame) page faults: 2429
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0642417Z 	Voluntary context switches: 3
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0642693Z 	Involuntary context switches: 11
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0642964Z 	Swaps: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0643198Z 	File system inputs: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0643464Z 	File system outputs: 24
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0643744Z 	Socket messages sent: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0644028Z 	Socket messages received: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0644304Z 	Signals delivered: 0
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0644574Z 	Page size (bytes): 4096
+conv-tile-overlap	Replay stage events and verify capacities independently	2026-12-16T02:22:54.0644813Z 	Exit status: 0
+conv-tile-overlap	Preserve complete evidence in the job log	﻿2026-12-16T02:22:54.0675462Z ##[group]Run git rev-parse HEAD
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0675854Z [36;1mgit rev-parse HEAD[0m
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0676434Z [36;1msha256sum .github/workflows/conv-tile-overlap.yml data/conv-tile-overlap-20261216/protocol.json scripts/{conv_tile_overlap,audit_conv_tile_overlap,research_log_capsule}.py[0m
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0677058Z [36;1mif [[ -d results/conv-tile-overlap ]]; then[0m
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0677394Z [36;1m    python scripts/research_log_capsule.py results/conv-tile-overlap[0m
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0677693Z [36;1mfi[0m
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0715277Z shell: /usr/bin/bash -e {0}
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0715486Z env:
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0715660Z   PYTHONDONTWRITEBYTECODE: 1
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0715916Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0716253Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0716581Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0716877Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0717227Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0717522Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0717777Z ##[endgroup]
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0783516Z f7559b9c0b8a36fd22af92d178e13dd4d634626c
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0802342Z 0505c14186cb56dfc243188af189fe9af72e5d57f67f0e1032dc7d86d5c99393  .github/workflows/conv-tile-overlap.yml
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0803407Z de6589d90cde12cdb4129a4413a933db556a6a48d90537a29c957ba22800f6ea  data/conv-tile-overlap-20261216/protocol.json
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0804260Z 8162038dbff78eeb427a60a920ac91ceec75e08b8d2375a615378e6de0c91ac6  scripts/conv_tile_overlap.py
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0804814Z 7bf81cb22a632f2edc04974d6be5d96837b078b9fbebe813597a1d1686836c05  scripts/audit_conv_tile_overlap.py
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.0805381Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.1176574Z BEGIN_RESEARCH_CAPSULE
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.1177152Z {"bytes": 4104, "sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6", "members": 2}
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.1193684Z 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
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.1215084Z 3w2c6aJwo7262B2VemPfx84qY+sfWVW+rPKy/+z7uz5/8tJ0fX65NmL2rSbf2LLJq7Jx35GhMS+3u7Zb8rYb9XffuFjg+30Ach+yfTC2yP7zYRip2rXnh0JA9zG5MFb2rMvSFt1CxxUME/Rt41DLp7rabfu2/d5t7c70FkCOJiXBXE1b5+b0iscgOMHkhW4dxk+csqnMrrCrrTYmL5+8E9GlE3XWbY4LRYUAukfRbN0KdLH6m5fVU63NO/VVpkuTG912u2nrnR16r3dFsSLmUm/X+W0QXGObcZGvw8KWtTW7bNi4p4ten94V6EX1YuvGBm3rvNTdZVnrorFja5O3tlltbb0aVO4P3LRul5lHy1065nVwmpSYEzgcY8GD7/EhFIeQH0I0RA/jpJv8nzXhnIRKb0zOGOHocAySC/CPT07khbCfs/98u78G5cPV/wpkAYdb1UFWEmFv/RgjpuAkZPJ1yBxTb07OCWPeHMCICo4vQcazQ4YjyFOlTAPKcaQsmc8rPSkfU54oZeJvKJKUiS/VBKVMjiBPlLKgNDplQYU3pkQg/TkZEgp5txdNgfJEKVMePSsLxmXSkOkR5KlSZjI2ZcrBl/LRnJQEWRqnQHmilDmS0SFT6UG8cVaWJyDP7ZVBSBmk5RgOA7gzEX4euK3F+BjnSWIGp5uzt+811NxVCHzMN87MpzDP7ZdBKEz8LcaRMwF/kgTlPLNjdnImPHZydnJmwjsnQTnP7Zkd56CsEIkzxjLttDGza3aYGY6fnd2qUNKY5/bNjnOQjWMVjSSkUzX6GOepcuZ+BScaZnGbigYcNhu1zgw0tM6CBBWO62QNHlA8mvN6r4FfpzxNzFwFqVkI5hs8RQGd9nMeY/gkY6V8n5Eg49ltM1U8upIl+NbGOWSp4jz+vk55qpJDWV1fyQTR4MUEILiOCeTk2R2zCF55o0Bm42+u3wbyNCELFLyURGEcmIsEk8X8XhmjM7/8CRGYWnwy/Gz1kwXXMcHn3uxG+ewfBa7E+OyTNi7jGBVmrHhw78YxF5iEv+l+B87TtIxJUE6IYpSJkFQmTXlup+zUrFR8NdPghf7Gj78YBWZ3/9LIPg6IJD7FGxu5KPVlTIIXhCiYBQSpOUExz+2XHeWgHheHMsVpp4zZHTMoiSLbOfd4U5D2E3Buz+woBykjEuVrVj3vuujt7j9QSwECFAMUAAAACAAAAItdz1zpjjcLAADrIwAACgAAAAAAAAAAAAAApIEAAAAAYXVkaXQuanNvblBLAQIUAxQAAAAIAAAAi132v3D+8QMAAKIvAAAPAAAAAAAAAAAAAACkgV8LAABwcm9qZWN0aW9uLmpzb25QSwUGAAAAAAIAAgB1AAAAfQ8AAAAA
+conv-tile-overlap	Preserve complete evidence in the job log	2026-12-16T02:22:54.1220956Z END_RESEARCH_CAPSULE
+conv-tile-overlap	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:22:54.1317044Z Post job cleanup.
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:22:54.2498160Z Post job cleanup.
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3280594Z [command]/usr/bin/git version
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3317593Z git version 2.56.1
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3362113Z Temporarily overriding HOME='/home/runner/work/_temp/950eb8ca-18f0-4c5f-b82f-dbd16c8e3967' before making global git config changes
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3363343Z Adding repository directory to the temporary git global config as a safe directory
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3364746Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3399081Z Removing SSH command configuration
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3405551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3442216Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3809254Z Removing HTTP extra header
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3815584Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.3856072Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.4156613Z Removing includeIf entries pointing to credentials config files
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.4163464Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-tile-overlap	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:22:54.4207071Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-tile-overlap	Complete job	﻿2026-12-16T02:22:54.4616823Z Cleaning up orphan processes
