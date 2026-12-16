@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "c962dfe248fd73290a1da43b59f9923d3a44d10a",
+  "source_tag": "snapshot/archived-grn-row-release-20261216",
+  "run": 49773672418,
+  "job": 153338591777,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/archived-grn-row-release.yml",
+      "bytes": 3334,
+      "sha256": "7eed806d9351157102fe684ff6ed500bf0a3e132f043fbede834b15636c6c7ca"
+    },
+    {
+      "path": "data/archived-grn-row-release-20261216/protocol.json",
+      "bytes": 145,
+      "sha256": "d23405c98dbffae078e4cea4123356f801a0df4cf87953675f46d4d84f3bc2d7"
+    },
+    {
+      "path": "data/archived-grn-fc2-credit-20261216/protocol.json",
+      "bytes": 279,
+      "sha256": "c3f9032b571d0ffff4b788f86279bc57842ffca34de78625f4abb0ace13ac538"
+    },
+    {
+      "path": "scripts/archived_grn_row_release.py",
+      "bytes": 3374,
+      "sha256": "434f6b63afc0b843c2145edb3ae1b2e7e7953d1db9bf664c6d028f9b1bb2ddd3"
+    },
+    {
+      "path": "data/archived-grn-periodic-service-20261216/protocol.json",
+      "bytes": 808,
+      "sha256": "b909df933f37acfebcd0e979b32f23bf125da09c1d76839d7fa85707a1aea33b"
+    },
+    {
+      "path": "scripts/archived_grn_periodic_service.py",
+      "bytes": 8442,
+      "sha256": "aeeb7ce670fdd08fd980042b05cbbb96ea38b88368cbbfe0072380578ee73b35"
+    },
+    {
+      "path": "scripts/audit_archived_grn_periodic_service.py",
+      "bytes": 7388,
+      "sha256": "ff542b1dc192c3338ff6c3576dcb72113b414dc96eee29a1498d61239d3abe48"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-periodic-service/evidence.zip",
+      "bytes": 169236,
+      "sha256": "a6affb23f673b20a1f456c25c0f0f94b124b13dc33468840dd87868582d146f8"
+    },
+    {
+      "path": "data/archived-grn-observer-service-20261216/protocol.json",
+      "bytes": 487,
+      "sha256": "355764aa7c140cc1fda8e733ecc967abb8dfc539d78a6bec879546d50d7d6be8"
+    },
+    {
+      "path": "scripts/archived_grn_observer_service.py",
+      "bytes": 9000,
+      "sha256": "94a74173aea9bfbf3a7501b10503ca988d2161be5bf26433963b6b22b458f52c"
+    },
+    {
+      "path": "scripts/audit_archived_grn_observer_service.py",
+      "bytes": 8654,
+      "sha256": "3eec8332407d24bcba20ba82c78f27e9b32e31ff19a8602e54e4213772afead9"
+    },
+    {
+      "path": "scripts/archived_grn_selective_directions.py",
+      "bytes": 5900,
+      "sha256": "7c1b11c2b362ce01ebb1617f3a83edc771bc656b4e231fc0919571d539873054"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-selective-directions/evidence.zip",
+      "bytes": 396141,
+      "sha256": "f952648cc06a4747cca936b99dc534e981b9dd4461beb5d6dc670e2d3351f94a"
+    },
+    {
+      "path": "scripts/audit_archived_grn_row_release.py",
+      "bytes": 5503,
+      "sha256": "8676c270ab47a9017fc5584625367330e1d079256b01f4d91a2d3c39bdc64572"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip",
+      "bytes": 47116,
+      "sha256": "feb63d2504135c576823750a3fbe6cc414e678c04a57567596414e05d910ba28"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip",
+      "bytes": 24015,
+      "sha256": "ff4248b39283d06396ba7eb97cdc0a7fd4c6178731a4c03eefbac4ffec19e257"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip",
+      "bytes": 251493,
+      "sha256": "c89490fcdc274a1cc014078cdae25a4a363bc669e30c75c2dea673dca5dfc992"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 97172,
+      "sha256": "86516aaa962ba1f6b7d171e18939bddc04d36bfaec633100476f99a2a8ad6bc4"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 105165,
+      "sha256": "f42ead2b70ca31b2b91c7e043546bb9e4823ba21caa052a98aa26b43ec1e12f3",
+      "payload_sha256": "fdb6b05cc1328bfcc8e02f401c369009eee8db73512e4948dd2384694b1d62d5",
+      "payload_bytes": 156434
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
