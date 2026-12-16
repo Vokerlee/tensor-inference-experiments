@@ -69,7 +69,8 @@ def graph(phases, raw, result):
         for stage in range(STAGES - 1):
             edge(phase, stage, stage + 1, 0, "precedence")
         edge(phase, MATRIX, INGRESS, raw, "raw_credit")
-        edge(phase, RETURN, MATRIX, result, "result_credit")
+        if result is not None:
+            edge(phase, RETURN, MATRIX, result, "result_credit")
     adjacency = [[] for _ in range(phases * STAGES)]
     for i, (src, dst, delay, _) in enumerate(edges):
         adjacency[src].append((i, dst, delay))
@@ -131,7 +132,8 @@ def drain(services, raw, result, checkpoints):
         previous = finish[i - 1] if i else (0, 0, 0, 0)
         written = max(previous[INGRESS], finish[i - raw][MATRIX] if i >= raw else 0) + ingress
         observed = max(written, previous[OBSERVE]) + observer
-        computed = max(observed, previous[MATRIX], finish[i - result][RETURN] if i >= result else 0) + matrix
+        release = finish[i - result][RETURN] if result is not None and i >= result else 0
+        computed = max(observed, previous[MATRIX], release) + matrix
         returned = max(computed, previous[RETURN]) + link
         finish.append((written, observed, computed, returned))
     return [finish[count - 1][RETURN] for count in checkpoints]
