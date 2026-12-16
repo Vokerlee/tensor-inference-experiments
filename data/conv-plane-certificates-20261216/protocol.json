@@ -1,0 +1,8 @@
+{
+    "finite_protocol": "data/conv-finite-format-20261216/protocol.json",
+    "finite_evidence": "reports/statistics/2026-12-16-conv-finite-format/evidence.zip",
+    "lanes_per_group": 32,
+    "selector_lags": [0, 8],
+    "descriptor_bytes_per_plane": 128,
+    "scope": "Exact finite Winograd plane assignment and pre-GEMM interval certificates. Compare separator search, ranked prefix and independent full-mask controls. Price known masks and tile-gated selection against fixed hardware im2col and Winograd on identical bank and accuracy profiles."
+}
