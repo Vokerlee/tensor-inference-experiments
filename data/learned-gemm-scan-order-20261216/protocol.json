@@ -1,0 +1,7 @@
+{
+    "placement_archive": "reports/statistics/2026-12-16-learned-gemm-operand-placement/evidence.zip",
+    "placement_sha256": "32b13a9e8142ae4491671a57b3414fa04adc4da949ca37b11963abe1f9f13b5e",
+    "orders": ["serial", "paired", "rolling"],
+    "raw_slots": 2,
+    "excluded_tail_rows": 4
+}
