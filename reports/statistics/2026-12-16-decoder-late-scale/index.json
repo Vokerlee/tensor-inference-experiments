@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5",
+  "source_tag": "snapshot/decoder-late-scale-20261216",
+  "run": 49707291406,
+  "job": 153118923784,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/decoder-late-scale.yml",
+      "bytes": 2792,
+      "sha256": "e6d7b8627fa21de458e5362946f4f6ca6b934ee75f72e5fe31292f1231fb17d7"
+    },
+    {
+      "path": "data/decoder-late-scale-20261216/protocol.json",
+      "bytes": 1592,
+      "sha256": "b9cdfc9a0a05d911e2a61fa4b91c4c3eb68b1eadd312b1e14b5b6fd388b5adc3"
+    },
+    {
+      "path": "scripts/decoder_late_scale.py",
+      "bytes": 10280,
+      "sha256": "2e6d900af0084c3bccdb2df86a23f9fb143430101776854c1eec25831300d238"
+    },
+    {
+      "path": "scripts/audit_decoder_late_scale.py",
+      "bytes": 4295,
+      "sha256": "de0e32d7ba8e8d8fd7ef7878712ba098daae2bd6bb2781eba9405a72e9a55235"
+    },
+    {
+      "path": "scripts/decoder_channel_readiness.py",
+      "bytes": 8818,
+      "sha256": "2af53f2c089a8876f90603646f4666a5387b7c30129278e7fd61c9079ff6142f"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-decoder-channel-readiness/evidence.zip",
+      "bytes": 8062,
+      "sha256": "36a7703de389c56cc583d2aa04365c30be1ecac3c82e1e8d19b0d115b3c53349"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz",
+      "bytes": 40557,
+      "sha256": "59572f52fd6c61eb565e294c6465ef028831dd5d4cd04753be76f57ec0cdb5ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz",
+      "bytes": 32579,
+      "sha256": "aaa93d166d446444a9c99562efc5ca33091d30b4772f173e1d3e1a3b7e5f93ba"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz",
+      "bytes": 9753,
+      "sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz",
+      "bytes": 59832,
+      "sha256": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 5241,
+      "sha256": "ef987068eb944266ac0e8cefe3e9aefe651752c50586c2aac7474c023f9989cc"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 52708,
+      "sha256": "c8bfde2d97db85c8473b3e06bdbdf3bf64957a179015399692c28b277e8a317f"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "audit": {
+    "cases": 188,
+    "anchors": [
+      "LTX SiLU",
+      "Wan SiLU",
+      "SDXL SiLU",
+      "SANA dynamic residual before 1x1"
+    ]
+  }
+}

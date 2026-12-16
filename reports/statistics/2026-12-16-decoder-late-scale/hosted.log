@@ -1,0 +1,297 @@
+decoder-late-scale	Set up job	﻿2026-12-16T03:07:23.2794035Z Current runner version: '2.338.2'
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2817278Z ##[group]Runner Image Provisioner
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2818010Z Hosted Compute Agent
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2818495Z Version: 20261111.635
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2819160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2819774Z Build Date: 2026-11-11T01:49:01Z
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2820419Z Worker ID: {16585d22-f2ac-4e96-afbf-7c79c34aa1c4}
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2821027Z Region: westus2
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2821492Z Cloud: Azure
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2822157Z ##[endgroup]
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2823238Z ##[group]Operating System
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2823809Z Ubuntu
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2824309Z 24.04.5
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2824762Z LTS
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2825305Z ##[endgroup]
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2825790Z ##[group]Runner Image
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2826350Z Image: ubuntu-24.04
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2826913Z Version: 20261129.29.1
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2827789Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2829262Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2830418Z ##[endgroup]
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2831348Z ##[group]GITHUB_TOKEN Permissions
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2833155Z Contents: read
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2833689Z Metadata: read
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2834206Z ##[endgroup]
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2835894Z Secret source: Actions
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2836707Z Cache mode: write
+decoder-late-scale	Set up job	2026-12-16T03:07:23.2837399Z Prepare workflow directory
+decoder-late-scale	Set up job	2026-12-16T03:07:23.3138820Z Prepare all required actions
+decoder-late-scale	Set up job	2026-12-16T03:07:23.3192445Z Getting action download info
+decoder-late-scale	Set up job	2026-12-16T03:07:23.7573666Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+decoder-late-scale	Set up job	2026-12-16T03:07:23.9218139Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+decoder-late-scale	Set up job	2026-12-16T03:07:24.1106213Z Complete job name: decoder-late-scale
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T03:07:24.1807124Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1808077Z with:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1808533Z   persist-credentials: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1809033Z   fetch-depth: 1
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1809484Z   sparse-checkout-cone-mode: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1813599Z   sparse-checkout: /.github/workflows/decoder-late-scale.yml
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/decoder-late-scale-20261216/protocol.json
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/decoder_late_scale.py
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_decoder_late_scale.py
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/decoder_channel_readiness.py
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-decoder-channel-readiness/evidence.zip
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1817724Z   repository: Vokerlee/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1821406Z   token: ***
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1821913Z   ssh-strict: true
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1822353Z   ssh-user: git
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1822772Z   clean: true
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1823187Z   fetch-tags: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1823636Z   show-progress: true
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1824074Z   lfs: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1824482Z   submodules: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1824923Z   set-safe-directory: true
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1825415Z   allow-unsafe-pr-checkout: false
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1826151Z env:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1826582Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.1827059Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5791382Z Syncing repository: Vokerlee/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5794358Z ##[group]Getting Git version info
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5795821Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5798329Z [command]/usr/bin/git version
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5888033Z git version 2.56.1
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5909486Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5923045Z Temporarily overriding HOME='/home/runner/work/_temp/e5008856-3991-4b88-9571-200b110b7f25' before making global git config changes
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5924811Z Adding repository directory to the temporary git global config as a safe directory
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5927989Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5973377Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5976813Z ##[group]Determining repository object format
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5978493Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5979615Z ##[group]Initializing the repository
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.5982402Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6058311Z hint: Using 'master' as the name for the initial branch. This default branch name
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6060230Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6061735Z hint: to use in all of your new repositories, which will suppress this warning,
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6063661Z hint: call:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6064308Z hint:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6065106Z hint: 	git config --global init.defaultBranch <name>
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6066038Z hint:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6066984Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6068377Z hint: 'development'. The just-created branch can be renamed via this command:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6069458Z hint:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6070076Z hint: 	git branch -m <name>
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6070835Z hint:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6071882Z hint: Disable this message with "git config set advice.defaultBranchName false"
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6073770Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6076405Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6443121Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6444516Z ##[group]Disabling automatic garbage collection
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6446092Z [command]/usr/bin/git config --local gc.auto 0
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6486015Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6487117Z ##[group]Setting up auth
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6488901Z Removing SSH command configuration
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6494256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.6542518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8414779Z Removing HTTP extra header
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8421154Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8492622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8775955Z Removing includeIf entries pointing to credentials config files
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8777211Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.8836517Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9066573Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9109773Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9148033Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9185257Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9232103Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9354824Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9355640Z ##[group]Fetching the repository
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:24.9362909Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5:refs/remotes/origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3049746Z From https://github.com/Vokerlee/tensor-inference-experiments
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3052873Z  * [new ref]         8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5 -> origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3061397Z [command]/usr/bin/git branch --list --remote origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3098439Z   origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3105870Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3133584Z 8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3138489Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3139674Z ##[group]Determining the checkout info
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3141263Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3142977Z ##[group]Setting up sparse checkout
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3144214Z [command]/usr/bin/git config core.sparseCheckout true
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3178613Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3204644Z .git/info/sparse-checkout
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3211415Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3215299Z ##[group]Checking out the ref
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.3218072Z [command]/usr/bin/git checkout --progress --force -B ci/decoder-late-scale-20261216 refs/remotes/origin/ci/decoder-late-scale-20261216
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7469316Z Switched to a new branch 'ci/decoder-late-scale-20261216'
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7473005Z branch 'ci/decoder-late-scale-20261216' set up to track 'origin/ci/decoder-late-scale-20261216'.
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7484489Z ##[endgroup]
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7529560Z [command]/usr/bin/git log -1 --format=%H
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7560912Z 8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7569874Z ##[group]Removing auth
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7571002Z Removing SSH command configuration
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7573694Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.7610494Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.9799577Z Removing HTTP extra header
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.9804362Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:25.9848174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0126713Z Removing includeIf entries pointing to credentials config files
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0129603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0168268Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0172052Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0174922Z includeif.gitdir:/github/workspace/.git.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0176482Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0180770Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0207073Z /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0218132Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0257411Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0286804Z /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0298472Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0352746Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0380896Z /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0389532Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0425941Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0452954Z /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0492270Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0528217Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0775679Z Removing credentials config '/home/runner/work/_temp/git-credentials-dee6efb3-fe3e-4933-8000-91ce2409f4d4.config'
+decoder-late-scale	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:26.0784119Z ##[endgroup]
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T03:07:26.1116562Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1117858Z with:
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1118554Z   python-version: 3.12.16
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1119376Z   check-latest: false
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1127099Z   token: ***
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1127830Z   update-environment: true
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1128677Z   allow-prereleases: false
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1129498Z   freethreaded: false
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1130284Z env:
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1131118Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.1132039Z ##[endgroup]
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.2320709Z ##[group]Installed versions
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.2350724Z Successfully set up CPython (3.12.16)
+decoder-late-scale	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T03:07:26.2352535Z ##[endgroup]
+decoder-late-scale	Trace consumers of the delayed scale	﻿2026-12-16T03:07:26.2522045Z ##[group]Run ulimit -v 524288
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2523033Z [36;1mulimit -v 524288[0m
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2523972Z [36;1mulimit -t 150[0m
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2526112Z [36;1m/usr/bin/time -v timeout 180s python scripts/decoder_late_scale.py --output results/decoder-late-scale[0m
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2595005Z shell: /usr/bin/bash -e {0}
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2596206Z env:
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2597191Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2598681Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2600657Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2602504Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2604440Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2606298Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2608166Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.2609379Z ##[endgroup]
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6716440Z 	Command being timed: "timeout 180s python scripts/decoder_late_scale.py --output results/decoder-late-scale"
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6718844Z 	User time (seconds): 0.32
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6719983Z 	System time (seconds): 0.02
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6721022Z 	Percent of CPU this job got: 89%
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6722165Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.39
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6723671Z 	Average shared text size (kbytes): 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6724976Z 	Average unshared data size (kbytes): 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6725998Z 	Average stack size (kbytes): 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6727015Z 	Average total size (kbytes): 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6727914Z 	Maximum resident set size (kbytes): 30868
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6728921Z 	Average resident set size (kbytes): 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6729962Z 	Major (requiring I/O) page faults: 65
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6730953Z 	Minor (reclaiming a frame) page faults: 6176
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6732088Z 	Voluntary context switches: 171
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6733034Z 	Involuntary context switches: 1
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6733899Z 	Swaps: 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6734620Z 	File system inputs: 20536
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6735447Z 	File system outputs: 120
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6736268Z 	Socket messages sent: 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6737069Z 	Socket messages received: 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6737894Z 	Signals delivered: 0
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6738663Z 	Page size (bytes): 4096
+decoder-late-scale	Trace consumers of the delayed scale	2026-12-16T03:07:26.6739435Z 	Exit status: 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	﻿2026-12-16T03:07:26.6802407Z ##[group]Run ulimit -v 524288
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6803306Z [36;1mulimit -v 524288[0m
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6804095Z [36;1mulimit -t 150[0m
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6805608Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_decoder_late_scale.py --directory results/decoder-late-scale[0m
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6848335Z shell: /usr/bin/bash -e {0}
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6849146Z env:
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6849857Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6850867Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6852406Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6853746Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6854974Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6856194Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6857474Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.6858531Z ##[endgroup]
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9777850Z Verified 188 normalization starts and four decoder anchors
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9892994Z 	Command being timed: "timeout 180s python scripts/audit_decoder_late_scale.py --directory results/decoder-late-scale"
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9895712Z 	User time (seconds): 0.26
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9896937Z 	System time (seconds): 0.01
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9898155Z 	Percent of CPU this job got: 94%
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9899706Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.29
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9901259Z 	Average shared text size (kbytes): 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9902800Z 	Average unshared data size (kbytes): 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9904118Z 	Average stack size (kbytes): 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9905351Z 	Average total size (kbytes): 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9906620Z 	Maximum resident set size (kbytes): 31172
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9907985Z 	Average resident set size (kbytes): 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9909401Z 	Major (requiring I/O) page faults: 2
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9910800Z 	Minor (reclaiming a frame) page faults: 6243
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9912414Z 	Voluntary context switches: 7
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9913704Z 	Involuntary context switches: 1
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9914880Z 	Swaps: 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9915831Z 	File system inputs: 328
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9917251Z 	File system outputs: 8
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9918322Z 	Socket messages sent: 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9919472Z 	Socket messages received: 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9920635Z 	Signals delivered: 0
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9921893Z 	Page size (bytes): 4096
+decoder-late-scale	Verify indexed cuts and observed modulation anchors	2026-12-16T03:07:26.9923055Z 	Exit status: 0
+decoder-late-scale	Preserve complete evidence in the job log	﻿2026-12-16T03:07:27.0020196Z ##[group]Run git rev-parse HEAD
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0021489Z [36;1mgit rev-parse HEAD[0m
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0025094Z [36;1msha256sum .github/workflows/decoder-late-scale.yml data/decoder-late-scale-20261216/protocol.json scripts/{decoder_late_scale,audit_decoder_late_scale,research_log_capsule}.py[0m
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0028877Z [36;1mif [[ -d results/decoder-late-scale ]]; then[0m
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0030861Z [36;1m    python scripts/research_log_capsule.py results/decoder-late-scale[0m
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0032823Z [36;1mfi[0m
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0090642Z shell: /usr/bin/bash -e {0}
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0091453Z env:
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0092323Z   PYTHONDONTWRITEBYTECODE: 1
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0093302Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0094597Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0095906Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0097073Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0098291Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0099484Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0100500Z ##[endgroup]
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0188308Z 8b8ddb14cc5203c4cefc1fe0f06b41af362a46d5
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0208705Z e6d7b8627fa21de458e5362946f4f6ca6b934ee75f72e5fe31292f1231fb17d7  .github/workflows/decoder-late-scale.yml
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0211878Z b9cdfc9a0a05d911e2a61fa4b91c4c3eb68b1eadd312b1e14b5b6fd388b5adc3  data/decoder-late-scale-20261216/protocol.json
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0215543Z 2e6d900af0084c3bccdb2df86a23f9fb143430101776854c1eec25831300d238  scripts/decoder_late_scale.py
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0217832Z de0e32d7ba8e8d8fd7ef7878712ba098daae2bd6bb2781eba9405a72e9a55235  scripts/audit_decoder_late_scale.py
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0219941Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0570851Z BEGIN_RESEARCH_CAPSULE
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0573266Z {"bytes": 5241, "sha256": "ef987068eb944266ac0e8cefe3e9aefe651752c50586c2aac7474c023f9989cc", "members": 3}
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0667829Z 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
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0818654Z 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
+decoder-late-scale	Preserve complete evidence in the job log	2026-12-16T03:07:27.0873720Z END_RESEARCH_CAPSULE
+decoder-late-scale	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T03:07:27.1040899Z Post job cleanup.
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T03:07:27.2554131Z Post job cleanup.
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3297718Z [command]/usr/bin/git version
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3335310Z git version 2.56.1
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3366407Z Temporarily overriding HOME='/home/runner/work/_temp/c290bb6b-0993-4b78-91cd-1dd4e2a653bd' before making global git config changes
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3368245Z Adding repository directory to the temporary git global config as a safe directory
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3370771Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3400433Z Removing SSH command configuration
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3406053Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3437861Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3762085Z Removing HTTP extra header
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3768126Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.3818039Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.4113629Z Removing includeIf entries pointing to credentials config files
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.4115168Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+decoder-late-scale	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T03:07:27.4147931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+decoder-late-scale	Complete job	﻿2026-12-16T03:07:27.4550877Z Cleaning up orphan processes
