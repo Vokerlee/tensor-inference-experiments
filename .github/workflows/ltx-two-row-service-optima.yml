@@ -1,0 +1,55 @@
+name: Late-vector two-row service optima verification
+run-name: Late-vector two-row service optima at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-two-row-service-optima-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-two-row-service-optima:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-two-row-service-optima.yml
+                      /data/ltx-two-row-service-optima-20261216/protocol.json
+                      /data/ltx-late-vector-admission-20261216/protocol.json
+                      /data/ltx-silu-retention-20261216/protocol.json
+                      /reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip
+                      /scripts/ltx_late_vector_admission.py
+                      /scripts/ltx_ordered_completion_credit.py
+                      /scripts/ltx_two_row_service_optima.py
+                      /scripts/audit_ltx_two_row_service_optima.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compute exact two-row order optima
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_two_row_service_optima.py --output results/ltx-two-row-service-optima
+            - name: Verify optima by independent time reachability
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_ltx_two_row_service_optima.py --directory results/ltx-two-row-service-optima
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/ltx-two-row-service-optima.yml data/ltx-two-row-service-optima-20261216/protocol.json scripts/{ltx_two_row_service_optima,audit_ltx_two_row_service_optima,research_log_capsule}.py
+                  if [[ -d results/ltx-two-row-service-optima ]]; then
+                      python scripts/research_log_capsule.py results/ltx-two-row-service-optima
+                  fi
