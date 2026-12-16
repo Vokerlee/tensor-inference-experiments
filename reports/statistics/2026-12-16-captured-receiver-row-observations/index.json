@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "02b6744b9ab71d111b80dda02f174a70cd259f48",
+  "source_tag": "snapshot/captured-receiver-row-observations-controls-20261216",
+  "run": 49686240671,
+  "job": 153048158318,
+  "attempt": 1,
+  "status": "completed/success",
+  "prior_runs": [
+    {
+      "run": 49685299603,
+      "job": 153044944468,
+      "source": "4c6779e26e3d65b7f91c65f72355aa10accc398c",
+      "outcome": "The producer looked for a structured epsilon field that the frozen protocol described in prose. No capsule was emitted."
+    },
+    {
+      "run": 49685856638,
+      "job": 153046844657,
+      "source": "4827116ab6475c43c97979a78e4e87a682561634",
+      "outcome": "The auditor used the wrong key for control names when serializing completed results. Producer records are byte-identical to the verified run."
+    }
+  ],
+  "source_files": [
+    {
+      "path": "data/captured-receiver-row-observations-20261216/protocol.json",
+      "bytes": 2762,
+      "sha256": "7c0645dbbccaedfc887acb36a5a2fe83c1edf0896e8785063c070d961af665ca"
+    },
+    {
+      "path": "scripts/captured_receiver_row_observations.py",
+      "bytes": 8934,
+      "sha256": "51da44d3f86250def4f581f385f00603cb909247f78024b97625812d6741cc65"
+    },
+    {
+      "path": "scripts/audit_captured_receiver_row_observations.py",
+      "bytes": 12828,
+      "sha256": "357a42987f06b66448c1a4dba7f45652af29031fe73018e5638c9fbfc178fdeb"
+    },
+    {
+      "path": ".github/workflows/captured-receiver-row-observations.yml",
+      "bytes": 4395,
+      "sha256": "3b680041cfa6f4018c8b9fe952ad58c6a42011552db79eda492aa7b02b76d9cb"
+    },
+    {
+      "path": "scripts/captured_operator_receiver_cut.py",
+      "bytes": 6280,
+      "sha256": "8a2c7e02119ee3fa871da5eba37ea4c29821a461dbaf3323ed8228052175e1e7"
+    },
+    {
+      "path": "scripts/audit_captured_operator_receiver_cut.py",
+      "bytes": 10708,
+      "sha256": "bc6afa7d5b4a7067488ace2c0159df087768c53c86258cf6b5280f5ed9bbe892"
+    },
+    {
+      "path": "scripts/captured_scale_receiver_frontier.py",
+      "bytes": 7560,
+      "sha256": "40c84cbca16e3b67d10ee1dbc4e726c5c373eb4095cb627350a4bd3faaefe1f6"
+    },
+    {
+      "path": "scripts/audit_captured_scale_receiver_frontier.py",
+      "bytes": 9756,
+      "sha256": "bcc3f8f8234967edd3a13527364af4866710a750fd493b9a4d4dfc89fbf1005c"
+    },
+    {
+      "path": "scripts/audit_captured_panel_receiver_support.py",
+      "bytes": 11715,
+      "sha256": "86eaae389d5135239f26ab7c04df5ea3976f01663a63905512e0b63301cffcc7"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/audit_partial_gram_contrast.py",
+      "bytes": 14512,
+      "sha256": "a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/normalization_scale_certificates.py",
+      "bytes": 3193,
+      "sha256": "7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip",
+      "bytes": 65943,
+      "sha256": "59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-captured-output-geometry/evidence.zip",
+      "bytes": 151306,
+      "sha256": "e43e594c89a69ba6d7c9adc66cced6330d57424e474b6552461f65b71c750ce9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 922930,
+      "sha256": "f180d72da1938a92c95f51bcb0d1c0ee3d4a420a70c53a5051444e57dff8857d"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 1315641,
+      "sha256": "df9a27487b459d3780d71a28167a5378c0a3dbbde77744293de57d70ced0c4ad"
+    },
+    {
+      "archive": "first-run.log",
+      "bytes": 52529,
+      "sha256": "da9dbaf6a05d7c53fa87faec9740b3da7e5c86ca6f1475acdda87eccf4b6d9ba"
+    },
+    {
+      "archive": "second-run.log",
+      "bytes": 1317261,
+      "sha256": "9cc88255cfe8d4b80cc4db1c5b705bcebbe1c1306edf8776c7ecab15f4bb2abf"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "stages-0-blocks-0-mlp-fc2.json",
+    "stages-0-blocks-1-mlp-fc2.json",
+    "stages-0-blocks-2-mlp-fc2.json"
+  ],
+  "audit": {
+    "status": "complete",
+    "source": "02b6744b9ab71d111b80dda02f174a70cd259f48",
+    "protocol_sha256": "7c0645dbbccaedfc887acb36a5a2fe83c1edf0896e8785063c070d961af665ca",
+    "cases": 96,
+    "summary": [
+      {
+        "queries": 0,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 67,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 0,
+        "separated-bin-1/16": 0
+      },
+      {
+        "queries": 0,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 67,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 0,
+        "separated-bin-1/16": 0
+      },
+      {
+        "queries": 0,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 67,
+        "certified": 0,
+        "collisions": 32,
+        "separated-exact": 0,
+        "separated-bin-1/16": 0
+      },
+      {
+        "queries": 0,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 67,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 0,
+        "separated-bin-1/16": 0
+      },
+      {
+        "queries": 1,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 95,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 26,
+        "separated-bin-1/16": 25
+      },
+      {
+        "queries": 1,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 95,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 2,
+        "separated-bin-1/16": 2
+      },
+      {
+        "queries": 1,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 95,
+        "certified": 0,
+        "collisions": 32,
+        "separated-exact": 32,
+        "separated-bin-1/16": 32
+      },
+      {
+        "queries": 1,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 95,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 55,
+        "separated-bin-1/16": 55
+      },
+      {
+        "queries": 4,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 26,
+        "separated-bin-1/16": 26
+      },
+      {
+        "queries": 4,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 2,
+        "separated-bin-1/16": 2
+      },
+      {
+        "queries": 4,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 96,
+        "certified": 1,
+        "collisions": 32,
+        "separated-exact": 32,
+        "separated-bin-1/16": 32
+      },
+      {
+        "queries": 4,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 55,
+        "separated-bin-1/16": 55
+      },
+      {
+        "queries": 8,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 26,
+        "separated-bin-1/16": 26
+      },
+      {
+        "queries": 8,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 2,
+        "separated-bin-1/16": 2
+      },
+      {
+        "queries": 8,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 96,
+        "certified": 4,
+        "collisions": 32,
+        "separated-exact": 32,
+        "separated-bin-1/16": 32
+      },
+      {
+        "queries": 8,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 55,
+        "separated-bin-1/16": 55
+      },
+      {
+        "queries": 16,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 26,
+        "separated-bin-1/16": 26
+      },
+      {
+        "queries": 16,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 2,
+        "separated-bin-1/16": 2
+      },
+      {
+        "queries": 16,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 96,
+        "certified": 8,
+        "collisions": 32,
+        "separated-exact": 32,
+        "separated-bin-1/16": 32
+      },
+      {
+        "queries": 16,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 55,
+        "separated-bin-1/16": 55
+      },
+      {
+        "queries": 32,
+        "cosine": "143/145",
+        "cases": 96,
+        "actual": 26,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 26,
+        "separated-exact": 26,
+        "separated-bin-1/16": 26
+      },
+      {
+        "queries": 32,
+        "cosine": "399/401",
+        "cases": 96,
+        "actual": 2,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 2,
+        "separated-exact": 2,
+        "separated-bin-1/16": 2
+      },
+      {
+        "queries": 32,
+        "cosine": "4/5",
+        "cases": 96,
+        "actual": 96,
+        "clamp": 96,
+        "certified": 21,
+        "collisions": 32,
+        "separated-exact": 32,
+        "separated-bin-1/16": 32
+      },
+      {
+        "queries": 32,
+        "cosine": "63/65",
+        "cases": 96,
+        "actual": 60,
+        "clamp": 96,
+        "certified": 0,
+        "collisions": 55,
+        "separated-exact": 55,
+        "separated-bin-1/16": 55
+      }
+    ],
+    "ledger": [
+      {
+        "queries": 0,
+        "logical_probe_products": 0,
+        "fp32_receipt_bytes_if_representable": 0,
+        "projection_update_components_for_both_centers": 0
+      },
+      {
+        "queries": 1,
+        "logical_probe_products": 384,
+        "fp32_receipt_bytes_if_representable": 4,
+        "projection_update_components_for_both_centers": 190
+      },
+      {
+        "queries": 4,
+        "logical_probe_products": 1536,
+        "fp32_receipt_bytes_if_representable": 16,
+        "projection_update_components_for_both_centers": 748
+      },
+      {
+        "queries": 8,
+        "logical_probe_products": 3072,
+        "fp32_receipt_bytes_if_representable": 32,
+        "projection_update_components_for_both_centers": 1464
+      },
+      {
+        "queries": 16,
+        "logical_probe_products": 6144,
+        "fp32_receipt_bytes_if_representable": 64,
+        "projection_update_components_for_both_centers": 2800
+      },
+      {
+        "queries": 32,
+        "logical_probe_products": 12288,
+        "fp32_receipt_bytes_if_representable": 128,
+        "projection_update_components_for_both_centers": 5088
+      }
+    ],
+    "dense_reference_products": 36864,
+    "rejected_controls": [
+      "alter the prepared pivot plan",
+      "substitute an unobserved scalar for a declared query",
+      "report a same-code collision as distinguished with zero observations",
+      "admit a case with an invalid certified receiver label"
+    ]
+  }
+}
