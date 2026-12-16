@@ -1,0 +1,25 @@
+{
+    "parent": "reports/statistics/2026-12-16-conv-tile-overlap/evidence.zip",
+    "parent_sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6",
+    "reduction": 128,
+    "channels": 128,
+    "output_lanes": 128,
+    "context_link_tokens": 128,
+    "token_bytes": 256,
+    "argument_bytes": 2097152,
+    "result_bytes": 2097152,
+    "cache_slots": [16, 48],
+    "cohort_sizes": [2, 4, 8, 16],
+    "calls": [1, 8],
+    "layouts": ["separate", "canonical"],
+    "orders": ["unit", "grouped"],
+    "modes": {
+        "direct": [0, 0, 0],
+        "spatial": [6, 6, 0],
+        "fixed_two_axes": [3, 6, 0],
+        "full_pair": [7, 6, 0],
+        "mix_quarter": [6, 6, 1],
+        "mix_half": [6, 6, 2]
+    },
+    "scope": "Recorded LTX call, panel-major before tiling, BF16 contexts, local K sums, all final writes charged, one inverse token per add, one shared serial link. Canonical blocks condition on common prepared rounding/scaling. Unit order and grouped contraction order with local concurrent sums are explicit choices. Cold cache retained across one or eight repeated calls. Warm initial, source and physical-bank service, cross-mode numerical validity and hardware time are excluded."
+}
