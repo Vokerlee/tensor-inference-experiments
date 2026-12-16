@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from typing import Callable
 
 from conv_supported_release_service import INVERSE, RECEIVER, VERTICAL, plan_for, plane_order
 
@@ -11,6 +12,14 @@ class Event:
     kind: str
     duration: int
     parents: tuple
+
+
+@dataclass(frozen=True)
+class WinogradTail:
+    order: tuple[int, ...]
+    slots: int
+    output_count: int
+    emit: Callable
 
 
 class Program:
@@ -90,18 +99,24 @@ def inverse(program, ready, order, mode, cost, gate):
     return out
 
 
-def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0):
+def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
-    order = plane_order("site_first")
+    assert wino or winograd_tail is None
+    order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
     plan = plan_for(row, "winograd" if wino else "joint", order)
     _, durations, jobs, targets, _ = plan
+    if winograd_tail is not None:
+        targets = tuple(range(len(order)))
     cast_counts = Counter(jobs)
     writer = program.add("read", 32, (previous(program.input_ends, spec["raw_slots"]),), server="read")
     ready = program.add("transform", prepare, (writer,), server="transform") if wino else writer
     if observe_ticks:
         ready = program.add("observe", observe_ticks, (ready,), server="observe")
-    gate = program.lease(20 if wino else 1, capacity, ready)
+    slots = 20 if wino else 1
+    if winograd_tail is not None:
+        slots = winograd_tail.slots
+    gate = program.lease(slots, capacity, ready)
     out, planes = [], {}
     for cut, count in enumerate(durations):
         if not wino and cut - 1 in targets:
@@ -136,9 +151,11 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0):
             out.append(placed)
     program.input_ends.append(result)
     program.input_leases.append((writer, result))
-    if wino:
+    if winograd_tail is not None:
+        out = winograd_tail.emit(program, planes, order, mode, invert // 24, gate)
+    elif wino:
         out = inverse(program, planes, order, mode, invert // 24, gate)
-    assert len(out) == 4
+    assert len(out) == (4 if winograd_tail is None else winograd_tail.output_count)
     program.faces.append(tuple(out))
 
 
