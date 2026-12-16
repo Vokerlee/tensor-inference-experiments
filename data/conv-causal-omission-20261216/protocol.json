@@ -1,0 +1,8 @@
+{
+    "batch_sizes": [1, 4, 36],
+    "matrix_models": [[4, 4], [16, 2], [64, 1]],
+    "symbols_per_observer_tick": 128,
+    "decision_ticks": 1,
+    "observers": ["ingress", "raw", "range", "moment", "oracle"],
+    "rounding_cuts": ["fused", "per_coordinate"]
+}
