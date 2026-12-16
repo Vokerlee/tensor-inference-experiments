@@ -1,0 +1,18 @@
+{
+    "convolution": {
+        "row_pitch": 32,
+        "channel_words": [8, 16],
+        "depths": [32, 64, 256],
+        "layout": "alternating",
+        "write_gap": 1,
+        "port": "shared",
+        "issue_gaps": [1, 2],
+        "launch_offsets": [0, 2, 4, 8],
+        "split_gaps": [8, 16, 24, 32, 48, 64]
+    },
+    "attention": {
+        "denominators": [64, 128],
+        "panel_budgets": [0, 1, 2],
+        "active_row_budgets": [1, 2, 4]
+    }
+}
