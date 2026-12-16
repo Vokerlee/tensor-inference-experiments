@@ -1,0 +1,7 @@
+{
+    "owner_protocol": "data/conv-shared-source-decisions-20261216/protocol.json",
+    "owner_protocol_sha256": "fc8619d2bee19e8170035e2ba6591a28d6c3c86846f6571a2a7fb69f5ef289e1",
+    "owner_evidence": "reports/statistics/2026-12-16-conv-shared-source-decisions/evidence.zip",
+    "owner_evidence_sha256": "3c1019b036e6b8177f5c1937f9b27e33e86996518554a324cc2c0d34c3779103",
+    "scope": "Retain the same direct cases, 32-lane signed intervals, reference, receivers and tolerances. Optimize independent rounding by enumerating the nine tap decisions per window for each of the four windows. With infinity-norm receiver tolerance, the four independent maxima sum to the full 36-copy optimum under both the separate robust ReLU bound and realized receiver evaluation. Compare with the exact source-owner optimum to isolate the price of shared decisions independently of prefix order. No selection runtime or physical energy claim."
+}
