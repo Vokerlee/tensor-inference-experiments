@@ -1,0 +1,67 @@
+name: Convolution throughput-preserving resource optima verification
+run-name: Convolution throughput-preserving resource optima at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-throughput-resource-optima-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-throughput-resource-optima:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-throughput-resource-optima.yml
+                      /data/conv-throughput-resource-optima-20261216/protocol.json
+                      /data/conv-controlled-cohort-cycles-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-controlled-cohort-cycles/evidence.zip
+                      /data/conv-periodic-mode-optimum-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-periodic-mode-optimum/evidence.zip
+                      /data/conv-periodic-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-periodic-cohort-service/evidence.zip
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-cohort-service/evidence.zip
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/audit_conv_periodic_cohort_service.py
+                      /scripts/conv_controlled_cohort_cycles.py
+                      /scripts/audit_conv_controlled_cohort_cycles.py
+                      /scripts/conv_throughput_resource_optima.py
+                      /scripts/audit_conv_throughput_resource_optima.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Minimize resource counts on throughput-optimal cycles
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_throughput_resource_optima.py --output results/conv-throughput-resource-optima
+            - name: Independently verify secondary potentials and joint minima
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_throughput_resource_optima.py --directory results/conv-throughput-resource-optima
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-throughput-resource-optima.yml data/conv-throughput-resource-optima-20261216/protocol.json scripts/{conv_throughput_resource_optima,audit_conv_throughput_resource_optima,research_log_capsule}.py
+                  if [[ -d results/conv-throughput-resource-optima ]]; then
+                      python scripts/research_log_capsule.py results/conv-throughput-resource-optima
+                  fi
