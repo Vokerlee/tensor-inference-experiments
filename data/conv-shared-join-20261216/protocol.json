@@ -1,0 +1,30 @@
+{
+  "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+  "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+  "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+  "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+  "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+  "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+  "layout": "both",
+  "range_lanes": 32,
+  "denominator": 64,
+  "readouts": {
+    "sum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "contrast": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "scope": "Retain matched hardware convolution prefixes and vector joins. Compare pairwise shared original-coefficient boxes after stable branch ReLUs against independent branch supports. Use the same supplied receiver normalization. Compare causal raw-reference boxes with exact branch preactivation hints. Keep probe, observer and readout service outside the timing cut.",
+  "vector_protocol": "data/conv-vector-join-20261216/protocol.json",
+  "vector_protocol_sha256": "20e92541ec440813075a9169e5341ac722180ef2737ce26e8e307ed7d7c261bc",
+  "vector_evidence": "reports/statistics/2026-12-16-conv-vector-join/evidence.zip",
+  "vector_evidence_sha256": "819dea90ea0028a042afe6430efac402f60200579527a3f9f634ad145a8bff09"
+}
