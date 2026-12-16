@@ -1,0 +1,63 @@
+name: Convolution controlled service cycles verification
+run-name: Convolution controlled service cycles at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-controlled-cohort-cycles-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-controlled-cohort-cycles:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-controlled-cohort-cycles.yml
+                      /data/conv-controlled-cohort-cycles-20261216/protocol.json
+                      /data/conv-periodic-mode-optimum-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-periodic-mode-optimum/evidence.zip
+                      /data/conv-periodic-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-periodic-cohort-service/evidence.zip
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-cohort-service/evidence.zip
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/audit_conv_periodic_cohort_service.py
+                      /scripts/conv_controlled_cohort_cycles.py
+                      /scripts/audit_conv_controlled_cohort_cycles.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Enumerate all reachable controlled service states and certify cycles
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_controlled_cohort_cycles.py --output results/conv-controlled-cohort-cycles
+            - name: Independently verify service transitions and cycle potentials
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_controlled_cohort_cycles.py --directory results/conv-controlled-cohort-cycles
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-controlled-cohort-cycles.yml data/conv-controlled-cohort-cycles-20261216/protocol.json scripts/{conv_controlled_cohort_cycles,audit_conv_controlled_cohort_cycles,research_log_capsule}.py
+                  if [[ -d results/conv-controlled-cohort-cycles ]]; then
+                      python scripts/research_log_capsule.py results/conv-controlled-cohort-cycles
+                  fi
