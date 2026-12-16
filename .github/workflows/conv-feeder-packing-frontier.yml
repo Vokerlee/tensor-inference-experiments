@@ -1,0 +1,52 @@
+name: Convolution feeder packing frontier verification
+run-name: Convolution feeder packing frontier at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-feeder-packing-frontier-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-feeder-packing-frontier:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-feeder-packing-frontier.yml
+                      /data/conv-feeder-packing-frontier-20261216/protocol.json
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/audit_conv_bank_deadlines.py
+                      /scripts/conv_feeder_packing_frontier.py
+                      /scripts/audit_conv_feeder_packing_frontier.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Trace the source-read and retention frontier
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_feeder_packing_frontier.py --output results/conv-feeder-packing-frontier
+            - name: Audit launch and retention frontiers independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_feeder_packing_frontier.py --directory results/conv-feeder-packing-frontier
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-feeder-packing-frontier.yml data/conv-feeder-packing-frontier-20261216/protocol.json scripts/{conv_bank_deadlines,audit_conv_bank_deadlines,conv_feeder_packing_frontier,audit_conv_feeder_packing_frontier,research_log_capsule}.py
+                  if [[ -d results/conv-feeder-packing-frontier ]]; then
+                      python scripts/research_log_capsule.py results/conv-feeder-packing-frontier
+                  fi
