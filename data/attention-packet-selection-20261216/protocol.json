@@ -1,0 +1,9 @@
+{
+    "logical_key_block": 64,
+    "lhs_bytes": 256,
+    "output_lanes": 128,
+    "return_bytes_per_lane": 4,
+    "key_blocks_per_packet": {"bf16": 2, "e4m3fn": 4},
+    "tolerance_denominators": [64, 128],
+    "menus": ["direct", "rebase", "mixed"]
+}
