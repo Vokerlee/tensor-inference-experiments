@@ -1,0 +1,14 @@
+{
+    "matched_protocol_sha256": "894dc2b83ed093168fce63ccbf91c2cb81013df156d4895427745c016f7ded34",
+    "matched_evidence": "reports/statistics/2026-12-16-conv-matched-fusion/evidence.zip",
+    "matched_evidence_sha256": "8448d540ff3d34ef2e8b62ef1e06d87732dfbee94b98bcaa9c0f2d0e2c82646d",
+    "timed_channels": [160, 192, 256],
+    "rate_ids": [0, 1],
+    "result_bytes": 10240,
+    "observation_values_per_tick": 128,
+    "interval_groups_per_tick": 16,
+    "block_lanes": 32,
+    "int8_limit": 127,
+    "policies": ["wide", "whole", "raw32", "vertical32", "peak"],
+    "placements": ["external", "local"]
+}
