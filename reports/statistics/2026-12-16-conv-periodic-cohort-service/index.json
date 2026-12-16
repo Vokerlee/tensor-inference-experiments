@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "1e1e3b36d7270d7845e06c050bafffaf4332d218",
+  "source_tag": "snapshot/conv-periodic-cohort-service-20261216",
+  "run": 49732964516,
+  "job": 153203208681,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-periodic-cohort-service.yml",
+      "bytes": 2856,
+      "sha256": "416b2118aa129af566687f077c7ff91f0c7c082a3964c2fe3411e6104ce5bc45"
+    },
+    {
+      "path": "data/conv-periodic-cohort-service-20261216/protocol.json",
+      "bytes": 1025,
+      "sha256": "2eaf810df907a56776ab51e325ca12e5991b9e0c23a23d5c7cc4d8d92d208c35"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-cohort-service/evidence.zip",
+      "bytes": 5277,
+      "sha256": "aa03375d98d5e4ee9929a528391893ab22a5d98fd257453efc222b67c6b05d53"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/audit_conv_cohort_service.py",
+      "bytes": 10456,
+      "sha256": "de72165f9ec41d4c735b32dbcd61eba23a6c069e536485d3e6fead465bdacf98"
+    },
+    {
+      "path": "scripts/conv_periodic_cohort_service.py",
+      "bytes": 4718,
+      "sha256": "619a77813f3ec8523ae7c7d6a01522fe19f464782edf35218742d07c1aa2d6b0"
+    },
+    {
+      "path": "scripts/audit_conv_periodic_cohort_service.py",
+      "bytes": 6696,
+      "sha256": "d075bff905833fd2bdb3c9ac817e808b0bcd3bbf0129eb7fd112504e71490416"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 6413,
+      "sha256": "0ea5e4d13c6579a02453830f7021b74214e97c7f7650176e8f91160e454a73c4"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 13392,
+      "sha256": "ed347492f39b2aaa32a590f7e5fa0a207a2febfd10c9e03654eb091359c7e6bc",
+      "payload_sha256": "0b908d3d7fccfcd42bffb38b4c7e0a75b275f183728f520205f75bc5c8b92f6d",
+      "payload_bytes": 59443
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
