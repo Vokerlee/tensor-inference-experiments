@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "5181504f9006a778ef2f0934585db170dff1bd51",
+  "source_tag": "snapshot/conv-feeder-packing-frontier-20261216",
+  "run": 49765425028,
+  "job": 153310527641,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-feeder-packing-frontier.yml",
+      "bytes": 2501,
+      "sha256": "3bc525c7ae587b5a5b856c9f4fd9e0d4e1d562f1703ed893a7863317df8dfa1a"
+    },
+    {
+      "path": "data/conv-feeder-packing-frontier-20261216/protocol.json",
+      "bytes": 423,
+      "sha256": "bbaeae6c4d68cdf74ebf7d4e21c38e215aff3909cd29a385362a0c030a5505cf"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/audit_conv_bank_deadlines.py",
+      "bytes": 7948,
+      "sha256": "2f3e9a9020add0eda3aadd3116b87674b380c7df6ee6e34055d5bb8dab8936f1"
+    },
+    {
+      "path": "scripts/conv_feeder_packing_frontier.py",
+      "bytes": 4542,
+      "sha256": "519da4b9e4e4eefb3c1463ac491d152c0bfae8367115e5d1e091309e19ff787f"
+    },
+    {
+      "path": "scripts/audit_conv_feeder_packing_frontier.py",
+      "bytes": 6519,
+      "sha256": "7a9fbed06112aa374c1c9ba5684303a856f58a0cf942593c5f37c3e98ab4e36b"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 3080,
+      "sha256": "0a1cfd29409853e46110dd40a5dcd24b7f738de775c4ea7ea177eb5e5edb2c9c"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 9114,
+      "sha256": "c3031c83ca06b08016b5e77201e5de61bc9d5bba1567faceb12e9054896c9871",
+      "payload_sha256": "963e1881c6457fd7e91d64fe9b5ce29c69aea0c438db4824435297297545765b",
+      "payload_bytes": 30352
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
