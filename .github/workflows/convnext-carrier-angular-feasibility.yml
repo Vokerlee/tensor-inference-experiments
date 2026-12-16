@@ -1,0 +1,65 @@
+name: ConvNeXt carrier angular feasibility
+run-name: ConvNeXt carrier angular feasibility at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/convnext-carrier-angular-feasibility-*
+
+permissions:
+    contents: read
+
+jobs:
+    convnext-carrier-angular-feasibility:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/convnext-carrier-angular-feasibility.yml
+                      /data/convnext-count-conditioned-correction-20261216/protocol.json
+                      /data/sana-late-format-carrier-20261216/protocol.json
+                      /scripts/convnext_count_conditioned_correction.py
+                      /scripts/audit_convnext_count_conditioned_correction.py
+                      /scripts/sana_late_format_carrier.py
+                      /scripts/sana_cell_refinement.py
+                      /scripts/sana_preparation_cut.py
+                      /scripts/stable_cut_state.py
+                      /scripts/probe_partial_gram_contrast.py
+                      /scripts/partial_gram_contrast.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+                      /data/convnext-carrier-angular-feasibility-20261216/protocol.json
+                      /scripts/convnext_carrier_angular_feasibility.py
+                      /scripts/audit_convnext_carrier_angular_feasibility.py
+                      /reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate native angular witnesses and sparse refinement
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/convnext_carrier_angular_feasibility.py --output results/convnext-carrier-angular-feasibility
+            - name: Audit native lifts, vertex certificates and packing
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_convnext_carrier_angular_feasibility.py --directory results/convnext-carrier-angular-feasibility
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/convnext-carrier-angular-feasibility.yml data/convnext-carrier-angular-feasibility-20261216/protocol.json scripts/{convnext_carrier_angular_feasibility,audit_convnext_carrier_angular_feasibility}.py reports/statistics/2026-12-16-convnext-count-conditioned-correction/evidence.zip
+                  if [[ -d results/convnext-carrier-angular-feasibility ]]; then
+                      python scripts/research_log_capsule.py results/convnext-carrier-angular-feasibility
+                  fi
