@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "b3cd8f1d2b85df19594322f7e7292440c2185764",
+  "source_tag": "snapshot/ltx-rms-prefix-20261216",
+  "run": 49706175405,
+  "job": 153115274964,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-rms-prefix.yml",
+      "bytes": 3228,
+      "sha256": "06685cd9057f0f1c52086e223f1c4f55c1ae045f9f829345e9196c0c3d2a7cd3"
+    },
+    {
+      "path": "data/ltx-rms-prefix-20261216/protocol.json",
+      "bytes": 2978,
+      "sha256": "292458d635f91dd117bae5f7e37a93c142d974d72ced28adadc37cee70724c42"
+    },
+    {
+      "path": "scripts/ltx_rms_prefix.py",
+      "bytes": 6140,
+      "sha256": "308d0fa601d7f84cb8c8cf2026cd4d796f0e9a1b7d17e2179b7c8150f95ff195"
+    },
+    {
+      "path": "scripts/audit_ltx_rms_prefix.py",
+      "bytes": 8869,
+      "sha256": "c27ee6156801e8b0ef65391b03a9643601f1311c91f66e6a47f76155c2efc308"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call002.npz",
+      "bytes": 136719,
+      "sha256": "bf5018af71c7bf537cdaa1ad0dd1c5c1daea7af3fd82f574970853bebc01be25"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call001.npz",
+      "bytes": 713089,
+      "sha256": "381e11d5526548f202b248dc0b6fc86bcc4c5660ca0b68f674c8b467c0c62edd"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call002.npz",
+      "bytes": 667551,
+      "sha256": "2d45acf4db57d1ac42a5cb9675e4257bc88821007bc1f4556415766adb6d1b07"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 1413566,
+      "sha256": "b1737741a9abc0d8b6b05200f60edc097f236c4637965a963a08ccf4e0548592"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 1970184,
+      "sha256": "6c5b9968b896442f3ec561fd7070198563158e910bbdfd163b3332959eee600e"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "audit": {
+    "cases": 640,
+    "exact_widths": {
+      "2": 640
+    },
+    "protocol_sha256": "292458d635f91dd117bae5f7e37a93c142d974d72ced28adadc37cee70724c42",
+    "rejected": [
+      "damaged prefix energy",
+      "invalid format id"
+    ]
+  }
+}
