@@ -32,6 +32,39 @@ jobs:
                       /data/learned-column-observer-20261216/protocol.json
                       /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
                       /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/source_reuse_observer.py
+                      /scripts/observer_staging_cost.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/shift_radius_receivers.py
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /scripts/wan_receiver_forced_queries.py
+                      /reports/statistics/2026-12-17-directional-wan-observer/evidence.zip
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
@@ -40,6 +73,15 @@ jobs:
                   ulimit -v 524288
                   ulimit -t 150
                   /usr/bin/time -v timeout 180s python scripts/shared_shift_selective_refinement.py --output results/shared-shift-selective-refinement
+            - name: Check learned Wan convolution receiver cuts
+              run: |
+                  for phase in 0 1; do
+                      (
+                          ulimit -v 524288
+                          ulimit -t 150
+                          /usr/bin/time -v timeout 180s python scripts/wan_receiver_forced_queries.py --phase "$phase" --output results/shared-shift-selective-refinement
+                      )
+                  done
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
