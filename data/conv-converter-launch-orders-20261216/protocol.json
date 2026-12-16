@@ -1,0 +1,10 @@
+{
+    "timed_protocol": "data/conv-timed-format-service-20261216/protocol.json",
+    "timed_protocol_sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612",
+    "timed_evidence": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+    "timed_evidence_sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a",
+    "policies": ["ready", "guarded"],
+    "exact_condition": [8, 2, 2, 1, "warm"],
+    "exact_job_limit": 5,
+    "scope": "Keep all archived direct masks, bank and matrix service, conversion jobs, residence and commit order fixed. Permit ready converter launch out of order if a staging credit remains for the oldest unlaunched job. The guarded variant also prevents a speculative launch if an optimistic earliest release of a skipped job falls within its initiation interval. Compare to the archived ordered launches and the same archived Winograd schedule, whose tile-atomic jobs share a release. Independently tick-check policy timing and enumerate every converter launch order on small fixed plans. No measured hardware times, sustained tile throughput, or change in numerical admission."
+}
