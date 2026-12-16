@@ -9,7 +9,7 @@ def acquire(program, kind, service):
     return program.add(kind, service["read"], (credit,), server="read")
 
 
-def group(program, action, settings, service, stages):
+def group(program, action, settings, service, stages, projected=False):
     mask, observed, early = action
     slots, converter = settings
     earlier = previous(program.faces, slots)
@@ -40,6 +40,12 @@ def group(program, action, settings, service, stages):
         program.input_ends.append(matrix)
     outgoing = []
     for path, (_, scalar, norm) in enumerate(stages):
+        if path == 1 and projected:
+            summaries = [program.add("project_tile", scalar, partials[path][i:i + 4], server="reduce_1")
+                         for i in range(0, len(partials[path]), 4)]
+            packed = program.add("project_pack", norm, summaries, server="project_pack")
+            outgoing.append(program.return_vector(packed))
+            continue
         scale_op = f"scale_{path}"
         normalized = f"normalize_{path}"
         scale = program.add(scale_op, scalar, partials[path], server=scale_op)
@@ -55,5 +61,5 @@ def dual_stream(action, settings, count, parent, spec):
     assert mask & observed == mask and early & observed == early
     program = Program()
     for _ in range(count):
-        group(program, action, settings, parent["service"], spec["receiver_stages"])
+        group(program, action, settings, parent["service"], spec["receiver_stages"], spec.get("projected_output", False))
     return program
