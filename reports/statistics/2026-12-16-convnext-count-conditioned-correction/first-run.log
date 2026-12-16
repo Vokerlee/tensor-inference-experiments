@@ -1,0 +1,272 @@
+convnext-count-conditioned-correction	Set up job	﻿2026-12-16T01:41:21.2354019Z Current runner version: '2.338.2'
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2381274Z ##[group]Runner Image Provisioner
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2382199Z Hosted Compute Agent
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2382802Z Version: 20261111.635
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2383394Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2384142Z Build Date: 2026-11-11T01:49:01Z
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2384806Z Worker ID: {95cc7b62-277c-4177-a067-801280038042}
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2385487Z Region: us-east-1
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2386047Z Cloud: AWS
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2386559Z ##[endgroup]
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2387935Z ##[group]Operating System
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2388759Z Ubuntu
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2389355Z 24.04.5
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2389862Z LTS
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2390340Z ##[endgroup]
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2390939Z ##[group]Runner Image
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2391498Z Image: ubuntu-24.04
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2392377Z Version: 20261129.29.1
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2393451Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2395155Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2396093Z ##[endgroup]
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2397222Z ##[group]GITHUB_TOKEN Permissions
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2399962Z Contents: read
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2400554Z Metadata: read
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2401196Z ##[endgroup]
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2403505Z Secret source: Actions
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2404437Z Cache mode: write
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2405255Z Prepare workflow directory
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2794700Z Prepare all required actions
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.2870398Z Getting action download info
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:21.5279892Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:22.8395162Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+convnext-count-conditioned-correction	Set up job	2026-12-16T01:41:23.1359217Z Complete job name: convnext-count-conditioned-correction
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T01:41:23.2096174Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2097702Z with:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2098590Z   persist-credentials: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2099373Z   fetch-depth: 1
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2100065Z   sparse-checkout-cone-mode: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2106346Z   sparse-checkout: /.github/workflows/convnext-count-conditioned-correction.yml
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/convnext-count-conditioned-correction-20261216/protocol.json
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/sana-late-format-carrier-20261216/protocol.json
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/convnext_count_conditioned_correction.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_convnext_count_conditioned_correction.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_late_format_carrier.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_preparation_cut.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/stable_cut_state.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/probe_partial_gram_contrast.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/partial_gram_contrast.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2112831Z   repository: Vokerlee/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2117170Z   token: ***
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2117850Z   ssh-strict: true
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2118653Z   ssh-user: git
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2119249Z   clean: true
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2119815Z   fetch-tags: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2120462Z   show-progress: true
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2121209Z   lfs: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2121775Z   submodules: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2122618Z   set-safe-directory: true
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2123230Z   allow-unsafe-pr-checkout: false
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2124206Z env:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2124843Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:23.2125513Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.6129088Z Syncing repository: Vokerlee/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.6132613Z ##[group]Getting Git version info
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.6134310Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.6136702Z [command]/usr/bin/git version
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8305740Z git version 2.56.1
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8323345Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8336320Z Temporarily overriding HOME='/home/runner/work/_temp/b52ebf30-2af2-46b7-887a-348dd1352600' before making global git config changes
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8340094Z Adding repository directory to the temporary git global config as a safe directory
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8343199Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8734229Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8738872Z ##[group]Determining repository object format
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8741490Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8743734Z ##[group]Initializing the repository
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:26.8746300Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0062062Z hint: Using 'master' as the name for the initial branch. This default branch name
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0064502Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0066712Z hint: to use in all of your new repositories, which will suppress this warning,
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0068496Z hint: call:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0069456Z hint:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0070608Z hint: 	git config --global init.defaultBranch <name>
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0071976Z hint:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0073275Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0075501Z hint: 'development'. The just-created branch can be renamed via this command:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0077375Z hint:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0078780Z hint: 	git branch -m <name>
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0080389Z hint:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0082710Z hint: Disable this message with "git config set advice.defaultBranchName false"
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0086078Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0092165Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0144030Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0146171Z ##[group]Disabling automatic garbage collection
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0148034Z [command]/usr/bin/git config --local gc.auto 0
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0172719Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0174111Z ##[group]Setting up auth
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0175184Z Removing SSH command configuration
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0176857Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.0207881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.2969519Z Removing HTTP extra header
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.2976380Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3006898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3161872Z Removing includeIf entries pointing to credentials config files
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3167380Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3194962Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3350207Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3377634Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3400245Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3423667Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3452913Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3471869Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3472329Z ##[group]Fetching the repository
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.3478471Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +43ed23dc1a605cb63a5352d2813dd6873013d064:refs/remotes/origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6435715Z From https://github.com/Vokerlee/tensor-inference-experiments
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6436488Z  * [new ref]         43ed23dc1a605cb63a5352d2813dd6873013d064 -> origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6452905Z [command]/usr/bin/git branch --list --remote origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6480654Z   origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6489101Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6509096Z 43ed23dc1a605cb63a5352d2813dd6873013d064
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6512243Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6512863Z ##[group]Determining the checkout info
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6514146Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6514666Z ##[group]Setting up sparse checkout
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6517858Z [command]/usr/bin/git config core.sparseCheckout true
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6543284Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6562068Z .git/info/sparse-checkout
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6567285Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6567795Z ##[group]Checking out the ref
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:27.6571498Z [command]/usr/bin/git checkout --progress --force -B ci/convnext-count-conditioned-correction-20261216 refs/remotes/origin/ci/convnext-count-conditioned-correction-20261216
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2663085Z Switched to a new branch 'ci/convnext-count-conditioned-correction-20261216'
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2670536Z branch 'ci/convnext-count-conditioned-correction-20261216' set up to track 'origin/ci/convnext-count-conditioned-correction-20261216'.
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2681131Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2725178Z [command]/usr/bin/git log -1 --format=%H
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2752327Z 43ed23dc1a605cb63a5352d2813dd6873013d064
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2760439Z ##[group]Removing auth
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2760816Z Removing SSH command configuration
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2763884Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.2790862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4485481Z Removing HTTP extra header
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4488764Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4514425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4711132Z Removing includeIf entries pointing to credentials config files
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4725152Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4749276Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4750122Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4750598Z includeif.gitdir:/github/workspace/.git.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4750970Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4751918Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4768005Z /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4773838Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4800490Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4835273Z /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4847056Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4875241Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4890948Z /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4896620Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4920488Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4937460Z /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4943688Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.4966680Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.5161196Z Removing credentials config '/home/runner/work/_temp/git-credentials-f8e825ec-2821-42aa-9067-80f941ef7215.config'
+convnext-count-conditioned-correction	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:28.5167807Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T01:41:28.5372115Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5372722Z with:
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5372958Z   python-version: 3.12.16
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5373186Z   check-latest: false
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5375274Z   token: ***
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5375507Z   update-environment: true
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5375806Z   allow-prereleases: false
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5376049Z   freethreaded: false
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5376266Z env:
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5376530Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.5376775Z ##[endgroup]
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.7045699Z ##[group]Installed versions
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.8460948Z Successfully set up CPython (3.12.16)
+convnext-count-conditioned-correction	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:41:28.8461998Z ##[endgroup]
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	﻿2026-12-16T01:41:28.8555029Z ##[group]Run ulimit -v 524288
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:28.8555407Z [36;1mulimit -v 524288[0m
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:28.8555726Z [36;1mulimit -t 150[0m
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:28.8556272Z [36;1m/usr/bin/time -v timeout 180s python scripts/convnext_count_conditioned_correction.py --output results/convnext-count-conditioned-correction[0m
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5471888Z shell: /usr/bin/bash -e {0}
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5472256Z env:
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5472508Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5472850Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5473265Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5473638Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5474026Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5474351Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5474715Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:29.5475146Z ##[endgroup]
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6547067Z Traceback (most recent call last):
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6553811Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/convnext_count_conditioned_correction.py", line 15, in <module>
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6555741Z     from sana_late_format_carrier import grid, load_protocol as load_carrier, query
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6556460Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/sana_late_format_carrier.py", line 12, in <module>
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6557000Z     from sana_cell_refinement import load_cases
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6557357Z ModuleNotFoundError: No module named 'sana_cell_refinement'
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6633079Z Command exited with non-zero status 1
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6633820Z 	Command being timed: "timeout 180s python scripts/convnext_count_conditioned_correction.py --output results/convnext-count-conditioned-correction"
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6634648Z 	User time (seconds): 0.05
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6634982Z 	System time (seconds): 0.02
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6635816Z 	Percent of CPU this job got: 3%
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6636214Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.06
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6636602Z 	Average shared text size (kbytes): 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6637021Z 	Average unshared data size (kbytes): 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6637338Z 	Average stack size (kbytes): 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6637717Z 	Average total size (kbytes): 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6638047Z 	Maximum resident set size (kbytes): 20632
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6638593Z 	Average resident set size (kbytes): 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6638897Z 	Major (requiring I/O) page faults: 71
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6639232Z 	Minor (reclaiming a frame) page faults: 2992
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6639636Z 	Voluntary context switches: 195
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6640003Z 	Involuntary context switches: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6640330Z 	Swaps: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6640574Z 	File system inputs: 22672
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6640808Z 	File system outputs: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6641192Z 	Socket messages sent: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6641451Z 	Socket messages received: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6641709Z 	Signals delivered: 0
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6641955Z 	Page size (bytes): 4096
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6642188Z 	Exit status: 1
+convnext-count-conditioned-correction	Evaluate exact and pooled receiver corrections	2026-12-16T01:41:31.6652780Z ##[error]Process completed with exit code 1.
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	﻿2026-12-16T01:41:31.6698885Z ##[group]Run git rev-parse HEAD
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6699277Z [36;1mgit rev-parse HEAD[0m
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6700835Z [36;1msha256sum .github/workflows/convnext-count-conditioned-correction.yml data/convnext-count-conditioned-correction-20261216/protocol.json data/sana-late-format-carrier-20261216/protocol.json scripts/convnext_count_conditioned_correction.py scripts/audit_convnext_count_conditioned_correction.py scripts/sana_late_format_carrier.py scripts/sana_preparation_cut.py scripts/stable_cut_state.py scripts/probe_partial_gram_contrast.py scripts/partial_gram_contrast.py scripts/research_log_capsule.py reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip[0m
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6702446Z [36;1mif [[ -d results/convnext-count-conditioned-correction ]]; then[0m
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6702927Z [36;1m    python scripts/research_log_capsule.py results/convnext-count-conditioned-correction[0m
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6703308Z [36;1mfi[0m
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6732728Z shell: /usr/bin/bash -e {0}
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6733184Z env:
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6733428Z   PYTHONDONTWRITEBYTECODE: 1
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6733747Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6734148Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6734540Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6734904Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6735241Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6735581Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6735899Z ##[endgroup]
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6796207Z 43ed23dc1a605cb63a5352d2813dd6873013d064
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6822050Z a7ae8b14c9ae83b5cf7645be5b6350d918fdf244b88ff8fd8af79a336938d3e8  .github/workflows/convnext-count-conditioned-correction.yml
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6822930Z 1499d7841bc5899f627b952573f9d667ec19941f05ab1a9afaf44a6d816f3025  data/convnext-count-conditioned-correction-20261216/protocol.json
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6823744Z dd2138ca5205c66daaa10391e3b02015c5b585502e182f64ed8c080f13add8f8  data/sana-late-format-carrier-20261216/protocol.json
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6824403Z 862cb161441ee957659c3f0d036810b764233cd99fb0e0973e705dabbff0a3bc  scripts/convnext_count_conditioned_correction.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6825153Z 873888d262707fb242fb635c5f9490a70e57ce439387d8d8c4f70df8dca1b3b3  scripts/audit_convnext_count_conditioned_correction.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6825995Z 1397b929f6c7c76f3355e95942770086057595b22d83dafab098d6cb4774dc88  scripts/sana_late_format_carrier.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6826663Z ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4  scripts/sana_preparation_cut.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6827194Z 5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79  scripts/stable_cut_state.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6827771Z 7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e  scripts/probe_partial_gram_contrast.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6828448Z 121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72  scripts/partial_gram_contrast.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6829020Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+convnext-count-conditioned-correction	Preserve complete evidence in the job log	2026-12-16T01:41:31.6829647Z 9b5836bf6c79bc8399cbd342d4ac6044b1dcc1abd4eeff04eba38fe31f9f3c1b  reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T01:41:31.6928054Z Post job cleanup.
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7644702Z [command]/usr/bin/git version
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7676155Z git version 2.56.1
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7704849Z Temporarily overriding HOME='/home/runner/work/_temp/49ac4975-75a2-4611-bf66-984d599f1b20' before making global git config changes
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7705938Z Adding repository directory to the temporary git global config as a safe directory
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7707670Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7734598Z Removing SSH command configuration
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7740358Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7765746Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7984565Z Removing HTTP extra header
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.7988632Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.8028551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.8240802Z Removing includeIf entries pointing to credentials config files
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.8250562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+convnext-count-conditioned-correction	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:41:31.8274749Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+convnext-count-conditioned-correction	Complete job	﻿2026-12-16T01:41:31.8607040Z Cleaning up orphan processes
