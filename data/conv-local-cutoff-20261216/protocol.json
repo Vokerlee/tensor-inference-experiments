@@ -1,0 +1,7 @@
+{
+    "mantissas": [4, 8],
+    "matrix_models": [[4, 4], [16, 2], [64, 1]],
+    "skip_ticks": 1,
+    "transport": ["record", "packed"],
+    "timing_models": ["overlapped", "boundary_metadata", "narrow_metadata", "slow_reducer"]
+}
