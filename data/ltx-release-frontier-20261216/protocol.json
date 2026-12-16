@@ -1,0 +1,12 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "rows": 4,
+    "tolerance": "32",
+    "capacities": [1792, 2304, 2816],
+    "readiness": ["warm", "staggered"],
+    "codec": [1, 1],
+    "modes": ["blind_bound", "current_size", "all_sizes"],
+    "scope": "Take the first four rows of the first and last cohort in each resolution/call/affine-fixture stratum. All four rows are admitted at the start; one serial producer and one FIFO vector receiver share the same fixed archived codes and service traces. Compare exact prefix-label search, earliest-producer-time-only prefix compression, and oldest-first. The width contracts are identical to the two-row study. Verify released-memory fronts by time-indexed reachability, using only physical capacity to audit the full-information case. Arrival and service times are modeled."
+}
