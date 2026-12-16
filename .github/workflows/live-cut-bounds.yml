@@ -1,0 +1,51 @@
+name: Live cut bound verification
+run-name: Live cut bounds at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/live-cut-bounds-*
+
+permissions:
+    contents: read
+
+jobs:
+    live-cut-bounds:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/live-cut-bounds.yml
+                      /data/live-cut-bounds-20261216/protocol.json
+                      /data/delayed-affine-readout-20261216/protocol.json
+                      /scripts/live_cut_bounds.py
+                      /scripts/delayed_affine_readout.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-delayed-affine-readout/evidence.zip
+                      /reports/statistics/2026-12-16-banked-compact-observer/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit cut bounds against exact and archived calendars
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 235
+                  /usr/bin/time -v timeout 275s python scripts/live_cut_bounds.py --output results/live-cut-bounds
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/live-cut-bounds.yml data/live-cut-bounds-20261216/protocol.json scripts/{live_cut_bounds,research_log_capsule}.py
+                  if [[ -s results/live-cut-bounds/cases.json.gz ]]; then
+                      python scripts/research_log_capsule.py results/live-cut-bounds
+                  fi
