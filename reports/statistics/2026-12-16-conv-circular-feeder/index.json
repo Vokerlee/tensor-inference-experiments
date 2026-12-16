@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "70b59b0537f31c0bbe3b0aa460abb83b4347d299",
+  "source_tag": "snapshot/conv-circular-feeder-v2-20261216",
+  "run": 49836463289,
+  "job": 153558112421,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-circular-feeder.yml",
+      "bytes": 2271,
+      "sha256": "5e4f94d156d0c0a0fdfea297be4db503a99bf98de8118fa30ca85c30a5799bc7"
+    },
+    {
+      "path": "data/conv-circular-feeder-20261216/protocol.json",
+      "bytes": 338,
+      "sha256": "66d85a5c06381e43d3a7f6705bc1bc35591b0358bb8bad040f0a18982b0e22eb"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "scripts/audit_conv_circular_feeder.py",
+      "bytes": 9928,
+      "sha256": "6f203daa2cdaf84aeeaf2a9b863bcaf6a94387e27b15bff931c08c34beac442e"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 4665,
+      "sha256": "6b38c105f1c069735d1e05237f2060dc965648461070d5164be873187375aa4a"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 10808,
+      "sha256": "83685138f0bf701a35ff2757fa99fc4ec5f8c84a3eee44acd84421b53f86d3d7",
+      "payload_sha256": "764c7a4b48ea2ff056bc50d6f31b64565d26725d6a52f5624df2960864d9fbe7",
+      "payload_bytes": 31811
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
