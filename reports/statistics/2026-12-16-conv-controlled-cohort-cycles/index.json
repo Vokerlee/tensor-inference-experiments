@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "15ac0cfbd42d8aba673c8840225d22c17f8e9f0c",
+  "source_tag": "snapshot/conv-controlled-cohort-cycles-20261216",
+  "run": 49734210741,
+  "job": 153207262715,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-controlled-cohort-cycles.yml",
+      "bytes": 3370,
+      "sha256": "0d6b485b7816267de07a4bb63fc83a07733121a31fab43d726d5693613a54b57"
+    },
+    {
+      "path": "data/conv-controlled-cohort-cycles-20261216/protocol.json",
+      "bytes": 1142,
+      "sha256": "917370a4afdb5b45f6ce0d69bfb39af6b1ffb68c30640a27e5685b33d76a5c05"
+    },
+    {
+      "path": "data/conv-periodic-mode-optimum-20261216/protocol.json",
+      "bytes": 877,
+      "sha256": "3b3825019c622e0d566a9528253e8b4667bdb32015da9e3b2e5ea02d53e08eb7"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-periodic-mode-optimum/evidence.zip",
+      "bytes": 76473,
+      "sha256": "2e09ac53099b22960e20b8707efa3583311d4fa4abd85ba3103ddb4d84f6b1a9"
+    },
+    {
+      "path": "data/conv-periodic-cohort-service-20261216/protocol.json",
+      "bytes": 1025,
+      "sha256": "2eaf810df907a56776ab51e325ca12e5991b9e0c23a23d5c7cc4d8d92d208c35"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-periodic-cohort-service/evidence.zip",
+      "bytes": 6413,
+      "sha256": "0ea5e4d13c6579a02453830f7021b74214e97c7f7650176e8f91160e454a73c4"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-cohort-service/evidence.zip",
+      "bytes": 5277,
+      "sha256": "aa03375d98d5e4ee9929a528391893ab22a5d98fd257453efc222b67c6b05d53"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/audit_conv_cohort_service.py",
+      "bytes": 11221,
+      "sha256": "eef3a0dee007af8d60aca31ebbf498a3a27d65bd76481615f5f817be25fb7e1e"
+    },
+    {
+      "path": "scripts/conv_periodic_cohort_service.py",
+      "bytes": 4718,
+      "sha256": "619a77813f3ec8523ae7c7d6a01522fe19f464782edf35218742d07c1aa2d6b0"
+    },
+    {
+      "path": "scripts/audit_conv_periodic_cohort_service.py",
+      "bytes": 6696,
+      "sha256": "d075bff905833fd2bdb3c9ac817e808b0bcd3bbf0129eb7fd112504e71490416"
+    },
+    {
+      "path": "scripts/conv_controlled_cohort_cycles.py",
+      "bytes": 8613,
+      "sha256": "39022191365d3cfaa22047d87fb03be1705d363f1290e50ca87ab2425905e819"
+    },
+    {
+      "path": "scripts/audit_conv_controlled_cohort_cycles.py",
+      "bytes": 6309,
+      "sha256": "4404a24ef985423ca3cdd0be0f7e53423ee675c9aeda1279e679b750131b7d5d"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 137575,
+      "sha256": "9e68e4b457eed6a994e845fa29ddc6e0635a3642ae4ca51ac5ad35d0b304cd8c"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 146486,
+      "sha256": "c4e8a7d80a3f5234bb7c2dc6cbad68ae9e3f7c94576be7f6762a7f18db744246",
+      "payload_sha256": "ee34f1c699f9de938f1fc4f5fd8ea31888d6d0469463f857e2e962c98d0b8807",
+      "payload_bytes": 239830
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
