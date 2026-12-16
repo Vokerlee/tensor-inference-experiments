@@ -1,0 +1,116 @@
+name: Wide continuation transfer verification
+run-name: Wide continuation transfer at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/wide-suffix-transfer-*
+
+permissions:
+    contents: read
+
+jobs:
+    wide-suffix-transfer:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wide-suffix-transfer.yml
+                      /data/conv-vector-join-20261216/protocol.json
+                      /data/conv-pooled-error-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_observed_error_scale.py
+                      /scripts/audit_conv_release_overhead_budgets.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+                      /data/conv-shared-spatial-residual-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-shared-spatial-residual/evidence.zip
+                      /data/conv-relu-box-limit-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-relu-box-limit/evidence.zip
+                      /data/conv-joint-relu-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-joint-relu/evidence.zip
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/audit_conv_result_release_granularity.py
+                      /scripts/conv_timed_format_service.py
+                      /scripts/conv_joint_mask_residence.py
+                      /scripts/conv_independent_window_optimum.py
+                      /scripts/conv_shared_source_decisions.py
+                      /scripts/conv_shared_spatial_residual.py
+                      /scripts/conv_relu_box_limit.py
+                      /scripts/conv_joint_relu.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/conv_observed_scale_service.py
+                      /scripts/conv_vector_join.py
+                      /scripts/audit_conv_observed_scale_service.py
+                      /scripts/audit_conv_vector_join.py
+                      /scripts/research_log_capsule.py
+                      /data/conv-shared-join-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-vector-join/evidence.zip
+                      /scripts/conv_shared_join.py
+                      /scripts/audit_conv_shared_join.py
+                      /scripts/audit_conv_shared_spatial_residual.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/audit_conv_joint_relu.py
+                      /data/conv-relu-information-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-shared-join/evidence.zip
+                      /scripts/conv_relu_information.py
+                      /scripts/audit_conv_relu_information.py
+                      /data/conv-selective-refinement-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-relu-information/evidence.zip
+                      /scripts/conv_selective_refinement.py
+                      /scripts/audit_conv_selective_refinement.py
+                      /data/conv-preview-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-selective-refinement/evidence.zip
+                      /scripts/conv_preview_service.py
+                      /scripts/audit_conv_preview_service.py
+                      /data/streamed-receiver-admission-20261216/protocol.json
+                      /scripts/streamed_receiver_admission.py
+                      /scripts/audit_streamed_receiver_admission.py
+                      /data/wide-suffix-transfer-20261216/protocol.json
+                      /reports/statistics/2026-12-16-streamed-receiver-admission/evidence.zip
+                      /scripts/wide_suffix_transfer.py
+                      /scripts/audit_wide_suffix_transfer.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compile wide suffix transfer expressions and project timing
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/wide_suffix_transfer.py --output results/wide-suffix-transfer
+            - name: Audit compiled reserves with the independent dependency graph
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_wide_suffix_transfer.py --directory results/wide-suffix-transfer
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/wide-suffix-transfer.yml data/wide-suffix-transfer-20261216/protocol.json scripts/{wide_suffix_transfer,audit_wide_suffix_transfer,research_log_capsule}.py
+                  if [[ -d results/wide-suffix-transfer ]]; then
+                      python scripts/research_log_capsule.py results/wide-suffix-transfer
+                  fi
