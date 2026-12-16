@@ -1,0 +1,294 @@
+conv-weight-contexts	Set up job	﻿2026-12-16T02:29:19.0039138Z Current runner version: '2.338.2'
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0055973Z ##[group]Runner Image Provisioner
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0056680Z Hosted Compute Agent
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0057116Z Version: 20261111.635
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0057739Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0058305Z Build Date: 2026-11-11T01:49:01Z
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0058798Z Worker ID: {b0188897-69e6-4d2a-86b0-b6bb7e9c9754}
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0059298Z Region: us-west-2
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0059696Z Cloud: AWS
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0060077Z ##[endgroup]
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0060990Z ##[group]Operating System
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0061404Z Ubuntu
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0061793Z 24.04.5
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0062172Z LTS
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0062525Z ##[endgroup]
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0062938Z ##[group]Runner Image
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0063520Z Image: ubuntu-24.04
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0063970Z Version: 20261129.29.1
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0064727Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0065967Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0066651Z ##[endgroup]
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0067686Z ##[group]GITHUB_TOKEN Permissions
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0069221Z Contents: read
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0069644Z Metadata: read
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0070027Z ##[endgroup]
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0071624Z Secret source: Actions
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0072286Z Cache mode: write
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0072808Z Prepare workflow directory
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0333489Z Prepare all required actions
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.0383133Z Getting action download info
+conv-weight-contexts	Set up job	2026-12-16T02:29:19.4854044Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+conv-weight-contexts	Set up job	2026-12-16T02:29:20.9385930Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+conv-weight-contexts	Set up job	2026-12-16T02:29:21.1850266Z Complete job name: conv-weight-contexts
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:29:21.2454764Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2455687Z with:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2456132Z   persist-credentials: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2456605Z   fetch-depth: 1
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2457065Z   sparse-checkout-cone-mode: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2458917Z   sparse-checkout: /.github/workflows/conv-weight-contexts.yml
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/conv-weight-contexts-20261216/protocol.json
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/conv_weight_contexts.py
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_conv_weight_contexts.py
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-conv-tile-overlap/evidence.zip
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2460759Z   repository: Vokerlee/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2464232Z   token: ***
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2464659Z   ssh-strict: true
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2465093Z   ssh-user: git
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2465485Z   clean: true
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2465892Z   fetch-tags: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2466310Z   show-progress: true
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2466748Z   lfs: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2467175Z   submodules: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2467669Z   set-safe-directory: true
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2468160Z   allow-unsafe-pr-checkout: false
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2468806Z env:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2469272Z   PYTHONDONTWRITEBYTECODE: 1
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:21.2469719Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.4892473Z Syncing repository: Vokerlee/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.4894192Z ##[group]Getting Git version info
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.4894807Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.4895536Z [command]/usr/bin/git version
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6386066Z git version 2.56.1
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6401271Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6413145Z Temporarily overriding HOME='/home/runner/work/_temp/81914bca-768e-4ae3-a6f7-21089c4f438d' before making global git config changes
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6414419Z Adding repository directory to the temporary git global config as a safe directory
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6418211Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6478353Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6480503Z ##[group]Determining repository object format
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6482186Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6482682Z ##[group]Initializing the repository
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.6485255Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7727055Z hint: Using 'master' as the name for the initial branch. This default branch name
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7727970Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7728474Z hint: to use in all of your new repositories, which will suppress this warning,
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7728841Z hint: call:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7729097Z hint:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7729456Z hint: 	git config --global init.defaultBranch <name>
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7729785Z hint:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7730148Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7730634Z hint: 'development'. The just-created branch can be renamed via this command:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7731113Z hint:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7731374Z hint: 	git branch -m <name>
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7731636Z hint:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7731999Z hint: Disable this message with "git config set advice.defaultBranchName false"
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7741522Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7749701Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7800990Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7801576Z ##[group]Disabling automatic garbage collection
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7804876Z [command]/usr/bin/git config --local gc.auto 0
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7830183Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7831092Z ##[group]Setting up auth
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7831485Z Removing SSH command configuration
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7835823Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:23.7867402Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1294233Z Removing HTTP extra header
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1300082Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1326887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1481562Z Removing includeIf entries pointing to credentials config files
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1482118Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1499885Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1648699Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1675891Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1697158Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1720783Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1749854Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1769302Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1769972Z ##[group]Fetching the repository
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.1776067Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +afb127d9416b184b736116324eaaff55a0511d0b:refs/remotes/origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.6931099Z From https://github.com/Vokerlee/tensor-inference-experiments
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.6932060Z  * [new ref]         afb127d9416b184b736116324eaaff55a0511d0b -> origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.6943988Z [command]/usr/bin/git branch --list --remote origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.6981585Z   origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.6987910Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7006687Z afb127d9416b184b736116324eaaff55a0511d0b
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7009094Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7009591Z ##[group]Determining the checkout info
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7010229Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7011226Z ##[group]Setting up sparse checkout
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7014419Z [command]/usr/bin/git config core.sparseCheckout true
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7036771Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7053980Z .git/info/sparse-checkout
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7059559Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7060117Z ##[group]Checking out the ref
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:24.7063769Z [command]/usr/bin/git checkout --progress --force -B ci/conv-weight-contexts-20261216 refs/remotes/origin/ci/conv-weight-contexts-20261216
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2122729Z Switched to a new branch 'ci/conv-weight-contexts-20261216'
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2129090Z branch 'ci/conv-weight-contexts-20261216' set up to track 'origin/ci/conv-weight-contexts-20261216'.
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2136725Z ##[endgroup]
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2173922Z [command]/usr/bin/git log -1 --format=%H
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2193873Z afb127d9416b184b736116324eaaff55a0511d0b
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2201375Z ##[group]Removing auth
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2201880Z Removing SSH command configuration
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2204914Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.2229079Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4575964Z Removing HTTP extra header
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4580666Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4611854Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4802568Z Removing includeIf entries pointing to credentials config files
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4806422Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4833810Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4835559Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4836151Z includeif.gitdir:/github/workspace/.git.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4836472Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4841010Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4858388Z /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4866085Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4891347Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4908074Z /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4914186Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4939447Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4957281Z /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4964605Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.4986479Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.5003975Z /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.5009220Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.5031103Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.5212937Z Removing credentials config '/home/runner/work/_temp/git-credentials-9ec82f10-5f1a-428c-96b6-a6dd8026b0e9.config'
+conv-weight-contexts	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:25.5219251Z ##[endgroup]
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:29:25.5411065Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5411446Z with:
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5411657Z   python-version: 3.12.16
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5411890Z   check-latest: false
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5413832Z   token: ***
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5414074Z   update-environment: true
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5414355Z   allow-prereleases: false
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5414580Z   freethreaded: false
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5414788Z env:
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5414999Z   PYTHONDONTWRITEBYTECODE: 1
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.5415246Z ##[endgroup]
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.6424584Z ##[group]Installed versions
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.7276562Z Successfully set up CPython (3.12.16)
+conv-weight-contexts	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T02:29:25.7277243Z ##[endgroup]
+conv-weight-contexts	Evaluate weight-context traces	﻿2026-12-16T02:29:25.7401218Z ##[group]Run ulimit -v 524288
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:25.7401563Z [36;1mulimit -v 524288[0m
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:25.7401920Z [36;1mulimit -t 150[0m
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:25.7402380Z [36;1m/usr/bin/time -v timeout 180s python scripts/conv_weight_contexts.py --output results/conv-weight-contexts[0m
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4504991Z shell: /usr/bin/bash -e {0}
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4505299Z env:
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4505773Z   PYTHONDONTWRITEBYTECODE: 1
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4506073Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4506462Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4506887Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4507209Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4507558Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4507888Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:26.4508181Z ##[endgroup]
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4068328Z Evaluated 384 weight-context traces
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4137347Z 	Command being timed: "timeout 180s python scripts/conv_weight_contexts.py --output results/conv-weight-contexts"
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4137961Z 	User time (seconds): 1.19
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4138361Z 	System time (seconds): 0.01
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4138749Z 	Percent of CPU this job got: 40%
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4139119Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.95
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4139513Z 	Average shared text size (kbytes): 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4139824Z 	Average unshared data size (kbytes): 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4140102Z 	Average stack size (kbytes): 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4140365Z 	Average total size (kbytes): 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4140614Z 	Maximum resident set size (kbytes): 20128
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4140894Z 	Average resident set size (kbytes): 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4141167Z 	Major (requiring I/O) page faults: 65
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4141466Z 	Minor (reclaiming a frame) page faults: 3264
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4141892Z 	Voluntary context switches: 176
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4142181Z 	Involuntary context switches: 6
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4142494Z 	Swaps: 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4142708Z 	File system inputs: 20440
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4142980Z 	File system outputs: 304
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4143345Z 	Socket messages sent: 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4143589Z 	Socket messages received: 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4143862Z 	Signals delivered: 0
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4144080Z 	Page size (bytes): 4096
+conv-weight-contexts	Evaluate weight-context traces	2026-12-16T02:29:29.4144304Z 	Exit status: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	﻿2026-12-16T02:29:29.4185576Z ##[group]Run ulimit -v 524288
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4185903Z [36;1mulimit -v 524288[0m
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4186134Z [36;1mulimit -t 150[0m
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4186570Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_conv_weight_contexts.py --directory results/conv-weight-contexts[0m
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4215576Z shell: /usr/bin/bash -e {0}
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4215914Z env:
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4216137Z   PYTHONDONTWRITEBYTECODE: 1
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4216423Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4216829Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4217229Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4217709Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4218054Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4218386Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:29.4218701Z ##[endgroup]
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3403395Z Verified 384 weight-context cases and 3 corruptions
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3468794Z 	Command being timed: "timeout 180s python scripts/audit_conv_weight_contexts.py --directory results/conv-weight-contexts"
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3469637Z 	User time (seconds): 10.91
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3469956Z 	System time (seconds): 0.00
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3470299Z 	Percent of CPU this job got: 99%
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3470688Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.91
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3471086Z 	Average shared text size (kbytes): 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3471707Z 	Average unshared data size (kbytes): 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3472344Z 	Average stack size (kbytes): 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3472933Z 	Average total size (kbytes): 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3473506Z 	Maximum resident set size (kbytes): 23564
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3473916Z 	Average resident set size (kbytes): 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3474270Z 	Major (requiring I/O) page faults: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3474714Z 	Minor (reclaiming a frame) page faults: 3741
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3475090Z 	Voluntary context switches: 3
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3475396Z 	Involuntary context switches: 70
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3475722Z 	Swaps: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3475954Z 	File system inputs: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3476199Z 	File system outputs: 8
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3476439Z 	Socket messages sent: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3476666Z 	Socket messages received: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3476913Z 	Signals delivered: 0
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3477138Z 	Page size (bytes): 4096
+conv-weight-contexts	Audit context identities, cache replacement and service independently	2026-12-16T02:29:40.3477406Z 	Exit status: 0
+conv-weight-contexts	Preserve complete evidence in the job log	﻿2026-12-16T02:29:40.3505423Z ##[group]Run git rev-parse HEAD
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3505701Z [36;1mgit rev-parse HEAD[0m
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3506319Z [36;1msha256sum .github/workflows/conv-weight-contexts.yml data/conv-weight-contexts-20261216/protocol.json scripts/{conv_weight_contexts,audit_conv_weight_contexts,research_log_capsule}.py[0m
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3506984Z [36;1mif [[ -d results/conv-weight-contexts ]]; then[0m
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3507389Z [36;1m    python scripts/research_log_capsule.py results/conv-weight-contexts[0m
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3507710Z [36;1mfi[0m
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3536612Z shell: /usr/bin/bash -e {0}
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3536864Z env:
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3537508Z   PYTHONDONTWRITEBYTECODE: 1
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3537816Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3538182Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3538610Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3538990Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3539419Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3539779Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3540095Z ##[endgroup]
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3596299Z afb127d9416b184b736116324eaaff55a0511d0b
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3626395Z f8fd10ca0d465fcb20b97502edced08d30ac25418d916ab32838f258a972f325  .github/workflows/conv-weight-contexts.yml
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3627234Z b21d7efa1c447f7c2cbf0d15a8d76b10ab816053b0c6f5a3118ce52d4bfc4e95  data/conv-weight-contexts-20261216/protocol.json
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3628022Z c0f8c772991ca487361febd6125fb2935ebb6fa5c6f601df749ad99b4cd39ef9  scripts/conv_weight_contexts.py
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3628803Z 8d90d5c48983826c2ae0d7d61b3e42e4abef3681f39eeb0c74873541a9253f5d  scripts/audit_conv_weight_contexts.py
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3629350Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3901888Z BEGIN_RESEARCH_CAPSULE
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3902405Z {"bytes": 7505, "sha256": "9098d97590b3a2aace4133f0d14b602437d0a4e1780b48647de42b1dc3159c97", "members": 2}
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3917842Z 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
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3950314Z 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
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3973037Z 37Ds05brawFCbh7HxQuQbQ3kuAYFsqWJHHgKRCoOJPPpNoRctFprJgeiAmFGQyNSmOUL5WmnIfLb7dOXBTjWH8gRow2019UAFkZrafKRytn0VvpxJZTK194ILiWHfEEp01H058SpwTicYXmEjxd4pQQJiLAo8132uA0KkOVvlBzW9XxQzepYtBxX2UIhM9gyyTLpZT48VXOCMyYMkLvZoQPfFnA4mRNmUvE4EAiYE7G1JM9va+Oyrrx/2AcJFIejZUtbCk8u3Z2dwQmvpc7frgqrvrKj+ngcTiaFnnw0xwEBc8KaeBqYzdhh2cpKZYGMRVOiaJF5pfh0baRoyRRNpGhBYgusGOxm7IICFYgzbIxdUZAZu6HhFhdwbyQsSWEV00B0CihRDE4t505KMQlKOywcYE4EuQB2JvZi0sJqBShQPItdUuACcTItdk1BaNiGFqrWqkDTFJZZ4J6tZa522MYKQJyeLLgHd7JYSBRyRSxQApq9GMNrO6dnwFh/zEZBUmgoPFlnVPK4jhuEWZnOJTkuXWJQ6ZKEZiOHZSX65mwCMzYKigILiMCINO0uKQoBHI2HdV17Uw0TC0SPAmx+xJ2MjR37cyJ6FGmnygWPIk0jhHHo5lGgAQFzIpoQ6WTNuUcR6/ZXRILccI1SeLI6SedncEJ5BWxilQ9vec0sQW+yRgMQMCcCmaDbT3HZr5olCI7VKMSnayPFijM16pHYAitoeRRXLCiIeRTXrShIeRRgTyM0SWEVA0osrJp0s6AMQzePAg0HmBPRhADa04flSbHYClCQG6JxyZJiWxM0LlxTbGt8BpKmiCO/86NlpOO8cgD1CkCczoqm2RlomoKFD37+uo1ksQdb1xC11NSLlEfB0zkkCx3vlNP5ohbO1aSl6RErXNprb0FVmLxdFJZjl5wtQNHPpkDEQjifnqsu6QpoSl9YnyQqKnAgOhVwsyLmbRq2+/HiUC+R386GZeX7XuLHAqKbVYGHBMyK6FWYfNn2Ia33VRZnQkFwWEYhRAUpb+vShZlMCZ33q7WVzc7HI3F6vmjrVdsABcwLwYVIWynMUrdQ6YaXEBqrjckoBamr48V6IzJaoNgCL2g5FtctL4iZFlevL0j5FnA3IjSBEcsnfJYYVglX2ftmNA7djAs8IGBWHMon8sk7LGuJn703NhDjkgXG1qZhXLjC2NQoDDyFwQ00KYa7zjWRmEicToyWMRh4CoNb4YFyYW7DDrBvwQuBERiluu10psg8SGkr0l77x/UusTNjFgw1KWiZKwwFjNMNy0sOa1NTLgoDMEq123hohI9+moMXJIYWwB3/sB64NSMHAUAQTYy0O+1CxzrB0/Ldftw4FFQAco8xu6C+aULRzcbAwwJmxqGmIj9aLCwrP0/hQ8EgN/qiEKdCFEwbRZ7DDM1d3lI6TB3bDhQnU6OpH1ELFoWcIZgGiurDsl8oRqIBx2pjL+A4dY3MWG/mRQMW22AGLTPj2qUGMTtj1xq0DA0DTV7HExux1iLv9Fk1GUxCG4lulgYeFDAzDtUW+R5qYdm6+QHVWDTIjbm4cLGxrSEXl682NjXiAk1tSK3yRRlc+vQOLnkoTqZG03wLPLXBrFL5FB6WHQdzePjfv//lP3/5f1BLAQIUAxQAAAAIAAAAi12vUsvdagAAAIUAAAAKAAAAAAAAAAAAAACkgQAAAABhdWRpdC5qc29uUEsBAhQDFAAAAAgAAACLXXysN5wHHAAAqVQCAA8AAAAAAAAAAAAAAKSBkgAAAHByb2plY3Rpb24uanNvblBLBQYAAAAAAgACAHUAAADGHAAAAAA=
+conv-weight-contexts	Preserve complete evidence in the job log	2026-12-16T02:29:40.3979991Z END_RESEARCH_CAPSULE
+conv-weight-contexts	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T02:29:40.4053807Z Post job cleanup.
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T02:29:40.5086825Z Post job cleanup.
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5766183Z [command]/usr/bin/git version
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5793598Z git version 2.56.1
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5820712Z Temporarily overriding HOME='/home/runner/work/_temp/2cd11d6a-81bb-4915-96fd-f1d1640c537c' before making global git config changes
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5821620Z Adding repository directory to the temporary git global config as a safe directory
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5825186Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5853174Z Removing SSH command configuration
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5878105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.5887109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6095010Z Removing HTTP extra header
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6099108Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6127434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6332276Z Removing includeIf entries pointing to credentials config files
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6336651Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conv-weight-contexts	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T02:29:40.6358215Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conv-weight-contexts	Complete job	﻿2026-12-16T02:29:40.6670415Z Cleaning up orphan processes

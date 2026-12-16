@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "afb127d9416b184b736116324eaaff55a0511d0b",
+  "source_tag": "snapshot/conv-weight-contexts-20261216",
+  "run": 49701935340,
+  "job": 153101148857,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-weight-contexts.yml",
+      "bytes": 2285,
+      "sha256": "f8fd10ca0d465fcb20b97502edced08d30ac25418d916ab32838f258a972f325"
+    },
+    {
+      "path": "data/conv-weight-contexts-20261216/protocol.json",
+      "bytes": 1218,
+      "sha256": "b21d7efa1c447f7c2cbf0d15a8d76b10ab816053b0c6f5a3118ce52d4bfc4e95"
+    },
+    {
+      "path": "scripts/conv_weight_contexts.py",
+      "bytes": 6536,
+      "sha256": "c0f8c772991ca487361febd6125fb2935ebb6fa5c6f601df749ad99b4cd39ef9"
+    },
+    {
+      "path": "scripts/audit_conv_weight_contexts.py",
+      "bytes": 7609,
+      "sha256": "8d90d5c48983826c2ae0d7d61b3e42e4abef3681f39eeb0c74873541a9253f5d"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-tile-overlap/evidence.zip",
+      "bytes": 4104,
+      "sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 7505,
+      "sha256": "9098d97590b3a2aace4133f0d14b602437d0a4e1780b48647de42b1dc3159c97"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 56180,
+      "sha256": "972bb46ea0afaf5f37962cc79d62d9866eb1e876e4d65aa0c4afbe0e306506ef"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "projection.json"
+  ],
+  "audit": {
+    "cases": 384,
+    "detected_corruptions": [
+      "fills",
+      "result_bytes",
+      "upper_tokens"
+    ],
+    "all_rows_verified": true
+  }
+}
