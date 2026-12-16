@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "f7559b9c0b8a36fd22af92d178e13dd4d634626c",
+  "source_tag": "snapshot/conv-tile-overlap-20261216",
+  "run": 49700979453,
+  "job": 153097974229,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-tile-overlap.yml",
+      "bytes": 2242,
+      "sha256": "0505c14186cb56dfc243188af189fe9af72e5d57f67f0e1032dc7d86d5c99393"
+    },
+    {
+      "path": "data/conv-tile-overlap-20261216/protocol.json",
+      "bytes": 1018,
+      "sha256": "de6589d90cde12cdb4129a4413a933db556a6a48d90537a29c957ba22800f6ea"
+    },
+    {
+      "path": "scripts/conv_tile_overlap.py",
+      "bytes": 5966,
+      "sha256": "8162038dbff78eeb427a60a920ac91ceec75e08b8d2375a615378e6de0c91ac6"
+    },
+    {
+      "path": "scripts/audit_conv_tile_overlap.py",
+      "bytes": 7103,
+      "sha256": "7bf81cb22a632f2edc04974d6be5d96837b078b9fbebe813597a1d1686836c05"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-11-30-decoder-geometry/ltx-decoder-meta-20261130-clean.json.gz",
+      "bytes": 2365,
+      "sha256": "d9a160d9fd83f0b94ba1b8a1e7bebb641be557895789ff211386760559ec6643"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 4104,
+      "sha256": "0a207935c6ffd378ae56ce3d00a1367399177139a89d56b595d0a2006a9dddb6"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 49985,
+      "sha256": "84f8b047e03c4e863c83ce9e6cca71c87eaec2210560604bf0fc0846c121f36c"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "projection.json"
+  ],
+  "audit": {
+    "cases": 32,
+    "replayed_epochs": 28352,
+    "corruptions_rejected": 3
+  }
+}
