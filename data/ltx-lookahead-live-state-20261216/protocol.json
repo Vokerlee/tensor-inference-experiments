@@ -1,0 +1,12 @@
+{
+    "rows_sha256": "39da750ebaba5968a74147b35b2d9e5d30825f9eee0251e988530ba3199ac9e1",
+    "tolerance_denominators": [16, 32, 64],
+    "modes": ["direct", "spatial", "mix"],
+    "stripe_sites": [4, 8, 16],
+    "calls": [8, 12, 16, 24, 32],
+    "cohorts": [4, 8],
+    "raw_scalar_bytes": [2, 4],
+    "vector_work_tokens": [0, 16],
+    "moment_state_bytes": 24,
+    "weight_format": "int4_payload"
+}
