@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "3f087026e548e3bf2d50cca4b29282ee737a7c3c",
+  "source_tag": "snapshot/attention-common-path-guard-v2-20261216",
+  "run": 49844248511,
+  "job": 153585774613,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/attention-common-path-guard.yml",
+      "bytes": 4736,
+      "sha256": "a07181358fc095771c532fc7079b0203945455074d36acf6c22ab5fcdf967d5b"
+    },
+    {
+      "path": "data/attention-packet-selection-20261216/protocol.json",
+      "bytes": 251,
+      "sha256": "8c7b2a84fb55d66ac2ab8bf2c5ed8da799ae79a660a77e5b8677f837253f2508"
+    },
+    {
+      "path": "scripts/attention_packet_operands.py",
+      "bytes": 3856,
+      "sha256": "f9d4e7965fc11dcd869042824f2cb6729d12d56448395dd7d3bd589d887d10da"
+    },
+    {
+      "path": "scripts/attention_native_coalescing.py",
+      "bytes": 6704,
+      "sha256": "883610c2c8682a386068c5ac82640db43ab48bd8c86e666e6c363190c191f827"
+    },
+    {
+      "path": "scripts/audit_attention_native_coalescing.py",
+      "bytes": 7840,
+      "sha256": "665e36ca94c06ef2ea101ac4478da31459f03d69b3df7a37421cfe043fa12833"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-attention-selective-precision/evidence.zip",
+      "bytes": 6007,
+      "sha256": "363e8ac049fcb4be6d756d6374c47ec604aed2548017e895bede40dc274f51d1"
+    },
+    {
+      "path": "scripts/attention_selective_precision.py",
+      "bytes": 6097,
+      "sha256": "711c57d8b5b9a32cc87580f56552ec228646e060c94cce0398590af458f31920"
+    },
+    {
+      "path": "scripts/audit_attention_selective_precision.py",
+      "bytes": 8807,
+      "sha256": "d999b6c130affd529c86e737dbfe98b9e3768aa13f33b1e91f22fa27d3a516d5"
+    },
+    {
+      "path": "scripts/attention_pivot_rounding.py",
+      "bytes": 7415,
+      "sha256": "281907112d0acd096c317c1e1b30f884064b7ff808524cf53ceaf87156421d00"
+    },
+    {
+      "path": "data/attention-value-certificate-20261216/protocol.json",
+      "bytes": 345,
+      "sha256": "adcee296152fa2298876d9762db29a78458144e97db643b8354f180066bc65ef"
+    },
+    {
+      "path": "scripts/attention_value_certificate.py",
+      "bytes": 6055,
+      "sha256": "1a445d356cc1df4de79f40c78aa86dbfcc0aede9fe5d29b18786b742c2f0a141"
+    },
+    {
+      "path": "scripts/audit_attention_value_certificate.py",
+      "bytes": 7526,
+      "sha256": "34f4547ea0d53aa69a9690d4c629b531ab376e36adfcf0036a3bf91728601018"
+    },
+    {
+      "path": "scripts/attention_packet_selection.py",
+      "bytes": 5239,
+      "sha256": "38e9f9a3207ee64c317d2cf87211ec1577b3364aa8ad673554047378dc2b6dd1"
+    },
+    {
+      "path": "scripts/audit_attention_packet_selection.py",
+      "bytes": 10569,
+      "sha256": "335f5e8f179d1603a18002452e6e4da79cd38adbd963c31a78e644d97e020c5b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "bytes": 6049067,
+      "sha256": "e55c013f15b336448ffaa4845fd16fa52afacca2f308e0c44b0bba7ec6acd587"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "bytes": 19888411,
+      "sha256": "61edd83db711d3624b1fe83e78bd9f1c0a526886aa85f9501cc5d957f0567cd6"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/audit_conv_packet_coalescing.py",
+      "bytes": 12340,
+      "sha256": "959c846aecab46d605d41637fbee4fb9149ce944be75c3edd792414897d1201f"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_packet_coalescing.py",
+      "bytes": 9241,
+      "sha256": "c9903330099a1d53f818704240407b717210000e5c7773a207d82cc5b889c0bb"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "data/attention-joint-packets-20261216/protocol.json",
+      "bytes": 146,
+      "sha256": "288f269bf70b30ba1686757cf202822aafb55f41f2143caff882219c34aba0d2"
+    },
+    {
+      "path": "data/attention-shared-staging-20261216/protocol.json",
+      "bytes": 164,
+      "sha256": "a9c0d9a6fcf465a0a0a9c6faddd647cba733b4792b24df0eeb084e5f8b8944a6"
+    },
+    {
+      "path": "scripts/attention_joint_packets.py",
+      "bytes": 11083,
+      "sha256": "81093518fd9c7bd2efc1e1ebc5fd75808f1d448b4d890742d8433e47a87cd114"
+    },
+    {
+      "path": "scripts/audit_attention_joint_packets.py",
+      "bytes": 15188,
+      "sha256": "29b47e9a88bb9625ccbe2304acf2ec386ca7545dd655c67a8d066f37100e6a84"
+    },
+    {
+      "path": "scripts/attention_shared_staging.py",
+      "bytes": 6859,
+      "sha256": "0df579192711858b1f7fbd30efec5e44fe09095663743df7437a1631c83a134d"
+    },
+    {
+      "path": "scripts/audit_attention_shared_staging.py",
+      "bytes": 12085,
+      "sha256": "190dbcc6b4342d8ec25c607560638374cf9c736230c7f9f403690466f69af853"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-attention-shared-staging/evidence.zip",
+      "bytes": 8388,
+      "sha256": "9de609beaa2fb9d22db8ad60a93fe78ebe32bc7d7918b132d8f39a47ed805dc8"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-attention-packet-selection/evidence.zip",
+      "bytes": 9333,
+      "sha256": "a21be4ffb53c52cc02aab3a953acc0f282190820090c759590fecdbbc0f3fe27"
+    },
+    {
+      "path": "data/attention-common-path-guard-20261216/protocol.json",
+      "bytes": 99,
+      "sha256": "0c961971e3b6dae0b9d6f4f151c58ff080a141bfd51d3456409dc55923659773"
+    },
+    {
+      "path": "scripts/attention_common_path_guard.py",
+      "bytes": 9776,
+      "sha256": "f6ffc92b72080a8605eb13517601db8e585a93a64fffe31b263ffe455e7e0c35"
+    },
+    {
+      "path": "scripts/audit_attention_common_path_guard.py",
+      "bytes": 11771,
+      "sha256": "a7c4e8a19005c722bd5a8f2aaaa26bb20933289afdf7981aa3cdbcc56a2bcf41"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-attention-joint-packets/evidence.zip",
+      "bytes": 4292,
+      "sha256": "9690d0f176f86f6c549668f998b58578d3aa100cb6f46ecebd06c9a8cbdffa48"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 24270,
+      "sha256": "82076c3b6fcab94086a19160c9fbbea5d282d857159a586781312ac9c81d7b20"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 32100,
+      "sha256": "abd243bad22c7fb713a4fc9eb1e4e37795e5329897723faf91e82f66ff5ec85d",
+      "payload_sha256": "f22977145bd12daf2102d67d3b2d2a142862818252141d63bdbbe678f03029c7",
+      "payload_bytes": 62507
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
