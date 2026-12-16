@@ -55,10 +55,10 @@ def accepted(tiles, epsilons, k):
     return admission
 
 
-def schedule(mask, setting, spec, observed=None):
+def schedule(mask, setting, spec, observed=None, early=0):
     timing = spec["replay"]
     ticks = timing["token_ticks"]
-    program = compile_stream(mask, setting, timing["tile_count"], spec, observed)
+    program = compile_stream(mask, setting, timing["tile_count"], spec, observed, early)
     events, time, edges = periodic_edges(program, 1, ticks)
     relaxed, route, potentials, _ = cycle_certificate(edges, len(events))
     link = sum(elapsed for event, elapsed in zip(events, time, strict=True) if event.kind in ("F", "R"))
