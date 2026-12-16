@@ -1,0 +1,67 @@
+name: Convolution credit deletion verification
+run-name: Convolution credit deletion at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-credit-deletion-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-credit-deletion:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-credit-deletion.yml
+                      /data/conv-credit-cycle-bound-20261216/protocol.json
+                      /data/conv-arbitrated-link-20261216/protocol.json
+                      /data/conv-supported-release-service-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_link_event_program.py
+                      /scripts/conv_credit_cycle_bound.py
+                      /data/conv-lend-period-witness-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-lend-period-witness/evidence.zip
+                      /scripts/conv_lend_period_witness.py
+                      /scripts/audit_conv_lend_period_witness.py
+                      /scripts/conv_lend_link_slots.py
+                      /scripts/conv_credit_deletion.py
+                      /scripts/audit_conv_credit_deletion.py
+                      /reports/statistics/2026-12-16-conv-credit-cycle-bound/evidence.zip
+                      /scripts/conv_supported_release_service.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Find minimal credit deletions that remove every critical cycle
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_credit_deletion.py --output results/conv-credit-deletion
+            - name: Audit all deletion subsets and exact certificate bounds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_credit_deletion.py --directory results/conv-credit-deletion
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-credit-deletion.yml data/conv-credit-cycle-bound-20261216/protocol.json scripts/{conv_link_event_program,conv_credit_cycle_bound,conv_credit_deletion,audit_conv_credit_deletion,research_log_capsule}.py
+                  if [[ -d results/conv-credit-deletion ]]; then
+                      python scripts/research_log_capsule.py results/conv-credit-deletion
+                  fi
