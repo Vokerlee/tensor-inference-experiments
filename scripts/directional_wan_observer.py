@@ -163,7 +163,65 @@ def receiver(rows, margins, selected, group, unit):
     return result
 
 
-def timed_menu(spec, previous, bases, method, rank, units, receiver_rate):
+def temporal_difference_weights(kernels, group):
+    """Combine the two exact temporal coefficient views by source identity."""
+    panel = len(kernels[0])
+    rows = []
+    for frame, tap in product(range(4), range(TAPS)):
+        minus = kernels[frame * TAPS + tap] if frame < 3 else None
+        plus = kernels[(frame - 1) * TAPS + tap] if frame > 0 else None
+        multiple = []
+        for output in range(panel):
+            first = minus[output] if minus is not None else (0,) * LANES
+            second = plus[output] if plus is not None else (0,) * LANES
+            delta = [p - m for m, p in zip(first, second, strict=True)]
+            groups = []
+            for begin in range(0, LANES, group):
+                w = delta[begin:begin + group]
+                groups.append((min(w), max(w), sum(x * x for x in w), hadamard(w)))
+            multiple.append(groups)
+        rows.append(multiple)
+    return rows
+
+
+def temporal_difference(source, descriptors, bases, rank, group):
+    interval = [Interval() for _ in descriptors[0]]
+    for i, key in enumerate(product(range(4), range(TAPS))):
+        x, _ = source[key]
+        for j, weights in enumerate(descriptors[i]):
+            interval[j] += sum((projected(group, x[g], w, bases["shared"][g][:rank + 1])
+                                for g, w in enumerate(weights)), Interval())
+    return interval
+
+
+def difference_metrics(left, right, linked, refs, measured, floor):
+    """Apply ReLU while retaining the correlated linear reference difference."""
+    source = []
+    error = []
+    for j, ((a, da), (b, db), link) in enumerate(zip(left, right, linked, strict=True)):
+        y = measured[0][j]
+        a = Interval(max(a.lo, y - da.hi), min(a.hi, y - da.lo))
+        direct = b + a.signed(-1)
+        relative = Interval(max(direct.lo, link.lo), min(direct.hi, link.hi))
+        ref = nonlinear(a, relative, 0)[1]
+        reachable = a + relative
+        tight_b = Interval(max(b.lo, reachable.lo), min(b.hi, reachable.hi))
+        ea = nonlinear(a, da, 0)[1]
+        eb = nonlinear(tight_b, db, 0)[1]
+        actual_ref = max(0, refs[1][j]) - max(0, refs[0][j])
+        actual_output = max(0, measured[1][j]) - max(0, measured[0][j])
+        source.append(ref)
+        error.append(ea + eb.signed(-1))
+        assert ref.contains(actual_ref) and error[-1].contains(actual_output - actual_ref)
+    reference = tuple(max(0, b) - max(0, a) for a, b in zip(*refs, strict=True))
+    output = tuple(max(0, b) - max(0, a) for a, b in zip(*measured, strict=True))
+    return dict(bound=max(x.magnitude() for x in error), anchor=max(floor, max(x.lower_magnitude() for x in source)),
+                truth=max(abs(a - b) for a, b in zip(reference, output, strict=True)),
+                amplitude=max(floor, max(map(abs, reference))))
+
+
+
+def timed_menu(spec, previous, bases, method, rank, units, receiver_rate, linked=False):
     order = view_order()
     baseline = issue_immediately(list(range(1, len(order) + 1)), [2] * len(order))
     anchor = baseline[len(order) // 2 - 1] + 2 + 8 + 4
@@ -181,7 +239,8 @@ def timed_menu(spec, previous, bases, method, rank, units, receiver_rate):
     last = {}
     clock = 0
     update = ceil_ratio(previous["outputs"] * width * (rank + 1), receiver_rate)
-    for key in sorted(order, key=lambda x: (moment[x], x)):
+    required = [*order, *first] if linked else order
+    for key in sorted(required, key=lambda x: (moment[x], x)):
         clock = max(clock, moment[key]) + update
         last[key] = clock
     observer = clock + len(previous["prefix_masks"])
@@ -198,7 +257,7 @@ def timed_menu(spec, previous, bases, method, rank, units, receiver_rate):
     return dict(gate=gate, observer=observer, anchor=anchor, update_ticks=update, choices=alternatives,
                 direction_updates=price["total"], direction_additions=price["reference_and_error_additions"],
                 peak_directions=price["peak"], max_directions_per_group=price["max_directions_per_group"],
-                receiver_direction_products=rank * len(order) * previous["outputs"] * width)
+                receiver_direction_products=rank * len(required) * previous["outputs"] * width)
 
 
 def component_oracle(left, right, refs, measured, floor):
@@ -210,7 +269,7 @@ def component_oracle(left, right, refs, measured, floor):
     return metrics(*fixed, refs, measured, floor)
 
 
-def analyze(frames, kernels, panels, bases, unit, spec, menus, fixed_masks, floor_power):
+def analyze(frames, kernels, panels, bases, linked_weights, unit, spec, menus, fixed_masks, floor_power):
     source = source_info(frames, spec["group"])
     descriptor = {}
     # Reuse the identical baseline dyadic metadata and finite arithmetic.
@@ -235,13 +294,19 @@ def analyze(frames, kernels, panels, bases, unit, spec, menus, fixed_masks, floo
             continue
         margins = expand_intervals(spec["group"], source, panels, bases, method, rank)
         left = receiver(raw[0], margins[:half], (), spec["group"], unit)
+        linked = temporal_difference(source, linked_weights, bases, rank, spec["group"]) if method == "shared" else None
         results = {}
         for mask in sorted(candidates):
             right = receiver(raw[1], margins[half:], tuple(i - half for i in mask), spec["group"], unit)
             ref, measured = finite[mask]
             data = metrics(left, right, ref, measured, floor)
             exact_error = component_oracle(left, right, ref, measured, floor)
-            results[",".join(map(str, mask))] = dict(metrics=data, known_component=exact_error)
+            result = dict(metrics=data, known_component=exact_error)
+            if linked is not None:
+                result["linked"] = difference_metrics(left, right, linked, ref, measured, floor)
+                assert result["linked"]["truth"] == data["difference"]["truth"]
+                assert result["linked"]["amplitude"] == data["difference"]["amplitude"]
+            results[",".join(map(str, mask))] = result
         quality[f"{method}/{rank}"] = results
     return quality
 
@@ -276,7 +341,8 @@ def replay(spec):
             weights = verified[f'{previous["weights"]}/layer{layer:03d}-weights.npz']
             kernels, unit = wan_weights(weights, previous["outputs"])
             bases, panels = prepare(kernels, spec["group"])
-            prepared[layer] = kernels, unit, bases, panels
+            linked_weights = temporal_difference_weights(kernels, spec["group"])
+            prepared[layer] = kernels, unit, bases, panels, linked_weights
             menus = {}
             for method, rank, units, rate in product(spec["static_layouts"], spec["ranks"],
                                                      spec["directions_per_tick"], spec["receiver_terms_per_tick"]):
@@ -284,12 +350,14 @@ def replay(spec):
                     continue
                 key = f"{method}/{rank}/{units}/{rate}"
                 menus[key] = timed_menu(spec, previous, bases, method, rank, units, rate)
+                if method == "shared":
+                    menus[key + "/linked"] = timed_menu(spec, previous, bases, method, rank, units, rate, linked=True)
             calendars[layer] = menus
-        kernels, unit, bases, panels = prepared[layer]
+        kernels, unit, bases, panels, linked_weights = prepared[layer]
         for pair, pos, frames in wan_sources(verified[f'{previous["capture"]}/samples/call-{call:04d}.npz'], previous["positions"]):
             original = samples[call, pair, pos]["prefix_choices"][spec["case_grid"]]
             fixed_masks = [tuple(row["selected"]) for row in original]
-            data = analyze(frames, kernels, panels, bases, unit, spec, calendars[layer], fixed_masks,
+            data = analyze(frames, kernels, panels, bases, linked_weights, unit, spec, calendars[layer], fixed_masks,
                            previous["amplitude_floor_power"])
             for row in original:
                 key = ",".join(map(str, row["selected"]))
