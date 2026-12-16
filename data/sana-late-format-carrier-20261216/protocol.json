@@ -1,0 +1,13 @@
+{
+    "schema": 1,
+    "parent_archive": "reports/statistics/2026-12-16-sana-preparation-cut/evidence.zip",
+    "parent_sha256": "d89037e438d94a8c800eadfb2c62b51f2b772991fd837cc9f72c3752c1e34be1",
+    "scope": "Fixed-header late choice between exact E2M1 and dyadic coarser formats plus approximate same-scale symmetric INT4. Use all normalized finite BF16 values in [-6,6] with arithmetic zero collapsed. Reuse 48 SANA fragments at the previous E2M1 shared-source header. Single-channel responses, no deployed encoder policy, whole-layer inference, target energy or measured hardware throughput.",
+    "menus": {"e2m1": [0,"1/2",1,"3/2",2,3,4,6], "int4": [0,1,2,3,4,5,6,7], "e2m1_exponents": [0,1,2,3,4,5], "int4_exact_exponents": [1,2,3,4], "int4_late_exponent": 0},
+    "predictions": {"exact_e2m1_signatures": 29, "exact_e2m1_and_coarser_int4_signatures": 29, "all_exact_signatures": 33, "extra_adjacent_pairs": [[-6,-5],[-5,-4],[4,5],[5,6]]},
+    "tolerances": ["1/2","1/4","1/8","1/16","1/32"],
+    "single_site": "For each of 16 source positions use its captured E2M1 shared-source scale. Require all modes except same-scale INT4 to reproduce codes exactly. Permit a native same-scale INT4 representative with componentwise output error within beta times the source tile and prepared kernel L2 norms, with the spatial weight step applied. Compare linear versus ReLU with other contributions held at the captured preactivation minus the true contribution of the chosen source. Keep zero-norm cases and count separately. Independently validate the exact menu by enumerating every BF16 word in scope, then verify the four split pairs with monotone receiver endpoint checks over all legal INT4 actions.",
+    "simultaneous_sites": "If a site uses five bits, merge one split pair and choose a native adjacent representative. On the late linear response the error is zero or one directed scale step times the corresponding spatial coefficient column. Each site's source signature can vary independently under fixed headers. For all 16 sites compare all-lower, greedy orientation and exhaustive sign optimum. For every tolerance compare fixed prefixes ordered by maximum weighted coefficient, using greedy signs and a sorted per-output-mass upper bound on the number of possible five-bit sites. Physical bit packing and dynamic header coupling are out of scope.",
+    "audit_population": "Check all finite scalar query signatures, all 768 site records and all fixed-prefix results. Independently repeat the full sign optimization for the first patch and first filter across all six operators.",
+    "controls": ["falsify an exact scalar signature", "falsify a ReLU merge threshold", "change one block sign bound", "remove a site record"]
+}
