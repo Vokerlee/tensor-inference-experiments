@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "ad860c3ec560c519b862e1767e65ec07fb3cc822",
+  "source_tag": "snapshot/conv-monotone-pair-v2-20261216",
+  "run": 49846512325,
+  "job": 153593887095,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-monotone-pair.yml",
+      "bytes": 4798,
+      "sha256": "d5b4d18ab09800c2ac5148ba0977fcd217197e122cba8fbe39e530a9f9a17c85"
+    },
+    {
+      "path": "data/conv-receiver-energy-20261216/protocol.json",
+      "bytes": 680,
+      "sha256": "53bab9537a2329a0b3e9f033806edd198dff9df219a4b75f6595994f8a7823bd"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip",
+      "bytes": 3080158,
+      "sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/audit_conv_budgeted_issues.py",
+      "bytes": 11727,
+      "sha256": "dfd951c41110a49cd0f36a875c55574b45fd8ff4d2320570ae9e489c6bf8e2e7"
+    },
+    {
+      "path": "scripts/conv_receiver_energy.py",
+      "bytes": 9898,
+      "sha256": "eadea7375ea7d773a427cc7725223de5354fada3c222765cb5152da3613694a5"
+    },
+    {
+      "path": "scripts/audit_conv_receiver_energy.py",
+      "bytes": 11598,
+      "sha256": "e2265463601b31f07544b985b27f2c5c279594d12c98bcefe0cc7767d48289b6"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/audit_conv_lattice_promotion.py",
+      "bytes": 9206,
+      "sha256": "3532540cfd319c9b9d4199f83379dbc6529093b4cc3f1e746cd51d0e6ce1ed35"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/audit_bf16_common_lattice.py",
+      "bytes": 8293,
+      "sha256": "827f4e9954707d86eb89329f3b34262b1017f6c22bb29ae477011bfd95425a7f"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    },
+    {
+      "path": "data/conv-monotone-pair-20261216/protocol.json",
+      "bytes": 396,
+      "sha256": "229d6f43d2e5b013f3bec4127ee63a263c1eb37fd132739b47bd1d0e26b22e25"
+    },
+    {
+      "path": "scripts/conv_monotone_pair.py",
+      "bytes": 9054,
+      "sha256": "93cda083c1cb1100a663d215d193d4cae7e91fe9a1491edc19de229f530dba52"
+    },
+    {
+      "path": "scripts/audit_conv_monotone_pair.py",
+      "bytes": 12861,
+      "sha256": "42bf42f768921f95b2928f672be7f66cb028ccb4644f5b039790dd2812efd0ae"
+    },
+    {
+      "path": ".github/workflows/conv-receiver-schedule.yml",
+      "bytes": 3183,
+      "sha256": "9f28761b224e692f15b9a90e9e3d933d51d8c3de6b0c2f53d464701577db9904"
+    },
+    {
+      "path": "data/conv-receiver-schedule-20261216/protocol.json",
+      "bytes": 1095,
+      "sha256": "67cba5120df9731a8f8771d503d9ed016202f7bde6fbeb46c292f9384e9f30b4"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-receiver-energy/evidence.zip",
+      "bytes": 3742947,
+      "sha256": "cc9804922ed5554fa0f555ce548b2a9339c0e266261c1b78a7d1fb6ef06cd35a"
+    },
+    {
+      "path": "data/conv-arbitrated-link-20261216/protocol.json",
+      "bytes": 329,
+      "sha256": "65de57b9aad3172e8a4c5d11431df696e13c707083c0656ff4b8c8753066d5e9"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "scripts/conv_link_event_program.py",
+      "bytes": 8965,
+      "sha256": "59e472a102683472f663689b959e8345be04834dc94e1dab74db46ef68e7a08d"
+    },
+    {
+      "path": "scripts/conv_credit_cycle_bound.py",
+      "bytes": 10549,
+      "sha256": "6a4c36ecf1878bfb0fc1c9042ae4fd8d9ec37edcfad1e84ebc93a36b5f072d73"
+    },
+    {
+      "path": "scripts/conv_lend_period_witness.py",
+      "bytes": 5411,
+      "sha256": "10bb683b5dd871c2397b81ffefa409a9b52bd6a6e1185d3df8758d242cc1ba10"
+    },
+    {
+      "path": "scripts/audit_conv_lend_period_witness.py",
+      "bytes": 4747,
+      "sha256": "d43e841515545efc6d95ea9e7dab1c757927f23ffaa470d47ddda527d9404282"
+    },
+    {
+      "path": "scripts/conv_lend_link_slots.py",
+      "bytes": 5237,
+      "sha256": "d0667b0bdb94a1e7a2da553fdf5e96020da7ae08423552ddea499c6c3ca6b895"
+    },
+    {
+      "path": "scripts/audit_conv_receiver_schedule.py",
+      "bytes": 9334,
+      "sha256": "0586d416a6003b9551a4b65fb037527c45a311845cbf9bb47872b04976dd9331"
+    },
+    {
+      "path": "scripts/conv_receiver_schedule.py",
+      "bytes": 6940,
+      "sha256": "a424201cf5595ef215a91060a572a0c68a37130cd434b17aa7f398a3d4bae51b"
+    },
+    {
+      "path": "scripts/audit_conv_lend_link_slots.py",
+      "bytes": 5551,
+      "sha256": "603237f5d450328b8b837e1c1f8ffc7bfb921cf2c1ee1393586af97209aec051"
+    },
+    {
+      "path": "scripts/conv_supported_release_service.py",
+      "bytes": 9705,
+      "sha256": "57646c2fce4b6859003872778e4e1d18e7e9e1d745f731b5070d48f669a1883e"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_periodic_cohort_service.py",
+      "bytes": 4718,
+      "sha256": "619a77813f3ec8523ae7c7d6a01522fe19f464782edf35218742d07c1aa2d6b0"
+    },
+    {
+      "path": "scripts/conv_result_release_granularity.py",
+      "bytes": 5928,
+      "sha256": "a95699ad4f7310c8363f44bd28e29aedaf4d415f6558f5ea0fc458ca5d583590"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 980253,
+      "sha256": "5039006506f57ade8479ca9fbbea7f690119dce39f3d27cf101e94bd7fe09f6c"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 1000483,
+      "sha256": "405efd39ac400abe75dddbed5eefa54231eba69c7604ae07d70f5397dc64470d",
+      "payload_sha256": "04d7b95696425c7a4c49a3205e52dd67bf2ad520c3d0c9b7be0bc90d940c9afc",
+      "payload_bytes": 1345486
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
