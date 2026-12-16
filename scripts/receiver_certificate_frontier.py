@@ -1,0 +1,330 @@
+"""Price pre-issue signed error certificates at a common convolution/readout cut."""
+
+import argparse
+from dataclasses import dataclass
+import gzip
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from banked_compact_observer import while_live
+from conv_budgeted_issues import AT, UNIT, blocks, weights
+from conv_finite_format import PRODUCT_UNIT, rn
+from ordered_buffer_flow import Window, raw_lifetimes
+from service_duration_frontier import earliest_publication, exact_finish, issue_immediately, output_ready, witness_inputs
+from spatial_readout_frontier import NIBBLES, WIDE, prepared, selected_formats
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL = ROOT / "data/receiver-certificate-frontier-20261217/protocol.json"
+UNIT_VALUE = 1 << -PRODUCT_UNIT
+
+
+@dataclass(frozen=True)
+class Interval:
+    lo: int = 0
+    hi: int = 0
+
+    def __add__(self, other):
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    def signed(self, sign):
+        return self if sign > 0 else Interval(-self.hi, -self.lo)
+
+    def inflated(self, radius):
+        return Interval(self.lo - radius, self.hi + radius)
+
+    def magnitude(self):
+        return max(abs(self.lo), abs(self.hi))
+
+    def lower_magnitude(self):
+        return max(0, self.lo, -self.hi)
+
+    def contains(self, value):
+        return self.lo <= value <= self.hi
+
+
+def envelope(values, low, high):
+    total, absolute = values
+    center = (low + high) * total
+    radius = (high - low) * absolute
+    return Interval((center - radius) // 2, -(-(center + radius) // 2))
+
+
+def moments(values):
+    return sum(values), sum(map(abs, values))
+
+
+def round_radius(magnitude):
+    # A finite FP32 result lies within half a bin of its argument on this lattice.
+    return 1 << max(0, magnitude.bit_length() - 25)
+
+
+def sum_radius(magnitudes):
+    absolute, allowance = 0, 0
+    for term in magnitudes:
+        absolute += term
+        allowance += round_radius(absolute + allowance)
+    return allowance
+
+
+def scatter(destination, terms, gain):
+    for bound, coefficient in zip(terms, gain, strict=True):
+        if coefficient:
+            destination = destination + bound.signed(coefficient)
+    return destination
+
+
+def receive_winograd(source, error, highs):
+    """Bound the rounded Winograd accumulation, then its two inverse axes."""
+    final = []
+    internal = [sum_radius(terms) for terms in highs]
+    computed = [sum(terms) + r for terms, r in zip(highs, internal, strict=True)]
+    for ay, ax in product(AT, repeat=2):
+        gain = [a * b for a, b in product(ay, ax)]
+        stage = [sum(computed[i * 4 + j] for i in range(4) if ay[i]) for j in range(4) if ax[j]]
+        radius = sum(r for r, m in zip(internal, gain, strict=True) if m)
+        mid = sum(round_radius(x) for x in stage)
+        radius += mid + round_radius(sum(stage) + mid)
+        final.append((scatter(Interval(), source, gain), scatter(Interval(), error, gain).inflated(radius)))
+    return final
+
+
+def receive_im2col(source, error, highs):
+    group = len(source) // 4
+    return [(sum(source[i:i + group], Interval()),
+             sum(error[i:i + group], Interval()).inflated(
+                 sum_radius(term for packet in highs[i:i + group] for term in packet)))
+            for i in range(0, len(source), group)]
+
+
+def tile_certificate(path, raw, selected, filters, outputs, mode, size):
+    packets = list(blocks(raw, filters, outputs, path))
+    assert len(packets) == len(selected)
+    reference = [[] for _ in range(outputs)]
+    error = [[] for _ in range(outputs)]
+    magnitudes = [[] for _ in range(outputs)]
+    for (row, kernel, _), narrow in zip(packets, selected, strict=True):
+        fmt = mode if narrow else WIDE
+        width = 128 if fmt == WIDE else 256
+        activation = [rn(value, 8, -133, UNIT) for value in row]
+        rounded = prepared(activation, fmt)
+        residual = [q - x for x, q in zip(row, rounded, strict=True)]
+        xstats = [moments(row[i:i + size]) for i in range(0, len(row), size)]
+        estats = [moments(residual[i:i + size]) for i in range(0, len(row), size)]
+        for lane, w in enumerate(kernel):
+            bounds = []
+            for i in range(0, len(w), size):
+                weights_group = w[i:i + size]
+                bounds.append((min(weights_group), max(weights_group)))
+            source = [envelope(stats, *bound) for stats, bound in zip(xstats, bounds, strict=True)]
+            delta = [envelope(stats, *bound) for stats, bound in zip(estats, bounds, strict=True)]
+            reference[lane].append(sum(source, Interval()))
+            error[lane].append(sum(delta, Interval()))
+            # Bound a native issue separately when the observer spans both BF16 issues.
+            upper = []
+            for i in range(0, len(w), width):
+                if size > width:
+                    upper.append(max(map(abs, bounds[0])) * (xstats[0][1] + estats[0][1]))
+                else:
+                    begin = i // size
+                    stop = (i + width) // size
+                    upper.append(sum((source[j] + delta[j]).magnitude() for j in range(begin, stop)))
+            magnitudes[lane].append(upper)
+    receiver = receive_winograd if path == "winograd" else receive_im2col
+    return tuple(bound for lane in zip(reference, error, magnitudes, strict=True) for bound in receiver(*lane))
+
+
+def relu(value):
+    return max(0, value)
+
+
+def nonlinear(source, error, bias):
+    shifted = Interval(source.lo - bias, source.hi - bias)
+    corners = [relu(a + b) - relu(a) for a, b in product((shifted.lo, shifted.hi), (error.lo, error.hi))]
+    return Interval(relu(shifted.lo), relu(shifted.hi)), Interval(min(corners), max(corners))
+
+
+def suffix(tile_a, tile_b, bias, readout):
+    sign = 1 if readout == "sum" else -1
+    signed, unsigned, reference = [], [], []
+    for (xa, ea), (xb, eb) in zip(tile_a, tile_b, strict=True):
+        va, da = nonlinear(xa, ea, bias)
+        vb, db = nonlinear(xb, eb, bias)
+        reference.append((va + vb.signed(sign)).lower_magnitude())
+        signed.append((da + db.signed(sign)).magnitude())
+        unsigned.append(da.magnitude() + db.magnitude())
+    return dict(bound=max(signed), neutral=max(unsigned), amplitude=max(UNIT_VALUE, max(reference)))
+
+
+def physical(case, profile, mask, bank, spec, mode, charge, size, path, availability, deadline):
+    packets = selected_formats(mask, mode)
+    if all(fmt == WIDE for fmt in packets):
+        return None
+    profile = dict(profile, cache_reads={tuple(w): tick for w, tick in case["reads"]})
+    words, users, latency = raw_lifetimes(profile, path, bank)
+    ready = profile["ready"]
+    origin, period = ready[0], case["setting"][-1]
+    per_tile = profile["per_tile"]
+    returns, epilogue = (32, 16) if path == "winograd" else (8, 4)
+    issued = case["compact"]["issued"]
+    # The pair bound grants free computation after the last raw word arrives.
+    # The per-packet scenario prices the summaries from the archived gates.
+    last_raw = max(words.values())
+    service = (256 // size) * spec["observer_group_ticks"] if availability == "packet" else 0
+    cursor, releases = 0, []
+    for time, (seen, _, _), fmt in zip(ready, issued, packets, strict=True):
+        if fmt != WIDE:
+            gate = max(seen, last_raw) if availability == "pair_lower_bound" else seen
+            cursor = max(cursor, gate) + charge + service + (fmt in NIBBLES)
+            time = max(time, cursor)
+        releases.append(time)
+    publications = earliest_publication(releases, period, origin)
+    # The same final deadline already bounds every launch. Grant all modes
+    # these relaxed windows so inability to finish is not a window artifact.
+    birth = [Window(first, deadline) for first in releases]
+    duration = [2 if fmt == WIDE else 1 for fmt in packets]
+    sizes = [512 if fmt == WIDE else 128 if fmt in NIBBLES else 256 for fmt in packets]
+    starts = issue_immediately(publications, duration)
+    milestones = [starts[i] + duration[i] for i in range(per_tile - 1, len(duration), per_tile)]
+    return birth, duration, sizes, words, users, latency, period, origin, returns, epilogue, per_tile, (
+        bank["metadata_slots"] * bank["metadata_bytes"]), output_ready(milestones, returns, epilogue)
+
+
+def calendar(path, case, profile, mask, bank, spec, inherited, previous, charge, size, availability):
+    deadline = previous["wide+wide"]["finish"]
+    rows = {}
+    seen = {}
+    for key, base in previous.items():
+        modes = key.split("+")
+        canonical = tuple("int4" if fmt == "e2m1" else fmt for fmt in modes)
+        if canonical in seen:
+            rows[key] = seen[canonical]
+            continue
+        model = physical(case, profile, mask, bank, spec, modes, charge, size, path, availability)
+        if model is None:
+            rows[key] = {"status": "wide", "finish": deadline, "bytes": base["bytes_sent"]}
+            continue
+        *parameters, earliest = model
+        if earliest > deadline:
+            value = {"status": "deadline", "earliest": earliest}
+        else:
+            solution = exact_finish(*parameters, inherited["shared_capacity"], deadline, {})
+            value = ({"status": "cap", "earliest": earliest} if solution is None else
+                     {"status": "feasible", "earliest": earliest, "finish": solution["finish"],
+                      "bytes": sum(parameters[2]), "peak": solution["bytes"]})
+        seen[canonical] = rows[key] = value
+    return rows
+
+
+def independent_controls():
+    # Test the uniform ReLU interval against exhaustive signed lattice values.
+    checks = 0
+    for lo, hi, left, right, bias in product(range(-3, 4), repeat=5):
+        if lo > hi or left > right:
+            continue
+        _, got = nonlinear(Interval(lo, hi), Interval(left, right), bias)
+        values = [relu(x + e - bias) - relu(x - bias) for x, e in product(range(lo, hi + 1), range(left, right + 1))]
+        assert (got.lo, got.hi) == (min(values), max(values))
+        checks += 1
+    return checks
+
+
+def verdicts(certs, metrics, timing, tolerance, readout):
+    targets = {
+        "oracle": (lambda truth, bounds: (truth["error"], truth["amplitude"])),
+        "signed_supplied": (lambda truth, bounds: (bounds["bound"], truth["amplitude"])),
+        "signed": (lambda truth, bounds: (bounds["bound"], bounds["amplitude"])),
+        "unsigned": (lambda truth, bounds: (bounds["neutral"], bounds["amplitude"])),
+    }
+    out = {}
+    for name, gauge in targets.items():
+        feasible = []
+        for mode, clock in timing.items():
+            if clock["status"] not in ("wide", "feasible"):
+                continue
+            truth, bounds = metrics[mode][readout], certs[mode][readout]
+            error, amplitude = gauge(truth, bounds)
+            if error * tolerance <= amplitude:
+                assert truth["error"] * tolerance <= truth["amplitude"]
+                feasible.append((clock["bytes"], clock["finish"], mode))
+        out[name] = min(feasible, default=None)
+    return out
+
+
+def replay(spec):
+    previous = json.loads((ROOT / spec["previous_protocol"]).read_text())
+    bank = json.loads((ROOT / previous["banked_protocol"]).read_text())
+    parent_path = ROOT / spec["previous_evidence"]
+    with ZipFile(parent_path) as source:
+        parent = json.loads(gzip.decompress(source.read("cases.json.gz")))
+    assert parent["protocol_sha256"] == sha256((ROOT / spec["previous_protocol"]).read_bytes()).hexdigest()
+    upstream = json.loads((ROOT / previous["upstream_protocol"]).read_text())
+    inputs, lowerings = {}, {}
+    for name, key, case, mask, tiles, outputs, _ in witness_inputs(upstream, bank):
+        inputs[case["label"][0]] = (tiles, outputs)
+        if name.endswith("/coallocated"):
+            lowerings[key[0]] = (key[1], case, mask)
+    cases, clocks = {}, {}
+    for path, (setting, case, mask) in lowerings.items():
+        profile = while_live(bank, setting, path)
+        assert profile is not None
+        per_tile = profile["per_tile"]
+        calendar_views = {}
+        for size, charge in product(spec["lane_groups"], previous["descriptor_ticks"]):
+            base = parent["calendar"][path][str(charge)]
+            for availability in ("packet", "pair_lower_bound"):
+                calendar_views[size, charge, availability] = calendar(
+                    path, case, profile, mask, bank, spec, previous, base, charge, size, availability
+                )
+        clocks[path] = {"/".join(map(str, key)): value for key, value in calendar_views.items()}
+        cases[path] = []
+        for fixture in parent["cases"][path]:
+            tiles, outputs = inputs[fixture["capture"]]
+            filters = weights(len(tiles[0]) // 8, outputs, fixture["family"])
+            for size in spec["lane_groups"]:
+                parts = [{mode: tile_certificate(path, tile, mask[i * per_tile:(i + 1) * per_tile], filters,
+                                                 outputs, mode, size)
+                          for mode in previous["formats"]} for i, tile in enumerate(tiles)]
+                for i, per_mode in enumerate(parts):
+                    assert all(s.contains(value) for bound in per_mode.values()
+                               for (s, _), value in zip(bound, fixture["reference"][i], strict=True))
+                metrics = fixture["metrics"]
+                certs = {}
+                for mode in metrics:
+                    left, right = mode.split("+")
+                    certs[mode] = {readout: suffix(parts[0][left], parts[1][right], fixture["bias"], readout)
+                                   for readout in spec["readouts"]}
+                    for readout, bound in certs[mode].items():
+                        truth = metrics[mode][readout]
+                        assert bound["bound"] <= bound["neutral"]
+                        assert bound["bound"] >= truth["error"] and bound["amplitude"] <= truth["amplitude"]
+                records = []
+                for (group, charge, availability), timing in calendar_views.items():
+                    if group != size:
+                        continue
+                    for k, readout in product(spec["quality_tolerances"], spec["readouts"]):
+                        out = verdicts(certs, metrics, timing, k, readout)
+                        records.append(dict(charge=charge, availability=availability, k=k, readout=readout, out=out))
+                cases[path].append(dict(capture=fixture["capture"], family=fixture["family"], size=size,
+                                        bounds=certs, records=records))
+        print(path, 'certificate fixtures', len(cases[path]), 'clock grids', len(calendar_views), flush=True)
+    return dict(cases=cases, calendar=clocks, parent_sha256=sha256(parent_path.read_bytes()).hexdigest())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    protocol = PROTOCOL.read_bytes()
+    checks = independent_controls()
+    print('independent ReLU controls', checks, flush=True)
+    report = dict(protocol_sha256=sha256(protocol).hexdigest(), checks=checks, **replay(json.loads(protocol)))
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "cases.json.gz").write_bytes(gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
+
+
+if __name__ == "__main__":
+    main()
