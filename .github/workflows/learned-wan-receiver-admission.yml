@@ -1,0 +1,74 @@
+name: Learned Wan receiver admission verification
+run-name: Learned Wan receiver admission at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/learned-wan-receiver-admission-*
+
+permissions:
+    contents: read
+
+jobs:
+    learned-wan-receiver-admission:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/learned-wan-receiver-admission.yml
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit matched learned receiver and local admission
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/learned_wan_receiver_admission.py --output results/learned-wan-receiver-admission
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/learned-wan-receiver-admission.yml data/learned-wan-receiver-admission-20261217/protocol.json scripts/{learned_wan_receiver_admission,research_log_capsule}.py
+                  if [[ -d results/learned-wan-receiver-admission ]]; then
+                      python scripts/research_log_capsule.py results/learned-wan-receiver-admission
+                  fi
