@@ -1,0 +1,7 @@
+{
+    "frame_bits": 30,
+    "projection_bits": 16,
+    "query_counts": [0, 1, 2, 4, 8, 16, 32, 64, 96],
+    "scale_controls": ["exact", "coordinate1"],
+    "candidate": "narrow first 256 channels only"
+}
