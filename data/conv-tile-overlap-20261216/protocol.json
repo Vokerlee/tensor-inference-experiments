@@ -1,0 +1,18 @@
+{
+    "profile": "reports/statistics/2026-11-30-decoder-geometry/ltx-decoder-meta-20261130-clean.json.gz",
+    "profile_sha256": "d9a160d9fd83f0b94ba1b8a1e7bebb641be557895789ff211386760559ec6643",
+    "call_index": 0,
+    "output_panel_width": 128,
+    "reduction_widths": [128, 256],
+    "link_token_bytes": 256,
+    "array_tokens_per_issue": 2,
+    "inverse_tokens_per_vector_add": [1, 2, 3, 4],
+    "result_buffer_bytes": 2097152,
+    "argument_buffer_bytes": 2097152,
+    "argument_reservation_bytes": 524288,
+    "cohort_sizes": [1, 2, 4, 8, 16, 32, 64, 128],
+    "mix_denominator": 4,
+    "finite_calls": [1, 8],
+    "charge_final_link": [false, true],
+    "scope": "Recorded LTX call; each spatial 2x2 site and output panel has a complete temporal pair and a tail. Per-cohort stage barriers, separate array and inverse engines, shared LHS/raw/final link, local K sums. Costs are projected service units. Prepared LHS supply, actual weight context loads, bank maps, accuracy and joules are outside the model."
+}
