@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "4300a506b5068b2b1457a9346f31cce830734928",
+  "source_tag": "snapshot/receiver-size-threshold-20261216",
+  "run": 49739446393,
+  "job": 153224379961,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/receiver-size-threshold.yml",
+      "bytes": 2671,
+      "sha256": "ef19daa199d23afe8b90ef2f0416d402ea5ee85c075162b0468c8afe73a3714b"
+    },
+    {
+      "path": "data/receiver-size-threshold-20261216/protocol.json",
+      "bytes": 1250,
+      "sha256": "b602827e05e4a4cf7bfa7ddbd6e4cb1057b2ea2b3a5f7095f5726417f839a854"
+    },
+    {
+      "path": "data/ltx-late-vector-admission-20261216/protocol.json",
+      "bytes": 1360,
+      "sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b"
+    },
+    {
+      "path": "data/ltx-silu-retention-20261216/protocol.json",
+      "bytes": 2177,
+      "sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "path": "scripts/ltx_late_vector_admission.py",
+      "bytes": 4592,
+      "sha256": "7e5f07807960c8020c77c6fbd07970a562f867711c5483ca4600ca7d4c4d5b83"
+    },
+    {
+      "path": "scripts/receiver_last_use_capacity.py",
+      "bytes": 4591,
+      "sha256": "d5d68217aeb408f13a9efac97bcf1df64d6fdacc6eca1324998ce41b0135d4dc"
+    },
+    {
+      "path": "scripts/audit_receiver_last_use_capacity.py",
+      "bytes": 7415,
+      "sha256": "7f8a203d918ae7fbcb6cc46ba705a9c434e57cb601899a034f4ea273c538ac7e"
+    },
+    {
+      "path": "scripts/receiver_size_threshold.py",
+      "bytes": 5348,
+      "sha256": "94e6ca803e3031c234ca9e9131458fcc51c4848a4e9531c62f531875be403118"
+    },
+    {
+      "path": "scripts/audit_receiver_size_threshold.py",
+      "bytes": 6930,
+      "sha256": "9845bdacbde345a90265658acc406b5df51a92d19ff35ea2b71f759b0dd0677f"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 37647,
+      "sha256": "abe0228d43e867e90cf7a6aafab7eceaab40c240e7f0afdd9e2e13bea330ac74"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 45721,
+      "sha256": "eef12b4a52710dc2fd49da013555c857d5f257776cea2d33e8d8921c045ec735",
+      "payload_sha256": "8632d24eedf84c73bc38f8b55ecf142dca8420adfeaffe03ddd55bef71b078c6",
+      "payload_bytes": 101078
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
