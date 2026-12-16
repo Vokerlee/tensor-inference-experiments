@@ -1,0 +1,12 @@
+{
+    "transfer_bytes": 256,
+    "late_slots": 1,
+    "paired_left": 3,
+    "paired_right": 3,
+    "intermediate_slots": [0, 1, 2],
+    "reduction_vertices": 5,
+    "small_interval_operands": 5,
+    "stream_operands": 128,
+    "stream_windows": [2, 3, 7, 9, 25],
+    "stream_steps": [1, 2, 4]
+}
