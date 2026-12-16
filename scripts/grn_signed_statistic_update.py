@@ -23,6 +23,7 @@ POSITIONS = (0, 1, 2, 3, 1024, 1025, 1026, 1027, 3128, 3129, 3130, 3131)
 MODES = ("unsigned", "local_sign", "shared_sign", "exact_root")
 DIVISORS = (32, 64, 128)
 ACTIONS = {"both": (True, True), "head": (True, False), "tail": (False, True)}
+REPLACEMENT_DIVISORS = (64, 256, 1024, 4096)
 
 
 def point(value):
@@ -195,12 +196,55 @@ def norm_upper(energy):
     return F(floor + (floor * floor < scaled), grid)
 
 
+def norm_lower(energy):
+    grid = 1 << 24
+    return F(isqrt((energy * grid**2) // 1), grid)
+
+
 def float_norm(energy, unit):
     return [sqrt(a) * float(unit) for a in energy]
 
 
 def max_certified(norm, bound, limits):
     return [int(bound * k*k <= norm) for k in limits]
+
+
+def gain_prediction(current, gamma):
+    denominator = EPS + sum(current)/K
+    grid = 1 << 40
+    return [F(round((1 + g*a/denominator)*grid), grid)
+            for a,g in zip(current,gamma,strict=True)]
+
+
+def gain_replacements(energy, changed, unit, gamma, beta, gains, deltas, actual_gains):
+    """Whole-map quality bound for reusing or predicting the receiver gain."""
+    roots = [root(a, unit) for a in energy]
+    original = [(lo+hi)/2 for lo,hi in roots]
+    predicted = []
+    linear = []
+    for a,d,g,interval in zip(energy,changed,original,roots,strict=True):
+        diff = signed_root_change(a, d, interval)
+        planned = g + sum(diff)/2
+        simple = g*(1 + F(d, 2*a)) if a else g
+        predicted.append(F(round(planned*(1 << 40)), 1 << 40))
+        linear.append(F(round(simple*(1 << 40)), 1 << 40))
+    changed_energy = [(a+d)*unit**2 for a,d in zip(energy,changed,strict=True)]
+    exact_gain = [add(g,d) for g,d in zip(gains,deltas["shared_sign"],strict=True)]
+    signal_lower = sum(max(F(0),lo,-hi)**2 * a
+                       for (lo,hi),a in zip(exact_gain,changed_energy,strict=True))
+    shift_upper = norm_upper(SPATIAL * sum(v*v for v in beta))
+    receiver = max(F(0), norm_lower(signal_lower)-shift_upper)**2
+    plan = {}
+    for method, proposed in (("retain",original), ("taylor",linear), ("midpoint",predicted)):
+        live = gain_prediction(proposed, gamma)
+        errors = [magnitude(sub(point(g), bound)) for g,bound in zip(live,exact_gain,strict=True)]
+        upper = sum(a*e*e for a,e in zip(changed_energy,errors,strict=True))
+        actual = fsum(float(a)*(float(g)-true)**2
+                      for a,g,true in zip(changed_energy,live,actual_gains,strict=True))
+        assert actual <= float(upper) + 1e-10
+        plan[method] = dict(realized_squared=actual, upper_squared=float(upper),
+                            admissible=max_certified(receiver, upper, REPLACEMENT_DIVISORS))
+    return dict(reference_lower=float(receiver), divisors=REPLACEMENT_DIVISORS, modes=plan)
 
 
 def sample_metrics(observation, unit, weights, offset, gamma, beta, norms, directions):
@@ -214,6 +258,7 @@ def sample_metrics(observation, unit, weights, offset, gamma, beta, norms, direc
     trial_g = [1 + float(g)*a/scale_n for g,a in zip(gamma,narrow,strict=True)]
     for new, old, ranges in zip(trial_g, wide_g, zip(*(deltas[m] for m in MODES), strict=True), strict=True):
         assert all(float(lo)-1e-12 <= new-old <= float(hi)+1e-12 for lo,hi in ranges)
+    alternatives = gain_replacements(energy, changed, unit, gamma, beta, gain, deltas, trial_g)
     decoded_weights = [[w / GRID for w in row] for row in weights]
     decoded_offset = [b / GRID**2 for b in offset]
     report = []
@@ -269,7 +314,7 @@ def sample_metrics(observation, unit, weights, offset, gamma, beta, norms, direc
                            fc2_parts=[head_power, tail_power, cross_power],
                            frozen_grn=fsum(e*e for e in observed_frozen),
                            frozen_fc2=fsum(e*e for e in frozen_projected), bounds=bounds))
-    return report, mean_deltas
+    return report, mean_deltas, alternatives
 
 
 def main():
@@ -286,8 +331,10 @@ def main():
         modes = {}
         for action, mask in ACTIONS.items():
             bundle = observe(source, bits, mask)
-            report, mean = sample_metrics(bundle, unit, weights, offsets, gamma, beta, norms, DIVISORS)
-            modes[action] = dict(cases=report, mean_changes=mean)
+            report, mean, alternatives = sample_metrics(
+                bundle, unit, weights, offsets, gamma, beta, norms, DIVISORS
+            )
+            modes[action] = dict(cases=report, mean_changes=mean, replacement=alternatives)
         records[bits] = modes
         print(f"block {args.block} A{bits} complete", flush=True)
     args.output.mkdir(parents=True, exist_ok=True)
