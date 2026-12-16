@@ -1,0 +1,335 @@
+sana-late-format-carrier	Set up job	﻿2026-12-16T01:30:13.1629403Z Current runner version: '2.338.2'
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1655478Z ##[group]Runner Image Provisioner
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1656366Z Hosted Compute Agent
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1657090Z Version: 20261111.635
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1657731Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1658504Z Build Date: 2026-11-11T01:49:01Z
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1659262Z Worker ID: {6dcc1527-20e7-4ebd-ba21-771fd78e91db}
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1659989Z Region: westus
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1660807Z Cloud: Azure
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1661386Z ##[endgroup]
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1662955Z ##[group]Operating System
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1663689Z Ubuntu
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1664229Z 24.04.5
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1664805Z LTS
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1665391Z ##[endgroup]
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1665992Z ##[group]Runner Image
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1666709Z Image: ubuntu-24.04
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1667288Z Version: 20261129.29.1
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1668372Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1670721Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1671940Z ##[endgroup]
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1673086Z ##[group]GITHUB_TOKEN Permissions
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1675041Z Contents: read
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1675694Z Metadata: read
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1676433Z ##[endgroup]
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1678946Z Secret source: Actions
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1679990Z Cache mode: write
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.1681098Z Prepare workflow directory
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.2096006Z Prepare all required actions
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.2167962Z Getting action download info
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.6666941Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+sana-late-format-carrier	Set up job	2026-12-16T01:30:13.8567858Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+sana-late-format-carrier	Set up job	2026-12-16T01:30:14.0672540Z Complete job name: sana-late-format-carrier
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T01:30:14.1536991Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1538168Z with:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1538661Z   persist-credentials: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1539227Z   fetch-depth: 1
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1539699Z   sparse-checkout-cone-mode: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1553505Z   sparse-checkout: /.github/workflows/sana-late-format-carrier.yml
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/sana-preparation-cut-20261216/protocol.json
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_preparation_cut.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_cell_refinement.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/sana_late_format_carrier.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_sana_late_format_carrier.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/sana-late-format-carrier-20261216/protocol.json
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-sana-preparation-cut/evidence.zip
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/stable_cut_state.py
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/report.json.gz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator012.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator000.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator004.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator008.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator012.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator016.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1567945Z   repository: Vokerlee/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1571809Z   token: ***
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1572257Z   ssh-strict: true
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1572687Z   ssh-user: git
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1573121Z   clean: true
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1573538Z   fetch-tags: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1573994Z   show-progress: true
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1574435Z   lfs: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1574847Z   submodules: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1575297Z   set-safe-directory: true
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1575802Z   allow-unsafe-pr-checkout: false
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1576642Z env:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1577101Z   PYTHONDONTWRITEBYTECODE: 1
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.1577608Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4291030Z Syncing repository: Vokerlee/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4293299Z ##[group]Getting Git version info
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4294819Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4296891Z [command]/usr/bin/git version
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4367483Z git version 2.56.1
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4396124Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4422419Z Temporarily overriding HOME='/home/runner/work/_temp/1cc530d2-ecf7-4d81-b103-0de7bb2db498' before making global git config changes
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4424757Z Adding repository directory to the temporary git global config as a safe directory
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4427051Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4474629Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4478518Z ##[group]Determining repository object format
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4482178Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4483681Z ##[group]Initializing the repository
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4489145Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4615326Z hint: Using 'master' as the name for the initial branch. This default branch name
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4616906Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4617871Z hint: to use in all of your new repositories, which will suppress this warning,
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4618666Z hint: call:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4619130Z hint:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4619713Z hint: 	git config --global init.defaultBranch <name>
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4620395Z hint:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4621259Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4622258Z hint: 'development'. The just-created branch can be renamed via this command:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4623021Z hint:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4623441Z hint: 	git branch -m <name>
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4623915Z hint:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4624541Z hint: Disable this message with "git config set advice.defaultBranchName false"
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4634507Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4669446Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4762227Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4763657Z ##[group]Disabling automatic garbage collection
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4764796Z [command]/usr/bin/git config --local gc.auto 0
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4822255Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4824083Z ##[group]Setting up auth
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4824987Z Removing SSH command configuration
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4826235Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.4882011Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5334981Z Removing HTTP extra header
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5342861Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5387871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5641383Z Removing includeIf entries pointing to credentials config files
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5648912Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5696638Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5945936Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.5996069Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6039538Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6084510Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6126689Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6164859Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6165641Z ##[group]Fetching the repository
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:14.6174215Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +b4143427d382d581e99d303dc6a1cf6711b1e7e6:refs/remotes/origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0697997Z From https://github.com/Vokerlee/tensor-inference-experiments
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0701426Z  * [new ref]         b4143427d382d581e99d303dc6a1cf6711b1e7e6 -> origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0709047Z [command]/usr/bin/git branch --list --remote origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0759512Z   origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0768755Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0801400Z b4143427d382d581e99d303dc6a1cf6711b1e7e6
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0807759Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0809351Z ##[group]Determining the checkout info
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0811370Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0813857Z ##[group]Setting up sparse checkout
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0815455Z [command]/usr/bin/git config core.sparseCheckout true
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0856099Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0889053Z .git/info/sparse-checkout
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0897649Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0899690Z ##[group]Checking out the ref
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:15.0903070Z [command]/usr/bin/git checkout --progress --force -B ci/sana-late-format-carrier-20261216 refs/remotes/origin/ci/sana-late-format-carrier-20261216
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4116360Z Updating files:   4% (1/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4117405Z Updating files:   8% (2/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4324075Z Updating files:  12% (3/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4423917Z Updating files:  16% (4/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4504795Z Updating files:  20% (5/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4548086Z Updating files:  25% (6/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4591192Z Updating files:  29% (7/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4617723Z Updating files:  33% (8/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4645149Z Updating files:  37% (9/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4653611Z Updating files:  41% (10/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4659980Z Updating files:  45% (11/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4666673Z Updating files:  50% (12/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4672504Z Updating files:  54% (13/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4678400Z Updating files:  58% (14/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4683982Z Updating files:  62% (15/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4689963Z Updating files:  66% (16/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4693979Z Updating files:  70% (17/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4695391Z Updating files:  75% (18/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4696263Z Updating files:  79% (19/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4697682Z Updating files:  83% (20/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4698275Z Updating files:  87% (21/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4700789Z Updating files:  91% (22/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4702999Z Updating files:  95% (23/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4703509Z Updating files: 100% (24/24)
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.4704102Z Updating files: 100% (24/24), done.
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5015217Z Switched to a new branch 'ci/sana-late-format-carrier-20261216'
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5021918Z branch 'ci/sana-late-format-carrier-20261216' set up to track 'origin/ci/sana-late-format-carrier-20261216'.
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5042081Z ##[endgroup]
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5100260Z [command]/usr/bin/git log -1 --format=%H
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5136536Z b4143427d382d581e99d303dc6a1cf6711b1e7e6
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5146749Z ##[group]Removing auth
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5147186Z Removing SSH command configuration
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5153564Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.5196849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.7988639Z Removing HTTP extra header
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.7995206Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8062235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8342136Z Removing includeIf entries pointing to credentials config files
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8346962Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8385577Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8387001Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8388084Z includeif.gitdir:/github/workspace/.git.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8388674Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8396422Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8432417Z /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8445089Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8494663Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8536334Z /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8548214Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8591504Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8624585Z /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8634885Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8679231Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8710798Z /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8718203Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.8769559Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.9059339Z Removing credentials config '/home/runner/work/_temp/git-credentials-c313f517-62e6-4658-ade4-6a1089a5403d.config'
+sana-late-format-carrier	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:16.9069099Z ##[endgroup]
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T01:30:16.9411313Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9412110Z with:
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9412452Z   python-version: 3.12.16
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9412865Z   check-latest: false
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9417692Z   token: ***
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9418119Z   update-environment: true
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9418576Z   allow-prereleases: false
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9418984Z   freethreaded: false
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9419391Z env:
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9419763Z   PYTHONDONTWRITEBYTECODE: 1
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:16.9420188Z ##[endgroup]
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:17.0795715Z ##[group]Installed versions
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:17.0835465Z Successfully set up CPython (3.12.16)
+sana-late-format-carrier	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T01:30:17.0836351Z ##[endgroup]
+sana-late-format-carrier	Evaluate exact and approximate format carriers	﻿2026-12-16T01:30:17.1005245Z ##[group]Run ulimit -v 524288
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1005645Z [36;1mulimit -v 524288[0m
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1005889Z [36;1mulimit -t 150[0m
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1006489Z [36;1m/usr/bin/time -v timeout 180s python scripts/sana_late_format_carrier.py --output results/sana-late-format-carrier[0m
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1067290Z shell: /usr/bin/bash -e {0}
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1067603Z env:
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1067896Z   PYTHONDONTWRITEBYTECODE: 1
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1068526Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1069562Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1070438Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1071337Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1072065Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1072735Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:17.1073226Z ##[endgroup]
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1744466Z 	Command being timed: "timeout 180s python scripts/sana_late_format_carrier.py --output results/sana-late-format-carrier"
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1745816Z 	User time (seconds): 3.87
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1746267Z 	System time (seconds): 0.08
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1746762Z 	Percent of CPU this job got: 97%
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1747317Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.04
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1747913Z 	Average shared text size (kbytes): 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1748470Z 	Average unshared data size (kbytes): 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1749046Z 	Average stack size (kbytes): 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1749512Z 	Average total size (kbytes): 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1749979Z 	Maximum resident set size (kbytes): 66000
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1750449Z 	Average resident set size (kbytes): 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1751762Z 	Major (requiring I/O) page faults: 70
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1752161Z 	Minor (reclaiming a frame) page faults: 30582
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1752540Z 	Voluntary context switches: 186
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1752879Z 	Involuntary context switches: 27
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1753266Z 	Swaps: 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1753691Z 	File system inputs: 22080
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1754137Z 	File system outputs: 232
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1754550Z 	Socket messages sent: 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1754981Z 	Socket messages received: 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1755423Z 	Signals delivered: 0
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1755797Z 	Page size (bytes): 4096
+sana-late-format-carrier	Evaluate exact and approximate format carriers	2026-12-16T01:30:21.1756067Z 	Exit status: 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	﻿2026-12-16T01:30:21.1798161Z ##[group]Run ulimit -v 524288
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1798488Z [36;1mulimit -v 524288[0m
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1798720Z [36;1mulimit -t 150[0m
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1799271Z [36;1m/usr/bin/time -v timeout 180s python scripts/audit_sana_late_format_carrier.py --directory results/sana-late-format-carrier[0m
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1845691Z shell: /usr/bin/bash -e {0}
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1845954Z env:
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1846162Z   PYTHONDONTWRITEBYTECODE: 1
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1846484Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1846929Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1847362Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1847748Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1848130Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1848518Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:21.1848892Z ##[endgroup]
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0293574Z {"status": "complete", "protocol_sha256": "dd2138ca5205c66daaa10391e3b02015c5b585502e182f64ed8c080f13add8f8", "bf16_values": 33153, "scalar_full_signatures": 33, "site_records": 768, "block_records": 48, "independent_exhaustive_blocks": 6, "controls": ["falsify an exact scalar signature", "falsify a ReLU merge threshold", "change one block sign bound", "remove a site record"]}
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0411016Z 	Command being timed: "timeout 180s python scripts/audit_sana_late_format_carrier.py --directory results/sana-late-format-carrier"
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0412249Z 	User time (seconds): 5.76
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0412690Z 	System time (seconds): 0.08
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0413141Z 	Percent of CPU this job got: 99%
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0413678Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.84
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0414217Z 	Average shared text size (kbytes): 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0414591Z 	Average unshared data size (kbytes): 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0415038Z 	Average stack size (kbytes): 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0415468Z 	Average total size (kbytes): 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0415904Z 	Maximum resident set size (kbytes): 67608
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0416408Z 	Average resident set size (kbytes): 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0416908Z 	Major (requiring I/O) page faults: 1
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0417375Z 	Minor (reclaiming a frame) page faults: 31209
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0417945Z 	Voluntary context switches: 4
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0418348Z 	Involuntary context switches: 44
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0418805Z 	Swaps: 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0419110Z 	File system inputs: 48
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0419458Z 	File system outputs: 8
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0419835Z 	Socket messages sent: 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0420215Z 	Socket messages received: 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0420787Z 	Signals delivered: 0
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0421203Z 	Page size (bytes): 4096
+sana-late-format-carrier	Audit BF16 signatures and grouped repair	2026-12-16T01:30:27.0421565Z 	Exit status: 0
+sana-late-format-carrier	Preserve complete evidence in the job log	﻿2026-12-16T01:30:27.0457470Z ##[group]Run git rev-parse HEAD
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0457803Z [36;1mgit rev-parse HEAD[0m
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0459192Z [36;1msha256sum .github/workflows/sana-cell-refinement.yml data/{sana-late-format-carrier-20261216,sana-preparation-cut-20261216}/protocol.json scripts/{sana_preparation_cut,sana_cell_refinement,sana_late_format_carrier,audit_sana_late_format_carrier,stable_cut_state,research_log_capsule}.py reports/statistics/2026-12-16-sana-preparation-cut/evidence.zip[0m
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0461136Z [36;1mif [[ -d results/sana-late-format-carrier ]]; then[0m
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0461620Z [36;1m    python scripts/research_log_capsule.py results/sana-late-format-carrier[0m
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0462027Z [36;1mfi[0m
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0505698Z shell: /usr/bin/bash -e {0}
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0505960Z env:
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0506169Z   PYTHONDONTWRITEBYTECODE: 1
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0506483Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0506924Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0507406Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0507778Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0508153Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0508533Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0508864Z ##[endgroup]
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0593629Z b4143427d382d581e99d303dc6a1cf6711b1e7e6
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0618736Z sha256sum: .github/workflows/sana-cell-refinement.yml: No such file or directory
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0620070Z dd2138ca5205c66daaa10391e3b02015c5b585502e182f64ed8c080f13add8f8  data/sana-late-format-carrier-20261216/protocol.json
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0621407Z bd9d6fed1e6e3bc140c6eb7a525f136cb5eb3e26c4825042ce496783a4888405  data/sana-preparation-cut-20261216/protocol.json
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0622285Z ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4  scripts/sana_preparation_cut.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0623255Z 16bfb615f917d7f43ec8a172aec7a03c3101c869a55225da98a31ea2f50127ca  scripts/sana_cell_refinement.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0624039Z 1397b929f6c7c76f3355e95942770086057595b22d83dafab098d6cb4774dc88  scripts/sana_late_format_carrier.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0625128Z ecb797250a58e36d52a7eb6edc26e98281cf9482a2661db5a679c17057d0631a  scripts/audit_sana_late_format_carrier.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0626696Z 5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79  scripts/stable_cut_state.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0628216Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0629458Z d89037e438d94a8c800eadfb2c62b51f2b772991fd837cc9f72c3752c1e34be1  reports/statistics/2026-12-16-sana-preparation-cut/evidence.zip
+sana-late-format-carrier	Preserve complete evidence in the job log	2026-12-16T01:30:27.0641632Z ##[error]Process completed with exit code 1.
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T01:30:27.0794757Z Post job cleanup.
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1722876Z [command]/usr/bin/git version
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1771987Z git version 2.56.1
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1817981Z Temporarily overriding HOME='/home/runner/work/_temp/5b7ccd22-eada-40c5-89c3-0c0f8fa6ae38' before making global git config changes
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1819761Z Adding repository directory to the temporary git global config as a safe directory
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1824495Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1864646Z Removing SSH command configuration
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1872783Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.1922222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2294441Z Removing HTTP extra header
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2300111Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2351962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2827306Z Removing includeIf entries pointing to credentials config files
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2851538Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sana-late-format-carrier	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T01:30:27.2905194Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sana-late-format-carrier	Complete job	﻿2026-12-16T01:30:27.3391165Z Cleaning up orphan processes
