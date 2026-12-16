@@ -1,0 +1,310 @@
+receiver-row-observations	Set up job	﻿2026-12-16T00:38:33.7587724Z Current runner version: '2.338.2'
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7609535Z ##[group]Runner Image Provisioner
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7610498Z Hosted Compute Agent
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7611055Z Version: 20261111.635
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7611633Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7612343Z Build Date: 2026-11-11T01:49:01Z
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7613002Z Worker ID: {c61155c1-0bc5-4ecf-9993-6af14def2f37}
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7613640Z Region: westus3
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7614177Z Cloud: Azure
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7614663Z ##[endgroup]
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7616018Z ##[group]Operating System
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7616606Z Ubuntu
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7617103Z 24.04.5
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7617549Z LTS
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7617969Z ##[endgroup]
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7618418Z ##[group]Runner Image
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7618931Z Image: ubuntu-24.04
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7619439Z Version: 20261129.29.1
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7620369Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7622148Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7623200Z ##[endgroup]
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7624238Z ##[group]GITHUB_TOKEN Permissions
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7626302Z Contents: read
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7626845Z Metadata: read
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7627386Z ##[endgroup]
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7629569Z Secret source: Actions
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7630436Z Cache mode: write
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7631312Z Prepare workflow directory
+receiver-row-observations	Set up job	2026-12-16T00:38:33.7969396Z Prepare all required actions
+receiver-row-observations	Set up job	2026-12-16T00:38:33.8037204Z Getting action download info
+receiver-row-observations	Set up job	2026-12-16T00:38:34.2060515Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+receiver-row-observations	Set up job	2026-12-16T00:38:34.2932861Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+receiver-row-observations	Set up job	2026-12-16T00:38:34.4661080Z Complete job name: receiver-row-observations
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T00:38:34.5332358Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5333296Z with:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5333774Z   persist-credentials: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5334332Z   fetch-depth: 1
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5334802Z   sparse-checkout-cone-mode: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5341014Z   sparse-checkout: /.github/workflows/captured-receiver-row-observations.yml
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/data/captured-receiver-row-observations-20261216/protocol.json
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_receiver_row_observations.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_receiver_row_observations.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_operator_receiver_cut.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_operator_receiver_cut.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/captured_scale_receiver_frontier.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_scale_receiver_frontier.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_captured_panel_receiver_support.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/probe_partial_gram_contrast.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/audit_partial_gram_contrast.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/partial_gram_contrast.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/normalization_scale_certificates.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/scripts/research_log_capsule.py
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-16-captured-output-geometry/evidence.zip
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	/reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5347887Z   repository: Vokerlee/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5351224Z   token: ***
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5351670Z   ssh-strict: true
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5352104Z   ssh-user: git
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5352517Z   clean: true
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5352967Z   fetch-tags: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5353431Z   show-progress: true
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5353874Z   lfs: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5354280Z   submodules: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5354723Z   set-safe-directory: true
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5355283Z   allow-unsafe-pr-checkout: false
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5356243Z env:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5356663Z   PYTHONDONTWRITEBYTECODE: 1
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.5357133Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.7937102Z Syncing repository: Vokerlee/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.7939657Z ##[group]Getting Git version info
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.7941029Z Working directory is '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.7942562Z [command]/usr/bin/git version
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8011775Z git version 2.56.1
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8032224Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8051557Z Temporarily overriding HOME='/home/runner/work/_temp/d85287f6-11f0-4f6b-9618-2ec91e90fd02' before making global git config changes
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8053867Z Adding repository directory to the temporary git global config as a safe directory
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8058597Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8114415Z Deleting the contents of '/home/runner/work/tensor-inference-experiments/tensor-inference-experiments'
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8120053Z ##[group]Determining repository object format
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8127234Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8128772Z ##[group]Initializing the repository
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8130418Z [command]/usr/bin/git init /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8242575Z hint: Using 'master' as the name for the initial branch. This default branch name
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8244111Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8245801Z hint: to use in all of your new repositories, which will suppress this warning,
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8246909Z hint: call:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8247494Z hint:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8248158Z hint: 	git config --global init.defaultBranch <name>
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8249225Z hint:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8250258Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8252232Z hint: 'development'. The just-created branch can be renamed via this command:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8253575Z hint:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8256611Z hint: 	git branch -m <name>
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8257642Z hint:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8259005Z hint: Disable this message with "git config set advice.defaultBranchName false"
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8261162Z Initialized empty Git repository in /home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8267868Z [command]/usr/bin/git remote add origin https://github.com/Vokerlee/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8317752Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8319347Z ##[group]Disabling automatic garbage collection
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8321761Z [command]/usr/bin/git config --local gc.auto 0
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8373157Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8374523Z ##[group]Setting up auth
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8375860Z Removing SSH command configuration
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8382981Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8416091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8795728Z Removing HTTP extra header
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8803231Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.8836095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9040670Z Removing includeIf entries pointing to credentials config files
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9046438Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9073925Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9243301Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9276640Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9308532Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9337234Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9374961Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9401908Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9402754Z ##[group]Fetching the repository
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:34.9410812Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +4c6779e26e3d65b7f91c65f72355aa10accc398c:refs/remotes/origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6424979Z From https://github.com/Vokerlee/tensor-inference-experiments
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6447865Z  * [new ref]         4c6779e26e3d65b7f91c65f72355aa10accc398c -> origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6460506Z [command]/usr/bin/git branch --list --remote origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6478928Z   origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6489792Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6514456Z 4c6779e26e3d65b7f91c65f72355aa10accc398c
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6536326Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6538274Z ##[group]Determining the checkout info
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6540107Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6541810Z ##[group]Setting up sparse checkout
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6543432Z [command]/usr/bin/git config core.sparseCheckout true
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6561594Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6584228Z .git/info/sparse-checkout
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6591321Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6592809Z ##[group]Checking out the ref
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:35.6597923Z [command]/usr/bin/git checkout --progress --force -B ci/captured-receiver-row-observations-20261216 refs/remotes/origin/ci/captured-receiver-row-observations-20261216
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3003119Z Updating files:   5% (1/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3241823Z Updating files:  10% (2/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3562745Z Updating files:  15% (3/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3634925Z Updating files:  21% (4/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3636986Z Updating files:  26% (5/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3641280Z Updating files:  31% (6/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3643164Z Updating files:  36% (7/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3646138Z Updating files:  42% (8/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3647090Z Updating files:  47% (9/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3647786Z Updating files:  52% (10/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3648380Z Updating files:  57% (11/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3648875Z Updating files:  63% (12/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3676734Z Updating files:  68% (13/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3677433Z Updating files:  73% (14/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3677982Z Updating files:  78% (15/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3678394Z Updating files:  84% (16/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3678864Z Updating files:  89% (17/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3679289Z Updating files:  94% (18/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3679686Z Updating files: 100% (19/19)
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3680378Z Updating files: 100% (19/19), done.
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3989365Z Switched to a new branch 'ci/captured-receiver-row-observations-20261216'
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.3994656Z branch 'ci/captured-receiver-row-observations-20261216' set up to track 'origin/ci/captured-receiver-row-observations-20261216'.
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4008767Z ##[endgroup]
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4051746Z [command]/usr/bin/git log -1 --format=%H
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4075921Z 4c6779e26e3d65b7f91c65f72355aa10accc398c
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4088987Z ##[group]Removing auth
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4089606Z Removing SSH command configuration
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4090480Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.4119602Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8065894Z Removing HTTP extra header
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8070207Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8104453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8336593Z Removing includeIf entries pointing to credentials config files
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8340659Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8368418Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8369699Z includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8370367Z includeif.gitdir:/github/workspace/.git.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8370804Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8375463Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8397470Z /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8406124Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git.path /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8480033Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8504219Z /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8513619Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8544750Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8564978Z /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8577442Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8599620Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8619221Z /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8630785Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8652234Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8870330Z Removing credentials config '/home/runner/work/_temp/git-credentials-afbdc396-8e05-4c73-a6bc-dbd919df3d19.config'
+receiver-row-observations	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:37.8882034Z ##[endgroup]
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-16T00:38:37.9100245Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9100678Z with:
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9100946Z   python-version: 3.12.16
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9101232Z   check-latest: false
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9103735Z   token: ***
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9104019Z   update-environment: true
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9104315Z   allow-prereleases: false
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9104603Z   freethreaded: false
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9104868Z env:
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9105156Z   PYTHONDONTWRITEBYTECODE: 1
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:37.9105820Z ##[endgroup]
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:38.0307721Z ##[group]Installed versions
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:38.0338537Z Successfully set up CPython (3.12.16)
+receiver-row-observations	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-16T00:38:38.0339278Z ##[endgroup]
+receiver-row-observations	Evaluate paid observation cuts and collision separation	﻿2026-12-16T00:38:38.0461596Z ##[group]Run ulimit -v 524288
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0462286Z [36;1mulimit -v 524288[0m
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0462809Z [36;1mulimit -t 150[0m
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0463908Z [36;1m/usr/bin/time -v timeout 180s python scripts/captured_receiver_row_observations.py --output results/captured-receiver-row-observations[0m
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0523575Z shell: /usr/bin/bash -e {0}
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0524185Z env:
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0524592Z   PYTHONDONTWRITEBYTECODE: 1
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0525137Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0526191Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0526994Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0527661Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0528302Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0528936Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.0529744Z ##[endgroup]
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1915407Z Traceback (most recent call last):
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1920817Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/captured_receiver_row_observations.py", line 197, in <module>
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1921640Z     main()
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1922294Z   File "/home/runner/work/tensor-inference-experiments/tensor-inference-experiments/scripts/captured_receiver_row_observations.py", line 170, in main
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1923038Z     eps = F(protocol["epsilon"])
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1923385Z             ~~~~~~~~^^^^^^^^^^^
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.1923676Z KeyError: 'epsilon'
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2005763Z Command exited with non-zero status 1
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2006782Z 	Command being timed: "timeout 180s python scripts/captured_receiver_row_observations.py --output results/captured-receiver-row-observations"
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2007666Z 	User time (seconds): 0.06
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2008176Z 	System time (seconds): 0.01
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2008588Z 	Percent of CPU this job got: 57%
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2008964Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.13
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2009339Z 	Average shared text size (kbytes): 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2009666Z 	Average unshared data size (kbytes): 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2010056Z 	Average stack size (kbytes): 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2010377Z 	Average total size (kbytes): 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2010935Z 	Maximum resident set size (kbytes): 24468
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2011460Z 	Average resident set size (kbytes): 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2011965Z 	Major (requiring I/O) page faults: 70
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2012428Z 	Minor (reclaiming a frame) page faults: 4205
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2012773Z 	Voluntary context switches: 189
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2013127Z 	Involuntary context switches: 2
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2013429Z 	Swaps: 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2013708Z 	File system inputs: 22480
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2014048Z 	File system outputs: 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2014367Z 	Socket messages sent: 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2014870Z 	Socket messages received: 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2015327Z 	Signals delivered: 0
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2015720Z 	Page size (bytes): 4096
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2016056Z 	Exit status: 1
+receiver-row-observations	Evaluate paid observation cuts and collision separation	2026-12-16T00:38:38.2026258Z ##[error]Process completed with exit code 1.
+receiver-row-observations	Preserve complete evidence in the job log	﻿2026-12-16T00:38:38.2080819Z ##[group]Run git rev-parse HEAD
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2081219Z [36;1mgit rev-parse HEAD[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2081659Z [36;1msha256sum data/captured-receiver-row-observations-20261216/protocol.json[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2083120Z [36;1msha256sum scripts/{captured_receiver_row_observations,audit_captured_receiver_row_observations,captured_operator_receiver_cut,audit_captured_operator_receiver_cut,captured_scale_receiver_frontier,audit_captured_scale_receiver_frontier,audit_captured_panel_receiver_support,probe_partial_gram_contrast,audit_partial_gram_contrast,partial_gram_contrast,normalization_scale_certificates,research_log_capsule}.py[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2084473Z [36;1msha256sum .github/workflows/captured-receiver-row-observations.yml[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2085119Z [36;1mcapture=reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2086169Z [36;1msha256sum "$capture/fixed-weight-vectors.npz" "$capture/fine8-sources-000.npz" "$capture/report.json.gz"[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2086965Z [36;1msha256sum reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2087575Z [36;1msha256sum reports/statistics/2026-12-16-captured-output-geometry/evidence.zip[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2088107Z [36;1mif [[ -d results/captured-receiver-row-observations ]]; then[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2088627Z [36;1m    python scripts/research_log_capsule.py results/captured-receiver-row-observations[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2089053Z [36;1mfi[0m
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2113467Z shell: /usr/bin/bash -e {0}
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2113922Z env:
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2114259Z   PYTHONDONTWRITEBYTECODE: 1
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2114690Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2115338Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2115903Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2116374Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2116850Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2117293Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2117723Z ##[endgroup]
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2174488Z 4c6779e26e3d65b7f91c65f72355aa10accc398c
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2194052Z 7c0645dbbccaedfc887acb36a5a2fe83c1edf0896e8785063c070d961af665ca  data/captured-receiver-row-observations-20261216/protocol.json
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2206634Z e72479ca0ff2c6737d081ecddb1352ee73db668a4f156335f610c0111ff326fe  scripts/captured_receiver_row_observations.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2207898Z 855b1e79988816b57411695156c4c0d0788d6a23c97163ada0bba6de91dfa730  scripts/audit_captured_receiver_row_observations.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2208946Z 8a2c7e02119ee3fa871da5eba37ea4c29821a461dbaf3323ed8228052175e1e7  scripts/captured_operator_receiver_cut.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2209744Z bc6afa7d5b4a7067488ace2c0159df087768c53c86258cf6b5280f5ed9bbe892  scripts/audit_captured_operator_receiver_cut.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2210499Z 40c84cbca16e3b67d10ee1dbc4e726c5c373eb4095cb627350a4bd3faaefe1f6  scripts/captured_scale_receiver_frontier.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2211228Z bcc3f8f8234967edd3a13527364af4866710a750fd493b9a4d4dfc89fbf1005c  scripts/audit_captured_scale_receiver_frontier.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2212056Z 86eaae389d5135239f26ab7c04df5ea3976f01663a63905512e0b63301cffcc7  scripts/audit_captured_panel_receiver_support.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2212801Z 7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e  scripts/probe_partial_gram_contrast.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2213532Z a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7  scripts/audit_partial_gram_contrast.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2214405Z 121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72  scripts/partial_gram_contrast.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2215436Z 7219982493dfc8cfa0fd7f3f9ca888901ce7da840b9394c04b721086c0d03e42  scripts/normalization_scale_certificates.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2216167Z b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a  scripts/research_log_capsule.py
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2220136Z 3b680041cfa6f4018c8b9fe952ad58c6a42011552db79eda492aa7b02b76d9cb  .github/workflows/captured-receiver-row-observations.yml
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2414191Z 7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2449151Z 2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2458835Z 9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90  reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2472815Z 59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876  reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip
+receiver-row-observations	Preserve complete evidence in the job log	2026-12-16T00:38:38.2485623Z e43e594c89a69ba6d7c9adc66cced6330d57424e474b6552461f65b71c750ce9  reports/statistics/2026-12-16-captured-output-geometry/evidence.zip
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-16T00:38:38.2630757Z Post job cleanup.
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3404955Z [command]/usr/bin/git version
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3440361Z git version 2.56.1
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3506632Z Temporarily overriding HOME='/home/runner/work/_temp/b2f2b07a-0740-4779-9961-62fd8b8b61e2' before making global git config changes
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3508015Z Adding repository directory to the temporary git global config as a safe directory
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3512021Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tensor-inference-experiments/tensor-inference-experiments
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3539168Z Removing SSH command configuration
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3546162Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3577884Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3822564Z Removing HTTP extra header
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3831803Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.3855362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.4096713Z Removing includeIf entries pointing to credentials config files
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.4106615Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiver-row-observations	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-16T00:38:38.4165928Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiver-row-observations	Complete job	﻿2026-12-16T00:38:38.4588164Z Cleaning up orphan processes
