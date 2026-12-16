@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "67f2fc12a46b38d5ed2365c9c474664738c72cb0",
+  "source_tag": "snapshot/ltx-silu-retention-20261216",
+  "run": 49708301599,
+  "job": 153122280771,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-silu-retention.yml",
+      "bytes": 2876,
+      "sha256": "f94b2449b10162aeffe91d5cfa7bb64e1291fca7aa15dcbb2ecfb9691ab8c1ce"
+    },
+    {
+      "path": "data/ltx-silu-retention-20261216/protocol.json",
+      "bytes": 2177,
+      "sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325"
+    },
+    {
+      "path": "scripts/ltx_silu_retention.py",
+      "bytes": 6905,
+      "sha256": "e74539a41c0a178426f035dd53c64b364c291ccf90d694099b3eeeb249ec9815"
+    },
+    {
+      "path": "scripts/audit_ltx_silu_retention.py",
+      "bytes": 8582,
+      "sha256": "f0093e979398dc728b64e09d301a03371acb606a754ab846705b6a8bda628bb1"
+    },
+    {
+      "path": "scripts/ltx_rms_prefix.py",
+      "bytes": 6140,
+      "sha256": "308d0fa601d7f84cb8c8cf2026cd4d796f0e9a1b7d17e2179b7c8150f95ff195"
+    },
+    {
+      "path": "scripts/audit_ltx_rms_prefix.py",
+      "bytes": 8869,
+      "sha256": "c27ee6156801e8b0ef65391b03a9643601f1311c91f66e6a47f76155c2efc308"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "archive": "hosted.log",
+      "bytes": 216391,
+      "sha256": "a576a59f264402ae048057c2f69ba47fe20d170e4eb7f4f99887dfc357cc495e"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "cases.jsonl",
+    "protocol.txt"
+  ],
+  "audit": {
+    "cases": 960,
+    "protocol_sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325",
+    "corruptions_rejected": 2
+  }
+}
