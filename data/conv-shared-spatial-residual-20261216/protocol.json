@@ -1,0 +1,9 @@
+{
+    "box_protocol": "data/conv-relu-box-limit-20261216/protocol.json",
+    "box_protocol_sha256": "89e3336d31d95d4bf483d9638f8f03331c2a0038136a26c09e7cca8f5e07be45",
+    "box_evidence": "reports/statistics/2026-12-16-conv-relu-box-limit/evidence.zip",
+    "box_evidence_sha256": "9f075220a3cfc8b0992d4bccf32a75d72b3d453f6d0f7a152194493a0dc6b875",
+    "range_lanes": 32,
+    "direction_denominator": 4,
+    "scope": "Replay all archived im2col and Winograd prefixes. Map each Winograd partial rounding residual back into a single spatial tile and certify with the original tap-by-channel weight intervals. The direct im2col certificate retains separate window copies with the same original tap bounds. Independently test spatial replay and direct-copy representability. Compare the spatial certificate, the prepared-range five-direction and continuous controls, and the maximum of the proved admissions. Keep original synthetic weights, captured input slices, receivers, precision and order. The spatial replay is exact for this model; physical observer time, energy and model quality are unmeasured."
+}
