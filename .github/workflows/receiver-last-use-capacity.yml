@@ -1,0 +1,54 @@
+name: Tensor fan-out completion capacity verification
+run-name: Tensor fan-out completion capacity at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/receiver-last-use-capacity-*
+
+permissions:
+    contents: read
+
+jobs:
+    receiver-last-use-capacity:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/receiver-last-use-capacity.yml
+                      /data/receiver-last-use-capacity-20261216/protocol.json
+                      /data/ltx-late-vector-admission-20261216/protocol.json
+                      /data/ltx-silu-retention-20261216/protocol.json
+                      /reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip
+                      /scripts/ltx_late_vector_admission.py
+                      /scripts/receiver_last_use_capacity.py
+                      /scripts/audit_receiver_last_use_capacity.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compute minimum live payload capacity
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/receiver_last_use_capacity.py --output results/receiver-last-use-capacity
+            - name: Brute-check allocation events and consumer orders
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_receiver_last_use_capacity.py --directory results/receiver-last-use-capacity
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/receiver-last-use-capacity.yml data/receiver-last-use-capacity-20261216/protocol.json scripts/{receiver_last_use_capacity,audit_receiver_last_use_capacity,research_log_capsule}.py
+                  if [[ -d results/receiver-last-use-capacity ]]; then
+                      python scripts/research_log_capsule.py results/receiver-last-use-capacity
+                  fi
