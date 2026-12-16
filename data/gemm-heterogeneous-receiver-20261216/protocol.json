@@ -1,0 +1,10 @@
+{
+    "parent_protocol": "data/gemm-dual-receiver-20261216/protocol.json",
+    "parent_protocol_sha256": "b75320c4e8da9146c34c732b79e373d3340054ea6153bb8a4ddcd72eb07066b2",
+    "receiver_stages": [[2, 4, 2], [2, 2, 2]],
+    "projected_output": true,
+    "projection_signs": [1, -1, 1, 1],
+    "projection_epsilon_power": 141,
+    "projection_tolerance_denominator": 64,
+    "extra_directional_ticks": 4
+}
