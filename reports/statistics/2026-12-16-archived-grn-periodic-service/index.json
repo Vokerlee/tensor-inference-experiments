@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "9624177f8fe2c2e98b10e2a1513441075116ed4a",
+  "source_tag": "snapshot/archived-grn-periodic-service-20261216",
+  "run": 49772754424,
+  "job": 153335438019,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/archived-grn-periodic-service.yml",
+      "bytes": 3103,
+      "sha256": "ed1968e90cc10cd1f678172c566b207559e7d9cae41ae274f78e4e4b954a9ef2"
+    },
+    {
+      "path": "data/archived-grn-periodic-service-20261216/protocol.json",
+      "bytes": 808,
+      "sha256": "b909df933f37acfebcd0e979b32f23bf125da09c1d76839d7fa85707a1aea33b"
+    },
+    {
+      "path": "data/archived-grn-fc2-credit-20261216/protocol.json",
+      "bytes": 279,
+      "sha256": "c3f9032b571d0ffff4b788f86279bc57842ffca34de78625f4abb0ace13ac538"
+    },
+    {
+      "path": "scripts/archived_grn_periodic_service.py",
+      "bytes": 8358,
+      "sha256": "086fbc51e07734dd6b4b8ebecef67350d8075d2e117ff5af5df3aac22569772e"
+    },
+    {
+      "path": "data/archived-grn-observer-service-20261216/protocol.json",
+      "bytes": 487,
+      "sha256": "355764aa7c140cc1fda8e733ecc967abb8dfc539d78a6bec879546d50d7d6be8"
+    },
+    {
+      "path": "scripts/archived_grn_observer_service.py",
+      "bytes": 9000,
+      "sha256": "94a74173aea9bfbf3a7501b10503ca988d2161be5bf26433963b6b22b458f52c"
+    },
+    {
+      "path": "scripts/audit_archived_grn_observer_service.py",
+      "bytes": 8654,
+      "sha256": "3eec8332407d24bcba20ba82c78f27e9b32e31ff19a8602e54e4213772afead9"
+    },
+    {
+      "path": "scripts/archived_grn_selective_directions.py",
+      "bytes": 5900,
+      "sha256": "7c1b11c2b362ce01ebb1617f3a83edc771bc656b4e231fc0919571d539873054"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-selective-directions/evidence.zip",
+      "bytes": 396141,
+      "sha256": "f952648cc06a4747cca936b99dc534e981b9dd4461beb5d6dc670e2d3351f94a"
+    },
+    {
+      "path": "scripts/audit_archived_grn_periodic_service.py",
+      "bytes": 7365,
+      "sha256": "0e265dc542e6abb28ca79df7dfafb5de4fd593ffd9f91fc822ecd19b430a4271"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip",
+      "bytes": 47116,
+      "sha256": "feb63d2504135c576823750a3fbe6cc414e678c04a57567596414e05d910ba28"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip",
+      "bytes": 24015,
+      "sha256": "ff4248b39283d06396ba7eb97cdc0a7fd4c6178731a4c03eefbac4ffec19e257"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip",
+      "bytes": 251493,
+      "sha256": "c89490fcdc274a1cc014078cdae25a4a363bc669e30c75c2dea673dca5dfc992"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 169236,
+      "sha256": "a6affb23f673b20a1f456c25c0f0f94b124b13dc33468840dd87868582d146f8"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 178075,
+      "sha256": "a73da66a811c2d8c55b28281343a8a39dff184a849f1d8a97e47e13c1971dfac",
+      "payload_sha256": "460c37abd2921ca2200551fe24d223fe5607f96bf52a0f8c0848991e4a9c2c24",
+      "payload_bytes": 253106
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
