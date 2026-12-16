@@ -1,0 +1,61 @@
+name: ConvNeXt count-conditioned correction verification
+run-name: ConvNeXt count-conditioned correction at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/convnext-count-conditioned-correction-*
+
+permissions:
+    contents: read
+
+jobs:
+    convnext-count-conditioned-correction:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/convnext-count-conditioned-correction.yml
+                      /data/convnext-count-conditioned-correction-20261216/protocol.json
+                      /data/sana-late-format-carrier-20261216/protocol.json
+                      /scripts/convnext_count_conditioned_correction.py
+                      /scripts/audit_convnext_count_conditioned_correction.py
+                      /scripts/sana_late_format_carrier.py
+                      /scripts/sana_cell_refinement.py
+                      /scripts/sana_preparation_cut.py
+                      /scripts/stable_cut_state.py
+                      /scripts/probe_partial_gram_contrast.py
+                      /scripts/partial_gram_contrast.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz
+                      /reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate exact and pooled receiver corrections
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/convnext_count_conditioned_correction.py --output results/convnext-count-conditioned-correction
+            - name: Audit carrier labels and count-conditioned geometry
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_convnext_count_conditioned_correction.py --directory results/convnext-count-conditioned-correction
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/convnext-count-conditioned-correction.yml data/convnext-count-conditioned-correction-20261216/protocol.json data/sana-late-format-carrier-20261216/protocol.json scripts/convnext_count_conditioned_correction.py scripts/audit_convnext_count_conditioned_correction.py scripts/sana_late_format_carrier.py scripts/sana_cell_refinement.py scripts/sana_preparation_cut.py scripts/stable_cut_state.py scripts/probe_partial_gram_contrast.py scripts/partial_gram_contrast.py scripts/research_log_capsule.py reports/statistics/2026-12-16-sana-late-format-carrier/evidence.zip
+                  if [[ -d results/convnext-count-conditioned-correction ]]; then
+                      python scripts/research_log_capsule.py results/convnext-count-conditioned-correction
+                  fi
