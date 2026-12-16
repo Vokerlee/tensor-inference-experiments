@@ -75,6 +75,46 @@ def projected(n, source, weight, indexes):
     return Interval(max(contained.lo, (center - radius) // n), min(contained.hi, ceil_ratio(center + radius, n)))
 
 
+def shift_radius(a, b):
+    """Choose the optimal dyadic support scale with two threshold comparisons."""
+    if not a or not b:
+        return 0
+    shift = (a.bit_length() - b.bit_length()) // 2
+
+    def compare(power):
+        return a - (b << power) if power >= 0 else (a << -power) - b
+
+    if compare(2 * shift + 1) > 0:
+        shift += 1
+    elif compare(2 * shift - 1) < 0:
+        shift -= 1
+    if shift >= 0:
+        return ceil_ratio(a + (b << (2 * shift)), 1 << (shift + 1))
+    return ceil_ratio((a << (-2 * shift)) + b, 1 << (1 - shift))
+
+
+def projected_family(n, source, weight, indexes, ranks):
+    sx, ax, energy_x, alpha = source
+    low, high, energy_w, beta = weight
+    range_lo = ((low + high) * sx - (high - low) * ax) // 2
+    range_hi = ceil_ratio((low + high) * sx + (high - low) * ax, 2)
+    a, b = n * energy_x, n * energy_w
+    accumulated = taken = 0
+    result = []
+    for rank in ranks:
+        while taken <= rank:
+            j = indexes[taken]
+            x, w = alpha[j], beta[j]
+            accumulated += x * w
+            a -= x * x
+            b -= w * w
+            taken += 1
+        radius = shift_radius(a, b)
+        result.append((max(range_lo, (accumulated - radius) // n), min(range_hi, ceil_ratio(accumulated + radius, n))))
+    return result
+
+
+
 def source_info(frames, group):
     data = {}
     for frame, tap in product(range(len(frames)), range(TAPS)):
@@ -119,27 +159,34 @@ def prices(bases, layout, group, rank, active):
                 coefficient_setup_products=terms)
 
 
-def expand_intervals(group, source, panels, bases, method, rank):
-    """Cache source and residual intervals for both time outputs at a fixed rank."""
-    rows = []
+def expand_intervals(group, source, panels, bases, method, ranks):
+    """Evaluate every nested rank in a single pass over each coefficient group."""
+    output = [[] for _ in ranks]
     for i, key in enumerate(view_order()):
         block = i % (3 * TAPS)
         xs, ds = source[key]
-        bound = []
+        columns = [[] for _ in ranks]
+        indexes = [order_for(bases, method, block, g, ranks[-1]) for g in range(len(xs))]
         for weights in panels[block]:
-            ref, err = Interval(), Interval()
+            sums = [[0] * 4 for _ in ranks]
             for g, w in enumerate(weights):
-                indexes = order_for(bases, method, block, g, rank)
-                ref += projected(group, xs[g], w, indexes)
-                err += projected(group, ds[g], w, indexes)
-            bound.append((ref, err))
-        rows.append(bound)
-    return rows
+                ref = projected_family(group, xs[g], w, indexes[g], ranks)
+                err = projected_family(group, ds[g], w, indexes[g], ranks)
+                for acc, (lo, hi), (a, b) in zip(sums, ref, err, strict=True):
+                    acc[0] += lo
+                    acc[1] += hi
+                    acc[2] += a
+                    acc[3] += b
+            for result, (lo, hi, a, b) in zip(columns, sums, strict=True):
+                result.append((Interval(lo, hi), Interval(a, b)))
+        for result, partial in zip(output, columns, strict=True):
+            result.append(partial)
+    return dict(zip(ranks, output, strict=True))
 
 
-def receiver(rows, margins, selected, group, unit):
+
+def receiver(rows, margins, selected, unit, baseline):
     """Keep the original FP32 arithmetic allowance with the new directional intervals."""
-    baseline = bound_receiver(rows, selected, group, "dyadic", unit)
     result = []
     terms = 2 * len(rows) - len(selected)
     for j in range(len(rows[0]["wide"])):
@@ -289,25 +336,31 @@ def analyze(frames, kernels, panels, bases, linked_weights, unit, spec, menus, f
         finite[mask] = ((left_reference, reference), (left_wide, realized))
     floor = 1 << (floor_power - unit)
     quality = {}
-    for method, rank in product(spec["static_layouts"], spec["ranks"]):
-        if method == "per-block" and rank == 0:
-            continue
-        margins = expand_intervals(spec["group"], source, panels, bases, method, rank)
-        left = receiver(raw[0], margins[:half], (), spec["group"], unit)
-        linked = temporal_difference(source, linked_weights, bases, rank, spec["group"]) if method == "shared" else None
-        results = {}
-        for mask in sorted(candidates):
-            right = receiver(raw[1], margins[half:], tuple(i - half for i in mask), spec["group"], unit)
-            ref, measured = finite[mask]
-            data = metrics(left, right, ref, measured, floor)
-            exact_error = component_oracle(left, right, ref, measured, floor)
-            result = dict(metrics=data, known_component=exact_error)
-            if linked is not None:
-                result["linked"] = difference_metrics(left, right, linked, ref, measured, floor)
-                assert result["linked"]["truth"] == data["difference"]["truth"]
-                assert result["linked"]["amplitude"] == data["difference"]["amplitude"]
-            results[",".join(map(str, mask))] = result
-        quality[f"{method}/{rank}"] = results
+    base_left = bound_receiver(raw[0], (), spec["group"], "dyadic", unit)
+    sides = {mask: tuple(i - half for i in mask) for mask in candidates}
+    base_right = {mask: bound_receiver(raw[1], chosen, spec["group"], "dyadic", unit)
+                  for mask, chosen in sides.items()}
+    for method in spec["static_layouts"]:
+        positive = [rank for rank in spec["ranks"] if rank]
+        ranked = expand_intervals(spec["group"], source, panels, bases, method, positive)
+        if method == "shared":
+            ranked[0] = None
+        for rank, margins in ranked.items():
+            left = receiver(raw[0], margins[:half], (), unit, base_left) if rank else base_left
+            linked = temporal_difference(source, linked_weights, bases, rank, spec["group"]) if method == "shared" else None
+            results = {}
+            for mask, chosen in sides.items():
+                right = receiver(raw[1], margins[half:], chosen, unit, base_right[mask]) if rank else base_right[mask]
+                ref, measured = finite[mask]
+                data = metrics(left, right, ref, measured, floor)
+                exact_error = component_oracle(left, right, ref, measured, floor)
+                result = dict(metrics=data, known_component=exact_error)
+                if linked is not None:
+                    result["linked"] = difference_metrics(left, right, linked, ref, measured, floor)
+                    assert result["linked"]["truth"] == data["difference"]["truth"]
+                    assert result["linked"]["amplitude"] == data["difference"]["amplitude"]
+                results[",".join(map(str, mask))] = result
+            quality[f"{method}/{rank}"] = results
     return quality
 
 
@@ -320,9 +373,13 @@ def independent_controls():
         receiver_state = (min(w), max(w), sum(v * v for v in w), hadamard(w))
         for r in range(n):
             result = projected(n, state, receiver_state, range(r + 1))
+            assert projected_family(n, state, receiver_state, tuple(range(n)), [r]) == [(result.lo, result.hi)]
             assert result.contains(dot(x, w))
             if r == n - 1:
                 assert result.lo == result.hi == dot(x, w)
+        tests += 1
+    for a, b in product(range(1, 41), repeat=2):
+        assert shift_radius(a, b) == dyadic_radius(a, b)
         tests += 1
     return tests
 
