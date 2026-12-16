@@ -86,6 +86,21 @@ def ceil_ratio(numerator, denominator):
     return -(-numerator // denominator)
 
 
+def dyadic_radius(mass, spread):
+    """Bound a square root by testing the closest power-of-two scalings."""
+    if not mass or not spread:
+        return 0
+    base = (mass.bit_length() - spread.bit_length()) // 2
+    candidates = []
+    for shift in range(base - 1, base + 2):
+        if shift >= 0:
+            candidates.append(ceil_ratio(mass + (spread << (2 * shift)), 1 << (shift + 1)))
+        else:
+            candidates.append(ceil_ratio((mass << (-2 * shift)) + spread, 1 << (1 - shift)))
+    return min(candidates)
+
+
+
 def support_moment(state, descriptor, method):
     n, sx, ax, qx = state
     small, large, sw, qw = descriptor
@@ -94,7 +109,7 @@ def support_moment(state, descriptor, method):
         return range_bound
     mass = n * qx - sx * sx
     spread = n * qw - sw * sw
-    radius = ceil_sqrt(mass * spread)
+    radius = dyadic_radius(mass, spread) if method == "dyadic" else ceil_sqrt(mass * spread)
     cs = Interval((sx * sw - radius) // n, ceil_ratio(sx * sw + radius, n))
     return Interval(max(range_bound.lo, cs.lo), min(range_bound.hi, cs.hi))
 
@@ -135,7 +150,7 @@ def packets(frames, kernels, descriptors, sizes):
                 a = group_moments(raw, size)
                 b = group_moments(delta, size)
                 bounds[size] = {}
-                for method in ("range", "joint"):
+                for method in ("range", "joint", "dyadic"):
                     ref, residual, wide_mass, compact_mass = [], [], [], []
                     for d in descriptors[size][block]:
                         src = sum((support_moment(x, w, method) for x, w in zip(a, d, strict=True)), Interval())
@@ -246,7 +261,7 @@ def observer_calendar(order, groups, rate, method, outputs, menus, state_bytes):
         moment[key] = now
     clock = 0
     last = {}
-    per_update = ceil_ratio(outputs * groups, rate) * (1 if method == "range" else 2)
+    per_update = ceil_ratio(outputs * groups, rate) * (2 if method == "joint" else 1)
     for view in sorted(order, key=lambda x: (moment[x], x)):
         clock = max(moment[view], clock) + per_update
         last[view] = clock
@@ -323,7 +338,7 @@ def menu_grid(spec):
     baseline = issue_immediately(list(range(1, len(order) + 1)), [2] * len(order))
     anchor = baseline[len(order) // 2 - 1] + 2 + 8 + 4
     configs = {}
-    for size, method, rate, charge in product(spec["group_sizes"], ("range", "joint"),
+    for size, method, rate, charge in product(spec["group_sizes"], ("range", "joint", "dyadic"),
                                               spec["observer_output_rates"], spec["descriptor_ticks"]):
         observer = observer_calendar(order, LANES // size, rate, method, spec["outputs"],
                                      len(spec["masks"]), spec["group_state_bytes"])
@@ -354,8 +369,16 @@ def independent_control():
     for x, w in product(product(range(-2, 3), repeat=2), repeat=2):
         sx, ax = moments(x)
         descriptor = (min(w), max(w), sum(w), sum(z * z for z in w))
-        interval = support_moment((2, sx, ax, sum(z * z for z in x)), descriptor, "joint")
-        assert interval.contains(dot(x, w))
+        stats = (2, sx, ax, sum(z * z for z in x))
+        exact = support_moment(stats, descriptor, "joint")
+        shifted = support_moment(stats, descriptor, "dyadic")
+        assert shifted.contains(exact.lo) and shifted.contains(exact.hi)
+        assert shifted.contains(dot(x, w))
+        checks += 1
+    for a, b in product(range(1, 41), repeat=2):
+        radius = dyadic_radius(a, b)
+        assert radius * radius >= a * b
+        assert 8 * (radius - 1) ** 2 <= 9 * a * b
         checks += 1
     return checks
 
