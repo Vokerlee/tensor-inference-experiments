@@ -204,6 +204,27 @@ def bound_receiver(rows, selected, size, method, unit):
     return result
 
 
+def prefix_bounds(rows, prefix, size, method, unit):
+    """Replace the reference prefix interval by its already computed wide accumulator."""
+    if not prefix:
+        return None
+    _, observed = receive(rows[:prefix], (), unit)
+    partial = bound_receiver(rows[:prefix], (), size, method, unit)
+    return tuple((value, error.magnitude()) for value, (_, error) in zip(observed, partial, strict=True))
+
+
+def anchored_receiver(rows, selected, size, method, unit, prefix, visible):
+    if not prefix:
+        return bound_receiver(rows, selected, size, method, unit)
+    result = []
+    baseline = bound_receiver(rows, selected, size, method, unit)
+    for j, ((value, radius), (_, residual)) in enumerate(zip(visible, baseline, strict=True)):
+        remaining = sum((block["bounds"][size][method][0][j] for block in rows[prefix:]), Interval())
+        result.append((Interval(value - radius, value + radius) + remaining, residual))
+    return result
+
+
+
 def joined(left, right, mode):
     if mode == "local":
         return left + right
@@ -249,7 +270,7 @@ def view_order():
     return [(t + dt, tap) for t, dt, tap in product(range(2), range(3), range(TAPS))]
 
 
-def observer_calendar(order, groups, rate, method, outputs, menus, state_bytes):
+def observer_calendar(order, groups, rate, method, outputs, menus, state_bytes, source_units=1):
     """Price a FIFO per-source tap and a bounded receiver bound updater."""
     source = {}
     for i, view in enumerate(order):
@@ -257,7 +278,7 @@ def observer_calendar(order, groups, rate, method, outputs, menus, state_bytes):
     moment = {}
     now = 0
     for key, when in source.items():
-        now = max(now, when) + groups
+        now = max(now, when) + ceil_ratio(groups, source_units)
         moment[key] = now
     clock = 0
     last = {}
@@ -308,7 +329,7 @@ def masks(order, gate, baseline, sizes):
             yield choice
 
 
-def evaluate(frames, kernels, descriptors, unit, spec, menus):
+def evaluate(frames, kernels, descriptors, unit, spec, menus, prefixes):
     rows = packets(frames, kernels, descriptors, spec["group_sizes"])
     first_ref, first_value = receive(rows[0], (), unit)
     floor = 1 << (spec["amplitude_floor_power"] - unit)
@@ -330,7 +351,40 @@ def evaluate(frames, kernels, descriptors, unit, spec, menus):
                 ref, got = finite[choice]
                 cached[key] = metrics(left, right, ref, got, floor)
             certs[name].append(dict(metrics=cached[key], selected=choice, **timing))
-    return certs
+    enriched = {}
+    seen = {}
+    left_cache = {}
+    visible_cache = {}
+    for key, menu in prefixes.items():
+        size, method, prefix = menu["group"], menu["method"], menu["prefix"]
+        physical = menu["choices"]
+        if not any(choice and timing["allowed"] for choice, timing in physical.items()):
+            continue
+        if (size, method) not in left_cache:
+            left_cache[size, method] = bound_receiver(rows[0], (), size, method, unit)
+        if (size, method, prefix) not in visible_cache:
+            visible_cache[size, method, prefix] = prefix_bounds(rows[1], prefix, size, method, unit)
+        left = left_cache[size, method]
+        visible = visible_cache[size, method, prefix]
+        enriched[key] = []
+        for choice, timing in physical.items():
+            if not timing["allowed"]:
+                continue
+            if choice not in finite:
+                second = tuple(i - len(rows[0]) for i in choice)
+                second_ref, second_value = receive(rows[1], second, unit)
+                finite[choice] = ((first_ref, second_ref), (first_value, second_value))
+            point = (size, method, prefix, choice)
+            if point not in seen:
+                second = tuple(i - len(rows[0]) for i in choice)
+                assert all(i >= prefix for i in second)
+                ref, got = finite[choice]
+                plain = bound_receiver(rows[1], second, size, method, unit)
+                anchored = anchored_receiver(rows[1], second, size, method, unit, prefix, visible)
+                seen[point] = dict(metrics=metrics(left, anchored, ref, got, floor),
+                                   without_prefix=metrics(left, plain, ref, got, floor))
+            enriched[key].append(dict(selected=choice, **timing, **seen[point]))
+    return certs, enriched
 
 
 def menu_grid(spec):
@@ -353,6 +407,35 @@ def menu_grid(spec):
                                                             observer=observer["observed"], anchor=anchor,
                                                             update_ticks=observer["update_ticks"], choices=choices)
     return configs
+
+
+def prefix_grid(spec):
+    order = view_order()
+    baseline = issue_immediately(list(range(1, len(order) + 1)), [2] * len(order))
+    half = len(order) // 2
+    anchor = baseline[half - 1] + 2 + 8 + 4
+    configs = {}
+    axis = product(spec["group_sizes"], ("range", "dyadic"), spec["activation_capacities"],
+                   spec["prefix_packets"], spec["prefix_export_ticks"], spec["descriptor_ticks"])
+    for size, method, cap, prefix, export, charge in axis:
+        # Model a parallel group observer. The exact-root path remains a
+        # numerical control in the first experiment, not an assumed fast unit.
+        observer = observer_calendar(order, LANES // size, spec["prefix_update_rate"], method, spec["outputs"],
+                                     len(spec["prefix_masks"]), spec["group_state_bytes"], spec["source_group_units"])
+        prefix_ready = baseline[half + prefix - 1] + 2 + export if prefix else anchor
+        gate = max(observer["observed"], anchor, prefix_ready)
+        events = observer["state"] + ([(prefix_ready - export, gate + 1, 512)] if prefix else [])
+        choices = {chosen: schedule(order, chosen, gate, baseline, charge, events, cap)
+                   for chosen in masks(order, gate, baseline, spec["prefix_masks"])}
+        if not choices[()]["allowed"]:
+            for row in choices.values():
+                row["allowed"] = False
+        key = f"{cap}/{size}/{method}/{prefix}/{export}/{charge}"
+        configs[key] = dict(group=size, method=method, gate=gate, prefix=prefix, prefix_ready=prefix_ready,
+                            anchor=anchor, observer=observer["observed"], extra_output_bytes=512 if prefix else 0,
+                            choices=choices)
+    return configs
+
 
 
 def discrepancy(rows, quality, t):
@@ -395,6 +478,7 @@ def replay(spec):
     print("independent interval checks", floor_controls, flush=True)
     by_cap = {cap: menu_grid(dict(spec, activation_capacity=cap)) for cap in spec["activation_capacities"]}
     menus = {f"{cap}/{name}": val for cap, configured in by_cap.items() for name, val in configured.items()}
+    prefixes = prefix_grid(spec)
     for layer, call in spec["pairs"]:
         native = capture["calls"][call]
         static = coefficient["layers"][layer]
@@ -409,16 +493,17 @@ def replay(spec):
         name = spec["capture"] + "/" + native["arrays"]
         assert sha256(verified[name]).hexdigest() == native["arrays_sha256"]
         for pair, position, frames in wan_sources(verified[name], spec["positions"]):
-            evidence = evaluate(frames, kernels, descriptors, unit, spec, menus)
+            evidence, peek = evaluate(frames, kernels, descriptors, unit, spec, menus, prefixes)
             select = {key: {str(t): {cut: discrepancy(rows, cut, t) for cut in ("local", "sum", "difference")}
                             for t in spec["tolerance_denominators"]} for key, rows in evidence.items()}
             result.append(dict(call=call, layer=native["layer"], temporal_pair=pair, position=position,
-                               alternatives=evidence, selected=select))
+                               alternatives=evidence, selected=select, prefix_choices=peek))
         print("matched Wan call", call, native["layer"], "cases", len(result), flush=True)
     calendars = {key: {**{k: v for k, v in info.items() if k != "choices"},
                        "choices": {",".join(map(str, k)): v for k, v in info["choices"].items()}}
                  for key, info in menus.items()}
-    return dict(cases=result, calendars=calendars, checks=floor_controls)
+    prefix_info = {key: {k: v for k, v in info.items() if k != "choices"} for key, info in prefixes.items()}
+    return dict(cases=result, calendars=calendars, prefix_calendars=prefix_info, checks=floor_controls)
 
 
 def main():
