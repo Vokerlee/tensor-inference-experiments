@@ -1,0 +1,16 @@
+{
+    "schema": 1,
+    "label_archive": "reports/statistics/2026-12-16-captured-scale-receiver-frontier/evidence.zip",
+    "label_sha256": "59eae36f4ed531d8a9530a300d1e93f2d4f9ce29a3d3d6545dd0d2f838669876",
+    "collision_archive": "reports/statistics/2026-12-16-captured-output-geometry/evidence.zip",
+    "collision_sha256": "e43e594c89a69ba6d7c9adc66cced6330d57424e474b6552461f65b71c750ce9",
+    "cases": "All 96 frozen ConvNeXtV2 full-source probe cases with the original captured operands and reconstructed weights. The exact receiver is the imposed clamped L2 normalization, epsilon 2^-16.",
+    "cosines_and_tangents": [["399/401", "40/399"], ["143/145", "24/143"], ["63/65", "16/63"], ["4/5", "3/4"]],
+    "query_counts": [0, 1, 4, 8, 16, 32],
+    "query_rule": "Prepare a deterministic pivot order by largest remaining squared norm of a weight row after projection onto the previously selected rows, with ascending original index ties. Use no captured values, labels or alternative words to pick rows.",
+    "observations": "At a fixed prefix, acquire exact scalar products of original source with those selected weight rows, in addition to the three source moments and the emitted low-bit product. Condition the output Gram using the row observations first, then use the remaining decoded product as a further observation. Compare with the zero-row guard and dense 96-row exact reference. The live certificate does not receive unqueried reference components.",
+    "certificate": "Use the exact conditional center and PSD residual shape. Prove the clamp and bound acute cone support using trace/row-sum spectral bounds and outward roots on a 2^-24 grid. A fixed certificate uses the single root-free or directed rational guard in the implementation. Absence of a certificate does not imply an out-of-budget output.",
+    "collision_diagnostic": "For every previously saved same-code permutation witness, compare the selected row products before and after the permutation. Report both exact-rational separation and separation after independently rounding each scalar to the nearest multiple of 1/16 with ties to even. This diagnostic is not itself a guarantee, and the bins are not supplied to the exact certificate.",
+    "ledger": "Charge K logical scalar multiplications per acquired row and separately the prepared Gram/plan and dynamic projection service. Dense label uses NK products. No native timing, selected-lane acceleration, additional inference run, finite backend verification or task-quality claim.",
+    "controls": ["alter the prepared pivot plan", "substitute an unobserved scalar for a declared query", "report a same-code collision as distinguished with zero observations", "admit a case with an invalid certified receiver label"]
+}
