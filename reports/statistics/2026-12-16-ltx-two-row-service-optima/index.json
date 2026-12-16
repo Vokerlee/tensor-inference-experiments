@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "2837093b4dbc2a64fe7e8f77ab6c5afdef374a88",
+  "source_tag": "snapshot/ltx-two-row-service-optima-20261216",
+  "run": 49741210802,
+  "job": 153230094452,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-two-row-service-optima.yml",
+      "bytes": 2649,
+      "sha256": "d3dc8b6e2d5e79803ea65f2f744f990498a66e55091d9c5d04dd209607782661"
+    },
+    {
+      "path": "data/ltx-two-row-service-optima-20261216/protocol.json",
+      "bytes": 1100,
+      "sha256": "146fa77635d24e9a1b04da2a123ca6b8b14ac5bcdde5bff54d525eeff83ed07e"
+    },
+    {
+      "path": "data/ltx-late-vector-admission-20261216/protocol.json",
+      "bytes": 1360,
+      "sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b"
+    },
+    {
+      "path": "data/ltx-silu-retention-20261216/protocol.json",
+      "bytes": 2177,
+      "sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "path": "scripts/ltx_late_vector_admission.py",
+      "bytes": 4592,
+      "sha256": "7e5f07807960c8020c77c6fbd07970a562f867711c5483ca4600ca7d4c4d5b83"
+    },
+    {
+      "path": "scripts/ltx_ordered_completion_credit.py",
+      "bytes": 5110,
+      "sha256": "ad7d1ea08ca095cbbe87dd5a104591eef0366b3b1f99c7cd4899b324fed49ff9"
+    },
+    {
+      "path": "scripts/ltx_two_row_service_optima.py",
+      "bytes": 6397,
+      "sha256": "ffbad3d3074080ec98408ed19ba1c168c38a3edb6e7a0c4f9ebc1376c916f534"
+    },
+    {
+      "path": "scripts/audit_ltx_two_row_service_optima.py",
+      "bytes": 8555,
+      "sha256": "7f89b3e446835c9f592da09c780ca2901000ac97599b5bc369793d8b7648e831"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 29796,
+      "sha256": "4e921fe1ccc039dff69492b7bdd3101f47caf14b5c793a9f1bceb67f07660004"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 37501,
+      "sha256": "84ba67893cfa967ec17b2909d3a82ec1bd227898d916b0d7502cf4a87b4e81a7",
+      "payload_sha256": "b4f2376357e547666378152aa363d77e52382c731aa59825d8274d824d92f8e0",
+      "payload_bytes": 88994
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
