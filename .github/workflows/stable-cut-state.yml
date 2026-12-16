@@ -1,0 +1,50 @@
+name: Stable cut state verification
+run-name: Stable cut states at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/stable-cut-state-*
+
+permissions:
+    contents: read
+
+jobs:
+    stable-cut-state:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/stable-cut-state.yml
+                      /data/stable-cut-state-20261216/protocol.json
+                      /scripts/stable_cut_state.py
+                      /scripts/audit_stable_cut_state.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate exact inertia and local decoding
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/stable_cut_state.py --output results/stable-cut-state
+            - name: Verify state counts and reconstruction independently
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_stable_cut_state.py --directory results/stable-cut-state
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/stable-cut-state.yml data/stable-cut-state-20261216/protocol.json scripts/{stable_cut_state,audit_stable_cut_state,research_log_capsule}.py
+                  if [[ -d results/stable-cut-state ]]; then
+                      python scripts/research_log_capsule.py results/stable-cut-state
+                  fi
