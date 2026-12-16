@@ -1,0 +1,8 @@
+{
+    "blocks": [0, 1, 2],
+    "spatial_cohorts": [[0, 1, 2, 3], [1024, 1025, 1026, 1027], [3128, 3129, 3130, 3131]],
+    "block_widths": [256, 128],
+    "descriptor_widths": [8, 32],
+    "tolerance_divisors": [32, 64, 96, 128, 192, 256, 384],
+    "issue_counts": [3, 2, 3, 2]
+}
