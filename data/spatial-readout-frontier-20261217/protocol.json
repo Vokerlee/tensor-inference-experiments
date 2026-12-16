@@ -1,0 +1,13 @@
+{
+    "upstream_protocol": "data/service-duration-frontier-20261217/protocol.json",
+    "banked_protocol": "data/banked-compact-observer-20261216/protocol.json",
+    "captures": ["LTX-128/9", "LTX-256/9"],
+    "families": ["positive", "signed"],
+    "formats": ["wide", "int8", "int4", "e2m1"],
+    "shared_capacity": 12288,
+    "descriptor_ticks": [0, 2],
+    "four_bit_extra_ticks": 1,
+    "readout_ticks": 3,
+    "tolerance_denominators": [512, 256, 128, 64, 32],
+    "scope": "Paired hardware im2col and Winograd on identical captured inputs and filters. Exact search of per-tile format menus with fixed mask sites and bank calendars. Test spatial, ReLU and matrix-readout quality separately."
+}
