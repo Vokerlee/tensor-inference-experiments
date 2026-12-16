@@ -1,0 +1,12 @@
+{
+    "inputs": {
+        "reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip": "0d2a6b6924dfbf8a65556a7c757e3b8d58ac2dd4f5de6af136fd68a1b8b64619",
+        "reports/statistics/2026-12-16-conv-composed-service/evidence.zip": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2",
+        "data/conv-composed-service-20261216/protocol.json": "2d4d5ee36f0ca1745b1cc30ed05c66e3c952a40cc9b34338c4e257957d0d181f",
+        "data/lowbit-convolution-vector-contract-20261216/protocol.json": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9"
+    },
+    "comparator_slots": [0, 1, 4, 8, 16, 20, 32, 64, 96, 128],
+    "missing_winograd_tokens": [0, 1, 16, 128],
+    "probe_words": [[0, 0, 0], [0, 1, 0]],
+    "scope": "The audited all-knee, zero-MSE, width-8 symmetric-INT4 phase witness. Both probe words belong to every first-tile capture. Existing late reads and promoted reads deliver original words once, with a choice between zero or more modeled comparator slots. Adaptive comparison can stop on the first nonzero scalar. The side input is known before source acquisition. Missing Winograd state is loaded over the external link after deciding, before the first LHS send, with preparation overlapping. Direct weights are warm in all cases. Modeled fixed phase orders, delays, buffers and service from the archived convolution experiment, with no silicon or quantizer timing claim."
+}
