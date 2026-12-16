@@ -1,0 +1,45 @@
+{
+    "source_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+    "bank_protocol": "data/banked-compact-observer-20261216/protocol.json",
+    "source_pitches": [
+        8,
+        24
+    ],
+    "ring_depths": [
+        32,
+        64
+    ],
+    "layouts": [
+        "aligned",
+        "alternating"
+    ],
+    "write_gaps": [
+        2
+    ],
+    "ports": [
+        "shared",
+        "separate"
+    ],
+    "preparation_gaps": [
+        2,
+        4,
+        6
+    ],
+    "cache_budgets": [
+        8192,
+        16384,
+        32768,
+        65536
+    ],
+    "tolerance_denominators": [
+        64,
+        256,
+        1024,
+        4096
+    ],
+    "winograd_preparation_latencies": [
+        4,
+        8
+    ],
+    "scope": "Matched exact spatial reference; finite separable vector transform, activation packing, matrix partial-return rounding and inverse. Constant modes tested at common tolerance, bank and byte budgets. No native timing or energy measurement."
+}
