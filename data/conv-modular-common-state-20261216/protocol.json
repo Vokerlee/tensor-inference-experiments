@@ -1,0 +1,12 @@
+{
+    "inputs": {
+        "reports/statistics/2026-12-16-conv-late-side-input/evidence.zip": "defeb77299113a0286453e0eaa801bb45e74b816599e61aebbc3223f18a689d0",
+        "data/lowbit-convolution-vector-contract-20261216/protocol.json": "75f8b1300bbc0dd12f6b8cf146bab185f6d88d43283ccc5c9e1a6a0f514f3ce9"
+    },
+    "exhaustive_pair_widths": [2, 3, 4, 8],
+    "stress_tile_widths": [4, 8, 16],
+    "workload_source_widths": [8, 16],
+    "carry_checks_per_slot": [4, 16, 64],
+    "source_cache_budgets_bytes": [4096, 8192, 16384, 32768],
+    "scope": "A certified common signed-integer lattice. Compare vertical F(2,3) outer differences using raw activation plus exact auxiliary differences, reversible wrapped differences with anchors, and raw alone. Source coordinates reconstruct exactly before source quantization; transform coordinates reconstruct exactly before transformed activation quantization. Upper width and addition counts are exact for the declared representation. Work/space projection applies to the preparation cut, with byte-aligned columns and separate captured-tile or shared resident-source accounting. Costs for alignment into a common lattice, cache ports, post-preparation schedules, and hardware energy are outside the projection."
+}
