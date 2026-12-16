@@ -1,0 +1,55 @@
+name: Late-vector paid size observation verification
+run-name: Late-vector paid size observation at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-paid-size-observation-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-paid-size-observation:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-paid-size-observation.yml
+                      /data/ltx-paid-size-observation-20261216/protocol.json
+                      /data/ltx-late-vector-admission-20261216/protocol.json
+                      /data/ltx-silu-retention-20261216/protocol.json
+                      /reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip
+                      /scripts/ltx_late_vector_admission.py
+                      /scripts/ltx_ordered_completion_credit.py
+                      /scripts/ltx_paid_size_observation.py
+                      /scripts/audit_ltx_paid_size_observation.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compare speculative size acquisition policies
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_paid_size_observation.py --output results/ltx-paid-size-observation
+            - name: Independently tick-replay probes and retirement
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_ltx_paid_size_observation.py --directory results/ltx-paid-size-observation
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/ltx-paid-size-observation.yml data/ltx-paid-size-observation-20261216/protocol.json scripts/{ltx_paid_size_observation,audit_ltx_paid_size_observation,research_log_capsule}.py
+                  if [[ -d results/ltx-paid-size-observation ]]; then
+                      python scripts/research_log_capsule.py results/ltx-paid-size-observation
+                  fi
