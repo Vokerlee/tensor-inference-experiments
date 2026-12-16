@@ -1,0 +1,11 @@
+{
+    "inputs": {
+        "reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip": "0d2a6b6924dfbf8a65556a7c757e3b8d58ac2dd4f5de6af136fd68a1b8b64619",
+        "reports/statistics/2026-12-16-conv-composed-service/evidence.zip": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2",
+        "data/conv-composed-service-20261216/protocol.json": "2d4d5ee36f0ca1745b1cc30ed05c66e3c952a40cc9b34338c4e257957d0d181f"
+    },
+    "receiver_wait_slots": [0, 8, 16, 24, 32, 48, 64, 96, 128, 256],
+    "discarded_prepare_limits": [0, 16, 32, 64, 128, 256],
+    "prepared_operand_limits": [16384, 65536, 262144],
+    "scope": "Use the dense INT4 witness with an identical phase-zero source and disjoint receiving menus. The receiver label arrives at a known time with a hidden value. Source reads and capture can be shared. One nonpreemptive preparation resource may materialize direct and Winograd tile prefixes before the label. All speculative jobs must finish by the label. No LHS send, matrix compute or output emission occurs before the label. Unused prepared operands are discarded at the label, and both RHS views are warm. Optimize worst final completion, then the sum across branches, then discarded preparation. Use conservative live storage and exact fixed post-label service order. This finite controller cannot claim a silicon or energy result."
+}
