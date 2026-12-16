@@ -1,0 +1,67 @@
+name: Convolution timed mask search verification
+run-name: Convolution timed mask search at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-timed-mask-search-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-timed-mask-search:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-timed-mask-search.yml
+                      /data/conv-timed-mask-search-20261216/protocol.json
+                      /data/conv-receiver-schedule-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-receiver-energy/evidence.zip
+                      /data/conv-arbitrated-link-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /scripts/conv_link_event_program.py
+                      /scripts/conv_credit_cycle_bound.py
+                      /scripts/conv_lend_period_witness.py
+                      /scripts/audit_conv_lend_period_witness.py
+                      /scripts/conv_lend_link_slots.py
+                      /scripts/audit_conv_receiver_schedule.py
+                      /scripts/conv_receiver_schedule.py
+                      /scripts/conv_timed_mask_search.py
+                      /scripts/audit_conv_timed_mask_search.py
+                      /scripts/audit_conv_lend_link_slots.py
+                      /scripts/conv_supported_release_service.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Search precision masks by a certified periodic lower bound
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_timed_mask_search.py --output results/conv-timed-mask-search
+            - name: Audit the covered action space and all visited period certificates
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_timed_mask_search.py --directory results/conv-timed-mask-search
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-timed-mask-search.yml data/conv-timed-mask-search-20261216/protocol.json scripts/{conv_timed_mask_search,audit_conv_timed_mask_search,research_log_capsule}.py
+                  if [[ -d results/conv-timed-mask-search ]]; then
+                      python scripts/research_log_capsule.py results/conv-timed-mask-search
+                  fi

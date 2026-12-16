@@ -1,0 +1,16 @@
+{
+    "schedule_protocol_sha256": "67cba5120df9731a8f8771d503d9ed016202f7bde6fbeb46c292f9384e9f30b4",
+    "calendar": "FFFFR",
+    "result_bytes": 10240,
+    "leaf_budget": 22,
+    "settings": [
+        ["SANA/4", "positive", 1, "contrast", "direct", "charged"],
+        ["SANA/4", "positive", 1, "contrast", "direct", "realized"],
+        ["SANA/4", "positive", 1, "relu", "direct", "charged"],
+        ["SANA/4", "positive", 0, "contrast", "external", "charged"],
+        ["SANA/4", "positive", 0, "contrast", "external", "realized"],
+        ["SANA/4", "positive", 0, "relu", "external", "charged"],
+        ["LTX-128/9", "signed", 1, "relu", "local", "charged"],
+        ["LTX-128/9", "signed", 0, "contrast", "local", "realized"]
+    ]
+}
