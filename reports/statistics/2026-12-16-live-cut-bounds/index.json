@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "d90b972ce9146147b9b70cd2d8161a56b8cac08f",
+  "source_tag": "snapshot/live-cut-bounds-v4-20261216",
+  "run": 49903857645,
+  "job": 153798098332,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/live-cut-bounds.yml",
+      "bytes": 2239,
+      "sha256": "78b95e6287bcc1c93cd2c3a3b80e4c2b6f5e04902d6f512d09e934105b5e84bb"
+    },
+    {
+      "path": "data/live-cut-bounds-20261216/protocol.json",
+      "bytes": 696,
+      "sha256": "069d37e729440b8b0793066e5dd4995f48727520f8efc5dd3127759c5d607972"
+    },
+    {
+      "path": "data/delayed-affine-readout-20261216/protocol.json",
+      "bytes": 789,
+      "sha256": "9b34f2f8c8e32d73076030a8cad943ad33570783eea964f56f3bb9ce58f4f2ae"
+    },
+    {
+      "path": "scripts/live_cut_bounds.py",
+      "bytes": 25193,
+      "sha256": "89ffbb43cc4884a3574a3f83e7aaf026fc3a65db9258b4425a95b987f346e53d"
+    },
+    {
+      "path": "scripts/delayed_affine_readout.py",
+      "bytes": 19625,
+      "sha256": "3d6fc604b85a5ca95aabd1a532442c40a88048e59e6d7438a53da275643998d1"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-delayed-affine-readout/evidence.zip",
+      "bytes": 24978,
+      "sha256": "7af54283ea97e4741ffda9bccc2f25f713cd143b534b17ce825530a1f340501c"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-banked-compact-observer/evidence.zip",
+      "bytes": 63363,
+      "sha256": "8182810e59ae14ff2ea0f05ad1dc07a062308dd81e974800002c3664a90bfc66"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 20555,
+      "sha256": "9b0d79a808723b0879f66034028ad98948565489960537f12fe8d7c8cde1fc08"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 21537,
+      "sha256": "4ac989415d03165a64f13df07c6a490c1f9adf127602d6ab2ce364c818a4113b",
+      "payload_sha256": "0c4d2e9e6f1e515e026dac584a8be3f309ff1ecdf8cd4d4740c4b465b4dc58b1",
+      "payload_bytes": 60233
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 24902,
+      "sha256": "75075b2fa852afe34970392d8eb9e10fb2204e9d3b07bccdef44456ee57d6b75",
+      "payload_sha256": "a6a6c939062a4f09231a381170dcb4e578aebaa6a27bbe0bd4c9b7880741618a",
+      "payload_bytes": 64683
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 25696,
+      "sha256": "78f0dc9da3028fff2c73c945773a088687b928970ef2ccadf98f52ae56656a77",
+      "payload_sha256": "ebc4b5e434fef774b14dc26e2b48c2ec76f900d77d375e1114ba4fb898ca7aed",
+      "payload_bytes": 66021
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 27567,
+      "sha256": "08ea5167d4b9b4f3cca13b716c71cc3ce61daf86d61d6c63d000034e7024de63",
+      "payload_sha256": "869e82c3f49cacc23998ac8bb9108ac97ca52fb52b818dcee93d22743d8486ca",
+      "payload_bytes": 68409
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49902396599,
+      "outcome": "success",
+      "job": 153792768014,
+      "attempt": 1,
+      "tag": "snapshot/live-cut-bounds-v1-20261216",
+      "source_commit": "ac65d88de28d211f11bbcdac55ded1ca19cfaf60"
+    },
+    {
+      "run": 49902633402,
+      "outcome": "success",
+      "job": 153793644706,
+      "attempt": 1,
+      "tag": "snapshot/live-cut-bounds-v2-20261216",
+      "source_commit": "d3c14d63dcd3a0e13cfc5e060268cee5eb26dc88"
+    },
+    {
+      "run": 49903391296,
+      "outcome": "success",
+      "job": 153796448603,
+      "attempt": 1,
+      "tag": "snapshot/live-cut-bounds-v3-20261216",
+      "source_commit": "816acc4438f491ae193827e2870d467cac66edc0"
+    }
+  ]
+}
