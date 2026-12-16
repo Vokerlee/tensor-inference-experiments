@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "8f3cd015a4a787b21186a5e2dfcd9d66dfa65a07",
+  "source_tag": "snapshot/centered-moment-allocation-v3-20261216",
+  "run": 49898529699,
+  "job": 153778614336,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/centered-moment-allocation.yml",
+      "bytes": 2902,
+      "sha256": "baba58bd5c9d3e32464256a7cad15c2a887ee1a4b6bdf79109fa3c37204254e6"
+    },
+    {
+      "path": "data/centered-moment-allocation-20261216/protocol.json",
+      "bytes": 424,
+      "sha256": "16115b0f355966da8ce6d05cda0bf54328f81075a5d0ed4e985c1fc6a0b4113a"
+    },
+    {
+      "path": "data/ltx-rms-prefix-20261216/protocol.json",
+      "bytes": 2978,
+      "sha256": "292458d635f91dd117bae5f7e37a93c142d974d72ced28adadc37cee70724c42"
+    },
+    {
+      "path": "scripts/centered_moment_allocation.py",
+      "bytes": 19233,
+      "sha256": "084e492b04acda3e1202afa7ed760bc3a6c79cef1111dd1be46b77d783637e2b"
+    },
+    {
+      "path": "scripts/ltx_rms_prefix.py",
+      "bytes": 6140,
+      "sha256": "308d0fa601d7f84cb8c8cf2026cd4d796f0e9a1b7d17e2179b7c8150f95ff195"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/probe_partial_gram_contrast.py",
+      "bytes": 11342,
+      "sha256": "7a4f9420ecafc0a86d92b8e4935de99e5b582ac6d156e35b076910a70527500e"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz",
+      "bytes": 310192,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fixed-weight-vectors.npz",
+      "bytes": 24270750,
+      "sha256": "7bdd14b59236e894dc119b923519913cfddc69cb98f6746920194e72df52baca"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/fine8-sources-000.npz",
+      "bytes": 4538816,
+      "sha256": "2db144367f8151c39aa9f716c53da3dfc0f10b1a3dcbde9d5f3f8bfcf1467238"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-packet-heldout/cpu-grn-heldout-fine8-200-holdout-20261204/report.json.gz",
+      "bytes": 1218056,
+      "sha256": "9ce61626f288c1b4d067b644b2023e9b1c691eb53a586c5db91dc8309e2dfe90"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 3769,
+      "sha256": "bd449590563b225df4b2a9405e9cb076a6e91190906d36d293e24b766bce4fec"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 6035,
+      "sha256": "6ded94ccfd051566847467b7b3b7d3fefa6b6ca4fd38710b9e15a07660f6a606",
+      "payload_sha256": "3b73e52eb229e10007aa33830ea0b2cea0613203eab24eb3b77a78859cdbec7b",
+      "payload_bytes": 48318
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 8798,
+      "sha256": "b0cd19ef45be21c56ce44e8fff873ca0f4ebfe3a173d2f8c0fa2954e8ca622ce",
+      "payload_sha256": "236f67b2c807c063a3f7c06fb73bc6c9ca25545c3b3530f79b47a8d69bc96c6f",
+      "payload_bytes": 48696
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 10443,
+      "sha256": "3a8c9fe2504729a5e59176967fbe534f9ea75853e91f20165d752d27b774011b",
+      "payload_sha256": "da6a11ed66ba70451e5079c98dadab0cd68c879206a32649529745a6c7decf0c",
+      "payload_bytes": 53572
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49897820245,
+      "outcome": "failure",
+      "job": 153776011781,
+      "attempt": 1,
+      "tag": "snapshot/centered-moment-allocation-v1-20261216",
+      "source_commit": "6305292e77908da73641c57d02e9fce43416b488"
+    },
+    {
+      "run": 49898139985,
+      "outcome": "success",
+      "job": 153777181833,
+      "attempt": 1,
+      "tag": "snapshot/centered-moment-allocation-v2-20261216",
+      "source_commit": "9c10eace9aad67ec3618bb8cdb55bba26588462b"
+    }
+  ]
+}
