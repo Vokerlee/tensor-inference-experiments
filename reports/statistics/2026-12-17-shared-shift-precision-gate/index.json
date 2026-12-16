@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "556be001da40cb40126340382089d9569874e890",
+  "source_tag": "snapshot/shared-shift-precision-gate-v2-20261217",
+  "run": 49929636845,
+  "job": 153889471136,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/shared-shift-precision-gate.yml",
+      "bytes": 2138,
+      "sha256": "87c8d2a1d17a93f67e3a918764ea5bcae403bb2cd8c83482e0126c314c27375a"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 10891,
+      "sha256": "f563c0810c1eefa7f6a6c9a4adb4100b8bddc2ce5f2c07e39ae719eb1f47d6e1"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 30311,
+      "sha256": "db4626e7638e6e30ebaa623331ee00a6cb723f6e3f9a6c9ca70957dcf5734b9e"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 15620,
+      "sha256": "3ad19664ad1e6d690723983f8b61f75acde7ea0f24ab2eeb4edaf23ca5e32d66",
+      "payload_sha256": "d95617ad2218d7753f2315d84ba78b523d24ccb0a38add02e6260da070fd17e5",
+      "payload_bytes": 55419
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 37040,
+      "sha256": "a0957cc7175eea443fa1d1e75fe303249cab209ea0b408c62dbe3b23e6105b18",
+      "payload_sha256": "a1c309892b3bb812f6e0016b52cc739c31cdb505f870b5fc7a3111f7cecd4c2b",
+      "payload_bytes": 83507
+    }
+  ],
+  "members": [
+    "records.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49929196902,
+      "outcome": "success",
+      "job": 153887936316,
+      "attempt": 1,
+      "tag": "snapshot/shared-shift-precision-gate-v1-20261217",
+      "source_commit": "151c32bba742008d81cd9d51b94811ab9999bfc8"
+    }
+  ]
+}
