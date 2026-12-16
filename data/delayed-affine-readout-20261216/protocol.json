@@ -1,0 +1,13 @@
+{
+    "capture_protocol": "data/learned-column-observer-20261216/protocol.json",
+    "source_rows": 8,
+    "input_lanes": 128,
+    "output_lanes": 128,
+    "cohorts": [1, 4],
+    "source_gaps": [1, 4, 12],
+    "moment_lags": [0, 4, 12],
+    "epilogue_ticks": [1, 3],
+    "capacities": [1024, 4096, 16384, 65536],
+    "tolerance_denominators": [64, 256, 1024],
+    "scope": "Exact delayed-affine identity, finite grouped LayerNorm-to-GEMM replay, and equal-resource wait, early, and mixed issue calendars on complete learned matrices."
+}
