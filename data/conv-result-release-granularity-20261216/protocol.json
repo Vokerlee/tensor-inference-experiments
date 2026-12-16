@@ -1,0 +1,9 @@
+{
+    "cohort_protocol": "data/conv-cohort-service-20261216/protocol.json",
+    "cohort_protocol_sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c",
+    "choices": ["independent", "shared", "winograd"],
+    "input_slots": 2,
+    "result_budget_bytes": [10240, 11264, 20480],
+    "layouts": ["whole", "direct_site", "winograd_phased", "both"],
+    "scope": "Preserve the previous matched INT8 convolution masks at ReLU tolerance 1/64, tile orders, fixed matrix and converter issue order, whole warm source tiles, and external inverse. Compare compact whole tile reservations with per-site direct allocation and release, and phased Winograd release. Winograd always reserves 10240 bytes initially. The phase variant releases 8192 after the inverse and each 512-byte spatial output after the vector receiver. Direct uses either the original 2048-byte reservation or 512 bytes per site. Keep all stage rates fixed; the ideal lifetime split has no extra allocation, bank, or encoding overhead. Enumerate exact mode mixtures with fixed per-tile issue schedules."
+}
