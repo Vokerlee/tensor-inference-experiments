@@ -1,0 +1,54 @@
+name: Archived GRN selective direction verification
+run-name: Archived GRN selective directions at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/archived-grn-selective-directions-*
+
+permissions:
+    contents: read
+
+jobs:
+    archived-grn-selective-directions:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/archived-grn-selective-directions.yml
+                      /data/archived-grn-selective-directions-20261216/protocol.json
+                      /data/archived-grn-fc2-credit-20261216/protocol.json
+                      /scripts/archived_grn_selective_directions.py
+                      /scripts/audit_archived_grn_selective_directions.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip
+                      /reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip
+                      /reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay conditional acquisition from frozen inputs
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/archived_grn_selective_directions.py --output results/archived-grn-selective-directions
+            - name: Audit each reveal and final affordable subset
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_archived_grn_selective_directions.py --directory results/archived-grn-selective-directions
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/archived-grn-selective-directions.yml data/archived-grn-selective-directions-20261216/protocol.json scripts/{archived_grn_selective_directions,audit_archived_grn_selective_directions,research_log_capsule}.py
+                  if [[ -d results/archived-grn-selective-directions ]]; then
+                      python scripts/research_log_capsule.py results/archived-grn-selective-directions
+                  fi
