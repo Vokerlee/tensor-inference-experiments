@@ -11,7 +11,7 @@ from pathlib import Path
 from conv_budgeted_issues import round_group
 from conv_receiver_energy import dot
 from learned_wan_receiver_admission import (
-    LANES, TAPS, bound_receiver, ceil_ratio, dyadic_radius, files, masks, metrics,
+    LANES, TAPS, bound_receiver, ceil_ratio, ceil_sqrt, dyadic_radius, files, masks, metrics,
     packets, receive, schedule, view_order, wan_sources, wan_weights,
 )
 from receiver_certificate_frontier import Interval, envelope, moments, nonlinear
@@ -307,6 +307,25 @@ def timed_menu(spec, previous, bases, method, rank, units, receiver_rate, linked
                 receiver_direction_products=rank * len(required) * previous["outputs"] * width)
 
 
+def rank_floor(kernels, group, ranks):
+    """Integer Gram lower bounds on residual weight energy for any rank."""
+    records = []
+    for block, weights in enumerate(kernels):
+        # One predetermined contiguous group in every learned kernel block.
+        head = [row[:group] for row in weights]
+        columns = list(zip(*head, strict=True))
+        gram = [[dot(a, b) for b in columns] for a in columns]
+        trace = sum(row[i] for i, row in enumerate(gram))
+        square_trace = sum(value * value for row in gram for value in row)
+        assert trace > 0 and square_trace > 0
+        uniform_half = ceil_ratio(9 * trace * trace, 16 * square_trace)
+        records.append(dict(block=block, trace=trace, square_trace=square_trace,
+                            half_radius_minimum_rank=uniform_half,
+                            lower={str(r): max(0, trace - ceil_sqrt(r * square_trace)) for r in ranks}))
+    return records
+
+
+
 def component_oracle(left, right, refs, measured, floor):
     # Diagnostic: exact finite preactivation errors, same remaining reference
     # intervals and ReLU data. Never used to choose a physical format.
@@ -389,7 +408,7 @@ def replay(spec, phase):
     parent = read_archive(spec["wan_evidence"])
     assert parent["protocol_sha256"] == sha256((ROOT / spec["wan_protocol"]).read_bytes()).hexdigest()
     verified = files(previous)
-    results, prepared, calendars = [], {}, {}
+    results, prepared, calendars, geometry = [], {}, {}, {}
     samples = {(case["call"], case["temporal_pair"], case["position"]): case for case in parent["cases"]}
     checks = independent_controls()
     print("independent directional controls", checks, flush=True)
@@ -401,6 +420,7 @@ def replay(spec, phase):
             bases, panels = prepare(kernels, spec["group"])
             linked_weights = temporal_difference_weights(kernels, spec["group"])
             prepared[layer] = kernels, unit, bases, panels, linked_weights
+            geometry[layer] = rank_floor(kernels, spec["group"], [r + 1 for r in spec["ranks"]])
             menus = {}
             for method, rank, units, rate in product(spec["static_layouts"], spec["ranks"],
                                                      spec["directions_per_tick"], spec["receiver_terms_per_tick"]):
@@ -423,7 +443,7 @@ def replay(spec, phase):
             results.append(dict(layer=layer, call=call, temporal_pair=pair, position=pos,
                                 fixed_masks=fixed_masks, quality=data))
         print("matched directional cases", call, len(results), flush=True)
-    return dict(checks=checks, cases=results, calendars={
+    return dict(checks=checks, cases=results, geometry=geometry, calendars={
         str(layer): {key: {**{k: v for k, v in menu.items() if k != "choices"},
                            "choices": {",".join(map(str, choice)): row for choice, row in menu["choices"].items()}}
                      for key, menu in layer_rows.items()} for layer, layer_rows in calendars.items()
@@ -435,6 +455,7 @@ def combine(prefix, protocol):
     first, second = fragments
     assert all(f["protocol_sha256"] == sha256(protocol).hexdigest() for f in fragments)
     assert first["checks"] == second["checks"] and first["calendars"] == second["calendars"]
+    assert first["geometry"] == second["geometry"]
     cases = first["cases"] + second["cases"]
     identity = {(r["call"], r["position"], r["temporal_pair"]) for r in cases}
     assert len(identity) == len(cases) == 24
