@@ -1,0 +1,52 @@
+name: Late-vector payload admission verification
+run-name: Late-vector payload admission at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-late-vector-admission-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-late-vector-admission:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-late-vector-admission.yml
+                      /data/ltx-late-vector-admission-20261216/protocol.json
+                      /data/ltx-silu-retention-20261216/protocol.json
+                      /reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip
+                      /scripts/ltx_late_vector_admission.py
+                      /scripts/audit_ltx_late_vector_admission.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compose certified panel payloads and shared vector service
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_late_vector_admission.py --output results/ltx-late-vector-admission
+            - name: Independently verify reservation and replay optima
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_ltx_late_vector_admission.py --directory results/ltx-late-vector-admission
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/ltx-late-vector-admission.yml data/ltx-late-vector-admission-20261216/protocol.json scripts/{ltx_late_vector_admission,audit_ltx_late_vector_admission,research_log_capsule}.py
+                  if [[ -d results/ltx-late-vector-admission ]]; then
+                      python scripts/research_log_capsule.py results/ltx-late-vector-admission
+                  fi
