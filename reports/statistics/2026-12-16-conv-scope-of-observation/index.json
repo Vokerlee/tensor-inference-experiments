@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "df3019805e4507ab77d76256250d051574c08b12",
+  "source_tag": "snapshot/conv-scope-of-observation-v2-20261216",
+  "run": 49746485904,
+  "job": 153247260501,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-scope-of-observation.yml",
+      "bytes": 3483,
+      "sha256": "2f32aa2cdb86306cf969c70f0dea3d16d64cb1c49cc97e4d65788e2babdda3cf"
+    },
+    {
+      "path": "data/conv-scope-of-observation-20261216/protocol.json",
+      "bytes": 1308,
+      "sha256": "35624ca8a3652baaf59209d1644125aeb98a27d59cb1a05c6a003209b3c9843a"
+    },
+    {
+      "path": "data/conv-lifetime-information-budget-20261216/protocol.json",
+      "bytes": 1032,
+      "sha256": "5630e81b5405bad4d94536a9bd7d4ca7a5e170b317985401ff2952f9b76bc246"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-lifetime-information-budget/evidence.zip",
+      "bytes": 6465,
+      "sha256": "d174d68bbce9cf4061a8d2c57ffa5dbd3b3c4d8068a5ed21330551697caaf3c3"
+    },
+    {
+      "path": "data/conv-release-overhead-budgets-20261216/protocol.json",
+      "bytes": 1160,
+      "sha256": "4fc6edc22a675036611781e4182bc5cd2793c8d0a08bc0063540e2c7c231aaed"
+    },
+    {
+      "path": "data/conv-result-release-granularity-20261216/protocol.json",
+      "bytes": 1084,
+      "sha256": "860724ca33b56fda212ae4c4e7686c2f4e015fa202a9b478e4dd6aa3e9ea2050"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-result-release-granularity/evidence.zip",
+      "bytes": 7546,
+      "sha256": "e01be3701ec1f5d8beaef4ceab0b2c0c1e5b9c103c49a96d92837a55ac2f9750"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_result_release_granularity.py",
+      "bytes": 5928,
+      "sha256": "a95699ad4f7310c8363f44bd28e29aedaf4d415f6558f5ea0fc458ca5d583590"
+    },
+    {
+      "path": "scripts/conv_release_overhead_budgets.py",
+      "bytes": 8208,
+      "sha256": "f8cefae1845e3a44fb0b1b98fa39c8e7800ba366d8c74f874150decfb44a12cd"
+    },
+    {
+      "path": "scripts/conv_lifetime_information_budget.py",
+      "bytes": 6963,
+      "sha256": "f21c40cf907ee47d6781e6ca4b30fb63e7683256c8ce5de15ff5f18c365d3474"
+    },
+    {
+      "path": "scripts/audit_conv_lifetime_information_budget.py",
+      "bytes": 8455,
+      "sha256": "303bd6e6bfa989bebc37a85fd62b4edf336c606efaefd61d3a66046d97d7bf4b"
+    },
+    {
+      "path": "scripts/audit_conv_release_overhead_budgets.py",
+      "bytes": 10024,
+      "sha256": "d60f41036144bd720faa251e06534b186015ccb9aea6c9225bd7dcc9e73b708a"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/audit_conv_cohort_service.py",
+      "bytes": 11221,
+      "sha256": "eef3a0dee007af8d60aca31ebbf498a3a27d65bd76481615f5f817be25fb7e1e"
+    },
+    {
+      "path": "scripts/conv_scope_of_observation.py",
+      "bytes": 8545,
+      "sha256": "d7aac4be923b3be83727bc0e71625138ff065774c38fd995a2abd5025bfb908c"
+    },
+    {
+      "path": "scripts/audit_conv_scope_of_observation.py",
+      "bytes": 13290,
+      "sha256": "9ae2e3f855909875d9a5a8862bd77b0e657aac1dc77a928f70ef198e95a49b22"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 7544,
+      "sha256": "f43018944816509f0a599708b1c86e96b4df5deb87df0907097f3bf8afb2d7fe"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 14855,
+      "sha256": "e98ebc4b8062b53349038fe6ac52a60603206d8ce1f3df7f737bf7f66d625f62",
+      "payload_sha256": "37908a50a7903eb56e1195bb2e84fedcd678a2a94ed75136009c9df3e6042c2b",
+      "payload_bytes": 62174
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
