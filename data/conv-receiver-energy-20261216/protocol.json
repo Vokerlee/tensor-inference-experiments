@@ -1,0 +1,8 @@
+{
+    "source_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+    "source_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+    "previous_evidence": "reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip",
+    "previous_sha256": "1d4b8a822e61665745717c763bb4b9c115352e22908304e259c1e13117d85545",
+    "denominators": [32, 64],
+    "scope": "Two physical convolution lowerings, plus a shared-source control, evaluated at the same spatial output and at ReLU and horizontal difference receivers. The issue plans, synthetic filters, capture provenance and native operand quantization are inherited from the earlier budget study."
+}
