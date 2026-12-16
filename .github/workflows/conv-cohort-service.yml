@@ -1,0 +1,53 @@
+name: Convolution buffered cohort service verification
+run-name: Convolution buffered cohort service at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-cohort-service-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-cohort-service:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-cohort-service.yml
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/audit_conv_cohort_service.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Optimize fixed path choices across tile cohorts
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_cohort_service.py --output results/conv-cohort-service
+            - name: Verify all cohort choices with independent service graphs
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_cohort_service.py --directory results/conv-cohort-service
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-cohort-service.yml data/conv-cohort-service-20261216/protocol.json scripts/{conv_cohort_service,audit_conv_cohort_service,research_log_capsule}.py
+                  if [[ -d results/conv-cohort-service ]]; then
+                      python scripts/research_log_capsule.py results/conv-cohort-service
+                  fi
