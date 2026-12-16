@@ -1,0 +1,62 @@
+name: Convolution normalized readout verification
+run-name: Convolution normalized readout at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-normalized-readout-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-normalized-readout:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-normalized-readout.yml
+                      /data/conv-normalized-readout-20261216/protocol.json
+                      /data/conv-receiver-energy-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /reports/statistics/2026-12-16-conv-ingress-mass/evidence.zip
+                      /reports/statistics/2026-12-16-conv-local-cutoff/evidence.zip
+                      /scripts/conv_normalized_readout.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/audit_conv_causal_omission.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay timing and compare normalized readout contracts
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 120
+                  /usr/bin/time -v timeout 150s python scripts/conv_normalized_readout.py --output results/conv-normalized-readout
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -s results/conv-normalized-readout/summary.json ]]; then
+                      python scripts/research_log_capsule.py results/conv-normalized-readout
+                  fi
