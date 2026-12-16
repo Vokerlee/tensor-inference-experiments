@@ -66,9 +66,14 @@ jobs:
                   python-version: "3.12.16"
             - name: Audit directional support at learned Wan receiver cuts
               run: |
-                  ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/directional_wan_observer.py --output results/directional-wan-observer
+                  for phase in 0 1; do
+                      (
+                          ulimit -v 524288
+                          ulimit -t 150
+                          /usr/bin/time -v timeout 180s python scripts/directional_wan_observer.py --phase "$phase" --output results/directional-wan-parts/"$phase"
+                      )
+                  done
+                  python scripts/directional_wan_observer.py --combine results/directional-wan-parts --output results/directional-wan-observer
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
