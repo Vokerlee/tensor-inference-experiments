@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "9d71b610299bf1b485cb95df29bacd1435d0b39f",
+  "source_tag": "snapshot/conv-bank-deadlines-20261216",
+  "run": 49711716049,
+  "job": 153133601857,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-bank-deadlines.yml",
+      "bytes": 2255,
+      "sha256": "699be920413831630433aa050842c860815a910cb7061d77a54793bccc62d84e"
+    },
+    {
+      "path": "data/conv-bank-deadlines-20261216/protocol.json",
+      "bytes": 827,
+      "sha256": "8eb83511d383b7e68f151e75b373e1599e18124240f76cf113964acf5fa8927f"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5573,
+      "sha256": "04b23d45122b6220df749a51c3a62e3da5822d2fbba3d785f4b3a449ebcbd1a1"
+    },
+    {
+      "path": "scripts/audit_conv_bank_deadlines.py",
+      "bytes": 7763,
+      "sha256": "7968805b1d5a047fbe4013ebaeba5b3388de7ea55db65bef3005030196736f2a"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 86507,
+      "sha256": "adb40d4e04803dcf933be89e090c1a728fa83bdfeca23c11cadbe024aa078827",
+      "archive": "evidence.zip"
+    },
+    {
+      "bytes": 163335,
+      "sha256": "5dce62819ae4f136e303673bbc23a47f506d23ddb9dee6fe98e12138c2530b76",
+      "archive": "hosted.log"
+    }
+  ],
+  "members": [
+    "audit.json",
+    "schedule.json"
+  ],
+  "audit": {
+    "cases": 320,
+    "evaluated_suffix_cuts": 5150,
+    "rejected_corruptions": 3,
+    "pairs": 160,
+    "outcomes": {
+      "issue_count/im2col": 16,
+      "issue_count/winograd": 144,
+      "last_issue/im2col": 16,
+      "last_issue/winograd": 144,
+      "peak_words/tie": 159,
+      "peak_words/winograd": 1,
+      "startup/im2col": 153,
+      "startup/tie": 3,
+      "startup/winograd": 4
+    }
+  }
+}
