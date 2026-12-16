@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "archives": {
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz": {
+      "resolution": 128,
+      "call": 0,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382",
+      "bytes": 75882
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz": {
+      "resolution": 128,
+      "call": 1,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33",
+      "bytes": 145812
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call002.npz": {
+      "resolution": 128,
+      "call": 2,
+      "sha256": "bf5018af71c7bf537cdaa1ad0dd1c5c1daea7af3fd82f574970853bebc01be25",
+      "bytes": 136719
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz": {
+      "resolution": 128,
+      "call": 9,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db",
+      "bytes": 145919
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz": {
+      "resolution": 256,
+      "call": 0,
+      "sha256": "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96",
+      "bytes": 310192
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call001.npz": {
+      "resolution": 256,
+      "call": 1,
+      "sha256": "381e11d5526548f202b248dc0b6fc86bcc4c5660ca0b68f674c8b467c0c62edd",
+      "bytes": 713089
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call002.npz": {
+      "resolution": 256,
+      "call": 2,
+      "sha256": "2d45acf4db57d1ac42a5cb9675e4257bc88821007bc1f4556415766adb6d1b07",
+      "bytes": 667551
+    },
+    "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz": {
+      "resolution": 256,
+      "call": 9,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10",
+      "bytes": 711233
+    }
+  },
+  "panel": 128,
+  "channels": 1024,
+  "epsilon_denominator": 100000000,
+  "grid_bits": 192,
+  "tolerance_denominators": [
+    16,
+    32,
+    64
+  ],
+  "policies": [
+    "measured",
+    "maximum",
+    "exponent_bins",
+    "offline"
+  ],
+  "scope": "Native archived 1024-channel outputs of four LTX calls from one clip at two resolutions. Impose the traced first-call RMS recipient with exact original square sum and epsilon 1e-8 on these vectors. Last panel is available at normalization and is not retained. RNE INT4/POT, E4M3FN/POT and exact BF16 or FP32 carriers. Panel-causal measured, max-gap and exponent-bin bounds and a future-aware minimum-byte control. No actual FP32 accumulator order, next-layer inference, target buffer timing or energy measurement."
+}
