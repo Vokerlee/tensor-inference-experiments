@@ -1,0 +1,6 @@
+{
+    "convolution_protocol": "data/conv-receiver-energy-20261216/protocol.json",
+    "learned_gemm_protocol": "data/learned-column-observer-20261216/protocol.json",
+    "tolerance_denominators": [32, 64, 128],
+    "scope": "Compare the exact centered radius, a bit-length shift radius, and its monotone minimum across binary shifts. Use fixed convolution prefixes on both im2col and Winograd and all nonempty K256 masks for a captured learned GEMM. Compare reference-scale-matched linear, ReLU, contrast and imposed RMS receivers. Check exact-certificate triage with a shift-only lower radius; no clock or energy conclusions."
+}
