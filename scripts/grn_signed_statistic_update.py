@@ -1,0 +1,274 @@
+"""Recompute the native GRN statistic on captured activations and bound its effect."""
+
+import argparse
+from array import array
+from fractions import Fraction as F
+import gzip
+import json
+from math import fsum, isqrt, sqrt
+from pathlib import Path
+from zipfile import ZipFile
+
+from archived_grn_fc2_credit import CAPTURE, GRID, K, SPATIAL, load, npy, operands, units
+from learned_column_observer_inputs import bf16
+from ltx_lowering_receiver_comparison import load_array
+from shared_shift_precision_gate import covering_quantize, groups
+from whole_receiver_bounds import power_two
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EPS = F(1, 10**6)
+BITS = (8, 4)
+POSITIONS = (0, 1, 2, 3, 1024, 1025, 1026, 1027, 3128, 3129, 3130, 3131)
+MODES = ("unsigned", "local_sign", "shared_sign", "exact_root")
+DIVISORS = (32, 64, 128)
+
+
+def point(value):
+    return value, value
+
+
+def add(a, b):
+    return a[0] + b[0], a[1] + b[1]
+
+
+def sub(a, b):
+    return a[0] - b[1], a[1] - b[0]
+
+
+def mul(a, b):
+    products = [x * y for x in a for y in b]
+    return min(products), max(products)
+
+
+def divide(a, b):
+    assert 0 < b[0] <= b[1]
+    return mul(a, (1 / b[1], 1 / b[0]))
+
+
+def meet(a, b):
+    lo, hi = max(a[0], b[0]), min(a[1], b[1])
+    assert lo <= hi
+    return lo, hi
+
+
+def magnitude(a):
+    return max(abs(a[0]), abs(a[1]))
+
+
+def sum_bounds(items):
+    return sum(a for a, _ in items), sum(b for _, b in items)
+
+
+def outward(interval):
+    grid = 1 << 40
+    scaled_l, scaled_u = (x * grid for x in interval)
+    return F(scaled_l // 1, grid), F(-(-scaled_u // 1), grid)
+
+
+def root(value, unit):
+    step = 1 << 20
+    scaled = step * step * value
+    lower = isqrt(scaled)
+    upper = lower + (lower * lower < scaled)
+    return lower * unit / step, upper * unit / step
+
+
+def signed_root_change(energy, delta, original):
+    """Enclose the signed norm change without a square root on changed energy."""
+    assert -energy <= delta
+    if not energy:
+        assert delta == 0
+        return point(F(0))
+    t = F(delta, energy)
+    ratio = (t / (2 + min(F(0), t)), t / (2 + t / 2))
+    return mul(original, (min(ratio), max(ratio)))
+
+
+def controls():
+    checks = strict = 0
+    for a in range(1, 65):
+        x = root(a, F(1))
+        for b in range(0, 65):
+            change = signed_root_change(a, b-a, x)
+            exact = sqrt(b) - sqrt(a)
+            assert float(change[0]) - 1e-12 <= exact <= float(change[1]) + 1e-12
+            checks += 1
+            strict += magnitude(change) < x[1] + root(b, F(1))[1]
+    return dict(root_enclosures=checks, narrower_than_triangle=strict)
+
+
+def source_data(block):
+    name = f"stages.0.blocks.{block}.mlp.grn"
+    archive_path = CAPTURE / (name + ".npz")
+    manifest = json.loads(gzip.decompress((CAPTURE / "report.json.gz").read_bytes()))
+    record, = (c for c in manifest["calls"] if c["layer"] == name)
+    assert record["eps"] == float(EPS)
+    with ZipFile(archive_path) as file:
+        shape, source = load_array(file, "source", "<f4")
+        beta_words = npy(file, "beta", "<f4", (K,))
+    assert shape == (1, 56, 56, K)
+    wide = array("f", map(bf16, source))
+    exponent = -max(value.as_integer_ratio()[1].bit_length() - 1 for value in wide)
+    unit = power_two(exponent)
+    values = array("q", (a << (-exponent - (b.bit_length() - 1))
+                         for a, b in map(float.as_integer_ratio, wide)))
+    learned = load(block, POSITIONS)
+    weights, _, offsets = operands(learned)
+    gamma = [F(units(value), GRID) for value in learned[1]]
+    beta = [F(units(value), GRID) for value in beta_words]
+    return values, unit, weights, offsets, gamma, beta, learned[-1]
+
+
+def observe(source, precision):
+    """Emit shared diagonal statistics and retain only selected sample rows."""
+    original = [0] * K
+    changed = [0] * K
+    residual = [0] * K
+    rows = {}
+    for row in range(SPATIAL):
+        offset = row * K
+        x = source[offset:offset+K]
+        q = x if not precision else [v for panel in groups(x, 256)
+                                     for v in covering_quantize(panel, precision)]
+        if row in POSITIONS:
+            rows[row] = (x, q)
+        for j, (a, b) in enumerate(zip(x, q, strict=True)):
+            e = b-a
+            original[j] += a*a
+            changed[j] += e*(2*a + e)
+            residual[j] += e*e
+    return original, changed, residual, rows
+
+
+def coefficients(energy, changed, residual, unit, gamma):
+    wide = [root(a, unit) for a in energy]
+    total = sum_bounds(wide)
+    denominator = add(mul(total, point(F(1, K))), point(EPS))
+    normal = [meet(outward(divide(x, denominator)), (F(0), F(K))) for x in wide]
+    gain = [add(point(F(1)), mul(point(g), r)) for g, r in zip(gamma, normal, strict=True)]
+    signed = [outward(signed_root_change(a, b, x))
+              for a, b, x in zip(energy, changed, wide, strict=True)]
+    exact_changed = [root(a+b, unit) for a, b in zip(energy, changed, strict=True)]
+    exact_delta = [sub(q, x) for q, x in zip(exact_changed, wide, strict=True)]
+    radii = [root(value, unit)[1] for value in residual]
+    unsigned = [(-r, r) for r in radii]
+    controls = {"unsigned": unsigned, "local_sign": signed,
+                "shared_sign": signed, "exact_root": exact_delta}
+    updates = {}
+    relative_change = {}
+    for mode, delta in controls.items():
+        signed_total = sum_bounds(delta)
+        interval = mul(signed_total, point(F(1, K)))
+        if mode == "local_sign":
+            interval = -magnitude(interval), magnitude(interval)
+        lower = add(denominator, interval)
+        new_denominator = max(EPS, lower[0]), lower[1]
+        if mode == "exact_root":
+            new_denominator = meet(new_denominator, add(mul(sum_bounds(exact_changed),
+                                                            point(F(1, K))), point(EPS)))
+        relative_change[mode] = [float(t) for t in interval]
+        differences = []
+        for norm, d, g in zip(normal, delta, gamma, strict=True):
+            numerator = sub(d, mul(norm, interval))
+            if mode in ("shared_sign", "exact_root"):
+                others = signed_total[0]-d[0], signed_total[1]-d[1]
+                shared = sub(mul(d, sub(point(F(1)), mul(norm, point(F(1, K))))),
+                             mul(norm, mul(others, point(F(1, K)))))
+                numerator = meet(numerator, shared)
+            differences.append(outward(mul(point(g), divide(numerator, new_denominator))))
+        updates[mode] = differences
+    return gain, updates, relative_change
+
+
+def projected_norm(weights):
+    # Exact absolute row-sum bound for W W^T on the captured W8 bank.
+    return F(max(sum(abs(sum(x*y for x, y in zip(a,b,strict=True))) for b in weights) for a in weights),
+             GRID**2)
+
+
+def float_norm(energy, unit):
+    return [sqrt(a) * float(unit) for a in energy]
+
+
+def max_certified(norm, bound, limits):
+    return [int(bound * k*k <= norm) for k in limits]
+
+
+def sample_metrics(observation, unit, weights, offset, gamma, beta, norm_gain, directions):
+    energy, changed, residual, rows = observation
+    gain, deltas, mean_deltas = coefficients(energy, changed, residual, unit, gamma)
+    native = float_norm(energy, unit)
+    narrow = float_norm([a+b for a,b in zip(energy, changed, strict=True)], unit)
+    scale_w = fsum(native) / K + float(EPS)
+    scale_n = fsum(narrow) / K + float(EPS)
+    wide_g = [1 + float(g)*a/scale_w for g,a in zip(gamma,native,strict=True)]
+    trial_g = [1 + float(g)*a/scale_n for g,a in zip(gamma,narrow,strict=True)]
+    for new, old, ranges in zip(trial_g, wide_g, zip(*(deltas[m] for m in MODES), strict=True), strict=True):
+        assert all(float(lo)-1e-12 <= new-old <= float(hi)+1e-12 for lo,hi in ranges)
+    decoded_weights = [[w / GRID for w in row] for row in weights]
+    decoded_offset = [b / GRID**2 for b in offset]
+    report = []
+    for position, (x, q) in rows.items():
+        x = list(map(lambda v: v*unit, x))
+        q = list(map(lambda v: v*unit, q))
+        wide_value = [float(a)*g for a,g in zip(x,wide_g,strict=True)]
+        reduced_value = [float(a)*g for a,g in zip(q,trial_g,strict=True)]
+        frozen_value = [float(a)*g for a,g in zip(q,wide_g,strict=True)]
+        observed = [a-b for a,b in zip(reduced_value,wide_value,strict=True)]
+        observed_frozen = [a-b for a,b in zip(frozen_value,wide_value,strict=True)]
+        reference = fsum((y+float(b))**2 for y,b in zip(wide_value,beta,strict=True))
+        ref_bounds = [add(mul(point(a), g), point(b)) for a,g,b in zip(x,gain,beta,strict=True)]
+        lower = sum(max(F(0),lo,-hi)**2 for lo,hi in ref_bounds)
+        assert float(lower) <= reference * (1+1e-13)
+        output = [fsum(w*z for w,z in zip(vector,wide_value,strict=True))+b
+                  for vector,b in zip(decoded_weights,decoded_offset,strict=True)]
+        projected = [fsum(w*e for w,e in zip(vector,observed,strict=True)) for vector in decoded_weights]
+        frozen_projected = [fsum(w*e for w,e in zip(vector,observed_frozen,strict=True))
+                            for vector in decoded_weights]
+        dot_reference = fsum(v*v for v in output)
+        actual = fsum(e*e for e in observed)
+        actual_projected = fsum(e*e for e in projected)
+        bounds = {}
+        for mode, shifts in deltas.items():
+            ranges = [add(mul(point(b-a), g), mul(point(b), d))
+                      for a,b,g,d in zip(x,q,gain,shifts,strict=True)]
+            assert all(float(lo)-1e-11 <= e <= float(hi)+1e-11
+                       for (lo,hi),e in zip(ranges,observed,strict=True))
+            upper = sum(magnitude(e)**2 for e in ranges)
+            projected_upper = norm_gain*upper
+            assert actual <= float(upper) + 1e-10
+            assert actual_projected <= float(projected_upper) + 1e-10
+            bounds[mode] = dict(grn=float(upper), fc2=float(projected_upper),
+                                certifies=max_certified(lower, upper, directions))
+        report.append(dict(position=position, grn_ref=reference, grn_anchor=float(lower),
+                           fc2_ref=dot_reference, actual_grn=actual, actual_fc2=actual_projected,
+                           frozen_grn=fsum(e*e for e in observed_frozen),
+                           frozen_fc2=fsum(e*e for e in frozen_projected), bounds=bounds))
+    return report, mean_deltas
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--block", type=int, choices=range(3), required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    check = controls()
+    source, unit, weights, offsets, gamma, beta, inputs = source_data(args.block)
+    norm_gain = projected_norm(weights)
+    records = {}
+    for bits in BITS:
+        bundle = observe(source, bits)
+        report, mean = sample_metrics(bundle, unit, weights, offsets, gamma, beta, norm_gain, DIVISORS)
+        records[bits] = dict(cases=report, mean_changes=mean)
+        print(f"block {args.block} A{bits} complete", flush=True)
+    args.output.mkdir(parents=True, exist_ok=True)
+    payload = dict(block=args.block, controls=check, inputs=inputs, divisors=DIVISORS,
+                   records=records)
+    (args.output / f"block-{args.block}.json.gz").write_bytes(
+        gzip.compress(json.dumps(payload, allow_nan=False).encode(), mtime=0)
+    )
+
+
+if __name__ == "__main__":
+    main()
