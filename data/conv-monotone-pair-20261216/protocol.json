@@ -1,0 +1,14 @@
+{
+    "denominators": [32, 64, 128],
+    "fixture_levels": [-5, -2, 0, 3, 6],
+    "fixture_radii": [0, 1, 3],
+    "timing": {
+        "result_bytes": 10240,
+        "tile_count": 4,
+        "downstream_reservations": 2,
+        "downstream_operation_ticks": 4,
+        "calendars": ["FR", "FFFFR"],
+        "token_ticks": 2,
+        "rates": [[2, 2, 4, 4, 16, 24], [16, 4, 2, 4, 64, 48]]
+    }
+}
