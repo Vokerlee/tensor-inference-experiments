@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "b8a54498c03a08d8a843d052f1751a067bbf7439",
+  "source_tag": "snapshot/delayed-affine-readout-v5-20261216",
+  "run": 49900914335,
+  "job": 153787328091,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/delayed-affine-readout.yml",
+      "bytes": 2371,
+      "sha256": "04859c8b5882767188d27ee4e2e9afb9f3b3f9ab88c244413c7ce0abd39fbb2a"
+    },
+    {
+      "path": "data/delayed-affine-readout-20261216/protocol.json",
+      "bytes": 789,
+      "sha256": "9b34f2f8c8e32d73076030a8cad943ad33570783eea964f56f3bb9ce58f4f2ae"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "scripts/delayed_affine_readout.py",
+      "bytes": 19138,
+      "sha256": "5e7620abf7e5cb3bfef77e8ec8bfa63f34787f1564bc32fc6bb5dc68deba2140"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/whole-receiver-scope-20261215/manifest.json",
+      "bytes": 1818,
+      "sha256": "56eb022b7d06e37ff8dd2636a29e9c3bb7ac034b8d1ce2443bc0007f84ad836e"
+    },
+    {
+      "path": "data/whole-receiver-scope-20261215/weights.zip",
+      "bytes": 132848,
+      "sha256": "eeb4d7fb005c16e890c4571386d66603777720bccd63f36944457c14948aeb69"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 24978,
+      "sha256": "7af54283ea97e4741ffda9bccc2f25f713cd143b534b17ce825530a1f340501c"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5976,
+      "sha256": "2dfeb3d71eff1bfd35a5623b3cf61154da84ee58299878e379034d70e9f06ed2",
+      "payload_sha256": "eee2b788ee3b95002141f7989addfbb986c38bd56b6de53d540f59f59f031bf0",
+      "payload_bytes": 46172
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5550,
+      "sha256": "ff4308b40a51d396515ed0ca46720f390b901510df4444632658694402789b27",
+      "payload_sha256": "e8f85f0c094706b9be6cf2e697a12474c028bee5e301845fd39c6704bc56c904",
+      "payload_bytes": 43301
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 20676,
+      "sha256": "58232cc582c54d4b1177eb0e43a469fffd5721744d7e6e16d640a8772d3c4f83",
+      "payload_sha256": "dd22d3993c9b4ea25bb11d6e65f18d3e54a3fefcb36a21b192933902df3341b4",
+      "payload_bytes": 61447
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 22598,
+      "sha256": "6dae101272a600d7727f83c39d32bf8ade156330dcec16defe671e155e80da44",
+      "payload_sha256": "8a046e7c3ad72c14521010cd98c1ae70332024a9d72c11d4aed86422edb20510",
+      "payload_bytes": 63941
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 32010,
+      "sha256": "a5d9a1b803ab57b4c1a1eaa510e1b2f9bd38fb984aa9b91acdaecd93b103ed2a",
+      "payload_sha256": "49fea85c0fac6aa68569ab27fea4c0465367a862ca17cacbfa6242749377169b",
+      "payload_bytes": 76541
+    }
+  ],
+  "members": [
+    "cases.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49900039883,
+      "outcome": "failure",
+      "job": 153784140069,
+      "attempt": 1,
+      "tag": "snapshot/delayed-affine-readout-v1-20261216",
+      "source_commit": "e8767faa814c54847535e883bba8d53eab0aaa18"
+    },
+    {
+      "run": 49900251936,
+      "outcome": "failure",
+      "job": 153784906451,
+      "attempt": 1,
+      "tag": "snapshot/delayed-affine-readout-v2-20261216",
+      "source_commit": "c3420f2ab71735695fee67fa02194b5fd698db10"
+    },
+    {
+      "run": 49900479835,
+      "outcome": "success",
+      "job": 153785747408,
+      "attempt": 1,
+      "tag": "snapshot/delayed-affine-readout-v3-20261216",
+      "source_commit": "39c2fa067b32f805f7147ada6d78aaa0cc764a02"
+    },
+    {
+      "run": 49900767480,
+      "outcome": "success",
+      "job": 153786789166,
+      "attempt": 1,
+      "tag": "snapshot/delayed-affine-readout-v4-20261216",
+      "source_commit": "f43ecf969b6786e7d096b2f998aaf9bd07ba0f89"
+    }
+  ]
+}
