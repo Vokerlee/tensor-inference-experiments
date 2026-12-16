@@ -1,0 +1,14 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "rows_per_case": 4,
+    "tolerance": "32",
+    "shared_panels": 3,
+    "preload_layouts": [[0, 0, 0, 0], [0, 0, 6, 6], [6, 6, 6, 6]],
+    "branch_orders": ["aligned", "lag_two", "reverse"],
+    "allocations": ["whole_row", "split_at_last_use"],
+    "capacity_offsets": [-127, 0, 64, 128],
+    "scratch_bytes": [256, 512],
+    "scope": "Use the same LTX formats and imposed consumer orders as the last-use capacity experiment. For each row, test committing its next unwritten panel now, using a size certificate for this panel and full BF16 bounds for every other unwritten panel. Capacity is the baseline minimum guaranteed payload capacity plus a declared offset. Compare the exact admission threshold, unconditional wide admission, and raw staging charged to the same memory with a copy-and-free transition. Scratch stores a BF16 or FP32 panel and coexists with the copied payload until commit. The replay evaluates assumed certificates against archived outcomes; it does not implement a format observer or measure its service time."
+}
