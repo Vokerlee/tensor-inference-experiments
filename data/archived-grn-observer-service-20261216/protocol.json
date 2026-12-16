@@ -1,0 +1,15 @@
+{
+    "issue_ticks": 8,
+    "control_ticks": 1,
+    "source_gaps_ticks": [0, 16],
+    "return_ticks": [8, 16],
+    "private_tail_credits": [1, 2, 4],
+    "scalar_operations_per_issue": [256, 1024, 4096],
+    "observer_read_bytes_per_issue": [null, 1024],
+    "cohort_tolerance_divisors": [32, 64, 128],
+    "direction_caps": [1, 4, 8],
+    "per_row_setup_operations": 1152,
+    "per_direction_operations": 256,
+    "per_row_setup_read_bytes": 3072,
+    "per_direction_read_bytes": 512
+}
