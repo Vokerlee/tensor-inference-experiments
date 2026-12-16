@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "7595b1334bf2895dee0fcfa76487c5263e186219",
+  "source_tag": "snapshot/receiver-last-use-capacity-20261216",
+  "run": 49738471359,
+  "job": 153221185756,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/receiver-last-use-capacity.yml",
+      "bytes": 2591,
+      "sha256": "ddaa754e8d356641e7f0bf277d53ff4f5af975ee88c245f7240a59b2a5ab559b"
+    },
+    {
+      "path": "data/receiver-last-use-capacity-20261216/protocol.json",
+      "bytes": 1193,
+      "sha256": "93947c0f9a280d97c24d1c50d588a0b2620d59a488c43dd44fbfd8a6754c2ed2"
+    },
+    {
+      "path": "data/ltx-late-vector-admission-20261216/protocol.json",
+      "bytes": 1360,
+      "sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b"
+    },
+    {
+      "path": "data/ltx-silu-retention-20261216/protocol.json",
+      "bytes": 2177,
+      "sha256": "ca0b9093d4d36a96f2705debb39e7ce1bc08d96123743ba8ea736ecc09a9e325"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-ltx-silu-retention/evidence.zip",
+      "bytes": 125032,
+      "sha256": "cbfce928df81b0a1b028bb385167ee57f865486f6e17369c5b7bae9b9d7418ca"
+    },
+    {
+      "path": "scripts/ltx_late_vector_admission.py",
+      "bytes": 4592,
+      "sha256": "7e5f07807960c8020c77c6fbd07970a562f867711c5483ca4600ca7d4c4d5b83"
+    },
+    {
+      "path": "scripts/receiver_last_use_capacity.py",
+      "bytes": 4591,
+      "sha256": "d5d68217aeb408f13a9efac97bcf1df64d6fdacc6eca1324998ce41b0135d4dc"
+    },
+    {
+      "path": "scripts/audit_receiver_last_use_capacity.py",
+      "bytes": 7415,
+      "sha256": "7f8a203d918ae7fbcb6cc46ba705a9c434e57cb601899a034f4ea273c538ac7e"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 5609,
+      "sha256": "b83cc202cea8c3413cf6d88ef9d95b16b369f4d367dfc4cad4ae2f7cff095acd"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 12506,
+      "sha256": "9ef63b6badc1a1b9cb7802387b28cf988e44e6e18058904b18dad9162b5b3b28",
+      "payload_sha256": "cdca71baa44c58d44ecd4c8fdd8ac466d8d432917533442fe1a2a9ad807aff22",
+      "payload_bytes": 56497
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
