@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "0361b61bbfee546f6d01195aa57baed27f5e8292",
+  "source_tag": "snapshot/archived-grn-spectral-credit-20261216",
+  "run": 49767679604,
+  "job": 153318155287,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/archived-grn-spectral-credit.yml",
+      "bytes": 3757,
+      "sha256": "80e738161214b9b7f5aac52d965b6179c8a07bd0a8fbdebb50e62a2b0e9b5164"
+    },
+    {
+      "path": "data/archived-grn-spectral-credit-20261216/protocol.json",
+      "bytes": 260,
+      "sha256": "64d176921e344600e1bc2dc9b11b7b5f00a2e8f61820d3750b5b41c20621f715"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/audit_partial_gram_contrast.py",
+      "bytes": 14512,
+      "sha256": "a9391f0a209404494a29c6fd44af5d67255d9c283d03abf317d04b59d2cc60f7"
+    },
+    {
+      "path": "scripts/archived_grn_spectral_credit.py",
+      "bytes": 5019,
+      "sha256": "3afbbbd5ebfc902da43bba05781ad5fb76c61fe9d25971b2b78eab229530ba6c"
+    },
+    {
+      "path": "scripts/archived_grn_fc2_credit.py",
+      "bytes": 10651,
+      "sha256": "b52298f64de20e3e57a7c619c139db71b79517eaf971b036e0f638889f6f8ecf"
+    },
+    {
+      "path": "data/archived-grn-fc2-credit-20261216/protocol.json",
+      "bytes": 279,
+      "sha256": "c3f9032b571d0ffff4b788f86279bc57842ffca34de78625f4abb0ace13ac538"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip",
+      "bytes": 47116,
+      "sha256": "feb63d2504135c576823750a3fbe6cc414e678c04a57567596414e05d910ba28"
+    },
+    {
+      "path": "scripts/audit_archived_grn_spectral_credit.py",
+      "bytes": 5303,
+      "sha256": "f3df2e3bb8a40d54f6019a2b5f24ed4aa3ee740a6347ac7adc2d169d822bad34"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz",
+      "bytes": 4202,
+      "sha256": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 4470065,
+      "sha256": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 4443240,
+      "sha256": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 4436565,
+      "sha256": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz",
+      "bytes": 53380,
+      "sha256": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 366446,
+      "sha256": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 367651,
+      "sha256": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 370057,
+      "sha256": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 24015,
+      "sha256": "ff4248b39283d06396ba7eb97cdc0a7fd4c6178731a4c03eefbac4ffec19e257"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 30964,
+      "sha256": "7cffa80b7a87dfcb58a1605dc1d83330dbe160d259b9bc0355215bd2b68dda85",
+      "payload_sha256": "0d21d4d8d2bb131abca14ae1c70bf9a2b123b999947002b55611049424f96a9d",
+      "payload_bytes": 58561
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
