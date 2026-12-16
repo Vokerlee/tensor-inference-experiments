@@ -125,10 +125,11 @@ def call_summary(records):
     result = {}
     for divisor in TOLERANCES:
         minimum = optimal_exact(upper, lower, errors, refs, divisor)
+        forced = fail(upper, max(refs), divisor)
         result[divisor] = dict(
             base_count=len(fail(upper, max(lower), divisor)),
             min_queries=None if minimum is None else len(minimum),
-            forced_count=len(fail(upper, max(refs), divisor)),
+            forced_count=len(forced), forced_indices=forced,
             true_bad=len(fail(errors, max(refs), divisor)),
             exact_anchor=max(refs), baseline_anchor=max(lower),
             error_first=ranked_queries(upper, lower, ref_upper, errors, refs, divisor, "error"),
