@@ -1,0 +1,47 @@
+{
+  "pooled_protocol": "data/conv-pooled-error-service-20261216/protocol.json",
+  "pooled_protocol_sha256": "1787e60383126912f389129ef7c921e75a2d253cec87536fd973e9e040d1bd5b",
+  "pooled_evidence": "reports/statistics/2026-12-16-conv-pooled-error-service/evidence.zip",
+  "pooled_evidence_sha256": "d7fd9ea4d3f1428b33a348698145beefaa274bf9f6b681c04a33ce2ed4ac73c5",
+  "raw_protocol": "data/conv-budgeted-issues-20261216/protocol.json",
+  "raw_protocol_sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684",
+  "layout": "both",
+  "range_lanes": 32,
+  "denominator": 64,
+  "readouts": {
+    "sum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "contrast": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "scope": "Causal streaming admission for matched convolution paths and standalone GEMM on the same captured BF16 source values. Maintain signed prefix error enclosures and a causal receiver scale lower bound. Before paying stats, verify a no-regression all-wide completion carrying live service. Treat supplied exact final scale as diagnostic only. Both native convolution paths and GEMM follow declared K128 wide / K256 narrow and modeled N128 return service.",
+  "vector_protocol": "data/conv-vector-join-20261216/protocol.json",
+  "vector_protocol_sha256": "20e92541ec440813075a9169e5341ac722180ef2737ce26e8e307ed7d7c261bc",
+  "vector_evidence": "reports/statistics/2026-12-16-conv-vector-join/evidence.zip",
+  "vector_evidence_sha256": "819dea90ea0028a042afe6430efac402f60200579527a3f9f634ad145a8bff09",
+  "comparison_protocol": "data/conv-shared-join-20261216/protocol.json",
+  "comparison_protocol_sha256": "bc8aba2c403f6b5a64e398ae35bf7998ade8d2f5db3987e9b7fc45e8bb4db0ac",
+  "comparison_evidence": "reports/statistics/2026-12-16-conv-shared-join/evidence.zip",
+  "comparison_evidence_sha256": "a1e9a9b6f650f241f80f0a83ad0c220f03b1f7212b292a2a4934e81f0e6afeeb",
+  "conv_read_slots": 16,
+  "gemm_read_slots": 2,
+  "observation_slots": [
+    0,
+    2,
+    8
+  ],
+  "gemm_positions": [
+    5,
+    6,
+    9,
+    10
+  ]
+}
