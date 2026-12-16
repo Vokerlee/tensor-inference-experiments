@@ -129,8 +129,8 @@ def create_jobs(groups, born, data, requested, count, paired):
     return jobs, opening, bases
 
 
-def dispatch(jobs, units, born, scratch_rate):
-    """Replay ready jobs with at most one update per source/scale per cycle."""
+def dispatch(jobs, units, born, scratch_rate, merge_limit):
+    """Price a finite same-source reduction fan-in and per-cycle scratch reads."""
     waiting, starts, index = [], [], 0
     tick = jobs[0].release if jobs else 0
     while index < len(jobs) or waiting:
@@ -140,26 +140,27 @@ def dispatch(jobs, units, born, scratch_rate):
         if not waiting:
             tick = jobs[index].release
             continue
-        written, cached = set(), set()
+        written, cached = Counter(), set()
         rest = []
         served = 0
         for job in waiting:
             target = (job.source, job.level)
             reread = born[job.word] < tick
             needs_slot = reread and job.word not in cached
-            can_send = served < units and target not in written and (not needs_slot or len(cached) < scratch_rate)
+            can_send = served < units and written[target] < merge_limit and (not needs_slot or len(cached) < scratch_rate)
             if not can_send:
                 rest.append(job)
                 continue
             starts.append((tick, job))
-            written.add(target)
+            written[target] += 1
             served += 1
             if reread:
                 cached.add(job.word)
         waiting = rest
         tick += 1
     assert len(starts) == len(jobs)
-    return starts
+    fan_in = Counter((tick, job.source, job.level) for tick, job in starts)
+    return starts, max(fan_in.values(), default=0), sum(count - 1 for count in fan_in.values())
 
 
 def records(groups, data, born, opening, bases, starts, requested, count, fraction):
@@ -444,24 +445,33 @@ def replay(cfg):
         anchor = phase["matrix_ends"][0] + 12
         variants = [("scalar", k) for k in cfg["scale_candidates"]]
         variants += [("paired", k) for k in cfg["scale_candidates"] if k > 1]
-        for (engine, width), units, gate in product(variants, cfg["word_projection_units"], cfg["decision_ticks"]):
+        for (engine, width), units, gate, placement in product(variants, cfg["word_projection_units"],
+                                                               cfg["decision_ticks"], cfg["ingress_placements"]):
             if gate < anchor:
                 continue
             requested = {row for i, (row, (_, _, admit), born) in enumerate(
                 zip(rows, case["compact"]["issued"], phase["births"], strict=True)
             ) if i >= per_tile and admit and born - latency >= gate}
             jobs, openings, bases = create_jobs(groups, raw, data, requested, width, engine == "paired")
-            starts = dispatch(jobs, units, raw, cfg["scratch_words_per_tick"])
-            table, support, completed, _ = records(groups, data, raw, openings, bases, starts, requested, width,
+            bypass = placement == "pipeline"
+            delivery = {word: tick + int(bypass) for word, tick in raw.items()}
+            pipeline = [(tick, delivery[word], WORD) for word, tick in raw.items()] if bypass else []
+            jobs = [Job(j.word, j.source, j.level, max(j.release, delivery[j.word])) for j in jobs]
+            jobs.sort(key=lambda job: (job.release, job.word, job.level))
+            starts, fan_in, merges = dispatch(jobs, units, delivery, cfg["scratch_words_per_tick"],
+                                              cfg["parallel_same_source"] if bypass else 1)
+            table, support, completed, _ = records(groups, data, delivery, openings, bases, starts, requested, width,
                                                    cfg["moment_fraction_bits"])
             omitted = len(requested) - sum(support[key]["supported"] for key in requested)
             for updates in cfg["source_updates_per_tick"]:
                 last = fanout_times(groups, completed, updates)
                 decision = max(last.values()) + 1
-                intervals, traffic = occupation(groups, starts, raw, openings, completed, last, requested, width, cfg)
+                intervals, traffic = occupation(groups, starts, delivery, openings, completed, last, requested, width, cfg)
+                intervals = [*intervals[:-1], *pipeline, intervals[-1]]
                 config = dict(engine=engine, width=width, units=units, updates=updates, gate=gate,
                               observer_ready=decision, requested=len(requested), unsupported=omitted,
-                              word_jobs=len(jobs), projections=sum(j.scales for j in jobs), traffic=traffic)
+                              word_jobs=len(jobs), projections=sum(j.scales for j in jobs), traffic=traffic,
+                              placement=placement, max_fan_in=fan_in, parallel_merges=merges)
                 valid = all(row["valid"] for row in support.values())
                 key = (gate, tuple(support[row]["supported"] for row in rows))
                 for charge in branch["descriptor_ticks"]:
