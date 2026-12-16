@@ -1,0 +1,51 @@
+name: Attention shared staging verification
+run-name: Attention shared staging at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/attention-shared-staging-*
+
+permissions:
+    contents: read
+
+jobs:
+    attention-shared-staging:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/attention-shared-staging.yml
+                      /data/attention-shared-staging-20261216/protocol.json
+                      /reports/statistics/2026-12-16-operand-retention-contract/evidence.zip
+                      /scripts/attention_shared_staging.py
+                      /scripts/audit_attention_shared_staging.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Optimize preparation and result transfers
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/attention_shared_staging.py --output results/attention-shared-staging
+            - name: Verify precedence and small-case optimality
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_attention_shared_staging.py --directory results/attention-shared-staging
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/attention-shared-staging.yml data/attention-shared-staging-20261216/protocol.json scripts/{attention_shared_staging,audit_attention_shared_staging,research_log_capsule}.py
+                  if [[ -d results/attention-shared-staging ]]; then
+                      python scripts/research_log_capsule.py results/attention-shared-staging
+                  fi
