@@ -1,0 +1,10 @@
+{
+    "subset_archive": "reports/statistics/2026-12-16-conv-subset-schedule/evidence.zip",
+    "subset_sha256": "30de31d9776fe3090da120f02374b6a1de77305ec306a17f0fe33df6c483095a",
+    "schedule_protocol_sha256": "67cba5120df9731a8f8771d503d9ed016202f7bde6fbeb46c292f9384e9f30b4",
+    "energy_protocol_sha256": "53bab9537a2329a0b3e9f033806edd198dff9df219a4b75f6595994f8a7823bd",
+    "cohorts": [["SANA/4", "positive", "external"], ["LTX-128/9", "signed", "local"]],
+    "rate_id": 0,
+    "variants": ["full_wide", "full_narrow", "fused_keep", "fused_prune_wide", "fused_prune_narrow"],
+    "unit_exponent": -151
+}
