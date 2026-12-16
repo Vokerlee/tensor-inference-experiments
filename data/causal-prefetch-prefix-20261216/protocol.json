@@ -1,0 +1,14 @@
+{
+    "observation_archive": "reports/statistics/2026-12-16-conv-observation-service/evidence.zip",
+    "observation_sha256": "cdd44870dba2709aed07a6eb12c59769ee9fb40989929c7fdbaa5af1a2d4f7ca",
+    "composed_archive": "reports/statistics/2026-12-16-conv-composed-service/evidence.zip",
+    "composed_sha256": "be6a6b371fd80fc8f0d3c7052e18f16f225e34884efe5e6016f3f685b5e480d2",
+    "receiver_archive": "reports/statistics/2026-12-16-conv-receiver-choice/evidence.zip",
+    "receiver_sha256": "0d2a6b6924dfbf8a65556a7c757e3b8d58ac2dd4f5de6af136fd68a1b8b64619",
+    "missing_weight_tokens": 128,
+    "bytes_per_token": 256,
+    "comparator_ticks": [0, 8, 16],
+    "prefetch_release": [0, 32, 64],
+    "first_output_slack": [0, 64, 128],
+    "targets": ["improve", "warm"]
+}
