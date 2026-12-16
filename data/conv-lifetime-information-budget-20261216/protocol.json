@@ -1,0 +1,7 @@
+{
+    "overhead_protocol": "data/conv-release-overhead-budgets-20261216/protocol.json",
+    "overhead_protocol_sha256": "4fc6edc22a675036611781e4182bc5cd2793c8d0a08bc0063540e2c7c231aaed",
+    "scenarios": [[0, 0], [4, 0], [0, 1], [4, 1], [0, 4], [4, 4]],
+    "query_cost": 1,
+    "scope": "On each matched four-tile convolution cohort, preselect coarse or fine result lifetime and the numerical mask for each tile. The incremental acquisition and partial release prices are unknown within six declared cohort-wide scenarios. Compare a static schedule, perfect pre-cohort information, arbitrary one-bit selection, and one-bit predicates on either price. Demand no completion regression against the best whole-result schedule in every scenario. Minimize worst additive regret relative to the scenario optimum. A paid bit is available before acquisition and incurs one serial front-end slot; it may be skipped if this is worse than a static choice. Warm-arrival and scenario-stability assumptions make the additive charge explicit."
+}
