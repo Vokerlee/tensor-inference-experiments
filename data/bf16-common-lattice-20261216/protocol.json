@@ -1,0 +1,18 @@
+{
+    "archives": [
+        ["LTX-128/0", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz", "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"],
+        ["LTX-128/9", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz", "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"],
+        ["LTX-256/0", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call000.npz", "a491b2c078f02dcc33a3489deb43fe94c86358e38e66d85a725d3aea61c1ab96"],
+        ["LTX-256/9", "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz", "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"],
+        ["SANA/0", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz", "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c"],
+        ["SANA/8", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz", "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"],
+        ["SANA/20", "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz", "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88"]
+    ],
+    "patch_limit": 4,
+    "position_starts": [[0, 0], [2, 2]],
+    "temporal_slices": [1, 2],
+    "channels_per_band": 32,
+    "channel_groups": [1, 8, 32],
+    "bits": [8, 10, 12, 16],
+    "scope": "Native archived SANA and LTX F(2,3) spatial patches. LTX uses individual temporal slices of a Conv3D source, not a 3D result. Each group uses a single exact binary lattice; native pairs retain modular differences and anchors, other pairs retain both original BF16 words. Positive zero fits every header; negative zero and nonfinite words are escaped. A group containing genuine FP32 words is flagged. Include mode, header and mask bytes; raw bypass is available. Compare optimal exact pair coverage with all-fit and a small set of range-derived headers. The experiment measures logical frame bytes and feasible exact pairs, not target energy, bank scheduling or activation approximation."
+}
