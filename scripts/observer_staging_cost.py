@@ -12,10 +12,11 @@ from zipfile import ZipFile
 
 from banked_compact_observer import while_live
 from compact_observer_feeder import peak
+from conv_bank_deadlines import requests
 from conv_budgeted_issues import AT, weights
-from ordered_buffer_flow import raw_lifetimes
-from receiver_certificate_frontier import Interval, prefix_certificate, suffix, tile_certificate
-from service_duration_frontier import issue_immediately, output_ready, witness_inputs
+from ordered_buffer_flow import Window, raw_lifetimes
+from receiver_certificate_frontier import Interval, physical, prefix_certificate, suffix, tile_certificate
+from service_duration_frontier import exact, internal_deadlines, issue_immediately, output_ready, witness_inputs
 from spatial_readout_frontier import WIDE, outputs_at_cuts, tile_values
 
 
@@ -182,6 +183,86 @@ def stage(profile, case, bank, path, source_charge, observer, read_capacity, wri
     return result
 
 
+def cache_requests(profile, bank, path, launches):
+    """Expand a vector gather into substep reads of 64-byte cache words."""
+    width = bank["reduction_words"]
+    packets = requests(6, width, width, path)
+    for begin, words in zip(launches, packets):
+        for index, word in enumerate(words):
+            yield begin + index // width, profile["raw"][word][0], word
+
+
+def preview_measure(profile, bank, path, raw, preview, publication, starts, duration, sizes, latency, reserve):
+    normal = [when - latency for when in publication]
+    base = list(cache_requests(profile, bank, path, normal))
+    extra = list(cache_requests(profile, bank, path, preview))
+    two_ports = [Counter((tick, bank) for tick, bank, _ in events) for events in (base, extra)]
+    base_reads, preview_reads = two_ports
+    combined = base_reads + preview_reads
+    aggregate = Counter()
+    final = dict(raw)
+    for tick, _, word in (*base, *extra):
+        assert raw[word] <= tick
+        final[word] = max(final[word], tick + 1)
+        aggregate[tick] += 1
+    raw_intervals = [(when, final[word], 64) for word, when in raw.items()]
+    data = [(born, start + cost, size) for born, start, cost, size in zip(publication, starts, duration, sizes, strict=True)]
+    scratch = [(start, start + latency + 1, WIDE_BYTES) for start in preview]
+    return dict(raw_peak=peak(raw_intervals), share_peak=peak(raw_intervals + data) + reserve,
+                scratch_peak=peak(scratch), shared_bank_reads=max(combined.values()),
+                main_bank_reads=max(base_reads.values()), preview_bank_reads=max(preview_reads.values()),
+                aggregate_reads=max(aggregate.values()), extra_cache_read_bytes=64 * len(extra))
+
+
+def rebuild_preview(path, profile, case, bank, spec, parent, charge, offset):
+    """Re-gather for analysis rather than retaining a complete early operand copy."""
+    size = 256
+    raw, _, latency = raw_lifetimes(dict(profile, cache_reads={tuple(w): t for w, t in case["reads"]}), path, bank)
+    ready = profile["ready"]
+    preview = [tick - latency + offset for tick in ready]
+    phase = parent["calendar"][path][str(charge)]["wide+wide"]
+    per_tile = profile["per_tile"]
+    wide = ("wide", "int8")
+    n = len(ready)
+    returns, epilogue = (8, 4) if path == "im2col" else (32, 16)
+    last_stat = preview[-1] + latency + 1
+    wide_first = phase["matrix_ends"][0]
+    anchor = wide_first + returns + epilogue
+    decision = max(last_stat, anchor)
+    selected = [use and i >= per_tile and born >= decision for i, ((_, _, use), born)
+                in enumerate(zip(case["compact"]["issued"], phase["births"], strict=True))]
+    status = dict(decision=decision, stats=last_stat, anchor=[anchor] * 4, sites=list(range(4)),
+                  deadline=phase["finish"], selected=[i for i, use in enumerate(selected) if use],
+                  status="late", charge=charge, delay=None)
+    if not any(selected):
+        return status
+    args, earliest, _, _ = physical(case, profile, selected, bank, spec, wide, charge, size, path,
+                                    "prefix_tap", phase["finish"], decision)
+    if earliest > phase["finish"]:
+        return dict(status, status="deadline")
+    windows, duration, sizes, _, users, _, period, origin, r, v, per_tile, reserve = args
+    windows = [Window(when, when) if when < decision else Window(max(decision, window.first), window.last)
+               for when, window in zip(phase["births"], windows, strict=True)]
+    deadlines = internal_deadlines(phase["finish"], 2, r, v)
+    deadlines[0] = min(wide_first, deadlines[0])
+    witness, _ = exact(windows, duration, sizes, raw, users, latency, period, origin, deadlines, per_tile, reserve)
+    if not witness:
+        return dict(status, status="schedule")
+    before = lambda xs: [time for time in xs if time < decision]
+    assert before(witness["births"]) == before(phase["births"])
+    assert before(witness["begins"]) == before(phase["begins"])
+    fallback = preview_measure(profile, bank, path, raw, preview, phase["births"], phase["begins"],
+                               [2] * n, [WIDE_BYTES] * n, latency, reserve)
+    compact = preview_measure(profile, bank, path, raw, preview, witness["births"], witness["begins"],
+                              duration, sizes, latency, reserve)
+    return dict(status, status="fit", compact_bytes=sum(sizes), finish=output_ready(witness["matrix_ends"], r, v),
+                compact_peak=compact["share_peak"] + compact["scratch_peak"],
+                fallback_peak=fallback["share_peak"] + fallback["scratch_peak"], preview_fallback=fallback,
+                preview_compact=compact, extra_read_beats=compact["extra_cache_read_bytes"] // COMPACT_BYTES,
+                extra_write_beats=0, output_tap_bytes=0)
+
+
+
 def weight_values(channels, outputs, family):
     if not family.startswith("irregular"):
         return weights(channels, outputs, family)
@@ -221,12 +302,15 @@ def read_archive(path):
         return json.loads(gzip.decompress(archive.read("cases.json.gz")))
 
 
-def find_best(quality, rows, charge, readout, k, capacity):
+def find_best(quality, rows, charge, readout, k, capacity, bank_budget):
     options = []
     for key, row in rows.items():
         if row["charge"] != charge or row["status"] != "fit":
             continue
         if max(row["fallback_peak"], row["compact_peak"]) > capacity:
+            continue
+        if key.startswith("preview/") and max(row["preview_fallback"]["shared_bank_reads"],
+                                                 row["preview_compact"]["shared_bank_reads"]) > bank_budget:
             continue
         metric = quality[key][readout]["certificate"]
         if metric["bound"] * k <= metric["amplitude"]:
@@ -238,6 +322,7 @@ def find_best(quality, rows, charge, readout, k, capacity):
 def replay(spec):
     parent = json.loads((ROOT / spec["receiver_protocol"]).read_text())
     old = read_archive(spec["receiver_evidence"])
+    precision_menu = read_archive(parent["previous_evidence"])
     assert old["protocol_sha256"] == sha256((ROOT / spec["receiver_protocol"]).read_bytes()).hexdigest()
     previous = json.loads((ROOT / parent["previous_protocol"]).read_text())
     bank = json.loads((ROOT / previous["banked_protocol"]).read_text())
@@ -258,6 +343,9 @@ def replay(spec):
             info = stage(profile, case, bank, path, charge, observer, read_capacity, write_capacity, delay, early_selection)
             rows[key] = dict(info, charge=charge, delay=delay)
             assert info["deadline"] == old["calendar"][path]["256/0/prefix_safe"]["deadline"]
+        for charge, offset in product(previous["descriptor_ticks"], spec["preview_offsets"]):
+            key = f"preview/{charge}/{offset}"
+            rows[key] = rebuild_preview(path, profile, case, bank, spec, precision_menu, charge, offset)
         calendars[path] = rows
         results[path] = []
         for (label, (tiles, outputs)), family in product(captures.items(), [*previous["families"], *spec["extra_weights"]]):
@@ -293,9 +381,9 @@ def replay(spec):
                     assert certificate["bound"] >= exact["error"] and certificate["amplitude"] <= exact["amplitude"]
                     quality[key][readout] = dict(certificate=certificate, exact=exact)
             best = {}
-            for charge, k, cut, capacity in product(previous["descriptor_ticks"], parent["quality_tolerances"],
-                                                    parent["readouts"], spec["capacity_bytes"]):
-                best[f"{charge}/{k}/{cut}/{capacity}"] = find_best(quality, rows, charge, cut, k, capacity)
+            for charge, k, cut, capacity, ports in product(previous["descriptor_ticks"], parent["quality_tolerances"],
+                                                           parent["readouts"], spec["capacity_bytes"], spec["cache_bank_ports"]):
+                best[f"{charge}/{k}/{cut}/{capacity}/{ports}"] = find_best(quality, rows, charge, cut, k, capacity, ports)
             results[path].append(dict(capture=label, family=family, quality=quality, best=best))
         print(path, 'physical schedules', len(rows), 'numerical fixtures', len(results[path]), flush=True)
     return dict(results=results, calendars=calendars)
