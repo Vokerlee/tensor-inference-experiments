@@ -1,0 +1,30 @@
+{
+    "admission_protocol": "data/ltx-late-vector-admission-20261216/protocol.json",
+    "admission_protocol_sha256": "30092d678a5c6e0e91decf94394615e06aeead62dd2c8721de1f9404cb45ac3b",
+    "cohort_size": 8,
+    "tolerance": "32",
+    "capacities": [
+        1792,
+        2304,
+        2816
+    ],
+    "active_row_limit": [
+        2,
+        4
+    ],
+    "ready_profiles": [
+        "warm",
+        "staggered"
+    ],
+    "codec_profiles": [
+        [
+            0,
+            0
+        ],
+        [
+            1,
+            1
+        ]
+    ],
+    "scope": "Replay the same certified RMS/affine/SiLU panel formats at tolerance 1/32. A single producer chooses any ready next panel among bounded admitted rows and retains the numerators. The vector receiver releases whole rows in entry order after all eight panels. Compare conservative full reservation with per-panel refunds against a FIFO completion feasibility test: admit only panels whose worst-case BF16 write leaves enough memory to complete all rows in FIFO order. Before issue neither scheduler sees the panel's compressed size. The staggered external ready times and codec costs are declared stress fixtures and not measured LTX timing."
+}
