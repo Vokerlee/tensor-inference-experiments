@@ -90,7 +90,7 @@ def inverse(program, ready, order, mode, cost, gate):
     return out
 
 
-def compile_tile(program, row, mode, capacity, rate, spec):
+def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
     order = plane_order("site_first")
@@ -99,6 +99,8 @@ def compile_tile(program, row, mode, capacity, rate, spec):
     cast_counts = Counter(jobs)
     writer = program.add("read", 32, (previous(program.input_ends, spec["raw_slots"]),), server="read")
     ready = program.add("transform", prepare, (writer,), server="transform") if wino else writer
+    if observe_ticks:
+        ready = program.add("observe", observe_ticks, (ready,), server="observe")
     gate = program.lease(20 if wino else 1, capacity, ready)
     out, planes = [], {}
     for cut, count in enumerate(durations):
