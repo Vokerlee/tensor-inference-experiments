@@ -22,6 +22,7 @@ BITS = (8, 4)
 POSITIONS = (0, 1, 2, 3, 1024, 1025, 1026, 1027, 3128, 3129, 3130, 3131)
 MODES = ("unsigned", "local_sign", "shared_sign", "exact_root")
 DIVISORS = (32, 64, 128)
+ACTIONS = {"both": (True, True), "head": (True, False), "tail": (False, True)}
 
 
 def point(value):
@@ -120,7 +121,7 @@ def source_data(block):
     return values, unit, weights, offsets, gamma, beta, learned[-1]
 
 
-def observe(source, precision):
+def observe(source, precision, mask):
     """Emit shared diagonal statistics and retain only selected sample rows."""
     original = [0] * K
     changed = [0] * K
@@ -129,8 +130,8 @@ def observe(source, precision):
     for row in range(SPATIAL):
         offset = row * K
         x = source[offset:offset+K]
-        q = x if not precision else [v for panel in groups(x, 256)
-                                     for v in covering_quantize(panel, precision)]
+        q = [v for panel, compact in zip(groups(x, 256), mask, strict=True)
+             for v in (covering_quantize(panel, precision) if compact else panel)]
         if row in POSITIONS:
             rows[row] = (x, q)
         for j, (a, b) in enumerate(zip(x, q, strict=True)):
@@ -187,6 +188,13 @@ def projected_norm(weights):
              GRID**2)
 
 
+def norm_upper(energy):
+    grid = 1 << 24
+    scaled = energy * grid**2
+    floor = isqrt(scaled // 1)
+    return F(floor + (floor * floor < scaled), grid)
+
+
 def float_norm(energy, unit):
     return [sqrt(a) * float(unit) for a in energy]
 
@@ -195,7 +203,7 @@ def max_certified(norm, bound, limits):
     return [int(bound * k*k <= norm) for k in limits]
 
 
-def sample_metrics(observation, unit, weights, offset, gamma, beta, norm_gain, directions):
+def sample_metrics(observation, unit, weights, offset, gamma, beta, norms, directions):
     energy, changed, residual, rows = observation
     gain, deltas, mean_deltas = coefficients(energy, changed, residual, unit, gamma)
     native = float_norm(energy, unit)
@@ -224,25 +232,41 @@ def sample_metrics(observation, unit, weights, offset, gamma, beta, norm_gain, d
         output = [fsum(w*z for w,z in zip(vector,wide_value,strict=True))+b
                   for vector,b in zip(decoded_weights,decoded_offset,strict=True)]
         projected = [fsum(w*e for w,e in zip(vector,observed,strict=True)) for vector in decoded_weights]
+        partial_head = [fsum(w*e for w,e in zip(vector[:256], observed[:256], strict=True))
+                        for vector in decoded_weights]
+        partial_tail = [fsum(w*e for w,e in zip(vector[256:], observed[256:], strict=True))
+                        for vector in decoded_weights]
         frozen_projected = [fsum(w*e for w,e in zip(vector,observed_frozen,strict=True))
                             for vector in decoded_weights]
         dot_reference = fsum(v*v for v in output)
         actual = fsum(e*e for e in observed)
         actual_projected = fsum(e*e for e in projected)
+        head_power = fsum(e*e for e in partial_head)
+        tail_power = fsum(e*e for e in partial_tail)
+        cross_power = 2 * fsum(a*b for a,b in zip(partial_head,partial_tail,strict=True))
+        assert abs(actual_projected - head_power - tail_power - cross_power) <= max(
+            head_power + tail_power, 1e-100
+        ) * 1e-12
         bounds = {}
         for mode, shifts in deltas.items():
             ranges = [add(mul(point(b-a), g), mul(point(b), d))
                       for a,b,g,d in zip(x,q,gain,shifts,strict=True)]
             assert all(float(lo)-1e-11 <= e <= float(hi)+1e-11
                        for (lo,hi),e in zip(ranges,observed,strict=True))
-            upper = sum(magnitude(e)**2 for e in ranges)
-            projected_upper = norm_gain*upper
+            head_upper = sum(magnitude(e)**2 for e in ranges[:256])
+            tail_upper = sum(magnitude(e)**2 for e in ranges[256:])
+            upper = head_upper + tail_upper
+            full_norm, head_norm, tail_norm = norms
+            projected_upper = full_norm * upper
+            split_upper = (norm_upper(head_upper*head_norm) + norm_upper(tail_upper*tail_norm))**2
             assert actual <= float(upper) + 1e-10
-            assert actual_projected <= float(projected_upper) + 1e-10
+            assert actual_projected <= float(min(projected_upper, split_upper)) + 1e-10
             bounds[mode] = dict(grn=float(upper), fc2=float(projected_upper),
+                                fc2_split=float(split_upper),
                                 certifies=max_certified(lower, upper, directions))
         report.append(dict(position=position, grn_ref=reference, grn_anchor=float(lower),
                            fc2_ref=dot_reference, actual_grn=actual, actual_fc2=actual_projected,
+                           fc2_parts=[head_power, tail_power, cross_power],
                            frozen_grn=fsum(e*e for e in observed_frozen),
                            frozen_fc2=fsum(e*e for e in frozen_projected), bounds=bounds))
     return report, mean_deltas
@@ -255,12 +279,16 @@ def main():
     args = parser.parse_args()
     check = controls()
     source, unit, weights, offsets, gamma, beta, inputs = source_data(args.block)
-    norm_gain = projected_norm(weights)
+    norms = (projected_norm(weights), projected_norm([w[:256] for w in weights]),
+             projected_norm([w[256:] for w in weights]))
     records = {}
     for bits in BITS:
-        bundle = observe(source, bits)
-        report, mean = sample_metrics(bundle, unit, weights, offsets, gamma, beta, norm_gain, DIVISORS)
-        records[bits] = dict(cases=report, mean_changes=mean)
+        modes = {}
+        for action, mask in ACTIONS.items():
+            bundle = observe(source, bits, mask)
+            report, mean = sample_metrics(bundle, unit, weights, offsets, gamma, beta, norms, DIVISORS)
+            modes[action] = dict(cases=report, mean_changes=mean)
+        records[bits] = modes
         print(f"block {args.block} A{bits} complete", flush=True)
     args.output.mkdir(parents=True, exist_ok=True)
     payload = dict(block=args.block, controls=check, inputs=inputs, divisors=DIVISORS,
