@@ -1,0 +1,10 @@
+{
+    "cohort_protocol": "data/conv-cohort-service-20261216/protocol.json",
+    "input_slots": 2,
+    "result_bytes": [10240, 11264, 20480],
+    "release_models": ["barrier", "stream_hold", "stream_precise"],
+    "plane_orders": ["raster", "site_first"],
+    "time_scale": 2,
+    "max_periods": 20,
+    "choices": ["joint", "winograd"]
+}
