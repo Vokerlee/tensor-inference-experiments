@@ -1,0 +1,11 @@
+{
+    "supported_protocol": "data/conv-supported-release-service-20261216/protocol.json",
+    "calendars": ["separate", "FR", "FFR", "FRR", "FFFFR"],
+    "token_ticks": [1, 2],
+    "result_bytes": [10240, 20480],
+    "raw_slots": 2,
+    "lhs_slots": 2,
+    "pending_slots": 2,
+    "local_plane_ticks": 4,
+    "max_periods": 96
+}
