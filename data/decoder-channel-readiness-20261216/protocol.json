@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "traces": {
+    "reports/statistics/2026-12-01-decoder-source-consumers/ltx-source-consumers-options-20261201.json.gz": "59572f52fd6c61eb565e294c6465ef028831dd5d4cd04753be76f57ec0cdb5ba",
+    "reports/statistics/2026-12-01-decoder-source-consumers/sana-source-consumers-options-20261201.json.gz": "aaa93d166d446444a9c99562efc5ca33091d30b4772f173e1d3e1a3b7e5f93ba",
+    "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+    "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+  },
+  "panel": 128,
+  "result_bytes_per_scalar": 4,
+  "scope": "One archived event graph per decoder. Trace channel axes through independently checkable full-permutation/singleton/slice aliases and coordinatewise events to the first per-path couplings or opaque stops. Record reduction axes and recognized broadcast rejoins. No inferred scalar defaults, sizes or unsupported layout rules. Assess dependency grain and explicit FP32 storage, not numerical validity, measured energy or target schedule."
+}
