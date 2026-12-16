@@ -92,6 +92,36 @@ BF16. The direct im2col packing uses 26,624 bytes instead of
 coefficient panels and archived activations. It does not imply
 a change of task quality of the original decoder.
 
+## Separate the propagated error from the readout scale
+
+In the four-packet counterexample the difference reference peak is
+29.68 times smaller than the local preactivation peak. Its absolute
+error is 44.78% of the local absolute error. The amplification is
+in the relative metric. The same candidate meets a common absolute
+tolerance formed by scaling the local peak by 1/32.
+
+In the 32-lane dyadic setting with parallel statistics, a 64 KiB
+capacity, no extra prefix or descriptor service, and the 0/1/2/4/8/12
+menu, the local guard selects a nonempty mask in 34 of 120 settings.
+Its chosen mask exceeds the receiver-relative tolerance for the
+difference in 16 of those 34 settings. Against a shared absolute
+budget formed from the local reference peak, all 34 selected masks
+pass the exact finite check for both sum and difference. The
+21-packet prefix control yields the same counts with the matched
+physical menu. These comparisons use each captured pair and each
+tolerance once.
+
+The distinction also follows directly when the finite wide graph is
+the reference for measuring only the effect of replacing one
+branch. The unchanged branch has zero deviation. After ReLU the
+incremental error of the sum or difference is the signed error of
+the changed branch, and its magnitude is bounded by the local
+incremental error because ReLU is nonexpansive. Against the ideal
+dyadic graph there is additionally finite error in the wide branch.
+A uniform absolute bound can therefore have a different scope from
+a bound normalized at each receiving cut, especially near
+cancellation.
+
 ## Prefix and finer-group controls locate the remaining obstruction
 
 The faster source-statistics setting and 0/1/2/4/8/12 packet
