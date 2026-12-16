@@ -1,0 +1,8 @@
+{
+    "controlled_protocol": "data/conv-controlled-cohort-cycles-20261216/protocol.json",
+    "controlled_protocol_sha256": "917370a4afdb5b45f6ce0d69bfb39af6b1ffb68c30640a27e5685b33d76a5c05",
+    "controlled_evidence": "reports/statistics/2026-12-16-conv-controlled-cohort-cycles/evidence.zip",
+    "controlled_evidence_sha256": "9e68e4b457eed6a994e845fa29ddc6e0635a3642ae4ca51ac5ad35d0b304cd8c",
+    "resources": ["matrix_issues", "conversions", "return_vectors"],
+    "scope": "On each independently verified closed service graph, preserve its optimal asymptotic time per tile. Restrict cycles to zero-reduced-cost edges under the primary timing certificate. Independently minimize each of three discrete resource counts and check whether one reachable cycle jointly attains all those minima. Compare against the frozen time-optimal fixed-period representative and all time-optimal fixed sequences. No conversion factors from operation counts to energy, physical timing, or claims outside the frozen mode choices and service graph."
+}
