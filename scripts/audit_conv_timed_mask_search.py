@@ -11,7 +11,7 @@ from audit_conv_lend_link_slots import check_storage, replay
 from audit_conv_lend_period_witness import check
 from audit_conv_receiver_schedule import verify_bound, verify_receiver_storage
 from conv_receiver_schedule import compile_program
-from conv_timed_mask_search import cases
+from conv_timed_mask_search import cases, prefix_size
 
 
 CHAIN = {"matrix", "issue_start", "cast_launch", "cast_commit", "input_ready", "F"}
@@ -64,7 +64,7 @@ def lower_resources(count, setup, spec):
                (returns + issues) * spec["token_ticks"])
 
 
-def continuation_floors(choices):
+def continuation_floors(choices, size=prefix_size):
     result = []
     for start in range(len(choices) + 1):
         remaining = {0: 0}
@@ -72,7 +72,7 @@ def continuation_floors(choices):
             accumulated = {}
             for subtotal, cost in remaining.items():
                 for p, local in options.items():
-                    target = subtotal + p
+                    target = subtotal + size(p)
                     candidate = cost + local
                     accumulated[target] = min(accumulated.get(target, candidate), candidate)
             remaining = accumulated
@@ -80,16 +80,16 @@ def continuation_floors(choices):
     return result
 
 
-def independent_floor(prefix, choices, suffix, setup, spec):
-    used = sum(prefix)
+def independent_floor(prefix, choices, suffix, setup, spec, size=prefix_size):
+    used = sum(map(size, prefix))
     partial = sum(choices[i][p] for i, p in enumerate(prefix))
     return min(max(lower_resources(used + count, setup, spec), cost + partial)
                for count, cost in suffix[len(prefix)].items())
 
 
-def verify_frontier(result, choices, setup, spec):
-    suffix = continuation_floors(choices)
-    assert Fraction(*result["root_floor"]) == independent_floor((), choices, suffix, setup, spec)
+def verify_frontier(result, choices, setup, spec, size=prefix_size):
+    suffix = continuation_floors(choices, size)
+    assert Fraction(*result["root_floor"]) == independent_floor((), choices, suffix, setup, spec, size)
     leaves = {tuple(case["prefixes"]) for case in result["tested"]}
     assert len(leaves) == len(result["tested"])
     subtrees = {tuple(node["prefix"]): Fraction(*node["lower"]) for node in result["frontier"]}
@@ -99,7 +99,7 @@ def verify_frontier(result, choices, setup, spec):
         assert len(prefix) <= len(choices)
         assert all(p in choices[i] for i, p in enumerate(prefix))
         assert not any(prefix[:length] in subtrees for length in range(len(prefix)))
-        assert floor == independent_floor(prefix, choices, suffix, setup, spec)
+        assert floor == independent_floor(prefix, choices, suffix, setup, spec, size)
         covered += prod(len(options) for options in choices[len(prefix):])
     for leaf in leaves:
         assert len(leaf) == len(choices) and all(p in choices[i] for i, p in enumerate(leaf))
@@ -109,11 +109,16 @@ def verify_frontier(result, choices, setup, spec):
     return covered, list(subtrees.values())
 
 
-def verify_timed(leaf, choices, setup, group, spec, link, calendar, replay_all):
-    p, leases, selected = compile_program(setup, group, spec, link, leaf["prefixes"])
-    path = "im2col" if setup["mode"] == "direct" else "winograd"
-    for row, prefix, chosen in zip(group, leaf["prefixes"], selected, strict=True):
-        assert sorted(row[path]["order"][:prefix]) == chosen
+def verify_timed(leaf, choices, setup, group, spec, link, calendar, replay_all, *, mask_indices=None):
+    if mask_indices is None:
+        p, leases, selected = compile_program(setup, group, spec, link, leaf["prefixes"])
+        path = "im2col" if setup["mode"] == "direct" else "winograd"
+        for row, prefix, chosen in zip(group, leaf["prefixes"], selected, strict=True):
+            assert sorted(row[path]["order"][:prefix]) == chosen
+    else:
+        masks = [mask_indices(action) for action in leaf["prefixes"]]
+        p, leases, selected = compile_program(setup, group, spec, link, masks=masks)
+        assert selected == masks
     assert leaf["selected"] == selected
     for tile in range(spec["tiles_per_input_pattern"], 2 * spec["tiles_per_input_pattern"]):
         j = tile % spec["tiles_per_input_pattern"]
