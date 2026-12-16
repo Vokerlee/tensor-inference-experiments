@@ -1,0 +1,74 @@
+name: Service duration frontier verification
+run-name: Service duration frontier at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/service-duration-frontier-*
+
+permissions:
+    contents: read
+
+jobs:
+    service-duration-frontier:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/service-duration-frontier.yml
+                      /data/service-duration-frontier-20261217/protocol.json
+                      /data/banked-compact-observer-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /reports/statistics/2026-12-16-banked-compact-observer/evidence.zip
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/shift_radius_receivers.py
+                      /data/compact-variance-observer-20261216/protocol.json
+                      /scripts/compact_variance_observer.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/conv_finite_format.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /data/conv-receiver-energy-20261216/protocol.json
+                      /data/learned-column-observer-20261216/protocol.json
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit finite masks and exact mixed-duration schedules
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 235
+                  /usr/bin/time -v timeout 275s python scripts/service_duration_frontier.py --output results/service-duration-frontier
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/service-duration-frontier.yml data/service-duration-frontier-20261217/protocol.json scripts/{service_duration_frontier,research_log_capsule}.py
+                  if [[ -d results/service-duration-frontier ]]; then
+                      python scripts/research_log_capsule.py results/service-duration-frontier
+                  fi
