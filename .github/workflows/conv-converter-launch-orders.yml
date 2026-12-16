@@ -1,0 +1,64 @@
+name: Convolution ready-first converter launches verification
+run-name: Convolution ready-first converter launches at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-converter-launch-orders-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-converter-launch-orders:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-converter-launch-orders.yml
+                      /data/conv-converter-launch-orders-20261216/protocol.json
+                      /data/conv-timed-format-service-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip
+                      /scripts/conv_timed_format_service.py
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_joint_mask_residence.py
+                      /scripts/conv_independent_window_optimum.py
+                      /scripts/conv_shared_source_decisions.py
+                      /scripts/conv_shared_spatial_residual.py
+                      /scripts/conv_relu_box_limit.py
+                      /scripts/conv_joint_relu.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/conv_converter_launch_orders.py
+                      /scripts/audit_conv_converter_launch_orders.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Simulate causal ready-first converter dispatch
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/conv_converter_launch_orders.py --output results/conv-converter-launch-orders
+            - name: Verify launch traces and enumerate small exact schedules
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_conv_converter_launch_orders.py --directory results/conv-converter-launch-orders
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-converter-launch-orders.yml data/conv-converter-launch-orders-20261216/protocol.json scripts/{conv_converter_launch_orders,audit_conv_converter_launch_orders,research_log_capsule}.py
+                  if [[ -d results/conv-converter-launch-orders ]]; then
+                      python scripts/research_log_capsule.py results/conv-converter-launch-orders
+                  fi

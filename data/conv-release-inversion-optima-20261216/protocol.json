@@ -1,0 +1,24 @@
+{
+    "launch_protocol": "data/conv-converter-launch-orders-20261216/protocol.json",
+    "launch_protocol_sha256": "b9bd3f5d7e62eefdc6e38123797969539a60b1b333b891e37ebc72ebc720decf",
+    "launch_evidence": "reports/statistics/2026-12-16-conv-converter-launch-orders/evidence.zip",
+    "launch_evidence_sha256": "a4497564f0ec24cdb98d778e47910a0d0749efdb58451eb73aae466e8c237e30",
+    "conditions": [
+        [
+            4,
+            4,
+            2,
+            1,
+            "warm"
+        ],
+        [
+            8,
+            2,
+            2,
+            1,
+            "warm"
+        ]
+    ],
+    "job_limit": 13,
+    "scope": "Consider all distinct direct frozen masks within each tile that have raw release inversions and at most 13 converter jobs. Keep commit order, two staging credits, and the two archived warm rate conditions. Enumerate only launch permutations satisfying the necessary staging-prefix deadline for each job and solve their earliest schedule. Independently enumerate in the opposite direction and use event replay to exclude a better result. This is an offline launch-order optimum of the declared single-tile service, not an unrestricted pipeline, hardware timing, or efficiency estimate."
+}
