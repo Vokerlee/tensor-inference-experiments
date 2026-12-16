@@ -1,14 +1,37 @@
 {
     "source_protocol": "data/source-reuse-observer-20261217/protocol.json",
     "source_evidence": "reports/statistics/2026-12-17-source-reuse-observer/evidence.zip",
-    "scale_candidates": [1, 2, 4],
-    "word_projection_units": [2, 4, 8, 12, 16],
+    "scale_candidates": [
+        1,
+        2,
+        4
+    ],
+    "word_projection_units": [
+        2,
+        4,
+        8,
+        12,
+        16
+    ],
     "scratch_words_per_tick": 8,
-    "decision_ticks": [145, 153, 161],
-    "source_updates_per_tick": [1, 2, 4],
+    "decision_ticks": [
+        145,
+        153,
+        161
+    ],
+    "source_updates_per_tick": [
+        1,
+        2,
+        4
+    ],
     "certificate_exponent": -16,
     "moment_fraction_bits": 24,
     "certificate_state_bytes": 1024,
     "capacity_bytes": 12288,
-    "scope": "A first-fragment scale-bank observer on fixed im2col source ingress. Test no complete-vector scratch, modeled projection and read service, bounded-width error guarantees, and a shared BF16 fallback."
+    "scope": "A first-fragment scale-bank observer on fixed im2col source ingress. Test no complete-vector scratch, modeled projection and read service, bounded-width error guarantees, and a shared BF16 fallback.",
+    "ingress_placements": [
+        "queued",
+        "pipeline"
+    ],
+    "parallel_same_source": 4
 }
