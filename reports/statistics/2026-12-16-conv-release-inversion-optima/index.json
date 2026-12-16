@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "f773af6f02bbc18615ee95264a516a3d93d0961a",
+  "source_tag": "snapshot/conv-release-inversion-optima-20261216",
+  "run": 49731516365,
+  "job": 153198484754,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-release-inversion-optima.yml",
+      "bytes": 3564,
+      "sha256": "64e09b0b5100ff420ed7e219a32ca04acaf1546f91cf4d3dc1088d785db70f00"
+    },
+    {
+      "path": "data/conv-release-inversion-optima-20261216/protocol.json",
+      "bytes": 1228,
+      "sha256": "672cacc31b855108097b773a316d7d0b3357c1dca15434855f5fe6fd57f0b819"
+    },
+    {
+      "path": "data/conv-converter-launch-orders-20261216/protocol.json",
+      "bytes": 1164,
+      "sha256": "b9bd3f5d7e62eefdc6e38123797969539a60b1b333b891e37ebc72ebc720decf"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-converter-launch-orders/evidence.zip",
+      "bytes": 162505,
+      "sha256": "a4497564f0ec24cdb98d778e47910a0d0749efdb58451eb73aae466e8c237e30"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_timed_format_service.py",
+      "bytes": 8788,
+      "sha256": "df580486b724dcc5d8acae8d1c9dc60b8ccf890494a911b40f7754e539e292f0"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_joint_mask_residence.py",
+      "bytes": 9614,
+      "sha256": "433dbc02f075168ab098687af9d4326d61659139c42de3bda4898a022fa27765"
+    },
+    {
+      "path": "scripts/conv_independent_window_optimum.py",
+      "bytes": 5052,
+      "sha256": "3ead32a8f37efdc64c078e66f27bdeaeb4d086ee1059c3a1a7c4c34feffb8eca"
+    },
+    {
+      "path": "scripts/conv_shared_source_decisions.py",
+      "bytes": 7419,
+      "sha256": "d737ff3aa25c6b8c29350f457f9422eea4cb732c075191237897e4d1b268a0fa"
+    },
+    {
+      "path": "scripts/conv_shared_spatial_residual.py",
+      "bytes": 8985,
+      "sha256": "764747004ca03490fac8c7cef27cd4d153d10c0aa0d9dd0ebdf6b742282e9a45"
+    },
+    {
+      "path": "scripts/conv_relu_box_limit.py",
+      "bytes": 7355,
+      "sha256": "b7992aaf4f202f7011f7873aca2e077d95af296f9cc37df8f2953fa07ddddaee"
+    },
+    {
+      "path": "scripts/conv_joint_relu.py",
+      "bytes": 7030,
+      "sha256": "4d729352f6f3844188ae1e72465d52658776593b0bc92a782b1c07c22a65bdc9"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/conv_converter_launch_orders.py",
+      "bytes": 5546,
+      "sha256": "f82ae7e972aa73d08e2ceec710b21680d5fc38709af1a9107bbab778f482aca0"
+    },
+    {
+      "path": "scripts/audit_conv_converter_launch_orders.py",
+      "bytes": 11837,
+      "sha256": "e03ca6faf4b7e89d06aac8cc6f46a46b752f64bcec32f43eac3a54e4c10bd079"
+    },
+    {
+      "path": "scripts/conv_release_inversion_optima.py",
+      "bytes": 3920,
+      "sha256": "80fe931e72dbd1ccaf885cf6dbfb215d4356d026e3b29bf65c68818d8837647b"
+    },
+    {
+      "path": "scripts/audit_conv_release_inversion_optima.py",
+      "bytes": 7045,
+      "sha256": "b323742147d8cda4ed5bdbe4d7a38354f7772aa029eb241d93823df06002aeee"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 1938,
+      "sha256": "479d6c1eec6c0a36fd74c4129a771f137841dd6e2ef2f6db06a97992b50d61b1"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 8662,
+      "sha256": "db5e92eefc356ed9fa1b7caa60f5d1b8cd6b795123c4951a02e378c8b0d8050d",
+      "payload_sha256": "95e7cff867b507e0a8b4458709d9885028a39fa42157976f3ecc83834308ce46",
+      "payload_bytes": 55228
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
