@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "1ecdaa61ff73a5760930601275879f9cb9b1cbf5",
+  "source_tag": "snapshot/conv-cohort-service-20261216",
+  "run": 49732350969,
+  "job": 153201194641,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-cohort-service.yml",
+      "bytes": 2432,
+      "sha256": "d77274ec5c944fe022e766c90ddfc5224f6c7c7b97391a5a96a17843223fe2ba"
+    },
+    {
+      "path": "data/conv-cohort-service-20261216/protocol.json",
+      "bytes": 1965,
+      "sha256": "104f16fb89f0559f9a783bfc0e178544608814ec46b63cc4561708e144581b8c"
+    },
+    {
+      "path": "data/conv-timed-format-service-20261216/protocol.json",
+      "bytes": 1653,
+      "sha256": "4327940610b98058d5a954154c65dc37ee968f68119fc719e9f1d11a93c8e612"
+    },
+    {
+      "path": "reports/statistics/2026-12-16-conv-timed-format-service/evidence.zip",
+      "bytes": 111815,
+      "sha256": "77acdbcb3e68b6dcbea9b3b933b592536df8c2640455946098abecba3261ab4a"
+    },
+    {
+      "path": "scripts/conv_format_lifetimes.py",
+      "bytes": 6023,
+      "sha256": "69aac66ce52c87f4f2bd5cb567d26b16b59991cfacea4afcb811ad0377f3815d"
+    },
+    {
+      "path": "scripts/conv_cohort_service.py",
+      "bytes": 6460,
+      "sha256": "6345bf170da18c3257b8a5d734e8b42ac835cd7c8db597bd2a745e32c7433457"
+    },
+    {
+      "path": "scripts/audit_conv_cohort_service.py",
+      "bytes": 9459,
+      "sha256": "dca911c31bd613a4384124dbf36650540628f3b74e5750a740338b6fb5cfb02a"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 5277,
+      "sha256": "aa03375d98d5e4ee9929a528391893ab22a5d98fd257453efc222b67c6b05d53"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 12281,
+      "sha256": "ebf577c78fd4c1b28fe90fae8628537c3d543b5e3bf038ef87c1e88bfd83ad7d",
+      "payload_sha256": "d864bd37ef08a35ce5489985ee31ca99caac622ceee51ac8a73772219ee261fe",
+      "payload_bytes": 55152
+    }
+  ],
+  "members": [
+    "audit.json",
+    "summary.json.gz"
+  ]
+}
