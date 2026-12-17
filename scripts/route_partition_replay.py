@@ -35,16 +35,16 @@ def topology(edges):
 
 
 @lru_cache(maxsize=48)
-def times(edges, durations):
+def times(edges, durations, capacity, paces):
     _, programs, _ = topology(edges)
     result = []
     switch = max(1, min(durations) // 4)
     for index, order in enumerate(ORDERS):
-        for pace, retained in product((1, 2), (2, 4)):
-            gap = max(1, min(durations) * pace // 2)
-            open_, allowed = schedule_menu(programs, durations, order, gap, switch, 3, retained)
+        for pace, retained in product(paces, (2, 4)):
+            gap = max(1, min(durations) * pace // 4)
+            open_, allowed = schedule_menu(programs, durations, order, gap, switch, capacity, retained)
             result.append(dict(order=index, gap=gap, switch=switch, retained=retained,
-                               free=open_, forest=allowed))
+                               cap=capacity, free=open_, forest=allowed))
     return result
 
 
@@ -64,7 +64,9 @@ def compare(work, tiles, graph, values, activation):
     switch = max(1, min(work) // 4)
     options = list(enumerate_scores(work, unary, pairs, switch))
     fixed = lambda row: len(set(row[2])) == 1
-    budgets, schedules = [], []
+    budgets, schedules, expanded = [], [], []
+    profiles = times(edges, work, 3, (2, 4))
+    wider = times(edges, work, 4, (1, 2, 4)) + times(edges, work, 8, (1, 2, 4))
     for divisor in DIVISORS:
         limit = norm // divisor**2
         ideal = best_rows(options, limit, lambda _: True, lambda row: row[0])
@@ -73,16 +75,20 @@ def compare(work, tiles, graph, values, activation):
             capacity[row[2]] is not None and capacity[row[2]] <= cap), lambda row: row[0]) for cap in CAPS}
         assert all(value is None or ideal <= value for value in caps.values())
         budgets.append(dict(divisor=divisor, ideal=ideal, fixed=base, caps=caps))
-        for profile in times(edges, work):
+        for profile in profiles + wider:
             free, forest = profile["free"], profile["forest"]
             flex = best_rows(options, limit, lambda row: row[2] in free, lambda row: free[row[2]])
             feasible = best_rows(options, limit, lambda row: row[2] in forest, lambda row: forest[row[2]])
             uniform = best_rows(options, limit, lambda row: fixed(row) and row[2] in free, lambda row: free[row[2]])
             assert feasible is None or (flex is not None and flex[0] <= feasible[0])
             assert uniform is None or (feasible is not None and feasible[0] <= uniform[0])
-            schedules.append(dict(divisor=divisor, order=profile["order"], gap=profile["gap"],
-                                  retained=profile["retained"], ideal=flex, forest=feasible, fixed=uniform))
-    return dict(activation=activation, budgets=budgets, schedules=schedules)
+            record = dict(divisor=divisor, order=profile["order"], gap=profile["gap"],
+                          retained=profile["retained"], ideal=flex, forest=feasible, fixed=uniform)
+            if profile["cap"] == 3:
+                schedules.append(record)
+            else:
+                expanded.append(dict(cap=profile["cap"], **record))
+    return dict(activation=activation, budgets=budgets, schedules=schedules, expanded=expanded)
 
 
 def convolution():
