@@ -1,0 +1,23 @@
+"""Validate common graph readouts before comparing their physical lowering."""
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+
+from contrast_operand_lowering import controls
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    target = parser.parse_args().output
+    result = {"controls": controls()}
+    target.mkdir(parents=True, exist_ok=False)
+    (target / "report.json.gz").write_bytes(gzip.compress(
+        json.dumps(result, allow_nan=False).encode(), mtime=0))
+    print("Verified", result["controls"], "bilinear and finite-arithmetic cases.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
