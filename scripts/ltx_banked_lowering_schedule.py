@@ -175,7 +175,7 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
 
 
 @lru_cache(maxsize=None)
-def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap):
+def matrix_trace(key, channels, panels, order, matrix_ticks):
     mode, layout, ports, gap, price = key
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
@@ -184,57 +184,94 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement,
     rhs_slots = (OPERAND_BYTES - reserve) // RHS_BYTES
     assert rhs_slots > 0
     block_cache = OrderedDict()
-    tick = misses = returns = adds = 0
+    misses = 0
+    tiles = range(len(group_plan))
+    weights = defaultdict(list)
+    for index, (weight, _) in enumerate(group_plan[0]):
+        weights[weight].append(index)
+    if order.startswith("weight-major/"):
+        batch = int(order.split("/")[1])
+        assert len(tiles) % batch == 0
+        schedule = ((panel, tuple(range(start, start + batch)), True)
+                    for panel, start in product(range(panels), range(0, len(tiles), batch)))
+    elif order == "panel-major":
+        schedule = ((panel, (tile,), False) for panel, tile in product(range(panels), tiles))
+    else:
+        assert order == "tile-major"
+        schedule = ((panel, (tile,), False) for tile, panel in product(tiles, range(panels)))
+    trace = []
+    for panel, tile_batch, stationary in schedule:
+        earliest = duration = 0
+        milestones = []
+        refs = (((tile, index) for indices in weights.values() for tile in tile_batch for index in indices)
+                if stationary else product(tile_batch, range(entries)))
+        for tile, index in refs:
+            weight = group_plan[tile][index][0]
+            prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
+            prepared += 2 if mode == MODES[0] else 6
+            cache_key = (panel, weight)
+            ticks = matrix_ticks
+            if cache_key not in block_cache:
+                if len(block_cache) == rhs_slots:
+                    block_cache.popitem(last=False)
+                block_cache[cache_key] = None
+                misses += 1
+                ticks += ceil(RHS_BYTES / 4096)
+            block_cache.move_to_end(cache_key)
+            earliest = max(earliest, prepared) + ticks
+            duration += ticks
+            if index == entries - 1:
+                milestones.append((tile, earliest, duration))
+        assert tuple(tile for tile, _, _ in milestones) == tile_batch
+        assert milestones[-1][1:] == (earliest, duration)
+        trace.append(milestones)
+    if order == "weight-major/8":
+        assert misses == panels * len(weights)
+    return trace, misses, reserve, rhs_slots, entries * len(group_plan)
+
+
+@lru_cache(maxsize=None)
+def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap):
+    mode = key[0]
+    trace, misses, reserve, rhs_slots, packets = matrix_trace(key, channels, panels, order, matrix_ticks)
+    tick = returns = adds = 0
     link = inverse = 0
     launches, complete = [], []
-    spatial_group_ready = [0] * len(group_plan)
-    schedule = (product(range(panels), range(len(group_plan))) if order == "panel-major"
-                else ((panel, tile) for tile, panel in product(range(len(group_plan)), range(panels))))
+    spatial_group_ready = [0] * 8
     packets_per_result = 4 if mode == MODES[0] else 16
-    assert entries % packets_per_result == 0
     # Reserve both plane sums and the inverse destination for each live group.
     record = (packets_per_result + (4 if mode == MODES[1] else 0)) * 512
     credits = result_cap // record if result_cap else 1
     assert credits >= 1
-    for group_index, (panel, tile) in enumerate(schedule):
-        if group_index >= credits:
-            tick = max(tick, complete[group_index - credits])
-        launches.append(tick)
-        for index, (weight, _) in enumerate(group_plan[tile]):
-            prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
-            prepared += 2 if mode == MODES[0] else 6
-            tick = max(tick, prepared)
-            key = (panel, weight)
-            if key not in block_cache:
-                if len(block_cache) == rhs_slots:
-                    block_cache.popitem(last=False)
-                block_cache[key] = None
-                misses += 1
-                tick += ceil(RHS_BYTES / 4096)
-            block_cache.move_to_end(key)
-            tick += matrix_ticks
-        # Local K reductions produce one vector per spatial position or plane.
-        # The inverse and link stages can advance on earlier groups while the
-        # matrix engine works on a later group with a reserved result credit.
-        inverse_adds = 0 if mode == MODES[0] else 24
-        emitted = 4 if placement == "local" else packets_per_result
-        returns += emitted
-        inverse_ticks = ceil(inverse_adds / 4)
-        if placement == "local":
-            inverse = max(tick, inverse) + inverse_ticks
-            link = max(inverse, link) + return_ticks * emitted
-            finish = link
-        else:
-            link = max(tick, link) + return_ticks * emitted
-            inverse = max(link, inverse) + inverse_ticks
-            finish = inverse
-        adds += inverse_adds
-        complete.append(finish)
-        spatial_group_ready[tile] = finish
+    for milestones in trace:
+        next_group = len(complete) + len(milestones) - credits
+        assert len(milestones) <= credits
+        if next_group > 0:
+            tick = max(tick, complete[next_group - 1])
+        launches.extend([tick] * len(milestones))
+        start = tick
+        for tile, earliest, duration in milestones:
+            tick = max(start + duration, earliest)
+            # Local K reductions produce one vector per spatial position or plane.
+            inverse_adds = 0 if mode == MODES[0] else 24
+            emitted = 4 if placement == "local" else packets_per_result
+            returns += emitted
+            inverse_ticks = ceil(inverse_adds / 4)
+            if placement == "local":
+                inverse = max(tick, inverse) + inverse_ticks
+                link = max(inverse, link) + return_ticks * emitted
+                finish = link
+            else:
+                link = max(tick, link) + return_ticks * emitted
+                inverse = max(link, inverse) + inverse_ticks
+                finish = inverse
+            adds += inverse_adds
+            complete.append(finish)
+            spatial_group_ready[tile] = finish
     result_peak = peak((begin, end, record) for begin, end in zip(launches, complete, strict=True))
     assert result_peak <= record * credits
     return dict(first_spatial_group=complete[0], last_spatial_group=complete[-1], rhs_loads=misses,
-                rhs_bytes=misses * RHS_BYTES, array_lhs_bytes=panels * entries * len(group_plan) * 256,
+                rhs_bytes=misses * RHS_BYTES, array_lhs_bytes=panels * packets * 256,
                 fp32_return_bytes=returns * 512, inverse_vector_adds=adds, operand_reserved=reserve,
                 rhs_slots=rhs_slots, completed_spatial_vectors=32 * panels,
                 result_peak=result_peak, result_record=record,
@@ -298,12 +335,15 @@ def compare(counts, quality, ticks, cut, tolerance):
             counts["fastest/" + winner] += 1
 
 
-def norm_schedule(key, channels, panels, matrix, link, placement):
+def norm_schedule(key, channels, panels, matrix, link, placement, reuse=False):
     # Reserve the complete spatial region for the all-channel RMS input,
     # from the same result store as the in-flight contraction records.
     staging = 32 * panels * 512
     times = []
-    for order in ("panel-major", "tile-major"):
+    orders = ("panel-major", "tile-major")
+    if reuse:
+        orders += tuple(f"weight-major/{count}" for count in (1, 2, 4, 8))
+    for order in orders:
         row = service(key, channels, panels, order, matrix, link, placement, RESULT_BYTES - staging)
         engine = 0
         for release in row["spatial_group_ready"]:
@@ -317,6 +357,7 @@ def norm_schedule(key, channels, panels, matrix, link, placement):
 def generate(ledger, quality, native):
     compared = defaultdict(Counter)
     normalized = defaultdict(Counter)
+    reuse_comparison = defaultdict(Counter)
     outcomes = []
     operator_results = {}
     per_region = defaultdict(list)
@@ -333,7 +374,7 @@ def generate(ledger, quality, native):
             plan, metrics = feed(mode, channels, layout, ports == "shared", gap, price)
             key = (mode, layout, ports, gap, price)
             item = dict(operator=operator, mode=mode, layout=layout, ports=ports,
-                        write_gap=gap, prep_pitch=price, feed=metrics, series={}, credit_series={})
+                        write_gap=gap, prep_pitch=price, feed=metrics, series={}, credit_series={}, reuse_series={})
             operator_results[operator, key] = item
             outcomes.append(item)
             if plan is None:
@@ -352,6 +393,17 @@ def generate(ledger, quality, native):
                 assert all(case["rhs_loads"] == serial["rhs_loads"] and case["first_spatial_group"] == serial["first_spatial_group"]
                            for case in profiles.values())
                 item["credit_series"][label] = profiles
+            if (layout, ports, gap) == ("aligned", "split", 1):
+                record = serial["result_record"]
+                for matrix, link, placement, cap in product((1, 4), (1, 4), ("local", "external"),
+                                                            (2**14, 2**16, RESULT_BYTES)):
+                    label = f"{matrix}/{link}/{placement}/{cap}"
+                    choices = {str(size): service(key, channels, panels, f"weight-major/{size}",
+                                                   matrix, link, placement, cap)
+                               for size in (1, 2, 4, 8) if record * size <= cap}
+                    loads = [case["rhs_loads"] for case in choices.values()]
+                    assert loads == sorted(loads, reverse=True)
+                    item["reuse_series"][label] = choices
         for layout, ports, gap, price in product(("aligned", "rotated"), ("shared", "split"), (1, 2), (1, 4)):
             direct_key = (MODES[0], layout, ports, gap, 1)
             winograd_key = (MODES[1], layout, ports, gap, price)
@@ -365,6 +417,13 @@ def generate(ledger, quality, native):
                     if cap:
                         key = f"credit-{cap}/{key}"
                     compare(compared[key], per_region[operator], ticks, cut, tolerance)
+                if cap and direct["reuse_series"] and winograd["reuse_series"]:
+                    label = f"{matrix}/{link}/{placement}/{cap}"
+                    extended = [min(before, *(p["last_spatial_group"] for p in item["reuse_series"][label].values()))
+                                for before, item in zip(ticks, (direct, winograd), strict=True)]
+                    for cut, tolerance in product(("local", "x_contrast"), (64, 128)):
+                        compare(reuse_comparison[f"{price}/{label}/{cut}/{tolerance}"],
+                                per_region[operator], extended, cut, tolerance)
             native_quality = native.get(operator, ())
             if native_quality:
                 for matrix, link, placement in product((1, 4), (1, 4), ("local", "external")):
@@ -373,7 +432,14 @@ def generate(ledger, quality, native):
                     for tolerance in (32, 64, 128):
                         name = f"{layout}/{ports}/{gap}/{price}/{matrix}/{link}/{placement}/{tolerance}"
                         compare(normalized[name], native_quality, ticks, "norm2", tolerance)
-    return outcomes, dict(compared), dict(normalized)
+                    if direct["reuse_series"] and winograd["reuse_series"]:
+                        extended = [norm_schedule(key, channels, panels, matrix, link, placement, reuse=True)
+                                    for key in (direct_key, winograd_key)]
+                        assert all(after <= before for before, after in zip(ticks, extended, strict=True))
+                        for tolerance in (32, 64, 128):
+                            key = f"{price}/{matrix}/{link}/{placement}/{RESULT_BYTES}/norm2/{tolerance}"
+                            compare(reuse_comparison[key], native_quality, extended, "norm2", tolerance)
+    return outcomes, dict(compared), dict(normalized), dict(reuse_comparison)
 
 
 def main():
@@ -389,17 +455,20 @@ def main():
             region=region, reference_energy={"norm2": values[MODES[0]]["reference_energy"]},
             modes={mode: {"sse": {"norm2": entry["sse"]}} for mode, entry in values.items()},
         ))
-    schedules, decisions, normalized = generate(ledger["operators"], quality, native_by_operator)
+    schedules, decisions, normalized, reuse = generate(ledger["operators"], quality, native_by_operator)
     assert len(quality) == 232 and len(ledger["operators"]) == 45
     assert all(sum(count for key, count in row.items() if not key.startswith("fastest/")) == 232
                for row in decisions.values())
     assert all(sum(count for key, count in row.items() if not key.startswith("fastest/")) == len(native)
                for row in normalized.values())
+    assert all(sum(count for case, count in row.items() if not case.startswith("fastest/"))
+               == (len(native) if "/norm2/" in key else len(quality)) for key, row in reuse.items())
     norm_quality = [dict(operator=operator, region=region, modes=entry)
                     for (operator, region), entry in native.items()]
     report = dict(quality_parent_sha256=parent, controls=checked, operators=45,
                   regions=len(quality), schedules=schedules, comparisons=decisions,
-                  norm_quality=norm_quality, norm_source=source, norm_comparisons=normalized)
+                  norm_quality=norm_quality, norm_source=source, norm_comparisons=normalized,
+                  reuse_comparisons=reuse)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0))
     print(f"Verified {checked} small bank calendars, {len(schedules)} hardware profiles and {len(decisions)} comparisons", flush=True)
