@@ -26,12 +26,13 @@ class Job(NamedTuple):
     destinations: tuple
 
 
-def get_work(tiles, route, order, cache_size, late):
+def get_work(tiles, route, order, cache_size, late, visits=None):
     prepared = [prepared_sources(quantized(tile)[0]) for tile in tiles]
-    if order == "tile-major":
-        visits = product(range(len(tiles)), range(2))
-    else:
-        visits = ((tile, panel) for panel, tile in product(range(2), range(len(tiles))))
+    if visits is None:
+        if order == "tile-major":
+            visits = product(range(len(tiles)), range(2))
+        else:
+            visits = ((tile, panel) for panel, tile in product(range(2), range(len(tiles))))
     resident = OrderedDict()
     work = []
     demand = Counter()
