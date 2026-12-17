@@ -28,7 +28,7 @@ def checked(path, expected):
     return data
 
 
-def captured(spec):
+def captured(spec, *, return_source_exponent=False):
     report = json.loads(gzip.decompress(checked(spec["native_report"], spec["native_report_sha256"])))
     assert report["status"] == "complete" and report["native_repeat_matches_bytes"]
     call, = report["calls"]
@@ -56,7 +56,10 @@ def captured(spec):
     weights = [[w << (ew + ex - common) for w in row] for row in raw_w]
     offset = [v << (eb - common) for v in offset]
     epsilon = outputs << (spec["rms_epsilon_power"] - 2 * common)
-    return weights, rows, offset, epsilon, dict(layer=call["layer"], selected=indices, common_exponent=common)
+    metadata = dict(layer=call["layer"], selected=indices, common_exponent=common)
+    if return_source_exponent:
+        metadata["source_exponent"] = ex
+    return weights, rows, offset, epsilon, metadata
 
 
 def expansion(spec):
