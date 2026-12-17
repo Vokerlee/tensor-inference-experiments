@@ -10,7 +10,7 @@ from random import Random
 
 from receiver_bank_precision import CASES, compare_all_sites, feasibility
 from receiver_bank_service import (
-    Operand, Ring, bank_reads, direct_operands, retime_reads, service, winograd_operands,
+    Operand, Ring, backward_deadline, bank_reads, direct_operands, retime_reads, service, winograd_operands,
 )
 from spatial_receiver_issue_floor import materialization
 
@@ -101,18 +101,23 @@ def paired_schedules(channels, sites, pitch, port):
                                  downstream_ticks=2)
                 scores["latest_peak"] = retime_reads(operands, ring, scores)
                 assert scores["latest_peak"] <= scores["staged_peak"]
+                anchored = backward_deadline(sites, mode, operands, scores, *rates, issue_gap=1,
+                                             matrix_latency=4, downstream_ticks=2)
+                scores["deadline_peak"] = retime_reads(operands, ring, anchored)
                 del scores["prepare_starts"], scores["prepare_ends"]
                 profiles[name] = scores
             result[f"{mode}/{order}"] = profiles
     return result
 
 
-def mode_best(by_schedule, profile, capacity):
+def mode_best(by_schedule, profile, capacity, allow_slack):
     best = {}
     for mode in MODES:
         feasible = [((scores[profile]["last"], scores[profile]["first"]), schedule)
                     for schedule, scores in by_schedule.items()
-                    if schedule.startswith(mode + "/") and scores[profile]["latest_peak"] <= capacity]
+                    if schedule.startswith(mode + "/")
+                    and min(scores[profile]["latest_peak"], scores[profile]["deadline_peak"]
+                            if allow_slack else capacity + 1) <= capacity]
         best[mode] = min(feasible, default=None)
     return best
 
@@ -147,7 +152,11 @@ def run():
         trips = materialization(channels, 256, sites)
         direction = comparison(trips["direct"], trips["winograd"])
         for profile, capacity in product(PREPARATION, CAPACITIES):
-            best = mode_best(schedules, profile, capacity)
+            best = mode_best(schedules, profile, capacity, True)
+            forward_only = mode_best(schedules, profile, capacity, False)
+            for mode in MODES:
+                if best[mode] is not None and (forward_only[mode] is None or best[mode][0] < forward_only[mode][0]):
+                    totals[f"slack/{profile}/{capacity}/{mode}"] += 1
             ready = {mode: choice[0][0] if choice is not None else None for mode, choice in best.items()}
             result = comparison(ready["direct"], ready["winograd"])
             totals[f"physical/{profile}/{capacity}/{result}"] += 1
@@ -164,7 +173,7 @@ def run():
                               for mode, stamp in ready.items()}
                 admitted = comparison(admissible["direct"], admissible["winograd"])
                 totals[f"joint/{profile}/{capacity}/a{bits}/{tol}/{admitted}"] += 1
-        compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak")]
+        compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak", "deadline_peak")]
                          for profile, score in values.items()} for key, values in schedules.items()}
         measured.append(dict(channels=channels, sites=sites, pitch=pitch, port=port, trips=trips,
                              reads=schedules["direct/raster"]["free"]["reads"], schedules=compact))

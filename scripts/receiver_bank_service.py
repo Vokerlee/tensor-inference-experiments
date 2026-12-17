@@ -115,6 +115,13 @@ def output_dependencies(sites, route, operands):
             for site in sites}
 
 
+def preparation_cost(op, route, prepare_rate, cast_rate):
+    transform = 3 * op.lanes if route == "winograd" else 0
+    cast = op.lanes if cast_rate else 0
+    return ((ceil_ratio(transform, prepare_rate) if prepare_rate else 0)
+            + (ceil_ratio(cast, cast_rate) if cast_rate else 0))
+
+
 def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate,
             issue_gap, matrix_latency, downstream_ticks, output_lanes=128):
     """Evaluate ordered preparation, array issues and earliest-ready inverse."""
@@ -126,10 +133,8 @@ def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate
         transform = 3 * op.lanes if route == "winograd" else 0
         # The same abstract per-lane scale/cast operation on each INT path.
         cast = op.lanes if cast_rate else 0
-        stages = (ceil_ratio(transform, prepare_rate) if prepare_rate else 0,
-                  ceil_ratio(cast, cast_rate) if cast_rate else 0)
         prep_start = max(prep_free, stamp)
-        prep_free = prep_start + sum(stages)
+        prep_free = prep_start + preparation_cost(op, route, prepare_rate, cast_rate)
         issue = max(issue_free, prep_free)
         issue_free = issue + issue_gap
         input_work += transform
@@ -201,3 +206,34 @@ def validate_reads(reads, ring, deadlines):
         assert release <= tick < min(expiry, deadlines[word])
         assert ring.can_read(bank, tick) and (bank, tick) not in occupied
         occupied.add((bank, tick))
+
+
+def backward_deadline(sites, route, operands, forward, prepare_rate, inverse_rate, cast_rate,
+                      issue_gap, matrix_latency, downstream_ticks, extra=0, output_lanes=128):
+    """Latest stages for a fixed order and receiver deadline on the chain."""
+    dependencies_by_site = output_dependencies(sites, route, operands)
+    order = sorted((indices[-1], site) for site, indices in dependencies_by_site.items())
+    deadline = forward["last"] + extra
+    work = 8 * output_lanes if route == "winograd" else 0
+    inverse_duration = ceil_ratio(work, inverse_rate) if inverse_rate else 0
+    inverse_end = downstream = deadline
+    latest_issues = [deadline] * len(operands)
+    for packet, _ in reversed(order):
+        downstream -= downstream_ticks
+        inverse_start = min(inverse_end, downstream) - inverse_duration
+        inverse_end = inverse_start
+        latest_issues[packet] = min(latest_issues[packet], inverse_start - matrix_latency)
+    starts = [0] * len(operands)
+    ends = starts.copy()
+    next_issue = deadline + issue_gap
+    next_prep = deadline
+    for i in reversed(range(len(operands))):
+        issue = min(latest_issues[i], next_issue - issue_gap)
+        end = min(issue, next_prep)
+        start = end - preparation_cost(operands[i], route, prepare_rate, cast_rate)
+        next_issue, next_prep = issue, start
+        latest_issues[i] = issue
+        starts[i], ends[i] = start, end
+        assert issue >= forward["issues"][i]
+        assert start >= forward["prepare_starts"][i]
+    return dict(prepare_starts=starts, prepare_ends=ends)
