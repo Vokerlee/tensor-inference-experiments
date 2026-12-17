@@ -1,0 +1,59 @@
+name: Wan packed source transaction replay
+run-name: Wan packed source transactions at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/wan-source-transactions-*
+
+permissions:
+    contents: read
+
+jobs:
+    wan-source-transactions:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-source-transactions.yml
+                      /scripts/audit_wan_source_transactions.py
+                      /scripts/audit_wan_cache_publication.py
+                      /scripts/wan_frame_lineage.py
+                      /scripts/decoder_source_audit.py
+                      /scripts/research_log_capsule.py
+                      /scripts/temporal_convolution.py
+                      /scripts/encoded_frame_history.py
+                      /scripts/packed_causal_frame.py
+                      /scripts/range_class_headers.py
+                      /reports/statistics/2026-12-01-decoder-source-consumers/index.json
+                      /reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/index.json
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/evidence.json
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache4-two-tap-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache4-two-tap-20261201/a8-w7.npz
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache6-two-tap-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache6-two-tap-20261201/a8-w7.npz
+                      /reports/statistics/2026-12-17-wan-cache-publication/index.json
+                      /reports/statistics/2026-12-17-wan-cache-publication/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay cache identities and source transactions
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  timeout 100s python scripts/audit_wan_source_transactions.py --output results/wan-source-transactions
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/wan-source-transactions ]]; then
+                      python scripts/research_log_capsule.py results/wan-source-transactions
+                  fi
