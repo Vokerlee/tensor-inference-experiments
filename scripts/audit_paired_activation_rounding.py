@@ -16,7 +16,7 @@ from learned_rank_geometry_inputs import gemm, sana, wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
 from normalized_coordinate_repair import Observed
 from paired_activation_metric import locate_pairs, prepare
-from paired_activation_rounding import nearest_brackets, nearest_pair, neighbors, pair_energy
+from paired_activation_rounding import nearest_brackets, nearest_dyadic_pair, nearest_pair, neighbors, pair_energy
 
 
 FORMATS = ("int4", "int8", "e2m1", "e4m3")
@@ -49,7 +49,18 @@ def controls():
     # Unequal steps don't inherit the common-step implementation.
     x, y = 2, 3
     assert nearest_brackets(x, y, 3, (0, 4), (0, 7), (0, 0)) == (4, 0)
-    return checked+2
+    checked += 2
+    for p,q,signed in product((2,4,8,16), (2,4,8,16), (-3,-2,-1,1,2,3)):
+        for x,y in product(range(p+1),range(q+1)):
+            a = p if 2*x > p else 0
+            b = q if 2*y > q else 0
+            first, second = (0,p) if 0 < x < p else (a,), (0,q) if 0 < y < q else (b,)
+            exact = nearest_brackets(x,y,signed,first,second,(a,b))
+            dyadic = nearest_dyadic_pair(x,y,signed,first,second,(a,b))
+            assert exact == dyadic
+            checked += 1
+    assert nearest_dyadic_pair(4,3,3,(0,8),(0,4),(0,4)) == (8,0)
+    return checked+1
 
 
 def packets(case):
@@ -81,7 +92,7 @@ def encode(raw, spans, by_packet, name):
             positive = tuple(code << (scale-codebook.fraction_bits+lattice) for code in codebook.codes)
             levels = tuple(-value for value in reversed(positive[1:])) + positive
             for i, j, signed in pairs:
-                paired[i], paired[j] = nearest_brackets(
+                paired[i], paired[j] = nearest_dyadic_pair(
                     reference[i], reference[j], signed, brackets(reference[i], levels),
                     brackets(reference[j], levels), (base[i], base[j]))
         return reference, base, tuple(paired), lattice, None
