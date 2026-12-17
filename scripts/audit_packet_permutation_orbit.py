@@ -18,7 +18,8 @@ from contrast_operand_lowering import INPUT, flatten, quantize, transform
 from learned_column_observer_inputs import PROTOCOL as GEMM_PROTOCOL, captured
 from learned_temporal_contrast_lowering import common_shift
 from learned_wan_receiver_admission import PROTOCOL, files, wan_sources
-from packet_permutation_orbit import conditioned_interval, controls, extremes, groups, reduction_price, refine
+from packet_permutation_orbit import (balanced_controls, conditioned_interval, controls, extremes, groups,
+                                      reduction_price, refine)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ def witness_rows(vectors, codes, encode_permutation, error_at_receiver, layout_p
     original_scalar = float(np.sum(direction*residuals))
     answer = {}
     for count, layout, labels in plans:
-        prepared = conditioned_interval(direction, residuals, labels)
+        prepared, independent = conditioned_interval(direction, residuals, labels)
         la = {}
         for mode, constraints in [('group-tuples', labels), ('same-codes', refine(labels, codes))]:
             witnesses = []
@@ -80,7 +81,7 @@ def witness_rows(vectors, codes, encode_permutation, error_at_receiver, layout_p
                             flipped=[k for k in active if any(k not in item['realizes'] for item in witnesses)],
                             movable=int(np.sum(np.bincount(constraints)[constraints] > 1)))
         assert la['same-codes']['width'] <= la['group-tuples']['width']+1e-10
-        answer[f'{layout}/{count}'] = dict(interval=prepared, **la,
+        answer[f'{layout}/{count}'] = dict(interval=prepared, independent_interval=independent, **la,
                                           price=reduction_price(labels, len(vectors), count, layout))
     return dict(channel=channel, base_scalar=original_scalar, base_error=original_error,
                 base_reference=original_ref, realized=active, results=answer)
@@ -169,15 +170,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    count = controls()
+    count, balanced = controls(), balanced_controls()
     cases = list(chain(wan_results(), gemm_results()))
     assert len(cases) == 144
     summarize(cases)
     args.output.resolve().relative_to(ROOT/'results')
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output/'report.json.gz').write_bytes(gzip.compress(
-        json.dumps(dict(records=cases, controls=count), allow_nan=False).encode(), mtime=0))
-    print(f'Checked {count} small assignments and {len(cases)} captured case/encoding pairs.', flush=True)
+        json.dumps(dict(records=cases, controls=count, balanced_controls=balanced), allow_nan=False).encode(), mtime=0))
+    print(f'Checked {count} small assignments, {balanced} balanced layouts and {len(cases)} captures.', flush=True)
 
 
 if __name__ == '__main__':
