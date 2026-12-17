@@ -17,6 +17,7 @@ from ltx_banked_lowering_schedule import (
     MODES, RHS_BYTES, ROOT, feed, load_ledger, matrix_requests, matrix_trace,
     norm_completion, packet_groups, peak, service,
 )
+from receiver_service_admission import Plane, inverse_credit_gate
 
 
 BASE = ROOT / "reports" / "statistics"
@@ -42,12 +43,11 @@ def frozen(parent, member):
 class Inverse:
     """Consume one complete plane/tick, with one finite handoff pair per tile."""
 
-    def __init__(self, lanes, link_ticks, panels, share_receiver):
+    def __init__(self, lanes, link_ticks, panels, share_receiver, norm_gate=None, updates_first=False):
         self.horizontal_free = self.vertical_free = self.link_free = 0
         self.handoff = {}
         self.position = {}
         self.link_ticks = link_ticks
-        self.vertical_lanes = lanes
         self.receiver_ticks = 12 * panels + 4
         self.panels = panels
         self.share_receiver = share_receiver
@@ -56,14 +56,44 @@ class Inverse:
         self.receiver_free = 0
         self.last_receiver = 0
         self.work = Counter()
+        self.norm_gate = norm_gate
+        self.updates_first = updates_first
+        self.gate_stats = Counter()
+        self.max_wait = 0
+        self.vertical_cost = tuple(max(copies, ceil(adds / lanes))
+                                   for adds, copies in ((0, 2), (2, 2), (4, 0), (2, 0)))
 
-    def drain_ready_receivers(self, next_release):
+    def drain_ready_receivers(self, next_release, decide=None):
         while self.receiver_ready and self.receiver_ready[0] <= max(next_release, self.vertical_free):
-            release = heappop(self.receiver_ready)
-            self.vertical_free = max(release, self.vertical_free) + self.receiver_ticks
+            release = self.receiver_ready[0]
+            start = max(release, self.vertical_free)
+            if self.updates_first and start + self.receiver_ticks > next_release:
+                break
+            observation_ticks = 0
+            if decide is not None:
+                timeout = release + self.norm_gate[1]
+                if start >= timeout:
+                    self.gate_stats["age_override"] += 1
+                else:
+                    decision = decide(release)
+                    self.gate_stats["tests"] += 1
+                    self.gate_stats["descriptors"] += decision.reads
+                    self.gate_stats[decision.reason] += 1
+                    if decision.allowed:
+                        self.gate_stats["admit"] += 1
+                        observation_ticks = self.norm_gate[2]
+                    elif timeout <= max(next_release, self.vertical_free):
+                        start = max(start, timeout)
+                        self.gate_stats["age_override"] += 1
+                    else:
+                        self.gate_stats["defer"] += 1
+                        break
+            heappop(self.receiver_ready)
+            self.max_wait = max(self.max_wait, start - release)
+            self.vertical_free = start + self.receiver_ticks + observation_ticks
             self.last_receiver = self.vertical_free
 
-    def accept(self, tile, position, release):
+    def accept(self, tile, position, release, future=None):
         assert self.position.get(tile, 0) == position
         self.position[tile] = position + 1
         row, column = divmod(position, 4)
@@ -79,11 +109,32 @@ class Inverse:
             return accept, None
         ready = self.horizontal_free
         if self.share_receiver:
-            self.drain_ready_receivers(ready)
+            if self.norm_gate is None:
+                self.drain_ready_receivers(ready)
+            else:
+                assert future is not None
+                planes, last = future
+                batch = tile[0]
+                pending = {t: self.handoff[batch, t] for t in range(8) if (batch, t) in self.handoff}
+
+                def decide(release):
+                    args = (
+                        accept, ready, last, pending, planes[last], self.vertical_free,
+                        release, self.receiver_ticks + self.norm_gate[2], planes, len(planes),
+                    )
+                    decision = inverse_credit_gate(*args, self.norm_gate[0], self.vertical_cost)
+                    if decision.allowed:
+                        # The probe uses a short horizon. The audit reruns the
+                        # rest of the counterfactual through this batch.
+                        check = inverse_credit_gate(*args, len(planes), self.vertical_cost, recovery=False)
+                        assert check.allowed
+                    return decision
+
+                self.drain_ready_receivers(ready, decide)
         adds, copies = (0, 2, 4, 2)[row], (2, 2, 0, 0)[row]
         self.work["vertical_adds"] += adds
         self.work["vertical_copies"] += copies
-        self.vertical_free = max(ready, self.vertical_free) + max(copies, ceil(adds / self.vertical_lanes))
+        self.vertical_free = max(ready, self.vertical_free) + self.vertical_cost[row]
         self.handoff[tile] = self.vertical_free
         if row >= 2:
             self.link_free = max(self.link_free, self.vertical_free) + self.link_ticks * 2
@@ -112,14 +163,31 @@ def request_plan(channels, panels, pitch, order, axis):
     return batches, misses, slots, packets
 
 
+def plane_calendar(requests, issue_ticks, rhs_ticks):
+    """Collapse each announced group of issues to one completion frontier."""
+    plan = []
+    earliest = duration = 0
+    for prepared, miss, mark in requests:
+        ticks = issue_ticks + rhs_ticks * miss
+        earliest = max(prepared, earliest) + ticks
+        duration += ticks
+        if mark is not None:
+            plan.append(Plane(*mark, earliest, duration))
+            earliest = duration = 0
+    assert duration == 0
+    return plan
+
+
 @lru_cache(maxsize=2048)
-def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_ticks, receiver):
+def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_ticks, receiver, norm_gate=None):
     batches, misses, slots, packets = request_plan(channels, panels, pitch, order, axis)
     record = RECORDS[style]
     credits = cap // record
     if max(count for count, _ in batches) > credits:
         return None
-    engine = Inverse(1, link_ticks, panels, receiver == "shared")
+    assert norm_gate is None or (style == "stream" and receiver == "shared")
+    engine = Inverse(1, link_ticks, panels, receiver in ("shared", "updates-first"), norm_gate,
+                     updates_first=receiver == "updates-first")
     rhs_ticks = ceil(RHS_BYTES / 4096)
     tick = blocked = cap_wait = 0
     issued = 0
@@ -127,6 +195,8 @@ def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_
     lifetimes = []
     panel_last = 0
     for batch, (count, requests) in enumerate(batches):
+        forecasts = plane_calendar(requests, matrix_ticks, rhs_ticks) if norm_gate is not None else None
+        mark_index = 0
         live = set()
         while retire and (retire[0] <= tick or len(retire) + count > credits):
             end = heappop(retire)
@@ -142,7 +212,11 @@ def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_
             live.add(tile)
             token = (batch, tile)
             if style == "stream":
-                accepted, end = engine.accept(token, position, tick)
+                future = None if forecasts is None else (forecasts, mark_index)
+                if forecasts is not None:
+                    assert forecasts[mark_index][:2] == mark
+                    mark_index += 1
+                accepted, end = engine.accept(token, position, tick, future)
                 blocked += accepted - tick
                 tick = accepted
             elif position == 15:
@@ -156,16 +230,18 @@ def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_
                 lifetimes.append((launch, end, record))
                 panel_last = max(end, panel_last)
         assert len(live) == count
+        assert forecasts is None or mark_index == len(forecasts)
     engine.flush()
     assert issued == panels * packets
     assert engine.work == dict(horizontal_adds=16*8*panels, horizontal_copies=8*8*panels,
                                vertical_adds=8*8*panels, vertical_copies=4*8*panels)
     high = peak(lifetimes)
     assert high <= cap and engine.last_receiver >= panel_last
+    guarded = dict(gate=dict(engine.gate_stats), max_receiver_wait=engine.max_wait) if norm_gate is not None else {}
     return dict(order=order, end=panel_last, norm=engine.last_receiver, rhs_loads=misses,
                 rhs_slots=slots, issues=issued, result_peak=high, result_record=record,
                 blocked=blocked, cap_wait=cap_wait, inverse_adds=24*8*panels,
-                inverse_copies=12*8*panels, return_bytes=4*8*panels*VEC)
+                inverse_copies=12*8*panels, return_bytes=4*8*panels*VEC, **guarded)
 
 
 def controls():
