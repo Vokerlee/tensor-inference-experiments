@@ -12,6 +12,7 @@ from receiver_bank_precision import CASES, compare_all_sites, feasibility
 from receiver_bank_service import (
     Operand, Ring, backward_deadline, bank_reads, direct_operands, retime_reads, service, winograd_operands,
 )
+from receiver_winograd_pipeline import pipeline
 from spatial_receiver_issue_floor import materialization
 
 
@@ -30,6 +31,7 @@ PREPARATION = {
     "wide": (512, 512, 256),
     "narrow": (128, 128, 256),
 }
+PIPELINED = {"pipeline128": 128, "pipeline512": 512}
 CAPACITIES = (256, 512, 1024, 4096)
 TOLERANCES = (8, 16, 32)
 MODES = {
@@ -109,6 +111,14 @@ def paired_schedules(channels, sites, pitch, port):
                 assert anchored["last"] == scores["last"]
                 del scores["prepare_starts"], scores["prepare_ends"]
                 profiles[name] = scores
+            for name, rate in PIPELINED.items():
+                if mode == "direct":
+                    scores = profiles["cast-only"].copy()
+                else:
+                    scores = pipeline(sites, operands, ring, reads, rate, cast_rate=256)
+                    scores["deadline_peak"] = scores["latest_peak"]
+                    scores["deadline_first"] = scores["first"]
+                profiles[name] = scores
             result[f"{mode}/{order}"] = profiles
     return result
 
@@ -158,7 +168,7 @@ def run():
         schedules = paired_schedules(channels, sites, pitch, port)
         trips = materialization(channels, 256, sites)
         direction = comparison(trips["direct"], trips["winograd"])
-        for profile, capacity in product(PREPARATION, CAPACITIES):
+        for profile, capacity in product((*PREPARATION, *PIPELINED), CAPACITIES):
             best = mode_best(schedules, profile, capacity, True)
             forward_only = mode_best(schedules, profile, capacity, False)
             for mode in MODES:
@@ -170,7 +180,7 @@ def run():
             if result in MODES and direction in MODES and ready["direct"] is not None and ready["winograd"] is not None:
                 if result != direction:
                     totals[f"reversal/{profile}/{capacity}/{direction}-to-{result}"] += 1
-                    if profile in ("free", "wide") and capacity == CAPACITIES[-1]:
+                    if profile in ("free", "wide", *PIPELINED) and capacity == CAPACITIES[-1]:
                         witnesses.append(dict(channels=channels, sites=sites, pitch=pitch, port=port,
                                               profile=profile, trips=trips, ready=ready))
             for pattern, bits, tol in product(CASES, (8, 4), TOLERANCES):
@@ -182,8 +192,11 @@ def run():
                 totals[f"joint/{profile}/{capacity}/a{bits}/{tol}/{admitted}"] += 1
         compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak", "deadline_peak", "deadline_first")]
                          for profile, score in values.items()} for key, values in schedules.items()}
+        scratch = {f"{order}/{profile}": [values[profile]["input_scratch_32b"], values[profile]["inverse_scratch_fp32"]]
+                   for order, values in schedules.items() if order.startswith("winograd") for profile in PIPELINED}
         measured.append(dict(channels=channels, sites=sites, pitch=pitch, port=port, trips=trips,
-                             reads=schedules["direct/raster"]["free"]["reads"], schedules=compact))
+                             reads=schedules["direct/raster"]["free"]["reads"], schedules=compact,
+                             scratch_scalars=scratch))
     numeric_dump = [dict(channels=c, pattern=p, activation_bits=b,
                          scopes=[dict(sites=sites, outcomes=row) for sites, row in samples.items()])
                     for (c, p, b), samples in numeric.items()]
