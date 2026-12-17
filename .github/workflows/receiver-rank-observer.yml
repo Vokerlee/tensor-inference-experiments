@@ -17,6 +17,7 @@ on:
             - ci/dyadic-reduction-exactness-*
             - ci/dyadic-reduction-partition-*
             - ci/dyadic-phase-service-*
+            - ci/dyadic-phase-demand-*
 
 permissions:
     contents: read
@@ -89,6 +90,8 @@ jobs:
                       /scripts/dyadic_phase_service.py
                       /scripts/dyadic_timed_return.py
                       /scripts/audit_dyadic_phase_service.py
+                      /scripts/dyadic_phase_demand.py
+                      /scripts/audit_dyadic_phase_demand.py
                       /reports/statistics/2026-12-17-dyadic-reduction-partition/evidence.zip
                       /reports/statistics/2026-12-17-dyadic-reduction-partition/index.json
                       /scripts/audit_dyadic_reduction_partition.py
@@ -177,6 +180,7 @@ jobs:
                       ci/dyadic-reduction-exactness-*) audit=scripts/audit_dyadic_reduction_exactness.py ;;
                       ci/dyadic-reduction-partition-*) audit=scripts/audit_dyadic_reduction_partition.py ;;
                       ci/dyadic-phase-service-*) audit=scripts/audit_dyadic_phase_service.py ;;
+                      ci/dyadic-phase-demand-*) audit=scripts/audit_dyadic_phase_demand.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
