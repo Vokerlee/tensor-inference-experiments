@@ -11,6 +11,7 @@ on:
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
             - ci/address-observer-*
+            - ci/bucket-receiver-*
 
 permissions:
     contents: read
@@ -72,6 +73,9 @@ jobs:
                       /scripts/audit_receiver_partitions.py
                       /scripts/audit_quantizer_cell_risk.py
                       /scripts/audit_address_observer.py
+                      /scripts/audit_bucket_receiver.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/dyadic_bucket_receiver.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -145,6 +149,7 @@ jobs:
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
                       ci/address-observer-*) audit=scripts/audit_address_observer.py ;;
+                      ci/bucket-receiver-*) audit=scripts/audit_bucket_receiver.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
