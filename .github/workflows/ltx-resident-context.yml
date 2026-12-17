@@ -40,6 +40,8 @@ jobs:
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
                       /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
                       /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
