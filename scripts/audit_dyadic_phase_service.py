@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from audit_dyadic_reduction_partition import PROFILES, captured_reductions
 from audit_receiver_partitions import fixtures
-from dyadic_phase_service import PhaseJob, PhaseProfile, schedule_phase, suffix_phase_readiness, useful_phase_requests
+from dyadic_phase_service import PhaseJob, PhaseProfile, schedule_phase, service, suffix_phase_readiness, useful_phase_requests
 from dyadic_reduction_partition import accepts, build_groups, grouped_subtotals, summarize
 from dyadic_timed_return import timed_return
 
@@ -132,7 +132,7 @@ def run_timing(atoms, widths, unit_rows, bounds, ordinary, phases, timing, archi
             assert accepts(summarize(grouped), outer)
         return outcome
     phases_by_service = {}
-    masked, needed = useful_phase_requests(bounds, phases, outer)
+    masked, needed = useful_phase_requests(bounds, phases, outer, first_eligible_stop=2)
     for name, (budget, rate) in SYSTEMS.items():
         observed = unit_rows
         if name == "sparse-sidecar":
@@ -157,11 +157,15 @@ def run_timing(atoms, widths, unit_rows, bounds, ordinary, phases, timing, archi
         outcomes["range-paid"] = encode_outcome(run(hold, ordinary, all_ready, (), 32))
         for name, (ready, blocks, rate, events) in phases_by_service.items():
             cancel = name.startswith("slack-cancel")
+            billed = events
+            if name == "slack-cancel-masked" and service(len(atoms[0]), rate) > link - 1 - hold:
+                ready = tuple(tuple(None for _ in row) for row in ready)
+                billed = ()
             outcome = run(hold, phases, ready, blocks, rate, cancel)
             if cancel and outcomes["range"]["complete"]:
                 assert outcome.complete and outcome.state.returned == outcomes["range"]["returned"]
                 assert outcome.state.stops == outcomes["range"]["stops"]
-            outcomes[name] = encode_outcome(outcome, events)
+            outcomes[name] = encode_outcome(outcome, billed)
     return records
 
 

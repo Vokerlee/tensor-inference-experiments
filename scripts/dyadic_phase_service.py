@@ -105,7 +105,7 @@ def nearest_phase(low, high, exponent, parity):
     return min(candidates, key=abs, default=None)
 
 
-def useful_phase_requests(bounds, tails, precision):
+def useful_phase_requests(bounds, tails, precision, first_eligible_stop=1):
     """Skip phase data with a witness for both values under every covered prefix."""
     lanes = len(bounds[0])
     positive = [0] * lanes
@@ -122,7 +122,7 @@ def useful_phase_requests(bounds, tails, precision):
                 prefix_unit[lane] = unit if previous is None else min(unit, previous)
             tail_low, tail_high, bits, _ = future
             exponent = bits - 1
-            if exponent < 0:
+            if exponent < 0 or stop < first_eligible_stop:
                 row.append(False)
                 continue
             witnesses = [nearest_phase(tail_low, tail_high, exponent, bit) for bit in (0, 1)]
