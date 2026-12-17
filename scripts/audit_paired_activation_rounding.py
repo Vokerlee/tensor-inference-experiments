@@ -16,7 +16,8 @@ from learned_rank_geometry_inputs import gemm, sana, wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
 from normalized_coordinate_repair import Observed
 from paired_activation_metric import locate_pairs, prepare
-from paired_activation_rounding import nearest_brackets, nearest_dyadic_pair, nearest_pair, neighbors, pair_energy
+from paired_activation_rounding import (bracket_cover, nearest_brackets, nearest_dyadic_pair,
+                                        nearest_pair, neighbors, pair_energy)
 
 
 FORMATS = ("int4", "int8", "e2m1", "e4m3")
@@ -60,7 +61,13 @@ def controls():
             assert exact == dyadic
             checked += 1
     assert nearest_dyadic_pair(4,3,3,(0,8),(0,4),(0,4)) == (8,0)
-    return checked+1
+    checked += 1
+    for p,q,signed in product((4,8,16,32), (4,8,16,32), (-3,-2,-1,1,2,3)):
+        for x,y in product(range(p+1),range(q+1)):
+            a,b = nearest_brackets(x,y,signed,(0,p),(0,q),(0,0))
+            assert pair_energy(a-x,b-y,signed)/4 <= bracket_cover(max(p,q),min(p,q),signed)+1e-12
+            checked += 1
+    return checked
 
 
 def packets(case):
@@ -88,14 +95,35 @@ def encode(raw, spans, by_packet, name):
         base, lattice, scales = codebook.packet_row(raw, spans)
         reference = tuple(value << lattice for value in raw)
         paired = list(base)
+        peak_ceiling = [0., 0., 0.]
+        bracket_ceiling = [0., 0., 0.]
         for (lo, hi), pairs, scale in zip(spans, by_packet, scales, strict=True):
             positive = tuple(code << (scale-codebook.fraction_bits+lattice) for code in codebook.codes)
             levels = tuple(-value for value in reversed(positive[1:])) + positive
+            peak = max(map(abs, reference[lo:hi]))
+            edge = bisect_left(positive, peak)
+            biggest = positive[edge]-positive[edge-1] if edge else 0
+            active = tuple(brackets(value, levels) for value in reference[lo:hi])
+            gaps = tuple(upper[-1]-upper[0] for upper in active)
+            coarse = (hi-lo)*biggest**2/4
+            local = sum(gap**2 for gap in gaps)/4
+            peak_ceiling[0] += coarse
+            peak_ceiling[1] += coarse
+            peak_ceiling[2] += coarse
+            bracket_ceiling[0] += local
+            bracket_ceiling[1] += local
+            bracket_ceiling[2] += local
             for i, j, signed in pairs:
                 paired[i], paired[j] = nearest_dyadic_pair(
-                    reference[i], reference[j], signed, brackets(reference[i], levels),
-                    brackets(reference[j], levels), (base[i], base[j]))
-        return reference, base, tuple(paired), lattice, None
+                    reference[i], reference[j], signed, active[i-lo], active[j-lo], (base[i], base[j]))
+                a,b = sorted((gaps[i-lo],gaps[j-lo]), reverse=True)
+                peak_ceiling[1] += biggest**2*abs(signed)/8
+                peak_ceiling[2] += (2/(4+abs(signed))-.5)*biggest**2
+                bracket_ceiling[1] += abs(signed)*a*b/8
+                bracket_ceiling[2] += bracket_cover(a,b,signed)-(a*a+b*b)/4
+        return reference, base, tuple(paired), lattice, {
+            "metadata_only": tuple(peak_ceiling), "bracket_only": tuple(bracket_ceiling),
+        }
 
     bits = int(name[3:])
     limit = (1 << (bits-1))-1
@@ -118,7 +146,7 @@ def encode(raw, spans, by_packet, name):
         revised.extend(paired)
         for index, value in enumerate((identity, rne_metric, repaired_metric)):
             grid_ceiling[index] += value
-    return raw, tuple(base), tuple(revised), 0, tuple(grid_ceiling)
+    return raw, tuple(base), tuple(revised), 0, {"metadata_only": tuple(grid_ceiling)}
 
 
 def spectral_geometry(case, spans):
@@ -189,12 +217,11 @@ def assess(case):
                 radii = [plain.spectral_upper*sum(d**2 for d in ds)*unit**2,
                          profile.spectral_upper*profile.residual_energy(ds)*unit**2,
                          profile.spectral_upper*profile.residual_energy(dq)*unit**2]
-                if windows is not None:
-                    cert = (plain.spectral_upper, profile.spectral_upper, profile.spectral_upper)
-                    bound = tuple(v*w/denominator**2 for v,w in zip(cert,windows,strict=True))
-                    assert all(lo <= hi*(1+1e-12) for lo,hi in zip(radii,bound,strict=True))
-                else:
-                    bound = ()
+                cert = (plain.spectral_upper, profile.spectral_upper, profile.spectral_upper)
+                bounds = {name: tuple(v*w*unit**2 for v,w in zip(cert,windows[name],strict=True))
+                          for name in windows}
+                assert all(lo <= hi*(1+1e-12) for bound in bounds.values()
+                           for lo,hi in zip(radii,bound,strict=True))
                 energies = (energy((candidate-reference)/denominator), energy((rounded-reference)/denominator))
                 assert energies[0] <= min(radii[:2])*(1+1e-10) and energies[1] <= radii[2]*(1+1e-10)
                 r = tuple(reference/denominator)
@@ -206,9 +233,11 @@ def assess(case):
                     assert all(set(counts) <= set(record["realized"]) for counts in record["before_issue"].values())
                 for name in floors:
                     assert set(replay[1]["before_issue"][name]) <= set(replay[2]["before_issue"][name])
-                for record,y,ceiling in zip(replay, (candidate,candidate,rounded), bound):
-                    record["metadata_only"] = quality(tuple(y/denominator),r,ceiling)["admissions"]
-                results[mode] = dict(caps=radii, energy=energies, cover_caps=bound,
+                for name,bound in bounds.items():
+                    for record,y,ceiling in zip(replay, (candidate,candidate,rounded), bound, strict=True):
+                        record[name] = quality(tuple(y/denominator),r,ceiling)["admissions"]
+                results[mode] = dict(caps=radii, energy=energies, cover_caps=bounds["metadata_only"],
+                                     bracket_caps=bounds.get("bracket_only",()),
                                      metrics=replay, flips=sum(a!=b for a,b in zip(base,selected,strict=True)),
                                      delta_nonzero=sum(x!=0 for x in selected)-sum(x!=0 for x in base))
             rows.append(dict(format=fmt, row=index, results=results, reference_floors=floors))

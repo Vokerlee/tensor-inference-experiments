@@ -1,5 +1,6 @@
 """Dyadic two-lane encoder using a prepared block-diagonal error metric."""
 
+from functools import cache
 from itertools import product
 
 from contrast_operand_lowering import rnd_div
@@ -77,3 +78,23 @@ def nearest_dyadic_pair(x, y, signed_quarter, first, second, base):
         return base
     best, left, right = min((change_x, a+dx, b), (change_y, a, b+dy))
     return (left, right) if best < 0 else base
+
+
+@cache
+def cover_coefficient(gap_shift, quarter):
+    """Covering energy in units of the larger paired dyadic gap squared."""
+    shorter = 2.**-gap_shift
+    rho = quarter/4
+    diagonal = 1+shorter**2-2*rho*shorter
+    if shorter >= rho:
+        return diagonal/(4*(1-rho**2))
+    return max(shorter/(2*rho), diagonal/(2*(1-rho*shorter)))**2
+
+
+def bracket_cover(larger, smaller, signed_quarter):
+    """Two endpoint gaps, in the same integer lattice as the operands."""
+    if not smaller:
+        return larger**2/4
+    assert larger >= smaller and signed_quarter
+    assert larger & (larger-1) == smaller & (smaller-1) == 0
+    return larger**2*cover_coefficient(larger.bit_length()-smaller.bit_length(), abs(signed_quarter))
