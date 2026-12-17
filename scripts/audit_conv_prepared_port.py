@@ -15,8 +15,8 @@ from conv_link_event_program import PreparedPlanePort, Program, TrialPacking, Wi
 
 
 BANDWIDTHS = (64, 128, 256)
-CHANNELS = (256,)
-MODES = ("wide", "guard-first", "pack-first")
+CHANNELS = (192, 256)
+MODES = ("wide", "guard-first", "pack-first", "producer-flag")
 
 
 def occupancy(program, ends, leases, capacity, start_at_launch):
@@ -71,6 +71,9 @@ def audit_program(program, modes, port, policy):
         assert actual["plane_write"] == 1
         assert actual["matrix"] == 2 * len(LIVE) - len(admitted)
         assert actual["pack_flag"] == (0 if policy == "wide" else len(LIVE))
+        if policy == "producer-flag":
+            writer, = [index for index in range(start, stop) if program.events[index].kind == "plane_write"]
+            assert all((writer, 0) in event.parents for event in program.events[start:stop] if event.kind == "pack_flag")
         totals.update(expected)
         totals["matrix"] += actual["matrix"]
         totals["plane_write"] += actual["plane_write"]
@@ -96,7 +99,9 @@ def program_for(group, setup, study, link, spec, port, policy):
                    if policy != "wide" and record["peak"] <= study["int8_limit"]) for tile in group]
     pattern, _ = make_pattern(dict(setup, policy="peak"), group, study, mask)
     tail = WinogradTail(LIVE, 14, 2, emit_contrast)
-    pack = TrialPacking(0 if policy == "wide" else len(LIVE), 1, policy != "guard-first", 1, port)
+    pack = TrialPacking(prefix=0 if policy == "wide" else len(LIVE), flag_ticks=1,
+                        pack_first=policy == "pack-first", output_slots=1,
+                        port=port, producer_flag=policy == "producer-flag")
     program = Program()
     for tile in range(spec["tile_count"]):
         compile_tile(program, pattern[tile % len(pattern)], setup["mode"],
@@ -111,8 +116,10 @@ def work_floor(mask, port, policy):
     attempted = len(mask) * n if policy != "wide" else 0
     accepted = sum(map(len, mask))
     reads = len(mask) * n
-    if not port.retained_slots:
-        reads += attempted if policy == "guard-first" else attempted - accepted
+    if not port.retained_slots and policy == "guard-first":
+        reads += attempted
+    if not port.retained_slots and policy == "pack-first":
+        reads += attempted - accepted
     read_ticks = reads * port.ticks()
     write_ticks = len(mask) * port.ticks(n)
     total = read_ticks + write_ticks if port.shared_writes else max(read_ticks, write_ticks)
@@ -132,8 +139,8 @@ def sweep(study, spec, link, rates, groups):
             rows = []
             for price, shared in product(BANDWIDTHS, (False, True)):
                 for policy in MODES:
-                    for keep in (0,) if policy == "wide" else (0, 1):
-                        port = PreparedPlanePort(2*channels, price, 2, keep, shared)
+                    for keep in (0, 1) if policy in ("guard-first", "pack-first") else (0,):
+                        port = PreparedPlanePort(2 * channels, price, 2, keep, shared)
                         program, mask = program_for(group, setup, study, link, spec, port, policy)
                         events = audit_program(program, mask, port, policy)
                         service, proof = certificate(program, spec, link, study, setup["rate"][2], 1,
