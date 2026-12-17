@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49946099832,
+  "job": 153946089310,
+  "source_tag": "snapshot/conv-scale-window-v3-20261217",
+  "source_commit": "ed898e38a1f385084086a0676458dc3b0e5dbaa6",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-scale-window.yml",
+      "bytes": 2872,
+      "sha256": "5bf22fa43b990254fb5f1e0f1e123c2dde2f582ee7b6b3658f62a4bfcfdaa5b9"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14054,
+      "sha256": "afe91b0587b4e62d9ac321bc00d10d2e3b05daa3acbf0616b3b29e30ccfbd727"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "members": [
+    "scale-window.json.gz"
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 94039,
+      "sha256": "bbb998dec24fccb6a635b839dad7cf06281a892989fd250955f8fe838f615f47"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 102004,
+      "sha256": "9a181711ff60eab56d2a74ebfb250a83328fb030a6a4c87239d39d187b18eabb",
+      "payload_bytes": 170851,
+      "payload_sha256": "1c316f580d73e2b63a0aecf83ea6700a9c5db69dbd6a74969cc9ea414474fba1"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 78766,
+      "sha256": "9b49fe50522ccf4d63304b646aa9bbaaa50984003acd5219bd96bdbdbcf73c5c",
+      "payload_bytes": 137407,
+      "payload_sha256": "0da4b9a0d6bf49187b05a98234e336757ae32e7897a9fe344740dc53f31dd4d3"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 101110,
+      "sha256": "9564bd5239b0f19ff4155a9b4f1bb17ddb4bb4da6e17e7e00a8bbdefd717f83b",
+      "payload_bytes": 167421,
+      "payload_sha256": "e3c71d413e836a5b72f999d0219dbb2eafd473ca5d4b776bd677186fb76adb6b"
+    }
+  ],
+  "baseline": {
+    "path": "reports/statistics/2026-12-17-conv-relative-sign-ranges/evidence.zip",
+    "sha256": "56bfd675e44bf4fc8777f78ef16877636ae9fec3d96258c9c7fc894016e51487"
+  },
+  "prior": [
+    {
+      "run": 49945539601,
+      "job": 153944197961,
+      "source_tag": "snapshot/conv-scale-window-v1-20261217",
+      "source_commit": "14aa570b3142b6c71f21f6c566a5627a1849872b",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49945733384,
+      "job": 153944854772,
+      "source_tag": "snapshot/conv-scale-window-v2-20261217",
+      "source_commit": "84cdefa94054aec77af411827ff165882ba5e6be",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
