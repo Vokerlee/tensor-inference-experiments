@@ -72,6 +72,29 @@ def brute_trace(values, releases, expirations, barriers, length, local_bits, out
     return 2
 
 
+def indistinguishable_prefix():
+    """Both futures are feasible but require opposite launch decisions before either arrives."""
+    release = (0, 0, 3, 3)
+    expiry = (2, 4, 8, 8)
+    deadline = 9
+    cases = (((-12,), (-12,), (-17,), (-7,)), ((-12,), (-12,), (12,), (7,)))
+    expected = ((2, 4), (1, 3, 4))
+    checked = 0
+    assert cases[0][:2] == cases[1][:2] and expiry[0] <= release[2]
+    for values, expected_stops in zip(cases, expected, strict=True):
+        groups = build_groups(values, release, expiry, set(), 2, 6, 1)
+        for choice in (1, 2):
+            constrained = list(groups)
+            constrained[0] = tuple(g for g in groups[0] if g.stop == choice)
+            feasible, _ = synthesize(values, constrained, 3, 2, deadline)
+            assert bool(feasible) == (expected_stops[0] == choice)
+            if feasible:
+                assert feasible[0].stops == expected_stops
+            checked += 1
+        checked += brute_trace(values, release, expiry, set(), 2, 6, 3, deadline)
+    return checked
+
+
 def controls():
     checked = 0
     alphabet = (-9, -4, -1, 0, 1, 3, 8)
@@ -96,7 +119,7 @@ def controls():
     # In the non-greedy path, both emitted values fit even though neither
     # unrestricted reassociation nor the longest locally exact first group does.
     assert accepts(summarize(subtotals(lists, (1, 3))), 3)
-    return checked + 4
+    return checked + 4 + indistinguishable_prefix()
 
 
 def subtotals(vectors, stops):
@@ -168,12 +191,10 @@ def main():
     checked = controls()
     cases = []
     for case in fixtures():
-        if case.domain == "wan":
-            continue
         cases.append(assess(case))
         if len(cases) % 25 == 0:
             print(f"{len(cases)} geometries checked", flush=True)
-    assert len(cases) == 193
+    assert len(cases) == 199
     report = dict(controls=checked, profiles=PROFILES, cases=cases)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(
