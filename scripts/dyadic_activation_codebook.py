@@ -31,12 +31,15 @@ class DyadicCodebook:
             result.append((-1 if raw < 0 else 1) * numbers[code])
         return tuple(result)
 
-    def signed_cells(self, raw, decoded, spans, signs, common):
+    def signed_cells(self, raw, decoded, spans, signs, common, symmetric_peak=False):
         """Bounds on signed residuals on the given lattice, with exact tie rules."""
         lower, upper = [], []
         for start, stop in spans:
             extent = (min(raw[start:stop]), max(raw[start:stop]))
-            source_peak = max(abs(value) for value in extent) >> common
+            peak = max(abs(value) for value in extent)
+            if symmetric_peak:
+                extent = (-peak, peak)
+            source_peak = peak >> common
             shift = self.cover(source_peak) + common
             assert shift >= 0
             positive = tuple(code << shift for code in self.codes)
