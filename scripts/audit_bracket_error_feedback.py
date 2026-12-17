@@ -64,7 +64,19 @@ def controls():
     brackets = ((0, 8), (0, 8))
     packed, _ = feedback(raw, brackets, (SignedPath((0, 1), (1, 1)),))
     assert packed == (0, 8) and abs(sum(packed)-sum(raw)) == 2
-    return checked + 1
+    # Uniform residues modulo an odd step give independent centered states.
+    # Enumerate their product law and check the predicted receiving energy.
+    finite = np.asarray([[1, 2, -1], [3, 0, 1]])
+    trace = (SignedPath((0, 1, 2), (1, -1, 1)),)
+    diff, boundary = difference_maps(finite, trace)
+    realized = 0
+    for raw_row in product(range(5), repeat=3):
+        packed_row, _ = feedback(raw_row, tuple((0, 5) if x else (0, 0) for x in raw_row), trace)
+        vector = finite @ (np.asarray(packed_row)-raw_row)
+        realized += int(vector @ vector)
+    variance = 2
+    assert realized == 5**3*variance*(np.sum(diff**2)+np.sum(boundary**2))
+    return checked + 2
 
 
 def prepare_heads(weights, spans, paired):
@@ -81,6 +93,8 @@ def prepare_heads(weights, spans, paired):
             tail = slice(None)
         w = weights[tail]
         base = spectral(w)
+        total_weight_energy = float(np.sum(w*w))
+        assert total_weight_energy > 0
         configured = {f"{mode}/{size}": block_paths(w, spans, size, mode) for mode, size in PROFILES}
         if shared is not None:
             configured["shared/32"] = shared
@@ -90,6 +104,9 @@ def prepare_heads(weights, spans, paired):
             cap_d, cap_b = spectral(delta), spectral(boundary)
             options[key] = dict(paths=paths, delta=delta, boundary=boundary,
                                 caps=(cap_d, cap_b), blocks=len(paths),
+                                uniform_energy_ratio=float((np.sum(delta*delta)+np.sum(boundary*boundary))
+                                                           / total_weight_energy),
+                                uniform_ratio_no_boundary=float(np.sum(delta*delta)/total_weight_energy),
                                 crossed=sum(lane != native
                                             for native, lane in enumerate(
                                                 i for group in paths for i in group.lanes)))
@@ -185,6 +202,8 @@ def test(case, paired):
                     candidate_result["overhead"] = state
                     candidate_result["overhead"].update(
                         blocks=program["blocks"], permuted_positions=program["crossed"],
+                        uniform_energy_ratio=program["uniform_energy_ratio"],
+                        uniform_ratio_no_boundary=program["uniform_ratio_no_boundary"],
                         changed_codes=sum(a != b for a,b in zip(codes, candidate, strict=True)))
                     if label == "nearest/32":
                         neutral = row_outcomes(reference, codes, shift, scale, w, base, weights,
