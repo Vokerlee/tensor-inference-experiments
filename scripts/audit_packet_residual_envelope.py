@@ -103,8 +103,10 @@ def cell_witnesses(matrix, shift, y, raw, candidate, bits, starts, direction, us
     if use_significand:
         arguments += [("significand8-cell", 8, None), ("signed-significand8-cell", 8, signs)]
     outputs = {}
+    written = {}
     for name, significand, flags in arguments:
         best_error, best_reference = 0, 1
+        alternative = None
         for polarity in (1, -1):
             rear = []
             for lo, hi in zip(starts[:-1], starts[1:], strict=True):
@@ -116,8 +118,11 @@ def cell_witnesses(matrix, shift, y, raw, candidate, bits, starts, direction, us
             norm = square_norm(y - delivered_error)
             if error * best_reference > best_error * norm:
                 best_error, best_reference = error, norm
+                alternative = [q-d for q, d in zip(candidate, rear, strict=True)]
         outputs[name] = (best_error, best_reference)
-    return outputs
+        if use_significand and bits == 8 and best_error * 64**2 > best_reference:
+            written[name] = alternative
+    return outputs, written
 
 
 def inspect_case(case, counters):
@@ -168,6 +173,7 @@ def inspect_case(case, counters):
                 assert all(absolute * scale <= value for value, scale in upper.values())
                 diagnostic = {}
                 compatible = {}
+                examples = {}
                 if cap == 256:
                     energy_scale = max(1, max(energies))
                     weights = np.asarray(energies, dtype=np.float64) / energy_scale
@@ -178,9 +184,17 @@ def inspect_case(case, counters):
                     diagnostic = dict(witness=float(result["witness"] * scale), optimum=float(best),
                                       relax_lower=float(result["lower_relaxation"] * scale),
                                       raw_upper=float(result["upper"] * scale))
-                    compatible = cell_witnesses(matrix, shift, y, case.inputs[index], encoded[bits][index],
-                                                bits, starts, result["direction"], case.domain == "gemm-fixed",
-                                                signed[""].signs)
+                    compatible, alternatives = cell_witnesses(
+                        matrix, shift, y, case.inputs[index], encoded[bits][index], bits, starts, result["direction"],
+                        case.domain == "gemm-fixed", signed[""].signs
+                    )
+                    if alternatives and absolute * 64**2 <= actual_energy:
+                        examples = dict(original=case.inputs[index], encoded=encoded[bits][index],
+                                        packet_widths=sizes, observer_signs=signed[""].signs.tolist(),
+                                        alternatives=alternatives)
+                        for label, other in alternatives.items():
+                            reference_check = exact_outputs(matrix, [other])[0] * shift + bias
+                            assert (square_norm(y - reference_check), square_norm(reference_check)) == compatible[label]
                     # Check one explicit unit-consistent adverse source per cohort.
                     if index == 0:
                         scaled_matrix = np.asarray(matrix, dtype=np.float64) / np.sqrt(gram_scale)
@@ -223,7 +237,8 @@ def inspect_case(case, counters):
                         counters[f"{prefix}/wide_ticks"] += case.K128
                 rows.append(dict(bits=bits, packet=cap, row=index, energy=energies, sse=absolute,
                                  output_energy=output_energy, reference_energy=actual_energy, bounds=upper,
-                                 diagnostic=diagnostic, compatible=compatible, decisions=decisions, profiles=profiles))
+                                 diagnostic=diagnostic, compatible=compatible, cell_examples=examples,
+                                 decisions=decisions, profiles=profiles))
     return dict(domain=case.domain, route=case.route, receiver=case.receiver, identity=case.identity, rows=rows)
 
 
