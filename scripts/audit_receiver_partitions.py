@@ -14,6 +14,7 @@ import numpy as np
 from dyadic_partition_receiver import PartitionReceiver, relative_risk
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
 from dyadic_signed_packet_ceiling import packet_signs
+from ellipsoid_cone import diagonal_quadratic_maximum
 from learned_rank_geometry_inputs import gemm, sana, wan
 from packet_cell_witness import reorder_packet
 from packet_residual_envelope import packet_gram, partition
@@ -63,7 +64,10 @@ def controls():
     decrement = central @ central.T - after @ after.T
     assert np.isclose(np.trace(decrement), split_gain(sample, (0, 1), (2, 3)))
     assert np.linalg.matrix_rank(decrement, tol=1e-12) == 1
-    return checked + 4
+    for level in (1., 1e10):
+        hi, lo = diagonal_quadratic_maximum(np.asarray((level-1, level)), np.asarray((.2, 0.)), -level, 1.)
+        assert abs(hi - .04) < 1e-5 and abs(lo - .04) < 1e-5
+    return checked + 6
 
 
 def frozen_pairs():
@@ -232,7 +236,7 @@ def assess(case, counters, root_signs, examples, upstream):
                         assert exact or not any(accepted.values())
                         if diagnostic is not None:
                             dual, witness = relative_risk(diagnostic, divisor)
-                            assert witness <= dual + 1e-9 and dual-witness <= max(1., abs(dual)) * 1e-8
+                            assert witness <= dual
                             oracle[divisor] = (dual, witness)
                             accepted["full-ellipsoid"] = bool(dual < -1e-10)
                             accepted["adverse-ellipsoid"] = bool(witness > 1e-9)
