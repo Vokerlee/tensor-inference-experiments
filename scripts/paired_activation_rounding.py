@@ -47,3 +47,33 @@ def nearest_brackets(x, y, signed_quarter, first, second, base):
         if candidate < cost:
             best, cost = (a, b), candidate
     return best
+
+
+def nearest_dyadic_pair(x, y, signed_quarter, first, second, base):
+    """Select the bracket optimum without squares or general products."""
+    a, b = base
+    ex, ey = a-x, b-y
+    dx = sum(first)-2*a if len(first) == 2 else 0
+    dy = sum(second)-2*b if len(second) == 2 else 0
+    if not ex or not ey:
+        return base
+
+    def times_step(value, step):
+        magnitude = abs(step)
+        assert not magnitude or magnitude & (magnitude-1) == 0
+        if not magnitude:
+            return 0
+        shifted = value << (magnitude.bit_length()-1)
+        return shifted if step > 0 else -shifted
+
+    change_x = times_step(4*(2*ex+dx)+2*signed_quarter*ey, dx)
+    change_y = times_step(4*(2*ey+dy)+2*signed_quarter*ex, dy)
+    opposite = (ex < 0) ^ (ey < 0) ^ (signed_quarter < 0)
+    if opposite:
+        if dx and dy:
+            change_both = change_x+change_y+times_step(times_step(2*signed_quarter, dx), dy)
+            if change_both < 0:
+                return a+dx, b+dy
+        return base
+    best, left, right = min((change_x, a+dx, b), (change_y, a, b+dy))
+    return (left, right) if best < 0 else base
