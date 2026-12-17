@@ -94,7 +94,7 @@ def tail_estimators(anchor, weight, raw, codes):
                 prefix_norm=anchor_norm,source_gram=gram.tolist(),tail_spectral=float(values[-1]),decisions=decisions)
 
 
-def measure(vectors, codes, encode_permutation, error_at_receiver, layout_plan, *, route, maps, bias=None, **context):
+def measure(vectors, codes, encode_permutation, error_at_receiver, layout_plan, *, route, maps, bias=None, estimator=tail_estimators, **context):
     base_error,base_reference=error_at_receiver(vectors,codes)
     base_realized=[k for k in DIVISORS if base_reference>0 and k*base_error<=base_reference]
     weight=mode_matrix(maps,route)
@@ -114,7 +114,7 @@ def measure(vectors, codes, encode_permutation, error_at_receiver, layout_plan, 
             anchor=weight[:,prefix]@source[prefix]
             if bias is not None:
                 anchor=anchor+bias
-            result=tail_estimators(anchor,weight[:,tail],source[tail],encoded[tail])
+            result=estimator(anchor,weight[:,tail],source[tail],encoded[tail])
             # Resident-operand, shared vector-station model. Start after
             # the last shared wide prefix has retired. Check only a lower
             # service cost, charging no encoding/transfer/compute stalls.
