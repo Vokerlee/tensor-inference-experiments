@@ -23,6 +23,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-inverse-state-schedule.yml
                       /scripts/inverse_state_schedule.py
+                      /scripts/inverse_state_precision_plan.py
                       /scripts/research_log_capsule.py
                       /scripts/ltx_inverse_precision_state.py
                       /scripts/ltx_inverse_capacity_replay.py

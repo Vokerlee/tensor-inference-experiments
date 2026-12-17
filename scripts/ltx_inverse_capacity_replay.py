@@ -42,11 +42,11 @@ def result_record(kind, program, narrow=False):
     return high
 
 
-def variants(programs):
+def variants(programs, mixed):
     vertical = programs["vertical"]["hold"]
     horizontal = programs["horizontal"]["hold"]
     spatial = programs["spatial"]["hold"]
-    return {
+    candidates = {
         "im2col": dict(mode=MODES[0], record=2048, order=(0,), actions={0: 0}, adds=0, conversions=0),
         "planes32": dict(mode=MODES[1], record=20*VEC, order=tuple(range(16)),
                          actions={plane: (24 if plane == 15 else 0) for plane in range(16)}, adds=24, conversions=0),
@@ -56,6 +56,12 @@ def variants(programs):
         "spatial_raster32": compact("spatial", spatial["raster"]),
         "vertical_columns_bf16": compact("vertical", vertical["columns"], narrow=True),
     }
+    compressed = frozenset(mixed["compressed"])
+    actions = {step["leaf"]: len(step["operations"]) + sum(key in compressed for key in
+               (step["leaf"], *step["operations"])) for step in mixed["program"]["milestones"]}
+    candidates["spatial_mixed_state"] = dict(mode=MODES[1], record=mixed["record"], order=mixed["order"],
+                                             actions=actions, adds=32, conversions=mixed["conversions"])
+    return candidates
 
 
 def compact(kind, program, narrow=False):
@@ -196,12 +202,13 @@ def anchors(ledger):
             yield row["operator"], region, channels, ceil(outputs / 128), mask
 
 
-def replay(ledger, schedules, precision):
-    variants_by_name = variants(schedules)
+def replay(ledger, schedules, precision, mixed):
+    variants_by_name = variants(schedules, mixed)
     measured = {(entry["operator"], entry["region"]): entry for entry in precision["records"]}
     accuracy = dict(im2col="direct", planes32="vertical32", vertical_columns32="vertical32",
                     vertical_best32="vertical32", horizontal_raster32="horizontal32",
-                    spatial_raster32="spatial32", vertical_columns_bf16="vertical_bf16_state")
+                    spatial_raster32="spatial32", vertical_columns_bf16="vertical_bf16_state",
+                    spatial_mixed_state="spatial_mixed_state")
     results = []
     for operator, region, channels, panels, mask in anchors(ledger):
         quality = measured[operator, region]
