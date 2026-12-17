@@ -1,0 +1,51 @@
+name: Normalization reduction contract verification
+run-name: Normalization reduction contracts at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/reduction-contract-*
+
+permissions:
+    contents: read
+
+jobs:
+    reduction-contract:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/reduction-contract.yml
+                      /scripts/audit_reduction_contract.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_common_mode_gate.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay exact scheduled normalization metadata
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  timeout 100s python scripts/audit_reduction_contract.py --output results/reduction-contract
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/reduction-contract ]]; then
+                      python scripts/research_log_capsule.py results/reduction-contract
+                  fi
