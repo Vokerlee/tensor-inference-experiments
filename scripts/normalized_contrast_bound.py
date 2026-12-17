@@ -135,8 +135,8 @@ def hessian_norm(values, epsilon):
     return sqrt(n)*radial_factor / augmented**2
 
 
-def single_scale_contrast(left, right, epsilon):
-    """Use one RMS scale and a first-order correction for a difference."""
+def single_scale_contrast(left, right, epsilon, higher_order=False):
+    """Use one RMS scale and a bounded correction for a difference."""
     left_sq,right_sq = dot(left,left),dot(right,right)
     n = len(left)
     average = (left_sq+right_sq)/2+n*epsilon
@@ -147,15 +147,27 @@ def single_scale_contrast(left, right, epsilon):
     scale = sqrt(n/average)
     delta = difference(left,right)
     mean = tuple((a+b)/2 for a,b in zip(left,right,strict=True))
-    result = tuple(scale*(d-ratio*m) for d,m in zip(delta,mean,strict=True))
-    if imbalance <= .125:
-        even,odd = .625,1.
-    elif imbalance <= .25:
-        even,odd = .875,1.75
+    ratio_sq = ratio*ratio
+    if higher_order:
+        contrast_weight = 1+3*ratio_sq/8
+        common_weight = ratio*(1+5*ratio_sq/8)
+        if imbalance <= .125:
+            even,odd = .5,1.125
+        elif imbalance <= .25:
+            even,odd = 1.125,2.5
+        else:
+            even,odd = 6.25,22.5
+        factor = imbalance**4
     else:
-        even,odd = 2.25,7.25
-    # Second order in the contrast coefficient, third order in the
-    # difference of scaling coefficients. Dyadic constants dominate
-    # the Taylor remainders for the selected imbalance interval.
-    cap = scale*imbalance**2*(even*norm(delta)+odd*imbalance*norm(mean))
+        contrast_weight = 1.
+        common_weight = ratio
+        if imbalance <= .125:
+            even,odd = .625,1.
+        elif imbalance <= .25:
+            even,odd = .875,1.75
+        else:
+            even,odd = 2.25,7.25
+        factor = imbalance**2
+    result = tuple(scale*(contrast_weight*d-common_weight*m) for d,m in zip(delta,mean,strict=True))
+    cap = scale*factor*(even*norm(delta)+odd*imbalance*norm(mean))
     return result,cap,imbalance
