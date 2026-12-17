@@ -16,6 +16,7 @@ on:
             - ci/packet-residual-refinement-*
             - ci/dyadic-reduction-exactness-*
             - ci/dyadic-reduction-partition-*
+            - ci/dyadic-phase-service-*
 
 permissions:
     contents: read
@@ -85,6 +86,11 @@ jobs:
                       /scripts/audit_dyadic_reduction_exactness.py
                       /scripts/dyadic_reduction_partition.py
                       /scripts/dyadic_suffix_congruence.py
+                      /scripts/dyadic_phase_service.py
+                      /scripts/dyadic_timed_return.py
+                      /scripts/audit_dyadic_phase_service.py
+                      /reports/statistics/2026-12-17-dyadic-reduction-partition/evidence.zip
+                      /reports/statistics/2026-12-17-dyadic-reduction-partition/index.json
                       /scripts/audit_dyadic_reduction_partition.py
                       /scripts/dyadic_sign_interval_receiver.py
                       /scripts/dyadic_candidate_norm.py
@@ -170,6 +176,7 @@ jobs:
                       ci/packet-residual-refinement-*) audit=scripts/audit_packet_residual_refinement.py ;;
                       ci/dyadic-reduction-exactness-*) audit=scripts/audit_dyadic_reduction_exactness.py ;;
                       ci/dyadic-reduction-partition-*) audit=scripts/audit_dyadic_reduction_partition.py ;;
+                      ci/dyadic-phase-service-*) audit=scripts/audit_dyadic_phase_service.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
