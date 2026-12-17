@@ -152,9 +152,14 @@ def study():
             realized = {}
             rows = {}
             for route in SCHEMES:
-                cells = [site(reference[start+position:start+width:32],
-                              candidates[route][start+position:start+width:32])
-                         for position in range(32)]
+                candidate_rows = [candidates[route][start+position:start+width:32]
+                                  for position in range(32)]
+                cells = [site(reference[start+position:start+width:32], candidate)
+                         for position, candidate in enumerate(candidate_rows)]
+                panels = Counter()
+                for candidate in candidate_rows:
+                    for probe, indices in select(candidate).items():
+                        panels[probe] += len({i//128 for i in indices})
                 signals, errors = zip(*[(signal, error) for _, _, signal, error in cells], strict=True)
                 realized[route] = (fsum(signals), fsum(errors))
                 totals = {}
@@ -173,7 +178,7 @@ def study():
                 worsened = Counter()
                 for _, counts, _, _ in cells:
                     worsened.update(counts)
-                rows[route] = dict(metrics=totals, worsened=worsened)
+                rows[route] = dict(metrics=totals, worsened=worsened, fixed_panels=panels)
             outcomes.append(dict(operator=operator["operator"], region=region, channels=channels,
                                  routes=rows, actual=realized))
     assert len(outcomes) == 105 and len({item["operator"] for item in outcomes}) == 20
