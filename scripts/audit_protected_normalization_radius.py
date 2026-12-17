@@ -10,12 +10,14 @@ from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, compare, load_norm_operator, norm_sources
-from protected_normalization_radius import check_controls, point_limit, radius
+from protected_normalization_radius import capped_chord, check_capped_controls, check_controls, point_limit, radius
 
 
 PANEL = 128
 DIVISORS = (64, 128, 256, 512)
 SOURCES = ("min", "group-min", "exponents", "per-site")
+INFLATIONS = (1, 2, 4)
+PEAK_PROFILES = ("peak-exponents", "peak-per-site")
 
 
 def floors(norms):
@@ -38,7 +40,16 @@ def score(reference, candidate, wide):
                      for norm, loss in zip(protected, error, strict=True))
     assert actual <= pointwise + 2e-11
     cap = fsum(error)
+    peak = max(error)
     bounds = floors(protected)
+    capped = {key: {} for key in PEAK_PROFILES}
+    for key, floor in zip(PEAK_PROFILES, bounds[2:], strict=True):
+        for inflation in INFLATIONS:
+            limit, allocation = capped_chord(floor, inflation*cap, inflation*peak)
+            achieved = fsum(point_limit(a*a, e) for a, e in zip(floor, allocation, strict=True))
+            assert limit + 2e-11 >= achieved
+            assert limit + 2e-11 >= pointwise
+            capped[key][str(inflation)] = limit
     values = {}
     for value in DIVISORS:
         goal = sites / value**2
@@ -49,7 +60,7 @@ def score(reference, candidate, wide):
         assert not (pointwise <= goal and not eligible)
         values[str(value)] = dict(actual=eligible, exact_site_energy=pointwise <= goal,
                                   radii=dict(zip(SOURCES, thresholds, strict=True)))
-    return dict(max_site_to_min=max(protected) / min(protected), energy=cap,
+    return dict(max_site_to_min=max(protected) / min(protected), energy=cap, peak_energy=peak, capped=capped,
                 actual_absolute_rms=sqrt(actual / sites),
                 pointwise_absolute_rms=sqrt(pointwise / sites), decisions=values)
 
@@ -62,8 +73,8 @@ def possible_savings(records):
     out = []
     for mode in SCHEMES:
         for divisor in DIVISORS:
-            for profile in ("actual", "exact_site_energy", *SOURCES):
-                for inflation in ((1,) if profile in ("actual", "exact_site_energy") else (1, 2, 4)):
+            for profile in ("actual", "exact_site_energy", *SOURCES, *PEAK_PROFILES):
+                for inflation in ((1,) if profile in ("actual", "exact_site_energy") else INFLATIONS):
                     summary = Counter()
                     for row in records:
                         costs = row["narrow_issues_per_panel"][mode]
@@ -72,6 +83,8 @@ def possible_savings(records):
                             budget = observed["decisions"][str(divisor)]
                             if profile in ("actual", "exact_site_energy"):
                                 admit = budget[profile]
+                            elif profile in PEAK_PROFILES:
+                                admit = observed["capped"][profile][str(inflation)] <= row["sites"] / divisor**2
                             else:
                                 admit = inflation * observed["energy"] <= budget["radii"][profile]
                             if admit:
@@ -132,6 +145,7 @@ def main():
     for item in result["summaries"]:
         print(json.dumps(item), flush=True)
     result["controls"] = checks
+    result["capped_controls"] = check_capped_controls()
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(
         gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
