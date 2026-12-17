@@ -6,7 +6,7 @@ from collections import Counter
 import gzip
 from hashlib import sha256
 import json
-from math import sqrt
+from math import ldexp, sqrt
 from pathlib import Path
 
 from causal_inverse_precision import (
@@ -22,10 +22,10 @@ from ltx_norm2_lowering_comparison import CONFIG
 from ltx_sparse_result_frontier import archive_row
 
 
-MODES = ("fixed", "bf16", "float", "integer")
+MODES = ("fixed", "bf16", "float", "integer", "fixed_half")
 
 
-def execute(planes, controller, fixed=None):
+def execute(planes, controller, fixed=None, fixed_mode=BF16):
     state = ()
     live = {}
     counts = Counter()
@@ -49,15 +49,20 @@ def execute(planes, controller, fixed=None):
             for key in before - after:
                 del live[key]
         options = controller.table[stage, state]
-        queried = (not fixed and len(options) > 1) or any(row[0] in (HALF, POT8) for row in options)
+        if fixed and fixed_mode == HALF:
+            queried = node in compressed
+        else:
+            queried = (not fixed and len(options) > 1) or any(row[0] in (HALF, POT8) for row in options)
         peak = max(map(abs, values)) if queried else 0.0
         if queried:
             if peak > 2.0**120:
                 raise ValueError("compact conversion requires finite headroom")
             counts["range_reductions"] += 1
         if fixed:
-            target = BF16 if node in compressed else FP32
+            target = fixed_mode if node in compressed else FP32
             chosen = next(option for option in options if option[0] == target)
+            if target == HALF and peak > 65504.0:
+                raise OverflowError("the fixed binary16 state exceeds its declared range")
         else:
             proxy_mode = BF16 if controller.modes == (FP32, BF16) else HALF
             scale = actual_radius(peak, proxy_mode)
@@ -126,9 +131,9 @@ def replay(row, schedules, encoded_index, native_index):
                 bias_peak = max(map(abs, panel_bias))
                 positions = (base, base + 1, base + 4, base + 5)
                 for mode in MODES:
-                    active = schedules["bf16"] if mode == "fixed" else schedules[mode]
-                    fixed = schedules["fixed"] if mode == "fixed" else None
-                    values, counts, envelope = execute(panel, active, fixed)
+                    active = schedules[{"fixed": "bf16", "fixed_half": "float"}.get(mode, mode)]
+                    fixed = schedules["fixed"] if mode in ("fixed", "fixed_half") else None
+                    values, counts, envelope = execute(panel, active, fixed, HALF if mode == "fixed_half" else BF16)
                     peak = counts.pop("peak_data_bytes")
                     work[mode]["peak_data_bytes"] = max(work[mode]["peak_data_bytes"], peak)
                     work[mode].update(counts)
@@ -158,6 +163,47 @@ def replay(row, schedules, encoded_index, native_index):
     return result
 
 
+def stress_geometry(ledger, schedules, encoded_index, native_index):
+    """Change only the common power-of-two units of a learned plane cohort."""
+    records = []
+    for row in ledger["operators"]:
+        if row["operator"] not in (1, 23, 34):
+            continue
+        products, bias, _, _, _ = read_operator(row, encoded_index, native_index)
+        channels = row["outputs"]
+        plane_stride = row["samples"] * 8 * channels
+        for tile in (0, 3, 5, 7):
+            source = archive_row("spatial-f2", 0, row["samples"], tile, 0)
+            for panel_index in sorted({0, (channels - 1) // 128}):
+                first = 128 * panel_index
+                end = min(first + 128, channels)
+                pl = [products[p*plane_stride + source*channels + first:p*plane_stride + source*channels + end]
+                      for p in range(16)]
+                panel_bias = bias[first:end]
+                controller = schedules["float"]
+                ideal = RoundingEnvelope(controller.nodes, controller.sinks).ideal(pl, panel_bias)
+                reference = [value for vector in ideal for value in vector]
+                for shift in (-40, 0, 40):
+                    shifted = [tuple(ldexp(value, shift) for value in vector) for vector in pl]
+                    choices = {}
+                    for mode in (*MODES, "hinted_half"):
+                        active = schedules[{"fixed": "bf16", "fixed_half": "float", "hinted_half": "float"}.get(mode, mode)]
+                        fixed = schedules["fixed"] if mode in ("fixed", "fixed_half", "hinted_half") else None
+                        storage = HALF if mode in ("fixed_half", "hinted_half") else BF16
+                        source_values, undo = (pl, 0) if mode == "hinted_half" else (shifted, -shift)
+                        try:
+                            values, counts, _ = execute(source_values, active, fixed, storage)
+                        except OverflowError:
+                            choices[mode] = dict(overflow=True)
+                            continue
+                        returned = [float32(ldexp(value, undo) + b)
+                                    for vector in values for value, b in zip(vector, panel_bias, strict=True)]
+                        choices[mode] = dict(sse=squared_error(returned, reference), work=dict(counts))
+                    records.append(dict(operator=row["operator"], tile=tile, panel=panel_index, shift=shift,
+                                        reference_energy=squared(reference), choices=choices))
+    return records
+
+
 def study():
     checked = controls()
     ledger, _, parent = load()
@@ -176,7 +222,9 @@ def study():
     for cut, schedules in controllers.items():
         brief[cut] = {mode: dict(states=len(c.table), expected=c.suffix(0, ()))
                       for mode, c in schedules.items() if isinstance(c, WidthController)}
-    return dict(controls=checked, controller=brief, records=cases, learned_parent=parent)
+    stress = stress_geometry(ledger, controllers["spatial"], enc, nat)
+    assert len(stress) == 60
+    return dict(controls=checked, controller=brief, records=cases, learned_parent=parent, range_stress=stress)
 
 
 def main():
