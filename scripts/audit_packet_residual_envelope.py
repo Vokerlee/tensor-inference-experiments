@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import gzip
-from itertools import product
+from itertools import permutations, product
 import json
 from pathlib import Path
 
@@ -13,6 +13,8 @@ from dyadic_packet_ceiling import PacketCeiling, minimum_bound, round_energy_up,
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
 from dyadic_signed_packet_ceiling import SignedPacketCeiling
 from learned_rank_geometry_inputs import gemm, sana, wan
+from contrast_operand_lowering import quantize
+from packet_cell_witness import reorder_packet
 from packet_residual_envelope import packet_gram, partition, query, shift_profiles, source_witness
 
 
@@ -60,7 +62,19 @@ def controls():
     witness = source_witness(matrix, (1, 1, 1), np.ones(3), solution["direction"])
     assert np.allclose(np.square(witness), 1.) and np.linalg.norm(matrix @ witness)**2 <= true + 1e-8
     assert spectral_ceiling(np.asarray([[2, -1], [-1, 3]], dtype=object)) == 4
-    return tests + 3
+    raw = (20, 34, -27, 42)
+    codes = quantize(raw, 4)
+    gradient = (-4., 1., -2., 1.)
+    target = reorder_packet(raw, codes, gradient, 4, significand=8)
+    residual = tuple(q-x for q, x in zip(codes, raw, strict=True))
+    comparable = []
+    for magnitudes, signs in product(permutations(map(abs, residual[:3])), product((-1, 1), repeat=3)):
+        proposed = tuple(x*s for x, s in zip(magnitudes, signs, strict=True)) + residual[3:]
+        alternative = tuple(q-d for q, d in zip(codes, proposed, strict=True))
+        if quantize(alternative, 4) == codes:
+            comparable.append(np.dot(proposed, gradient))
+    assert np.dot(target, gradient) == max(comparable)
+    return tests + 4
 
 
 def fixtures():
@@ -81,6 +95,29 @@ def scan_cost(width, lanes, packets, profiles, compact=False):
 
 def typical_cost(high, low, source, check, rate, accept):
     return -(-source // rate) + -(-check // rate) + low + (0 if accept else high)
+
+
+def cell_witnesses(matrix, shift, y, raw, candidate, bits, starts, direction, use_significand, signs):
+    gradient = np.asarray(matrix, dtype=np.float64).T @ direction
+    arguments = [("encoded-cell", None, None)]
+    if use_significand:
+        arguments += [("significand8-cell", 8, None), ("signed-significand8-cell", 8, signs)]
+    outputs = {}
+    for name, significand, flags in arguments:
+        best_error, best_reference = 0, 1
+        for polarity in (1, -1):
+            rear = []
+            for lo, hi in zip(starts[:-1], starts[1:], strict=True):
+                keep = flags[lo:hi] if flags is not None else None
+                rear.extend(reorder_packet(raw[lo:hi], candidate[lo:hi], polarity * gradient[lo:hi],
+                                           bits, significand=significand, observed_signs=keep))
+            delivered_error = exact_outputs(matrix, [rear])[0] * shift
+            error = square_norm(delivered_error)
+            norm = square_norm(y - delivered_error)
+            if error * best_reference > best_error * norm:
+                best_error, best_reference = error, norm
+        outputs[name] = (best_error, best_reference)
+    return outputs
 
 
 def inspect_case(case, counters):
@@ -130,6 +167,7 @@ def inspect_case(case, counters):
                     )
                 assert all(absolute * scale <= value for value, scale in upper.values())
                 diagnostic = {}
+                compatible = {}
                 if cap == 256:
                     energy_scale = max(1, max(energies))
                     weights = np.asarray(energies, dtype=np.float64) / energy_scale
@@ -140,6 +178,9 @@ def inspect_case(case, counters):
                     diagnostic = dict(witness=float(result["witness"] * scale), optimum=float(best),
                                       relax_lower=float(result["lower_relaxation"] * scale),
                                       raw_upper=float(result["upper"] * scale))
+                    compatible = cell_witnesses(matrix, shift, y, case.inputs[index], encoded[bits][index],
+                                                bits, starts, result["direction"], case.domain == "gemm-fixed",
+                                                signed[""].signs)
                     # Check one explicit unit-consistent adverse source per cohort.
                     if index == 0:
                         scaled_matrix = np.asarray(matrix, dtype=np.float64) / np.sqrt(gram_scale)
@@ -157,12 +198,14 @@ def inspect_case(case, counters):
                     if diagnostic:
                         outcomes["relax-guard"] = diagnostic["optimum"] * (divisor+1)**2 <= output_energy
                         outcomes["adverse"] = diagnostic["witness"] * (divisor-1)**2 > output_energy
+                    for label, (error, norm) in compatible.items():
+                        outcomes[label] = error * divisor**2 > norm
                     decisions[divisor] = outcomes
                     prefix = f"{case.domain}/{case.route}/{case.receiver}/{cap}/{bits}/{divisor}"
                     counters[f"{prefix}/cases"] += 1
                     for mode, accept in outcomes.items():
                         counters[f"{prefix}/{mode}"] += int(accept)
-                        if case.domain == "sana" or mode in ("actual", "adverse", "relax-guard"):
+                        if case.domain == "sana" or mode in ("actual", "adverse", "relax-guard") or mode.endswith("-cell"):
                             continue
                         count = (len(certificates) if mode in ("full-bank", "compact-8", "compact-12")
                                  else sum(key.startswith("power-") for key in certificates) if mode == "shape-bank"
@@ -180,7 +223,7 @@ def inspect_case(case, counters):
                         counters[f"{prefix}/wide_ticks"] += case.K128
                 rows.append(dict(bits=bits, packet=cap, row=index, energy=energies, sse=absolute,
                                  output_energy=output_energy, reference_energy=actual_energy, bounds=upper,
-                                 diagnostic=diagnostic, decisions=decisions, profiles=profiles))
+                                 diagnostic=diagnostic, compatible=compatible, decisions=decisions, profiles=profiles))
     return dict(domain=case.domain, route=case.route, receiver=case.receiver, identity=case.identity, rows=rows)
 
 
