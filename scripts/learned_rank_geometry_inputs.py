@@ -30,10 +30,17 @@ class Geometry:
     bias: np.ndarray
     K128: int
     K256: int
+    scale_groups: tuple[int, ...] = ()
 
     def finite(self, bits):
-        candidate = tuple(flatten(quantize(row[start:start + 256], bits)
-                                  for start in range(0, len(row), 256)) for row in self.inputs)
+        edges = [0]
+        for size in self.scale_groups or (len(self.inputs[0]),):
+            edges.append(edges[-1] + size)
+        assert edges[-1] == len(self.inputs[0])
+        candidate = tuple(flatten(quantize(row[start:min(start + 256, end)], bits)
+                                  for first, end in zip(edges, edges[1:])
+                                  for start in range(first, end, 256))
+                          for row in self.inputs)
         original = np.asarray(self.inputs, dtype=np.float64)
         reconstructed = np.asarray(candidate, dtype=np.float64)
         error = reconstructed - original
@@ -136,14 +143,7 @@ def sana():
                     else:
                         output = linear
                     issues = tuple(sum(-(-len(row) // width) for row in kept_groups) for width in (128, 256))
-                    # Each scale domain must be kept separate. The observed
-                    # archive channel fragments fit in the padded packets.
-                    padded = tuple(tuple(row) + (0,) * ((-len(row)) % 256) for row in kept_groups)
-                    wide = np.zeros((output.shape[0], sum(map(len, padded))))
-                    r = q = 0
-                    for row, widened in zip(kept_groups, padded, strict=True):
-                        wide[:, q:q + len(row)] = output[:, r:r + len(row)]
-                        r += len(row)
-                        q += len(widened)
-                    yield Geometry("sana", identity, route, receiver, wide, (flatten(padded),),
-                                   np.zeros(wide.shape[0]), *issues)
+                    # Keep archive scale groups separate without adding
+                    # their known physical padding to the uncertainty space.
+                    yield Geometry("sana", identity, route, receiver, output, (flatten(kept_groups),),
+                                   np.zeros(output.shape[0]), *issues, tuple(map(len, kept_groups)))

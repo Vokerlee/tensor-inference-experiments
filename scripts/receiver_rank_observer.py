@@ -80,7 +80,7 @@ def side_information(operator, errors, rank, signs):
     # A matrix of size r*r per lambda can be prepared from the
     # receiving response. This count excludes arithmetic done offline.
     return dict(bound=np.minimum(dual, triangle), triangle=triangle, actual=rank,
-                selection_madds=min(len(lambdas) * rank**2, rank**2 + 1),
+                selection_madds=(len(lambdas) + 1) * rank**2 + 1,
                 dual_selection_madds=len(lambdas) * rank**2)
 
 
