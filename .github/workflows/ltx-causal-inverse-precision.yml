@@ -1,0 +1,43 @@
+name: LTX causal inverse precision verification
+
+on:
+    push:
+        branches:
+            - ci/ltx-causal-inverse-precision-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-causal-inverse-precision:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-causal-inverse-precision.yml
+                      /scripts/causal_inverse_precision.py
+                      /scripts/inverse_state_precision_plan.py
+                      /scripts/inverse_state_schedule.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Verify the finite width controller
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/causal_inverse_precision.py --output results/ltx-causal-inverse-precision
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/ltx-causal-inverse-precision ]]; then
+                      python scripts/research_log_capsule.py results/ltx-causal-inverse-precision
+                  fi
