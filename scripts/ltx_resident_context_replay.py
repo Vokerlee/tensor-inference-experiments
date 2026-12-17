@@ -96,6 +96,30 @@ def ready_specs(channels, mask, shared):
     return planes, (OPERAND_BYTES - plan["lhs_packets"] * LHS_BYTES) // RHS_BYTES
 
 
+def phase_jobs(cache, slots, panel, weights, requests, start, stop, scratch, matrix_ticks):
+    loads = 0
+    windows = []
+    for chunk in range(start, stop, scratch):
+        count = min(scratch, stop - chunk)
+        earliest = duration = 0
+        for weight, refs in zip(weights, requests, strict=True):
+            key = (panel, weight)
+            miss_cost = 0
+            if key not in cache:
+                loads += 1
+                miss_cost = ceil(RHS_BYTES / 4096)
+                if len(cache) == slots:
+                    cache.popitem(last=False)
+                cache[key] = None
+            cache.move_to_end(key)
+            for index, (_, _, time) in enumerate(refs[chunk:chunk + count]):
+                cost = matrix_ticks + (miss_cost if index == 0 else 0)
+                earliest = max(time, earliest) + cost
+                duration += cost
+        windows.append((count, earliest, duration))
+    return tuple(windows), loads
+
+
 @lru_cache(maxsize=64)
 def compiled(channels, panels, mask, shared, group, scratch, matrix_ticks, banks):
     """Compile feed release envelopes for K-major subcohorts of a plane."""
@@ -113,25 +137,10 @@ def compiled(channels, panels, mask, shared, group, scratch, matrix_ticks, banks
         stop = min(8, start + group)
         phases = []
         for plane, (weights, requests) in enumerate(planes):
-            for chunk in range(start, stop, scratch):
-                count = min(scratch, stop - chunk)
-                earliest = duration = 0
-                for weight, refs in zip(weights, requests, strict=True):
-                    key = (panel, weight)
-                    miss_cost = 0
-                    if key not in cache:
-                        if len(cache) == slots:
-                            cache.popitem(last=False)
-                        cache[key] = None
-                        loads += 1
-                        miss_cost = ceil(RHS_BYTES / 4096)
-                    cache.move_to_end(key)
-                    for index, (_, _, time) in enumerate(refs[chunk:chunk + count]):
-                        cost = matrix_ticks + (miss_cost if index == 0 else 0)
-                        earliest = max(time, earliest) + cost
-                        duration += cost
-                        issues += 1
-                phases.append((count, earliest, duration, lifetimes[plane]["adds"], lifetimes[plane]["moves"]))
+            pieces, replaced = phase_jobs(cache, slots, panel, weights, requests, start, stop, scratch, matrix_ticks)
+            loads += replaced
+            issues += (stop - start) * len(weights)
+            phases.extend((*piece, lifetimes[plane]["adds"], lifetimes[plane]["moves"]) for piece in pieces)
         records.append((stop - start, phases))
     assert issues == sum(len(weights) for weights, _ in planes) * 8 * panels
     assert loads <= panels * ceil(8 / group) * sum(len(weights) * ceil(group / scratch)
@@ -162,6 +171,60 @@ def timed(trace, vector_rate, private):
                 vec_adds=work, vec_moves=moves, input_idle=idle)
 
 
+@lru_cache(maxsize=24)
+def varying_options(channels, panels, mask, shared, group, matrix_ticks):
+    specs = ready_specs(channels, mask, shared)
+    if specs is None:
+        return None
+    planes, slots = specs
+    cache = OrderedDict()
+    cohorts = []
+    for panel, start in product(range(panels), range(0, 8, group)):
+        stop = min(8, start + group)
+        phases = []
+        for weights, requests in planes:
+            candidates = []
+            outgoing = None
+            for scratch in range(1, stop - start + 1):
+                copy = cache.copy()
+                pieces, loads = phase_jobs(copy, slots, panel, weights, requests, start, stop, scratch, matrix_ticks)
+                if outgoing is None:
+                    outgoing = copy
+                else:
+                    # The final ascending K pass determines the outgoing cache.
+                    assert outgoing == copy
+                candidates.append((scratch, pieces, loads))
+            cache = outgoing
+            phases.append(tuple(candidates))
+        cohorts.append((stop-start, tuple(phases)))
+    return cohorts
+
+
+def timed_varying(trace, capacity, vector_rate, stages):
+    tick = loads = high = 0
+    choices = defaultdict(Counter)
+    for tiles, phases in trace:
+        for plane, options in zip(RASTER, phases, strict=True):
+            step = stages[plane]
+            persistent = tiles * max(step["before"], step["inside"], step["after"])
+            remaining = capacity // VEC - persistent
+            if remaining < 1:
+                return None
+            candidates = []
+            for scratch, pieces, misses in options:
+                if scratch <= remaining:
+                    end = tick
+                    for count, ready, duration in pieces:
+                        end = max(end + duration, ready) + ceil(count * (step["adds"] + step["moves"]) / vector_rate)
+                    candidates.append((end, misses, scratch))
+            tick, extra_loads, scratch = min(candidates)
+            loads += extra_loads
+            choices[plane][scratch] += 1
+            high = max(high, (persistent + scratch) * VEC)
+        tick += 4 * 4 * tiles
+    return dict(time=tick, rhs_loads=loads, peak_total=high, scratch_by_plane=choices)
+
+
 def profiles(ledger):
     data, digest = parent()
     reference_cases = {(row["operator"], row["region"], row["shared_ports"], row["matrix_ticks"], row["vector_ops"]): row
@@ -190,6 +253,9 @@ def profiles(ledger):
                         rows.append(dict(group=group, scratch=scratch, rhs_bound=rhs_bound, private=False,
                                          **result_cut(group, scratch, stages), **timed(trace, vector_ops, False)))
             frontier = {}
+            varying = {}
+            traces = [(group, varying_options(channels, panels, mask, shared, group, matrix_ticks))
+                      for group in range(1, 9)]
             for capacity in DEFAULT_CAPS:
                 direct = [case["last_spatial"] for case in old["records"]["im2col"].values()
                           if case is not None and case["reserved_result"] <= capacity]
@@ -205,9 +271,19 @@ def profiles(ledger):
                     external=min((row["time"] for row in eligible if not row["private"] and
                                   row["result_bytes"] <= capacity and row["scratch"] == 1), default=None),
                 )
+                possible = []
+                for group, trace in traces:
+                    if trace is not None:
+                        evaluated = timed_varying(trace, capacity, vector_ops, stages)
+                        if evaluated is not None:
+                            possible.append(dict(group=group, **evaluated))
+                fastest = min(possible, key=lambda row: (row["time"], row["rhs_loads"], row["peak_total"]), default=None)
+                if fastest is not None and frontier[str(capacity)]["resident"] is not None:
+                    assert fastest["time"] <= frontier[str(capacity)]["resident"]
+                varying[str(capacity)] = fastest
             all_profiles.append(dict(operator=operator, region=region, channels=channels, panels=panels,
                                      shared=shared, matrix_ticks=matrix_ticks, vector_ops=vector_ops,
-                                     rows=rows, frontier=frontier))
+                                     rows=rows, frontier=frontier, varying=varying))
     return dict(parent=digest, stages=stages, profiles=all_profiles)
 
 
