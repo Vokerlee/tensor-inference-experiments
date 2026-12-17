@@ -175,7 +175,7 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
 
 
 @lru_cache(maxsize=None)
-def matrix_trace(key, channels, panels, order, matrix_ticks):
+def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1):
     mode, layout, ports, gap, price = key
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
@@ -208,7 +208,7 @@ def matrix_trace(key, channels, panels, order, matrix_ticks):
         for tile, index in refs:
             weight = group_plan[tile][index][0]
             prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
-            prepared += 2 if mode == MODES[0] else 6
+            prepared = tick_scale * (prepared + (2 if mode == MODES[0] else 6))
             cache_key = (panel, weight)
             ticks = matrix_ticks
             if cache_key not in block_cache:
@@ -216,7 +216,7 @@ def matrix_trace(key, channels, panels, order, matrix_ticks):
                     block_cache.popitem(last=False)
                 block_cache[cache_key] = None
                 misses += 1
-                ticks += ceil(RHS_BYTES / 4096)
+                ticks += tick_scale * ceil(RHS_BYTES / 4096)
             block_cache.move_to_end(cache_key)
             earliest = max(earliest, prepared) + ticks
             duration += ticks
@@ -231,9 +231,15 @@ def matrix_trace(key, channels, panels, order, matrix_ticks):
 
 
 @lru_cache(maxsize=None)
-def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap):
+def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap, tick_scale=1):
+    """Use integer time units, with one base tick equal to tick_scale units.
+
+    Matrix issue duration is supplied in units; feeder, inverse and
+    return durations are in base ticks. Storage and traffic are unchanged.
+    """
     mode = key[0]
-    trace, misses, reserve, rhs_slots, packets = matrix_trace(key, channels, panels, order, matrix_ticks)
+    trace, misses, reserve, rhs_slots, packets = matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale)
+    return_ticks *= tick_scale
     tick = returns = adds = 0
     link = inverse = 0
     launches, complete = [], []
@@ -256,7 +262,7 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement,
             inverse_adds = 0 if mode == MODES[0] else 24
             emitted = 4 if placement == "local" else packets_per_result
             returns += emitted
-            inverse_ticks = ceil(inverse_adds / 4)
+            inverse_ticks = tick_scale * ceil(inverse_adds / 4)
             if placement == "local":
                 inverse = max(tick, inverse) + inverse_ticks
                 link = max(inverse, link) + return_ticks * emitted
@@ -335,6 +341,15 @@ def compare(counts, quality, ticks, cut, tolerance):
             counts["fastest/" + winner] += 1
 
 
+def norm_completion(row, panels, tick_scale=1):
+    engine = 0
+    for release in row["spatial_group_ready"]:
+        # Sum squares, accumulate across panels, rescale four pixels,
+        # and take four reciprocal square roots.
+        engine = max(engine, release) + tick_scale * (12 * panels + 4)
+    return engine
+
+
 def norm_schedule(key, channels, panels, matrix, link, placement, reuse=False):
     # Reserve the complete spatial region for the all-channel RMS input,
     # from the same result store as the in-flight contraction records.
@@ -345,12 +360,7 @@ def norm_schedule(key, channels, panels, matrix, link, placement, reuse=False):
         orders += tuple(f"weight-major/{count}" for count in (1, 2, 4, 8))
     for order in orders:
         row = service(key, channels, panels, order, matrix, link, placement, RESULT_BYTES - staging)
-        engine = 0
-        for release in row["spatial_group_ready"]:
-            # Declared vector schedule: sum squares, accumulate across panels,
-            # rescale four pixels, and take four reciprocal square roots.
-            engine = max(engine, release) + 12 * panels + 4
-        times.append(engine)
+        times.append(norm_completion(row, panels))
     return min(times)
 
 
