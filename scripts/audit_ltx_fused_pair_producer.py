@@ -225,8 +225,11 @@ def replay(planes, archived, *, trace=False):
     if trace:
         order0 = ordered_words(before.view(np.uint32)).astype(np.int64)
         order1 = ordered_words(reconstructed.view(np.uint32)).astype(np.int64)
-        stats["pair_trace"] = dict(escapes=np.sum(np.abs(order0-order1) > 1, axis=(-1, -2)).tolist(),
-                                   certified=certified_trace)
+        escape_mask = np.abs(order0-order1) > 1
+        stats["pair_trace"] = dict(escapes=np.sum(escape_mask, axis=(-1, -2)).tolist(), certified=certified_trace)
+        if trace == "panels":
+            stats["pair_trace"]["panel_escapes"] = [escape_mask[..., start:start+128].sum(axis=(-1, -2)).tolist()
+                                                     for start in range(0, left.shape[-1], 128)]
     return stats | {"formats": data, "fallback_codec": correction_codec(before, reconstructed)}
 
 
