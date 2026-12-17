@@ -83,6 +83,11 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
         lower, upper = codebook.signed_cells(raw, codes, spans, signs, source_lift)
         assert all(lo <= value <= hi for value, lo, hi in zip(initial, lower, upper, strict=True))
 
+    for index, lo, hi in reported_intervals:
+        lower[index] = max(lo, lower[index])
+        upper[index] = min(hi, upper[index])
+        assert lower[index] <= initial[index] <= upper[index]
+
     minimum, maximum = [0]*width, [0]*width
     fixed = set()
     for lo, hi in spans:
