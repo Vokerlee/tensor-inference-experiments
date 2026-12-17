@@ -36,8 +36,8 @@ class Schedule:
     returned: int
     stops: tuple
 
-    def append(self, group, link):
-        start = max(self.commit, group.release)
+    def append(self, group, link, not_before=0):
+        start = max(self.commit, group.release, not_before)
         if start >= group.expiration:
             return None
         commit = max(start + group.duration, self.returned)
@@ -149,3 +149,28 @@ def farthest(groups, link, deadline=None):
         else:
             return None
     return state
+
+
+def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold, deadline=None):
+    """Select from arrived operands after a fixed wait, then enforce prefix exactness."""
+    state = Schedule(0, 0, ())
+    summary = summarize(((0,) * lanes,))
+    start = 0
+    while start < len(groups):
+        ready = max(state.commit, releases[start])
+        now = min(ready + hold, expirations[start] - 1)
+        if now < ready:
+            return None, len(state.stops)
+        for group in reversed(groups[start]):
+            if group.release > now:
+                continue
+            candidate = state.append(group, link, now)
+            if candidate is None or (deadline is not None and candidate.returned > deadline):
+                continue
+            updated = extend(summary, group.total)
+            if accepts(updated, outer_bits):
+                state, start, summary = candidate, group.stop, updated
+                break
+        else:
+            return None, len(state.stops)
+    return state, len(state.stops)
