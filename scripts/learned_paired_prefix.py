@@ -126,6 +126,22 @@ def decisions(energy, divisor, low, high):
     return dict(divisor=divisor, low=low, high=high, accepted=verdicts)
 
 
+
+def protected_first(energy, right, spectral):
+    # Execute the first source row exactly. The second row's error
+    # contributes only through t, including when both anchors are still
+    # the useful wide prefix at the decision boundary.
+    actual = (dot(right["errors"], right["errors"]), 0, 0)
+    upper = (spectral["upper"] * dot(right["residual"], right["residual"]), 0, 0)
+    assert loewner_upper(actual, upper)
+    choices = []
+    for divisor, (low, high) in product(DIVISORS, RANGES):
+        truth = covered((budget_coefficients(energy["reference"], actual, divisor),), low, high)
+        prefix = prefix_encloses(energy["anchor"], energy["tight_tail_bound"], upper, divisor, low, high)
+        assert not prefix or truth
+        choices.append(dict(divisor=divisor, low=low, high=high, truth=truth, prefix=prefix))
+    return dict(exact_error=actual, error_bound=upper, choices=choices)
+
 def pair_evidence(left, right, spectral, lanes, metrics, pairing):
     physical = {name: pair_energy(left[name], right[name])
                 for name in ("anchor", "reference", "input", "residual", "errors", "tail")}
@@ -152,7 +168,8 @@ def pair_evidence(left, right, spectral, lanes, metrics, pairing):
     assert loewner_upper(physical["tail"], energy["tight_tail_bound"])
     verdicts = [decisions(energy, div, *interval) for div, interval in product(DIVISORS, RANGES)]
     return dict(left=left["row"], right=right["row"], pairing=pairing,
-                exponents=[left["exponents"], right["exponents"]], energy=energy, decisions=verdicts)
+                exponents=[left["exponents"], right["exponents"]], energy=energy, decisions=verdicts,
+                protected_first=protected_first(energy, right, spectral))
 
 
 def experiment():
