@@ -1,0 +1,149 @@
+"""Replay byte-safe causal inverse choices on learned convolution products."""
+
+import argparse
+from array import array
+from collections import Counter
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from causal_inverse_precision import (
+    BF16, FP32, HALF, POT8, WidthController, actual_radius, controls, encode, float32, observations,
+)
+from inverse_state_schedule import identity
+from ltx_banked_lowering_schedule import load
+from ltx_common_mode_gate import NATIVE, forward_offsets, read_files
+from ltx_inverse_precision_state import norm_view, read_operator, squared, squared_error
+from ltx_lowering_receiver_comparison import ARCHIVE, contrast
+from ltx_norm2_lowering_comparison import CONFIG
+from ltx_sparse_result_frontier import archive_row
+
+
+MODES = ("fixed", "bf16", "float", "integer")
+
+
+def execute(planes, controller, fixed=None):
+    state = ()
+    live = {}
+    counts = Counter()
+    forecast = None
+    peak_bytes = 0
+    compressed = frozenset(fixed["compressed"]) if fixed else ()
+    for stage, (node, before, after) in enumerate(controller.events):
+        if node < controller.leaves:
+            values = planes[node]
+            peak_bytes = max(peak_bytes, 512 + controller.occupied(before, state))
+        else:
+            left, right = controller.nodes[node - controller.leaves]
+            a, b = live[identity(left)], live[identity(right)]
+            if left < 0:
+                values = [float32(y - x) for x, y in zip(a, b, strict=True)] if right >= 0 else [
+                    float32(-x - y) for x, y in zip(a, b, strict=True)]
+            else:
+                values = [float32(x - y) for x, y in zip(a, b, strict=True)] if right < 0 else [
+                    float32(x + y) for x, y in zip(a, b, strict=True)]
+            for key in before - after:
+                del live[key]
+        options = controller.table[stage, state]
+        queried = (not fixed and len(options) > 1) or any(row[0] in (HALF, POT8) for row in options)
+        peak = max(map(abs, values)) if queried else 0.0
+        if queried:
+            if peak > 2.0**120:
+                raise ValueError("compact conversion requires finite headroom")
+            counts["range_reductions"] += 1
+        if fixed:
+            target = BF16 if node in compressed else FP32
+            chosen = next(option for option in options if option[0] == target)
+        else:
+            proxy_mode = BF16 if controller.modes == (FP32, BF16) else HALF
+            scale = actual_radius(peak, proxy_mode)
+            if forecast is None and queried:
+                forecast = scale
+            chosen = controller.choose(stage, state, peak, forecast or 0.0)
+            if queried:
+                forecast += (scale - forecast) * 0.25
+            counts["adaptive_nodes"] += len(options) > 1
+        mode, state, _ = chosen
+        live[node] = encode(values, mode, peak)
+        actual = BF16 if mode == HALF and peak > 65504.0 else mode
+        counts[actual] += 1
+        peak_bytes = max(peak_bytes, controller.occupied(after, state))
+    assert live.keys() == set(controller.sinks) and peak_bytes <= controller.budget
+    counts["peak_data_bytes"] = peak_bytes
+    return tuple(live[key] for key in controller.sinks), counts
+
+
+def replay(row, schedules, encoded_index, native_index):
+    planes, bias, reference, direct, archived = read_operator(row, encoded_index, native_index)
+    regions, channels = row["samples"], row["outputs"]
+    width = 32 * channels
+    plane_step = regions * 8 * channels
+    result = []
+    for region in range(regions):
+        start = region * width
+        outputs = {mode: array("f", [0.0]) * width for mode in MODES}
+        work = {mode: Counter() for mode in MODES}
+        for tile in range(8):
+            source = archive_row("spatial-f2", region, regions, tile, 0)
+            base = forward_offsets(channels, 0, (tile % 4) * 2 + tile // 4)
+            addresses = [plane * plane_step + source * channels for plane in range(16)]
+            for channel in range(0, channels, 128):
+                stop = min(channel + 128, channels)
+                panel = [planes[address + channel:address + stop] for address in addresses]
+                for mode in MODES:
+                    active = schedules["bf16"] if mode == "fixed" else schedules[mode]
+                    fixed = schedules["fixed"] if mode == "fixed" else None
+                    values, counts = execute(panel, active, fixed)
+                    peak = counts.pop("peak_data_bytes")
+                    work[mode]["peak_data_bytes"] = max(work[mode]["peak_data_bytes"], peak)
+                    work[mode].update(counts)
+                    for position, lanes in zip((base, base + 1, base + 4, base + 5), values, strict=True):
+                        for index, value in enumerate(lanes, channel):
+                            outputs[mode][position + index * 32] = float32(value + bias[index])
+        ref = reference[start:start + width]
+        outputs.update(direct=direct[start:start+width], archived=archived[start:start+width])
+        references = dict(spatial=ref, contrast=contrast(ref, 1), norm2=norm_view(ref, channels))
+        errors = {}
+        for mode, value in outputs.items():
+            views = dict(spatial=value, contrast=contrast(value, 1), norm2=norm_view(value, channels))
+            errors[mode] = {cut: squared_error(vector, references[cut]) for cut, vector in views.items()}
+        result.append(dict(operator=row["operator"], region=region, channels=channels,
+                           reference={cut: squared(vector) for cut, vector in references.items()},
+                           errors=errors, work=work))
+    return result
+
+
+def study():
+    checked = controls()
+    ledger, _, parent = load()
+    config_bytes = CONFIG.read_bytes()
+    assert sha256(config_bytes).hexdigest() == ledger["checkpoint"]["config_sha256"]
+    config = json.loads(config_bytes)
+    assert not any(config["decoder_inject_noise"]) and config["timestep_conditioning"]
+    controllers = observations()
+    enc, nat = read_files(ARCHIVE), read_files(NATIVE)
+    cases = []
+    for row in ledger["operators"]:
+        if row["layer"].endswith(".conv1.conv"):
+            cases.extend(replay(row, controllers["spatial"], enc, nat))
+    assert len(cases) == 105 and len({row["operator"] for row in cases}) == 20
+    brief = {}
+    for cut, schedules in controllers.items():
+        brief[cut] = {mode: dict(states=len(c.table), expected=c.suffix(0, ()))
+                      for mode, c in schedules.items() if isinstance(c, WidthController)}
+    return dict(controls=checked, controller=brief, records=cases, learned_parent=parent)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    result = study()
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "report.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
+    print("Verified 105 learned regions with causal, byte-safe inverse choices", flush=True)
+
+
+if __name__ == "__main__":
+    main()
