@@ -85,7 +85,7 @@ def footprint(channels, height, width, bits, beat, batch):
     aligned_rows = all(width * cell % (8 * beat) == 0 for cell in (code_bits, header_bits))
     if shared_slabs and aligned_rows:
         assert all(overlap * height == 2 * whole for overlap in overlaps)
-    return dict(cold=whole, no_carry=sum(sizes), carry=overlaps, common_slabs=shared_slabs,
+    return dict(cold=whole, batch_lines=sizes, no_carry=sum(sizes), carry=overlaps, common_slabs=shared_slabs,
                 aligned_rows=aligned_rows)
 
 
@@ -101,9 +101,9 @@ class RecordedReads(PackedBudget):
         self.visits.append(tuple(frame for frame in required if frame in self.external))
 
 
-def summarize(visits, frames, bits, native_batch):
+def source_batches(visits, frames, bits, native_batch):
     for beat, order in product((64, 256), ("native", "two-rows", "eight-rows")):
-        totals = Counter()
+        batches = []
         for visitors in visits:
             if not visitors:
                 continue
@@ -111,7 +111,14 @@ def summarize(visits, frames, bits, native_batch):
             assert all(frames[frame] == (channels, height, width) for frame in visitors)
             batch = native_batch if order == "native" else width * (2 if order == "two-rows" else 8)
             profile = footprint(channels, height, width, bits, beat, batch)
-            nframes = len(visitors)
+            batches.append((len(visitors), height * width, batch, profile))
+        yield f"{beat}/{order}", beat, batches
+
+
+def summarize(visits, frames, bits, native_batch):
+    for key, beat, batches in source_batches(visits, frames, bits, native_batch):
+        totals = Counter()
+        for nframes, _, _, profile in batches:
             overlaps = [overlap * nframes for overlap in profile["carry"]]
             cold_lines = profile["cold"] * nframes
             totals.update(read_calls=1, frames=nframes, cold_bytes=cold_lines * beat,
@@ -121,7 +128,7 @@ def summarize(visits, frames, bits, native_batch):
             for capacity in (0, 4096, 16384, 65536, 131072):
                 extra_lines = sum(max(0, overlap - capacity // beat) for overlap in overlaps)
                 totals[f"read_bytes_carry_{capacity}"] += (cold_lines + extra_lines) * beat
-        yield f"{beat}/{order}", totals
+        yield key, totals
 
 
 def controls():
@@ -164,11 +171,9 @@ def parent_evidence():
         return manifest["run"], json.loads(gzip.decompress(archive.read("report.json.gz")))
 
 
-def experiment():
+def archived_reads():
     trace, _ = load_report(GRAPH, TRACE)
     parent_run, parent = parent_evidence()
-    records = {}
-    seen_shapes = set()
     for bits in (4, 6):
         report, case, _ = read_case("vtest", bits, True)
         settings = report["settings"]
@@ -181,7 +186,6 @@ def experiment():
         assert all(row["shape"][3:] == row["output"][3:] and len(row["history"]) <= 2 for row in traced.values())
         frames = {frame: (row["shape"][1], *row["shape"][3:])
                   for row in traced.values() for frame in row["current"]}
-        seen_shapes.update(frames.values())
         budgets = {}
 
         def capture(capacity, order, future):
@@ -193,11 +197,18 @@ def experiment():
         replay = timeline(case, traced, bits, baseline["expanded_carrier_extent_sum"], make_budget=capture)
         assert baseline == replay
         for key, budget in budgets.items():
-            profiles = dict(summarize(budget.visits, frames, bits, native_batch))
-            stored_bytes = baseline["backing"][key]["external_read_bytes"]
-            for profile in profiles.values():
-                assert profile["cold_bytes"] >= stored_bytes
-            records[f"{bits}/{key}"] = {"backing": baseline["backing"][key], "profiles": profiles}
+            yield parent_run, native_batch, bits, key, budget.visits, frames, baseline["backing"][key]
+
+
+def experiment():
+    records = {}
+    seen_shapes = set()
+    for parent_run, native_batch, bits, key, visits, frames, backing in archived_reads():
+        seen_shapes.update(frames.values())
+        profiles = dict(summarize(visits, frames, bits, native_batch))
+        for profile in profiles.values():
+            assert profile["cold_bytes"] >= backing["external_read_bytes"]
+        records[f"{bits}/{key}"] = {"backing": backing, "profiles": profiles}
     return dict(parent_run=parent_run, native_batch=native_batch, controls=controls(),
                 shapes=sorted(seen_shapes), records=records)
 
