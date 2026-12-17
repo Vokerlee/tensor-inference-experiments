@@ -1,0 +1,56 @@
+name: Learned GEMM causal scale verification
+run-name: Learned GEMM causal scales at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/learned-gemm-causal-scales-*
+
+permissions:
+    contents: read
+
+jobs:
+    learned-gemm-causal-scales:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/learned-gemm-causal-scales.yml
+                      /data/learned-column-observer-20261216/protocol.json
+                      /scripts/learned_gemm_causal_scales.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/shared_shift_precision_gate.py
+                      /scripts/conv_receiver_exponent_graph.py
+                      /scripts/conv_scale_window.py
+                      /scripts/conv_relative_sign_ranges.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit learned GEMM accumulator widths and causal headers
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/learned_gemm_causal_scales.py --output results/learned-gemm-causal-scales
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/learned-gemm-causal-scales ]]; then
+                      python scripts/research_log_capsule.py results/learned-gemm-causal-scales
+                  fi
