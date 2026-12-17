@@ -83,6 +83,45 @@ def interfaces(groups, edges):
     return endpoints
 
 
+def tree_capacity(graph, ports, size):
+    """Minimum capacity after closing mandatory port sets along unique paths."""
+    parent = [-1] * len(graph)
+    depth = [0] * len(graph)
+    parent[0] = 0
+    queue = [0]
+    for i in queue:
+        for j in graph[i]:
+            if parent[j] < 0:
+                parent[j] = i
+                depth[j] = depth[i] + 1
+                queue.append(j)
+    assert len(queue) == len(graph)
+    roots = list(range(len(graph)))
+
+    def find(i):
+        while i != roots[i]:
+            roots[i] = roots[roots[i]]
+            i = roots[i]
+        return i
+
+    for group in ports:
+        if not group:
+            continue
+        a, *others = group
+        for b in others:
+            i, j = a, b
+            while i != j:
+                if depth[i] < depth[j]:
+                    i, j = j, i
+                up = parent[i]
+                roots[find(i)] = find(up)
+                i = up
+    total = [0] * len(graph)
+    for vertex, weight in enumerate(size):
+        total[find(vertex)] += weight
+    return max(total)
+
+
 def minimum_local_capacity(vertices, edges, attachments, size):
     """Solve one monochromatic component, with its external ports tied."""
     width = len(vertices)
@@ -90,6 +129,8 @@ def minimum_local_capacity(vertices, edges, attachments, size):
     local = [(indices[i], indices[j]) for i, j in edges if i in indices and j in indices]
     graph = adjacency(width, local)
     constraints = [tuple(indices[i] for i in ports) for ports in attachments]
+    if len(local) == width - 1:
+        return tree_capacity(graph, constraints, [size[v] for v in vertices])
     best = None
     for group in connected_forest_partitions(graph, local):
         if any(len({group[i] for i in ports}) > 1 for ports in constraints):
