@@ -77,6 +77,24 @@ jobs:
                       /scripts/parametric_receiver_admission.py
                       /scripts/receiver_route_objective.py
                       /scripts/research_log_capsule.py
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
+                      /scripts/bf16_common_lattice.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_exponent_graph.py
+                      /scripts/conv_relative_sign_ranges.py
+                      /scripts/conv_scale_window.py
+                      /scripts/gemm_receiver_route_selection.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_gemm_causal_scales.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/shared_shift_precision_gate.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"

@@ -9,9 +9,10 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from binary_receiver_cut import controls
+from gemm_receiver_route_selection import study as gemm_study
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES, load_array
 from parametric_receiver_admission import common_integer_lattice
-from receiver_route_objective import check_materialized, compile_receiver, frontier, solve, supported
+from receiver_route_objective import check_materialized, compile_receiver, solve
 
 
 LEDGER = f"{CAPTURE}/report.json.gz"
@@ -94,12 +95,15 @@ def compare(work, positions, graph, vectors):
 
 def study():
     checked = controls()
-    toy = frontier(((1, 10, (0, 0)), (2, 8, (0, 1)), (3, 0, (1, 1))))
-    assert len(toy) == 3 and supported(toy) == [toy[0], toy[-1]]
+    witness = compile_receiver((100, 100), ((103, 104), (100, 100)),
+                               ((0,), (1,)), ((0, 1, (0,), (1,)),))
+    result = solve(witness, (1, 2), 0)
+    first = result["constraints"][0]
+    assert first == dict(divisor=32, work=3, fixed=4, unsupported=True)
     rows = [dict(operator=operator, region=region, work=work, tests=compare(work, tiles, graph, vectors))
             for operator, region, work, tiles, graph, vectors in regions()]
     assert len(rows) == 232 and len({row["operator"] for row in rows}) == 45
-    return dict(controls=checked, convolution=rows)
+    return dict(controls=checked, witness=result, convolution=rows, gemm=gemm_study(compare))
 
 
 def main():
