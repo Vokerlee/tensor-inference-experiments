@@ -14,6 +14,7 @@ from learned_gemm_causal_scales import (
     output, solve, spectral_cap, tail_kernel, width_bound,
 )
 from ltx_resident_context_replay import GEMM, parent
+from paired_convolution_lowering import study as study_lowering
 from paired_prefix_bound import add, controls, pair_energy, prefix_encloses, scaled, subtract
 from paired_prefix_service import study as study_service
 from parametric_receiver_admission import budget_coefficients, covered
@@ -170,7 +171,7 @@ def main():
     checks = controls()
     learned = experiment()
     report = dict(controls=checks, gemm=learned, service=study_service(learned["cases"]),
-                  spectral_controls=spectral_controls())
+                  spectral_controls=spectral_controls(), lowering=study_lowering())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
