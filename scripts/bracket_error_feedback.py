@@ -10,7 +10,7 @@ from dyadic_activation_codebook import E2M1, E4M3FN
 
 
 @dataclass(frozen=True)
-class Path:
+class SignedPath:
     lanes: tuple
     signs: tuple
 
@@ -52,7 +52,7 @@ def block_paths(weights, spans, size, mode):
         for first in range(start, stop, size):
             lanes = tuple(range(first, min(first + size, stop)))
             if mode == "native":
-                paths.append(Path(lanes, (1,) * len(lanes)))
+                paths.append(SignedPath(lanes, (1,) * len(lanes)))
                 continue
             block = weights[:, lanes]
             gram = block.T @ block
@@ -60,7 +60,7 @@ def block_paths(weights, spans, size, mode):
             if mode == "sign":
                 pivot = int(energy.argmax())
                 signs = tuple(1 if value >= 0 else -1 for value in gram[pivot])
-                paths.append(Path(lanes, signs))
+                paths.append(SignedPath(lanes, signs))
                 continue
             assert mode == "nearest"
             # Start at the largest column. Choose the sign of the next
@@ -75,7 +75,7 @@ def block_paths(weights, spans, size, mode):
                 order.append(next_lane)
                 remaining.remove(next_lane)
                 current = next_lane
-            paths.append(Path(tuple(lanes[i] for i in order), tuple(signs)))
+            paths.append(SignedPath(tuple(lanes[i] for i in order), tuple(signs)))
     return tuple(paths)
 
 

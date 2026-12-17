@@ -12,7 +12,7 @@ import numpy as np
 
 from audit_paired_activation_rounding import FORMATS, encode, packets
 from bracket_error_feedback import (
-    Path, block_paths, difference_maps, feedback, packet_brackets, prefix_states,
+    SignedPath, block_paths, difference_maps, feedback, packet_brackets, prefix_states,
 )
 from coordinate_protection import conditioned_chord
 from learned_rank_geometry_inputs import gemm, wan
@@ -33,7 +33,7 @@ def spectral(matrix):
 
 def controls():
     checked = 0
-    paths = (Path((1, 0, 3, 2), (1, -1, 1, 1)),)
+    paths = (SignedPath((1, 0, 3, 2), (1, -1, 1, 1)),)
     weights = np.asarray([[1, 2, 0, -3], [3, -1, 1, 4]])
     delta, last = difference_maps(weights, paths)
     for x, widths in product(product(range(1, 4), repeat=4), ((4, 4, 4, 4), (4, 8, 4, 8))):
@@ -52,7 +52,7 @@ def controls():
     # yet cancel it under an equal-column receiver.
     raw = (3, 3)
     brackets = ((0, 8), (0, 8))
-    packed, _ = feedback(raw, brackets, (Path((0, 1), (1, 1)),))
+    packed, _ = feedback(raw, brackets, (SignedPath((0, 1), (1, 1)),))
     assert packed == (0, 8) and abs(sum(packed)-sum(raw)) == 2
     return checked + 1
 
