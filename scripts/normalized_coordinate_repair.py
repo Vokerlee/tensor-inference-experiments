@@ -67,3 +67,12 @@ def gap_at(reference_sq, candidate_sq, cross, regularizer, tolerance_sq):
     return (2-tolerance_sq - regularizer/candidate_sq
             - (1-tolerance_sq)*regularizer/reference_sq
             - 2*cross/sqrt(reference_sq*candidate_sq))
+
+
+def unit_norm_gain(known_reference_sq, unseen_candidate_sq, unseen_radius_sq):
+    """Minimax gain for zero epsilon and a radius below the unseen norm."""
+    if not (known_reference_sq > 0 and 0 < unseen_radius_sq < unseen_candidate_sq):
+        return 1.
+    linear = known_reference_sq + unseen_candidate_sq - unseen_radius_sq
+    discriminant = sqrt(linear**2 + 4*known_reference_sq*unseen_radius_sq)
+    return 1 + 2*unseen_radius_sq / (linear + discriminant)
