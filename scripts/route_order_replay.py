@@ -10,6 +10,7 @@ from gemm_receiver_route_selection import graph as gemm_graph
 from learned_receiver_route_selection import regions
 from learned_route_coupling import dataset as gemm_dataset
 from receiver_route_objective import check_materialized, compile_receiver
+from route_order_banked import banked_service, checked_dimensions, neutral_releases
 from route_order_catalog import apply_costs, compile_catalog
 from route_order_frontier import Service
 from route_order_oracle import check_trace, controls
@@ -45,7 +46,8 @@ def alternatives(arrival, work, profile="credit2"):
                    observation)
 
 
-def compare(work, tiles, graph, values, activation, profiles=("credit2",)):
+def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
+            banked=None):
     reference, *modes = values if activation == "identity" else tuple([max(0, v) for v in x] for x in values)
     compiled = compile_receiver(reference, modes, tiles, graph)
     norm, unary, pairs, _ = compiled
@@ -53,12 +55,17 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",)):
     orders = (("raster", chain(ORDERS[0])), ("interleaved", chain(ORDERS[1])),
               ("two-stream", tuple((1 << (i - 1)) if i % 4 else 0 for i in range(WIDTH))))
     rows = []
+    scenarios = [(arrival, profile, alternatives(arrival, work, profile))
+                 for arrival, profile in product(range(2), profiles)]
+    if banked is not None:
+        feeder, panels = banked
+        scenarios.extend((None, f"banked-{cap}", banked_service(feeder, panels, work, cap))
+                         for cap in (65536, 2097152))
     for name, group in GROUPS:
         grouped_unary, grouped_edges = compile_partition(group, (0, 0), unary, pairs, 0)
         source = tuple(tuple(e for _, e in row) for row in grouped_unary)
         edges = {k: tuple(e for _, e in row) for k, row in grouped_edges.items()}
-        for arrival, profile in product(range(2), profiles):
-            service = alternatives(arrival, work, profile)
+        for arrival, profile, service in scenarios:
             decisions = []
             for order, constraints in orders:
                 compiled = compile_catalog(group, constraints, service)
@@ -79,13 +86,26 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",)):
                     if baseline["fastest"] is not None:
                         assert candidate["fastest"][0][0] <= baseline["fastest"][0][0]
             rows.append(dict(group=name, arrival=arrival, profile=profile, decisions=decisions))
+            if profile.startswith("banked"):
+                rows[-1]["release"] = service.release
+                rows[-1]["return_sizes"] = service.result_sizes
+                rows[-1]["rhs_sizes"] = service.rhs_sizes
+                rows[-1]["rhs_capacity"] = service.rhs_capacity
     return dict(activation=activation, reference_sse=norm, programs=rows)
 
 
 def convolution():
-    return [dict(operator=operator, region=region, work=work,
-                 cases=[compare(work, tiles, edges, values, name) for name in ("identity", "relu")])
-            for operator, region, work, tiles, edges, values in regions()]
+    dimensions = checked_dimensions()
+    rows = []
+    for operator, region, work, tiles, edges, values in regions():
+        channels, panels = dimensions[operator]
+        feeder = neutral_releases(channels, False, 1)
+        assert feeder is not None
+        shared = neutral_releases(channels, True, 2)
+        cases = [compare(work, tiles, edges, values, name, banked=(feeder, panels)) for name in ("identity", "relu")]
+        rows.append(dict(operator=operator, region=region, work=work, cases=cases, feeder=feeder,
+                         shared_feeder=shared))
+    return rows
 
 
 def projection():

@@ -29,6 +29,9 @@ def event_reference(order, labels, group, service):
         else:
             cache.remove(mode)
         cache.append(mode)
+        if service.rhs_capacity is not None:
+            while sum(service.rhs_sizes[i] for i in cache) > service.rhs_capacity:
+                cache.pop(0)
         if last is not None and last != mode:
             matrix += service.setup
             effort += service.setup
@@ -116,7 +119,8 @@ def controls():
                               random.randrange(n + 1), (2, 3), (2, 4), random.randrange(1, 4),
                               random.randrange(3), (1, 2), random.randrange(1, 3), random.randrange(3))
             if trial % 2:
-                service = replace(service, result_sizes=(1, 3))
+                service = replace(service, result_sizes=(1, 3),
+                                  rhs_sizes=(2, 5), rhs_capacity=random.randrange(1, 8))
                 unequal += 1
             result = solve(tuple(group), predecessors, service, unary, edges)
             assert tuple(point for point, _ in result["frontier"]) == brute(group, predecessors, service, unary, edges)
