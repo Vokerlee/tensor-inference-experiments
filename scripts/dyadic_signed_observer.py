@@ -81,7 +81,7 @@ def plan(matrix, gram, rank, signs):
     complement = covariance - (projections * factors) @ projections.T
     assert min(complement.diagonal()) >= 0
     ceiling = power_ceiling(complement)
-    return starts, denominator, factors, projections, ceiling, complement.diagonal()
+    return starts, denominator, factors, projections, ceiling, complement
 
 
 def constrained_radius_squared(rows, signs, starts, denominator, factors):
@@ -105,7 +105,8 @@ def observe(compiled, raw, compact, bias, rank, signs, divisors, relu=False):
     preactivation_error = [square_norm(row) for row in observed - reference]
 
     if rank:
-        starts, denominator, factors, projections, ceiling, variance = plan(matrix, gram, rank, signs)
+        starts, denominator, factors, projections, ceiling, complement = plan(matrix, gram, rank, signs)
+        variance = complement.diagonal()
         error_sums, residual = constrained_radius_squared(delta, signs, starts, denominator, factors)
         known = (error_sums * factors) @ projections.T
         radius = [(ceil_sqrt(square_norm(center)) + ceil_sqrt(ceiling * tail)) * shift
