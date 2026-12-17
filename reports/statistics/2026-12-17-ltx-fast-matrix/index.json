@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50102940581,
+  "job": 154479081311,
+  "source_tag": "snapshot/ltx-fast-matrix-v1-20261217",
+  "source_commit": "f09c0e1a4a77e14c5800038bf7e4574cd8ded6a3",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-parametric-issue.yml",
+      "bytes": 2903,
+      "sha256": "8201951f5648b632292becec4c22a5f6331c217873b79595d29f2f1020cd1c88"
+    },
+    {
+      "path": "scripts/audit_ltx_issue_envelopes.py",
+      "bytes": 9056,
+      "sha256": "62bd4abee11bfeeb3e3abedfc28e5807d3863b46ba82b88333f6faf941b45107"
+    },
+    {
+      "path": "scripts/audit_ltx_fast_matrix.py",
+      "bytes": 6419,
+      "sha256": "d96193eaaa1e71639487991e39203233ff948a8447042d1d8bc821e1885e044e"
+    },
+    {
+      "path": "scripts/audit_ltx_lowering_deadline.py",
+      "bytes": 5423,
+      "sha256": "19827fc530c14ece1627e9042736ba327a60b64be8a7ae00282b81adca9a1ca5"
+    },
+    {
+      "path": "scripts/audit_ltx_joint_service.py",
+      "bytes": 5365,
+      "sha256": "d5d3625585aa482916ae9a2cb69040fc1abe45be0314796742d773e72b1480dd"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24762,
+      "sha256": "129e309bb4a4cc374e0f0b96d9c8dd5009a59c3be3554b68a7e5d6079699b16c"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/parametric_issue_schedule.py",
+      "bytes": 3467,
+      "sha256": "94529a6e8a9425fc650f307aa54c093a92855dc9856271802f31bba085c1ceca"
+    },
+    {
+      "path": "scripts/parametric_service_planes.py",
+      "bytes": 3738,
+      "sha256": "01cab6e7504bc81fa4772a9eafea6231a83c1422c561dc072e674a346180b32c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 28465,
+      "sha256": "af3e92ebe7f30b2d71e678d2bb11b135dfe5ee2cd7f5c43da3b89c0ce19af96d"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 37783,
+      "sha256": "1942589203159cf165ff8ef62e75abc7fe5829ae299f26d84ded0bffb28e11ab",
+      "payload_bytes": 110284,
+      "payload_sha256": "8182e3c9eb9031b02e134704983304fb401a3bd742f170468510f4ba3c643926"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ]
+}
