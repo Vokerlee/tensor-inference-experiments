@@ -14,7 +14,8 @@ from conv_bank_deadlines import bank_of, bounds, input_stream, latest, requests
 from conv_budgeted_issues import LANES, blocks, weights
 from conv_lattice_promotion import raw_integer, source_arrays
 from conv_receiver_exponent_graph import FANS, WEIGHT_SHIFTS, direct_width_floor, weight_recode
-from conv_relative_sign_ranges import OPERAND_SHIFT, PROTOCOL, peak_header
+from conv_relative_sign_ranges import OPERAND_SHIFT, PROTOCOL, add_projection, peak_header, spatial_energies
+from conv_scale_window import project
 
 
 BANKS = 8
@@ -267,6 +268,8 @@ def run(spec):
             maxima = word_peaks(pixels)
             filters = weights(LANES, 4, "signed")
             outcomes = []
+            qualities = {}
+            references = {}
             for path in PATHS:
                 original, recoded, shifts, fans = matrix_packets(pairs, path, filters)
                 peaks = [max(map(abs, row)) >> OPERAND_SHIFT for row, _, _ in original]
@@ -277,6 +280,16 @@ def run(spec):
                 def solve(header):
                     return direct_width_floor(header, fans, l1, WIDTH)
 
+                required = tuple(peak_header(v, 8) + w for v, w in zip(peaks, shifts, strict=True))
+                physical, _ = solve(required)
+                assert physical is not None
+                exact_headers = [t - w for t, w in zip(physical, shifts, strict=True)]
+                wide = [0] * 16
+                for packet in original:
+                    add_projection(wide, *packet)
+                narrow = project(recoded, exact_headers, 8, path, shifts)["local"]
+                references[path] = wide
+                qualities[path] = spatial_energies(wide, [v - r for v, r in zip(narrow, wide, strict=True)])
                 for layout, shared in product(("aligned", "rotated"), (False, True)):
                     packets, release, ready, reads = bank_schedule(path, layout, shared)
                     payload = packets, release, ready, reads, peaks, maxima, shifts, solve
@@ -285,6 +298,7 @@ def run(spec):
                     calendars = ((0, False), (2, False), (2, True), (4, True), (8, True))
                     for hint, (service, reserve) in product(HINTS, calendars):
                         observation = observe(path, payload, hint, service, reserve)
+                        assert observation["chosen_headers"] == exact_headers
                         local_metadata = 2 if hint == "read_peak" else BYTES_PER_HINT[hint]
                         before = issue_calendar(ready, observation["reference"], path, raw)
                         after = issue_calendar(ready, observation["chosen"], path, raw,
@@ -295,7 +309,8 @@ def run(spec):
                             assert after["last_output"] <= before["last_output"]
                         outcomes.append(dict(path=path, layout=layout, shared=shared, hint=hint, service=service,
                                              reserve=reserve, raw_peak=raw_peak, before=before, after=after, **observation))
-            yield dict(key=key, outcomes=outcomes)
+            assert references["im2col"] == references["winograd"]
+            yield dict(key=key, outcomes=outcomes, qualities=qualities)
 
 
 def summarize(rows):
@@ -333,6 +348,39 @@ def summarize(rows):
             for name, stats in result.items()]
 
 
+def quality_summary(rows):
+    norms = {path: [[0, 0] for _ in range(3)] for path in PATHS}
+    choices = {divisor: defaultdict(lambda: {"both": 0, "im2col_only": 0, "winograd_only": 0, "neither": 0,
+                                              "im2col_first": 0, "winograd_first": 0, "tied": 0})
+               for divisor in (16, 32, 64)}
+    for row in rows:
+        for path, metrics in row["qualities"].items():
+            for aggregate, tally in zip(norms[path], metrics, strict=True):
+                aggregate[0] += tally[0]
+                aggregate[1] += tally[1]
+        timed = defaultdict(dict)
+        for case in row["outcomes"]:
+            if case["reserve"]:
+                timing_key = case["hint"], case["service"], case["layout"], case["shared"]
+                timed[timing_key][case["path"]] = case["after"]["last_output"]
+        for divisor, summaries in choices.items():
+            admissible = [path for path, (_, _, (reference, error)) in row["qualities"].items()
+                          if error * divisor**2 <= reference]
+            for (hint, service, layout, shared), finishes in timed.items():
+                tally = summaries[(hint, service)]
+                if len(admissible) == 2:
+                    tally["both"] += 1
+                    a, b = finishes["im2col"], finishes["winograd"]
+                    tally["im2col_first" if a < b else "winograd_first" if b < a else "tied"] += 1
+                elif admissible:
+                    tally[admissible[0] + "_only"] += 1
+                else:
+                    tally["neither"] += 1
+    result = [dict(divisor=divisor, hint=hint, service=service, **counts)
+              for divisor, options in choices.items() for (hint, service), counts in options.items()]
+    return dict(pooled_energy=norms, admissible_pairs=result)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -341,7 +389,7 @@ def main():
     checks = controls()
     rows = list(run(json.loads(protocol)))
     record = dict(protocol_sha256=sha256(protocol).hexdigest(), checked_intervals=checks,
-                  rows=rows, summary=summarize(rows))
+                  rows=rows, summary=summarize(rows), quality=quality_summary(rows))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "causal-scale-ready.json.gz").write_bytes(
         gzip.compress(json.dumps(record, separators=(",", ":")).encode(), mtime=0))
