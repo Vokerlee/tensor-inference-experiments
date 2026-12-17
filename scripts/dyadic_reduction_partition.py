@@ -237,8 +237,9 @@ def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold
             if not accepts(updated, outer_bits):
                 continue
             if enclosures is not None and not all(
-                admissible_totals(lane, outer_bits, low, high, exponent)
-                for lane, (low, high, exponent) in zip(updated, enclosures[group.stop], strict=True)
+                (low <= 0 <= high and residue == 0)
+                or admissible_totals(lane, outer_bits, low, high, exponent, residue)
+                for lane, (low, high, exponent, residue) in zip(updated, enclosures[group.stop], strict=True)
             ):
                 rejected += 1
                 continue
