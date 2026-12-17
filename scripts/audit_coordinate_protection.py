@@ -9,9 +9,11 @@ from itertools import combinations, product
 import json
 from math import fsum, isclose, sqrt
 from pathlib import Path
+from random import Random
 
 from coordinate_protection import (
-    allocate, chord, credit, deflation_order, minimum_size, ratio_choice, signed_reach, signed_receiver_budget,
+    allocate, chord, conditioned_chord, credit, deflation_order, minimum_size, ratio_choice,
+    signed_reach, signed_receiver_budget,
 )
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, dot, gram, spectral_cap, tail_kernel
 from learned_paired_prefix import sources
@@ -83,6 +85,26 @@ def check_controls():
             if expected_ok:
                 expected = k
         assert actual == expected
+        count += 1
+    rng = Random(53)
+    for _ in range(512):
+        anchor = 2.0**rng.randint(-4, 4)
+        candidate = 2.0**rng.randint(-4, 4)
+        error = 2.0**rng.randint(-8, 8)
+        q, r = sqrt(candidate), sqrt(error)
+
+        def actual(a, b):
+            ref2 = anchor + (q + a)**2 + b*b
+            return 2 * (1 - (anchor + q*(q + a)) / sqrt((anchor + candidate) * ref2))
+
+        limit = conditioned_chord(anchor, candidate, error)
+        advance = max(-r, -error / q)
+        assert isclose(actual(advance, sqrt(max(0.0, error-advance*advance))), limit,
+                       rel_tol=1e-10, abs_tol=1e-14)
+        radial = rng.uniform(-r, r)
+        vertical = rng.uniform(0, sqrt(error-radial*radial))
+        assert actual(radial, vertical) <= limit + 1e-14
+        assert limit <= error / (anchor + error/4) + 1e-14
         count += 1
     return count + 3
 
@@ -169,6 +191,8 @@ def norm_site(reference, candidate, position):
     all_error = fsum(errors)
     norm_delta = tuple((x - y) * (x + y) for x, y in zip(reference, candidate, strict=True))
     original = normalized_error(a2, b2, all_error, epsilon)
+    factors = (1, 2, 4)
+    baseline = {factor: conditioned_chord(epsilon, b2-epsilon, factor*all_error) for factor in factors}
     recovered = {}
     reserve = {}
     for divisor in DIVISORS:
@@ -188,12 +212,17 @@ def norm_site(reference, candidate, position):
                     debt = max(0.0, all_error - subset)
                     repaired_b2 = b2 + fsum(norm_delta[lane] for lane in exact_lanes)
                     actual = normalized_error(a2, repaired_b2, debt, epsilon)
-                    guard = debt / (fsum(reference[lane]**2 for lane in exact_lanes) + epsilon + debt/4)
-                    assert actual <= guard + 1e-12
-                    recovered[exact_lanes] = actual, guard
-                actual, guard = recovered[exact_lanes]
+                    anchor = fsum(reference[lane]**2 for lane in exact_lanes) + epsilon
+                    guard = debt / (anchor + debt/4)
+                    candidate_tail = max(0.0, repaired_b2 - anchor)
+                    observed = {factor: conditioned_chord(anchor, candidate_tail, factor*debt)
+                                for factor in factors}
+                    assert actual <= observed[1] + 1e-12 and observed[1] <= guard + 1e-12
+                    recovered[exact_lanes] = actual, guard, observed
+                actual, guard, observed = recovered[exact_lanes]
                 assert (values[label] <= size) == (guard <= 1 / divisor**2)
-                stats[size] = dict(actual=actual, chord=guard, worsened=actual > original + 1e-15)
+                stats[size] = dict(actual=actual, chord=guard, conditioned=observed,
+                                   worsened=actual > original + 1e-15)
             comparison[label] = stats
         reserve[divisor] = dict(minimum=values, protected=comparison)
     squares = tuple(value**2 for value in reference)
@@ -207,7 +236,8 @@ def norm_site(reference, candidate, position):
         if curve:
             assert upper <= curve[-1][1] + 1e-13
         curve.append((actual, upper))
-    return dict(position=position, original=original, thresholds=reserve, curve=curve)
+    return dict(position=position, original=original, thresholds=reserve, curve=curve,
+                conditioned_baseline=baseline)
 
 
 def native():
@@ -244,13 +274,17 @@ def native():
                             upper = fsum(cell["chord"] for cell in per_site) / 32
                             site_passes = sum(row["minimum"][label] <= size for row in values)
                             worsened = sum(cell["worsened"] for cell in per_site)
+                            observed = {factor: fsum(cell["conditioned"][factor] for cell in per_site) / 32
+                                        for factor in (1, 2, 4)}
                             cutoffs[profile] = dict(actual=pooled, bound=upper, sites=site_passes,
-                                                    worsened=worsened)
+                                                    conditioned=observed, worsened=worsened)
                             prefix = f"{mode}/{divisor}/{profile}"
                             totals[prefix + "/actual"] += pooled <= 1 / divisor**2
                             totals[prefix + "/bound"] += upper <= 1 / divisor**2
                             totals[prefix + "/sites"] += site_passes
                             totals[prefix + "/worsened"] += worsened
+                            for factor, score in observed.items():
+                                totals[prefix + f"/conditioned/{factor}"] += score <= 1 / divisor**2
                     profiles[divisor] = dict(cutoffs=cutoffs, required={
                         label: [row["minimum"][label] for row in values] for label in values[0]["minimum"]})
                 curves = [site["curve"] for site in sites]
@@ -267,8 +301,16 @@ def native():
                         prefix = f"{mode}/{divisor}/{uniform}"
                         totals[prefix + "/pooled"] += total / 32 <= 1 / divisor**2
                         totals[prefix + "/balanced"] += balance / 32 <= 1 / divisor**2
+                original = fsum(row["original"] for row in sites) / 32
+                baseline = {factor: fsum(row["conditioned_baseline"][factor] for row in sites) / 32
+                            for factor in (1, 2, 4)}
+                assert original <= baseline[1] + 1e-12
+                for divisor in DIVISORS:
+                    totals[f"{mode}/{divisor}/no-repair/actual"] += original <= 1 / divisor**2
+                    for factor, score in baseline.items():
+                        totals[f"{mode}/{divisor}/no-repair/conditioned/{factor}"] += score <= 1 / divisor**2
                 records.append(dict(operator=operator["operator"], region=region, lowering=mode,
-                                    channels=channels, original=fsum(row["original"] for row in sites) / 32,
+                                    channels=channels, original=original, conditioned_baseline=baseline,
                                     choices=profiles, allocation=allocation))
     assert len(records) == 210
     return dict(source=sha256(ledger).hexdigest(), provenance=provenance, records=records, totals=totals)
