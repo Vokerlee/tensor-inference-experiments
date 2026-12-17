@@ -34,10 +34,11 @@ class Point:
     resources: tuple = ()
 
 
-def source_deadlines(service):
-    """Latest next issue for any shared source-storage footprint."""
-    records = service.footprints or tuple((tick, 1 << i, weight)
-                                          for i, (tick, weight) in enumerate(zip(service.release, service.size, strict=True)))
+@lru_cache(maxsize=128)
+def source_deadlines(release, size, capacity, footprints):
+    """Latest next issue for a shared footprint, independent of result and RHS service."""
+    records = footprints or tuple((tick, 1 << i, weight)
+                                  for i, (tick, weight) in enumerate(zip(release, size, strict=True)))
     records = tuple(sorted(records))
 
     @lru_cache(maxsize=None)
@@ -46,7 +47,7 @@ def source_deadlines(service):
         for tick, users, weight in records:
             if users & ~issued:
                 live += weight
-                if live > service.capacity:
+                if live > capacity:
                     return tick
         return None
 
@@ -148,7 +149,7 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     all_issued = (1 << n) - 1
     adjacent, boundary = boundary_data(group, edges, preserve_labels)
     ready = group_ready(group, service.release, service.observation)
-    consume_by = source_deadlines(service)
+    consume_by = source_deadlines(service.release, service.size, service.capacity, service.footprints)
     empty_resources = (0, 0, 0, 0) if service.account_resources else ()
     levels = {0: {((), None, 0): [Point(0, (), 0, 0, (), empty_resources)]}}
     attempted, max_labels, peak_points, masks = 0, 0, 1, 0
