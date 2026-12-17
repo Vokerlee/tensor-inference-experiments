@@ -1,0 +1,146 @@
+"""Model checkpoint admission and paid wide replay after a finite result."""
+
+from dataclasses import dataclass
+from math import ceil
+
+from observed_receiver_box import (
+    Box, compress_error, difference, joint_risk, reference_box, relu_box, risk_at, separate_risk,
+)
+
+
+DIVISORS = (16, 32, 64)
+ENCODINGS = ("exact", "e8", "e4")
+CHUNK = 32
+
+
+@dataclass(frozen=True)
+class Assessment:
+    truth: int
+    joint: int
+    separate: int
+
+    def scale(self, shift):
+        return Assessment(self.truth << shift, self.joint << shift, self.separate << shift)
+
+    def __add__(self, other):
+        return Assessment(self.truth + other.truth, self.joint + other.joint, self.separate + other.separate)
+
+
+def view(domain, values, boxes, receiver):
+    observed = tuple(item.observed for item in values)
+    exact = tuple(item.exact for item in values)
+    if receiver == "local":
+        return observed, exact, boxes
+    relu = lambda row: tuple(max(0, v) for v in row)
+    candidate, truth = relu(observed), relu(exact)
+    bands = tuple(relu_box(box) for box in boxes)
+    if receiver == "relu":
+        return candidate, truth, bands
+    assert receiver == "relu-difference" and domain in ("gemm", "sana")
+    step = 128 if domain == "gemm" else 1
+    assert len(candidate) % (2 * step) == 0
+    pairs = [(base + i, base + i + step) for base in range(0, len(candidate), 2 * step) for i in range(step)]
+    return (tuple(candidate[b] - candidate[a] for a, b in pairs),
+            tuple(truth[b] - truth[a] for a, b in pairs),
+            tuple(difference(bands[a], bands[b]) for a, b in pairs))
+
+
+def assess(case):
+    receivers = ("local",) if case["domain"] == "wan" else ("local", "relu", "relu-difference")
+    results = {}
+    for mode, values in case["values"].items():
+        originals = tuple(item.error for item in values)
+        alternatives = {}
+        for encoding in ENCODINGS:
+            if encoding == "exact":
+                errors = originals
+            else:
+                bits = int(encoding[1:])
+                errors = tuple(band for start in range(0, len(originals), CHUNK)
+                               for band in compress_error(originals[start:start + CHUNK], bits)[0])
+            references = tuple(reference_box(value.observed, error) for value, error in zip(values, errors, strict=True))
+            for receiver in receivers:
+                observed, exact, boxes = view(case["domain"], values, references, receiver)
+                assert all(box.contains(ref) for box, ref in zip(boxes, exact, strict=True))
+                for divisor in DIVISORS:
+                    truth = sum(risk_at(y, r, divisor) for y, r in zip(observed, exact, strict=True))
+                    joint = joint_risk(observed, boxes, divisor)
+                    separate = separate_risk(observed, boxes, divisor)
+                    assert truth <= joint <= separate
+                    alternatives[encoding, receiver, divisor] = Assessment(truth, joint, separate)
+        results[mode] = alternatives
+    return results
+
+
+def bytes_and_work(case, mode, encoding):
+    values = case["values"][mode]
+    n = len(values)
+    issue, width = case["source_groups"][mode]
+    assert width in (128, 256)
+    if encoding == "exact":
+        message = 8 * n
+    else:
+        bits = int(encoding[1:])
+        message = ceil(2 * bits * n / 8) + 4 * ceil(n / CHUNK)
+    return dict(raw=case["raw_bytes"], values=4 * n, bounds=message, issues=issue, updates=sum(x.packets for x in values),
+                endpoints=2 * n, operand_bytes=issue * 256)
+
+
+def pooled(batch, mode, key, field, unit):
+    risks = []
+    for case, results in batch:
+        record = results[mode][key]
+        risks.append(getattr(record, field) << (2 * (case["unit"] - unit)))
+    return sum(risks)
+
+
+def service(batch, mode, encoding, descriptor_rate, endpoint_rate):
+    items = tuple(bytes_and_work(case, mode, encoding) for case, _ in batch)
+    array = sum(x["issues"] for x in items)
+    observe = sum(ceil(x["updates"] / descriptor_rate) for x in items)
+    check = ceil(sum(x["endpoints"] for x in items) / endpoint_rate)
+    return dict(ticks=array + observe + check, issues=array, observation=observe, check=check,
+                retention=sum(x["raw"] + x["values"] + x["bounds"] for x in items),
+                return_storage=sum(x["values"] + x["bounds"] for x in items),
+                operand_bytes=sum(x["operand_bytes"] for x in items))
+
+
+def replay(sequence, mode, key, field, checkpoint, capacity, rates):
+    encoding, _, _ = key
+    unit = min(case["unit"] for case, _ in sequence)
+    spent = dict(ticks=0, issues=0, operand_bytes=0, accepted=0, retried=0, capacity_fallback=0,
+                 completed=0, finite_blocks=0, worst=0, peak=0)
+    credit = 0
+    for start in range(0, len(sequence), checkpoint):
+        batch = sequence[start:start + checkpoint]
+        speculative = service(batch, mode, encoding, *rates)
+        fallback = service(batch, "wide", encoding, *rates)
+        # Raw words survive until release only for a speculative issue.
+        # A predetermined wide-only block releases each raw source at readout.
+        capacity_ok = speculative["retention"] <= capacity
+        branch = speculative if capacity_ok else fallback
+        if not capacity_ok:
+            spent["capacity_fallback"] += 1
+        candidate = pooled(batch, mode if capacity_ok else "wide", key, field, unit)
+        executed = [branch]
+        tried_wide = not capacity_ok
+        if capacity_ok and credit + candidate > 0:
+            spent["retried"] += 1
+            tried_wide = True
+            candidate = pooled(batch, "wide", key, field, unit)
+            executed.append(fallback)
+        success = credit + candidate <= 0
+        for option in executed:
+            for field_name in ("ticks", "issues", "operand_bytes"):
+                spent[field_name] += option[field_name]
+        peak = speculative["retention"] if capacity_ok else fallback["return_storage"]
+        spent["peak"] = max(spent["peak"], peak)
+        spent["worst"] = max(spent["worst"], sum(x["ticks"] for x in executed))
+        if not success:
+            break
+        credit += candidate
+        spent["accepted"] += 1
+        spent["completed"] += len(batch)
+        spent["finite_blocks"] += int(capacity_ok and not tried_wide)
+    spent["success"] = spent["completed"] == len(sequence)
+    return spent
