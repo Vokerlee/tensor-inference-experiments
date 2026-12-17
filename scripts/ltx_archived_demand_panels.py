@@ -61,8 +61,10 @@ def panels():
     entries = {item["archive"]: item["sha256"] for item in manifest["files"]}
     path = CAPTURE / "report.json.gz"
     packed = path.read_bytes()
+    report_index = json.loads((PARENT / "index.json").read_bytes())
+    indexed, = (f for f in report_index["files"] if f["archive"] == str(path.relative_to(PARENT)))
     with path.open("rb") as stream:
-        assert file_digest(stream, "sha256").hexdigest() == entries[str(path.relative_to(PARENT))]
+        assert file_digest(stream, "sha256").hexdigest() == indexed["archive_sha256"]
     report = json.loads(gzip.decompress(packed))
     assert report["status"] == "complete"
     weight_records = {rec["key"]: rec for rec in report["weights"]}
