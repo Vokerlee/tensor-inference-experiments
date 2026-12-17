@@ -9,6 +9,22 @@ def best_cardinality(safe, available):
     return max((sum(row) for row in safe if contained(row, available)), default=-1)
 
 
+def minimum_reservations(safe, target):
+    """Minimum cardinality of a union that supports the target in every report."""
+    joined = {0}
+    for masks in safe:
+        sufficient = {sum(1 << i for i, enabled in enumerate(mask) if enabled)
+                      for mask in masks if sum(mask) >= target}
+        if not sufficient:
+            return None
+        candidates = {prior | mask for prior in joined for mask in sufficient}
+        joined = set()
+        for option in sorted(candidates, key=lambda x: (x.bit_count(), x)):
+            if not any(other & option == other for other in joined):
+                joined.add(option)
+    return min(map(int.bit_count, joined))
+
+
 def robust_selection(domain, bins, label):
     """Choose one fallback envelope and one safe subset in each report bin."""
     assert bins
@@ -19,17 +35,24 @@ def robust_selection(domain, bins, label):
                      for at in safe]
     unaware = max((sum(row["mask"]) for row in timed if all(tuple(row["mask"]) in at for at in safe)), default=-1)
     fixed = max((sum(row["mask"]) for row in feasible if all(tuple(row["mask"]) in at for at in safe)), default=-1)
+    reserved = max((sum(row["mask"]) for row in feasible), default=-1)
+    needed = [minimum_reservations(safe, target)
+              for target in range(len(domain["masks"][0]["mask"]) + 1)]
+    width_ceiling = max((target for target, width in enumerate(needed) if width is not None and width <= reserved),
+                        default=-1)
     choices = [(min(best_cardinality(at, row["mask"]) for at in safe), -row["fallback"], row["mask"])
                for row in feasible]
     if not choices:
-        return dict(robust=-1, fixed=fixed, independent=min(independently), unaware=unaware, envelope=None)
+        return dict(robust=-1, fixed=fixed, independent=min(independently), unaware=unaware, envelope=None,
+                    reservation_width=reserved, minimum_widths=needed, width_ceiling=width_ceiling)
     score, neg_cost, envelope = max(choices)
     responses = [max((mask for mask in at if contained(mask, envelope)), key=lambda mask: (sum(mask), mask))
                  for at in safe]
-    assert fixed <= score <= min(independently)
+    assert fixed <= score <= min(independently) and score <= width_ceiling
     assert unaware <= min(independently)
     return dict(robust=score, fixed=fixed, independent=min(independently), unaware=unaware,
-                individual_bins=independently, envelope=envelope, responses=responses, fallback_cost=-neg_cost)
+                individual_bins=independently, envelope=envelope, responses=responses, fallback_cost=-neg_cost,
+                reservation_width=reserved, minimum_widths=needed, width_ceiling=width_ceiling)
 
 
 def learned_signs(result):
@@ -66,6 +89,7 @@ def counterexample():
     result = robust_selection(domain, bins, "exact")
     assert result["independent"] == 2
     assert result["robust"] == result["fixed"] == 0
+    assert result["reservation_width"] == 2 and result["minimum_widths"][2] == 4
     assert tuple(bins[0]["outcomes"][3]["mask"]) == (True, True, False, False)
     assert bins[0]["outcomes"][3]["exact"] and not bins[0]["outcomes"][1]["exact"]
     assert bins[1]["outcomes"][12]["exact"] and not bins[1]["outcomes"][4]["exact"]
