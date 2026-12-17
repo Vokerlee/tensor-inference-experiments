@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from contrast_operand_lowering import (
     INPUT, KERNEL_X2, MODES, RIGHT_MINUS_LEFT, Term, arithmetic, dot, exact, term_plan,
 )
+from contrast_operand_error_bound import bound, verify
 from paired_convolution_lowering import OUTPUT, two_axes
 from sana_preparation_cut import archive_path, lineages, load_protocol, read_array, spatial_kernel
 
@@ -79,6 +80,7 @@ def evaluate(patch, filters, source_unit, weight_unit):
     weights = tuple(matrix(filters[i:i + 9], 3) for i in range(0, len(filters), 9))
     truth = tuple(reference(patches, weights, row) for row in range(2))
     results = {}
+    peak = max(map(abs, truth))
     for mode in MODES:
         terms = tuple(spatial_terms(patches, weights, row, mode) for row in range(2))
         assert tuple(exact(row) for row in terms) == truth
@@ -93,7 +95,21 @@ def evaluate(patch, filters, source_unit, weight_unit):
                               for row in terms)
             err = sum((x["exact"] - y)**2 for x, y in zip(estimates, truth, strict=True))
             fp = sum((x["fp32"] - y)**2 for x, y in zip(estimates, truth, strict=True))
-            outcomes[label] = dict(sse=err, sse_fp32=fp)
+            limits = tuple(bound(row, 256, inputs, dst, source_unit + weight_unit, bf16) for row in terms)
+            for row, limit, computed in zip(terms, limits, estimates, strict=True):
+                verify(row, limit, computed)
+            signed = max(max(abs(item["lower"]), abs(item["upper"])) + item["roundoff"] for item in limits)
+            symmetric = max(item["absolute"] + item["roundoff"] for item in limits)
+            realized = max(abs(x["fp32"] - y) for x, y in zip(estimates, truth, strict=True))
+            outcomes[label] = dict(sse=err, sse_fp32=fp, signed_radius=signed,
+                                   symmetric_radius=symmetric, actual_peak_error=realized)
+            assert all(realized <= bound for bound in (signed, symmetric))
+            outcomes[label]["absolute_budget_pass"] = {
+                str(divisor): dict(realized=divisor * realized <= peak,
+                                   signed=divisor * signed <= peak,
+                                   joint=divisor * min(signed, symmetric) <= peak)
+                for divisor in (8, 16, 32, 64)
+            }
         results[mode] = outcomes
     return dict(reference_energy=dot(truth, truth), reference_unit=source_unit + weight_unit - 2, results=results)
 
