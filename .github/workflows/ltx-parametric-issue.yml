@@ -23,11 +23,13 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-parametric-issue.yml
                       /scripts/audit_ltx_issue_envelopes.py
+                      /scripts/audit_ltx_joint_service.py
                       /scripts/conv_bank_deadlines.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/ltx_norm2_lowering_comparison.py
                       /scripts/parametric_issue_schedule.py
+                      /scripts/parametric_service_planes.py
                       /scripts/research_log_capsule.py
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
