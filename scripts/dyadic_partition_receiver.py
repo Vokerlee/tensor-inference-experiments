@@ -21,6 +21,8 @@ class PartitionReceiver:
     compact: np.ndarray
     compact_shift: int
     tail_ceiling: int
+    tail_trace: int
+    adverse_axis: np.ndarray
     weight_shift: int
 
     @classmethod
@@ -38,8 +40,9 @@ class PartitionReceiver:
         upper = max(1, spectral_ceiling(tail))
         combined, denominator = inverse_lift_bound(tail, lift, upper, 15, 16)
         compact, shift = round_majorant(combined, 16)
+        axis = np.linalg.eigh(tail.astype(np.float64))[1][:, -1]
         return cls(order, starts, signs[order], common, factors, combined, denominator,
-                   compact, shift, upper, exponent)
+                   compact, shift, upper, sum(map(int, tail.diagonal())), axis, exponent)
 
     def sums(self, residual):
         return np.add.reduceat(residual[self.order] * self.signs, self.starts)
