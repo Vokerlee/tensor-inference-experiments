@@ -1,0 +1,190 @@
+"""Compare legal feedback encodings and weight-difference error certificates."""
+
+import argparse
+from collections import Counter
+import gzip
+from itertools import product
+import json
+from math import frexp, ldexp, sqrt
+from pathlib import Path
+
+import numpy as np
+
+from audit_paired_activation_rounding import FORMATS, encode, packets
+from bracket_error_feedback import (
+    Path, block_paths, difference_maps, feedback, packet_brackets, prefix_states,
+)
+from coordinate_protection import conditioned_chord
+from learned_rank_geometry_inputs import gemm, wan
+from ltx_norm2_lowering_comparison import EPSILON, compare, energy
+from paired_activation_metric import prepare
+
+
+PROFILES = (("native", 32), ("sign", 32), ("nearest", 32), ("nearest", 8))
+TOLERANCES = (8, 16, 32, 64, 128)
+
+
+def spectral(matrix):
+    if not matrix.size or not np.any(matrix):
+        return 0.0
+    exponent = frexp(float(np.max(np.abs(matrix))))[1]
+    return ldexp(prepare(np.ldexp(matrix, -exponent), ()).spectral_upper, 2*exponent)
+
+
+def controls():
+    checked = 0
+    paths = (Path((1, 0, 3, 2), (1, -1, 1, 1)),)
+    weights = np.asarray([[1, 2, 0, -3], [3, -1, 1, 4]])
+    delta, last = difference_maps(weights, paths)
+    for x, widths in product(product(range(1, 4), repeat=4), ((4, 4, 4, 4), (4, 8, 4, 8))):
+        raw = tuple(-value if i%2 else value for i, value in enumerate(x))
+        brackets = tuple((0, step) if value > 0 else (-step, 0)
+                         for value, step in zip(raw, widths, strict=True))
+        packed, states = feedback(raw, brackets, paths)
+        assert all(q in endpoints for q, endpoints in zip(packed, brackets, strict=True))
+        interior, terminal = prefix_states(raw, packed, paths)
+        diff = np.asarray(packed)-raw
+        assert np.array_equal(weights @ diff, delta @ interior + last @ terminal)
+        assert abs(terminal[0]) <= sum(set(widths))/2
+        assert states["fixed_error"] == 0
+        checked += 1
+    # Positive feedback can increase the individual quantization error
+    # yet cancel it under an equal-column receiver.
+    raw = (3, 3)
+    brackets = ((0, 8), (0, 8))
+    packed, _ = feedback(raw, brackets, (Path((0, 1), (1, 1)),))
+    assert packed == (0, 8) and abs(sum(packed)-sum(raw)) == 2
+    return checked + 1
+
+
+def prepare_heads(weights, spans, paired):
+    block = weights.shape[0] // 2
+    results = []
+    heads = range(2) if paired else range(1)
+    for head in heads:
+        if paired:
+            kept = slice(head*block, (head+1)*block)
+            tail = slice((1-head)*block, (2-head)*block)
+        else:
+            kept = slice(0, 0)
+            tail = slice(None)
+        w = weights[tail]
+        base = spectral(w)
+        options = {}
+        for mode, size in PROFILES:
+            paths = block_paths(w, spans, size, mode)
+            delta, boundary = difference_maps(w, paths)
+            cap_d, cap_b = spectral(delta), spectral(boundary)
+            key = f"{mode}/{size}"
+            options[key] = dict(paths=paths, delta=delta, boundary=boundary,
+                                caps=(cap_d, cap_b), blocks=len(paths),
+                                crossed=sum(lane != native
+                                            for native, lane in enumerate(
+                                                i for group in paths for i in group.lanes)))
+        results.append((kept, tail, w, base, options))
+    return results
+
+
+def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, want, kept, tail, program, paired):
+    unit = ldexp(1.0, -shift)/scale
+    error = np.asarray(tuple(y-x for x,y in zip(reference, decoded, strict=True)), dtype=float)*unit
+    residual_energy = energy(error)
+    image = w @ error
+    error_energy = energy(image)
+    source_cap = base_cap*residual_energy
+    assert error_energy <= source_cap*(1+1e-10)
+    if program is not None:
+        in_state, last = prefix_states(reference, decoded, program["paths"])
+        interior = np.asarray(in_state, dtype=float)*unit
+        terminal = np.asarray(last, dtype=float)*unit
+        assert np.allclose(image, program["delta"] @ interior+program["boundary"] @ terminal,
+                           rtol=2e-8, atol=1e-11)
+        a,b = program["caps"]
+        change_cap = (sqrt(a*energy(interior))+sqrt(b*energy(terminal)))**2
+        assert error_energy <= change_cap*(1+1e-10)
+    else:
+        change_cap = source_cap
+    mixed = (weights @ (np.asarray(decoded, dtype=float)*unit))+bias
+    mixed[kept] = want[kept]
+    assert np.allclose(mixed[tail]-want[tail], image, rtol=2e-8, atol=1e-11)
+    if paired:
+        fixed = energy(want[kept])+len(want)*EPSILON
+        tail_energy = energy(mixed[tail])
+        exact = compare(want, mixed)[1]/len(want)
+        scores = dict(rne_form=conditioned_chord(fixed, tail_energy, source_cap),
+                      difference=conditioned_chord(fixed, tail_energy, change_cap),
+                      oracle=conditioned_chord(fixed, tail_energy, error_energy))
+        decision = {str(cut): {key: bool(score <= 1/cut**2) for key,score in scores.items()}
+                    | {"actual": bool(exact <= 1/cut**2)} for cut in TOLERANCES}
+    else:
+        observed = sqrt(energy(mixed))
+        reference_norm = energy(want)
+        exact = error_energy/reference_norm
+        scores = dict(rne_form=source_cap, difference=change_cap, oracle=error_energy)
+        decision = {str(cut): {key: bool((cut+1)*sqrt(score) <= observed) for key,score in scores.items()}
+                    | {"actual": bool(exact <= 1/cut**2)} for cut in TOLERANCES}
+    assert all(v["actual"] or not any(v.values()) for v in decision.values())
+    return dict(actual_rms=sqrt(exact), residual_energy=residual_energy, actual_error=error_energy,
+                source_cap=source_cap, difference_cap=change_cap, decisions=decision)
+
+
+def test(case, paired):
+    spans = packets(case)
+    exponent = frexp(float(np.max(np.abs(case.weights))))[1]
+    weights = np.ldexp(case.weights, -exponent)
+    heads = prepare_heads(weights, spans, paired)
+    rows = []
+    for index, raw in enumerate(case.inputs):
+        scale = max(1.0, float(max(map(abs, raw))))
+        bias = case.bias/(scale*2.0**exponent)
+        wanted = weights @ (np.asarray(raw, dtype=float)/scale) + bias
+        for name in FORMATS:
+            true, codes, _, shift, _ = encode(raw, spans, [()] * len(spans), name)
+            reference, brackets, expected = packet_brackets(raw, spans, name)
+            assert true == reference and shift == expected
+            assert all(lo <= code <= hi for code,(lo,hi) in zip(codes, brackets, strict=True))
+            for head, (kept, tail, w, base, programs) in enumerate(heads):
+                options = {"rne": row_outcomes(reference, codes, shift, scale, w, base, weights,
+                                                bias, wanted, kept, tail, None, paired)}
+                for label, program in programs.items():
+                    candidate, state = feedback(reference, brackets, program["paths"])
+                    candidate_result = row_outcomes(reference, candidate, shift, scale, w, base, weights,
+                                                    bias, wanted, kept, tail, program, paired)
+                    candidate_result["overhead"] = state
+                    candidate_result["overhead"].update(
+                        blocks=program["blocks"], permuted_positions=program["crossed"],
+                        changed_codes=sum(a != b for a,b in zip(codes, candidate, strict=True)))
+                    if label == "nearest/32":
+                        neutral = row_outcomes(reference, codes, shift, scale, w, base, weights,
+                                               bias, wanted, kept, tail, program, paired)
+                        options["rne-difference"] = neutral
+                    options[label] = candidate_result
+                rows.append(dict(identity=case.identity, route=case.route, row=index, format=name,
+                                 head=head, paired=paired, options=options))
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.resolve().relative_to(Path.cwd()/"results")
+    checked = controls()
+    rows = [row for case in wan(outputs=256) for row in test(case, True)]
+    rows.extend(row for case in gemm() if case.receiver == "local" for row in test(case, False))
+    counts = Counter()
+    for row in rows:
+        for label, result in row["options"].items():
+            for cut, options in result["decisions"].items():
+                for bound, passed in options.items():
+                    key = f"{row['route']}/{row['format']}/{label}/{cut}/{bound}"
+                    counts[key] += passed
+    report = dict(controls=checked, records=rows, counts=counts)
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output/"report.json.gz").write_bytes(gzip.compress(
+        json.dumps(report, allow_nan=False).encode(),mtime=0))
+    print(checked, "exact feedback controls;", len(rows), "learned input/format/receiver rows.")
+
+
+if __name__ == "__main__":
+    main()
