@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from heapq import heappop, heappush
 from itertools import product
 
@@ -122,6 +123,16 @@ def preparation_cost(op, route, prepare_rate, cast_rate):
             + (ceil_ratio(cast, cast_rate) if cast_rate else 0))
 
 
+def receive_outputs(order, issues, inverse_duration, matrix_latency, downstream_ticks):
+    inverse_free = downstream_free = 0
+    outputs = {}
+    for packet, site in order:
+        inverse_free = max(inverse_free, issues[packet] + matrix_latency) + inverse_duration
+        downstream_free = max(downstream_free, inverse_free) + downstream_ticks
+        outputs[site] = downstream_free
+    return outputs
+
+
 def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate,
             issue_gap, matrix_latency, downstream_ticks, output_lanes=128):
     """Evaluate ordered preparation, array issues and earliest-ready inverse."""
@@ -145,18 +156,12 @@ def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate
     required = output_dependencies(sites, route, operands)
     # A matrix command merges a K partial into its coordinate. Ordered
     # issue with fixed return latency preserves those arrival orders.
-    arrivals = sorted((array_issues[indices[-1]] + matrix_latency, site)
-                      for site, indices in required.items())
-    inverse_free = downstream_free = inverse_work = 0
-    outputs = {}
-    for stamp, site in arrivals:
-        work = 8 * output_lanes if route == "winograd" else 0
-        inverse_work += work
-        inverse_free = max(inverse_free, stamp) + (ceil_ratio(work, inverse_rate) if inverse_rate else 0)
-        downstream_free = max(downstream_free, inverse_free) + downstream_ticks
-        outputs[site] = downstream_free
+    order = sorted((indices[-1], site) for site, indices in required.items())
+    inverse_per_site = 8 * output_lanes if route == "winograd" else 0
+    duration = ceil_ratio(inverse_per_site, inverse_rate) if inverse_rate else 0
+    outputs = receive_outputs(order, array_issues, duration, matrix_latency, downstream_ticks)
     return dict(last=max(outputs.values()), first=min(outputs.values()), trips=len(operands),
-                input_adds=input_work, inverse_adds=inverse_work, cast_lanes=cast_work,
+                input_adds=input_work, inverse_adds=inverse_per_site * len(order), cast_lanes=cast_work,
                 reads=len(reads), staged_peak=retained(operands, reads, prepare_ends),
                 prepare_starts=prepare_starts, prepare_ends=prepare_ends,
                 issues=array_issues, outputs=[[list(site), t] for site, t in sorted(outputs.items())])
@@ -190,12 +195,16 @@ def retime_reads(operands, ring, service):
         jobs.append((release, bank, expiry, first, word))
     jobs.sort(reverse=True)
     horizon = max(first_use.values())
-    calendars = [[tick for tick in range(horizon) if ring.can_read(bank, tick)]
-                 for bank in range(ring.banks)]
-    latest = place_reads(jobs, calendars, launch=0)
+    latest = place_reads(jobs, read_calendars(ring, horizon), launch=0)
     assert latest is not None
     validate_reads(latest, ring, first_use)
     return retained(operands, latest, service["prepare_ends"])
+
+
+@lru_cache(maxsize=32)
+def read_calendars(ring, horizon):
+    return [[tick for tick in range(horizon) if ring.can_read(bank, tick)]
+            for bank in range(ring.banks)]
 
 
 def validate_reads(reads, ring, deadlines):
@@ -236,4 +245,7 @@ def backward_deadline(sites, route, operands, forward, prepare_rate, inverse_rat
         starts[i], ends[i] = start, end
         assert issue >= forward["issues"][i]
         assert start >= forward["prepare_starts"][i]
-    return dict(prepare_starts=starts, prepare_ends=ends)
+    outputs = receive_outputs(order, latest_issues, inverse_duration, matrix_latency, downstream_ticks)
+    assert max(outputs.values()) <= deadline
+    return dict(prepare_starts=starts, prepare_ends=ends,
+                first=min(outputs.values()), last=max(outputs.values()))
