@@ -126,9 +126,9 @@ def inspect_case(case, counters):
                     scale = gram_scale * energy_scale * shift**2
                     full = upper["full-bank"]
                     best = min(full[0] / full[1], result["upper"] * scale)
-                    diagnostic = dict(witness=result["witness"] * scale, optimum=best,
-                                      relax_lower=result["lower_relaxation"] * scale,
-                                      raw_upper=result["upper"] * scale)
+                    diagnostic = dict(witness=float(result["witness"] * scale), optimum=float(best),
+                                      relax_lower=float(result["lower_relaxation"] * scale),
+                                      raw_upper=float(result["upper"] * scale))
                     # Check one explicit unit-consistent adverse source per cohort.
                     if index == 0:
                         scaled_matrix = np.asarray(matrix, dtype=np.float64) / np.sqrt(gram_scale)
@@ -157,9 +157,9 @@ def inspect_case(case, counters):
                                  else sum(key.startswith("power-") for key in certificates) if mode == "shape-bank"
                                  else 1)
                         costs = scan_cost(matrix.shape[1], matrix.shape[0], len(sizes), count, mode.startswith("compact"))
-                                if mode.startswith("signed-packet"):
-                                    costs = (costs[0] + matrix.shape[1] + 3 * len(sizes),
-                                             costs[1] + 2 * len(sizes)**2)
+                        if mode.startswith("signed-packet"):
+                            costs = (costs[0] + matrix.shape[1] + 3 * len(sizes),
+                                     costs[1] + 2 * len(sizes)**2)
                         for rate in RATES:
                             ticks = typical_cost(case.K128, case.K256, *costs, rate, accept)
                             counters[f"{prefix}/{mode}/{rate}/ticks"] += ticks
@@ -181,8 +181,8 @@ def main():
     records = [inspect_case(case, totals) for case in fixtures()]
     assert len(records) == 103
     report = dict(cases=records, counters=totals, controls=checked, numpy=np.__version__)
-    args.output.mkdir(parents=True, exist_ok=False)
     payload = json.dumps(report, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+    args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(payload, mtime=0))
     print(f"{checked} exact and numerical packet controls and {len(records)} learned geometries", flush=True)
 
