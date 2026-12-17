@@ -1,6 +1,7 @@
 """Reevaluate learned routes with fixed source arrival and selectable issue order."""
 
 import argparse
+from dataclasses import replace
 import gzip
 from itertools import product
 import json
@@ -64,6 +65,11 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
                          for cap in (65536, 2097152))
         scenarios.extend((None, f"shared-raw-{raw}-{cap}", banked_service(feeder, panels, work, cap, raw))
                          for raw in (262144, 524288) for cap in (65536, 2097152))
+        if not profiles:
+            baseline = banked_service(feeder, panels, work, 2097152, 524288)
+            scenarios.append((None, "shared-free-refill", replace(baseline, refill=(0, 0))))
+            if sum(baseline.rhs_sizes) <= baseline.rhs_capacity:
+                scenarios.append((None, "shared-warm-rhs", replace(baseline, rhs_initial=3)))
     for name, group in GROUPS:
         grouped_unary, grouped_edges = compile_partition(group, (0, 0), unary, pairs, 0)
         source = tuple(tuple(e for _, e in row) for row in grouped_unary)
@@ -89,12 +95,12 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
                     if baseline["fastest"] is not None:
                         assert candidate["fastest"][0][0] <= baseline["fastest"][0][0]
             rows.append(dict(group=name, arrival=arrival, profile=profile, decisions=decisions))
-            if profile.startswith(("banked", "shared-raw")):
+            if profile.startswith(("banked", "shared")):
                 rows[-1]["release"] = service.release
                 rows[-1]["return_sizes"] = service.result_sizes
                 rows[-1]["rhs_sizes"] = service.rhs_sizes
                 rows[-1]["rhs_capacity"] = service.rhs_capacity
-                if profile.startswith("shared-raw"):
+                if profile.startswith("shared"):
                     rows[-1]["raw_capacity"] = service.capacity
                 if banked[2] and name == "singletons":
                     rows[-1]["repriced"] = reprice(group, orders[-1][1], service, norm, source, edges)
@@ -103,8 +109,9 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
 
 def first_output_panel(positions, graph, values, n=128):
     """Project the numerical experiment to exactly one physical output panel."""
-    width = 32 * n
-    assert all(len(vector) >= width for vector in values)
+    assert all(len(vector) == len(values[0]) for vector in values)
+    assert len(values[0]) % 32 == 0
+    width = min(32 * n, len(values[0]))
     selected = [tuple(i for i in row if i < width) for row in positions]
     links = [(i, j, tuple(a for a in left if a < width), tuple(b for b in right if b < width))
              for i, j, left, right in graph]
@@ -133,7 +140,8 @@ def convolution():
             units = tuple(value // panels for value in work)
             cases = [compare(units, local, graph, output, name, profiles=(), banked=(feeder, 1, ledger_check))
                      for name in ("identity", "relu")]
-            physical.append(dict(operator=operator, work=units, cases=cases, feeder=readback))
+            physical.append(dict(operator=operator, active_outputs=len(output[0]) // 32,
+                                 work=units, cases=cases, feeder=readback))
     assert len(physical) == 45
     return rows, physical
 

@@ -22,6 +22,7 @@ class Service:
     inverse_adds: tuple = (0, 0)
     account_resources: bool = False
     footprints: tuple = ()
+    rhs_initial: int = 0
 
 
 @dataclass(frozen=True)
@@ -151,7 +152,7 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     ready = group_ready(group, service.release, service.observation)
     consume_by = source_deadlines(service.release, service.size, service.capacity, service.footprints)
     empty_resources = (0, 0, 0, 0) if service.account_resources else ()
-    levels = {0: {((), None, 0): [Point(0, (), 0, 0, (), empty_resources)]}}
+    levels = {0: {((), None, service.rhs_initial): [Point(0, (), 0, 0, (), empty_resources)]}}
     attempted, max_labels, peak_points, masks = 0, 0, 1, 0
     for _ in range(n):
         later = {}
