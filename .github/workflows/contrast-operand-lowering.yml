@@ -57,6 +57,7 @@ jobs:
                       /scripts/compact_variance_observer.py
                       /scripts/contrast_feeder_schedule.py
                       /scripts/contrast_operand_lowering.py
+                      /scripts/contrast_retained_weights.py
                       /scripts/conv_bank_deadlines.py
                       /scripts/conv_budgeted_issues.py
                       /scripts/conv_circular_feeder.py
