@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49971990437,
+  "job": 154032255010,
+  "source_tag": "snapshot/paired-prefix-bound-v12-20261217",
+  "source_commit": "ddba85cfe223c60d76a682db6ca87c98ca0b8651",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/paired-prefix-bound.yml",
+      "bytes": 3619,
+      "sha256": "fe7fc2959b1b2a494c993414ba1116b0d5da807234157a7563ad37cae03c7779"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip",
+      "bytes": 68848,
+      "sha256": "be135263aebb439fdea75417d9b049252fa03f6379f6d8fbefec9e6d3ecaa093"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json",
+      "bytes": 6587,
+      "sha256": "6336f104b4dd97b44afd7c042d85b0239801a9b978e481cdddbc3e1e1c2a8a8c"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/learned_gemm_causal_scales.py",
+      "bytes": 30976,
+      "sha256": "d29b2f954685e917cd15beb854222456913e8a9c8b0f27edd055d2e7ca5d2fec"
+    },
+    {
+      "path": "scripts/learned_paired_prefix.py",
+      "bytes": 13530,
+      "sha256": "a2f38b17237d36a44a1d408a36b875151f0d6a52889daeb36d60e5e0021f7cfc"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24130,
+      "sha256": "b33455c69ced7037c3bc002f61c70d9763301532caadcb3bf310eea7249199ff"
+    },
+    {
+      "path": "scripts/ltx_inverse_capacity_replay.py",
+      "bytes": 11545,
+      "sha256": "df081d32b60f876f2107457fec12e1efe9221dcdea03d0e66348510d82841b9a"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4360,
+      "sha256": "d0e5d88beed9dfd9a3be4cc0c6a157d57aa97ece055d324fe8bd6a12e4a4e9a8"
+    },
+    {
+      "path": "scripts/ltx_resident_context_replay.py",
+      "bytes": 17040,
+      "sha256": "a079b4025e72e9bb1a75b447f19b16a8fc2d70d5b2276705f0c647bc634f0f08"
+    },
+    {
+      "path": "scripts/ltx_sparse_result_frontier.py",
+      "bytes": 22008,
+      "sha256": "75022d762966fcfe88bca69452935baca104f0473befed081c33f33b094aacdb"
+    },
+    {
+      "path": "scripts/ltx_static_padding_bank.py",
+      "bytes": 7474,
+      "sha256": "ff03c6200160b6f463d3aa6c7ec108865fe5d79977fe3d9ad5282ba699817833"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/paired_prefix_service.py",
+      "bytes": 8661,
+      "sha256": "ca681cb12db5c1b5cdee7389079b047284dd9003ae62668a9350eb73b7681798"
+    },
+    {
+      "path": "scripts/receiver_spectral_information.py",
+      "bytes": 3472,
+      "sha256": "d6958c8c956dbc480552a5f181b8c7efc493bcb119f09c689353a6a916a5d4cb"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/partial_context_schedule.py",
+      "bytes": 8615,
+      "sha256": "16089ca86c07c335affa5cc7dc6a8c2131cda827e7fe7b96f370663f1a1b23e9"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 248838,
+      "sha256": "3dda7984a31e1c6d24d3e3bff3f908840584a9ef9948dff4b21debde84305a56"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5166,
+      "sha256": "cfe4da4c24f405aec4ea4947525c1da71965c2f78aecd8cd39c1dbe8889d8aa3",
+      "payload_bytes": 39296,
+      "payload_sha256": "2ed6638d758b0e3f4ad65cc7a4d00acefb1ebfa837198cc2baec801856301935"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5749,
+      "sha256": "efe37ce0b52e79086dae640d096b02e26ccd4d05a37990fd1f11dd9f41388663",
+      "payload_bytes": 45102,
+      "payload_sha256": "e1fcde7113024291dd80ab7e4ecd168c1afe338be9f1891bc51c462671fb2cc0"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 110998,
+      "sha256": "a377e502bdc3fd199f4bc2ef9c6d731687d1b2ae12130eb3830652293f584520",
+      "payload_bytes": 182534,
+      "payload_sha256": "325a078af59e8cd5586b7ab3089443a70e74c619531ee05475a91d12866a7a56"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 5650,
+      "sha256": "a24abf0668ed8604b21cbe46bee30df254d203df880802c4b62fceb79a2c34d0",
+      "payload_bytes": 44091,
+      "payload_sha256": "bf711337b1c026879bab6a4f9f6b6327a987d17dfea65e3d15567927583dfda8"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 148431,
+      "sha256": "49f6a1b42c3da3024276204deae48d527b94bbf5e3ac6df856331b3d0224b653",
+      "payload_bytes": 232997,
+      "payload_sha256": "3beb8b4752fbfbd19ca53f2747c7d22c089c95681c535da485e817899d1e428e"
+    },
+    {
+      "archive": "hosted-v6.log.gz",
+      "bytes": 184841,
+      "sha256": "4034f02879ed998182e1901cd83f76fb1440463338daf28219573e6f8c276f00",
+      "payload_bytes": 286530,
+      "payload_sha256": "1396719a1151dc1d078b9e6f720cbb7dec5186606415ae0734ac7a8f60fb5b21"
+    },
+    {
+      "archive": "hosted-v7.log.gz",
+      "bytes": 195640,
+      "sha256": "0bc68bcc47bcdf69aea5eaa687569261c49db56b8dbc711c61cdf4333e95725f",
+      "payload_bytes": 296760,
+      "payload_sha256": "8ec9ea6e62eaa87ed32ad007544acf9f9949e975a8a33d8406dea517fa972798"
+    },
+    {
+      "archive": "hosted-v8.log.gz",
+      "bytes": 220257,
+      "sha256": "c628bc800d39c8344692de7e94634c1e1a103c4bc4eab0a149c385bd64395eb7",
+      "payload_bytes": 334275,
+      "payload_sha256": "2278e898400711453ddcdaa3b575b25710307bbeb696e2a78b3da9e69c01ef78"
+    },
+    {
+      "archive": "hosted-v9.log.gz",
+      "bytes": 249754,
+      "sha256": "8abdaf1b3c051419215ef33fe96e9c8330dc3a647ee7fa6fd2a2f01331c77f2a",
+      "payload_bytes": 374123,
+      "payload_sha256": "c5d379f39fefc911b56f3e7845a96f9f33e2d7c93b13f86daee66253b5afbdd4"
+    },
+    {
+      "archive": "hosted-v10.log.gz",
+      "bytes": 248486,
+      "sha256": "134087590ecd5d44a710df287f5434f49889a8ab0b851b530c75ff5d6356a7a1",
+      "payload_bytes": 368159,
+      "payload_sha256": "db94fc806f166a1f2a11121a6bb02fd8fef4b55951f7495e6e29e4bea1f22caa"
+    },
+    {
+      "archive": "hosted-v11.log.gz",
+      "bytes": 6072,
+      "sha256": "0e92d38e6333a1ef4b7696bf77e23ec5961f837429b3bf9b5908bb2a286fcb7b",
+      "payload_bytes": 48712,
+      "payload_sha256": "9d450941be8e855ab49e45b8fbca60050b38ecf3e530f2ae4f9b040d0d66092b"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 259211,
+      "sha256": "26638208a8795276654b88d87fd64fa0939b88588d45fbf72b1c47d55faf437b",
+      "payload_bytes": 386854,
+      "payload_sha256": "58acb1ace3ee20c1848ea6844c70b1962da05d224060aa44ef495c706dac6f66"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49970455120,
+      "job": 154027145722,
+      "source_tag": "snapshot/paired-prefix-bound-v1-20261217",
+      "source_commit": "7c25252cb271f40295a52558df050453cc26c5d8",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49970619606,
+      "job": 154027697785,
+      "source_tag": "snapshot/paired-prefix-bound-v2-20261217",
+      "source_commit": "e51b7c72e0a5a6d667dc807183e0d8b3e990d6ab",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 49970702267,
+      "job": 154027974977,
+      "source_tag": "snapshot/paired-prefix-bound-v3-20261217",
+      "source_commit": "35fe6c52142ae5442cd8a1bc3980e1a45c9e5f16",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49970840803,
+      "job": 154028429412,
+      "source_tag": "snapshot/paired-prefix-bound-v4-20261217",
+      "source_commit": "04d651ede6b91947668b1e8805e9d9295ad75269",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 49970911327,
+      "job": 154028660232,
+      "source_tag": "snapshot/paired-prefix-bound-v5-20261217",
+      "source_commit": "483a87bb1ef906008f245f6fbc390502c2c730d7",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971096592,
+      "job": 154029271942,
+      "source_tag": "snapshot/paired-prefix-bound-v6-20261217",
+      "source_commit": "abaa737c4f5e3f250a6d59f4eabad86980e6ee9a",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971184225,
+      "job": 154029561730,
+      "source_tag": "snapshot/paired-prefix-bound-v7-20261217",
+      "source_commit": "aa653557745e6d47ae72dbe5e22eab0a93653008",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971384195,
+      "job": 154030226219,
+      "source_tag": "snapshot/paired-prefix-bound-v8-20261217",
+      "source_commit": "f446d12d9faeab6b993857e8d0fc8747a4ec2da7",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971654539,
+      "job": 154031117000,
+      "source_tag": "snapshot/paired-prefix-bound-v9-20261217",
+      "source_commit": "563d5ae2fa0b8f5136874182f418b685e07125e8",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971852949,
+      "job": 154031789517,
+      "source_tag": "snapshot/paired-prefix-bound-v10-20261217",
+      "source_commit": "712eda2a57edf78591b649d4d0a473f128c235f2",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49971967902,
+      "job": 154032181901,
+      "source_tag": "snapshot/paired-prefix-bound-v11-20261217",
+      "source_commit": "cda423cdef55485e49e4389505c93528b0805073",
+      "attempt": 1,
+      "status": "completed/failure"
+    }
+  ]
+}
