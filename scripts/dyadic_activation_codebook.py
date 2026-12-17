@@ -31,6 +31,33 @@ class DyadicCodebook:
             result.append((-1 if raw < 0 else 1) * numbers[code])
         return tuple(result)
 
+    def signed_cells(self, raw, decoded, spans, signs, common):
+        """Bounds on signed residuals on the given lattice, with exact tie rules."""
+        lower, upper = [], []
+        for start, stop in spans:
+            extent = (min(raw[start:stop]), max(raw[start:stop]))
+            source_peak = max(abs(value) for value in extent) >> common
+            shift = self.cover(source_peak) + common
+            assert shift >= 0
+            positive = tuple(code << shift for code in self.codes)
+            levels = tuple(-value for value in reversed(positive[1:])) + positive
+            parity = {value: index % 2 for index, value in enumerate(positive)}
+            for code, sign in zip(decoded[start:stop], signs[start:stop], strict=True):
+                index = bisect_left(levels, code)
+                assert levels[index] == code
+                odd = parity[abs(code)]
+                lo, hi = extent
+                if index > 0:
+                    midpoint = levels[index - 1] + code
+                    lo = max(lo, -(-midpoint // 2) + int(odd and midpoint % 2 == 0))
+                if index < len(levels) - 1:
+                    midpoint = code + levels[index + 1]
+                    hi = min(hi, midpoint // 2 - int(odd and midpoint % 2 == 0))
+                endpoints = (int(sign) * (code - lo), int(sign) * (code - hi))
+                lower.append(min(endpoints))
+                upper.append(max(endpoints))
+        return lower, upper
+
     def packet_row(self, raw, spans):
         """Decoded values and common binary exponent of the integer lattice.
 
