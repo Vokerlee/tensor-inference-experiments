@@ -28,6 +28,7 @@ SYSTEMS = {
     "ahead-tap-paid": (PhaseProfile(8, 512, None, 16), 32),
     "early-sidecar": (PhaseProfile(4, 512, 256, 16), 32),
     "shared-return": (PhaseProfile(4, 512, None, 256, True), 32),
+    "sparse-sidecar": (PhaseProfile(4, 512, 256, 16), 32),
 }
 
 
@@ -84,7 +85,15 @@ def encode_outcome(outcome, events=()):
     return dict(complete=outcome.complete, returned=outcome.state.returned, stops=outcome.state.stops,
                 disposition=horizon, rejects=outcome.rejected, guard_lanes=outcome.guard_lanes,
                 guard_ticks=outcome.guard_ticks, guard_misses=outcome.missed_after_check,
-                phase_misses=outcome.late_rejections, spend=spent)
+                phase_misses=outcome.late_rejections, phase_miss_ticks=outcome.late_ticks, spend=spent)
+
+
+def phase_jobs(widths, observed):
+    jobs = []
+    for span, units in zip(widths, observed, strict=True):
+        lanes = sum(u is not None for u in units)
+        jobs.append(PhaseJob(((span + 63) // 64) * lanes, (lanes + 7) // 8))
+    return jobs
 
 
 def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
@@ -95,10 +104,6 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
     groups = build_groups(atoms, releases, expirations, set(), length, inner, adds)
     all_ready = tuple(tuple(-1 if u is not None else None for u in row)
                       for row in suffix_phase_readiness(unit_rows, (0,) * len(atoms)))
-    jobs = []
-    for span, units in zip(widths, unit_rows, strict=True):
-        lanes = sum(u is not None for u in units)
-        jobs.append(PhaseJob(((span + 63) // 64) * lanes, (lanes + 7) // 8))
     def run(hold, observed, ready, blocks, rate):
         outcome = timed_return(groups, releases, expirations, len(atoms[0]), outer, link, hold, deadline,
                                ordinary, observed, ready, blocks, rate)
@@ -108,8 +113,11 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
         return outcome
     phases_by_service = {}
     for name, (budget, rate) in SYSTEMS.items():
-        events, blocks = schedule_phase(jobs, releases, budget)
-        ready = suffix_phase_readiness(unit_rows, tuple(e.message for e in events))
+        observed = unit_rows
+        if name == "sparse-sidecar":
+            observed = tuple(tuple(u if i < 8 else None for i, u in enumerate(row)) for row in unit_rows)
+        events, blocks = schedule_phase(phase_jobs(widths, observed), releases, budget)
+        ready = suffix_phase_readiness(observed, tuple(e.message for e in events))
         phases_by_service[name] = (ready, blocks, rate, events)
     records = {}
     for hold in (0, 1):
@@ -120,6 +128,7 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
             observed = [outcome.state.returned, list(outcome.state.stops)] if outcome.complete else None
             assert (observed, len(outcome.state.stops), outcome.rejected) == (old_outcome, issued, rejects)
             outcomes[label] = encode_outcome(outcome)
+        outcomes["range-paid"] = encode_outcome(run(hold, ordinary, all_ready, (), 32))
         for name, (ready, blocks, rate, events) in phases_by_service.items():
             outcome = run(hold, phases, ready, blocks, rate)
             outcomes[name] = encode_outcome(outcome, events)
