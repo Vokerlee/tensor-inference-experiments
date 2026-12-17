@@ -9,6 +9,7 @@ from contrast_operand_lowering import flatten, quantize, source_terms, weight_te
 from learned_temporal_contrast_lowering import common_shift
 from learned_wan_receiver_admission import PROTOCOL, files, wan_sources, wan_weights
 from route_coupling_certificate import compile_with_gram, dot, row_gram
+from route_coupling_payment import ledger
 
 
 MODES = ("input-difference", "winograd")
@@ -84,4 +85,5 @@ def study(interactions):
         layers.append(dict(layer=layer, dimension=len(lifted[0]), output_lanes=len(lifted),
                            upper={name: bank.upper for name, bank in banks.items()}, records=details))
     assert len(layers) == 3 and sum(len(layer["records"]) for layer in layers) == 24
-    return dict(protocol=sha256(spec_bytes).hexdigest(), modes=MODES, layers=layers)
+    return dict(protocol=sha256(spec_bytes).hexdigest(), modes=MODES, layers=layers,
+                payments=ledger(2, 1, 2 * 27 * 256, 2 * 128 * 27 * 256, COUNTS))
