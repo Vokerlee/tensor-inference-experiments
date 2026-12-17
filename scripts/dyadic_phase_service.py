@@ -91,3 +91,57 @@ def start_after_reservations(start, duration, reserved):
             break
         start = high
     return start
+
+
+def nearest_phase(low, high, exponent, parity):
+    """Candidate closest to zero in a binary phase class, independent of the true bit."""
+    step = 1 << (exponent + 1)
+    residue = parity << exponent
+    positive_start = max(low, 0)
+    positive = positive_start + (residue - positive_start) % step
+    negative_stop = min(high, -1)
+    negative = negative_stop - (negative_stop - residue) % step
+    candidates = [x for x in (positive, negative) if low <= x <= high]
+    return min(candidates, key=abs, default=None)
+
+
+def useful_phase_requests(bounds, tails, precision):
+    """Skip phase data with a witness for both values under every covered prefix."""
+    lanes = len(bounds[0])
+    positive = [0] * lanes
+    negative = [0] * lanes
+    prefix_unit = [None] * lanes
+    needed = [tuple(False for _ in range(lanes))]
+    for stop, atom in enumerate(bounds, 1):
+        row = []
+        for lane, ((low, high, unit, _), future) in enumerate(zip(atom, tails[stop], strict=True)):
+            positive[lane] += max(0, high)
+            negative[lane] += max(0, -low)
+            previous = prefix_unit[lane]
+            if unit is not None:
+                prefix_unit[lane] = unit if previous is None else min(unit, previous)
+            tail_low, tail_high, bits, _ = future
+            exponent = bits - 1
+            if exponent < 0:
+                row.append(False)
+                continue
+            witnesses = [nearest_phase(tail_low, tail_high, exponent, bit) for bit in (0, 1)]
+            if None in witnesses:
+                row.append(False)
+                continue
+            width = prefix_unit[lane]
+            grid = exponent if width is None else min(width, exponent)
+            cap = 1 << (precision + grid)
+            row.append(any(max(positive[lane] + max(0, z), negative[lane] + max(0, -z)) > cap
+                           for z in witnesses))
+        needed.append(tuple(row))
+    retained = [[None] * lanes for _ in bounds]
+    for stop, row in enumerate(needed):
+        for lane, required in enumerate(row):
+            if required:
+                exponent = tails[stop][lane][2] - 1
+                for index in range(stop, len(bounds)):
+                    unit = bounds[index][lane][2]
+                    if unit == exponent:
+                        retained[index][lane] = unit
+    return tuple(tuple(row) for row in retained), tuple(needed)
