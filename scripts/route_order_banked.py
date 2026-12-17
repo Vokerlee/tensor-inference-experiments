@@ -63,16 +63,25 @@ def neutral_releases(channels, shared, write_gap):
         assert live >= 0
         peak = max(peak, live)
     assert live == 0
-    return dict(release=release, raw_copy_peak=peak, raw_reads=len(reads), shared=shared, write_gap=write_gap)
+    uses = Counter()
+    for i, record in enumerate(direct):
+        for word in record:
+            uses[word] |= 1 << i
+    combined = Counter((slot + 1, uses[word]) for word, slot in reads.items())
+    footprints = tuple(sorted((tick, mask, count * WORD_BYTES) for (tick, mask), count in combined.items()))
+    return dict(release=release, raw_copy_peak=peak, raw_reads=len(reads), shared=shared,
+                write_gap=write_gap, footprints=footprints)
 
 
-def banked_service(feeder, panels, work, result_capacity):
+def banked_service(feeder, panels, work, result_capacity, raw_capacity=None):
     assert work[0] % 4 == 0 and all(count % panels == 0 for count in work)
     blocks = work[0] // 4, work[1]
     bank_bytes = tuple(count * RHS_BYTES for count in blocks)
     reserve = max(work) // panels * LHS_BYTES
     assert OPERAND_BYTES - reserve >= RHS_BYTES
-    return Service(feeder["release"], (1,) * 8, 4, work, (16 * panels, 22 * panels), result_capacity,
+    capacity = 4 if raw_capacity is None else raw_capacity
+    footprints = () if raw_capacity is None else feeder["footprints"]
+    return Service(feeder["release"], (1,) * 8, capacity, work, (16 * panels, 22 * panels), result_capacity,
                    1, tuple(-(-size // 4096) for size in bank_bytes), 2,
                    result_sizes=(2048 * panels, 10240 * panels), rhs_sizes=bank_bytes,
-                   rhs_capacity=OPERAND_BYTES - reserve, inverse_adds=(0, 24 * panels))
+                   rhs_capacity=OPERAND_BYTES - reserve, inverse_adds=(0, 24 * panels), footprints=footprints)
