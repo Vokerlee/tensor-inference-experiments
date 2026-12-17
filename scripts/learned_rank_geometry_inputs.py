@@ -33,6 +33,7 @@ class Geometry:
     scale_groups: tuple[int, ...] = ()
     exact_weights: np.ndarray | None = None
     exact_bias: tuple[int, ...] = ()
+    raw_frames: tuple = ()
 
     def encode(self, bits):
         edges = [0]
@@ -71,7 +72,7 @@ def gemm():
                        exact_bias=tuple(bias))
 
 
-def wan(outputs=None):
+def wan(outputs=None, *, raw_frames=False):
     specification = WAN_PROTOCOL.read_bytes()
     spec = json.loads(specification)
     output_count = spec["outputs"] if outputs is None else outputs
@@ -108,7 +109,8 @@ def wan(outputs=None):
             nominal[mode] = np.asarray(inputs, dtype=np.float64) @ weights.T
             identity = (layer, *(order for order, _ in cases_here))
             yield Geometry("wan", identity, name, "temporal-contrast", weights, inputs,
-                           np.zeros(output_count), *counts)
+                           np.zeros(output_count), *counts,
+                           raw_frames=tuple(raw for _,raw in cases_here) if raw_frames else ())
         assert np.allclose(nominal[modes[0]], nominal[modes[1]],
                            atol=max(np.max(np.abs(nominal[modes[0]])), 1.0) * 1e-12, rtol=0.0)
 
