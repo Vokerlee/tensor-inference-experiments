@@ -32,7 +32,7 @@ def candidate(columns, packet, first, last, groups, offset, bit):
     indices = np.arange(last-first)
     mask = np.where((indices >> bit) & 1, -1, 1)
     multiplier = lcm(*(len(g) for g in groups))
-    centered = (mask * multiplier).astype(object)
+    centered = mask.astype(object) * multiplier
     corrections = []
     for j, group in enumerate(groups):
         local = np.asarray(group)-first
