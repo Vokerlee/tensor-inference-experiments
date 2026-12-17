@@ -35,6 +35,7 @@ class PreparedStore:
 class TrialPacking:
     prefix: int
     flag_ticks: int
+    pack_first: bool = True
 
 
 class Program:
@@ -156,10 +157,14 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
         if not wino and cut - 1 in targets:
             gate = program.lease(1, capacity, ready)
         trial = trial_packing is not None and cut < trial_packing.prefix
-        for _ in range(1 if trial else cast_counts[cut]):
+        tentative = trial and trial_packing.pack_first
+        flag_before = None
+        if trial and not tentative:
+            flag_before = program.add("pack_flag", trial_packing.flag_ticks, (ready,), server="pack_flag")
+        for _ in range(1 if tentative else cast_counts[cut]):
             earlier = () if program.cast is None else ((program.cast, interval),)
             credit = previous(program.staged, cast_slots)
-            encoded = ready
+            encoded = ready if flag_before is None else flag_before
             if prepared_store is not None:
                 encoded = program.add("prepared_read_narrow", prepared_store.narrow_read_ticks,
                                       (ready, credit), server="prepared_read")
@@ -167,7 +172,7 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             program.cast = launch
             previous_issue = program.last.get("matrix")
             dependencies = (previous_issue, previous(program.staged, 1))
-            if trial:
+            if tentative:
                 # The attempt is scheduled regardless of its eventual width.
                 # A packed code cannot be issued, even on a false predicted
                 # narrow path, before its exact overflow flag is ready.
@@ -183,7 +188,7 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             if prepared_store is not None and not cast_counts[cut]:
                 operand = program.add("prepared_read_wide", prepared_store.wide_read_ticks,
                                       (gate, credit), server="prepared_read")
-            staged = program.add("input_ready", 0, (gate, previous(program.staged, 1), credit, operand))
+            staged = program.add("input_ready", 0, (gate, previous(program.staged, 1), credit, operand, flag_before))
             feed = program.token("F", staged)
             terminal = serial == count - 1 and cut in targets
             credit = previous(program.matrix_returns, spec["pending_slots"]) if terminal else None
