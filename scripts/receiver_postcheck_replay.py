@@ -36,8 +36,8 @@ def view(domain, values, boxes, receiver):
     bands = tuple(relu_box(box) for box in boxes)
     if receiver == "relu":
         return candidate, truth, bands
-    assert receiver == "relu-difference" and domain in ("gemm", "sana")
-    step = 128 if domain == "gemm" else 1
+    assert receiver == "relu-difference" and domain in ("gemm", "gemm-fixed", "sana")
+    step = 128 if domain.startswith("gemm") else 1
     assert len(candidate) % (2 * step) == 0
     pairs = [(base + i, base + i + step) for base in range(0, len(candidate), 2 * step) for i in range(step)]
     return (tuple(candidate[b] - candidate[a] for a, b in pairs),
