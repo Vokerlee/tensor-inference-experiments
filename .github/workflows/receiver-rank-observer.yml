@@ -21,6 +21,7 @@ on:
             - ci/measured-residual-correction-*
             - ci/protected-cell-geometry-*
             - ci/protected-native-cell-*
+            - ci/protected-metadata-allocation-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -100,6 +101,10 @@ jobs:
                       /scripts/protected_cell_raw_frames.py
                       /scripts/protected_native_cell.py
                       /scripts/audit_protected_native_cell.py
+                      /scripts/protected_metadata_allocation.py
+                      /scripts/audit_protected_metadata_allocation.py
+                      /reports/statistics/2026-12-17-protected-native-cell/index.json
+                      /reports/statistics/2026-12-17-protected-native-cell/evidence.zip
                       /reports/statistics/2026-12-17-protected-cell-geometry/index.json
                       /reports/statistics/2026-12-17-protected-cell-geometry/evidence.zip
                       /scripts/audit_protected_cell_geometry.py
@@ -257,6 +262,7 @@ jobs:
                       ci/measured-residual-correction-*) audit=scripts/audit_measured_residual_correction.py ;;
                       ci/protected-cell-geometry-*) audit=scripts/audit_protected_cell_geometry.py ;;
                       ci/protected-native-cell-*) audit=scripts/audit_protected_native_cell.py ;;
+                      ci/protected-metadata-allocation-*) audit=scripts/audit_protected_metadata_allocation.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
