@@ -14,6 +14,7 @@ from route_order_banked import banked_service, checked_dimensions, neutral_relea
 from route_order_catalog import apply_costs, compile_catalog
 from route_order_frontier import Service
 from route_order_oracle import check_trace, controls
+from route_order_repricing import study as reprice
 from route_partition_budget import compile_partition
 
 
@@ -58,7 +59,7 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
     scenarios = [(arrival, profile, alternatives(arrival, work, profile))
                  for arrival, profile in product(range(2), profiles)]
     if banked is not None:
-        feeder, panels = banked
+        feeder, panels, _ = banked
         scenarios.extend((None, f"banked-{cap}", banked_service(feeder, panels, work, cap))
                          for cap in (65536, 2097152))
     for name, group in GROUPS:
@@ -91,6 +92,8 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
                 rows[-1]["return_sizes"] = service.result_sizes
                 rows[-1]["rhs_sizes"] = service.rhs_sizes
                 rows[-1]["rhs_capacity"] = service.rhs_capacity
+                if banked[2] and name == "singletons":
+                    rows[-1]["repriced"] = reprice(group, orders[-1][1], service, norm, source, edges)
     return dict(activation=activation, reference_sse=norm, programs=rows)
 
 
@@ -102,7 +105,9 @@ def convolution():
         feeder = neutral_releases(channels, False, 1)
         assert feeder is not None
         shared = neutral_releases(channels, True, 2)
-        cases = [compare(work, tiles, edges, values, name, banked=(feeder, panels)) for name in ("identity", "relu")]
+        ledger_check = region == 0 and operator in (0, 1, 11, 12, 22, 44)
+        cases = [compare(work, tiles, edges, values, name, banked=(feeder, panels, ledger_check))
+                 for name in ("identity", "relu")]
         rows.append(dict(operator=operator, region=region, work=work, cases=cases, feeder=feeder,
                          shared_feeder=shared))
     return rows

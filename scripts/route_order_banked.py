@@ -75,4 +75,4 @@ def banked_service(feeder, panels, work, result_capacity):
     return Service(feeder["release"], (1,) * 8, 4, work, (16 * panels, 22 * panels), result_capacity,
                    1, tuple(-(-size // 4096) for size in bank_bytes), 2,
                    result_sizes=(2048 * panels, 10240 * panels), rhs_sizes=bank_bytes,
-                   rhs_capacity=OPERAND_BYTES - reserve)
+                   rhs_capacity=OPERAND_BYTES - reserve, inverse_adds=(0, 24 * panels))
