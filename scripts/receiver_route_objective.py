@@ -3,6 +3,7 @@
 from itertools import product
 
 from binary_receiver_cut import cost, interaction, minimize
+from receiver_switch_phase import phase
 
 
 def square(values):
@@ -113,4 +114,5 @@ def solve(receiver, work, switch):
         prices.append(dict(multiplier=mult, cuts=cuts, labels=chosen, independent=independent,
                            score_gap=normalized((c0 - c1) * norm + dual * (e0 - e1), norm)))
     return dict(frontier=len(feasible), supported=len(scalarized), constraints=cheapest_allowed, prices=prices,
-                points=[dict(work=c, error=normalized(e, norm), labels=lab) for c, e, lab in feasible])
+                points=[dict(work=c, error=normalized(e, norm), labels=lab) for c, e, lab in feasible],
+                phases=phase(len(unary), pairs, norm, switch))
