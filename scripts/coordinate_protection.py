@@ -1,7 +1,7 @@
 """Choose protected output coordinates using numerical receiver contracts."""
 
 from fractions import Fraction
-from math import fsum
+from math import fsum, sqrt
 
 
 def deflation_order(covariance, count):
@@ -113,3 +113,17 @@ def signed_reach(gramian, divisor, side, error, bins):
         else:
             high = middle
     return low
+
+
+def conditioned_chord(anchor, candidate_tail, error):
+    """Sharp augmented chord given the repaired candidate and a tail error ball."""
+    if error == 0:
+        return 0.0
+    full = anchor + candidate_tail
+    if error <= candidate_tail:
+        return 2 * error / (full + sqrt(full * (full - error)))
+    dot = full - sqrt(candidate_tail * error)
+    length = sqrt(full * (anchor + (sqrt(candidate_tail) - sqrt(error))**2))
+    if dot >= 0:
+        return 2 * anchor * error / (length * (length + dot))
+    return 2 * (1 - dot / length)
