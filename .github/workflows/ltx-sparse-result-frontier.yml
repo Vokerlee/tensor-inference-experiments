@@ -1,0 +1,141 @@
+name: LTX sparse result frontier verification
+run-name: LTX sparse result frontier at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-sparse-result-frontier-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-sparse-result-frontier:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-sparse-result-frontier.yml
+                      /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator002-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator002-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator004-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator004-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator006-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator006-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator008-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator008-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator010-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator010-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator011-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator011-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator013-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator013-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator015-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator015-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator017-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator017-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator019-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator019-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator021-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator021-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator022-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator022-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator024-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator024-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator026-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator026-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator028-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator028-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator030-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator030-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator032-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator032-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator033-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator033-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator035-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator035-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator037-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator037-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator039-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator039-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator041-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator041-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator043-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator043-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator044-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator044-spatial-f2-operands.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Check sparse contraction supports and one-load result capacity
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/ltx_sparse_result_frontier.py --output results/ltx-sparse-result-frontier
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/ltx-sparse-result-frontier ]]; then
+                      python scripts/research_log_capsule.py results/ltx-sparse-result-frontier
+                  fi
