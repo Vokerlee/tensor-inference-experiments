@@ -89,7 +89,7 @@ def wan(outputs=None):
         assert native["kernel"] == [3, 3, 3] and native["groups"] == 1
         coefficients_file = spec["weights"] + "/" + static["file"]
         assert sha256(frozen[coefficients_file]).hexdigest() == static["sha256"]
-        coefficient_files[layer] = coefficient_file
+        coefficient_files[layer] = coefficients_file
         source_file = spec["capture"] + "/" + native["arrays"]
         assert sha256(frozen[source_file]).hexdigest() == native["arrays_sha256"]
         position = spec["positions"][index % len(spec["positions"])]
