@@ -2,7 +2,7 @@
 
 import argparse
 from array import array
-from collections import Counter
+from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
 import json
@@ -13,9 +13,10 @@ from causal_inverse_precision import (
     BF16, FP32, HALF, HYBRID, POT8, WidthController, actual_format, actual_radius, controls,
     encode, float32, observations,
 )
-from inverse_state_schedule import identity
+from inverse_state_schedule import evaluate, expression, identity
 from inverse_rounding_certificate import RoundingEnvelope, relative, rms_site
 from ltx_banked_lowering_schedule import load
+from ltx_certified_inverse_service import compute as price_completion
 from ltx_common_mode_gate import NATIVE, forward_offsets, read_files
 from ltx_inverse_precision_state import norm_view, read_operator, squared, squared_error
 from ltx_lowering_receiver_comparison import ARCHIVE, contrast
@@ -26,7 +27,7 @@ from ltx_sparse_result_frontier import archive_row
 MODES = ("fixed", "bf16", "float", "integer", "fixed_half", "hybrid", "hybrid_int")
 
 
-def execute(planes, controller, fixed=None, fixed_mode=BF16):
+def execute(planes, controller, fixed=None, fixed_mode=BF16, phases=None):
     state = ()
     live = {}
     counts = Counter()
@@ -39,6 +40,8 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
     for stage, (node, before, after) in enumerate(controller.events):
         if node < controller.leaves:
             values = planes[node]
+            if phases is not None:
+                phase = phases[node]
             peak_bytes = max(peak_bytes, 512 + controller.occupied(before, state))
         else:
             left, right = controller.nodes[node - controller.leaves]
@@ -61,6 +64,8 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
             if peak > 2.0**120:
                 raise ValueError("compact conversion requires finite headroom")
             counts["range_reductions"] += 1
+            if phases is not None:
+                phase["ranges"] += 1
         if fixed:
             target = fixed_mode if node in compressed else FP32
             chosen = next(option for option in options if option[0] == target)
@@ -75,15 +80,21 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
             if queried:
                 forecast += (scale - forecast) * 0.25
             counts["adaptive_nodes"] += len(options) > 1
+            if phases is not None:
+                phase["decisions"] += len(options) > 1
         mode, state, _ = chosen
         live[node] = encode(values, mode, peak)
         measured = peak if queried else None
         if measured is None and node < controller.leaves:
             measured = max(map(abs, values))
             counts["certificate_only_ranges"] += 1
+            if phases is not None:
+                phase["extra_ranges"] += 1
         envelope.visit(node, mode, measured, values, live[node])
         if mode != FP32:
             counts["certificate_residual_lanes"] += len(values)
+            if phases is not None:
+                phase["conversions"] += 1
         actual = actual_format(peak, mode)
         counts[actual] += 1
         peak_bytes = max(peak_bytes, controller.occupied(after, state))
@@ -117,12 +128,15 @@ def replay(row, schedules, encoded_index, native_index):
     regions, channels = row["samples"], row["outputs"]
     width = 32 * channels
     plane_step = regions * 8 * channels
+    wide_expression = expression("vertical")
     result = []
     for region in range(regions):
         start = region * width
         outputs = {mode: array("f", [0.0]) * width for mode in MODES}
         ideal = array("d", [0.0]) * width
+        wide = array("f", [0.0]) * width
         work = {mode: Counter() for mode in MODES}
+        phases = {mode: defaultdict(lambda: defaultdict(Counter)) for mode in MODES}
         sites = {mode: [0.0] * 32 for mode in MODES}
         pairs = {mode: [0.0] * 16 for mode in MODES}
         certified_sites = {kind: {mode: [0.0] * 32 for mode in MODES} for kind in ("whole", "segments")}
@@ -137,10 +151,18 @@ def replay(row, schedules, encoded_index, native_index):
                 panel_bias = bias[channel:stop]
                 bias_peak = max(map(abs, panel_bias))
                 positions = (base, base + 1, base + 4, base + 5)
+                # This same plane shadow is the input of the wider fallback.
+                # Replay it independently of the acceptance policy so the
+                # accuracy of every possible replacement can be checked.
+                for lane, b in enumerate(panel_bias):
+                    spatial = evaluate([vector[lane] for vector in panel], *wide_expression)
+                    for position, value in zip(positions, spatial, strict=True):
+                        wide[position + (channel + lane)*32] = float32(value + b)
                 for mode in MODES:
                     active = schedules[{"fixed": "bf16", "fixed_half": "float"}.get(mode, mode)]
                     fixed = schedules["fixed"] if mode in ("fixed", "fixed_half") else None
-                    values, counts, envelope = execute(panel, active, fixed, HALF if mode == "fixed_half" else BF16)
+                    values, counts, envelope = execute(panel, active, fixed, HALF if mode == "fixed_half" else BF16,
+                                                       phases=phases[mode][channel//128])
                     peak = counts.pop("peak_data_bytes")
                     work[mode]["peak_data_bytes"] = max(work[mode]["peak_data_bytes"], peak)
                     work[mode].update(counts)
@@ -166,6 +188,9 @@ def replay(row, schedules, encoded_index, native_index):
                                        certified_pairs[kind][mode], channels)["bound"] for mode in MODES}
             for kind in certified_sites
         }
+        ideal_normalized = norm_view(ideal, channels)
+        wide_relative = sqrt(squared_error(norm_view(wide, channels), ideal_normalized) / squared(ideal_normalized))
+        assert wide_relative <= 1 / 512
         ref = reference[start:start + width]
         outputs.update(direct=direct[start:start+width], archived=archived[start:start+width])
         references = dict(spatial=ref, contrast=contrast(ref, 1), norm2=norm_view(ref, channels))
@@ -175,7 +200,9 @@ def replay(row, schedules, encoded_index, native_index):
             errors[mode] = {cut: squared_error(vector, references[cut]) for cut, vector in views.items()}
         result.append(dict(operator=row["operator"], region=region, channels=channels,
                            reference={cut: squared(vector) for cut, vector in references.items()},
-                           errors=errors, work=work, certificate=certified, energy_certificates=energy_certificates,
+                           errors=errors, work=work, phases=phases, certificate=certified,
+                           energy_certificates=energy_certificates,
+                           wide_replay_relative_norm2=wide_relative,
                            shadow_bytes=8 * ((channels + 127) // 128) * 16 * 512))
     return result
 
@@ -241,7 +268,9 @@ def study():
                       for mode, c in schedules.items() if isinstance(c, WidthController)}
     stress = stress_geometry(ledger, controllers["spatial"], enc, nat)
     assert len(stress) == 60
-    return dict(controls=checked, controller=brief, records=cases, learned_parent=parent, range_stress=stress)
+    service = price_completion(ledger, cases, controllers["spatial"])
+    return dict(controls=checked, controller=brief, records=cases, learned_parent=parent,
+                range_stress=stress, service=service)
 
 
 def main():
