@@ -138,17 +138,21 @@ def compare_launch(words, slots, launch, issue_finish):
                 attainable_peak=best[0], attainable_reads=best[1], cuts=cut_tests)
 
 
-def path(pitch, channels, groups, write_gap, shared, width, issue_gap, mode):
+def path(pitch, channels, groups, write_gap, shared, width, issue_gap, mode, burst=1):
     packets = request_sequence(channels, width, mode)
     uses = defaultdict(list)
     for index, packet in enumerate(packets):
+        # All operands for a fast-clock beat group must be usable by the
+        # start of its enclosing bank tick.
+        stamp = index * issue_gap // burst
         for word in packet:
-            uses[word].append(index * issue_gap)
+            if not uses[word] or uses[word][-1] != stamp:
+                uses[word].append(stamp)
     words, slots = source_map(uses, pitch, channels, groups, write_gap, shared)
     launch = earliest(words, slots)
     result = dict(issues=len(packets), distinct_words=len(words), references=sum(map(len, packets)))
     result["launches"] = [] if launch is None else [
-        compare_launch(words, slots, start, (len(packets) - 1) * issue_gap)
+        compare_launch(words, slots, start, (len(packets) - 1) * issue_gap // burst)
         for start in (launch, launch + 16)
     ]
     return result
@@ -162,4 +166,15 @@ def compare():
         assert routes["im2col"]["distinct_words"] == routes["winograd"]["distinct_words"]
         cases.append(dict(pitch=pitch, channels=channels, groups=groups, write_gap=gap,
                           shared=shared, width=width, issue_gap=issue_gap, routes=routes))
+    return cases
+
+
+
+def burst_comparison():
+    cases = []
+    for channels, shared, width, burst in product((32, 64, 128), (False, True), (128, 256), (2, 5, 10)):
+        routes = {mode: path(24, channels, 2, 1, shared, width, 1, mode, burst=burst) for mode in MODES}
+        assert routes["im2col"]["distinct_words"] == routes["winograd"]["distinct_words"]
+        cases.append(dict(pitch=24, channels=channels, groups=2, write_gap=1, shared=shared,
+                          width=width, packets_per_tick=burst, routes=routes))
     return cases
