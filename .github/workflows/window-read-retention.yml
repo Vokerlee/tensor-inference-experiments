@@ -25,6 +25,8 @@ jobs:
                       /.github/workflows/window-read-retention.yml
                       /scripts/window_read_retention.py
                       /scripts/audit_window_read_retention.py
+                      /scripts/audit_retention_read_lower_bound.py
+                      /scripts/retention_read_lower_bound.py
                       /scripts/conv_bank_deadlines.py
                       /scripts/conv_register_read_tradeoff.py
                       /scripts/research_log_capsule.py
