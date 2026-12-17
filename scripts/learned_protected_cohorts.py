@@ -56,26 +56,26 @@ def captured_pairs():
                 layer=source["layer"], selected=source["selected"], pairs=pairs)
 
 
-def releases(pairs, arrival):
+def releases(pairs, arrival, lead=0):
     if arrival == "resident":
         return [(0,) * 48 for _ in range(2 * pairs)]
     # Eight words per tick. Split read/write ports can immediately read
     # a preceding write; the shared case reserves separate six-slot
     # write and read windows for each row.
     stride, latency = (6, 2) if arrival == "split" else (12, 7)
-    return [tuple(row * stride + latency + i // 8 for i in range(48)) for row in range(2 * pairs)]
+    return [tuple(max(0, row * stride + latency + i // 8 - lead) for i in range(48)) for row in range(2 * pairs)]
 
 
 def brief(trace):
     return {key: value for key, value in trace.items() if key != "trace"}
 
 
-def profile_cases(data, arrival, group, profile):
-    row_releases = releases(group, arrival)
+def profile_cases(data, arrival, group, profile, lead=0):
+    row_releases = releases(group, arrival, lead)
     baseline = simulate(row_releases, [False] * group, profile, priority="fifo", observe=False)
     assert baseline["matrix"] == resident_lower_bound(row_releases, profile.matrix_ticks)
     control = simulate(row_releases, [False] * group, profile)
-    assert control["last"] == baseline["last"]
+    assert control["matrix"] == baseline["matrix"]
     settings = list(product(RANGES, DIVISORS))
     scenarios = []
     cache = {tuple([False] * group): control}
@@ -105,13 +105,34 @@ def compare(data):
     return profiles
 
 
+
+def prefetch_study(data):
+    profiles = []
+    services = (
+        ("fused", Profile()),
+        ("separate-read", Profile(result_read_ticks=2)),
+        ("shared-read-write", Profile(result_read_ticks=2, result_calendar="WWWR")),
+    )
+    for lead, group, (port, profile) in product((0, 1, 2, 4, 8, 12, 18, 24, 36, 48), (2, 4, 8), services):
+        result = profile_cases(data, "split", group, profile, lead)
+        release = releases(group, "split", lead)
+        result["lead"] = lead
+        result["port"] = port
+        result["preloaded_bytes"] = sum(32 for row in release for at in row if at == 0)
+        # Compare with the identical wide port profile at zero prefetch.
+        cold = simulate(releases(group, "split"), [False] * group, profile, priority="fifo", observe=False)
+        result["cold_wide_last"] = cold["last"]
+        profiles.append(result)
+    assert len(profiles) == 90
+    return profiles
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
     data = captured_pairs()
-    result = dict(controls=checks, source=data, profiles=compare(data))
+    result = dict(controls=checks, source=data, profiles=compare(data), prefetch=prefetch_study(data))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))
