@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49979857199,
+  "job": 154058102981,
+  "source_tag": "snapshot/window-read-retention-v5-20261217",
+  "source_commit": "ef915fcc30de81575c3cfea5eaa5898d7a47c0a6",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/window-read-retention.yml",
+      "bytes": 1867,
+      "sha256": "7f214bf6a662d8e528ac5fad6b14f02f3b56e1f65652db78e320ac1aa9a5f77c"
+    },
+    {
+      "path": "scripts/window_read_retention.py",
+      "bytes": 5742,
+      "sha256": "fab8428a81fc356ffeb860419bf51d4c482079656da1b98a5039ca40b0da9de4"
+    },
+    {
+      "path": "scripts/audit_window_read_retention.py",
+      "bytes": 3053,
+      "sha256": "68ba58d2e0800b5d584e5a695c880a7793f70a5f8a598ab347297f68865310d9"
+    },
+    {
+      "path": "scripts/audit_retention_read_lower_bound.py",
+      "bytes": 3738,
+      "sha256": "c45f4d62583b47dce948fcc18eb7b8df41d1187650c2a932a454e35ffa5c94d0"
+    },
+    {
+      "path": "scripts/retention_read_lower_bound.py",
+      "bytes": 1550,
+      "sha256": "6d6d921b24782ce37e57e0082c2241d02ad4ba2ee4fc8541ca45b7cc8f455175"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_register_read_tradeoff.py",
+      "bytes": 7825,
+      "sha256": "ef0995d04ba6ba2de244e0211790ede29fa3b4787497f54d3e85724dce9688d4"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 20573,
+      "sha256": "a9c3dba156a5bbbcccdff8b3e114da273dd681f53f3e73fe33314a4732916613"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5349,
+      "sha256": "02f7ddf371ea60105226b58c2953ea675788798252272a58374882f914a2b7b3",
+      "payload_bytes": 39308,
+      "payload_sha256": "2ac2efef15dbe8cffd924791c4f8246db6719cc9812ec882103e76cfdb5d469c"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 19673,
+      "sha256": "4b871fc08ed8a93b61e210e7bea879b13285b4b57480c87f24cfb15b00103881",
+      "payload_bytes": 57570,
+      "payload_sha256": "e5eb6c7e13b1710544b3898d55060963af2d2190ece48e29de73cd67bb038339"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 5145,
+      "sha256": "6d14f039bf5b018d8aee24dde99b8a94b9537aaa051f26f7a603643dc40267a6",
+      "payload_bytes": 40328,
+      "payload_sha256": "7c285fbe4a7a239c12771ccffc09b0a004d45ca6fccd6a63ee5f0edd82f6b0d9"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 21399,
+      "sha256": "d8f79464f2667b22eaebd227cfb3541aa760599d4d34a42845c02e2b7268d150",
+      "payload_bytes": 59972,
+      "payload_sha256": "d77525f587a2e8007196335fb549fc08c3aa07593820634f0090ab183b5301a7"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 27010,
+      "sha256": "04dfd49069f6fa9c850374fa69ececa2d13e594503e2632e45464336677b259b",
+      "payload_bytes": 67330,
+      "payload_sha256": "b3e820b6410c2beb5f5bdab4c130eabfabec9efb9d7396f93d335cc6b57e96be"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49979248508,
+      "job": 154056084584,
+      "source_tag": "snapshot/window-read-retention-v1-20261217",
+      "source_commit": "eb1ea51e313779b5d31272531bd9cdc2ad8343d4",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49979406661,
+      "job": 154056608238,
+      "source_tag": "snapshot/window-read-retention-v2-20261217",
+      "source_commit": "ab1a1700676bd5a7c3dc0b61a54763c382713634",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49979599137,
+      "job": 154057239727,
+      "source_tag": "snapshot/window-read-retention-v3-20261217",
+      "source_commit": "3bf640a2e0815fd2a35fce8690e9d90b83187812",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "Syntax error in the read-floor docstring"
+    },
+    {
+      "run": 49979723662,
+      "job": 154057654020,
+      "source_tag": "snapshot/window-read-retention-v4-20261217",
+      "source_commit": "824511e6c8b7290c6a60b562b876e9432a18cc57",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
