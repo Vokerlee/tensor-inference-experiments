@@ -239,6 +239,7 @@ def tail_enclosures(bounds):
 def captured_vectors(values, weights, spans, selected, stats):
     result = []
     bounds = []
+    widths = []
     checks = 0
     for (lo, hi), enclosure in zip(spans, observed_operand_bounds(values, stats, spans), strict=True):
         rows = [weights[i][lo:hi] for i in selected]
@@ -250,6 +251,7 @@ def captured_vectors(values, weights, spans, selected, stats):
                 if unit is not None:
                     checks += (int(hi - lo) + 63) // 64
             bounds.append(enclosure)
+            widths.append(int(hi - lo))
             result.append(vector)
     conservative, parity = tail_enclosures(bounds)
     suffix = [0] * len(result[0])
@@ -257,10 +259,10 @@ def captured_vectors(values, weights, spans, selected, stats):
         suffix = [a + b for a, b in zip(suffix, atom, strict=True)]
         for actual, (low, high, exponent, residue) in zip(suffix, row, strict=True):
             assert low <= actual <= high and (actual-residue) % (1 << exponent) == 0
-    return tuple(result), conservative, parity, checks, tuple(bounds)
+    return tuple(result), conservative, parity, checks, tuple(bounds), tuple(widths)
 
 
-def assess(case):
+def captured_reductions(case):
     weights = case.exact_weights if case.exact_weights is not None else case.weights
     matrix, _, _ = prepare(weights, allow_wide=weights.shape[0] <= 4)
     spans = positions(partition(case.scale_groups, matrix.shape[1], 256))
@@ -275,16 +277,21 @@ def assess(case):
         group: tuple(tuple(fixed_metadata(rows[i][lo:hi]) for i in group) for lo, hi in spans)
         for group in receivers
     }
-    outcome = []
     for fmt in FORMATS:
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
-                vectors, enclosures, phases, probes, _ = captured_vectors(values, rows, spans, selected, statistics[selected])
-                limit = 256 if case.domain == "wan" else None
-                profile = {k: replay(vectors, enclosures, phases, parameters, limit) for k, parameters in PROFILES.items()}
-                output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
-                outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
-                                    exact_output_bits=max(map(significand_width, output)), phase_word_checks=probes, profiles=profile))
+                yield fmt, index, selected, captured_vectors(values, rows, spans, selected, statistics[selected])
+
+
+def assess(case):
+    outcome = []
+    limit = 256 if case.domain == "wan" else None
+    for fmt, index, selected, captured in captured_reductions(case):
+        vectors, enclosures, phases, probes, _, _ = captured
+        profile = {k: replay(vectors, enclosures, phases, parameters, limit) for k, parameters in PROFILES.items()}
+        output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
+        outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
+                            exact_output_bits=max(map(significand_width, output)), phase_word_checks=probes, profiles=profile))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, records=outcome)
 
 
