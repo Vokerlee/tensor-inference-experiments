@@ -75,8 +75,8 @@ def controls():
     assert cancelled.guard_ticks == 1 and cancelled.last_decision == 2
     # The suffix bit can be skipped while the prefix has headroom, but
     # after adding the value at the precision cliff it can rule out a cut.
-    atom_bounds = (((1, 1, 0, 1),), ((7, 7, 0, 1),), ((0, 1, 0, 1),))
-    tail_bounds = (((8, 9, 1, 1),), ((7, 8, 1, 0),), ((0, 1, 1, 1),), ((0, 0, 0, 0),))
+    atom_bounds = (((1, 1, 0, 1),), ((-7, 7, 0, 1),), ((0, 1, 0, 1),))
+    tail_bounds = (((-6, 9, 1, 1),), ((-7, 8, 1, 0),), ((0, 1, 1, 1),), ((0, 0, 0, 0),))
     masked, need = useful_phase_requests(atom_bounds, tail_bounds, 3)
     assert need == ((False,), (False,), (True,), (False,))
     assert masked == ((None,), (None,), (0,))
