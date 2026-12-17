@@ -8,12 +8,13 @@ import gzip
 from hashlib import sha256
 from itertools import product
 import json
-from math import fsum, sqrt
+from math import fsum, isqrt, sqrt
 from pathlib import Path
 
 from conv_receiver_exponent_graph import minimal_fan_floor
 from learned_column_observer_inputs import PROTOCOL, captured
 from shared_shift_precision_gate import round_div
+from whole_receiver_bounds import gram
 
 
 K = 256
@@ -28,6 +29,7 @@ DIVISORS = (16, 32, 64)
 MODES = ("block", "lane")
 HINTS = ("none", "exponent", "exact")
 FAN = tuple(range(BLOCKS))
+PROBE_COUNTS = (8, 16)
 
 
 def chunks(row, size):
@@ -180,7 +182,7 @@ def bounds_at(stamp, peaks, read_ready, metadata, full_ready, headers):
     return tuple(lows), tuple(highs)
 
 
-def calendar(data, scales):
+def calendar(data, scales, gate=0):
     events = defaultdict(int)
     converter = 0
     last = -1
@@ -189,7 +191,7 @@ def calendar(data, scales):
         begin = max(ready, scale, converter)
         converter = begin + 1
         packed = begin + 2
-        last = max(last + 1, packed)
+        last = max(last + 1, packed, gate)
         starts.append(last)
         events[ready] += 512
         events[packed] -= 256
@@ -242,10 +244,106 @@ def commit_times(peaks, solve_cached, full, shared, kind, service):
                 metadata=0 if kind == "none" else len(peaks) * (1 if kind == "exponent" else 2))
 
 
+def spectral_cap(matrix):
+    actual = max(sum(map(abs, row)) for row in matrix)
+    square = [[dot(row, other) for other in matrix[:i+1]] for i, row in enumerate(matrix)]
+    rows = [row + [square[j][i] for j in range(i + 1, len(square))] for i, row in enumerate(square)]
+    squared = max(sum(map(abs, row)) for row in rows)
+    root = isqrt(squared)
+    return min(actual, root + (root * root < squared))
+
+
+def compile_probes(kernel):
+    covariance = gram(list(zip(*kernel.matrix, strict=True)))
+    compiled = {}
+    for count in PROBE_COUNTS:
+        group = LANES // count
+        picked = [max(range(i, i + group), key=lambda lane: covariance[lane][lane])
+                  for i in range(0, LANES, group)]
+        remaining = [i for i in range(LANES) if i not in picked]
+        compiled[count] = (picked, spectral_cap([[covariance[i][j] for j in remaining] for i in remaining]))
+    return spectral_cap(covariance), compiled
+
+
+def certified(upper, lower, divisor):
+    square = divisor**2
+    return 4 * square**2 * upper <= (4 * square - 1) * lower
+
+
+def probe_ready(count, shared, rate):
+    _, reads = bank_reads(shared)
+    free = 0
+    duration = -(-(count * WORD) // rate)
+    for stamp in reads:
+        free = max(free, stamp) + duration
+    return free
+
+
+def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, actual, schedules):
+    uniform, probes = compiled
+    gaps = [((q << e) - v) for block, e in zip(chunks(row, K), exponents, strict=True)
+            for v, q in zip(block, encode(block, e), strict=True)]
+    residual2 = dot(gaps, gaps)
+    wide2 = epsilon + dot(reference, reference)
+    truth2 = sum((x - y)**2 for x, y in zip(reference, actual, strict=True))
+    # A finite covering step bounds error by half its grid spacing. Zero
+    # is also a legal code; a word maximum further caps the error.
+    # Every error on the integer lattice has magnitude at most floor(s/2).
+    half_step = sum(K * ((1 << e) // 2)**2 for e in exponents)
+    word_step = sum(WORD * min((1 << max(map(abs, word)).bit_length()) - 1, (1 << e) // 2)**2
+                    for block, e in zip(chunks(row, K), exponents, strict=True)
+                    for word in chunks(block, WORD))
+    assert residual2 <= word_step <= half_step
+    truth = [exact_norm_accept(reference, actual, epsilon, k) for k in DIVISORS]
+    results = []
+    for count, (lanes, rest) in probes.items():
+        ref_signals = [dot(kernel.matrix[i], row) + bias[i] for i in lanes]
+        err_signals = [dot(kernel.matrix[i], gaps) for i in lanes]
+        assert ref_signals == [reference[i] for i in lanes]
+        assert err_signals == [actual[i] - reference[i] for i in lanes]
+        lower = epsilon + dot(ref_signals, ref_signals)
+        projected = dot(err_signals, err_signals)
+        uppers = dict(half_step=uniform * half_step, word_step=uniform * word_step, sampled_energy=uniform * residual2,
+                      projected=min(uniform * residual2, rest * residual2 + projected))
+        assert all(truth2 <= bound for bound in uppers.values()) and lower <= wide2
+        admitted = {method: [certified(bound, lower, k) for k in DIVISORS] for method, bound in uppers.items()}
+        for decisions in admitted.values():
+            assert all(not yes or passed for yes, passed in zip(decisions, truth, strict=True))
+        # Distinguish reference information loss from error-envelope loss.
+        ideal_anchor = [certified(uppers["projected"], wide2, k) for k in DIVISORS]
+        ideal_error = [certified(truth2, lower, k) for k in DIVISORS]
+        timings = {}
+        for shared, rate in product((False, True), (128, 512)):
+            selected, = (c for c in schedules if (c["shared"], c["hint"], c["service"]) == (shared, "exponent", 2))
+            ref_time = probe_ready(count, shared, rate)
+            # Exact residual moments are ready at last packed packet in this
+            # calendar. A residual probe then uses the same probe station.
+            encoded = selected["causal"]["last"]
+            residual_latency = -(-(count * BLOCKS * K) // rate)
+            ready = max(ref_time, encoded) + 1
+            peak_only = max(ref_time, max(selected["chosen"])) + 1
+            projected_time = max(ref_time, encoded) + residual_latency + 1
+            # The separate wide fallback has two ordered K128 issues per
+            # source block. Both follow the same captured BF16 arrivals.
+            wide_last = -1
+            for data in selected["raw_ready"]:
+                wide_last = max(wide_last + 1, data) + 1
+            times = dict(half_step=peak_only, word_step=peak_only, sampled_energy=ready,
+                         projected=projected_time)
+            final_issue = {method: calendar(selected["raw_ready"], selected["chosen"], gate=start)["last"]
+                           for method, start in times.items()}
+            timings[f"{shared}/{rate}"] = dict(quality_ready=times, qualified_last=final_issue,
+                                               width_only_last=encoded, wide_last=wide_last)
+        results.append(dict(probes=count, admits=admitted, lower=lower, uppers=uppers,
+                            ideal_anchor=ideal_anchor, ideal_error=ideal_error, timing=timings))
+    return results
+
+
 def run(weights, rows, bias, epsilon):
     result = []
     for mode in MODES:
         kernel = compile_kernel(weights, mode)
+        quality = compile_probes(kernel)
         for width in WIDTHS:
             @lru_cache(maxsize=256)
             def choose(lower):
@@ -265,12 +363,13 @@ def run(weights, rows, bias, epsilon):
                 actual = output(kernel, row, selected, bias)
                 records = [commit_times(mags, choose, selected, *case)
                            for case in product((False, True), HINTS, (0, 2))]
+                gates = quality_gate(row, selected, kernel, quality, bias, epsilon, reference, actual, records)
                 result.append(dict(mode=mode, width=width, row=index, solution=selected, minimum=minimum,
                                    bound=width_bound(selected, kernel), visible=visible(reference, actual, epsilon),
                                    original=visible(learned, actual, epsilon),
                                    passes=[exact_norm_accept(reference, actual, epsilon, d) for d in DIVISORS],
                                    passes_original=[exact_norm_accept(learned, actual, epsilon, d) for d in DIVISORS],
-                                   schedules=records))
+                                   schedules=records, gates=gates))
     return result
 
 
@@ -323,6 +422,35 @@ def summarize(results):
     return summary
 
 
+def summarize_quality(rows):
+    result = {}
+    for row in rows:
+        if row["solution"] is None:
+            continue
+        for gate in row["gates"]:
+            key = f'{row["mode"]}/{row["width"]}/{gate["probes"]}'
+            counts = result.setdefault(key, dict(accepted={}, ideal_anchor=[0] * len(DIVISORS),
+                                                 ideal_error=[0] * len(DIVISORS), timing={}))
+            for field in ("ideal_anchor", "ideal_error"):
+                counts[field] = [a + b for a, b in zip(counts[field], gate[field], strict=True)]
+            for method, admissions in gate["admits"].items():
+                tally = counts["accepted"].setdefault(method, [0] * len(DIVISORS))
+                counts["accepted"][method] = [a + b for a, b in zip(tally, admissions, strict=True)]
+                for resource, times in gate["timing"].items():
+                    key2 = f"{method}/{resource}"
+                    events = counts["timing"].setdefault(key2, dict(before_wide=[0] * len(DIVISORS),
+                                                                    count=0, delay=0, delay_max=0))
+                    last = times["qualified_last"][method]
+                    delay = last - times["width_only_last"]
+                    assert delay >= 0
+                    events["delay"] += delay
+                    events["delay_max"] = max(events["delay_max"], delay)
+                    events["count"] += 1
+                    for index, admission in enumerate(admissions):
+                        events["before_wide"][index] += admission and last < times["wide_last"]
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -332,7 +460,7 @@ def main():
     checks = controls()
     result = run(weights, rows, bias, epsilon)
     report = dict(sha=sha256(specification).hexdigest(), control_checks=checks, source=keys,
-                  rows=result, summary=summarize(result))
+                  rows=result, summary=summarize(result), quality=summarize_quality(result))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "learned-gemm-causal-scales.json.gz").write_bytes(
         gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
