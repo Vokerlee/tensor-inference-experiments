@@ -6,12 +6,14 @@ from collections import Counter
 import gzip
 from hashlib import sha256
 import json
+from math import sqrt
 from pathlib import Path
 
 from causal_inverse_precision import (
     BF16, FP32, HALF, POT8, WidthController, actual_radius, controls, encode, float32, observations,
 )
 from inverse_state_schedule import identity
+from inverse_rounding_certificate import RoundingEnvelope, relative, rms_site
 from ltx_banked_lowering_schedule import load
 from ltx_common_mode_gate import NATIVE, forward_offsets, read_files
 from ltx_inverse_precision_state import norm_view, read_operator, squared, squared_error
@@ -29,6 +31,7 @@ def execute(planes, controller, fixed=None):
     counts = Counter()
     forecast = None
     peak_bytes = 0
+    envelope = RoundingEnvelope(controller.nodes, controller.sinks)
     compressed = frozenset(fixed["compressed"]) if fixed else ()
     for stage, (node, before, after) in enumerate(controller.events):
         if node < controller.leaves:
@@ -66,12 +69,37 @@ def execute(planes, controller, fixed=None):
             counts["adaptive_nodes"] += len(options) > 1
         mode, state, _ = chosen
         live[node] = encode(values, mode, peak)
+        measured = peak if queried else None
+        if measured is None and node < controller.leaves:
+            measured = max(map(abs, values))
+            counts["certificate_only_ranges"] += 1
+        envelope.visit(node, mode, measured)
         actual = BF16 if mode == HALF and peak > 65504.0 else mode
         counts[actual] += 1
         peak_bytes = max(peak_bytes, controller.occupied(after, state))
     assert live.keys() == set(controller.sinks) and peak_bytes <= controller.budget
     counts["peak_data_bytes"] = peak_bytes
-    return tuple(live[key] for key in controller.sinks), counts
+    return tuple(live[key] for key in controller.sinks), counts, envelope
+
+
+def certification(candidate, ideal, sites, pairs, channels):
+    actual = dict(spatial=candidate, contrast=contrast(candidate, 1), norm2=norm_view(candidate, channels))
+    exact = dict(spatial=ideal, contrast=contrast(ideal, 1), norm2=norm_view(ideal, channels))
+    radial = [rms_site(sqrt(squared(candidate[x::32])), sqrt(sites[x]), channels) for x in range(32)]
+    numerator = dict(spatial=sum(sites), contrast=sum(pairs), norm2=sum(a for a, _ in radial))
+    limit = dict(spatial=relative(numerator["spatial"], squared(candidate)),
+                 contrast=relative(numerator["contrast"], squared(actual["contrast"])))
+    norm_lower = sum(b for _, b in radial)
+    limit["norm2"] = sqrt(numerator["norm2"] / norm_lower) if norm_lower else None
+    truth = {}
+    for cut in actual:
+        error = squared_error(actual[cut], exact[cut])
+        ref = squared(exact[cut])
+        assert error <= numerator[cut] * (1.0 + 1e-10) + 1e-23
+        truth[cut] = sqrt(error / ref) if ref else (0.0 if error == 0 else None)
+        if limit[cut] is not None and truth[cut] is not None:
+            assert truth[cut] <= limit[cut] * (1.0 + 1e-10) + 1e-12
+    return dict(bound=limit, actual=truth)
 
 
 def replay(row, schedules, encoded_index, native_index):
@@ -83,7 +111,10 @@ def replay(row, schedules, encoded_index, native_index):
     for region in range(regions):
         start = region * width
         outputs = {mode: array("f", [0.0]) * width for mode in MODES}
+        ideal = array("d", [0.0]) * width
         work = {mode: Counter() for mode in MODES}
+        sites = {mode: [0.0] * 32 for mode in MODES}
+        pairs = {mode: [0.0] * 16 for mode in MODES}
         for tile in range(8):
             source = archive_row("spatial-f2", region, regions, tile, 0)
             base = forward_offsets(channels, 0, (tile % 4) * 2 + tile // 4)
@@ -91,16 +122,28 @@ def replay(row, schedules, encoded_index, native_index):
             for channel in range(0, channels, 128):
                 stop = min(channel + 128, channels)
                 panel = [planes[address + channel:address + stop] for address in addresses]
+                panel_bias = bias[channel:stop]
+                bias_peak = max(map(abs, panel_bias))
+                positions = (base, base + 1, base + 4, base + 5)
                 for mode in MODES:
                     active = schedules["bf16"] if mode == "fixed" else schedules[mode]
                     fixed = schedules["fixed"] if mode == "fixed" else None
-                    values, counts = execute(panel, active, fixed)
+                    values, counts, envelope = execute(panel, active, fixed)
                     peak = counts.pop("peak_data_bytes")
                     work[mode]["peak_data_bytes"] = max(work[mode]["peak_data_bytes"], peak)
                     work[mode].update(counts)
-                    for position, lanes in zip((base, base + 1, base + 4, base + 5), values, strict=True):
+                    spatial_bound, contrast_bound = envelope.outputs(bias_peak)
+                    for position, lanes, bound in zip(positions, values, spatial_bound, strict=True):
                         for index, value in enumerate(lanes, channel):
                             outputs[mode][position + index * 32] = float32(value + bias[index])
+                        sites[mode][position] += (stop - channel) * bound**2
+                    for position, bound in zip((base//2, (base+4)//2), contrast_bound, strict=True):
+                        pairs[mode][position] += (stop - channel) * bound**2
+                    if mode == "fixed":
+                        for position, lanes in zip(positions, envelope.ideal(panel, panel_bias), strict=True):
+                            for index, value in enumerate(lanes, channel):
+                                ideal[position + index * 32] = value
+        certified = {mode: certification(outputs[mode], ideal, sites[mode], pairs[mode], channels) for mode in MODES}
         ref = reference[start:start + width]
         outputs.update(direct=direct[start:start+width], archived=archived[start:start+width])
         references = dict(spatial=ref, contrast=contrast(ref, 1), norm2=norm_view(ref, channels))
@@ -110,7 +153,8 @@ def replay(row, schedules, encoded_index, native_index):
             errors[mode] = {cut: squared_error(vector, references[cut]) for cut, vector in views.items()}
         result.append(dict(operator=row["operator"], region=region, channels=channels,
                            reference={cut: squared(vector) for cut, vector in references.items()},
-                           errors=errors, work=work))
+                           errors=errors, work=work, certificate=certified,
+                           shadow_bytes=8 * ((channels + 127) // 128) * 16 * 512))
     return result
 
 
