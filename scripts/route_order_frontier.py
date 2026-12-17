@@ -17,6 +17,7 @@ class Service:
     refill: tuple
     rhs_slots: int
     observation: int = 0
+    result_sizes: tuple = (1, 1)
 
 
 @dataclass(frozen=True)
@@ -80,14 +81,31 @@ def group_ready(group, release, delay):
     return ready
 
 
+def releases_by(events, tick):
+    return sum(weight for end, weight in events if end > tick)
+
+
+def credit_ready(events, tick, capacity, demand):
+    for release in (tick, *(end for end, _ in events if end > tick)):
+        if releases_by(events, release) + demand <= capacity:
+            return release
+    raise AssertionError("an accepted demand exceeds total result capacity")
+
+
+def dominates(first, second):
+    if first.matrix > second.matrix or first.error > second.error or first.effort > second.effort:
+        return False
+    boundaries = {second.matrix}
+    boundaries.update(t for t, _ in first.returns + second.returns if t > second.matrix)
+    return all(releases_by(first.returns, tick) <= releases_by(second.returns, tick) for tick in boundaries)
+
+
 def admit(points, new):
-    key = (new.matrix, *new.returns, new.error, new.effort)
     survivors = []
     for previous in points:
-        previous_key = (previous.matrix, *previous.returns, previous.error, previous.effort)
-        if all(a <= b for a, b in zip(previous_key, key, strict=True)):
+        if dominates(previous, new):
             return
-        if not all(a <= b for a, b in zip(key, previous_key, strict=True)):
+        if not dominates(new, previous):
             survivors.append(previous)
     points[:] = (*survivors, new)
 
@@ -96,7 +114,8 @@ def frontier(points):
     """Keep distinct output time, squared error, and declared effort triplets."""
     found = {}
     for point in points:
-        coordinate = (point.returns[-1], point.error, point.effort)
+        finish = point.returns[-1][0] if point.returns else point.matrix
+        coordinate = (finish, point.error, point.effort)
         if coordinate not in found:
             found[coordinate] = point
     survivors = []
@@ -115,7 +134,7 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     consume_by = source_deadlines(service.release, service.size, service.capacity)
     levels = {0: {((), None, 0): [Point(0, (), 0, 0, ())]}}
     attempted, max_labels, peak_points, masks = 0, 0, 1, 0
-    for step in range(n):
+    for _ in range(n):
         later = {}
         for issued, states in levels.items():
             masks += 1
@@ -132,6 +151,9 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
                     _, next_live = boundary(target)
                     choices = (known[g],) if started[g] else (0, 1)
                     for label in choices:
+                        demand = service.result_sizes[label]
+                        if demand > service.result_credits:
+                            continue
                         pending = known if started[g] else {**known, g: label}
                         local = 0
                         if not started[g]:
@@ -141,13 +163,15 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
                         next_key = tuple(pending[v] for v in next_live), label, next_rhs
                         for point in points:
                             attempted += 1
-                            credit = point.returns[0] if step >= service.result_credits else 0
-                            start = max(max(point.matrix, ready[g]) + added, credit)
+                            earliest = max(point.matrix, ready[g]) + added
+                            start = credit_ready(point.returns, earliest, service.result_credits, demand)
                             if deadline is not None and start > deadline:
                                 continue
                             end = start + service.matrix[label]
-                            vector = max(end, point.returns[-1] if point.returns else 0) + service.receiver[label]
-                            tail = (*point.returns, vector)[-service.result_credits:]
+                            recent = point.returns[-1][0] if point.returns else point.matrix
+                            vector = max(end, recent) + service.receiver[label]
+                            tail = tuple((time, weight) for time, weight in (*point.returns, (vector, demand))
+                                         if time > end)
                             trace = point.trace + ((i, label),)
                             effort = point.effort + added + service.matrix[label] + service.receiver[label]
                             row = later.setdefault(target, {}).setdefault(next_key, [])

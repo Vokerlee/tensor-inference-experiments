@@ -1,5 +1,6 @@
 """Audit the ordered frontier against complete independent event schedules."""
 
+from dataclasses import replace
 from itertools import permutations, product
 from random import Random
 
@@ -31,13 +32,16 @@ def event_reference(order, labels, group, service):
         if last is not None and last != mode:
             matrix += service.setup
             effort += service.setup
-        while sum(tick > matrix for tick in receiver_finished) >= service.result_credits:
+        demand = service.result_sizes[mode]
+        if demand > service.result_credits:
+            return None
+        while sum(weight for _, end, weight in result_spans if end > matrix) + demand > service.result_credits:
             matrix = min(tick for tick in receiver_finished if tick > matrix)
         start = matrix
         matrix = start + service.matrix[mode]
         ready_result = max(matrix, max(receiver_finished, default=0)) + service.receiver[mode]
         receiver_finished.append(ready_result)
-        result_spans.append((start, ready_result, 1))
+        result_spans.append((start, ready_result, demand))
         input_spans.append((service.release[i], start, service.size[i]))
         effort += service.matrix[mode] + service.receiver[mode]
         last = mode
@@ -96,8 +100,9 @@ def check_trace(result, group, predecessors, service, unary, edges):
 def controls():
     random = Random(20261217)
     cases = 0
+    unequal = 0
     for n, repetitions in ((2, 22), (3, 22), (4, 22), (5, 15), (6, 8)):
-        for _ in range(repetitions):
+        for trial in range(repetitions):
             group = [0]
             for i in range(1, n):
                 group.append(random.randrange(max(group) + 2))
@@ -110,6 +115,9 @@ def controls():
                               tuple(random.randrange(1, 4) for _ in range(n)),
                               random.randrange(n + 1), (2, 3), (2, 4), random.randrange(1, 4),
                               random.randrange(3), (1, 2), random.randrange(1, 3), random.randrange(3))
+            if trial % 2:
+                service = replace(service, result_sizes=(1, 3))
+                unequal += 1
             result = solve(tuple(group), predecessors, service, unary, edges)
             assert tuple(point for point, _ in result["frontier"]) == brute(group, predecessors, service, unary, edges)
             check_trace(result, group, predecessors, service, unary, edges)
@@ -125,4 +133,4 @@ def controls():
     flexible = solve(group, (0, 0, 0), service, unary, {})
     assert not fixed["frontier"] and flexible["frontier"][0][0] == (4, 0, 3)
     assert flexible["frontier"][0][1][0] == (1, 0)
-    return dict(cases=cases, arrival_witness=flexible["frontier"][0])
+    return dict(cases=cases, unequal=unequal, arrival_witness=flexible["frontier"][0])
