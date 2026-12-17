@@ -8,8 +8,9 @@ from pathlib import Path
 from random import Random
 
 from audit_exact_gap_capacity_certificate import control_duals, targeted_cases
+from exact_gap_recourse import learned_pairs, witness as recourse_witness
 from exact_operand_gap import Gap, Service, exhaustive, menus, minimum
-from learned_exact_operand_gap import study as learned
+from learned_exact_operand_gap import source, study as learned
 
 
 def controls():
@@ -59,6 +60,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
     study = {"controls": controls(), "certificates": targeted_cases(), "dual_controls": control_duals(), "learned": learned()}
+    study["recourse"] = dict(witness=recourse_witness(), learned=learned_pairs(source()[0]["int4"]))
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(study, allow_nan=False).encode(), mtime=0))
