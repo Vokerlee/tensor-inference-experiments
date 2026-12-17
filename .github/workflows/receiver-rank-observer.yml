@@ -7,6 +7,7 @@ on:
             - ci/receiver-rank-observer-*
             - ci/piecewise-receiver-observer-*
             - ci/normalized-cone-observer-*
+            - ci/packet-residual-envelope-*
 
 permissions:
     contents: read
@@ -60,6 +61,7 @@ jobs:
                       /scripts/audit_receiver_rank_observer.py
                       /scripts/audit_piecewise_receiver_observer.py
                       /scripts/audit_normalized_cone_observer.py
+                      /scripts/audit_packet_residual_envelope.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -80,9 +82,11 @@ jobs:
                       /scripts/learned_rank_geometry_inputs.py
                       /scripts/receiver_rank_observer.py
                       /scripts/dyadic_signed_observer.py
+                      /scripts/dyadic_packet_ceiling.py
                       /scripts/ellipsoid_cone.py
                       /scripts/normalized_receiver_bounds.py
                       /scripts/observed_receiver_box.py
+                      /scripts/packet_residual_envelope.py
                       /scripts/piecewise_receiver_observer.py
                       /scripts/learned_spatial_contrast_lowering.py
                       /scripts/learned_temporal_contrast_lowering.py
@@ -118,6 +122,7 @@ jobs:
                   case "$GITHUB_REF_NAME" in
                       ci/piecewise-receiver-observer-*) audit=scripts/audit_piecewise_receiver_observer.py ;;
                       ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
+                      ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer

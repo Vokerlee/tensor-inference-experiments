@@ -50,7 +50,7 @@ def controls():
     assert abs(true - 4.) < 1e-8 and np.isclose(solution["upper"], 4.5)
     witness = source_witness(matrix, (1, 1, 1), np.ones(3), solution["direction"])
     assert np.allclose(np.square(witness), 1.) and np.linalg.norm(matrix @ witness)**2 <= true + 1e-8
-    assert 4 <= spectral_ceiling(np.asarray([[2, -1], [-1, 3]], dtype=object)) <= 4
+    assert spectral_ceiling(np.asarray([[2, -1], [-1, 3]], dtype=object)) == 4
     return tests + 3
 
 
