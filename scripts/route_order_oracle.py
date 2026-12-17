@@ -15,7 +15,7 @@ def event_reference(order, labels, group, service):
     receiver_finished = []
     input_spans = []
     result_spans = []
-    cache = []
+    cache = [i for i in range(2) if service.rhs_initial & (1 << i)]
     last = None
     effort = 0
     array = rhs = inverse = switches = 0
