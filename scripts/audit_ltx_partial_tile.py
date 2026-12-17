@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ltx_partial_tile_accuracy import VECTORS, atomic_metrics, controls, frozen_ledger, panel_tiles, subset_metrics
 from ltx_partial_tile_service import (
-    N, PORTS, RHS_STATES, ROUTES, device_receiver, direct_plan, tile_schedules, transformed_plan,
+    ADD_RATES, N, PORTS, RHS_STATES, ROUTES, device_receiver, direct_plan, issue_trace, tile_schedules, transformed_plan,
 )
 
 from ltx_receiver_support_limits import controls as sign_controls, point_support
@@ -18,7 +18,7 @@ from ltx_receiver_support_limits import controls as sign_controls, point_support
 
 ROOT = Path(__file__).resolve().parents[1]
 PITCH = 8
-RATES = (512, 2048)
+RATES = ADD_RATES
 DIVISORS = (16, 32, 64)
 PROFILES = tuple(product(PORTS, RHS_STATES, RATES))
 MODES = ("direct-im2col", "spatial-f2")
@@ -81,6 +81,11 @@ def eligible(energy, errors, tolerance):
 def compare():
     controls()
     sign_controls()
+    keys = ("a", "a", "b", "c", "a")
+    anchor = (37, 38, 40, 80, 90)
+    stream, misses = issue_trace(keys, anchor, 2, "cold-stream")
+    prefetched, charged = issue_trace(keys, anchor, 2, "cold-prefetch")
+    assert misses == charged == 4 and prefetched[-1] < stream[-1]
     count = materialization_check(frozen_ledger())
     numerical, counters = Counter(), Counter()
     cohorts = defaultdict(Counter)
