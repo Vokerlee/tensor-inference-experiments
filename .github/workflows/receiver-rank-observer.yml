@@ -5,6 +5,7 @@ on:
     push:
         branches:
             - ci/receiver-rank-observer-*
+            - ci/piecewise-receiver-observer-*
 
 permissions:
     contents: read
@@ -56,6 +57,7 @@ jobs:
                       /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz
                       /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz
                       /scripts/audit_receiver_rank_observer.py
+                      /scripts/audit_piecewise_receiver_observer.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -77,6 +79,7 @@ jobs:
                       /scripts/receiver_rank_observer.py
                       /scripts/dyadic_signed_observer.py
                       /scripts/observed_receiver_box.py
+                      /scripts/piecewise_receiver_observer.py
                       /scripts/learned_spatial_contrast_lowering.py
                       /scripts/learned_temporal_contrast_lowering.py
                       /scripts/learned_wan_receiver_admission.py
@@ -108,7 +111,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 420
-                  /usr/bin/time -v timeout 460s python scripts/audit_receiver_rank_observer.py --output results/receiver-rank-observer
+                  audit=scripts/audit_receiver_rank_observer.py
+                  if [[ "$GITHUB_REF_NAME" == ci/piecewise-receiver-observer-* ]]; then
+                      audit=scripts/audit_piecewise_receiver_observer.py
+                  fi
+                  /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
             - name: Preserve complete evidence in the job log
               if: always()
               run: |

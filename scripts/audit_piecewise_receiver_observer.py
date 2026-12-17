@@ -93,7 +93,7 @@ def service_budget(inputs, outputs, rank, is_pair, mode):
     post = 4 * receivers + 6 + (2 * rank * outputs + outputs if rank else 0)
     if mode.startswith("box"):
         post += 6 * outputs + 6 * receivers
-    elif mode in ("active_mask", "dyadic_secants"):
+    if mode in ("active_mask", "dyadic_secants", "box_or_secants"):
         post += (6 if mode == "active_mask" else 10) * outputs
         # A paired trace compares four corners with integer shifts/adds.
         post += (20 if is_pair else 4) * receivers
