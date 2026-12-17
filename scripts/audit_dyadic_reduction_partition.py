@@ -10,11 +10,12 @@ from audit_bucket_receiver import encoded_inputs
 from audit_dyadic_reduction_exactness import required_width_slow
 from audit_receiver_partitions import fixtures, positions
 from contrast_operand_lowering import quantize
-from dyadic_reduction_exactness import significand_width
+from dyadic_reduction_exactness import ExtremalSubsets, significand_width
 from dyadic_reduction_partition import (
     accepts, build_groups, farthest, observed_greedy, summarize, synthesize,
 )
 from dyadic_signed_observer import prepare
+from dyadic_suffix_congruence import admissible_totals
 from packet_residual_envelope import partition
 
 
@@ -95,6 +96,26 @@ def indistinguishable_prefix():
     return checked
 
 
+def suffix_controls():
+    checked = 0
+    for terms in product((-12, -8, -3, 0, 1, 4, 8), repeat=3):
+        prefix = ExtremalSubsets.observe(terms)
+        for p, lo, hi, exponent, residue in (
+            (3, -23, 45, 0, 0),
+            (3, -18, 30, 2, 1),
+            (4, -10, 10, 4, 0),
+            (6, -63, 63, 0, 0),
+        ):
+            bands = admissible_totals(prefix, p, lo, hi, exponent, residue)
+            emitted = {value for band in bands for value in range(band.first(), band.high+1, 1 << band.exponent)}
+            wanted = {value for value in range(lo, hi+1)
+                      if (value-residue) % (1 << exponent) == 0 and required_width_slow((*terms, value)) <= p}
+            assert emitted == wanted
+            checked += 1
+    assert not admissible_totals(ExtremalSubsets.observe((8,)), 3, 1, 1)
+    return checked + 1
+
+
 def controls():
     checked = 0
     alphabet = (-9, -4, -1, 0, 1, 3, 8)
@@ -119,7 +140,7 @@ def controls():
     # In the non-greedy path, both emitted values fit even though neither
     # unrestricted reassociation nor the longest locally exact first group does.
     assert accepts(summarize(subtotals(lists, (1, 3))), 3)
-    return checked + 4 + indistinguishable_prefix()
+    return checked + 4 + indistinguishable_prefix() + suffix_controls()
 
 
 def subtotals(vectors, stops):
@@ -127,7 +148,7 @@ def subtotals(vectors, stops):
                  for a, b in zip((0, *stops[:-1]), stops, strict=True))
 
 
-def replay(atoms, config):
+def replay(atoms, enclosures, config):
     p, q, length, spacing, lease, adds, link, drain = config
     n = len(atoms)
     releases = tuple(i * spacing for i in range(n))
@@ -138,26 +159,68 @@ def replay(atoms, config):
     static = farthest(groups, link, deadline)
     exact_static = static is not None and accepts(summarize(subtotals(atoms, static.stops)), q)
     baselines = {}
+    guarded = {}
     for hold in (0, 1, 2):
-        causal, issued = observed_greedy(groups, releases, expirations, len(atoms[0]), q, link, hold, deadline)
+        causal, issued, _ = observed_greedy(groups, releases, expirations, len(atoms[0]), q, link, hold, deadline)
         if causal is not None:
             assert accepts(summarize(subtotals(atoms, causal.stops)), q)
             assert any(o.returned <= causal.returned and len(o.stops) <= len(causal.stops) for o in exact)
         baselines[str(hold)] = (None if causal is None else (causal.returned, causal.stops), issued)
+        candidate, attempted, rejects = observed_greedy(
+            groups, releases, expirations, len(atoms[0]), q, link, hold, deadline, enclosures
+        )
+        if candidate is not None:
+            assert accepts(summarize(subtotals(atoms, candidate.stops)), q)
+            assert any(o.returned <= candidate.returned and len(o.stops) <= len(candidate.stops) for o in exact)
+        guarded[str(hold)] = (None if candidate is None else (candidate.returned, candidate.stops), attempted, rejects)
     return dict(frontier=[(s.returned, s.stops) for s in exact],
                 farthest=None if static is None else (static.returned, static.stops, exact_static),
-                causal=baselines, trace=counts,
+                causal=baselines, guarded=guarded, trace=counts,
                 subset_exact=accepts(summarize(atoms), q))
 
 
-def captured_vectors(values, weights, spans, selected):
-    result = []
+def observed_operand_bounds(values, weight_stats, spans):
+    """Use encoded activation extrema and static signed weight reductions."""
+    extents = []
     for lo, hi in spans:
+        observed = values[lo:hi]
+        moment = ExtremalSubsets.observe(observed)
+        low, high = min(observed), max(observed)
+        unit = min(moment.minima) if moment.minima else None
+        extents.append((low, high, unit))
+    enclosures = []
+    for (low, high, unit), weights in zip(extents, weight_stats, strict=True):
+        enclosures.append(tuple(
+            (low*w.positive-high*w.negative, high*w.positive-low*w.negative,
+             min(w.minima)+unit if w.minima and unit is not None else None)
+            for w in weights
+        ))
+    return enclosures
+
+
+def tail_enclosures(bounds):
+    future = [tuple((0, 0, None) for _ in bounds[0])]
+    for window in reversed(bounds):
+        cells = []
+        for (low, high, unit), (more_low, more_high, more_unit) in zip(window, future[-1], strict=True):
+            powers = (u for u in (unit, more_unit) if u is not None)
+            cells.append((low+more_low, high+more_high, min(powers, default=None)))
+        future.append(tuple(cells))
+    return tuple(tuple((a, b, unit or 0) for a, b, unit in row) for row in reversed(future))
+
+
+def captured_vectors(values, weights, spans, selected, stats):
+    result = []
+    bounds = []
+    for (lo, hi), enclosure in zip(spans, observed_operand_bounds(values, stats, spans), strict=True):
         rows = [weights[i][lo:hi] for i in selected]
         if any(any(row) for row in rows):
             vector = tuple(sum(w * x for w, x in zip(row, values[lo:hi], strict=True)) for row in rows)
+            for (low, high, unit), actual in zip(enclosure, vector, strict=True):
+                assert low <= actual <= high and actual % (1 << (unit or 0)) == 0
+            bounds.append(enclosure)
             result.append(vector)
-    return tuple(result)
+    return tuple(result), tail_enclosures(bounds)
 
 
 def assess(case):
@@ -171,12 +234,16 @@ def assess(case):
     else:
         receivers = [tuple(range(len(rows)))]
     captured = encoded_inputs(case, spans)
+    statistics = {
+        group: tuple(tuple(ExtremalSubsets.observe(rows[i][lo:hi]) for i in group) for lo, hi in spans)
+        for group in receivers
+    }
     outcome = []
     for fmt in FORMATS:
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
-                vectors = captured_vectors(values, rows, spans, selected)
-                profile = {k: replay(vectors, parameters) for k, parameters in PROFILES.items()}
+                vectors, enclosures = captured_vectors(values, rows, spans, selected, statistics[selected])
+                profile = {k: replay(vectors, enclosures, parameters) for k, parameters in PROFILES.items()}
                 output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
                 outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
                                     exact_output_bits=max(map(significand_width, output)), profiles=profile))
