@@ -129,7 +129,7 @@ def wan_results(measure=witness_rows):
                     yield dict(domain='wan-rmsnorm-contrast', identity=call, route=name, format=fmt, **result)
 
 
-def gemm_results(measure=witness_rows):
+def gemm_results(measure=witness_rows, formats=('int4', 'int8')):
     spec = json.loads(GEMM_PROTOCOL.read_bytes())
     weights, inputs, bias, _, keys = captured(spec)
     decoded = np.array([flatten(quantize(row[i:i+PACKET_WIDTH], 8)
@@ -145,14 +145,14 @@ def gemm_results(measure=witness_rows):
             xa, xb = [np.maximum(matrix @ x[0] + bias_unit, 0) for x in (a, b)]
             return float(np.linalg.norm(xb-xa)), float(np.linalg.norm(xa))
 
-        for fmt in ('int4', 'int8'):
+        for fmt in formats:
             def run(order):
                 packed = [tuple(row[k] for k in order)]
                 return np.asarray(packed, dtype=float)/unit, apply_encoder(packed, fmt, unit)
 
             vectors, coded = run(range(len(row)))
             result = measure(vectors, coded, run, relu_error, plan, raw=(row,), unit=unit,
-                             route="gemm", fmt=fmt, maps=((matrix,),))
+                             route="gemm", fmt=fmt, maps=((matrix,),), bias=bias_unit)
             yield dict(domain='convnext-affine-relu', identity=index, route='gemm', format=fmt, **result)
 
 

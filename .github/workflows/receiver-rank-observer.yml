@@ -15,6 +15,7 @@ on:
             - ci/packet-permutation-orbit-*
             - ci/code-observation-prefix-*
             - ci/wan-coupled-cells-*
+            - ci/reused-prefix-joint-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -98,6 +99,8 @@ jobs:
                       /scripts/audit_code_observation_prefix.py
                       /scripts/coupled_cell_reflection.py
                       /scripts/audit_wan_coupled_cells.py
+                      /scripts/reused_prefix_joint_bound.py
+                      /scripts/audit_reused_prefix_joint_bound.py
                       /reports/statistics/2026-12-17-packet-permutation-orbit/evidence.zip
                       /reports/statistics/2026-12-17-packet-permutation-orbit/index.json
                       /reports/statistics/2026-12-17-wan-source-moments/index.json
@@ -205,7 +208,7 @@ jobs:
               run: |
                   awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/rank-observer-requirements.txt"
                   test -s "$RUNNER_TEMP/rank-observer-requirements.txt"
-                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* || "$GITHUB_REF_NAME" == ci/code-observation-prefix-* || "$GITHUB_REF_NAME" == ci/wan-coupled-cells-* ]]; then
+                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* || "$GITHUB_REF_NAME" == ci/code-observation-prefix-* || "$GITHUB_REF_NAME" == ci/wan-coupled-cells-* || "$GITHUB_REF_NAME" == ci/reused-prefix-joint-* ]]; then
                       printf '%s\n' scipy==1.18.1 >> "$RUNNER_TEMP/rank-observer-requirements.txt"
                   fi
                   python -m pip install -r "$RUNNER_TEMP/rank-observer-requirements.txt"
@@ -224,6 +227,7 @@ jobs:
                       ci/packet-permutation-orbit-*) audit=scripts/audit_packet_permutation_orbit.py ;;
                       ci/code-observation-prefix-*) audit=scripts/audit_code_observation_prefix.py ;;
                       ci/wan-coupled-cells-*) audit=scripts/audit_wan_coupled_cells.py ;;
+                      ci/reused-prefix-joint-*) audit=scripts/audit_reused_prefix_joint_bound.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
