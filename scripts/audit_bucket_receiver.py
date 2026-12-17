@@ -12,10 +12,13 @@ import numpy as np
 from audit_address_observer import frozen_layouts, frozen_partition, identity_key
 from audit_receiver_partitions import fixtures, positions
 from dyadic_activation_codebook import E2M1, E4M3FN
-from dyadic_bucket_receiver import BucketObservation, WeightedGroupReceiver, split_energy
+from dyadic_bucket_receiver import (
+    BucketObservation, CenteredBuckets, WeightedGroupReceiver, compress_energies, split_energy,
+)
 from dyadic_packet_ceiling import minimum_bound
 from dyadic_partition_receiver import relative_risk
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
+from observed_receiver_box import Box, difference, joint_risk, relu_box
 from packet_residual_envelope import partition
 from quantizer_cell_reflections import alternate
 
@@ -95,6 +98,61 @@ def tail_cost(plan, sums, energy):
     return score, scale
 
 
+def metadata_tests(plans, sums, energy, centered, error):
+    tests = {}
+    exact = None if centered is None else centered.numerators(sums, energy)
+    for bits in (4, 8):
+        raw = compress_energies(energy, bits)
+        tests[f"raw{bits}"] = minimum_bound(plan.bounds(sums, raw)["packed16"] for plan in plans)
+        if exact is None:
+            continue
+        post = compress_energies(exact, bits)
+        best = []
+        for plan in plans:
+            assert plan.projected_remaining(exact, centered.common) == plan.remaining(sums, energy)
+            remaining = plan.projected_remaining(post, centered.common)
+            best.append(plan.bounds_remaining(sums, remaining)["packed16"])
+        tests[f"centered{bits}"] = minimum_bound(best)
+    assert all(error * divisor <= upper for upper, divisor in tests.values())
+    return tests
+
+
+def vector_tests(case, plans, sums, energy, candidate, reference, bound):
+    if case.receiver != "local":
+        return {}
+    boxes = []
+    for plan in plans:
+        remaining = plan.remaining(sums, energy)
+        intervals = plan.reference_boxes(sums, remaining, candidate)
+        assert all(box.contains(value) for box, value in zip(intervals, reference, strict=True))
+        boxes.append(intervals)
+    intersection = tuple(Box(max(x.lo for x in coords), min(x.hi for x in coords))
+                         for coords in zip(*boxes, strict=True))
+    output = tuple(max(0, int(value)) for value in candidate)
+    exact = tuple(max(0, int(value)) for value in reference)
+    mapped = tuple(relu_box(box) for box in intersection)
+    probes = {"relu": (output, exact, mapped, 1)}
+    if case.domain == "sana":
+        probes["relu-horizontal"] = (tuple(output[i + 1] - output[i] for i in (0, 2)),
+                                     tuple(exact[i + 1] - exact[i] for i in (0, 2)),
+                                     tuple(difference(mapped[i], mapped[i + 1]) for i in (0, 2)), 2)
+    result = {}
+    for cut, (y, r, intervals, dilation) in probes.items():
+        assert all(box.contains(value) for box, value in zip(intervals, r, strict=True))
+        error, signal = square_norm(a-b for a, b in zip(y, r, strict=True)), square_norm(r)
+        ceiling, scale = bound
+        assert error * scale <= dilation * ceiling
+        measured = {}
+        for divisor in DIVISORS:
+            passes = error*divisor**2 <= signal
+            norm = (divisor+1)**2 * dilation * ceiling <= square_norm(y)*scale
+            axis = joint_risk(y, intervals, divisor) <= 0
+            assert passes or not (norm or axis)
+            measured[divisor] = (passes, norm, axis)
+        result[cut] = measured
+    return result
+
+
 def assess(case, frozen, counters):
     weights = case.exact_weights if case.exact_weights is not None else case.weights
     matrix, exponent, _ = prepare(weights, allow_wide=weights.shape[0] <= 4)
@@ -109,7 +167,8 @@ def assess(case, frozen, counters):
         reference = exact_outputs(matrix, raw)*weight_scale
         calculated = exact_outputs(matrix, encoded)*weight_scale
         cases[name] = [
-            (a, b, y+(bias << precision), square_norm(y-r), square_norm(r+(bias << precision)), precision)
+            (a, b, y+(bias << precision), r+(bias << precision), square_norm(y-r),
+             square_norm(r+(bias << precision)), precision)
             for a, b, y, r, precision in zip(raw, encoded, calculated, reference, scale, strict=True)
         ]
 
@@ -129,9 +188,10 @@ def assess(case, frozen, counters):
             if scheme != "pooled":
                 plans.extend(WeightedGroupReceiver.compile(matrix, layout, signs, exponent, observation, powers)
                              for powers in WEIGHTED)
+            centered = CenteredBuckets.compile(layout, observation)
             rows = []
             for name, values in cases.items():
-                for i, (raw, encoded, y, error, signal, precision) in enumerate(values):
+                for i, (raw, encoded, y, r, error, signal, precision) in enumerate(values):
                     residual = np.asarray(encoded, dtype=object) - raw
                     formula = baseline.receiver.sums(residual)
                     energy = observation.energy(residual)
@@ -145,6 +205,8 @@ def assess(case, frozen, counters):
                     cheapest = tails.index(minimum_bound(tails))
                     chosen = bounds[cheapest]
                     geometric = [plan.diagnostic(formula, energy, y, candidate_energy) for plan in plans]
+                    compact = metadata_tests(plans, formula, energy, centered, error)
+                    vector = vector_tests(case, plans, formula, energy, y, r, minimum)
                     known = examples.get((budget, i)) if name == "int8" else None
                     separated = known is not None and energy != observation.energy(np.asarray(encoded, dtype=object)-known)
                     witness = None
@@ -180,9 +242,16 @@ def assess(case, frozen, counters):
                                                                                case, packed, rate)
                                 counters[f"{key}/serial-selected/{rate}"] += serial(observation.count, len(layout.groups),
                                                                                     width, len(y), 1, case, cheap, rate)
+                        for mode, (ceiling, denominator) in compact.items():
+                            admitted = (divisor+1)**2 * ceiling <= candidate_energy * denominator
+                            assert packed or not admitted
+                            counters[f"{key}/{mode}"] += int(admitted)
+                        for cut, comparisons in vector.items():
+                            for mode, value in zip(("actual", "norm", "box"), comparisons[divisor], strict=True):
+                                counters[f"{key}/vector/{cut}/{mode}"] += int(value)
                         results[divisor] = (actual, packed, cheap, full, collision)
                     rows.append(dict(format=name, row=i, lattice=precision, error=error, signal=signal,
-                                     bounds=bounds, selected=cheapest, energy=energy,
+                                     bounds=bounds, selected=cheapest, energy=energy, compact=compact, vector=vector,
                                      tested=results, separated=bool(separated), collision=witness))
             reports.append(dict(scheme=scheme, budget=budget, groups=len(layout.groups),
                                 bucket_sizes=np.bincount(observation.labels, minlength=observation.count).tolist(),
