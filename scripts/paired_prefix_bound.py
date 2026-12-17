@@ -148,15 +148,26 @@ def nonnegative_unit_quadratic(terms):
     return True
 
 
-def prefix_dyadic(anchor, tail, error, divisor, low, high, inverse_theta=4):
+
+def guarded_unit_quadratic(terms, payload_bits):
+    """Round coefficients outward before the unit-interval test."""
+    if payload_bits is None:
+        return nonnegative_unit_quadratic(terms)
+    assert payload_bits >= 2
+    shift = max(0, max(map(abs, terms)).bit_length() - payload_bits + 1)
+    reduced = tuple(value >> shift for value in terms)
+    assert all(-(1 << (payload_bits - 1)) <= value < 1 << (payload_bits - 1) for value in reduced)
+    return nonnegative_unit_quadratic(reduced)
+
+def prefix_dyadic(anchor, tail, error, divisor, low, high, inverse_theta=4, payload_bits=None):
     """Fixed theta=1/inverse_theta suffices with integer quadratic comparisons."""
     assert (low, high) in ((-1, 1), (-1, 0), (0, 1))
     d = inverse_theta
     slack = subtract(subtract(scaled(anchor, d), scaled(tail, d + 1)),
                      scaled(error, d * (d + 1) * divisor**2))
-    if high > 0 and not nonnegative_unit_quadratic(slack):
+    if high > 0 and not guarded_unit_quadratic(slack, payload_bits):
         return False
-    return low >= 0 or nonnegative_unit_quadratic((slack[0], -slack[1], slack[2]))
+    return low >= 0 or guarded_unit_quadratic((slack[0], -slack[1], slack[2]), payload_bits)
 
 def pair_energy(left, right):
     aa, ab, bb = 0, 0, 0
@@ -212,4 +223,18 @@ def fixed_guard_controls():
         count += 1
     assert prefix_dyadic((0, 0, 16), (0, 0, 4), (0, 0, 1), 1, -1, 1)
     assert not prefix_dyadic((0, 0, 3), (0, 0, 4), (0, 0, 1), 1, -1, 1)
+    return count + 2
+
+
+def reduced_guard_controls():
+    count = 0
+    for a, b, c in product(range(-4, 5), repeat=3):
+        terms = a * 2**38 + 3, b * 2**39 - 1, c * 2**40 + 5
+        exact = nonnegative_unit_quadratic(terms)
+        for bits in (3, 8, 30):
+            admitted = guarded_unit_quadratic(terms, bits)
+            assert not admitted or exact
+            count += 1
+    assert guarded_unit_quadratic((0, 0, 0), 30)
+    assert not guarded_unit_quadratic((-2**40 + 1, 2**40, 0), 4)
     return count + 2
