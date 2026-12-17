@@ -104,21 +104,55 @@ def shared_bad_pair(compiled, original, example):
     return bool(np.any(compiled.sums(difference)))
 
 
-def adverse_cell(matrix, shift, y, raw, codes, bits, spans, axis, signs, labels):
-    """Try two signed rearrangements preserving every positional sum."""
-    gradient = matrix.astype(np.float64).T @ axis
-    best_error, best_reference = 0, 1
-    for polarity in (1, -1):
+def best_same_message(matrix, shift, y, raw, codes, bits, spans, axis, signs, labels, keep_example):
+    """Ascend an exact relative-risk score with source-cell permutations."""
+    approximate = matrix.astype(np.float64)
+
+    def proposed(direction):
+        gradient = approximate.T @ direction
         reordered = []
         for lo, hi in spans:
-            reordered.extend(reorder_packet(raw[lo:hi], codes[lo:hi], polarity * gradient[lo:hi],
+            reordered.extend(reorder_packet(raw[lo:hi], codes[lo:hi], gradient[lo:hi],
                                             bits, significand=8, observed_signs=signs[lo:hi],
                                             group_labels=labels[lo:hi]))
+        return reordered
+
+    def evaluate(reordered):
         error = exact_outputs(matrix, [reordered])[0] * shift
-        numerator, denominator = square_norm(error), square_norm(y-error)
-        if numerator * best_reference > best_error * denominator:
-            best_error, best_reference = numerator, denominator
-    return best_error, best_reference
+        return reordered, error, square_norm(error), square_norm(y-error)
+
+    def risk(point):
+        return 64**2 * point[2] - point[3]
+
+    def best_ratio(candidates):
+        best = candidates[0]
+        for candidate in candidates[1:]:
+            if candidate[2] * best[3] > best[2] * candidate[3]:
+                best = candidate
+        return best
+
+    initial = [evaluate(proposed(axis)), evaluate(proposed(-axis))]
+    simple = best_ratio(initial)
+    original = evaluate([q-x for q, x in zip(codes, raw, strict=True)])
+    final = [*initial, original]
+    for seed in sorted(final, key=risk, reverse=True)[:2]:
+        current = seed
+        for _ in range(5):
+            gradient = np.asarray(y + (64**2-1)*current[1], dtype=np.float64)
+            norm = np.linalg.norm(gradient)
+            if not norm:
+                break
+            proposed_point = evaluate(proposed(gradient / norm))
+            if risk(proposed_point) <= risk(current):
+                break
+            current = proposed_point
+            final.append(current)
+    best = best_ratio(final)
+    example = None
+    if keep_example and risk(original) <= 0 < risk(best):
+        example = [q-d for q, d in zip(codes, best[0], strict=True)]
+        assert evaluate([q-x for q, x in zip(codes, example, strict=True)])[2:] == best[2:]
+    return simple[2:], best[2:], example
 
 
 def layout_counts(value, width, lanes, packets, policy):
@@ -174,10 +208,18 @@ def assess(case, counters, root_signs, examples, upstream):
                     assert all(error * denominator <= upper for upper, denominator in bound.values())
                     distinguished = None
                     adverse = None
+                    single_axis = None
+                    example = None
                     if case.domain == "gemm-fixed" and bits == 8:
                         distinguished = shared_bad_pair(certificate, case.inputs[index], examples.get(index))
-                        adverse = adverse_cell(matrix, scale, y, case.inputs[index], encoded[bits][index],
-                                               bits, spans, certificate.adverse_axis, signs, labels)
+                        single_axis, adverse, new = best_same_message(
+                            matrix, scale, y, case.inputs[index], encoded[bits][index], bits, spans,
+                            certificate.adverse_axis, signs, labels, budget == max(EXTRA)
+                        )
+                        if new is not None:
+                            example = dict(original=case.inputs[index], alternate=new,
+                                           encoded=encoded[bits][index], labels=labels.tolist(),
+                                           signs=signs.tolist(), widths=sizes)
                     decisions = {}
                     for divisor in DIVISORS:
                         exact = error * divisor**2 <= signal
@@ -191,6 +233,7 @@ def assess(case, counters, root_signs, examples, upstream):
                             ambiguous = exact and adverse[0] * divisor**2 > adverse[1]
                             assert not (accepted["packed16"] and ambiguous)
                             accepted["same-message-fail"] = ambiguous
+                            accepted["same-message-fail-single"] = exact and single_axis[0] * divisor**2 > single_axis[1]
                         for label, valid in accepted.items():
                             counters[f"{prefix}/{label}"] += int(valid)
                         if case.domain != "sana":
@@ -202,7 +245,8 @@ def assess(case, counters, root_signs, examples, upstream):
                                 counters[f"{prefix}/{rate}/serial_ticks"] += total
                         decisions[divisor] = accepted
                     rows.append(dict(bits=bits, row=index, error=error, energy=signal, bounds=bound,
-                                     decisions=decisions, distinguished=distinguished, adverse=adverse))
+                                     decisions=decisions, distinguished=distinguished, adverse=adverse,
+                                     single_axis=single_axis, example=example))
             reports.append(dict(order=name, budget=budget, counts=counts, rows=rows,
                                 trace=certificate.tail_trace, ceiling=certificate.tail_ceiling,
                                 tail_denominator=certificate.common))
