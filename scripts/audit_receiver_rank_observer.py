@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from learned_rank_geometry_inputs import gemm, sana, wan
-from receiver_rank_observer import BLOCK_RANKS, RANKS, canonical, controls, meters, side_information
+from receiver_rank_observer import BLOCK_RANKS, RANKS, canonical, controls, meters, packet_energy, side_information
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +64,8 @@ def judge(case, bits, totals):
                 if rank <= width:
                     series[mode, rank] = side_information(case.weights, errors, rank,
                                                          signs if mode == "signed" else np.ones(width))
+    widths = tuple(min(256, n - start) for n in (case.scale_groups or (width,)) for start in range(0, n, 256))
+    series["packet-energy", 0] = packet_energy(case.weights, errors, widths)
     for divisor in DIVISORS:
         known = ref_energy / divisor**2
         runtime = visible / (divisor + 1)**2
@@ -90,7 +92,11 @@ def judge(case, bits, totals):
             # stage currently cannot guarantee a lower reference magnitude.
             scale = np.maximum(true, np.finfo(np.float64).tiny)
             ratios = certificate[true > 0] / scale[true > 0]
-            pricing = meters(mode, result["actual"], width, out_lanes, selection=result.get("selection_madds", 0))
+            if mode == "packet-energy":
+                pricing = dict(scalar_operations=result["arithmetic"], static_coefficient_bytes=result["static_bytes"],
+                               observation_values=result["actual"], output_lanes=out_lanes)
+            else:
+                pricing = meters(mode, result["actual"], width, out_lanes, selection=result.get("selection_madds", 0))
             priced = {}
             if case.domain != "sana":
                 for rate in RATES:
