@@ -10,7 +10,9 @@ from pathlib import Path
 from random import Random
 
 from audit_protected_metadata_link import calendar, commit, place
-from folded_receiver_projection import compile_probe, dot, fixed_coefficients, guard, residual_weights
+from folded_receiver_projection import (
+    compile_probe, dot, fixed_coefficients, guard, one_ratio_guard, residual_weights,
+)
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, gram, spectral_cap, tail_kernel
 from learned_operand_link import decisions, feed_calendar, scheduled
 from learned_paired_prefix import sources
@@ -65,9 +67,14 @@ def bounded_probes(full, bias, inputs, records):
                         enclosure = prefix_encloses(floor, discrepancy, pressure, divisor, low, high)
                         integer = any(prefix_dyadic(floor, discrepancy, pressure, divisor, low, high, theta,
                                                    payload_bits=30) for theta in (4, 16, 64, 256))
+                        direct = {str(ratio): one_ratio_guard(floor, discrepancy, pressure, divisor, sign,
+                                                               ratio, 1)
+                                  for ratio in (1, 4, 16)}
                         assert not integer or enclosure
+                        assert not any(direct.values()) or enclosure
                         assert not enclosure or record["eligible"][f"{divisor}/{sign}"]["oracle"]
-                        outcomes[f"{field}/{divisor}/{sign}"] = dict(exact=enclosure, fixed30=integer)
+                        outcomes[f"{field}/{divisor}/{sign}"] = dict(exact=enclosure, fixed30=integer,
+                                                                    single_ratio=direct)
                 verdicts.append(outcomes)
             result.append(dict(mode=mode, rank=rank, bits=bits, shift=exponent,
                                accumulator_bits=1 + amplitude.bit_length(), residual_frobenius_squared=error,
@@ -217,19 +224,22 @@ def transport(numerical):
                                      eligible=admitted, committed=admitted if report["packed"] else 0,
                                      old_committed=old_count if original["packed"] else 0,
                                      added=new_only, report=report))
-            for measurement, (field, rate, cost) in product(
-                    numerical["bounded"], product(("energy", "peaks"), (128, 512), (1, 4))):
+            for measurement, (field, rate, cost, ratio) in product(
+                    numerical["bounded"], product(("energy", "peaks"), (128, 512), (1, 4), (None, 4, 16))):
                 rank = measurement["rank"]
                 tasks = source_tasks(baseline, row, rank + 1, False, False)
                 arrive = ready(tasks, rate, cost)
                 report = attempt(i, arrive)
                 method = f"{field}/64/1"
-                admitted = sum(measurement["rows"][j][method]["fixed30"] for j in eligible)
-                new_only = sum(measurement["rows"][j][method]["fixed30"] and
+                decisions_by_pair = (measurement["rows"][j][method] for j in eligible)
+                masks = tuple(row["fixed30"] if ratio is None else row["single_ratio"][str(ratio)]
+                              for row in decisions_by_pair)
+                admitted = sum(masks)
+                new_only = sum(decision and
                                not (original["packed"] and numerical["records"][j]["eligible"]["64/1"]["late"])
-                               for j in eligible) if report["packed"] else 0
+                               for j, decision in zip(eligible, masks, strict=True)) if report["packed"] else 0
                 profiles.append(dict(arrivals=arrival, bandwidth=bandwidth, matrix=matrix, row=row,
-                                     bounded=measurement["bits"], field=field, rank=rank,
+                                     bounded=measurement["bits"], field=field, rank=rank, ratio=ratio,
                                      mode=measurement["mode"], rate=rate, guard=cost, observed_at=arrive,
                                      raw_tail_ready=first_raw_tail, original_ready=old_stamps[row],
                                      deadline=operand.first_issue, observation_ops=sum(work for _, work in tasks),
