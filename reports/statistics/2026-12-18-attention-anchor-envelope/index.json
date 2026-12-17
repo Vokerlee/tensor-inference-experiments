@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50181194805,
+  "job": 154754236144,
+  "source_tag": "snapshot/attention-anchor-envelope-v3-20261218",
+  "source_commit": "4f076ea4e464abeb8a963162804d0adfb1d85838",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/attention-anchor-envelope.yml",
+      "bytes": 2154,
+      "sha256": "df8d1d733d674b2cde0b24ea456c34616c3482367ed0b22f6431167cd459f666"
+    },
+    {
+      "path": "scripts/audit_attention_anchor_envelope.py",
+      "bytes": 7429,
+      "sha256": "b5b7161ba59c80c6494d6fffe993fad3c52ae4472e19ec25d4fb7b764942291c"
+    },
+    {
+      "path": "scripts/attention_value_certificate.py",
+      "bytes": 6055,
+      "sha256": "1a445d356cc1df4de79f40c78aa86dbfcc0aede9fe5d29b18786b742c2f0a141"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/attention-value-certificate-20261216/protocol.json",
+      "bytes": 345,
+      "sha256": "adcee296152fa2298876d9762db29a78458144e97db643b8354f180066bc65ef"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz",
+      "bytes": 6049067,
+      "sha256": "e55c013f15b336448ffaa4845fd16fa52afacca2f308e0c44b0bba7ec6acd587"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz",
+      "bytes": 19888411,
+      "sha256": "61edd83db711d3624b1fe83e78bd9f1c0a526886aa85f9501cc5d957f0567cd6"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 15906,
+      "sha256": "e664a6c70be072a9b8107b8059228bfbe124ed28e224ea8f2cca2e6efbe6b904"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5268,
+      "sha256": "06b2838760fd687d11e4f407efcd6fcc47fc7edbb9180b0b8b1f65818ca3d15e",
+      "payload_bytes": 42414,
+      "payload_sha256": "0048c2922d6a3a01fdf51990199ff6589bcfec39570cdf3a6056a307b323af02"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5242,
+      "sha256": "493ec1c36d6028e11fa109f5813feb66fdd179c17a11e38d7dc167a416282ebf",
+      "payload_bytes": 42401,
+      "payload_sha256": "a662cf52fa72a0d525c82c59e9b8e2a67eeac4eb5d3a3095c2948599339efaa2"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 22428,
+      "sha256": "3c4f559f1fad297a7349f172c9f43f66997041a089d1b293dba59b9679700b2f",
+      "payload_bytes": 63772,
+      "payload_sha256": "5fd76b018519b8d57adfc98413d062e830357642c5fb417108dd44441fb405eb"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50180844790,
+      "job": 154753000476,
+      "source_tag": "snapshot/attention-anchor-envelope-20261218",
+      "source_commit": "8bf495463970c9d72e071ed849b485d4048d8834",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50181050365,
+      "job": 154753731764,
+      "source_tag": "snapshot/attention-anchor-envelope-v2-20261218",
+      "source_commit": "f5b94a8720756a4f0814b43f99d4ece44dff459b",
+      "status": "completed/failure"
+    }
+  ]
+}
