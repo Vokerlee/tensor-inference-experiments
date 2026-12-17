@@ -27,6 +27,34 @@ RESOLUTIONS = (4,6,8,10)
 DIVISORS = (16,32)
 
 
+
+def exact_word_chord(source, exact_projection_energy, eigen, rank):
+    """The finest-word bound in the fixed source-sphere certificate."""
+    residual = max(0.,source[0]-exact_projection_energy)
+    return point_limit(source[1],eigen[rank]*residual)**.5
+
+
+def refinement_floor(source, bits, eigen, errors, rank):
+    """Lower bound on the best exact-word certificate from the coarse message."""
+    (energy_tag,head_tag,bins),steps,_ = bin_word(source,(bits,)*rank,bits)
+    energy_low = ldexp(energy_tag[1],energy_tag[0]-bits)
+    energy_high = ldexp(energy_tag[1]+1,energy_tag[0]-bits)
+    floor_high = ldexp(head_tag[1]+1,head_tag[0]-bits)
+    left = np.asarray(bins)*steps
+    radius = np.maximum(abs(left),abs(left+steps)) + errors*np.sqrt(energy_high)
+    tail = eigen[rank]*max(0.,energy_low-float(radius@radius))
+    return point_limit(floor_high,tail)**.5
+
+
+def refinement_profile(source, exact_projection_energy, eigen, errors, rank):
+    ideal = exact_word_chord(source,exact_projection_energy,eigen,rank)
+    out = {}
+    for coarse in (2,4,6,8):
+        limit = refinement_floor(source,coarse,eigen,errors,rank)
+        assert limit <= ideal+2e-10
+        out[str(coarse)] = dict(lower=limit, never=[d for d in (8,16,32,64) if limit*d>1])
+    return dict(ideal=ideal,limits=out)
+
 def native_records():
     manifest = json.loads((NATIVE/"index.json").read_bytes())
     raw = (NATIVE/"evidence.zip").read_bytes()
@@ -162,7 +190,12 @@ def study():
                                        -np.asarray(raw,dtype=float)/scale)
                     ideal_projection = directions.T@actual_residual
                     exact_source_error = max(0.,first[0]-float(ideal_projection@ideal_projection))
-                    ideal_bound = point_limit(first[1],eigen[rank]*exact_source_error)**.5
+                    base_refine = refinement_profile(first,float(ideal_projection@ideal_projection),
+                                                     eigen,prepared[2],rank)
+                    ideal_bound = base_refine["ideal"]
+                    changed_refine = [dict(fraction=t,**refinement_profile(candidate,norm**2,eigen,prepared[2],rank))
+                                      for t,_,candidate,_,norm in variants]
+                    assert abs(ideal_bound-point_limit(first[1],eigen[rank]*exact_source_error)**.5)<2e-10
                     budget_rows = []
                     for (bits,how),shape in profiles.items():
                         assert sum(shape)==rank*bits
@@ -194,7 +227,8 @@ def study():
                         if requirement is not None:
                             requirements[b,d].append(requirement)
                     rows.append(dict(identity=case.identity, row=index,route=case.route,format=fmt,
-                                     rank=rank,ideal_source_sphere_bound=ideal_bound,outcome=budget_rows))
+                                     rank=rank,ideal_source_sphere_bound=ideal_bound,outcome=budget_rows,
+                                     refinement=base_refine,changed_refinement=changed_refine))
             for b,d in product(RESOLUTIONS,DIVISORS):
                 req = requirements[b,d]
                 optimum = separate_pairs(req,rank)
