@@ -19,7 +19,8 @@ def image_spectrum(operator):
 
 def canonical(operator, errors, ranks=RANKS):
     """Sharp solution over a residual sphere with exact leading directions."""
-    spectrum, left = image_spectrum(operator)
+    full_spectrum, left = image_spectrum(operator)
+    spectrum = full_spectrum
     diagonal = np.sqrt(spectrum)
     active = diagonal > diagonal[0] * np.sqrt(np.finfo(float).eps) if len(diagonal) else diagonal > 0
     right = (left[:, active].T @ operator) / diagonal[active, None]
@@ -34,7 +35,7 @@ def canonical(operator, errors, ranks=RANKS):
         actual = min(rank, len(diagonal))
         residual = energy if not actual else np.maximum(0.0, energy - projection_energy[:, actual - 1])
         known = np.zeros_like(energy) if not actual else image_energy[:, actual - 1]
-        floor = spectrum[actual] if actual < len(diagonal) else 0.0
+        floor = full_spectrum[actual] if actual < len(full_spectrum) else 0.0
         observed_ladder[rank] = dict(bound=known + floor * residual, zero_message=floor * energy, actual=actual)
     return spectrum, right, observed_ladder
 
@@ -84,6 +85,27 @@ def side_information(operator, errors, rank, signs):
                 dual_selection_madds=len(lambdas) * rank**2)
 
 
+def packet_energy(observer, errors, widths):
+    """Compile block-diagonal weighted norm bounds from static weights."""
+    starts = np.concatenate(((0,), np.cumsum(widths)))
+    assert starts[-1] == observer.shape[1]
+    submatrices = [observer[:, a:b] for a, b in zip(starts[:-1], starts[1:], strict=True)]
+    covariance = np.stack([piece @ piece.T for piece in submatrices])
+    packet_max = np.maximum(0.0, np.linalg.eigvalsh(covariance)[:, -1])
+    max_value = float(packet_max.max())
+    weights = np.maximum(packet_max / max_value, 2.0**-32) if max_value else np.ones_like(packet_max)
+    packet_norms = np.add.reduceat(np.square(errors), starts[:-1], axis=1)
+    profiles = []
+    for power in (0.0, 0.5, 1.0, 2.0):
+        w = weights ** power
+        ceiling = np.linalg.eigvalsh((covariance / w[:, None, None]).sum(axis=0))[-1]
+        profiles.append(float(max(0.0, ceiling)) * w)
+    coefficients = np.stack(profiles)
+    bounds = packet_norms @ coefficients.T
+    return dict(bound=np.min(bounds, axis=1), uniform=bounds[:, 0], actual=len(widths),
+                arithmetic=observer.shape[1] + coefficients.size, static_bytes=4 * coefficients.size)
+
+
 def meters(mode, rank, width, out_lanes, selection=0):
     """Optimistic receiver work and packed coefficient storage coordinates."""
     if mode == "canonical":
@@ -110,6 +132,11 @@ def controls():
             if rank:
                 assert np.all(record["bound"] <= ladder[rank - 1]["bound"] + 1e-10)
         assert np.allclose(ladder[min(n, k)]["bound"], truth)
+        middle = k // 2
+        packets = packet_energy(m, residuals, (middle, k - middle))
+        assert np.all(truth <= packets["bound"] + 1e-10)
+        assert np.all(packets["bound"] <= packets["uniform"] + 1e-10)
+        checked += len(truth)
         for rank in (1, 2, 3):
             for signs in (np.ones(k), np.where(rng.normal(size=k) >= 0, 1.0, -1.0)):
                 record = side_information(m, residuals, rank, signs)

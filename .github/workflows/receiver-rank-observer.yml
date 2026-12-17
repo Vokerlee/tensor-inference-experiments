@@ -98,7 +98,10 @@ jobs:
               with:
                   python-version: "3.12.16"
             - name: Install pinned numerical dependency
-              run: python -m pip install $(rg '^numpy==' requirements.txt)
+              run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/rank-observer-requirements.txt"
+                  test -s "$RUNNER_TEMP/rank-observer-requirements.txt"
+                  python -m pip install -r "$RUNNER_TEMP/rank-observer-requirements.txt"
             - name: Audit learned residual geometry
               run: |
                   ulimit -v 524288
