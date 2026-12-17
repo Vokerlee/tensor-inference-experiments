@@ -14,6 +14,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from conv_bank_deadlines import SUPPORT, bank_of, bounds, latest
+from ltx_norm2_lowering_comparison import norm_regions
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,11 @@ def groups(mode, chunks):
                                   for i, j in product(ys, xs))
                     packets.append(((plane, offset // K_WORDS), words))
         yield packets
+
+
+@lru_cache(maxsize=None)
+def packet_groups(mode, chunks):
+    return tuple(groups(mode, chunks))
 
 
 def source(chunks, layout, write_gap):
@@ -132,7 +138,7 @@ def peak(intervals):
 def feed(mode, channels, layout, shared, write_gap, pitch):
     chunks = channels // WORD_VALUES
     assert channels == chunks * WORD_VALUES
-    group_plan = tuple(groups(mode, chunks))
+    group_plan = packet_groups(mode, chunks)
     flat = [words for group in group_plan for _, words in group]
     first, last = bounds(flat, pitch)
     birth, overwrite, writes = source(chunks, layout, write_gap)
@@ -181,6 +187,7 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement,
     tick = misses = returns = adds = 0
     link = inverse = 0
     launches, complete = [], []
+    spatial_group_ready = [0] * len(group_plan)
     schedule = (product(range(panels), range(len(group_plan))) if order == "panel-major"
                 else ((panel, tile) for tile, panel in product(range(len(group_plan)), range(panels))))
     packets_per_result = 4 if mode == MODES[0] else 16
@@ -223,13 +230,15 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement,
             finish = inverse
         adds += inverse_adds
         complete.append(finish)
+        spatial_group_ready[tile] = finish
     result_peak = peak((begin, end, record) for begin, end in zip(launches, complete, strict=True))
     assert result_peak <= record * credits
     return dict(first_spatial_group=complete[0], last_spatial_group=complete[-1], rhs_loads=misses,
                 rhs_bytes=misses * RHS_BYTES, array_lhs_bytes=panels * entries * len(group_plan) * 256,
                 fp32_return_bytes=returns * 512, inverse_vector_adds=adds, operand_reserved=reserve,
                 rhs_slots=rhs_slots, completed_spatial_vectors=32 * panels,
-                result_peak=result_peak, result_record=record)
+                result_peak=result_peak, result_record=record,
+                spatial_group_ready=spatial_group_ready)
 
 
 def controls():
@@ -262,7 +271,7 @@ def load():
                for item in quality_manifest["files"])
     with ZipFile(parent) as archive:
         receiver = json.loads(gzip.decompress(archive.read("records.json.gz")))
-    ledger = json.loads(gzip.decompress(ledger_bytes))["operators"]
+    ledger = json.loads(gzip.decompress(ledger_bytes))
     assert set(receiver["schemes"]) == set(MODES)
     return ledger, receiver["records"], quality_hash
 
@@ -289,8 +298,25 @@ def compare(counts, quality, ticks, cut, tolerance):
             counts["fastest/" + winner] += 1
 
 
-def generate(ledger, quality):
+def norm_schedule(key, channels, panels, matrix, link, placement):
+    # Reserve the complete spatial region for the all-channel RMS input,
+    # from the same result store as the in-flight contraction records.
+    staging = 32 * panels * 512
+    times = []
+    for order in ("panel-major", "tile-major"):
+        row = service(key, channels, panels, order, matrix, link, placement, RESULT_BYTES - staging)
+        engine = 0
+        for release in row["spatial_group_ready"]:
+            # Declared vector schedule: sum squares, accumulate across panels,
+            # rescale four pixels, and take four reciprocal square roots.
+            engine = max(engine, release) + 12 * panels + 4
+        times.append(engine)
+    return min(times)
+
+
+def generate(ledger, quality, native):
     compared = defaultdict(Counter)
+    normalized = defaultdict(Counter)
     outcomes = []
     operator_results = {}
     per_region = defaultdict(list)
@@ -327,8 +353,10 @@ def generate(ledger, quality):
                            for case in profiles.values())
                 item["credit_series"][label] = profiles
         for layout, ports, gap, price in product(("aligned", "rotated"), ("shared", "split"), (1, 2), (1, 4)):
-            direct = operator_results[operator, (MODES[0], layout, ports, gap, 1)]
-            winograd = operator_results[operator, (MODES[1], layout, ports, gap, price)]
+            direct_key = (MODES[0], layout, ports, gap, 1)
+            winograd_key = (MODES[1], layout, ports, gap, price)
+            direct = operator_results[operator, direct_key]
+            winograd = operator_results[operator, winograd_key]
             for matrix, link, placement, cap in product((1, 4), (1, 4), ("local", "external"),
                                                         (0, 2**14, 2**16, RESULT_BYTES)):
                 ticks = [best_times(item, matrix, link, placement, cap) for item in (direct, winograd)]
@@ -337,7 +365,15 @@ def generate(ledger, quality):
                     if cap:
                         key = f"credit-{cap}/{key}"
                     compare(compared[key], per_region[operator], ticks, cut, tolerance)
-    return outcomes, dict(compared)
+            native_quality = native.get(operator, ())
+            if native_quality:
+                for matrix, link, placement in product((1, 4), (1, 4), ("local", "external")):
+                    ticks = [norm_schedule(key, channels, panels, matrix, link, placement) if item["series"] else None
+                             for key, item in ((direct_key, direct), (winograd_key, winograd))]
+                    for tolerance in (32, 64, 128):
+                        name = f"{layout}/{ports}/{gap}/{price}/{matrix}/{link}/{placement}/{tolerance}"
+                        compare(normalized[name], native_quality, ticks, "norm2", tolerance)
+    return outcomes, dict(compared), dict(normalized)
 
 
 def main():
@@ -346,12 +382,24 @@ def main():
     args = parser.parse_args()
     checked = controls()
     ledger, quality, parent = load()
-    schedules, decisions = generate(ledger, quality)
-    assert len(quality) == 232 and len(ledger) == 45
+    native, source = norm_regions(ledger)
+    native_by_operator = defaultdict(list)
+    for (operator, region), values in native.items():
+        native_by_operator[operator].append(dict(
+            region=region, reference_energy={"norm2": values[MODES[0]]["reference_energy"]},
+            modes={mode: {"sse": {"norm2": entry["sse"]}} for mode, entry in values.items()},
+        ))
+    schedules, decisions, normalized = generate(ledger["operators"], quality, native_by_operator)
+    assert len(quality) == 232 and len(ledger["operators"]) == 45
     assert all(sum(count for key, count in row.items() if not key.startswith("fastest/")) == 232
                for row in decisions.values())
-    report = dict(quality_parent_sha256=parent, controls=checked, operators=len(ledger),
-                  regions=len(quality), schedules=schedules, comparisons=decisions)
+    assert all(sum(count for key, count in row.items() if not key.startswith("fastest/")) == len(native)
+               for row in normalized.values())
+    norm_quality = [dict(operator=operator, region=region, modes=entry)
+                    for (operator, region), entry in native.items()]
+    report = dict(quality_parent_sha256=parent, controls=checked, operators=45,
+                  regions=len(quality), schedules=schedules, comparisons=decisions,
+                  norm_quality=norm_quality, norm_source=source, norm_comparisons=normalized)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0))
     print(f"Verified {checked} small bank calendars, {len(schedules)} hardware profiles and {len(decisions)} comparisons", flush=True)
