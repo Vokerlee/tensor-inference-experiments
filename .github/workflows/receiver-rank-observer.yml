@@ -16,6 +16,7 @@ on:
             - ci/code-observation-prefix-*
             - ci/wan-coupled-cells-*
             - ci/reused-prefix-joint-*
+            - ci/prefix-receiver-direction-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -102,6 +103,10 @@ jobs:
                       /scripts/reused_prefix_joint_bound.py
                       /scripts/reused_prefix_dispatch.py
                       /scripts/audit_reused_prefix_joint_bound.py
+                      /scripts/prefix_receiver_direction.py
+                      /scripts/audit_prefix_receiver_direction.py
+                      /reports/statistics/2026-12-17-reused-prefix-joint/index.json
+                      /reports/statistics/2026-12-17-reused-prefix-joint/evidence.zip
                       /reports/statistics/2026-12-17-packet-permutation-orbit/evidence.zip
                       /reports/statistics/2026-12-17-packet-permutation-orbit/index.json
                       /reports/statistics/2026-12-17-wan-source-moments/index.json
@@ -209,7 +214,7 @@ jobs:
               run: |
                   awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/rank-observer-requirements.txt"
                   test -s "$RUNNER_TEMP/rank-observer-requirements.txt"
-                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* || "$GITHUB_REF_NAME" == ci/code-observation-prefix-* || "$GITHUB_REF_NAME" == ci/wan-coupled-cells-* || "$GITHUB_REF_NAME" == ci/reused-prefix-joint-* ]]; then
+                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* || "$GITHUB_REF_NAME" == ci/code-observation-prefix-* || "$GITHUB_REF_NAME" == ci/wan-coupled-cells-* || "$GITHUB_REF_NAME" == ci/reused-prefix-joint-* || "$GITHUB_REF_NAME" == ci/prefix-receiver-direction-* ]]; then
                       printf '%s\n' scipy==1.18.1 >> "$RUNNER_TEMP/rank-observer-requirements.txt"
                   fi
                   python -m pip install -r "$RUNNER_TEMP/rank-observer-requirements.txt"
@@ -229,6 +234,7 @@ jobs:
                       ci/code-observation-prefix-*) audit=scripts/audit_code_observation_prefix.py ;;
                       ci/wan-coupled-cells-*) audit=scripts/audit_wan_coupled_cells.py ;;
                       ci/reused-prefix-joint-*) audit=scripts/audit_reused_prefix_joint_bound.py ;;
+                      ci/prefix-receiver-direction-*) audit=scripts/audit_prefix_receiver_direction.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
