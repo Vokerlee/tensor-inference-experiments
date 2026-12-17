@@ -13,6 +13,8 @@ from ltx_partial_tile_service import (
     N, PORTS, RHS_STATES, ROUTES, device_receiver, direct_plan, tile_schedules, transformed_plan,
 )
 
+from ltx_receiver_support_limits import controls as sign_controls, point_support
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PITCH = 8
@@ -78,17 +80,23 @@ def eligible(energy, errors, tolerance):
 
 def compare():
     controls()
+    sign_controls()
     count = materialization_check(frozen_ledger())
     numerical, counters = Counter(), Counter()
     cohorts = defaultdict(Counter)
     witnesses = {}
     records = []
     geometry = {}
+    removal = Counter()
+    removal_masks = []
     for desc, region, tile, values in panel_tiles():
         channels = desc["channels"]
         operator = desc["operator"]
         terms = atomic_metrics(values)
         records.append([operator, region, list(tile), terms])
+        support, removed = point_support(values[0], channels)
+        removal.update(support)
+        removal_masks.append(removed)
         per_tile = {}
         for receiver, mask, sites, groups in masks():
             energy, *error = subset_metrics(terms[receiver], mask)
@@ -142,6 +150,7 @@ def compare():
         snapshots.append(dict(channels=channels, sites=sites, port=port, rate=rate, data=measured))
     return dict(records=records, counters=counters, numerical=numerical, fixed_vs_dynamic=dynamic,
                 controls=count, witnesses=witnesses, snapshots=snapshots,
+                oracle_relu_support=dict(counters=removal, masks=removal_masks),
                 geometry=[[list(key), value] for key, value in sorted(geometry.items())])
 
 
