@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50060199427,
+  "job": 154328686678,
+  "source_tag": "snapshot/ltx-coordinate-repair-v5-20261217",
+  "source_commit": "aeda919c9a30aac80ae63065a80bf821904eccd9",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-banked-lowering-schedule.yml",
+      "bytes": 6299,
+      "sha256": "32da62ee7baa09b820524221ea647076bf60e91f9cbb57316796b2881c079036"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/audit_ltx_normalized_geometry.py",
+      "bytes": 7372,
+      "sha256": "ad7758ecc2f2cbdb0da1288d39fda45b53fbc860fdf0dd05360cb0cfe6dc2f34"
+    },
+    {
+      "path": "scripts/audit_ltx_coordinate_repair.py",
+      "bytes": 10102,
+      "sha256": "f7c7c7a60f64028cc7036fdaf1dfda6b30919c7f43779ecd6e191c8c37d861e1"
+    },
+    {
+      "path": "scripts/normalized_coordinate_repair.py",
+      "bytes": 3586,
+      "sha256": "0ef47879535edcc9dca953e2fd7f38a89c126235a5dd8f745e256adbddf3b5c9"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24762,
+      "sha256": "129e309bb4a4cc374e0f0b96d9c8dd5009a59c3be3554b68a7e5d6079699b16c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/normalized_receiver_bounds.py",
+      "bytes": 2453,
+      "sha256": "61cda8c19283158f58d7cb5132be3b14cac789e3e870a0a45a280e602652dd43"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json",
+      "bytes": 1251,
+      "sha256": "122ae7eafa88fe5c865fe48578bfc06c9330806c2cf75dc44d75a96877c4a746"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-full-encoded-decoder/ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py",
+      "bytes": 64433,
+      "sha256": "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json",
+      "bytes": 97445,
+      "sha256": "59484738246a6c945688ba340b569a8073446d2661acf1690c8060b121660b3b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz",
+      "bytes": 1023237,
+      "sha256": "b0595590c815f7ce5bc541f5ffe5eebad2094b4a259174e1a69969f7057e2a1a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-outputs.npz",
+      "bytes": 1021885,
+      "sha256": "d5e6767e600d6b9bae6924e54c424ac7779c539384275c1be1794ddc40365f0c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-outputs.npz",
+      "bytes": 1023022,
+      "sha256": "93bba53f0021d5ea004f6552fc9a4195c6befb310976fb28b43e9865f0d7c608"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-outputs.npz",
+      "bytes": 1024124,
+      "sha256": "a12af7b0e898576cfecd48b6df51baaf5988c0dc82ce1528ef575b6d3dbbfcf9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-outputs.npz",
+      "bytes": 1025336,
+      "sha256": "73c39e0b13d0f0c768e2a8d545876f29da62f46996e03ae84978352a3e0174a2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz",
+      "bytes": 1996566,
+      "sha256": "fe2a433a6147de656a0df64e372c37a881765482bbeb8ab82449b018215ea1be"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-outputs.npz",
+      "bytes": 1991440,
+      "sha256": "ee40c098dbfef18a7e9f1f78ad55949493e2efeedcce2221849e7ce2ddae26b0"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-outputs.npz",
+      "bytes": 1993607,
+      "sha256": "4a26f647c04e7f135f99d2bf5a3db8435286bc7d59146ff6afce1534c5c0e012"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-outputs.npz",
+      "bytes": 2000657,
+      "sha256": "9d3c430e6da20480987003568220146ed054e798b81b4eb7d3d4cbfe3b71ca33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-outputs.npz",
+      "bytes": 2006622,
+      "sha256": "b336d2a872bdd7c690b47d15dafec6a10bbf5846e773bc26e58c9e6d6653e6c9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz",
+      "bytes": 2007305,
+      "sha256": "2a616af86513335933447fd78edeb52bc18e1dcf17eb92ab8389a418626a6b81"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-outputs.npz",
+      "bytes": 2001908,
+      "sha256": "8eff633338dc4cf8cd6edb5897649edc4d0c6341f3d34fd3380673754303c91d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-outputs.npz",
+      "bytes": 2003722,
+      "sha256": "4b93a31f55a54b9bef3b3e7edcdbd0b68036dff7eb90f30a33ef27496919bd8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-outputs.npz",
+      "bytes": 1995716,
+      "sha256": "59e208e9b95e1059f5c8d51fa54d17358f3087e8ce0b61cff8275cdfa2f5c221"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-outputs.npz",
+      "bytes": 1996853,
+      "sha256": "4496dca33d7edb119a05ec47862720ad646566e0f731241f9545dc25d222e5aa"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz",
+      "bytes": 991825,
+      "sha256": "35e96866f602cdad93819c37ca0fa396e3090ef52491396af9792b2810e44d7d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-outputs.npz",
+      "bytes": 993932,
+      "sha256": "8356f86d50a896d1b15c38e58c5b08161d608c89867600d425e59948c8fd76f4"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-outputs.npz",
+      "bytes": 993149,
+      "sha256": "38810e88ac8eecc8625c0614c2d6cc3391684e630ba5b58155582eb11f9102e2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-outputs.npz",
+      "bytes": 995778,
+      "sha256": "7558668499ecb5e40e873450a2bbf23c0d766b64e48fdc30e76fc176d4a5c44a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-outputs.npz",
+      "bytes": 995070,
+      "sha256": "a8aacece68e347cedb6b606839efba44eb09c7891129cf77e23e8672a8acf7ee"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 377275,
+      "sha256": "76fc4347212967ca6fa5b6e7bdf6c105a80fa7b2359329bd5510d74563989b53"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5687,
+      "sha256": "5cb86b0bef67643faf507073e812816008efa70b4d4d53183af551f77661e379",
+      "payload_bytes": 49763,
+      "payload_sha256": "da1844956b5900492dba0837400e3981524ae3a0e9e4d30a06eeb9377bc6b8f2"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 296462,
+      "sha256": "27f26188af19e880dd006ac923b5179f516029a0cb200515034ba7d023e9277b",
+      "payload_bytes": 439323,
+      "payload_sha256": "4eea4d46e0d3ecd264ce98e705d7204763a2b4ca743d055c91de28fabcfa884e"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 315474,
+      "sha256": "74d4b9b8e0ceb56928bab01f962ec22cede88f499fae7e6a294ce26ee8b0ca9e",
+      "payload_bytes": 469965,
+      "payload_sha256": "170d88f5a1d1419a5e4043bb1eca059d6be30768c7e3509a4c6cccc20da7bb5c"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 316100,
+      "sha256": "fa2b1a9a4ec4b6fcf4011b3652a9bb60b5daebb124b18800b8df3d12366a2619",
+      "payload_bytes": 470696,
+      "payload_sha256": "1747436e049c7f447ae5081408ad33075853e86dd8bb77b45f7eeb9e9bdf003b"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 388895,
+      "sha256": "3845f68d5614b127ec8a58a64a177291942628733f8e59e02087b02025e8c7e1",
+      "payload_bytes": 563973,
+      "payload_sha256": "591f4e5c189d5ef75293a0b038fd62e1d3bfa3698e27f51bb81826f16370ad05"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50059032860,
+      "job": 154324679131,
+      "source_tag": "snapshot/ltx-coordinate-repair-v1-20261217",
+      "source_commit": "7a6dc8f2dd79f5eea4beba297eb8bd8183d6a7db",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "The stored and decoded legacy ledger use distinct digest fields."
+    },
+    {
+      "run": 50059176514,
+      "job": 154325172905,
+      "source_tag": "snapshot/ltx-coordinate-repair-v2-20261217",
+      "source_commit": "4c406a4235919837b95e02695e303207bca2ba12",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50059566050,
+      "job": 154326509641,
+      "source_tag": "snapshot/ltx-coordinate-repair-v3-20261217",
+      "source_commit": "a72c17a377777d624e969ac8427937d3e70a5415",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50059817120,
+      "job": 154327363215,
+      "source_tag": "snapshot/ltx-coordinate-repair-v4-20261217",
+      "source_commit": "f7e8c1c20fc39835c359db7cee913b3697928d19",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ],
+  "overlap_checks": [
+    {
+      "run": 50059176514,
+      "matching_observations": 8820
+    },
+    {
+      "run": 50059566050,
+      "matching_observations": 8820
+    },
+    {
+      "run": 50059817120,
+      "matching_observations": 8820
+    }
+  ]
+}
