@@ -144,7 +144,7 @@ def controls():
     return checked+2
 
 
-def spectral_box_upper(message, decoder, eigen, bits):
+def spectral_box_upper(message, decoder, eigen, bits, probe_error=None):
     """Output energy envelope from one finite metadata word.
 
     The coordinates use exact leading singular vectors in this
@@ -159,8 +159,36 @@ def spectral_box_upper(message, decoder, eigen, bits):
     floor_square = ldexp(head_tag[1],head_tag[0]-bits)
     lower = np.asarray(bins,dtype=float)*step
     upper = lower+step
+    if probe_error is not None:
+        uncertainty=probe_error*np.sqrt(energy_upper)
+        lower-=uncertainty
+        upper+=uncertainty
     tail = eigen[len(bins)]
     end_low = eigen[:len(bins)]*np.square(lower-decoder)-tail*np.square(lower)
     end_high = eigen[:len(bins)]*np.square(upper-decoder)-tail*np.square(upper)
     envelope = max(0.,float(tail*energy_upper+np.sum(np.maximum(end_low,end_high))))
     return envelope,floor_square
+
+
+def prepare_integer_probes(basis):
+    """Prepare fixed signed INT8 coefficients with one dyadic scale per probe."""
+    peak=np.max(np.abs(basis),axis=0)
+    exponents=np.ceil(np.log2(peak/127)).astype(int)
+    step=np.ldexp(np.ones(len(peak)),exponents)
+    coefficients=np.rint(basis/step).astype(np.int64)
+    assert np.max(np.abs(coefficients))<=127
+    error=np.linalg.norm(basis-coefficients*step,axis=0)
+    return coefficients,step,error
+
+
+def integer_projections(prepared,codes,operand,lattice,unit):
+    """Sum source-probe products exactly in integer arithmetic before scaling."""
+    coefficients,step,_ = prepared
+    residual = tuple(q-(x<<lattice) for q,x in zip(codes,operand,strict=True))
+    absolute_sum = int(np.max(np.sum(np.abs(coefficients),axis=0)))
+    limit = max(map(abs,residual))*max(1,absolute_sum)
+    if limit < 1<<63:
+        sums = np.asarray(residual,dtype=np.int64)@coefficients
+    else:
+        sums = np.asarray(residual,dtype=object)@coefficients.astype(object)
+    return np.asarray(sums,dtype=float)*step/(unit*(1<<lattice))
