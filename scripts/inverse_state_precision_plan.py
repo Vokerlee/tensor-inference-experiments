@@ -8,13 +8,17 @@ from inverse_state_schedule import AXIS, RASTER, expression, identity, ready_pro
 
 WIDE = 512
 NARROW = 256
+HORIZONTAL = ((-1, 1, 0, 0), (0, 0, -1, 1))
 
 
-def influence(nodes, sinks, leaves=16):
+def influence(nodes, sinks, leaves=16, readout=None):
     """L1 output sensitivity to each value's additive quantization error."""
-    effects = [[0] * len(sinks) for _ in range(leaves + len(nodes))]
-    for output, sink in enumerate(sinks):
-        effects[sink][output] = 1
+    if readout is None:
+        readout = tuple(tuple(int(a == b) for a in range(len(sinks))) for b in range(len(sinks)))
+    effects = [[0] * len(readout) for _ in range(leaves + len(nodes))]
+    for output, row in enumerate(readout):
+        for sink, coefficient in zip(sinks, row, strict=True):
+            effects[sink][output] = coefficient
     for node in range(len(effects) - 1, leaves - 1, -1):
         for reference in nodes[node - leaves]:
             sign = 1 if reference >= 0 else -1
@@ -49,9 +53,9 @@ def required_bytes(nodes, sinks, steps, compressed, leaves=16):
     return peak
 
 
-def assign(nodes, sinks, steps, budget, leaves=16):
+def assign(nodes, sinks, steps, budget, leaves=16, readout=None):
     """Minimize a topology-only sensitivity cost over all feasible widths."""
-    weights = influence(nodes, sinks, leaves)
+    weights = influence(nodes, sinks, leaves, readout)
     # Live narrow membership is the sufficient state for future feasibility.
     # Preserve the least-cost full history reaching that state.
     states = {frozenset(): (0, 0, ())}
@@ -95,7 +99,7 @@ def controls():
     return checked
 
 
-def plan():
+def plan(readout=None):
     checks = controls()
     options = []
     shared = [4*i+j for i, j in product((1, 2), repeat=2)
@@ -104,7 +108,7 @@ def plan():
         order = tuple(leaf for leaf in RASTER if leaf != last) + (last,)
         nodes, sinks = expression("spatial", order)
         program = ready_program(nodes, sinks, order)
-        assignment = assign(nodes, sinks, program["steps"], 2048)
+        assignment = assign(nodes, sinks, program["steps"], 2048, readout=readout)
         if assignment is not None:
             cost, count, compressed = assignment
             bytes_used = required_bytes(nodes, sinks, program["steps"], set(compressed))
