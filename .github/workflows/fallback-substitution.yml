@@ -23,7 +23,17 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/fallback-substitution.yml
+                      /reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip
+                      /reports/statistics/2026-12-17-paired-prefix-bound/index.json
+                      /reports/statistics/2026-12-17-causal-operand-refinement/evidence.zip
+                      /reports/statistics/2026-12-17-causal-operand-refinement/index.json
                       /scripts/audit_fallback_substitution.py
+                      /scripts/receiver_safe_fallback_masks.py
+                      /scripts/learned_exact_operand_gap.py
+                      /scripts/exact_gap_capacity_certificate.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
                       /scripts/fallback_substitution.py
                       /scripts/exact_operand_gap.py
                       /scripts/exact_gap_recourse.py
