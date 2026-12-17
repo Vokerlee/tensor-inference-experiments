@@ -12,7 +12,7 @@ from binary_receiver_cut import gauge
 from gemm_receiver_route_selection import MODES, PARENT, graph
 from learned_gemm_causal_scales import PROTOCOL, captured, chunks, compile_kernel, encode, exact_norm_accept, output
 from receiver_sign_information import parity_graph, robust_cut
-from route_coupling_certificate import certificate, compile_with_gram, controls, dot, row_gram
+from route_coupling_certificate import certificate, compile_with_gram, controls, dot, row_gram, sign_set
 from route_coupling_payment import ledger, tail_control
 from wan_route_coupling import study as wan
 
@@ -65,6 +65,7 @@ def dataset():
     kernels = {name: compile_kernel(weights, name) for name in MODES}
     q = [[], []]
     deltas, reference = [], []
+    all_outputs = []
     for index, values in enumerate(inputs):
         want = [dot(row, values) + offset for row, offset in zip(weights, bias, strict=True)]
         outputs = []
@@ -76,11 +77,8 @@ def dataset():
             outputs.append(result)
         deltas.append(tuple(b - a for a, b in zip(*outputs, strict=True)))
         reference.append(want)
-    return [kernels[name].matrix for name in MODES], q, deltas, reference, identity
-
-
-def sign_set(lo, hi):
-    return tuple(v for v, possible in ((-1, lo < 0), (0, lo <= 0 <= hi), (1, hi > 0)) if possible)
+        all_outputs.append(tuple(outputs))
+    return [kernels[name].matrix for name in MODES], q, deltas, reference, all_outputs, identity
 
 
 def interactions(cases, bank, sources, deltas):
@@ -141,7 +139,9 @@ def graph_controls(reference, records, bank):
 
 
 def gemm():
-    weights, q, deltas, reference, identity = dataset()
+    from route_coupling_scope import supports
+
+    weights, q, deltas, reference, outputs, identity = dataset()
     _, edges = graph()
     pairs = [(offset + i, offset + j) for offset in range(0, len(deltas), 8) for i, j, _, _ in edges]
     study = []
@@ -160,8 +160,11 @@ def gemm():
             frontier = interactions(pairs, bank, sources, deltas)
             dimension = len(rows[0])
             payments = ledger(8, 12, dimension, 8 * 128 * 768, expanded)
+            groups = [(reference[i:i + 8], *map(tuple, zip(*outputs[i:i + 8], strict=True)))
+                      for i in range(0, len(outputs), 8)]
+            scope = supports(groups, frontier, gain, [(i, j) for i, j, _, _ in edges], (3, 6), MULTIPLIERS)
     return dict(capture=identity, rows=len(deltas), edges=len(pairs), variants=study,
-                expanded_pilots=frontier, payments=payments)
+                expanded_pilots=frontier, payments=payments, scope=scope)
 
 
 def main():
