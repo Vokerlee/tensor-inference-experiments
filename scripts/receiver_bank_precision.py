@@ -82,6 +82,7 @@ def compare_all_sites(channels, width, case, bits=8):
                     value *= 4
                 partials[key] = rounded(partials.get(key, 0) + rounded(value))
         scores = {}
+        separable = {}
         for site, out in product(sites, range(OUTPUTS)):
             if route == "direct":
                 raw = partials[site, out]
@@ -90,11 +91,33 @@ def compare_all_sites(channels, width, case, bits=8):
                 raw = 0
                 for i, j in sorted(dependencies((site,))):
                     raw = rounded(raw + OUTPUT[y][i] * OUTPUT[x][j] * partials[(i, j), out])
-            ref = max(0, references[site, out] + 4 * residual[site, out])
-            observed = max(0, raw + 4 * residual[site, out])
-            scores[site, out] = (ref**2, (ref - observed)**2, max(0, references[site, out]) != ref)
+                value = separable_inverse(site, out, partials)
+                separable[site, out] = receiver_score(references[site, out], value, residual[site, out])
+            scores[site, out] = receiver_score(references[site, out], raw, residual[site, out])
         profiles[route] = scores
+        if separable:
+            profiles["winograd-separable"] = separable
     return profiles
+
+
+def separable_inverse(site, out, partials):
+    y, x = site
+    result = 0
+    for j, right in enumerate(OUTPUT[x]):
+        if not right:
+            continue
+        intermediate = 0
+        for i, left in enumerate(OUTPUT[y]):
+            if left:
+                intermediate = rounded(intermediate + left * partials[(i, j), out])
+        result = rounded(result + right * intermediate)
+    return result
+
+
+def receiver_score(exact, estimate, residual):
+    reference = max(0, exact + 4 * residual)
+    observed = max(0, estimate + 4 * residual)
+    return reference**2, (reference - observed)**2, max(0, exact) != reference
 
 
 def feasibility(scores, sites, tolerance):
