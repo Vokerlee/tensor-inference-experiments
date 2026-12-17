@@ -61,6 +61,12 @@ jobs:
                       /scripts/ltx_sparse_result_frontier.py
                       /scripts/ltx_static_padding_bank.py
                       /scripts/operand_link_reservation.py
+                      /scripts/audit_protected_metadata_link.py
+                      /scripts/protected_metadata_link.py
+                      /reports/statistics/2026-12-17-protected-metadata-allocation/evidence.zip
+                      /reports/statistics/2026-12-17-protected-metadata-allocation/index.json
+                      /reports/statistics/2026-12-17-operand-link-reservation/evidence.zip
+                      /reports/statistics/2026-12-17-operand-link-reservation/index.json
                       /scripts/paired_convolution_lowering.py
                       /scripts/paired_prefix_bound.py
                       /scripts/paired_prefix_service.py
@@ -80,7 +86,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/learned_operand_link.py --output results/operand-link-reservation
+                  audit=scripts/learned_operand_link.py
+                  if [[ "$GITHUB_REF_NAME" == ci/operand-link-reservation-metadata-* ]]; then
+                      audit=scripts/audit_protected_metadata_link.py
+                  fi
+                  /usr/bin/time -v timeout 180s python "$audit" --output results/operand-link-reservation
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
