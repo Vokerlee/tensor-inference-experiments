@@ -13,11 +13,22 @@ class Word:
     uses: tuple[int, ...]
 
 
+def match_available(calendar, jobs, cut):
+    """Maximum-cardinality matching of unit read intervals to available slots."""
+    free = list(calendar[bisect_left(calendar, cut):])
+    reads = {}
+    for deadline, ready, key in sorted(jobs):
+        index = bisect_left(free, ready)
+        if index < len(free) and free[index] < deadline:
+            reads[key] = free.pop(index)
+    return reads
+
+
 def reload_bound(words, slots, cut):
     """Minimum carry at this cut when considering the next use of every word."""
     future = [[] for _ in slots]
     carry = 0
-    for word in words:
+    for key, word in enumerate(words):
         first = bisect_left(word.uses, cut + 1)
         if first == len(word.uses):
             continue
@@ -25,19 +36,11 @@ def reload_bound(words, slots, cut):
         deadline = min(word.expiry, word.uses[first])
         carry += 1
         if ready < deadline:
-            future[word.bank].append((deadline, ready))
+            future[word.bank].append((deadline, ready, key))
     # Unit outputs with interval eligibility. In increasing deadline
     # order, giving a job its earliest available slot maximizes cardinality.
-    for calendar, jobs in zip(slots, future, strict=True):
-        if not jobs:
-            continue
-        free = list(calendar[bisect_left(calendar, cut):])
-        for deadline, ready in sorted(jobs):
-            index = bisect_left(free, ready)
-            if index < len(free) and free[index] < deadline:
-                free.pop(index)
-                carry -= 1
-    return carry
+    return carry - sum(len(match_available(calendar, jobs, cut))
+                       for calendar, jobs in zip(slots, future, strict=True) if jobs)
 
 
 def read_groups(word, splits):
