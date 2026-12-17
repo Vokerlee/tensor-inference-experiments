@@ -53,6 +53,24 @@ def spectral_window(gram, baseline, power=4):
     return dict(baseline=baseline, upper=ceiling, lower=best, power=power)
 
 
+def dyadic_metric(weights, group, spectral_cap, gram):
+    """Compile a diagonal source metric using only decoded weight column norms."""
+    from itertools import chain
+
+    columns = tuple(zip(*weights, strict=True))
+    assert len(columns) % group == 0
+    energies = [sum(x * x for x in col) for col in columns]
+    peaks = [max(energies[i:i + group]) for i in range(0, len(columns), group)]
+    powers = [(energy.bit_length() - 1) // 2 if energy else 0 for energy in peaks]
+    base = min(powers)
+    shifts = tuple(chain.from_iterable((value - base,) * group for value in powers))
+    largest = max(shifts)
+    normalized = [[x << (largest - shift) for x, shift in zip(row, shifts, strict=True)] for row in weights]
+    covariance = gram(tuple(zip(*normalized, strict=True)))
+    ceiling = spectral_window(covariance, spectral_cap(covariance))["upper"]
+    return dict(group=group, shifts=shifts, exponent=2 * largest, cap=ceiling)
+
+
 def controls():
     window = spectral_window([[4, 0], [0, 1]], 4)
     assert window["lower"] == window["upper"] == 4
