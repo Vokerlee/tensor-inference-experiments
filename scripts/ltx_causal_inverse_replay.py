@@ -10,7 +10,8 @@ from math import ldexp, sqrt
 from pathlib import Path
 
 from causal_inverse_precision import (
-    BF16, FP32, HALF, POT8, WidthController, actual_radius, controls, encode, float32, observations,
+    BF16, FP32, HALF, HYBRID, POT8, WidthController, actual_format, actual_radius, controls,
+    encode, float32, observations,
 )
 from inverse_state_schedule import identity
 from inverse_rounding_certificate import RoundingEnvelope, relative, rms_site
@@ -22,7 +23,7 @@ from ltx_norm2_lowering_comparison import CONFIG
 from ltx_sparse_result_frontier import archive_row
 
 
-MODES = ("fixed", "bf16", "float", "integer", "fixed_half")
+MODES = ("fixed", "bf16", "float", "integer", "fixed_half", "hybrid", "hybrid_int")
 
 
 def execute(planes, controller, fixed=None, fixed_mode=BF16):
@@ -54,7 +55,7 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
         if fixed and fixed_mode == HALF:
             queried = node in compressed
         else:
-            queried = (not fixed and len(options) > 1) or any(row[0] in (HALF, POT8) for row in options)
+            queried = (not fixed and len(options) > 1) or any(row[0] in (HALF, HYBRID, POT8) for row in options)
         peak = max(map(abs, values)) if queried else 0.0
         if queried:
             if peak > 2.0**120:
@@ -66,7 +67,7 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
             if target == HALF and peak > 65504.0:
                 raise OverflowError("the fixed binary16 state exceeds its declared range")
         else:
-            proxy_mode = BF16 if controller.modes == (FP32, BF16) else HALF
+            proxy_mode = controller.modes[1]
             scale = actual_radius(peak, proxy_mode)
             if forecast is None and queried:
                 forecast = scale
@@ -83,7 +84,7 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
         envelope.visit(node, mode, measured, values, live[node])
         if mode != FP32:
             counts["certificate_residual_lanes"] += len(values)
-        actual = BF16 if mode == HALF and peak > 65504.0 else mode
+        actual = actual_format(peak, mode)
         counts[actual] += 1
         peak_bytes = max(peak_bytes, controller.occupied(after, state))
     assert live.keys() == set(controller.sinks) and peak_bytes <= controller.budget
