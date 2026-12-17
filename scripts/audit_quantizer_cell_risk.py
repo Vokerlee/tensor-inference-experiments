@@ -18,6 +18,7 @@ from dyadic_signed_packet_ceiling import packet_signs
 from interval_relative_risk import upper_risk
 from packet_residual_envelope import packet_gram, partition
 from quantizer_cell_support import intervals, signed_cell
+from quantizer_cell_reflections import alternate, reflect
 from receiver_column_partitions import compile_partitions
 
 
@@ -65,7 +66,16 @@ def controls():
             checked += 1
     cap = upper_risk(np.zeros(2), np.asarray((.25, 0.)), np.asarray((0., 1.)), 5, np.asarray(((-.5, .5),)))
     assert cap < -.62
-    return checked + 1
+    for normal in ((1, 1, -2), (1, 1, -1, -1)):
+        for values in product(range(-2, 4), repeat=len(normal)):
+            other = reflect(values, normal)
+            if other is None:
+                continue
+            assert reflect(other, normal) == values
+            assert sum(values) == sum(other) and square_norm(values) == square_norm(other)
+            checked += 1
+    assert reflect((0, 0, 0, 2), (1, 1, -1, -1)) == (1, 1, -1, 1)
+    return checked + 2
 
 
 def geometry(matrix, signs, layout):
@@ -166,6 +176,21 @@ def assess(case, counters, root_signs, source_signs):
                 numerator, denominator = square_norm(error), square_norm(r)
                 details = evaluate(codes[index], case.inputs[index], bits, y, error, matrices, signs, layout,
                                    spans, exponent)
+                reflection = None
+                if case.domain == "gemm-fixed" and bits == 8:
+                    reflection = alternate(matrix, exponent, signs, layout, spans, case.inputs[index], codes[index],
+                                           bits, y, 20261217 + index, rounds=12)
+                    if reflection["candidate"] is not None:
+                        reflection["encoded"] = codes[index]
+                        reflection["original"] = case.inputs[index]
+                        reflection["signs"] = signs.tolist()
+                        reflection["groups"] = layout.groups
+                        reflection["widths"] = sizes
+                    result_key = f"{case.domain}/{case.route}/{case.receiver}/{budget}/8/64"
+                    counters[f"{result_key}/reflection"] += int(reflection["candidate"] is not None)
+                    strict = next(item for item in details if item["divisor"] == 64)
+                    alternate_risk = reflection["risk"] / square_norm(y)
+                    assert all(upper >= alternate_risk - 1e-8 for upper in strict["bounds"].values())
                 for row in details:
                     divisor = row["divisor"]
                     truth = numerator*divisor**2 <= denominator
@@ -180,7 +205,7 @@ def assess(case, counters, root_signs, source_signs):
                         assert not accepted or truth
                         counters[f"{result_key}/{label}"] += int(accepted)
                 result.append(dict(budget=budget, bits=bits, row=index, error=numerator, signal=denominator,
-                                   details=details))
+                                   details=details, reflection=reflection))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, records=result)
 
 
