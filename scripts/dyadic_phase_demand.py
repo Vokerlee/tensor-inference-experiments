@@ -62,7 +62,7 @@ def demand_choices(prefix, ordinary, useful, support, widths, releases, stop, no
         contributors = support[stop][lane]
         if not contributors:
             continue
-        words = sum(widths[index] for index in contributors)
+        words = sum((widths[index] + 63) // 64 for index in contributors)
         data_ready = max(releases[i] - budget.lead for i in contributors)
         expires = min(releases[i] - budget.lead + budget.residence for i in contributors)
         start = max(earliest, data_ready)
