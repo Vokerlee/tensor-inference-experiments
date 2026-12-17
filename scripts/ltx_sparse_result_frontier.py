@@ -290,6 +290,28 @@ def panel_data(mode, region, panel, regions, masks, timing, geometric):
     return groups, tuple(issued), first, first + pitch * (packet - 1), dict(counts)
 
 
+def witness_checks(mode, region, regions, masks, calendars):
+    lhs, rhs, (planes, source_rows, reduction, panels), _, _ = masks
+    units = 4 if mode == MODES[0] else 1
+    certified = []
+    for case in calendars:
+        witness = case["bypass"]["witness"]
+        affirmatives = 0
+        if witness:
+            requests = []
+            for index in witness:
+                tile, offset = divmod(index, units * planes * reduction)
+                source_unit, k = divmod(offset, reduction)
+                unit, plane = divmod(source_unit, planes)
+                source = archive_row(mode, region, regions, tile, unit)
+                requests.append((lhs[(plane * source_rows + source) * reduction + k], plane * reduction + k))
+            assert len(requests) == 16
+            affirmatives = sum(all(nonzero and rhs[key * panels + panel] for nonzero, key in requests)
+                               for panel in range(panels))
+        certified.append(affirmatives)
+    return certified
+
+
 def edges(rows):
     enable, disable = {}, {}
     for row in rows:
@@ -448,7 +470,9 @@ def main():
             for region, (lanes, mask) in enumerate(geometry):
                 bank = region_calendars(mode, row["channels"], mask)
                 assert all(case["bypass"]["active_packets"] == sum(value > 0 for value in lanes) for case in bank)
-                banks.append(dict(operator=row["operator"], region=region, mode=mode, calendars=bank))
+                affirmatives = witness_checks(mode, region, row["samples"], masks, bank)
+                banks.append(dict(operator=row["operator"], region=region, mode=mode, calendars=bank,
+                                  affirmative_panels=affirmatives, panels=work["Npanels"]))
                 partition.extend(inspect_panel(mode, panel, region, row, masks, timing, lanes)
                                  for panel in range(work["Npanels"]))
             assert sum(case["issued"] for case in partition) == work["conditional_zero_gated_vectors"]
