@@ -12,8 +12,12 @@ from math import ceil, prod
 from pathlib import Path
 from zipfile import ZipFile
 
-from ltx_banked_lowering_schedule import MODES, feed, load
+from ltx_banked_lowering_schedule import MODES, feed, load, packet_groups
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, load_array
+
+
+NATIVE = ARCHIVE.parent / "2026-12-02-ltx-native-convolution-captures"
+NATIVE_REPORT = NATIVE / "ltx-bitchecked-native128-20261202/report.json.gz"
 
 
 def bits(mask):
@@ -184,7 +188,8 @@ def load_masks(row, work, mode, hashes):
     assert lhs_shape == (planes, source_rows, reduction)
     assert rhs_shape == (planes, reduction, panels) and codes_shape == (*lhs_shape, 256)
     assert result_shape == (planes, source_rows, outputs)
-    assert lhs == bytes(codes.count(0, 256*i, 256*(i+1)) != 256 for i in range(len(lhs)))
+    code_counts = tuple(256 - codes.count(0, 256*i, 256*(i+1)) for i in range(len(lhs)))
+    assert lhs == bytes(count > 0 for count in code_counts)
     assert all(value in (0, 1) for value in rhs)
     kept = 0
     checked_zeros = 0
@@ -200,7 +205,7 @@ def load_masks(row, work, mode, hashes):
         kept += active
     assert kept == work["conditional_zero_gated_vectors"]
     assert panels * source_rows * planes * reduction == work["integer_partial_vectors"]
-    return lhs, rhs, (planes, source_rows, reduction, panels), checked_zeros
+    return lhs, rhs, (planes, source_rows, reduction, panels), code_counts, checked_zeros
 
 
 def archive_row(mode, region, regions, tile, unit):
@@ -212,10 +217,46 @@ def archive_row(mode, region, regions, tile, unit):
     return region * 32 + time * 16 + (top + dy) * 4 + left + dx
 
 
-def panel_data(mode, region, panel, regions, masks, timing):
-    lhs, rhs, (planes, source_rows, reduction, panels), _ = masks
+def sample_origin(row, region):
+    tile = row["tile"]
+    grid = tuple(size // width for size, width in zip(row["output_shape"][2:], tile, strict=True))
+    assert row["output_shape"][0] == 1 and prod(grid) == row["complete_regions"]
+    denominator = max(1, row["samples"] - 1)
+    index, remainder = divmod(region * (prod(grid) - 1), denominator)
+    if 2 * remainder > denominator or (2 * remainder == denominator and index % 2):
+        index += 1
+    time, spatial = divmod(index, grid[1] * grid[2])
+    row_index, column = divmod(spatial, grid[2])
+    return tuple(i * width for i, width in zip((time, row_index, column), tile, strict=True))
+
+
+def geometric_lanes(mode, native, region):
+    assert native["module_padding"] == [0, 1, 1] and native["padding_mode"] == "zeros"
+    assert native["kernel"] == [3, 3, 3] and native["stride"] == native["dilation"] == [1, 1, 1]
+    origin = sample_origin(native, region)
+
+    def valid(word):
+        row, x, _ = word
+        t, y = divmod(row, 6)
+        return all(0 <= start + offset - pad < limit for start, offset, pad, limit in
+                   zip(origin, (t, y, x), native["module_padding"], native["input_shape"][2:], strict=True))
+
+    result = []
+    for group in packet_groups(mode, native["input_shape"][1] // 16):
+        for _, words in group:
+            if mode == MODES[0]:
+                result.append(16 * sum(map(valid, words)))
+            else:
+                assert len(words) % 4 == 0
+                result.append(16 * sum(any(map(valid, words[i:i+4])) for i in range(0, len(words), 4)))
+    return result
+
+
+def panel_data(mode, region, panel, regions, masks, timing, geometric):
+    lhs, rhs, (planes, source_rows, reduction, panels), code_counts, _ = masks
     units = 4 if mode == MODES[0] else 1
     groups = [[] for _ in range(8)]
+    counts = Counter()
     issued = []
     first = timing["first_prepare"] + (2 if mode == MODES[0] else 6)
     pitch = timing["prep_pitch"]
@@ -227,16 +268,30 @@ def panel_data(mode, region, panel, regions, masks, timing):
             for k in range(reduction):
                 key = plane * reduction + k
                 tick = first + packet * pitch
+                lanes = geometric[packet]
                 packet += 1
-                if rhs[key * panels + panel]:
-                    nonzero = bool(lhs[(plane * source_rows + source) * reduction + k])
+                index = (plane * source_rows + source) * reduction + k
+                assert code_counts[index] <= lanes <= 256
+                if not rhs[key * panels + panel]:
+                    counts["rhs_skip"] += 1
+                else:
+                    nonzero = bool(lhs[index])
                     observed[key] = (nonzero, tick)
-                    if nonzero:
+                    if not lanes:
+                        counts["padding_skip"] += 1
+                    elif nonzero:
                         active.append(key)
+                        counts["issued"] += 1
+                        counts["geometric_live_lanes"] += lanes
+                        counts["nonzero_code_lanes"] += code_counts[index]
+                    else:
+                        counts["data_skip"] += 1
             groups[tile].append(observed)
             issued.append(tuple(active))
     assert packet == 8 * units * planes * reduction
-    return groups, tuple(issued), first, first + pitch * (packet - 1)
+    assert sum(counts[key] for key in ("padding_skip", "data_skip", "rhs_skip", "issued")) == packet
+    assert len(geometric) == packet
+    return groups, tuple(issued), first, first + pitch * (packet - 1), dict(counts)
 
 
 def edges(rows):
@@ -281,8 +336,8 @@ def observe(observations, sizes, parents):
                 lower=lower, best=best, proof=proof, order=witness)
 
 
-def inspect_panel(mode, panel, region, row, masks, timing):
-    groups, issued, first, last = panel_data(mode, region, panel, row["samples"], masks, timing)
+def inspect_panel(mode, panel, region, row, masks, timing, geometric):
+    groups, issued, first, last, counts = panel_data(mode, region, panel, row["samples"], masks, timing, geometric)
     planes, _, reduction, _ = masks[2]
     parents = precedence(issued, planes * reduction)
     size = 2048 if mode == MODES[0] else 10240
@@ -292,7 +347,7 @@ def inspect_panel(mode, panel, region, row, masks, timing):
         fine = observe([edges([unit]) for group in groups for unit in group], (512,) * 32, parents)
     return dict(operator=row["operator"], region=region, panel=panel, mode=mode,
                 coarse=coarse, fine=fine, first_packet=first, last_packet=last,
-                issued=sum(map(len, issued)), dense=len(issued) * reduction)
+                issued=sum(map(len, issued)), dense=len(issued) * reduction, classification=counts)
 
 
 def simulate_peak(supports, sizes, order):
@@ -352,25 +407,34 @@ def main():
     args = parser.parse_args()
     checked = controls()
     ledger, _, parent = load()
+    native_bytes = gzip.decompress(NATIVE_REPORT.read_bytes())
+    native_hash = sha256(native_bytes).hexdigest()
+    assert native_hash == ledger["capture_report_sha256"]
+    native = json.loads(native_bytes)
+    assert native["checkpoint"] == ledger["checkpoint"] and native["capture_matches_native_bytes"]
     manifest = json.loads((ARCHIVE / "evidence.json").read_bytes())
     hashes = {item["archive"]: item["sha256"] for item in manifest["files"]}
     panels = []
     zero_values = 0
     for row in ledger["operators"]:
+        native_row = native["calls"][row["operator"]]
+        assert row["layer"] == native_row["layer"] and row["samples"] == native_row["samples"]
+        assert row["native_arrays_sha256"] == native_row["arrays_sha256"]
         for mode in MODES:
             work = next(s for s in row["schemes"] if s["scheme"] == mode)
             masks = load_masks(row, work, mode, hashes)
             zero_values += masks[-1]
             _, timing = feed(mode, row["channels"], "aligned", False, 1, 1 if mode == MODES[0] else 4)
             assert "first_prepare" in timing
-            partition = [inspect_panel(mode, panel, region, row, masks, timing)
-                         for region, panel in product(range(row["samples"]), range(work["Npanels"]))]
+            geometry = [geometric_lanes(mode, native_row, region) for region in range(row["samples"])]
+            partition = [inspect_panel(mode, panel, region, row, masks, timing, lanes)
+                         for region, lanes in enumerate(geometry) for panel in range(work["Npanels"])]
             assert sum(case["issued"] for case in partition) == work["conditional_zero_gated_vectors"]
             assert sum(case["dense"] for case in partition) == work["integer_partial_vectors"]
             panels.extend(partition)
     assert len(panels) == 2 * len({(p["operator"], p["region"], p["panel"]) for p in panels})
     args.output.mkdir(parents=True, exist_ok=False)
-    result = dict(controls=checked, parent=parent, operators=len(ledger["operators"]),
+    result = dict(controls=checked, parent=parent, native_source=native_hash, operators=len(ledger["operators"]),
                   zero_result_values=zero_values, panels=panels)
     (args.output / "report.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
     print(f"Verified {checked} small legal orders and {len(panels)} learned panel/lowering pairs", flush=True)
