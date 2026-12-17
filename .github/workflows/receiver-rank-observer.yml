@@ -6,6 +6,7 @@ on:
         branches:
             - ci/receiver-rank-observer-*
             - ci/piecewise-receiver-observer-*
+            - ci/normalized-cone-observer-*
 
 permissions:
     contents: read
@@ -58,6 +59,7 @@ jobs:
                       /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz
                       /scripts/audit_receiver_rank_observer.py
                       /scripts/audit_piecewise_receiver_observer.py
+                      /scripts/audit_normalized_cone_observer.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -78,6 +80,8 @@ jobs:
                       /scripts/learned_rank_geometry_inputs.py
                       /scripts/receiver_rank_observer.py
                       /scripts/dyadic_signed_observer.py
+                      /scripts/ellipsoid_cone.py
+                      /scripts/normalized_receiver_bounds.py
                       /scripts/observed_receiver_box.py
                       /scripts/piecewise_receiver_observer.py
                       /scripts/learned_spatial_contrast_lowering.py
@@ -111,10 +115,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 420
-                  audit=scripts/audit_receiver_rank_observer.py
-                  if [[ "$GITHUB_REF_NAME" == ci/piecewise-receiver-observer-* ]]; then
-                      audit=scripts/audit_piecewise_receiver_observer.py
-                  fi
+                  case "$GITHUB_REF_NAME" in
+                      ci/piecewise-receiver-observer-*) audit=scripts/audit_piecewise_receiver_observer.py ;;
+                      ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
+                      *) audit=scripts/audit_receiver_rank_observer.py ;;
+                  esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
             - name: Preserve complete evidence in the job log
               if: always()
