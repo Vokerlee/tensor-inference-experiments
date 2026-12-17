@@ -18,6 +18,8 @@ class Service:
     rhs_slots: int
     observation: int = 0
     result_sizes: tuple = (1, 1)
+    rhs_sizes: tuple = (0, 0)
+    rhs_capacity: int | None = None
 
 
 @dataclass(frozen=True)
@@ -51,7 +53,14 @@ def context_cost(service, resident, last, label):
     new = 1 << label
     miss = service.refill[label] if not resident & new else 0
     setup = service.setup if last is not None and last != label else 0
-    return miss + setup, (resident | new) if service.rhs_slots == 2 else new
+    updated = (resident | new) if service.rhs_slots == 2 else new
+    if service.rhs_capacity is not None:
+        if service.rhs_sizes[label] > service.rhs_capacity:
+            # Oversized layouts stream, without retained whole-layout banks.
+            updated = 0
+        elif sum(service.rhs_sizes[j] for j in range(2) if updated & (1 << j)) > service.rhs_capacity:
+            updated = new
+    return miss + setup, updated
 
 
 def boundary_data(group, edges, preserve_labels):

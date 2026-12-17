@@ -124,6 +124,9 @@ jobs:
                       /scripts/wan_route_coupling.py
                       /scripts/whole_receiver_bounds.py
                       /scripts/whole_receiver_data.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/route_order_banked.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
