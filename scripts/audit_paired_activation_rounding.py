@@ -136,15 +136,37 @@ def quality(y, reference, error_radius_sq):
                 realized=[k for k in DIVISORS if signal and sse*k**2 <= signal])
 
 
+def reference_probe_floors(weights, bias, raw, scale, rows):
+    """Signed scalar products give a common lower norm bound for all encoders."""
+    prepared_rows = weights[rows]
+    predicted = prepared_rows @ np.asarray(raw, dtype=float) + bias[rows]
+    total_magnitude = np.abs(prepared_rows) @ np.abs(np.asarray(raw, dtype=float)) + np.abs(bias[rows])
+    unit = np.finfo(np.float64).eps / 2
+    gamma = (len(raw)+3)*unit / (1-(len(raw)+3)*unit)
+    lower_magnitudes = np.maximum(0., np.abs(predicted)-2*gamma*total_magnitude)/scale
+    return {str(k): energy(lower_magnitudes[:k])*(1-1e-14)
+            for k in (1, min(4,len(rows)))}
+
+
+def early_admissions(radius_sq, floors, channels):
+    eta = channels*EPSILON
+    return {name: [k for k in DIVISORS
+                   if radius_sq < (mass/k**2)*(1-mass/(4*k**2*(mass+eta)))*(1-1e-14)]
+            for name,mass in floors.items()}
+
+
 def assess(case):
     spans = packets(case)
     weights, bias, plain, profiles, packet_pairs = spectral_geometry(case, spans)
     rows = []
+    indices = sorted(range(weights.shape[0]), key=lambda k: (-energy(weights[k]),k))[:4]
     for fmt in FORMATS:
         for index, raw in enumerate(case.inputs):
             results = {}
             reference = weights @ np.asarray(raw, dtype=float) + bias
             denominator = max(1., float(max(map(abs, raw))))
+            floors = reference_probe_floors(weights, bias, raw, denominator, indices)
+            assert all(floor <= energy(reference/denominator)*(1+1e-14) for floor in floors.values())
             for mode, profile in profiles.items():
                 source, base, selected, lattice, windows = encode(raw, spans, packet_pairs[mode], fmt)
                 ds = tuple(y-x for y,x in zip(base, source, strict=True))
@@ -168,14 +190,19 @@ def assess(case):
                 replay = [quality(tuple(y/denominator),r,cap)
                           for y,cap in zip((candidate,candidate,rounded),radii,strict=True)]
                 assert all(set(m["admissions"]) <= set(m["realized"]) for m in replay)
+                for record,cap in zip(replay,radii,strict=True):
+                    record["before_issue"] = early_admissions(cap, floors, len(r))
+                    assert all(set(counts) <= set(record["realized"]) for counts in record["before_issue"].values())
+                for name in floors:
+                    assert set(replay[1]["before_issue"][name]) <= set(replay[2]["before_issue"][name])
                 for record,y,ceiling in zip(replay, (candidate,candidate,rounded), bound):
                     record["metadata_only"] = quality(tuple(y/denominator),r,ceiling)["admissions"]
                 results[mode] = dict(caps=radii, energy=energies, cover_caps=bound,
                                      metrics=replay, flips=sum(a!=b for a,b in zip(base,selected,strict=True)),
                                      delta_nonzero=sum(x!=0 for x in selected)-sum(x!=0 for x in base))
-            rows.append(dict(format=fmt, row=index, results=results))
+            rows.append(dict(format=fmt, row=index, results=results, reference_floors=floors))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
-                outputs=weights.shape[0], columns=weights.shape[1], packets=len(spans),
+                outputs=weights.shape[0], columns=weights.shape[1], packets=len(spans), probe_rows=indices,
                 profiles={mode: dict(cap=value.spectral_upper, pairs=value.pairs)
                           for mode,value in profiles.items()}, identity_cap=plain.spectral_upper, rows=rows)
 
