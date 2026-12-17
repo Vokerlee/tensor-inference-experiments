@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from fractions import Fraction
 import gzip
 from hashlib import sha256
 from itertools import combinations, product
@@ -9,7 +10,7 @@ import json
 from math import fsum, isclose, sqrt
 from pathlib import Path
 
-from coordinate_protection import chord, credit, deflation_order, minimum_size
+from coordinate_protection import allocate, chord, credit, deflation_order, minimum_size, ratio_choice
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, dot, gram, spectral_cap, tail_kernel
 from learned_paired_prefix import sources
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
@@ -50,6 +51,22 @@ def check_controls():
         debt = fsum((a-b)**2 for a, b in zip(ref, other, strict=True))
         assert isclose(normalized_error(a2, b2, debt, 2 * EPSILON), compare(ref, other)[1]/2,
                        rel_tol=1e-12, abs_tol=1e-14)
+    for squares, error, width in product(((0, 0, 1), (1, 4, 9), (0, 4, 4)),
+                                          product(range(3), repeat=3), range(4)):
+        loss = tuple(Fraction(value) for value in error)
+        _, actual = ratio_choice(squares, loss, 1, width)
+        expected = min(chord(tuple(sqrt(x) for x in squares), error, picked, 1)
+                       for picked in combinations(range(len(squares)), width))
+        assert isclose(actual, expected, rel_tol=1e-14)
+        count += 1
+    for curves in (((4, 3, 0), (3, 1, 0), (5, 3, 0)),
+                   ((10, 9, 0), (5, 1, 0), (2, 1, 0))):
+        for budget in range(7):
+            widths, observed = allocate(curves, budget)
+            options = (sum(curve[j] for curve, j in zip(curves, widths, strict=True))
+                       for widths in product(range(3), repeat=3) if sum(widths) == budget)
+            assert sum(widths) == budget and observed == min(options)
+            count += 1
     return count + 3
 
 
@@ -157,7 +174,18 @@ def norm_site(reference, candidate, position):
                 stats[size] = dict(actual=actual, chord=guard, worsened=actual > original + 1e-15)
             comparison[label] = stats
         reserve[divisor] = dict(minimum=values, protected=comparison)
-    return dict(position=position, original=original, thresholds=reserve)
+    squares = tuple(value**2 for value in reference)
+    curve = []
+    for size in range(9):
+        selected, upper = ratio_choice(squares, errors, epsilon, size)
+        debt = max(0.0, all_error - fsum(errors[i] for i in selected))
+        repaired_b2 = b2 + fsum(norm_delta[i] for i in selected)
+        actual = normalized_error(a2, repaired_b2, debt, epsilon)
+        assert actual <= upper + 1e-12
+        if curve:
+            assert upper <= curve[-1][1] + 1e-13
+        curve.append((actual, upper))
+    return dict(position=position, original=original, thresholds=reserve, curve=curve)
 
 
 def native():
@@ -203,9 +231,23 @@ def native():
                             totals[prefix + "/worsened"] += worsened
                     profiles[divisor] = dict(cutoffs=cutoffs, required={
                         label: [row["minimum"][label] for row in values] for label in values[0]["minimum"]})
+                curves = [site["curve"] for site in sites]
+                caps = tuple(tuple(bounds for _, bounds in curve) for curve in curves)
+                allocation = {}
+                for uniform in (1, 2, 4):
+                    widths, total = allocate(caps, 32 * uniform)
+                    exact = fsum(curve[k][0] for k, curve in zip(widths, curves, strict=True))
+                    balance = fsum(curve[uniform][1] for curve in curves)
+                    assert exact <= total + 1e-12 and total <= balance + 1e-12
+                    allocation[uniform] = dict(widths=widths, actual=exact / 32,
+                                               bound=total / 32, balanced=balance / 32)
+                    for divisor in DIVISORS:
+                        prefix = f"{mode}/{divisor}/{uniform}"
+                        totals[prefix + "/pooled"] += total / 32 <= 1 / divisor**2
+                        totals[prefix + "/balanced"] += balance / 32 <= 1 / divisor**2
                 records.append(dict(operator=operator["operator"], region=region, lowering=mode,
                                     channels=channels, original=fsum(row["original"] for row in sites) / 32,
-                                    choices=profiles))
+                                    choices=profiles, allocation=allocation))
     assert len(records) == 210
     return dict(source=sha256(ledger).hexdigest(), provenance=provenance, records=records, totals=totals)
 

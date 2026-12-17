@@ -46,3 +46,47 @@ def chord(reference, error, protected, epsilon):
     anchor = fsum(reference[lane]**2 for lane in selected) + epsilon
     debt = fsum(loss for lane, loss in enumerate(error) if lane not in selected)
     return debt / (anchor + debt / 4)
+
+
+def ratio_choice(squares, errors, epsilon, width):
+    """Minimize the shared-coordinate chord bound at fixed cardinality."""
+    from heapq import nlargest
+
+    energy = sum(errors)
+    ratio = energy / epsilon
+    while True:
+        picked = tuple(nlargest(width, range(len(squares)),
+                                key=lambda lane: (errors[lane] + ratio * squares[lane], -lane)))
+        anchor = epsilon + sum(squares[lane] for lane in picked)
+        debt = max(0, energy - sum(errors[lane] for lane in picked))
+        updated = debt / anchor
+        if updated >= ratio:
+            return picked, debt / (anchor + debt / 4)
+        ratio = updated
+
+
+def allocate(curves, budget):
+    """Minimize total loss by allocating integer coordinate counts to sites."""
+    costs = [0] + [None] * budget
+    history = []
+    for curve in curves:
+        next_costs = [None] * (budget + 1)
+        chosen = [None] * (budget + 1)
+        for previous, value in enumerate(costs):
+            if value is None:
+                continue
+            for width, loss in enumerate(curve[:budget - previous + 1]):
+                total = previous + width
+                objective = value + loss
+                if next_costs[total] is None or objective < next_costs[total]:
+                    next_costs[total] = objective
+                    chosen[total] = width
+        costs = next_costs
+        history.append(chosen)
+    result = []
+    best = costs[budget]
+    for choices in reversed(history):
+        result.append(choices[budget])
+        budget -= result[-1]
+    assert budget == 0
+    return tuple(reversed(result)), best
