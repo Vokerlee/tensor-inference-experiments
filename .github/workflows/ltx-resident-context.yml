@@ -24,14 +24,30 @@ jobs:
                       /.github/workflows/ltx-resident-context.yml
                       /scripts/partial_context_schedule.py
                       /scripts/research_log_capsule.py
+                      /scripts/ltx_resident_context_replay.py
+                      /scripts/inverse_state_schedule.py
+                      /scripts/ltx_inverse_capacity_replay.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_static_padding_bank.py
+                      /scripts/conv_bank_deadlines.py
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Audit the Pareto frontier of RHS loads and partial state
+            - name: Verify exact frontiers and the learned convolution scratch replay
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/partial_context_schedule.py --output results/ltx-resident-context
+                  /usr/bin/time -v timeout 180s python scripts/ltx_resident_context_replay.py --output results/ltx-resident-context
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
