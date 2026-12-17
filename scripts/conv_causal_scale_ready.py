@@ -107,7 +107,17 @@ def matrix_packets(pairs, path, filters):
     return packets, recoded, (2,) * len(packets), COMPONENTS[path]
 
 
-def observe(path, payload, hint, service):
+def reference_jobs(cover, components, latency):
+    free = 0
+    tasks = []
+    for members in sorted(components, key=lambda group: max(cover[j] for j in group)):
+        launch = max(free, max(cover[j] for j in members))
+        free = launch + latency
+        tasks.append((launch, free, members))
+    return tasks
+
+
+def observe(path, payload, hint, service, reserve=False):
     packets, releases, ready, reads, peaks, word_maxima, shifts, solve = payload
     hints, ranges = hint_schedule(releases, reads, word_maxima, hint)
     cover = [t + 1 for t in ready]
@@ -116,8 +126,11 @@ def observe(path, payload, hint, service):
     expected, _ = solve(tuple(exact))
     assert expected is not None
     reference = [0] * len(packets)
-    for component in COMPONENTS[path]:
-        finish = max(cover[j] for j in component) + service
+    jobs = reference_jobs(cover, COMPONENTS[path], service) if reserve else [
+        (max(cover[j] for j in component), max(cover[j] for j in component) + service, component)
+        for component in COMPONENTS[path]
+    ]
+    for _, finish, component in jobs:
         for j in component:
             reference[j] = finish
 
@@ -129,8 +142,24 @@ def observe(path, payload, hint, service):
     scans = 0
     free = 0
     consumed = 0
+    reserved = 0
+    exact_jobs = 0
     while any(t is None for t in chosen):
-        start = max(free, agenda[consumed])
+        while reserve and reserved < len(jobs) and all(chosen[j] is not None for j in jobs[reserved][2]):
+            reserved += 1
+        next_scan = max(free, agenda[consumed]) if consumed < len(agenda) else None
+        if reserve and reserved < len(jobs) and (next_scan is None or next_scan + service > jobs[reserved][0]):
+            begin, finish, members = jobs[reserved]
+            assert free <= begin and max(cover[j] for j in members) <= begin
+            for j in members:
+                if chosen[j] is None:
+                    chosen[j] = finish
+            free = finish
+            reserved += 1
+            exact_jobs += 1
+            continue
+        assert next_scan is not None
+        start = next_scan
         while consumed < len(agenda) and agenda[consumed] <= start:
             consumed += 1
         available = {word: ranges[word] if hints and hints[word] <= start else (0, MANTISSA_CAP)
@@ -150,10 +179,12 @@ def observe(path, payload, hint, service):
             assert lo <= answer <= hi
             if lo == hi and chosen[j] is None:
                 chosen[j] = free
+    if reserve:
+        assert all(got <= deadline for got, deadline in zip(chosen, reference, strict=True))
     return dict(reference=reference, chosen=chosen, scans=scans, cover=cover, ready=ready,
                 chosen_headers=[a - b for a, b in zip(expected, shifts, strict=True)],
                 metadata_bytes=BYTES_PER_HINT[hint] * len(ranges), hint_last=max(hints.values(), default=0),
-                included_reads=len(reads))
+                included_reads=len(reads), exact_jobs=exact_jobs)
 
 
 def raw_peak(packets, ready, reads, path):
@@ -233,23 +264,26 @@ def run(spec):
                     packets, release, ready, reads = bank_schedule(path, layout, shared)
                     payload = packets, release, ready, reads, peaks, maxima, shifts, solve
                     raw = raw_peak(packets, ready, reads, path)
-                    for hint, service in product(HINTS, (0, 2)):
-                        observation = observe(path, payload, hint, service)
+                    for hint, (service, reserve) in product(HINTS, ((0, False), (2, False), (2, True))):
+                        observation = observe(path, payload, hint, service, reserve)
                         before = issue_calendar(ready, observation["reference"], path)
                         after = issue_calendar(ready, observation["chosen"], path)
-                        outcomes.append(dict(path=path, layout=layout, shared=shared, hint=hint, service=service, raw_peak=raw,
-                                             before=before, after=after, **observation))
+                        if reserve:
+                            assert after["first"] <= before["first"] and after["last"] <= before["last"]
+                        outcomes.append(dict(path=path, layout=layout, shared=shared, hint=hint, service=service,
+                                             reserve=reserve, raw_peak=raw, before=before, after=after, **observation))
             yield dict(key=key, outcomes=outcomes)
 
 
 def summarize(rows):
     result = {}
+    dimensions = ("path", "layout", "shared", "hint", "service", "reserve")
     for row in rows:
         for case in row["outcomes"]:
-            name = tuple(case[n] for n in ("path", "layout", "shared", "hint", "service"))
+            name = tuple(case[n] for n in dimensions)
             stats = result.setdefault(name, dict(cases=0, early=0, scans=0, first=0, earlier_last=0,
                                                   same_last=0, later_last=0, last_delta=0, peak_delta=0,
-                                                  metadata=0))
+                                                  metadata=0, exact_jobs=0, all_ready_exact=0))
             stats["cases"] += 1
             stats["early"] += sum(a < b for a, b in zip(case["chosen"], case["cover"], strict=True))
             stats["scans"] += case["scans"]
@@ -261,7 +295,9 @@ def summarize(rows):
             stats["last_delta"] += last
             stats["peak_delta"] += case["before"]["peak"] - case["after"]["peak"]
             stats["metadata"] += case["metadata_bytes"]
-    return [{**dict(zip(("path", "layout", "shared", "hint", "service"), name, strict=True)), **stats}
+            stats["exact_jobs"] += case["exact_jobs"]
+            stats["all_ready_exact"] += sum(a <= b for a, b in zip(case["chosen"], case["ready"], strict=True))
+    return [{**dict(zip(dimensions, name, strict=True)), **stats}
             for name, stats in result.items()]
 
 
