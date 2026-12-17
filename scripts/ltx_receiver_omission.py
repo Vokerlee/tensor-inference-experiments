@@ -28,9 +28,13 @@ def replace_sites(vector, keep):
             for site, row in vector.items()}
 
 
+def squared_norm(values):
+    return fsum(value * value for value in values)
+
+
 def error_energy(reference, observed):
-    return fsum((observed_value - reference_value)**2
-                for reference_value, observed_value in zip(reference, observed, strict=True))
+    return squared_norm(observed_value - reference_value
+                        for reference_value, observed_value in zip(reference, observed, strict=True))
 
 
 def compile_receiver(tile, receiver):
@@ -43,7 +47,7 @@ def compile_receiver(tile, receiver):
     terms = [[] for _ in routes]
     for group in groups:
         truth = receive(reference, group, relu)
-        energy_terms.append(fsum(value * value for value in truth))
+        energy_terms.append(squared_norm(truth))
         for route, output in enumerate(routes):
             costs = []
             for assignment in range(1 << len(group)):
@@ -64,7 +68,7 @@ def direct_check(tile, receiver, expected):
     relu = receiver.startswith("relu")
     truth = tuple(receive(reference, group, relu) for group in groups)
     energy, errors = expected
-    assert energy == fsum(fsum(v * v for v in group) for group in truth)
+    assert energy == fsum(squared_norm(group) for group in truth)
     for route, mask in product(range(len(routes)), range(FULL + 1)):
         output = replace_sites(routes[route], mask)
         scores = [error_energy(ref, receive(output, group, relu))
