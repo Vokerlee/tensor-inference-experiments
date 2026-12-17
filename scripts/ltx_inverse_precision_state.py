@@ -14,6 +14,7 @@ from zipfile import ZipFile
 from inverse_state_schedule import AXIS, FLOAT, expression, evaluate, f32, identity, study
 from ltx_banked_lowering_schedule import load
 from ltx_common_mode_gate import NATIVE, NATIVE_CAPTURE, checked_file, forward_offsets, read_files
+from ltx_inverse_capacity_replay import replay as replay_capacity
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, contrast, load_array
 from ltx_norm2_lowering_comparison import CONFIG, normal
 from ltx_sparse_result_frontier import archive_row
@@ -196,7 +197,9 @@ def main():
     args = parser.parse_args()
     schedule = study()
     precision = study_precision(schedule["programs"])
-    result = dict(schedule=schedule, precision=precision)
+    ledger, _, _ = load()
+    capacity = replay_capacity(ledger, schedule["programs"], precision)
+    result = dict(schedule=schedule, precision=precision, capacity=capacity)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "schedule.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
     print("Verified 232 matched output regions and streamed DAG equivalence", flush=True)
