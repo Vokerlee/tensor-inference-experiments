@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49963639878,
+  "job": 154004661993,
+  "source_tag": "snapshot/ltx-causal-inverse-precision-v7-20261217",
+  "source_commit": "33a37596d933286e59307c53dbfa56aecd4f888d",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-causal-inverse-precision.yml",
+      "bytes": 12315,
+      "sha256": "7302e5c0062c08841531f5d4ba39e5077a14c1a12fd1e7fb14b6c1185a9dfde9"
+    },
+    {
+      "path": "scripts/causal_inverse_precision.py",
+      "bytes": 7975,
+      "sha256": "7aeb4c9e55547588904c05486fb5199bad40d903704a7b9708ba2a00d250a971"
+    },
+    {
+      "path": "scripts/inverse_state_precision_plan.py",
+      "bytes": 5271,
+      "sha256": "bc4c79adc3d7d5cb3426bc9bf3794fdc8574825407b9ab687a9f7f8bf12870a6"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/ltx_causal_inverse_replay.py",
+      "bytes": 15972,
+      "sha256": "4a01662dfc2c8331b0ee43a8a050cbfb98a2e46754b44738b4e4d5d08833a3e8"
+    },
+    {
+      "path": "scripts/ltx_certified_inverse_service.py",
+      "bytes": 5815,
+      "sha256": "c8c20365b72d12b2daca4108510ce938f06e96cfb0110f271fa750d03afdaf3e"
+    },
+    {
+      "path": "scripts/inverse_rounding_certificate.py",
+      "bytes": 5775,
+      "sha256": "3a03def061d173ca75ca91243d7cadaff16077c5e8e98856a24fe369bd34ebf6"
+    },
+    {
+      "path": "scripts/ltx_inverse_precision_state.py",
+      "bytes": 10883,
+      "sha256": "ab26fa2cdf5f20c9dbc6cea8c19ef42ca84f679af84445020f158c1f809ade3b"
+    },
+    {
+      "path": "scripts/ltx_inverse_capacity_replay.py",
+      "bytes": 11545,
+      "sha256": "df081d32b60f876f2107457fec12e1efe9221dcdea03d0e66348510d82841b9a"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24130,
+      "sha256": "b33455c69ced7037c3bc002f61c70d9763301532caadcb3bf310eea7249199ff"
+    },
+    {
+      "path": "scripts/ltx_common_mode_gate.py",
+      "bytes": 8347,
+      "sha256": "d72c91bd9a8996ae79227b5f685993f6693542ed20f70f7daeb983067ce6c792"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4360,
+      "sha256": "d0e5d88beed9dfd9a3be4cc0c6a157d57aa97ece055d324fe8bd6a12e4a4e9a8"
+    },
+    {
+      "path": "scripts/ltx_sparse_result_frontier.py",
+      "bytes": 22008,
+      "sha256": "75022d762966fcfe88bca69452935baca104f0473befed081c33f33b094aacdb"
+    },
+    {
+      "path": "scripts/ltx_static_padding_bank.py",
+      "bytes": 7474,
+      "sha256": "ff03c6200160b6f463d3aa6c7ec108865fe5d79977fe3d9ad5282ba699817833"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json",
+      "bytes": 97445,
+      "sha256": "59484738246a6c945688ba340b569a8073446d2661acf1690c8060b121660b3b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json",
+      "bytes": 63890,
+      "sha256": "edacab080eec10fd5211383dac070196651de46327b923ba0bf38e39c300585b"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json",
+      "bytes": 42089,
+      "sha256": "534fa31f89917c62fda4a0b9e93d1c4b8825d74de59ac1a3d6cb01b25662a91d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip",
+      "bytes": 164830,
+      "sha256": "ad735a76412ce08a1e3d55eba1042db947edcdda4b68d0ac95449f06c1e9b47f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz",
+      "bytes": 9148,
+      "sha256": "537a4d6a17d709255f40ec8d2eace3caba70c9a5efd2565d9fcb503cec9e17bb"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json",
+      "bytes": 1251,
+      "sha256": "122ae7eafa88fe5c865fe48578bfc06c9330806c2cf75dc44d75a96877c4a746"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz",
+      "bytes": 601920,
+      "sha256": "b93b692aa23f40d23ec40dd0272bef1a4c88a385382e6b3237892eb901804968"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz",
+      "bytes": 1023237,
+      "sha256": "b0595590c815f7ce5bc541f5ffe5eebad2094b4a259174e1a69969f7057e2a1a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz",
+      "bytes": 607790,
+      "sha256": "4c3a277f38a9aedea820133bf3499109c4d065a27152a626b22cf9d894f532d4"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-outputs.npz",
+      "bytes": 1021885,
+      "sha256": "d5e6767e600d6b9bae6924e54c424ac7779c539384275c1be1794ddc40365f0c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call003.npz",
+      "bytes": 145729,
+      "sha256": "18011a2ecd2e3acb9a1838f53613f7f0cc8acf68ad9b044b964de81a26f724f1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz",
+      "bytes": 609512,
+      "sha256": "fa9104a3db71a5fe7b9b7bc70244132907a44dbf2ca0f525844efba79b107a4e"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-outputs.npz",
+      "bytes": 1023022,
+      "sha256": "93bba53f0021d5ea004f6552fc9a4195c6befb310976fb28b43e9865f0d7c608"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call005.npz",
+      "bytes": 145635,
+      "sha256": "916ea4bd8a59df04b0e713f0c254f38dced6d9b1a2b7404a670c2b13e22a105c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz",
+      "bytes": 608978,
+      "sha256": "a9d52928df50b9671b9426d931336209fdeb7ba5191f5f587c1781235c7565e0"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-outputs.npz",
+      "bytes": 1024124,
+      "sha256": "a12af7b0e898576cfecd48b6df51baaf5988c0dc82ce1528ef575b6d3dbbfcf9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call007.npz",
+      "bytes": 145716,
+      "sha256": "ce9cd5ca011e251438d2025dec7235464981a970d1085f2dc4195e53c4068070"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz",
+      "bytes": 608235,
+      "sha256": "68a6f287291c2ab8c08e9dcde32fd1a21411f4a26463a86b6c567c4fe68158e4"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-outputs.npz",
+      "bytes": 1025336,
+      "sha256": "73c39e0b13d0f0c768e2a8d545876f29da62f46996e03ae84978352a3e0174a2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz",
+      "bytes": 1310475,
+      "sha256": "e3bdcc28eea72e4198a0d0c284fbd8828e5698b6e8d46729d4d2d8e9dcb8809c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz",
+      "bytes": 1996566,
+      "sha256": "fe2a433a6147de656a0df64e372c37a881765482bbeb8ab82449b018215ea1be"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call012.npz",
+      "bytes": 439935,
+      "sha256": "53b1f492966fe053eb18073c9c568a83b3738cfeba55944475914be91ca2a974"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz",
+      "bytes": 1322367,
+      "sha256": "d67d1affe332cf8ddc2621d420ac0088e100aa2b58a60d3e8537abad8bbcb5a7"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-outputs.npz",
+      "bytes": 1991440,
+      "sha256": "ee40c098dbfef18a7e9f1f78ad55949493e2efeedcce2221849e7ce2ddae26b0"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call014.npz",
+      "bytes": 444176,
+      "sha256": "d87cb58d1d8637aa68b7a2fb06a98ae9567c4aef5857bfd49205ee418f701c52"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz",
+      "bytes": 1315558,
+      "sha256": "eef5642a4a5bdd99d4e0dd6557b41c9bdf3c6a78b202cb49be6c3c3bfb5ddfae"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-outputs.npz",
+      "bytes": 1993607,
+      "sha256": "4a26f647c04e7f135f99d2bf5a3db8435286bc7d59146ff6afce1534c5c0e012"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call016.npz",
+      "bytes": 437988,
+      "sha256": "b1e6976b109652bd10a658aead1bfc80333b11785fed138a96f9375f985152a1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz",
+      "bytes": 1319330,
+      "sha256": "631788fbfa3381104b2c522ae7eb30a7fbf6a6cee0eef938b7359f70572f8542"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-outputs.npz",
+      "bytes": 2000657,
+      "sha256": "9d3c430e6da20480987003568220146ed054e798b81b4eb7d3d4cbfe3b71ca33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call018.npz",
+      "bytes": 441452,
+      "sha256": "81f8e13750e1af5ed38299bdfcf649df4e452cacecfcb69868e022699a712f56"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz",
+      "bytes": 1300621,
+      "sha256": "b1772b33681b219fe9d143d71f0c7747d1f53de8e08e7bd351a5e68661d432db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-outputs.npz",
+      "bytes": 2006622,
+      "sha256": "b336d2a872bdd7c690b47d15dafec6a10bbf5846e773bc26e58c9e6d6653e6c9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call020.npz",
+      "bytes": 427734,
+      "sha256": "0f4702eb2cb2ae702b440653b22bd90c05cc3617f3ae3d3bf35cfef327bb6594"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz",
+      "bytes": 1372721,
+      "sha256": "21c04aaf43f14d9ee9f962659478143bece6da3038e615443dd209a4fb41e295"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz",
+      "bytes": 2007305,
+      "sha256": "2a616af86513335933447fd78edeb52bc18e1dcf17eb92ab8389a418626a6b81"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call023.npz",
+      "bytes": 539855,
+      "sha256": "0727b02fc54a7a275ad53062ebadfdf4bfd51fa94e8f0cb0abdb963d80aa654c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz",
+      "bytes": 1374150,
+      "sha256": "e7510975acc8e0b4edfec2c3b3f913e2fbe9d596b2b0a218d64f249611c7e5c1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-outputs.npz",
+      "bytes": 2001908,
+      "sha256": "8eff633338dc4cf8cd6edb5897649edc4d0c6341f3d34fd3380673754303c91d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call025.npz",
+      "bytes": 543833,
+      "sha256": "71a06f0c32738a7b7ff1dd59446fcea9658699c99e81f53dd2e766049785aa64"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz",
+      "bytes": 1373574,
+      "sha256": "18959f94d6d5866e9551ed985b8db48fe43d89a1b7cfb7e33246eae682d3a6c9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-outputs.npz",
+      "bytes": 2003722,
+      "sha256": "4b93a31f55a54b9bef3b3e7edcdbd0b68036dff7eb90f30a33ef27496919bd8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call027.npz",
+      "bytes": 543326,
+      "sha256": "0aa331992c4e893145d0c16945dc2f1bdfc5fb15d91f4bcd12f7bdac5cee33e3"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz",
+      "bytes": 1377967,
+      "sha256": "b094dc8456cda3a9a181534418f09f9f8d8ba61603484e2c10b670917e24c79b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-outputs.npz",
+      "bytes": 1995716,
+      "sha256": "59e208e9b95e1059f5c8d51fa54d17358f3087e8ce0b61cff8275cdfa2f5c221"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call029.npz",
+      "bytes": 541706,
+      "sha256": "8e43d7bd7881916e5b6ba24fe2f3ed80dd7c0c1735f6610ee8f7684eef3eb15f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz",
+      "bytes": 1370700,
+      "sha256": "c16088854b0cc510ac7ec07237b8b7b63761b15c5d80196925f6404cfb01e670"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-outputs.npz",
+      "bytes": 1996853,
+      "sha256": "4496dca33d7edb119a05ec47862720ad646566e0f731241f9545dc25d222e5aa"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call031.npz",
+      "bytes": 542774,
+      "sha256": "c9a3f16e74c76df8c11da199aa99ac2d3dc4f48487f4b6d33336e2f35aac0ce5"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz",
+      "bytes": 772729,
+      "sha256": "a1b4b55e0be4634c86a472ebcbaa74c88981468ab6bd2edb65ceaf54e169e627"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz",
+      "bytes": 991825,
+      "sha256": "35e96866f602cdad93819c37ca0fa396e3090ef52491396af9792b2810e44d7d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call034.npz",
+      "bytes": 296117,
+      "sha256": "89c5766d3acfb2884454f8a1cb4381ed51f66e841aaa26173f0f3fdde8942364"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz",
+      "bytes": 774214,
+      "sha256": "63b4e1c91c86141d37615c5747ac66300a5a810c5c2ed0cc57886dda4751b2cc"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-outputs.npz",
+      "bytes": 993932,
+      "sha256": "8356f86d50a896d1b15c38e58c5b08161d608c89867600d425e59948c8fd76f4"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call036.npz",
+      "bytes": 295928,
+      "sha256": "a130c4e85d032a4a8a062e31720180a0c66592518f37ac92d033b8595a0577d5"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz",
+      "bytes": 774884,
+      "sha256": "cb79f3176542c7234155a05477d53912855787cd4efa20d0b307e8dfb1b00058"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-outputs.npz",
+      "bytes": 993149,
+      "sha256": "38810e88ac8eecc8625c0614c2d6cc3391684e630ba5b58155582eb11f9102e2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call038.npz",
+      "bytes": 296885,
+      "sha256": "0fecfc5047c1db46e40dacec11867ad627c0ae97b8de58e8e076b95cecc62edd"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz",
+      "bytes": 780310,
+      "sha256": "0fa99c983c32dc8ddaae51c87603d707d23293f3ffc480f977dc9ee9f2ee5d5d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-outputs.npz",
+      "bytes": 995778,
+      "sha256": "7558668499ecb5e40e873450a2bbf23c0d766b64e48fdc30e76fc176d4a5c44a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call040.npz",
+      "bytes": 299407,
+      "sha256": "1e443c6ebe82f17a924662db3a9b314c6c91af185b811ed7b2c43294ac019ba7"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz",
+      "bytes": 768819,
+      "sha256": "675195bd27df0d06cdea88c8734d69c0384bff048c44aa4093e960884152ae6f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-outputs.npz",
+      "bytes": 995070,
+      "sha256": "a8aacece68e347cedb6b606839efba44eb09c7891129cf77e23e8672a8acf7ee"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call042.npz",
+      "bytes": 299463,
+      "sha256": "ace4cd079b9632f20650f9fcd658e9336a003ac9f065f9d4dd52c265cbd05c36"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 180453,
+      "sha256": "ebfe59aef54734f26f71f4ac0d8ba70811015f035753fabbafccbf71b0f11b67"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5236,
+      "sha256": "2b91b16764f71275c4634dbe1dd88693bd4e7aa8c09264625c712d8542544e70",
+      "payload_bytes": 41131,
+      "payload_sha256": "37cd280c6487ec2c8a37965a8f97f405861a67041f54baf0308ffbb46cea7215"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 29942,
+      "sha256": "c11fc70056f8c5f26fe14350c814137a694b2847ca016b96c93a0ae75a1dcb75",
+      "payload_bytes": 88735,
+      "payload_sha256": "94d3ab5c893472ba96e291750b4ff3baf021e28484c914ef081c38afb68dc884"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 52827,
+      "sha256": "bc006eb687046d9e9eb8e91e12a866d4edc8b4fc5c7801e4dec2713930221b4e",
+      "payload_bytes": 130627,
+      "payload_sha256": "9d0781261d33071c76895297c95c7cff69baaadfed7199fbba039afcb24b51b8"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 66444,
+      "sha256": "545945f1b935cb6b7ad1122e0d8f7055dcd9361306d7af0ed46e69f4061f105e",
+      "payload_bytes": 148942,
+      "payload_sha256": "c3a7d921717fc4d005f76677b8207bd08b61a99faa143207262e3ab08c4d1f22"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 95056,
+      "sha256": "ace251db38e58a7f03316e6adab437c209d8d647cfbc5ec894282e771b0e8ddb",
+      "payload_bytes": 187570,
+      "payload_sha256": "21e96e68a0a029ff9b61d88b1a26521b8a8916501865a67efe0097a24f2fed28"
+    },
+    {
+      "archive": "hosted-v6.log.gz",
+      "bytes": 101741,
+      "sha256": "cb3c203009737dc782bb4973c67bc67398e08a54aeb5a32a0302b423d2ab027c",
+      "payload_bytes": 185575,
+      "payload_sha256": "34a54e065bec6253740c04c3c73c5e907dd190d2c19a631c3105f85b8114f36c"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 190668,
+      "sha256": "2594b66d5c9455b9f6aea64f94725717b24aec613701c66062dfcfe55b2722e7",
+      "payload_bytes": 314812,
+      "payload_sha256": "50cacdbbbab6bbd9a72397b6c187f6843b988bbca824882cf0c65c9d841debeb"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49961999722,
+      "job": 153999270519,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v1-20261217",
+      "source_commit": "cbc75a8b6a9977b8741283f4f7d7e1c9db642b52",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49962245816,
+      "job": 154000090346,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v2-20261217",
+      "source_commit": "95f78e4e221a79945bc115dff115795f05b1cb72",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49962579624,
+      "job": 154001191509,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v3-20261217",
+      "source_commit": "09d5eba8ea25dc3346d7172243a808900abdaf3f",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49962888495,
+      "job": 154002202414,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v4-20261217",
+      "source_commit": "f81d138d15816a8a16b45aabc5943dfc77bf2f8d",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49963090311,
+      "job": 154002854601,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v5-20261217",
+      "source_commit": "26c17e3579ce4486c2153af45a05b7603d248741",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49963296056,
+      "job": 154003525794,
+      "source_tag": "snapshot/ltx-causal-inverse-precision-v6-20261217",
+      "source_commit": "07ca31f6bb40974a890571e8ce05f76726a927ce",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
