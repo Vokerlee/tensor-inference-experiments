@@ -1,5 +1,6 @@
 """Choose protected output coordinates using numerical receiver contracts."""
 
+from fractions import Fraction
 from math import fsum
 
 
@@ -90,3 +91,25 @@ def allocate(curves, budget):
         budget -= result[-1]
     assert budget == 0
     return tuple(reversed(result)), best
+
+
+def signed_receiver_budget(gramian, divisor, side, reach=Fraction(1)):
+    """Maximum constant tail error for y0 + t*y1 on one signed interval."""
+    assert side in (-1, 1) and 0 < reach <= 1
+    a, b, c = gramian
+    linear = side * b
+    low = 1 / Fraction(reach)
+    inverse = max(low, Fraction(-linear, 2 * c)) if c else low
+    return (a + linear * inverse + c * inverse**2) / divisor**2
+
+
+def signed_reach(gramian, divisor, side, error, bins):
+    """Largest dyadic interval ending at zero within the error budget."""
+    low, high = 0, bins + 1
+    while low + 1 < high:
+        middle = (low + high) // 2
+        if error <= signed_receiver_budget(gramian, divisor, side, Fraction(middle, bins)):
+            low = middle
+        else:
+            high = middle
+    return low
