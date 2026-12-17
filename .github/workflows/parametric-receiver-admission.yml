@@ -1,0 +1,42 @@
+name: Parametric receiver admission verification
+
+on:
+    push:
+        branches:
+            - ci/parametric-receiver-admission-*
+
+permissions:
+    contents: read
+
+jobs:
+    parametric-receiver-admission:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/parametric-receiver-admission.yml
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Verify exact receiver parameter coverage
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  mkdir -p results/parametric-receiver-admission
+                  /usr/bin/time -v timeout 180s python -c 'import json, sys; sys.path.insert(0, "scripts"); from parametric_receiver_admission import controls; print(json.dumps({"controls": controls()}))' > results/parametric-receiver-admission/report.json
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/parametric-receiver-admission ]]; then
+                      python scripts/research_log_capsule.py results/parametric-receiver-admission
+                  fi
