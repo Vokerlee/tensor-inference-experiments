@@ -175,7 +175,7 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
 
 
 @lru_cache(maxsize=None)
-def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1):
+def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1, rhs_ticks=None):
     mode, layout, ports, gap, price = key
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
@@ -183,6 +183,8 @@ def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1):
     reserve = len(group_plan) * entries * LHS_BYTES
     rhs_slots = (OPERAND_BYTES - reserve) // RHS_BYTES
     assert rhs_slots > 0
+    if rhs_ticks is None:
+        rhs_ticks = tick_scale * ceil(RHS_BYTES / 4096)
     block_cache = OrderedDict()
     misses = 0
     tiles = range(len(group_plan))
@@ -216,7 +218,7 @@ def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1):
                     block_cache.popitem(last=False)
                 block_cache[cache_key] = None
                 misses += 1
-                ticks += tick_scale * ceil(RHS_BYTES / 4096)
+                ticks += rhs_ticks
             block_cache.move_to_end(cache_key)
             earliest = max(earliest, prepared) + ticks
             duration += ticks
@@ -231,14 +233,19 @@ def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1):
 
 
 @lru_cache(maxsize=None)
-def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap, tick_scale=1):
+def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap, tick_scale=1,
+            rhs_ticks=None):
     """Use integer time units, with one base tick equal to tick_scale units.
 
-    Matrix issue duration is supplied in units; feeder, inverse and
+    Matrix issue duration and optional RHS load duration use units.
+    The number and identity of loads are independent of load duration.
+    Feeder, inverse and
     return durations are in base ticks. Storage and traffic are unchanged.
     """
     mode = key[0]
-    trace, misses, reserve, rhs_slots, packets = matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale)
+    trace, misses, reserve, rhs_slots, packets = matrix_trace(
+        key, channels, panels, order, matrix_ticks, tick_scale, rhs_ticks
+    )
     return_ticks *= tick_scale
     tick = returns = adds = 0
     link = inverse = 0
