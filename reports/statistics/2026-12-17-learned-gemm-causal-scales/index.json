@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49952618596,
+  "job": 153967998808,
+  "source_tag": "snapshot/learned-gemm-causal-scales-v6-20261217",
+  "source_commit": "aeb1a37e61f6340ec9897cb832a32f1645f3de65",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/learned-gemm-causal-scales.yml",
+      "bytes": 2595,
+      "sha256": "733e0a481ddd63b775aff6b293aadb3e87fef89506e989e32106f9dac43f0097"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "scripts/learned_gemm_causal_scales.py",
+      "bytes": 30976,
+      "sha256": "d29b2f954685e917cd15beb854222456913e8a9c8b0f27edd055d2e7ca5d2fec"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "members": [
+    "learned-gemm-causal-scales.json.gz"
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 68848,
+      "sha256": "be135263aebb439fdea75417d9b049252fa03f6379f6d8fbefec9e6d3ecaa093"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 76161,
+      "sha256": "23512f4f80f4f319f2ed326f5b679a02441d56ac2b6bdff34f297abc21cf1a92",
+      "payload_bytes": 136693,
+      "payload_sha256": "f909869a92aff8c80b7373a0500b4946e32d885306d0724da13e6b1e79f7e5f8"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 15696,
+      "sha256": "e5457761d7a998e9e01fdd59f24b0c510bbcbace6971c6fb337fe97b70ae806f",
+      "payload_bytes": 55940,
+      "payload_sha256": "518261323515ea7d7f78b179df44d92f272152861227a106dc8bfba5d5728c50"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 57384,
+      "sha256": "7643d0511f3e1afa93a6165f536732f6bdcece2adc80edec1cf5c6cea274e187",
+      "payload_bytes": 113677,
+      "payload_sha256": "d2050d2dbdbef8c0cb7a8f0b4feb685e084316a76f074aca7d779bb006761e64"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 60095,
+      "sha256": "77553af2b1be63ebe92331bc0507a9c40351393e891cf70e857c6db332ec3877",
+      "payload_bytes": 117361,
+      "payload_sha256": "f94b296449ebff760297430e412262d9c4dc15d473d4be885e492a4b9edf9e80"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 68790,
+      "sha256": "048b396d62332df9934ce2159adbe4dcb060b1b379c5430e33e683337a6a8d63",
+      "payload_bytes": 126803,
+      "payload_sha256": "41b09694d47b27a80ac18e631fab94c3649f74061c7390c45bf4c19dccd496fb"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 74391,
+      "sha256": "b0fc320261a53caf993db9cd1a93d3caa3fcb011a5686476d3873e1e6063d9fe",
+      "payload_bytes": 134241,
+      "payload_sha256": "eaa205978e5f61b20f767003573233f28ed00e57366272c3ea11d5ce8f914594"
+    }
+  ],
+  "prior": [
+    {
+      "run": 49950848600,
+      "job": 153962101689,
+      "source_tag": "snapshot/learned-gemm-causal-scales-v1-20261217",
+      "source_commit": "038f306d139ee8fe9415d6b692b983569016d663",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49951188819,
+      "job": 153963241719,
+      "source_tag": "snapshot/learned-gemm-causal-scales-v2-20261217",
+      "source_commit": "f854693d2287774fa9d96435bf96a302c8daf3f4",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49951519221,
+      "job": 153964332075,
+      "source_tag": "snapshot/learned-gemm-causal-scales-v3-20261217",
+      "source_commit": "3667da6efe01e9c85481465c0f07047b3c286f89",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49951617290,
+      "job": 153964650746,
+      "source_tag": "snapshot/learned-gemm-causal-scales-v4-20261217",
+      "source_commit": "48dc33b188cc6ef971e344bc8ba2feb3def8d3f3",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49952093533,
+      "job": 153966248267,
+      "source_tag": "snapshot/learned-gemm-causal-scales-v5-20261217",
+      "source_commit": "d886de0ad73f71eca1bd23e45e761de9fcb6e8ac",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
