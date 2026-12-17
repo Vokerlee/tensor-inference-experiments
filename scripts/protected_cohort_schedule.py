@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from itertools import product
 
+from fragment_transport import transfer
+
 
 WIDE_WORDS = 8
 WORD_BYTES = 32
@@ -20,6 +22,7 @@ class Profile:
     pack_ticks: int = 2
     write_ticks: int = 1
     result_read_ticks: int = 0
+    result_calendar: str = ""
 
 
 @dataclass(frozen=True)
@@ -149,7 +152,8 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
     write_end = [None] * len(releases)
     prefix_reported = set()
     observed = set()
-    available = tail_egress = 0
+    anchor_reads = {}
+    available = tail_egress = anchor_port = 0
     switches = []
     issues = []
     now = 0
@@ -161,7 +165,12 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
                 prefix_reported.add(pair)
             if (pair in prefix_reported and pair not in observed and pair not in station.cut
                     and full_end[left] is not None and full_end[left] <= now):
-                time = max(full_end[left], prefix_end[right]) + profile.result_read_ticks
+                time = max(full_end[left], prefix_end[right])
+                if profile.result_read_ticks:
+                    start = max(anchor_port, time)
+                    anchor_port = transfer(start, profile.result_read_ticks, "R", profile.result_calendar)
+                    anchor_reads[pair] = start, anchor_port
+                    time = anchor_port
                 station.add(Task(time, pair, "anchor", 0, 3 * 128))
                 observed.add(pair)
         # Work performed during tick now becomes visible at tick now+1.
@@ -195,10 +204,20 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
                     prefix_end[row] = available
                 if cursor[row] == ISSUES:
                     full_end[row] = available
-                    tail_egress = max(tail_egress, available) + profile.write_ticks
+                    tail_egress = transfer(max(tail_egress, available), profile.write_ticks, "W", profile.result_calendar)
                     write_end[row] = tail_egress
         station.advance(now)
         now += 1
+
+    copies = []
+    for pair, (start, ready_at) in anchor_reads.items():
+        end = station.ends(pair, "anchor", 0)
+        if end is None:
+            end = station.cut[pair]
+        if end > start:
+            # Account for the in-flight and completed observer copies. A
+            # canceled read may reserve service but has no later consumer.
+            copies.append((start, max(start, min(end, station.cut[pair])), 2 * RESULT_BYTES))
 
     raw = []
     packets = []
@@ -217,9 +236,12 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
             packets.append((packed[pair], end, PACKET_BYTES))
         last = max(write_end[row], station.ends(pair, "anchor", 0) or 0)
         outputs.append((first[row], last, RESULT_BYTES))
-    return dict(matrix=available, last=tail_egress, switches=switches, issues=len(issues),
-                raw_peak=peak(raw), argument_peak=peak([*raw, *packets]), result_peak=peak(outputs),
-                observer_work=station.spent, trace=issues)
+    result = dict(matrix=available, last=tail_egress, switches=switches, issues=len(issues),
+                  raw_peak=peak(raw), argument_peak=peak([*raw, *packets]), result_peak=peak(outputs),
+                  observer_work=station.spent, trace=issues)
+    if profile.result_read_ticks:
+        result.update(anchor_copy_peak=peak(copies), result_with_copy_peak=peak([*outputs, *copies]))
+    return result
 
 
 def controls():
