@@ -186,7 +186,7 @@ def exact_control(case, bits, counters):
                 continue
             outcome = outcomes[divisor]
             rows.append(dict(rank=rank, divisor=divisor, **outcome))
-            for key in ("observed", "early", "actual"):
+            for key in ("observed", "early", "actual", "joint", "both_techniques"):
                 if outcome[key] is not None:
                     counters[f"{prefix}/{key}"] += outcome[key]
             counters[f"{prefix}/tested"] += len(case.inputs)
