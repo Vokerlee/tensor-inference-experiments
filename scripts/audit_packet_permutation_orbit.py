@@ -50,7 +50,7 @@ def prepare_layouts(maps):
                                 for parts, layout in LAYOUTS]
 
 
-def witness_rows(vectors, codes, encode_permutation, error_at_receiver, layout_plan):
+def witness_rows(vectors, codes, encode_permutation, error_at_receiver, layout_plan, **context):
     original_error, original_ref = error_at_receiver(vectors, codes)
     active = [k for k in DIVISORS if original_ref > 0 and k*original_error <= original_ref]
     channel, direction, plans = layout_plan
@@ -87,7 +87,7 @@ def witness_rows(vectors, codes, encode_permutation, error_at_receiver, layout_p
                 base_reference=original_ref, realized=active, results=answer)
 
 
-def wan_results():
+def wan_results(measure=witness_rows):
     expected = frozen_rows()
     spec = json.loads(PROTOCOL.read_bytes())
     frozen = files(spec)
@@ -120,7 +120,8 @@ def wan_results():
                         return np.asarray(terms, dtype=np.float64) / unit, apply_encoder(terms, fmt, unit)
 
                     vectors, coded = run(range(differential.shape[-1]))
-                    result = witness_rows(vectors, coded, run, lambda a, b: contrast_error(branches, a, b), plan)
+                    result = measure(vectors, coded, run, lambda a, b: contrast_error(branches, a, b), plan,
+                                     raw=raw, unit=unit, route=name, fmt=fmt, maps=branches, source_shift=shift)
                     old = expected[call, name, fmt]
                     np.testing.assert_allclose([result['base_error'], result['base_reference']],
                                                [old['actual_normalized'], old['actual_reference']], rtol=2e-11)
@@ -128,7 +129,7 @@ def wan_results():
                     yield dict(domain='wan-rmsnorm-contrast', identity=call, route=name, format=fmt, **result)
 
 
-def gemm_results():
+def gemm_results(measure=witness_rows):
     spec = json.loads(GEMM_PROTOCOL.read_bytes())
     weights, inputs, bias, _, keys = captured(spec)
     decoded = np.array([flatten(quantize(row[i:i+PACKET_WIDTH], 8)
@@ -150,7 +151,8 @@ def gemm_results():
                 return np.asarray(packed, dtype=float)/unit, apply_encoder(packed, fmt, unit)
 
             vectors, coded = run(range(len(row)))
-            result = witness_rows(vectors, coded, run, relu_error, plan)
+            result = measure(vectors, coded, run, relu_error, plan, raw=(row,), unit=unit,
+                             route="gemm", fmt=fmt, maps=((matrix,),))
             yield dict(domain='convnext-affine-relu', identity=index, route='gemm', format=fmt, **result)
 
 
