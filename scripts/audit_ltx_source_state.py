@@ -146,7 +146,7 @@ def controls():
     return cases
 
 
-def collect_calendar(channels, panels, mode, order, archived):
+def frozen_calendar(channels, panels, mode, order, archived):
     key = mode, "aligned", "split", 1, 1
     groups, feeder = feed(mode, channels, key[1], False, 1, 1)
     assert json.loads(json.dumps(feeder)) == archived["feed"]
@@ -187,18 +187,23 @@ def collect_calendar(channels, panels, mode, order, archived):
     assert frozen["last_spatial_group"] == link
     first_uses = tuple(first_accept[index] for index in range(packets))
     last_uses = tuple(last_accept[index] for index in range(packets))
-    scores, calendar, deadlines = prefix_profile(packet_words, reads, first_uses, last_uses,
-                                                latency, WORD_BYTES, LHS_BYTES)
-    baseline = peak_for_times(scores, calendar, tuple(range(begin, begin + packets)))
+    inputs = packet_words, reads, first_uses, last_uses, latency
+    metadata = dict(packets=packets, raw_read_bytes=feeder["raw_read_bytes"], frozen_end=link,
+                    first_accept=min(first_uses), last_accept=max(last_uses), reserve=reserve,
+                    raw_peak_parent=feeder["raw_copy_peak"])
+    return inputs, begin, metadata
+
+
+def collect_calendar(channels, panels, mode, order, archived):
+    inputs, begin, metadata = frozen_calendar(channels, panels, mode, order, archived)
+    scores, calendar, deadlines = prefix_profile(*inputs, WORD_BYTES, LHS_BYTES)
+    baseline = peak_for_times(scores, calendar, tuple(range(begin, begin + metadata["packets"])))
     just_in_time = peak_for_times(scores, calendar, latest_times(deadlines))
     ideal, exact = best_capacity(scores, calendar, min(baseline, just_in_time))
-    return dict(packets=packets, raw_read_bytes=feeder["raw_read_bytes"], frozen_end=link,
-                first_accept=min(first_uses), last_accept=max(last_uses), reserve=reserve,
-                raw_peak_parent=feeder["raw_copy_peak"], early=baseline, latest=just_in_time,
-                ideal=ideal, exact=exact)
+    return dict(**metadata, early=baseline, latest=just_in_time, ideal=ideal, exact=exact)
 
 
-def experiment():
+def frozen_geometries():
     ledger, _, _ = load()
     manifest = json.loads((PARENT / "index.json").read_bytes())
     path = PARENT / "evidence.zip"
@@ -212,7 +217,6 @@ def experiment():
     for row in ledger["operators"]:
         shape = row["channels"], -(-row["outputs"] // 128)
         by_shape.setdefault(shape, []).append(row["operator"])
-    records = {}
     for shape, operators in sorted(by_shape.items()):
         profiles = {}
         for mode, order in product(MODES, ("panel-major", "tile-major")):
@@ -221,12 +225,20 @@ def experiment():
                 row = archived[operator, mode]
                 assert {k: v for k, v in frozen.items() if k != "operator"} == {
                     k: v for k, v in row.items() if k != "operator"}
-            profiles[f"{mode}/{order}"] = collect_calendar(*shape, mode, order, frozen)
-        records[f"{shape[0]}/{shape[1]}"] = dict(operators=operators, profiles=profiles)
+            profiles[mode, order] = frozen
+        yield manifest["run"], shape, operators, profiles
         feed.cache_clear()
         matrix_requests.cache_clear()
         packet_groups.cache_clear()
-    return dict(controls=controls(), records=records, parent_run=manifest["run"])
+
+
+def experiment():
+    records = {}
+    for parent_run, shape, operators, schedules in frozen_geometries():
+        profiles = {f"{mode}/{order}": collect_calendar(*shape, mode, order, frozen)
+                    for (mode, order), frozen in schedules.items()}
+        records[f"{shape[0]}/{shape[1]}"] = dict(operators=operators, profiles=profiles)
+    return dict(controls=controls(), records=records, parent_run=parent_run)
 
 
 def main():
