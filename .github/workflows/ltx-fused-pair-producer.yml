@@ -6,6 +6,7 @@ on:
         branches:
             - ci/ltx-fused-pair-producer-*
             - ci/ltx-pair-backing-*
+            - ci/ltx-fanout-exact-*
 
 permissions:
     contents: read
@@ -29,6 +30,7 @@ jobs:
                       /requirements.txt
                       /scripts/audit_ltx_fused_pair_producer.py
                       /scripts/audit_ltx_pair_backing.py
+                      /scripts/audit_ltx_fanout_exact.py
                       /scripts/audit_ltx_paired_format_commit.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/ltx_norm2_lowering_comparison.py
@@ -137,6 +139,8 @@ jobs:
                   audit=scripts/audit_ltx_fused_pair_producer.py
                   if [[ "$GITHUB_REF_NAME" == ci/ltx-pair-backing-* ]]; then
                       audit=scripts/audit_ltx_pair_backing.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/ltx-fanout-exact-* ]]; then
+                      audit=scripts/audit_ltx_fanout_exact.py
                   fi
                   /usr/bin/time -v timeout 250s python "$audit" --output results/ltx-fused-pair-producer
             - name: Preserve complete evidence in the job log
