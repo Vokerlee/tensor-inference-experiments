@@ -15,7 +15,7 @@ from dyadic_reduction_partition import (
     accepts, build_groups, farthest, observed_greedy, summarize, synthesize,
 )
 from dyadic_signed_observer import prepare
-from dyadic_suffix_congruence import admissible_totals
+from dyadic_suffix_congruence import admissible_totals, has_admissible_total
 from packet_residual_envelope import partition
 
 
@@ -111,7 +111,8 @@ def suffix_controls():
             wanted = {value for value in range(lo, hi+1)
                       if (value-residue) % (1 << exponent) == 0 and required_width_slow((*terms, value)) <= p}
             assert emitted == wanted
-            checked += 1
+            assert has_admissible_total(prefix, p, lo, hi, exponent, residue) == bool(wanted)
+            checked += 2
     assert not admissible_totals(ExtremalSubsets.observe((8,)), 3, 1, 1)
     return checked + 1
 
@@ -278,7 +279,7 @@ def assess(case):
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
                 vectors, enclosures, phases, probes = captured_vectors(values, rows, spans, selected, statistics[selected])
-                limit = 1000 if case.domain == "wan" else None
+                limit = 256 if case.domain == "wan" else None
                 profile = {k: replay(vectors, enclosures, phases, parameters, limit) for k, parameters in PROFILES.items()}
                 output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
                 outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
@@ -295,7 +296,7 @@ def main():
     cases = []
     for case in fixtures():
         cases.append(assess(case))
-        if len(cases) % 25 == 0:
+        if case.domain == "wan" or len(cases) % 25 == 0:
             print(f"{len(cases)} geometries checked", flush=True)
     assert len(cases) == 199
     report = dict(controls=checked, profiles=PROFILES, cases=cases)

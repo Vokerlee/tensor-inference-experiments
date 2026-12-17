@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from dyadic_reduction_exactness import ExtremalSubsets
-from dyadic_suffix_congruence import admissible_totals
+from dyadic_suffix_congruence import has_admissible_total
 
 
 def summarize(vectors):
@@ -238,7 +238,7 @@ def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold
                 continue
             if enclosures is not None and not all(
                 (low <= 0 <= high and residue == 0)
-                or admissible_totals(lane, outer_bits, low, high, exponent, residue)
+                or has_admissible_total(lane, outer_bits, low, high, exponent, residue)
                 for lane, (low, high, exponent, residue) in zip(updated, enclosures[group.stop], strict=True)
             ):
                 rejected += 1

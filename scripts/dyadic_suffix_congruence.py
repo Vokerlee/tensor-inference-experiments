@@ -54,3 +54,18 @@ def admissible_totals(prefix: ExtremalSubsets, precision, low, high, exponent=0,
         if band.first() is not None:
             result.append(band)
     return tuple(result)
+
+
+def has_admissible_total(prefix, precision, low, high, exponent, residue):
+    """Use a near-zero witness before describing all congruence intervals."""
+    step = 1 << exponent
+    positive_start = max(low, 0)
+    positive = positive_start + (residue - positive_start) % step
+    negative_stop = min(high, -1)
+    negative = negative_stop - (negative_stop - residue) % step
+    for candidate in (positive, negative):
+        if low <= candidate <= high:
+            combined = prefix.merge(ExtremalSubsets.observe((candidate,)))
+            if combined.required_precision()[0] <= precision:
+                return True
+    return bool(admissible_totals(prefix, precision, low, high, exponent, residue))
