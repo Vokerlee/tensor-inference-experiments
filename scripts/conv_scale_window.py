@@ -41,7 +41,9 @@ def scale_menu(headers, source):
         "independent": headers,
         "shared": [maximum] * len(headers),
         "source_floor": [max(source, e) for e in headers],
+        "window_1": [max(maximum - 1, e) for e in headers],
         "tight_window": [max(maximum - 2, e) for e in headers],
+        "window_3": [max(maximum - 3, e) for e in headers],
     }
 
 
@@ -101,6 +103,7 @@ def project(packets, headers, bits, path):
         assert maximum <= limit
         output = []
         for row in kernels:
+            assert max(map(abs, row)) <= 127
             sum_abs = sum(map(abs, row))
             output.append((sum(q * w for q, w in zip(coded, row, strict=True)), maximum * sum_abs, limit * sum_abs))
         products.append(output)
@@ -118,7 +121,11 @@ def project(packets, headers, bits, path):
         exact.extend(output)
         external.extend(decoded)
         impacts.extend(fp32(r, PRODUCT_UNIT) for r in output)
-    return dict(local=impacts, remote=external, exact=exact,
+    rounding = dict(local_changed=sum(a != b for a, b in zip(exact, impacts, strict=True)),
+                    remote_changed=sum(a != b for a, b in zip(exact, external, strict=True)),
+                    placement_changed=sum(a != b for a, b in zip(impacts, external, strict=True)),
+                    placement_peak=max(abs(a - b) for a, b in zip(impacts, external, strict=True)))
+    return dict(local=impacts, remote=external, exact=exact, rounding=rounding,
                 widths=inverse_widths(products, headers) if path == "winograd" else None)
 
 
@@ -163,7 +170,9 @@ def measure(protocol, coordinate_supports):
                             metadata = {"independent": min(packed, compressed),
                                         "shared": (HEADER_BITS + 7) // 8,
                                         "source_floor": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8,
-                                        "tight_window": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8}
+                                        "window_1": (HEADER_BITS + len(exponents) + 7) // 8,
+                                        "tight_window": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8,
+                                        "window_3": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8}
                             for label in ("local", "remote", "exact"):
                                 errors = [got - ref for ref, got in zip(reference, result[label], strict=True)]
                                 result[label] = spatial_energies(reference, errors)
@@ -189,6 +198,39 @@ def controls():
     return checks
 
 
+def summarize(rows):
+    cases = {}
+    for row in rows:
+        for result in row["outcomes"]:
+            key = "/".join(str(result[name]) for name in ("bits", "path", "observation", "mode"))
+            entry = cases.setdefault(key, dict(
+                count=0, total_metadata=0, max_metadata=0, escapes=0, max_spread=0,
+                widths={name: [0, 0, 0] for name in ("tile_floor", "fan_floor")},
+                rounding=dict(local_changed=0, remote_changed=0, placement_changed=0, placement_peak=0),
+                energies={placement: [[0, 0] for _ in range(3)] for placement in ("local", "remote", "exact")},
+                admissions={placement: [[0, 0] for _ in range(3)] for placement in ("local", "remote", "exact")},
+            ))
+            entry["count"] += 1
+            entry["total_metadata"] += result["metadata"]
+            entry["max_metadata"] = max(entry["max_metadata"], result["metadata"])
+            entry["escapes"] += result["escapes"]
+            spread = max(result["headers"]) - min(result["headers"])
+            entry["max_spread"] = max(entry["max_spread"], spread)
+            for name, widths in (result["widths"] or {}).items():
+                entry["widths"][name] = [max(a, b) for a, b in zip(entry["widths"][name], widths, strict=True)]
+            for field in ("local_changed", "remote_changed", "placement_changed"):
+                entry["rounding"][field] += result["rounding"][field]
+            entry["rounding"]["placement_peak"] = max(entry["rounding"]["placement_peak"],
+                                                      result["rounding"]["placement_peak"])
+            for placement in ("local", "remote", "exact"):
+                for j, (reference, error) in enumerate(result[placement]):
+                    entry["energies"][placement][j][0] += reference
+                    entry["energies"][placement][j][1] += error
+                    for index, divisor in enumerate((16, 32)):
+                        entry["admissions"][placement][j][index] += error * divisor**2 <= reference
+    return cases
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -197,7 +239,9 @@ def main():
     tested = controls()
     _, basis = supports()
     rows = list(measure(json.loads(protocol), basis))
-    payload = dict(protocol_sha256=sha256(protocol).hexdigest(), checked_width_cases=tested, rows=rows)
+    payload = dict(protocol_sha256=sha256(protocol).hexdigest(), checked_width_cases=tested, rows=rows,
+                   summary=summarize(rows),
+                   roundoff_unit=PRODUCT_UNIT)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "scale-window.json.gz").write_bytes(
         gzip.compress(json.dumps(payload, separators=(",", ":")).encode(), mtime=0))
