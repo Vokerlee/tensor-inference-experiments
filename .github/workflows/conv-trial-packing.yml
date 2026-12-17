@@ -1,0 +1,88 @@
+name: Convolution trial packing verification
+run-name: Convolution trial packing at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/conv-trial-packing-*
+
+permissions:
+    contents: read
+
+jobs:
+    conv-trial-packing:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/conv-trial-packing.yml
+                      /scripts/audit_conv_trial_packing.py
+                      /data/conv-causal-width-20261216/protocol.json
+                      /data/conv-matched-fusion-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-matched-fusion/evidence.zip
+                      /data/conv-fused-contrast-20261216/protocol.json
+                      /data/conv-receiver-schedule-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-receiver-energy/evidence.zip
+                      /data/conv-arbitrated-link-20261216/protocol.json
+                      /data/conv-cohort-service-20261216/protocol.json
+                      /scripts/conv_link_event_program.py
+                      /scripts/conv_credit_cycle_bound.py
+                      /scripts/conv_lend_period_witness.py
+                      /scripts/audit_conv_lend_period_witness.py
+                      /scripts/conv_lend_link_slots.py
+                      /scripts/audit_conv_receiver_schedule.py
+                      /scripts/conv_receiver_schedule.py
+                      /reports/statistics/2026-12-16-conv-subset-schedule/evidence.zip
+                      /scripts/conv_fused_contrast.py
+                      /scripts/audit_conv_fused_contrast.py
+                      /scripts/conv_matched_fusion.py
+                      /scripts/audit_conv_matched_fusion.py
+                      /scripts/conv_causal_width.py
+                      /scripts/audit_conv_causal_width.py
+                      /data/conv-receiver-energy-20261216/protocol.json
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /reports/statistics/2026-12-16-conv-budgeted-issues/evidence.zip
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/audit_conv_budgeted_issues.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/audit_conv_receiver_energy.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/audit_conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/audit_bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+                      /scripts/audit_conv_lend_link_slots.py
+                      /scripts/conv_supported_release_service.py
+                      /scripts/conv_cohort_service.py
+                      /scripts/conv_format_lifetimes.py
+                      /scripts/conv_periodic_cohort_service.py
+                      /scripts/conv_result_release_granularity.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Verify the trial, overflow decision and exact fallback schedule
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 390
+                  /usr/bin/time -v timeout 420s python scripts/audit_conv_trial_packing.py --output results/conv-trial-packing
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  sha256sum .github/workflows/conv-trial-packing.yml scripts/{audit_conv_trial_packing,conv_link_event_program,research_log_capsule}.py
+                  if [[ -d results/conv-trial-packing ]]; then
+                      python scripts/research_log_capsule.py results/conv-trial-packing
+                  fi
