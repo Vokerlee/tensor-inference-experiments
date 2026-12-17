@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49981362850,
+  "job": 154062974866,
+  "source_tag": "snapshot/exact-operand-gap-v6-20261217",
+  "source_commit": "0509c5346f995f1bd1bbb3ed5030901c194a9561",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/exact-operand-gap.yml",
+      "bytes": 2015,
+      "sha256": "a3bfbbf553e2b59ff03dc68e780ce43cf38dcacb8d006e2a15277b49fd92e46f"
+    },
+    {
+      "path": "scripts/exact_operand_gap.py",
+      "bytes": 6976,
+      "sha256": "7d8aaf53e4a05e0125ba64a84636e2cd0b47e8403c1091348d635d37cec1e363"
+    },
+    {
+      "path": "scripts/exact_gap_recourse.py",
+      "bytes": 4490,
+      "sha256": "d27e164a0175886e7a473095b94dadccd606ce12b601c15173972b2c696c5dc0"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-causal-operand-refinement/evidence.zip",
+      "bytes": 14871,
+      "sha256": "dce3a28a45bf96e912840533e1c9fae0cb9b7a7aaae6b270d46e71655bf24f72"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-causal-operand-refinement/index.json",
+      "bytes": 16098,
+      "sha256": "e7c605f7ce88a238a10d9f61f3a1adf36e3142faee52e973707ac7b8ea6da208"
+    },
+    {
+      "path": "scripts/audit_exact_operand_gap.py",
+      "bytes": 3325,
+      "sha256": "a8046e01cdeb081820cab6d2f347df9186e28023e371e9d059bfc3773d5b79b7"
+    },
+    {
+      "path": "scripts/learned_exact_operand_gap.py",
+      "bytes": 5078,
+      "sha256": "63a0737b5ca71ecb3c7c26b81bbe648a66369ea3f71028d9bc4c817352e94325"
+    },
+    {
+      "path": "scripts/audit_exact_gap_capacity_certificate.py",
+      "bytes": 4132,
+      "sha256": "4b342f45c5c4d27aeefb51d506bf8e8cde574207c8613262d218772c4096a257"
+    },
+    {
+      "path": "scripts/exact_gap_capacity_certificate.py",
+      "bytes": 3055,
+      "sha256": "8f4780addb57bb39d770022d0b01db041cd90ff72279f721ab61d37e90985b49"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 31434,
+      "sha256": "7c32373f97bedf4fb01dae93484079d9ebe99507b56e3d0e56844ec99b8712ca"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5466,
+      "sha256": "4357dca0c4f01a66b451a07e9b89179c543da4a1bd34eb9b97ff1890bbdf5adb",
+      "payload_bytes": 38597,
+      "payload_sha256": "a3baa63d3fcd8f6ddeaa7ab53b022e95dc1209a0db11e46de2ef0ef15cd2e876"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5490,
+      "sha256": "2e1b94307bb81447c0563a75990ca85b3148d7721f26d9aae14c9ec4f0a92c8b",
+      "payload_bytes": 38596,
+      "payload_sha256": "3d8e0d473549b0ba2007135257d5b95ec6b2f14bf15cc1e0f71771c91ab52fa3"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 5100,
+      "sha256": "d05d164fc2e64fc6d31c2cacde2b23d8b17c63de19eff8eaf053bfd68cca8dfc",
+      "payload_bytes": 39374,
+      "payload_sha256": "2f0d28ad9d9f749a5a99474853a6b33b08021850e66ef32fb92d91e19b433771"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 5189,
+      "sha256": "1920bfa8c68b7aed4cf0bc1fd17aa00d6422c780e11355ac1b929b963db90ee2",
+      "payload_bytes": 39819,
+      "payload_sha256": "1ba1ae02aed003ee3a6f77734ee828dff6debea3b8c9b1f4b28b2d1001efc1fa"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 32964,
+      "sha256": "dda9fa0306df0ada09d3140525ee852b67f9e8ffad7c804343e323ce4073e6a3",
+      "payload_bytes": 74545,
+      "payload_sha256": "16ec44f1bb3c5a85bbd93ff83fef3affb4a6d0d041bbbd80c1d44ae86593a320"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 38121,
+      "sha256": "ad9a9fce7c6274e7acec20c51d8fb5e6b6889093a97a21b1c3a443458282d25c",
+      "payload_bytes": 81589,
+      "payload_sha256": "ea67b94a80a0af1dc4fba3c6e79938ccd5a781cbc994e6ea1c9dfb7dd4afe786"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49980786186,
+      "job": 154061097816,
+      "source_tag": "snapshot/exact-operand-gap-v1-20261217",
+      "source_commit": "33720be5e253f5c154fbf77fae7f2862fdb034db",
+      "attempt": 1,
+      "status": "completed/success",
+      "scope": "Preliminary control varied workspace across compared modes"
+    },
+    {
+      "run": 49980853201,
+      "job": 154061306819,
+      "source_tag": "snapshot/exact-operand-gap-v2-20261217",
+      "source_commit": "89e409f5079cb50af1e86da255d48bf88754cf45",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49980976989,
+      "job": 154061716304,
+      "source_tag": "snapshot/exact-operand-gap-v3-20261217",
+      "source_commit": "1d34d7fee91540793ca0d147fec441b0fc653cb3",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "The decoder price witness failed because lazy bit-vector construction reused the last resource mask"
+    },
+    {
+      "run": 49981105862,
+      "job": 154062133986,
+      "source_tag": "snapshot/exact-operand-gap-v4-20261217",
+      "source_commit": "6e4a783b800cc673931ce9865815fbdd1309b0e7",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "The decoder price witness failed because lazy bit-vector construction reused the last resource mask"
+    },
+    {
+      "run": 49981198717,
+      "job": 154062435730,
+      "source_tag": "snapshot/exact-operand-gap-v5-20261217",
+      "source_commit": "546e8c9cf8d2c1a315ca3c6f22fc51f88f58dd7b",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
