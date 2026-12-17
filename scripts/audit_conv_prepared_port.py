@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from fractions import Fraction
 import gzip
 from itertools import product
 import json
@@ -111,7 +112,7 @@ def program_for(group, setup, study, link, spec, port, policy):
     return program, mask
 
 
-def work_floor(mask, port, policy):
+def work_floor(mask, port, policy, converter_latency, token_ticks):
     n = len(LIVE)
     attempted = len(mask) * n if policy != "wide" else 0
     accepted = sum(map(len, mask))
@@ -123,9 +124,17 @@ def work_floor(mask, port, policy):
     read_ticks = reads * port.ticks()
     write_ticks = len(mask) * port.ticks(n)
     total = read_ticks + write_ticks if port.shared_writes else max(read_ticks, write_ticks)
-    return dict(read_planes=reads, write_planes=len(mask)*n, accepted=accepted,
-                read_bytes=reads*port.plane_bytes, write_bytes=len(mask)*n*port.plane_bytes,
-                port_floor=total)
+    lease = Fraction()
+    if port.retained_slots:
+        # Every trial holds a full wide register from the start of its
+        # read until launch (guard first) or the flag (pack first).
+        # Rejection holds the same register for both K128 transfers.
+        durations = port.ticks() + 1 + (converter_latency if policy == "pack-first" else 0)
+        lease = Fraction(attempted * durations + (attempted - accepted) * 2 * token_ticks,
+                         port.retained_slots)
+    return dict(read_planes=reads, write_planes=len(mask) * n, accepted=accepted,
+                read_bytes=reads * port.plane_bytes, write_bytes=len(mask) * n * port.plane_bytes,
+                port_floor=total, retained_floor=[lease.numerator, lease.denominator])
 
 
 def sweep(study, spec, link, rates, groups):
@@ -139,18 +148,20 @@ def sweep(study, spec, link, rates, groups):
             rows = []
             for price, shared in product(BANDWIDTHS, (False, True)):
                 for policy in MODES:
-                    for keep in (0, 1) if policy in ("guard-first", "pack-first") else (0,):
+                    slots = (0, 1, 2, 3) if channels == 256 else (0, 1)
+                    for keep in slots if policy in ("guard-first", "pack-first") else (0,):
                         port = PreparedPlanePort(2 * channels, price, 2, keep, shared)
                         program, mask = program_for(group, setup, study, link, spec, port, policy)
                         events = audit_program(program, mask, port, policy)
                         service, proof = certificate(program, spec, link, study, setup["rate"][2], 1,
                                                      lambda ends: port_trace(program, ends, port))
-                        floor = work_floor(mask, port, policy)
+                        floor = work_floor(mask, port, policy, setup["rate"][0], spec["token_ticks"])
                         checked_reads = sum(events[kind] for kind in ("plane_read_guard", "plane_read_cast",
                                                                      "plane_read_wide"))
                         assert checked_reads*len(mask) == floor["read_planes"]*spec["tile_count"]
                         for cal, result in service["schedules"].items():
-                            assert result["lower"][0] >= floor["port_floor"] * result["lower"][1]
+                            assert Fraction(*result["lower"]) >= max(floor["port_floor"],
+                                                                     Fraction(*floor["retained_floor"]))
                             decision = classify(result, direct["schedules"][cal])
                             counted[f"{channels}/{rate_id}/{price}/{shared}/{policy}/{keep}/{decision}"] += 1
                         counted.update(proof)
