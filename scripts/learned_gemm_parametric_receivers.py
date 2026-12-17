@@ -31,7 +31,7 @@ def project_budget(reference, outputs, stride, denominators):
         assert late == (bins is not None)
         decisions.append(dict(denominator=denominator, before=before, sign_hint=all(sign_hint), bins=bins,
                               late=late, false_endpoint=false_endpoint))
-    return dict(reference=gram, errors=errors, decisions=decisions)
+    return dict(reference=gram, errors=errors, decisions=decisions, continuous=tolerance_resolution(gram, errors))
 
 
 def gemm(denominators):

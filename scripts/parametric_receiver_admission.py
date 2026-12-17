@@ -108,6 +108,56 @@ def bin_deadline(menu, maximum_bins, low, high):
     return None
 
 
+def tolerance_resolution(reference, errors, bits=42):
+    """Bracket the best robust squared tolerance in units of 2**-bits."""
+    values = tuple(errors.values())
+    assert values
+    scale = 1 << bits
+
+    def bracket(late):
+        def admitted(limit):
+            budgets = tuple(tuple(scale * e - limit * r for e, r in zip(error, reference, strict=True))
+                            for error in values)
+            if late:
+                return covered(budgets, -1, 1)
+            return any(covered((budget,), -1, 1) for budget in budgets)
+
+        if admitted(0):
+            return 0, 0
+        low, high = 0, scale
+        while not admitted(high):
+            high *= 2
+        while high - low > 1:
+            middle = (low + high) // 2
+            if admitted(middle):
+                high = middle
+            else:
+                low = middle
+        return low, high
+
+    dominant = [mode for mode, error in errors.items()
+                if all(covered((tuple(a - b for a, b in zip(error, other, strict=True)),), -1, 1)
+                       for other in values)]
+    early, late = bracket(False), bracket(True)
+    assert late[1] <= early[1]
+    if dominant:
+        assert early == late
+    if len(errors) == 1:
+        assert dominant
+    return dict(bits=bits, early=early, late=late, pointwise_dominant=dominant)
+
+
+def faster_grid_count(menu, deadline, samples=65):
+    """Count sign-off wins on a diagnostic uniform coefficient grid."""
+    if deadline is None:
+        return None
+    faster = [budget for time, budget in menu if time < deadline]
+    if not faster:
+        return 0
+    return sum(any(value_sign(budget, rational_point(Fraction(2 * i - samples + 1, samples - 1))) <= 0
+                   for budget in faster) for i in range(samples))
+
+
 def budget_coefficients(reference, error, denominator):
     return tuple(denominator**2 * e - r for r, e in zip(reference, error, strict=True))
 
@@ -202,6 +252,10 @@ def controls(extended=False):
                 assert (counts is not None) == covered(pair, -1, 1)
                 assert (counts == 1) == any(covered((curve,), -1, 1) for curve in pair)
                 tested += 1
-        tested += 7
+        reference = (1, 0, 1)
+        matched = tolerance_resolution(reference, {"a": (1, 2, 1), "b": (1, -2, 1)}, bits=8)
+        assert matched == dict(bits=8, early=(511, 512), late=(255, 256), pointwise_dominant=[])
+        assert faster_grid_count(((10, (0, 2, 0)), (12, (0, 0, -1))), 12, samples=5) == 3
+        tested += 9
     assert common_integer_lattice(((0.5, 0.125), (-1.0,))) == [[4, 1], [-8]]
     return tested + 1
