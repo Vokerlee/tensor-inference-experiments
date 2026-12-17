@@ -78,6 +78,29 @@ def prepare(matrix, basis):
     return PreparedCorrection(basis, response, cap, multipliers, matrices)
 
 
+
+def nullspace_witness(matrix, right, probes):
+    """Test whether any observed direction belongs to the receiver row space."""
+    outside = probes - right @ (right.T @ probes)
+    eigen = np.linalg.eigvalsh(outside.T @ outside)
+    intersection = int(np.count_nonzero(eigen < 1e-9))
+    response = matrix @ probes
+    coefficients = outside @ response.T
+    weights = np.einsum("ij,ij->j", coefficients, coefficients)
+    largest = int(np.argmax(weights))
+    if weights[largest] <= 1e-20 * np.linalg.norm(matrix, "fro")**2:
+        witness = None
+    else:
+        residual = coefficients[:,largest] / np.sqrt(weights[largest])
+        before = matrix @ residual
+        after = before - response @ (probes.T @ residual)
+        before_energy, after_energy = (float(e @ e) for e in (before,after))
+        assert before_energy < after_energy*1e-8
+        witness = dict(source_energy=float(residual@residual), before=before_energy,
+                       after=after_energy, output_lane=largest)
+    return dict(intersection=intersection, least_outside_energy=float(eigen[0]), witness=witness)
+
+
 def controls():
     checked = 0
     random = np.random.default_rng(12817)
@@ -100,4 +123,11 @@ def controls():
                     optimal = prepare(matrix, basis[:, :rank]).unresolved_cap
                     necessary = energy_values[rank] if rank < len(energy_values) else 0.
                     np.testing.assert_allclose(optimal, necessary, rtol=2e-9, atol=2e-9)
-    return checked
+    matrix = np.array(((1., 0.),))
+    right = singular_basis(matrix)
+    assert nullspace_witness(matrix, right, right)["witness"] is None
+    probe = np.full((2, 1), 2.0**-.5)
+    check = nullspace_witness(matrix, right, probe)
+    assert check["intersection"] == 0
+    np.testing.assert_allclose(check["witness"]["after"], .25)
+    return checked + 2
