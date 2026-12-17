@@ -13,6 +13,7 @@ from ltx_operand_link import transport
 from ltx_resident_context_replay import ROOT, parent
 from operand_link_reservation import Operand, controls, deadline_witnesses, occupy, replay, UNIT, WIDE_HALF
 from paired_prefix_service import observer
+from reserved_operand_extension import controls as extension_controls, reserve
 from protected_cohort_schedule import Profile, simulate
 
 
@@ -168,14 +169,21 @@ def recheck_late_guard(extensions):
             operands, keys = scheduled(cal, mask, stamps)
             output = outcomes(cal, operands, keys, bandwidth, ticks, 2, aligned, sideband)
             fallbacks = []
-            for item, (row, block) in zip(operands, keys, strict=True):
+            lengths = {}
+            for index, (item, (row, _)) in enumerate(zip(operands, keys, strict=True)):
+                if item.eligible:
+                    reference = by_row[pair_group[row // 2]["right"]]
+                    lengths[index] = reference["half_suffix_bytes"]
                 if item.eligible and not item.admitted:
                     reference = by_row[pair_group[row // 2]["right"]]
                     fallbacks.append(dict(capture_row=reference["row"],
                                           **exact_extension_check(item, reference, bandwidth, 2, aligned, sideband)))
+            embedded = reserve(operands, lengths, bandwidth, 2, aligned, sideband)
+            embedded["matrix"] = reclaim(cal, embedded, keys, ticks)
+            embedded.pop("arrivals")
             records.append(dict(bandwidth=bandwidth, issue_ticks=ticks, guard_delay=delay,
                                 aligned=aligned, sideband=sideband, cohort=start//4, mask=mask,
-                                matrix_deadline=cal["matrix"], results=output, extensions=fallbacks))
+                                matrix_deadline=cal["matrix"], results=output, extensions=fallbacks, embedded=embedded))
     return dict(parent=digest, records=records)
 
 def main():
@@ -183,9 +191,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
+    shared_prefix_checks = extension_controls()
     extension = study_extensions()
     report = dict(controls=checks, gemm=learned(), extension=extension, convolution=transport(),
-                  pressure=recheck_late_guard(extension), witnesses=deadline_witnesses())
+                  pressure=recheck_late_guard(extension), witnesses=deadline_witnesses(),
+                  extension_controls=shared_prefix_checks)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
