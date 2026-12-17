@@ -144,7 +144,7 @@ def assess(case):
         for index, raw in enumerate(case.inputs):
             results = {}
             reference = weights @ np.asarray(raw, dtype=float) + bias
-            denominator = None
+            denominator = max(1., float(max(map(abs, raw))))
             for mode, profile in profiles.items():
                 source, base, selected, lattice, windows = encode(raw, spans, packet_pairs[mode], fmt)
                 ds = tuple(y-x for y,x in zip(base, source, strict=True))
@@ -152,8 +152,6 @@ def assess(case):
                 assert profile.residual_energy(dq) <= profile.residual_energy(ds)
                 candidate = weights @ np.ldexp(np.asarray(base, dtype=float), -lattice) + bias
                 rounded = weights @ np.ldexp(np.asarray(selected, dtype=float), -lattice) + bias
-                if denominator is None:
-                    denominator = max(1., float(np.max(np.abs(candidate))))
                 unit = ldexp(1., -lattice)/denominator
                 radii = [plain.spectral_upper*sum(d**2 for d in ds)*unit**2,
                          profile.spectral_upper*profile.residual_energy(ds)*unit**2,
