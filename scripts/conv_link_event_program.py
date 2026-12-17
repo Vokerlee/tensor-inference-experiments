@@ -31,6 +31,12 @@ class PreparedStore:
     release_raw_on_commit: bool
 
 
+@dataclass(frozen=True)
+class TrialPacking:
+    prefix: int
+    flag_ticks: int
+
+
 class Program:
     def __init__(self):
         self.events = []
@@ -111,16 +117,22 @@ def inverse(program, ready, order, mode, cost, gate):
 
 
 def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, winograd_tail=None, *,
-                 direct_outputs=4, source_observe_ticks=0, prepared_store=None):
+                 direct_outputs=4, source_observe_ticks=0, prepared_store=None, trial_packing=None):
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
-    assert wino or (winograd_tail is None and prepared_store is None)
+    assert wino or (winograd_tail is None and prepared_store is None and trial_packing is None)
+    if trial_packing is not None:
+        assert prepared_store is None and not observe_ticks and not source_observe_ticks
+        assert trial_packing.prefix >= 0 and trial_packing.flag_ticks >= 0
     order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
     plan = plan_for(row, "winograd" if wino else "joint", order)
     _, durations, jobs, targets, _ = plan
     if winograd_tail is not None:
         targets = tuple(range(len(order)))
     cast_counts = Counter(jobs)
+    if trial_packing is not None:
+        assert all(index < trial_packing.prefix for index in jobs)
+        assert trial_packing.prefix <= len(durations)
     writer = program.add("read", 32, (previous(program.input_ends, spec["raw_slots"]),), server="read")
     early = None
     if source_observe_ticks:
@@ -143,16 +155,27 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     for cut, count in enumerate(durations):
         if not wino and cut - 1 in targets:
             gate = program.lease(1, capacity, ready)
-        for _ in range(cast_counts[cut]):
+        trial = trial_packing is not None and cut < trial_packing.prefix
+        for _ in range(1 if trial else cast_counts[cut]):
             earlier = () if program.cast is None else ((program.cast, interval),)
             credit = previous(program.staged, cast_slots)
             encoded = ready
             if prepared_store is not None:
                 encoded = program.add("prepared_read_narrow", prepared_store.narrow_read_ticks,
                                       (ready, credit), server="prepared_read")
-            program.cast = program.add("cast_launch", 0, (encoded, credit), earlier)
+            launch = program.add("cast_launch", 0, (encoded, credit), earlier)
+            program.cast = launch
             previous_issue = program.last.get("matrix")
-            done = program.add("cast_commit", 0, (previous_issue, previous(program.staged, 1)), ((program.cast, latency),))
+            dependencies = (previous_issue, previous(program.staged, 1))
+            if trial:
+                # The attempt is scheduled regardless of its eventual width.
+                # A packed code cannot be issued, even on a false predicted
+                # narrow path, before its exact overflow flag is ready.
+                flag = program.add("pack_flag", trial_packing.flag_ticks,
+                                   lagged=((launch, latency),), server="pack_flag")
+                done = program.add("cast_commit", 0, (*dependencies, flag))
+            else:
+                done = program.add("cast_commit", 0, dependencies, ((launch, latency),))
             program.staged.append(done)
         for serial in range(count):
             credit = previous(program.matrix_starts, spec["lhs_slots"])
