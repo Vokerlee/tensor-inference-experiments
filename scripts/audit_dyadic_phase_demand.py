@@ -26,6 +26,8 @@ DEMAND = {
     "sidecar-fused-ahead": DemandBudget(8, 16, 128, 16, 64, True),
     # Phases are read only after selection in the serialized machine.
     "local-serialized-ahead": DemandBudget(8, 16, 128, 64, None, False),
+    "post-local-operands": DemandBudget(8, 16, 128, 16, None, True, True),
+    "post-local-reuse": DemandBudget(8, 16, 128, 16, None, True, True, 8),
 }
 
 
@@ -49,13 +51,15 @@ def controls():
         base = timed_return(groups, release, expiry, 2, 3, 2, 0, None, ordinary, ordinary, none_ready, (), None)
         assert not base.complete and base.state.stops == (1, 2)
         for label, budget in DEMAND.items():
-            got = demand_return(base, groups, release, 2, 3, 2, ordinary, phase, needed, support, widths, budget)
+            got = demand_return(base, groups, release, expiry, 2, 3, 2, ordinary, phase, needed, support, widths, budget)
             if budget.fused:
-                assert got["queries"] == 1 and got["words"] == 1
+                assert got["queries"] == 1
+                assert got["words"] == (0 if budget.partial_reads_per_tick is not None else 1)
+                assert got["partial_reads"] == int(budget.partial_reads_per_tick is not None)
                 assert (got["observation"] is not None) == (failing == 0)
                 if got["observation"]:
-                    assert got["observation"] == (2, 0, (2,), 2)
-                    assert got["returns"] == 1
+                    assert got["observation"] == (2, 0, (2,), 3 if budget.post_local else 2)
+                    assert got["returns"] == 1 and got["discarded_local_ticks"] == int(budget.post_local)
                 else:
                     assert got["returns"] == 2
                 assert got["bitmap_bytes"] == (8 if label.startswith("sidecar") else 0)
@@ -89,7 +93,7 @@ def compare(captured, reference=None):
                 "baseline": dict(complete=base.complete, returns=len(base.state.stops), returned=base.state.returned)
             }
             for label, budget in DEMAND.items():
-                traces[str(hold)][label] = demand_return(base, groups, release, len(atoms[0]), outer_bits,
+                traces[str(hold)][label] = demand_return(base, groups, release, expiry, len(atoms[0]), outer_bits,
                                                         link, ordinary, phases, needed, supports, widths, budget)
         result[timing] = traces
     return result
