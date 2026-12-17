@@ -1,0 +1,69 @@
+name: LayerNorm directional admission verification
+run-name: LayerNorm directional admission at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/layernorm-directional-admission-*
+
+permissions:
+    contents: read
+
+jobs:
+    layernorm-directional-admission:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/audit_grn_joint_projection_state.py
+                      /scripts/grn_signed_statistic_update.py
+                      /scripts/archived_grn_fc2_credit.py
+                      /scripts/partial_gram_contrast.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/shared_shift_precision_gate.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz
+                      /.github/workflows/layernorm-directional-admission.yml
+                      /scripts/audit_layernorm_early_projection.py
+                      /scripts/normalized_fp8_sources.py
+                      /scripts/balanced_fp8_residuals.py
+                      /data/whole-receiver-scope-20261215/manifest.json
+                      /data/whole-receiver-scope-20261215/weights.zip
+                      /reports/statistics/2026-12-15-normalized-fp8/evidence.zip
+                      /reports/statistics/2026-12-15-normalized-fp8/index.json
+                      /scripts/audit_layernorm_directional_admission.py
+                      /scripts/archived_grn_directional_credit.py
+                      /scripts/archived_grn_spectral_credit.py
+                      /scripts/whole_receiver_proposals.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit signed FP8 residual admission and finite LayerNorm correction
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python scripts/audit_layernorm_directional_admission.py --output results/layernorm-directional-admission/report.json.gz
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/layernorm-directional-admission ]]; then
+                      python scripts/research_log_capsule.py results/layernorm-directional-admission
+                  fi
