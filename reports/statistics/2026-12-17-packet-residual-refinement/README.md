@@ -1,10 +1,10 @@
 # Packet residual refinement across fixed receiving operators
 
 A low-precision matrix product can keep its partial results and add a
-narrow correction. For a source packet (x_j), its decoded first digit
-(q_j), and a nearest-even INT8 encoding (c_j) of the residual
-(x_j-q_j), the corrected contribution is (W_jq_j+W_jc_j).
-A second strategy chooses before issue to substitute (W_jx_j).
+narrow correction. For a source packet $x_j$, its decoded first digit
+$q_j$, and a nearest-even INT8 encoding $c_j$ of the residual
+$x_j-q_j$, the corrected contribution is $W_jq_j+W_jc_j$.
+A second strategy chooses before issue to substitute $W_jx_j$.
 For a full K256 packet both consume two modeled issue slots, given
 two K128 issues for the wide substitute. A packet of at most 128
 values needs only one slot in the wide route.
@@ -12,15 +12,15 @@ values needs only one slot in the wide route.
 ## Checking the receiver error after one local change
 
 Use the [packed projection certificate](../2026-12-17-receiver-partitions)
-with signed group sums (z) and residual energy (E). All groups
+with signed group sums $z$ and residual energy $E$. All groups
 nest within physical operand packets. Its scaled numerator can
-be written (z^\top Gz+aE) with static (G) and (a).
-If a change in one packet gives differences (d) and (delta) to
+be written $z^\top Gz+aE$ with static $G$ and $a$.
+If a change in one packet gives differences $d$ and $\delta$ to
 the group sums and energy, the change in the numerator is
-(2d^\top Gz+d^\top Gd+adelta). Maintenance of (Gz) makes the
+$2d^\top Gz+d^\top Gd+a\delta$. Maintenance of $Gz$ makes the
 first two terms local to the changed group indices when scoring a
-candidate. The subsequent update to (Gz) uses the affected columns.
-Two changes have mixed difference (2d_i^\top Gd_j). Small exhaustive
+candidate. The subsequent update to $Gz$ uses the affected columns.
+Two changes have mixed difference $2d_i^\top Gd_j$. Small exhaustive
 controls observe both signs and verify the integer update against
 rebuilding the original certificate.
 
