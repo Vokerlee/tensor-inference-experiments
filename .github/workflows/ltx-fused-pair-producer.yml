@@ -5,6 +5,7 @@ on:
     push:
         branches:
             - ci/ltx-fused-pair-producer-*
+            - ci/ltx-pair-backing-*
 
 permissions:
     contents: read
@@ -27,6 +28,7 @@ jobs:
                       /.github/workflows/ltx-fused-pair-producer.yml
                       /requirements.txt
                       /scripts/audit_ltx_fused_pair_producer.py
+                      /scripts/audit_ltx_pair_backing.py
                       /scripts/audit_ltx_paired_format_commit.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/ltx_norm2_lowering_comparison.py
@@ -38,6 +40,8 @@ jobs:
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
                       /reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json
+                      /reports/statistics/2026-12-17-ltx-fused-pair-producer/index.json
+                      /reports/statistics/2026-12-17-ltx-fused-pair-producer/evidence.zip
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-direct-im2col-operands.npz
@@ -130,7 +134,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  /usr/bin/time -v timeout 250s python scripts/audit_ltx_fused_pair_producer.py --output results/ltx-fused-pair-producer
+                  audit=scripts/audit_ltx_fused_pair_producer.py
+                  if [[ "$GITHUB_REF_NAME" == ci/ltx-pair-backing-* ]]; then
+                      audit=scripts/audit_ltx_pair_backing.py
+                  fi
+                  /usr/bin/time -v timeout 250s python "$audit" --output results/ltx-fused-pair-producer
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
