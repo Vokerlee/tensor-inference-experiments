@@ -27,9 +27,9 @@ FLAG_TICKS = (0, 1, 2, 4)
 CHANNELS = (192, 256)
 
 
-def proposal(group, setup, study, link, spec, prefix, flag_ticks):
+def proposal(group, setup, study, link, spec, prefix, flag_ticks, pack_first):
     eligible = set(LIVE[:prefix])
-    trial = TrialPacking(prefix, flag_ticks)
+    trial = TrialPacking(prefix, flag_ticks, pack_first)
     tail = WinogradTail(LIVE, 14, 2, emit_contrast)
     masks = [sorted(plane for plane in eligible if row["planes"][str(plane)]["peak"] <= study["int8_limit"])
              for row in group]
@@ -45,10 +45,10 @@ def proposal(group, setup, study, link, spec, prefix, flag_ticks):
     return program, masks
 
 
-def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study):
+def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study, pack_first):
     checks = Counter()
     latency, interval, slots, *_ = setup["rate"]
-    previous_launch = None
+    previous_launch = previous_flag = None
     commits = []
     for tile, (start, stop) in enumerate(zip(program.tile_boundaries, program.tile_boundaries[1:])):
         record = group[tile % len(group)]
@@ -73,7 +73,8 @@ def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study):
             launches = [(i, e) for i, e in entries if e.kind == "cast_launch"]
             flags = [(i, e) for i, e in entries if e.kind == "pack_flag"]
             feeds = [(i, e) for i, e in entries if e.kind == "input_ready"]
-            assert len(launches) == len(flags) == int(trial)
+            conversion = trial and (pack_first or plane in narrow)
+            assert len(flags) == int(trial) and len(launches) == int(conversion)
             assert len(feeds) == (1 if plane in narrow else 2)
             bounds = record["planes"][str(plane)]
             assert (plane in narrow) == (trial and bounds["peak"] <= study["int8_limit"])
@@ -81,22 +82,36 @@ def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study):
                 assert bounds["bf16_exact"]
             if not trial:
                 continue
-            launch, request = launches[0]
             flag, done = flags[0]
+            flag_predecessors = set() if previous_flag is None else {(previous_flag, 0)}
+            assert done.duration == flag_ticks
+            if not pack_first:
+                assert set(done.parents) == flag_predecessors | {(transform, 0)}
+                assert all((flag, 0) in event.parents for _, event in feeds)
+            previous_flag = flag
+            checks["trials"] += 1
+            checks["promotions"] += plane in narrow
+            checks["rejections"] += plane not in narrow
+            checks["conversions"] += conversion
+            if not conversion:
+                continue
+            launch, request = launches[0]
             committed, commit = next((idx, item) for idx, item in entries if item.kind == "cast_commit")
-            expected = {(transform, 0)}
+            ready = transform if pack_first else flag
+            expected = {(ready, 0)}
             if previous_launch is not None:
                 expected.add((previous_launch, interval))
             if len(commits) >= slots:
                 expected.add((commits[-slots], 0))
             assert set(request.parents) == expected
-            assert (launch, latency) in done.parents and done.duration == flag_ticks
-            assert (flag, 0) in commit.parents and all((committed, 0) in event.parents for _, event in feeds)
+            if pack_first:
+                assert set(done.parents) == flag_predecessors | {(launch, latency)}
+                assert (flag, 0) in commit.parents
+            else:
+                assert (launch, latency) in commit.parents
+            assert all((committed, 0) in event.parents for _, event in feeds)
             previous_launch = launch
             commits.append(committed)
-            checks["trials"] += 1
-            checks["promotions"] += plane in narrow
-            checks["rejections"] += plane not in narrow
     return checks
 
 
@@ -135,11 +150,12 @@ def certificate(program, spec, link, study, slots):
     return dict(cycle=cycle, schedules=results), counters
 
 
-def controls(group, setup, study, link, spec, prefix, price):
-    program, masks = proposal(group, setup, study, link, spec, prefix, price)
-    audit = audit_attempts(program, masks, group, setup, prefix, price, study)
+def controls(group, setup, study, link, spec, prefix, price, side):
+    pack_first = side == "pack-first"
+    program, masks = proposal(group, setup, study, link, spec, prefix, price, pack_first)
+    audit = audit_attempts(program, masks, group, setup, prefix, price, study, pack_first)
     outcome, proof = certificate(program, spec, link, study, setup["rate"][2])
-    return dict(prefix=prefix, flag_ticks=price, masks=masks, **outcome, audit=audit), audit + proof
+    return dict(prefix=prefix, flag_ticks=price, side=side, masks=masks, **outcome, audit=audit), audit + proof
 
 
 def baseline(group, setup, study, link, spec, mode, guard):
@@ -163,8 +179,8 @@ def sweep(study, spec, link, rates, groups):
                 baselines[name] = control
                 counts.update(tot)
             cases_at_setup = []
-            for prefix, price in product(PREFIXES, FLAG_TICKS):
-                case, tot = controls(group, setup, study, link, spec, prefix, price)
+            for prefix, price, side in product(PREFIXES, FLAG_TICKS, ("pack-first", "guard-first")):
+                case, tot = controls(group, setup, study, link, spec, prefix, price, side)
                 counts.update(tot)
                 if prefix == len(LIVE):
                     assert case["masks"] == baselines["peak"]["masks"]
@@ -172,7 +188,7 @@ def sweep(study, spec, link, rates, groups):
                 for calendar, result in case["schedules"].items():
                     for name, reference in baselines.items():
                         decision = classify(result, reference["schedules"][calendar])
-                        counts[f"{channels}/{rate_id}/{prefix}/{price}/{name}/{decision}"] += 1
+                        counts[f"{channels}/{rate_id}/{side}/{prefix}/{price}/{name}/{decision}"] += 1
             records.append(dict(setup=setup, baselines=baselines, trials=cases_at_setup))
             print(f"Verified {cohort=} {channels=} {mode=} {rate_id=}", flush=True)
     return records, counts
