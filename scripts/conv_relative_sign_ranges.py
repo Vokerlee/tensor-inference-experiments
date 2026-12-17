@@ -3,7 +3,7 @@
 import argparse
 import gzip
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
 import json
 from pathlib import Path
 
@@ -24,6 +24,7 @@ PARTITIONS = {
     "parity_blocks": tuple(2 * (y % 2) + x % 2 for y, x in product(range(4), repeat=2)),
     "exact": (0,) * 16,
 }
+MODES = (*PARTITIONS, "one_pair")
 
 
 def transform(source):
@@ -53,20 +54,43 @@ def direct_energy(source):
                for value, (y, x) in zip(source, product(range(4), repeat=2), strict=True))
 
 
-def packet_bounds(channels, coordinate_supports):
-    peaks = {name: [0] * 16 for name in PARTITIONS}
-    bit_cost = dict.fromkeys(PARTITIONS, 0)
+def choose_pair(source, coordinate_supports, upper, threshold):
+    """Spend one sign bit only where cancellation could resolve a range excess."""
+    choices = {}
+    for radius, terms in zip(upper, coordinate_supports, strict=True):
+        excess = radius - threshold
+        if excess <= 0:
+            continue
+        for (i, a), (j, b) in combinations(terms, 2):
+            decrease = 2 * min(abs(a * source[i]), abs(b * source[j]))
+            if decrease >= excess:
+                key = min(i, j), max(i, j)
+                count, slack = choices.get(key, (0, 0))
+                choices[key] = count + 1, slack + decrease - excess
+    return max(choices, key=choices.get) if choices else None
+
+
+def packet_bounds(channels, coordinate_supports, threshold):
+    peaks = {name: [0] * 16 for name in MODES}
+    bit_cost = dict.fromkeys(MODES, 0)
     for source in channels:
         transformed = transform(source)
         first, second = direct_energy(source), sum(v**2 for v in transformed)
         assert first <= 4 * second and second <= 4 * first
-        for name, partition in PARTITIONS.items():
-            limits = radii(source, coordinate_supports, partition)
+        limits_by_mode = {name: radii(source, coordinate_supports, partition)
+                          for name, partition in PARTITIONS.items()}
+        pair = choose_pair(source, coordinate_supports, limits_by_mode["magnitudes"], threshold)
+        template = list(PARTITIONS["magnitudes"])
+        if pair is not None:
+            a, b = pair
+            template[b] = a
+        limits_by_mode["one_pair"] = radii(source, coordinate_supports, template)
+        for name, limits in limits_by_mode.items():
             assert all(abs(v) <= u for v, u in zip(transformed, limits, strict=True))
             if name == "exact":
                 assert limits == list(map(abs, transformed))
             peaks[name] = [max(a, b) for a, b in zip(peaks[name], limits, strict=True)]
-            bit_cost[name] += observed_bits(source, partition)
+            bit_cost[name] += observed_bits(source, template if name == "one_pair" else PARTITIONS[name])
     return peaks, bit_cost
 
 
@@ -157,14 +181,61 @@ def run(spec, coordinate_supports):
             pairs = [(a >> 16, b >> 16) for a, b in raw]
             pixels = [[raw_integer(word) for word in tile] for tile in source_arrays(pairs)]
             assert len(pixels) == LANES
-            peaks, bit_cost = packet_bounds(pixels, coordinate_supports)
             source_peak = max(abs(v) for tile in pixels for v in tile)
+            offer = peak_header(source_peak, 8)
+            # The offer is on the issue lattice. Round down when projecting
+            # its threshold to the raw-source lattice used by the observer.
+            threshold = (127 << (offer - ISSUE_UNIT)) >> OPERAND_SHIFT
+            peaks, bit_cost = packet_bounds(pixels, coordinate_supports, threshold)
             filters = weights(LANES, 4, "signed")
             direct, winograd = (list(blocks(pairs, filters, 4, path)) for path in ("im2col", "winograd"))
             assert len(direct) == 36 and len(winograd) == 16
             records = [measure(bits, source_peak, peaks, direct, winograd) for bits in spec["widths"]]
             yield dict(key=key, bit_cost=bit_cost, source_peak=source_peak, cases=records,
                        truncated_inputs=sum(bool(v & 65535) for pair in raw for v in pair))
+
+
+def spatial_energies(reference, error):
+    output = [a + e for a, e in zip(reference, error, strict=True)]
+    before = [max(0, v) for v in reference]
+    after = [max(0, v) for v in output]
+    contrast = lambda values: [values[i + 1] - values[i] for i in range(0, len(values), 2)]
+    cases = (
+        (reference, output),
+        (before, after),
+        (contrast(before), contrast(after)),
+    )
+    return [[sum(v**2 for v in wide), sum((v - w)**2 for v, w in zip(wide, narrow, strict=True))]
+            for wide, narrow in cases]
+
+
+def summarize(rows):
+    sample = {}
+    for bits in (4, 8):
+        result = {mode: {"packets_within": [0] * 3, "tiles_within": [0] * 3,
+                         "equal_headers": 0, "extra_bits": 0, "energies": [[0, 0] for _ in range(3)]}
+                  for mode in (*MODES, "im2col")}
+        for row in rows:
+            case, = (c for c in row["cases"] if c["bits"] == bits)
+            reference = case["reference"]
+            for mode, record in result.items():
+                if mode == "im2col":
+                    error = case["im2col_error"]
+                else:
+                    plan = case["plans"][mode]
+                    error = plan["error"]
+                    packets = plan["within_common_scale"]
+                    record["equal_headers"] += sum(a == b for a, b in zip(
+                        plan["headers"], case["plans"]["exact"]["headers"], strict=True))
+                    record["extra_bits"] += row["bit_cost"][mode]
+                    for j, count in enumerate(packets):
+                        record["packets_within"][j] += count
+                        record["tiles_within"][j] += count == 16
+                for energy, contribution in zip(record["energies"], spatial_energies(reference, error), strict=True):
+                    energy[0] += contribution[0]
+                    energy[1] += contribution[1]
+        sample[str(bits)] = result
+    return sample
 
 
 def main():
@@ -177,7 +248,10 @@ def main():
     tested = controls(coordinate_supports)
     rows = list(run(protocol, coordinate_supports))
     args.output.mkdir(parents=True, exist_ok=True)
-    record = dict(protocol_sha256=sha256(raw_protocol).hexdigest(), checked_sign_cases=tested, rows=rows)
+    families = {label: [r for r in rows if r["key"][0].startswith(label)] for label in ("LTX", "SANA")}
+    record = dict(protocol_sha256=sha256(raw_protocol).hexdigest(), checked_sign_cases=tested, rows=rows,
+                  summary=summarize(rows), families={name: summarize(group) for name, group in families.items()},
+                  truncated_inputs=sum(row["truncated_inputs"] for row in rows))
     (args.output / "sign-ranges.json.gz").write_bytes(
         gzip.compress(json.dumps(record, separators=(",", ":")).encode(), mtime=0))
     print(tested, len(rows), flush=True)
