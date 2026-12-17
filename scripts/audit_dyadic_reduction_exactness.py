@@ -81,15 +81,17 @@ def ordered_sum(values, precision):
     return total
 
 
-def classify(terms, counts, boundary):
-    summary = ExtremalSubsets.observe(terms)
+def classify(terms, counts, boundary, summary=None):
+    if summary is None:
+        summary = ExtremalSubsets.observe(terms)
     width, witness = summary.required_precision()
     unit = min(summary.minima, default=0)
     gross = max(0, (summary.positive + summary.negative).bit_length() - unit)
     signed = max(0, max(summary.positive, summary.negative).bit_length() - unit)
     assert width <= signed <= gross
     counts[f"{boundary}:width:{width}"] += 1
-    counts[f"{boundary}:terms"] += len(terms)
+    if terms is not None:
+        counts[f"{boundary}:terms"] += len(terms)
     counts[f"{boundary}:precision checks"] += len(summary.minima)
     for p in PRECISIONS:
         counts[f"{boundary}:certified:{p}"] += width <= p
@@ -97,7 +99,7 @@ def classify(terms, counts, boundary):
         counts[f"{boundary}:gross sufficient:{p}"] += gross <= p
         if width <= p:
             assert significand_width(witness) <= p
-    if boundary != "packet":
+    if boundary not in ("packet", "flat"):
         exact = sum(terms)
         for p in PRECISIONS:
             original = ordered_sum(terms, p)
@@ -107,15 +109,16 @@ def classify(terms, counts, boundary):
             counts[f"{boundary}:ordered inexact:{p}"] += original != exact
             if width <= p:
                 assert original == small == largest == exact
+            if p == 24:
+                maximum_error = max(abs(value - exact) for value in (original, small, largest))
+                for divisor in (16, 1024, 1 << 20):
+                    counts[f"{boundary}:relative over:{divisor}"] += maximum_error * divisor > abs(exact)
+    return width
 
 
-def assess(case):
-    weights = case.exact_weights if case.exact_weights is not None else case.weights
-    matrix, _, _ = prepare(weights, allow_wide=weights.shape[0] <= 4)
-    spans = positions(partition(case.scale_groups, matrix.shape[1], 256))
-    rows = matrix.tolist()
+def profiles(rows, spans, encodings):
     result = {}
-    for fmt, records in encoded_inputs(case, spans).items():
+    for fmt, records in encodings.items():
         counts = Counter()
         for raw, values, _ in records:
             residual = tuple(value - code for value, code in zip(raw, values, strict=True))
@@ -125,19 +128,45 @@ def assess(case):
             correction = quantize(residual[start:stop], 8)
             for row in rows:
                 partial = []
+                combined = ExtremalSubsets.observe(())
+                inside_width = 0
                 correction_dot = sum(w * v for w, v in zip(row[start:stop], correction, strict=True))
                 for lo, hi in spans:
                     products = [int(w) * int(x) for w, x in zip(row[lo:hi], values[lo:hi], strict=True)]
                     if not any(products):
                         partial.append(0)
                         continue
-                    classify(products, counts, "packet")
+                    state = ExtremalSubsets.observe(products)
+                    combined = combined.merge(state)
+                    inside_width = max(inside_width, classify(products, counts, "packet", state))
                     partial.append(sum(products))
-                classify(partial, counts, "returned")
+                outer_width = classify(partial, counts, "returned")
                 classify([*partial, correction_dot], counts, "corrected")
+                merged = partial.copy()
+                merged[packet] += correction_dot
+                classify(merged, counts, "local correction")
+                flat_width = classify(None, counts, "flat", combined)
+                fixed_width = max(inside_width, outer_width)
+                assert fixed_width <= flat_width
+                for p in PRECISIONS:
+                    counts[f"fixed tree boundary:certified:{p}"] += fixed_width <= p
         result[fmt] = counts
+    return result
+
+
+def assess(case):
+    weights = case.exact_weights if case.exact_weights is not None else case.weights
+    matrix, _, _ = prepare(weights, allow_wide=weights.shape[0] <= 4)
+    spans = positions(partition(case.scale_groups, matrix.shape[1], 256))
+    rows = matrix.tolist()
+    encodings = encoded_inputs(case, spans)
+    results = profiles(rows, spans, encodings)
+    w8 = None
+    if case.domain == "sana":
+        rounded = [tuple(code for lo, hi in spans for code in quantize(row[lo:hi], 8)) for row in rows]
+        w8 = profiles(rounded, spans, encodings)
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
-                packet_count=len(spans), results=result)
+                packet_count=len(spans), results=results, w8=w8)
 
 
 def main():
