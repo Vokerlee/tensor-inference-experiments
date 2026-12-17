@@ -8,6 +8,7 @@ from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, tail_
 from learned_paired_prefix import choose_lanes, sources
 from ltx_resident_context_replay import parent
 from paired_prefix_bound import pair_energy, scaled, subtract
+from rank_one_receiver_error import comparison, compile_direction, preprocess, row_inputs
 from projected_receiver_floor import (
     LEVELS, affine_floor, conditioned, loewner_upper, ratio, supports,
 )
@@ -62,7 +63,7 @@ def measured_source():
         assert [list(item["exponents"]) for item in (left, right)] == row["exponents"]
         measured.append(dict(left=row["left"], right=row["right"], pairing=row["pairing"],
                              **measured_pair(left, right, row, lanes)))
-    return identity, measured
+    return identity, measured, sliced.matrix, outputs
 
 
 def switch_mask(terms, mask):
@@ -122,7 +123,7 @@ def mask_rows(cases, raw, masked_error):
 
 
 def study():
-    identity, pairs = measured_source()
+    identity, pairs, _, _ = measured_source()
     cases = tuple(product(SECTORS, RELATIVE))
     results = []
     for pair in pairs:
@@ -142,3 +143,29 @@ def study():
     cap = ratio(sum(p["raw"]["errors"][2] + p["raw"]["errors"][0] for p in pairs),
                  sum(p["error"][2] + p["error"][0] for p in pairs))
     return dict(source=identity, pairs=results, groups=groups, exact_to_spectral_trace=cap)
+
+
+
+def rank_one_study():
+    identity, pairs, weight, outputs = measured_source()
+    profile = preprocess(weight, compile_direction(weight))
+    rows = []
+    for pair in pairs:
+        residuals = [outputs[pair[key]]["residual"] for key in ("left", "right")]
+        data = row_inputs(weight, residuals, profile)
+        assert data["exact"] == pair["raw"]["errors"]
+        prepared = floors(pair)
+        results = []
+        for sector, divisor in product(SECTORS, RELATIVE):
+            bounds = ((pair["error"], 1), *data["bounds"])
+            modes = {}
+            for label in ("baseline", "reference_oracle", "probe4", "probe8", "probe16",
+                          "menu4", "menu8", "menu16"):
+                modes[label] = any(comparison(floor, error, divisor, sector)
+                                   for floor, error in product(prepared[label], bounds))
+            truth = supports((pair["raw"]["reference"], 1), data["exact"], divisor, sector)
+            assert truth or not any(modes.values())
+            results.append(dict(sector=sector, divisor=divisor, modes=modes, truth=truth))
+        rows.append(dict(left=pair["left"], right=pair["right"], pairing=pair["pairing"],
+                         projections=data["projections"], results=results))
+    return dict(source=identity, profile=profile, rows=rows)
