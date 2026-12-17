@@ -18,7 +18,7 @@ from paired_convolution_lowering import study as study_lowering
 from paired_prefix_bound import add, controls, pair_energy, prefix_encloses, scaled, subtract
 from paired_prefix_service import study as study_service
 from parametric_receiver_admission import budget_coefficients, covered
-from receiver_spectral_information import controls as spectral_controls, spectral_window
+from receiver_spectral_information import controls as spectral_controls, dyadic_metric, spectral_window
 
 
 DIVISORS = (16, 32, 64, 128)
@@ -87,6 +87,16 @@ def decisions(energy, divisor, low, high):
         (budget_coefficients(reference, energy["optimistic_error_bound"], divisor),), low, high)
     verdicts["anchor_tight"] = prefix_encloses(anchor, energy["tight_tail_bound"], energy["tight_error_bound"],
                                               divisor, low, high)
+    for label, metric in energy["dyadic_metrics"].items():
+        scale = 1 << metric["exponent"]
+        ref_scaled = scaled(reference, scale)
+        a_scaled = scaled(anchor, scale)
+        assert loewner_upper(scaled(exact_error, scale), metric["error"])
+        assert loewner_upper(scaled(energy["exact_tail"], scale), metric["tail"])
+        verdicts[f"{label}_ideal_reference"] = covered(
+            (budget_coefficients(ref_scaled, metric["error"], divisor),), low, high)
+        verdicts[f"{label}_anchor"] = prefix_encloses(a_scaled, metric["tail"], metric["error"],
+                                                     divisor, low, high)
     verdicts["anchor_signed"] = prefix_encloses(anchor, bound, signed_error, divisor, low, high)
     verdicts["anchor_exact_tail"] = prefix_encloses(anchor, energy["exact_tail"], signed_error, divisor, low, high)
     verdicts["anchor_exact_error"] = prefix_encloses(anchor, bound, exact_error, divisor, low, high)
@@ -116,7 +126,7 @@ def decisions(energy, divisor, low, high):
     return dict(divisor=divisor, low=low, high=high, accepted=verdicts)
 
 
-def pair_evidence(left, right, spectral, lanes, pairing):
+def pair_evidence(left, right, spectral, lanes, metrics, pairing):
     physical = {name: pair_energy(left[name], right[name])
                 for name in ("anchor", "reference", "input", "residual", "errors", "tail")}
     probes = {str(count): pair_energy([left["reference"][i] for i in indices], [right["reference"][i] for i in indices])
@@ -130,6 +140,14 @@ def pair_evidence(left, right, spectral, lanes, pairing):
                   probes=probes, tight_error_bound=scaled(physical["residual"], spectral["upper"]),
                   tight_tail_bound=scaled(physical["input"], spectral["upper"]),
                   optimistic_error_bound=scaled(physical["residual"], int(spectral["lower"])))
+    energy["dyadic_metrics"] = {}
+    for metric in metrics:
+        result = dict(exponent=metric["exponent"])
+        for src, name in (("residual", "error"), ("input", "tail")):
+            left_scaled = [v << shift for v, shift in zip(left[src], metric["shifts"], strict=True)]
+            right_scaled = [v << shift for v, shift in zip(right[src], metric["shifts"], strict=True)]
+            result[name] = scaled(pair_energy(left_scaled, right_scaled), metric["cap"])
+        energy["dyadic_metrics"][f"dyadic{metric['group']}"] = result
     assert loewner_upper(physical["errors"], energy["tight_error_bound"])
     assert loewner_upper(physical["tail"], energy["tight_tail_bound"])
     verdicts = [decisions(energy, div, *interval) for div, interval in product(DIVISORS, RANGES)]
@@ -151,16 +169,17 @@ def experiment():
         covariance = gram(list(zip(*suffix.matrix, strict=True)))
         spectral = spectral_window(covariance, spectral_cap(covariance))
         raw = sources(source_rows, bias, full, suffix, prefix, bits)
+        metrics = [dyadic_metric(suffix.matrix, group, spectral_cap, gram) for group in (1, 16)]
         saved = {(row["row"], row["mode"]): row for row in source_archive["rows"] if row["width"] == 23}
         if prefix == 0:
             assert all(tuple(saved[row["row"], "lane"]["solution"]) == row["exponents"] for row in raw)
-        records = [pair_evidence(raw[left], raw[right], spectral, lanes, kind)
+        records = [pair_evidence(raw[left], raw[right], spectral, lanes, metrics, kind)
                    for kind, pairs in (("adjacent", ((i, i + 1) for i in range(0, 48, 2))),
                                        ("halves", ((i, i + 24) for i in range(24))))
                    for left, right in pairs]
         cases.append(dict(prefix=prefix, width=bits, spectral_cap=spectral["baseline"],
                           spectral_window=dict(**{key: value for key, value in spectral.items() if key != "lower"},
-                                               lower=int(spectral["lower"])), pairs=records))
+                                               lower=int(spectral["lower"])), dyadic_metrics=metrics, pairs=records))
     return dict(source=digest, layer=source["layer"], selected=source["selected"], lanes=lanes, cases=cases)
 
 
