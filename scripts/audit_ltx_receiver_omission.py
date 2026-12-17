@@ -13,7 +13,7 @@ from ltx_partial_tile_accuracy import POINTS, VECTORS, panel_tiles
 from ltx_partial_tile_service import ROUTES, device_receiver, tile_schedules
 from ltx_receiver_omission import FULL, admits, compile_receiver, controls, direct_check, kept_sites
 from receiver_omission_frontier import (
-    best_region, controls as frontier_controls, independent_tiles, possibilities, region_frontier,
+    best_region, controls as frontier_controls, greedy_prefix, independent_tiles, possibilities, region_frontier,
 )
 
 
@@ -79,6 +79,12 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
         shared = best_region(frontier, total, div)
         assert not full or shared is not None and shared[0] <= full[0]
         assert not local or shared is not None and shared[0] <= local[0]
+        budgets = tuple(fsum(refs[:i + 1]) / div**2 for i in range(len(refs)))
+        prefix = best_region(region_frontier(partial, budgets), total, div)
+        greedy = greedy_prefix(partial, budgets)
+        assert prefix is None or shared is not None and shared[0] <= prefix[0]
+        assert local is None or prefix is not None and prefix[0] <= local[0]
+        assert greedy is None or prefix is not None and prefix[0] <= greedy[0]
         key = f"{receiver}/{div}"
         cohorts[f"{key}/regions"] += 1
         cohorts[f"{key}/baseline"] += int(full is not None)
@@ -100,7 +106,16 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
         if local is not None and shared is not None:
             cohorts[f"{key}/shared-over-local"] += local[0] - shared[0]
             cohorts[f"{key}/beat-local-regions"] += int(shared[0] < local[0])
-        report.append([div, short(full), short(local), short(shared)])
+        cohorts[f"{key}/prefix"] += int(prefix is not None)
+        cohorts[f"{key}/greedy"] += int(greedy is not None)
+        cohorts[f"{key}/global-over-prefix-coverage"] += int(prefix is None and shared is not None)
+        cohorts[f"{key}/greedy-stranded"] += int(prefix is not None and greedy is None)
+        if prefix is not None and shared is not None:
+            cohorts[f"{key}/prefix-extra-issues"] += prefix[0] - shared[0]
+            cohorts[f"{key}/prefix-cost-gap-regions"] += int(prefix[0] > shared[0])
+        if prefix is not None and greedy is not None:
+            cohorts[f"{key}/greedy-extra-issues"] += greedy[0] - prefix[0]
+        report.append([div, short(full), short(local), short(shared), short(prefix), short(greedy)])
     return report
 
 

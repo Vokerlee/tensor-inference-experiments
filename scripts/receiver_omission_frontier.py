@@ -54,16 +54,17 @@ def choices_by_issues(choices):
     return pareto(best)
 
 
-def region_frontier(choices_per_tile):
+def region_frontier(choices_per_tile, prefix_budgets=None):
     """Convolve the receiving blocks, pruning dominated partial labels."""
     frontier = {0: (0.0, ())}
-    for choices in choices_per_tile:
+    for index, choices in enumerate(choices_per_tile):
+        ceiling = float("inf") if prefix_budgets is None else prefix_budgets[index]
         tile = choices_by_issues(choices)
         combined = {}
         for (used, (prior, selected)), (extra, (error, choice)) in product(frontier.items(), tile.items()):
             issues = used + extra
             current = prior + error
-            if issues not in combined or current < combined[issues][0]:
+            if current <= ceiling and (issues not in combined or current < combined[issues][0]):
                 combined[issues] = (current, selected + choice)
         frontier = pareto(combined)
     return frontier
@@ -87,6 +88,19 @@ def independent_tiles(options, references, divisor):
     return sum(option.issues for option in selected), fsum(option.error for option in selected), tuple(selected)
 
 
+def greedy_prefix(options, prefix_budgets):
+    selected, issues, spent = [], 0, 0.0
+    for choices, ceiling in zip(options, prefix_budgets, strict=True):
+        allowed = [x for x in choices if spent + x.error <= ceiling]
+        if not allowed:
+            return None
+        chosen = min(allowed, key=lambda x: (x.issues, x.error, x.route, x.keep))
+        issues += chosen.issues
+        spent += chosen.error
+        selected.append(chosen)
+    return issues, fsum(option.error for option in selected), tuple(selected)
+
+
 def controls():
     checked = 0
     generator = Random(57218)
@@ -101,12 +115,23 @@ def controls():
             actual = best_region(frontier, rhs, 1)
             assert (None if actual is None else actual[:2]) == min(exact, default=None)
             checked += 1
-    # The second cheap tile spends error budget owned by the first
-    # receiver block. Neither is separately over budget in the reference.
+        bounds = sorted(generator.randrange(121) for _ in tiny)
+        legal = [(sum(row.issues for row in choices), fsum(row.error for row in choices))
+                 for choices in paths if all(fsum(row.error for row in choices[:i + 1]) <= bound
+                                            for i, bound in enumerate(bounds))]
+        constrained = best_region(region_frontier(tiny, bounds), bounds[-1], 1)
+        assert (None if constrained is None else constrained[:2]) == min(legal, default=None)
+        checked += 1
+    # The second cheap tile spends unused error budget from the first.
     tiny = ((Decision(0, 15, 3, 0.0), Decision(0, 0, 0, 100.0)),
             (Decision(0, 15, 3, 0.0), Decision(0, 0, 0, 0.5)))
     refs = (100.0, 0.5)
     local = independent_tiles(tiny, refs, 8)
     shared = best_region(region_frontier(tiny), fsum(refs), 8)
     assert local[0] == 6 and shared[0] == 3 and isclose(shared[1], 0.5)
+    priority = ((Decision(0, 15, 3, 0.0), Decision(0, 1, 1, 2.0)),
+                (Decision(0, 15, 7, 2.0),))
+    assert greedy_prefix(priority, (2.0, 3.0)) is None
+    reserved = best_region(region_frontier(priority, (2.0, 3.0)), 3.0, 1)
+    assert reserved[0] == 10 and reserved[1] == 2.0
     return checked
