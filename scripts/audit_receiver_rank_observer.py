@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from contrast_operand_lowering import flatten, quantize
+from dyadic_signed_observer import observe
 from learned_rank_geometry_inputs import gemm, sana, wan
 from receiver_rank_observer import BLOCK_RANKS, RANKS, canonical, controls, meters, packet_energy, side_information
 
@@ -162,6 +164,31 @@ def judge(case, bits, totals):
                 coordinates=width, lanes=out_lanes, spectrum=np.sqrt(spectrum).tolist(), rows=per_row, observers=reports)
 
 
+def exact_control(case, bits, counters):
+    if case.domain == "sana":
+        return []
+    width = case.weights.shape[1]
+    bounds, projection, _ = canonical(case.weights, np.zeros((1, width)), (0,))
+    signs = np.where(projection[0] >= 0, 1, -1) if len(bounds) else np.ones(width, dtype=int)
+    compact = [flatten(quantize(row[start:start + 256], bits) for start in range(0, len(row), 256))
+               for row in case.inputs]
+    assert np.max(np.abs(case.bias)) <= 1 << 53 and np.array_equal(case.bias.astype(np.int64), case.bias)
+    rows = []
+    for rank, divisor in product((1, 4, 8, 16, 32), (16, 64)):
+        outcome = observe(case.weights, case.inputs, compact, case.bias.astype(np.int64),
+                          rank, signs, divisor, case.receiver == "relu")
+        prefix = f"{case.domain}/{case.route}/{case.receiver}/{bits}/{divisor}/exact-signed/{rank}"
+        if outcome is None:
+            counters[f"{prefix}/unavailable"] += len(case.inputs)
+            continue
+        rows.append(dict(rank=rank, divisor=divisor, **outcome))
+        for key in ("observed", "early", "actual"):
+            if outcome[key] is not None:
+                counters[f"{prefix}/{key}"] += outcome[key]
+        counters[f"{prefix}/tested"] += len(case.inputs)
+    return rows
+
+
 def run():
     checked = controls()
     results, counters = [], Counter()
@@ -169,7 +196,9 @@ def run():
         number = 0
         for case in source():
             for bits in BITS:
-                results.append(judge(case, bits, counters))
+                result = judge(case, bits, counters)
+                result["exact_signed"] = exact_control(case, bits, counters)
+                results.append(result)
                 number += 1
         print(f"{source.__name__}: {number} representation and format cases", flush=True)
     return dict(controls=checked, cases=results, counters=counters, numpy=np.__version__)
