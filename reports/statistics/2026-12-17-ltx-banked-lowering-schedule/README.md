@@ -118,3 +118,45 @@ control. The corrected and extended runs agree exactly on overlapping results.
 Model timing is conditional on the specified bank layout, source staging,
 cache replacement, service rates and fixed schedule menu. Actual device time,
 energy and generated-video quality remain unmeasured.
+
+## Deadline-matched traffic
+
+The replay below reuses all 45 captured operator schedules. It fixes the
+aligned split-port layout, one ingress tick, one tick per K256/N128
+INT8 issue and four ticks per FP32 vector return. Each call's deadline
+is the earliest spatial completion among its im2col schedules under
+that result budget. For either mode, minimize prepared RHS traffic
+among the schedules that meet the deadline. The schedule menu is the
+one archived above. Timing a later receiver remains a separate test.
+
+| Result budget | Local inverse, prep pitch 1 | External, pitch 1 | Local, pitch 4 | External, pitch 4 |
+|---|---:|---:|---:|---:|
+| 16 KiB | 11 | 0 | 1 | 0 |
+| 64 KiB | 23 | 11 | 1 | 1 |
+| 2 MiB | 45 | 33 | 23 | 23 |
+
+Each entry counts the calls out of 45 with a Winograd schedule that
+meets the im2col deadline. All of these Winograd choices are strictly
+earlier in this grid. At 2 MiB, pitch one and local inverse, the
+extra RHS traffic per avoided issue is 1,456 bytes in 33 calls
+and 3,120 bytes in 12. It is the weight-traffic component of a
+break-even price. Multiply it by energy per RHS byte and add the
+incremental inverse, return and staging costs per avoided issue.
+The saving per avoided issue includes the array and its 256-byte LHS
+payload, priced at their own rates. In call 1 at 2 MiB, moving the
+inverse outside the local result store adds 393,216 result bytes
+relative to direct lowering. No measured hardware coefficients
+are assumed.
+
+At the separate downstream RMSNorm cut, 85 of the 105 sampled
+regions pass the relative RMS threshold 1/128 on both routes.
+Applying this retrospective quality filter to the 2 MiB local
+profile leaves 85 regions meeting the convolution deadline
+at pitch one and 25 at pitch four. The calculation does not
+assume a causal quality oracle. It separates eligibility,
+deadline and weighted resource cost.
+
+Run from the repository root with
+`python3 scripts/audit_ltx_lowering_deadline.py --output /tmp/ltx-lowering-deadline.json`.
+The script checks its source archive against the published
+manifest and emits 540 operator/profile comparisons.
