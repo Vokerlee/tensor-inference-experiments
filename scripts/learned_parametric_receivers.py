@@ -145,7 +145,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    report = dict(controls=checks, convolution=convolution())
+    from learned_gemm_parametric_receivers import gemm
+
+    report = dict(controls=checks, convolution=convolution(), gemm=gemm(DIVISORS))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
