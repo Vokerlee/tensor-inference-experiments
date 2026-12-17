@@ -99,13 +99,22 @@ def compile_tiles(grid, route):
     return tuple(packets), tuple(prep.parents)
 
 
-def array_schedule(packets, pipe, order):
+def array_schedule(packets, pipe, order, warm=False):
     if order == "rhs-major":
         packets = sorted(packets, key=lambda packet: packet.rhs)
     elif order != "output-major":
         raise ValueError(order)
     clock = loads = 0
     cache = OrderedDict()
+    if warm:
+        # After a full traversal the resident keys are its last distinct
+        # RHS identities in LRU order, independent of the prior state.
+        resident = OrderedDict()
+        for packet in packets:
+            resident[packet.rhs] = True
+            resident.move_to_end(packet.rhs)
+        for key in list(resident)[-pipe.rhs_slots:]:
+            cache[key] = True
     table = []
     refill = -(-RHS_BYTES // pipe.weight_bytes_per_tick)
     previous = {}
@@ -210,9 +219,9 @@ def output_tail(ordered, pipe, route):
     return returned, peak(intervals), count
 
 
-def schedule(grid, pipe, route, order):
+def schedule(grid, pipe, route, order, *, warm=False):
     packets, parents = compile_tiles(grid, route)
-    ordered, clock, loads = array_schedule(packets, pipe, order)
+    ordered, clock, loads = array_schedule(packets, pipe, order, warm=warm)
     produced, needs = schedule_preparation(ordered, parents, pipe.prep)
     words, slots = raw_windows(grid, needs)
     launch = earliest(words, slots)
