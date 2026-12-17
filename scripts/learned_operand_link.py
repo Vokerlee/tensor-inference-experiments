@@ -9,6 +9,7 @@ from pathlib import Path
 
 from bf16_operand_extension import study_extensions
 from learned_protected_cohorts import releases
+from ltx_operand_link import transport
 from ltx_resident_context_replay import ROOT, parent
 from operand_link_reservation import Operand, controls, occupy, replay, UNIT, WIDE_HALF
 from paired_prefix_service import observer
@@ -135,7 +136,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    report = dict(controls=checks, gemm=learned(), extension=study_extensions())
+    report = dict(controls=checks, gemm=learned(), extension=study_extensions(), convolution=transport())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
