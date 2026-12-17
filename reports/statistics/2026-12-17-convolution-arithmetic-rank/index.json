@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50149170950,
+  "job": 154641866414,
+  "source_tag": "snapshot/convolution-arithmetic-rank-20261217",
+  "source_commit": "eef16f39798e3b52a80e725c1bd2a921d766ee20",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/convolution-arithmetic-rank.yml",
+      "bytes": 1320,
+      "sha256": "8007af7d20a23b7dd5d13874b43075f0fbe2ff584ef4ed4401865af73612bedf"
+    },
+    {
+      "path": "scripts/audit_convolution_arithmetic_rank.py",
+      "bytes": 9431,
+      "sha256": "eede259e4f115c21c0df549f08b3c35c6b756f5eb765be8977c7370f24c011dd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 494,
+      "sha256": "74090c085f29e9f3cb1b64dab7ad6a9f4cf81233b4ab6f83f4c6b4ffd34e8419"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 5036,
+      "sha256": "2678456102f1b2b87194b433673dbc540a62498d8dbd6a6bad96dbd726bef84e",
+      "payload_bytes": 36745,
+      "payload_sha256": "f14fcde53e6c71a54744f3c6d5e33eb89ebc36379d2e2e9b8ec58cd2e843a684"
+    }
+  ],
+  "members": [
+    "report.json"
+  ]
+}
