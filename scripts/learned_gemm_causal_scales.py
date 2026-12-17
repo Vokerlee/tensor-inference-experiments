@@ -532,6 +532,44 @@ def prefix_timing(ready, prefix, check):
     return finish, all_wide[-1]
 
 
+def pair_delta_domain(kernel, width):
+    """Integer intervals for e[1]-e[0] before applying any exponent ceiling."""
+    limit = (1 << (width - 1)) - 1
+    overloaded, lowers, uppers = [], [], []
+    for lane, ((first, second), (wa, wb)) in enumerate(zip(kernel.bounds, kernel.shifts, strict=True)):
+        if first + second > limit:
+            overloaded.append(lane)
+            continue
+        assert first > 0 and second > 0
+        lowers.append((1 - ((limit - second) // first).bit_length() - (wb - wa), lane))
+        uppers.append((((limit - first) // second).bit_length() - 1 - (wb - wa), lane))
+    return dict(overloaded=overloaded, least_difference=max(lowers), greatest_difference=min(uppers))
+
+
+def prefix_record(ordinal, prefix, suffix, anchor, reference, kernel, exponents, caps,
+                  spectral_bound, ranges, epsilon, ready):
+    actual = output(kernel, suffix, exponents, anchor, caps)
+    residual = [(q << e) - x for block, e in zip(chunks(suffix, K), exponents, strict=True)
+                for x, q in zip(block, encode(block, e), strict=True)]
+    energy_bound = spectral_bound * dot(residual, residual)
+    actual_error = sum((x - y)**2 for x, y in zip(actual, reference, strict=True))
+    remainder = spectral_bound * dot(suffix, suffix)
+    root = isqrt(remainder)
+    triangle = max(0, isqrt(dot(anchor, anchor)) - root - (root * root < remainder))**2 + epsilon
+    anchors = {"triangle": triangle, **{
+        f"box_{size}": prefix_reference_floor(anchor, suffix, terms, epsilon, size)
+        for size, terms in ranges.items()
+    }}
+    assert actual_error <= energy_bound and all(a <= dot(reference, reference) + epsilon for a in anchors.values())
+    verdict = {name: [certified(energy_bound, a, d) for d in DIVISORS] for name, a in anchors.items()}
+    truth = [exact_norm_accept(reference, actual, epsilon, d) for d in DIVISORS]
+    assert all(not yes or passed for decisions in verdict.values() for yes, passed in zip(decisions, truth, strict=True))
+    return dict(row=ordinal, solved=True, passes=truth, certified=verdict,
+                anchors=anchors, bounds=energy_bound,
+                ideal=[certified(energy_bound, dot(reference, reference) + epsilon, d) for d in DIVISORS],
+                timing={str(t): prefix_timing(ready, prefix, t) for t in (0, 1, 3)})
+
+
 def prefix_reuse_study(weights, rows, bias, epsilon):
     """Use useful wide-block dots as a lower anchor, without duplicate probes."""
     full = compile_kernel(weights, "lane")
@@ -539,6 +577,8 @@ def prefix_reuse_study(weights, rows, bias, epsilon):
     _, reads = bank_reads(True)
     data_ready = [max(p) for p in chunks(reads, K // WORD)]
     cases = {}
+    capped = []
+    domain = pair_delta_domain(tail_kernel(full, 1), width)
     for prefix in (1, 2):
         tail_kernel_ = tail_kernel(full, prefix)
         gramian = gram(list(zip(*tail_kernel_.matrix, strict=True)))
@@ -554,29 +594,29 @@ def prefix_reuse_study(weights, rows, bias, epsilon):
             exponents, _ = solve(lower, tail_kernel_.shifts, tail_kernel_.bounds, width)
             if exponents is None:
                 records.append(dict(row=ordinal, solved=False))
-                continue
-            actual = output(tail_kernel_, suffix, exponents, anchor, (127,) * len(exponents))
-            residual = [(q << e) - x for block, e in zip(chunks(suffix, K), exponents, strict=True)
-                        for x, q in zip(block, encode(block, e), strict=True)]
-            energy_bound = bound * dot(residual, residual)
-            actual_error = sum((x - y)**2 for x, y in zip(actual, reference, strict=True))
-            remainder = bound * dot(suffix, suffix)
-            root = isqrt(remainder)
-            triangle = max(0, isqrt(dot(anchor, anchor)) - root - (root * root < remainder))**2 + epsilon
-            anchors = {"triangle": triangle, **{
-                f"box_{size}": prefix_reference_floor(anchor, suffix, terms, epsilon, size)
-                for size, terms in ranges.items()
-            }}
-            assert actual_error <= energy_bound and all(a <= dot(reference, reference) + epsilon for a in anchors.values())
-            verdict = {name: [certified(energy_bound, a, d) for d in DIVISORS] for name, a in anchors.items()}
-            truth = [exact_norm_accept(reference, actual, epsilon, d) for d in DIVISORS]
-            assert all(not yes or passed for decisions in verdict.values() for yes, passed in zip(decisions, truth, strict=True))
-            records.append(dict(row=ordinal, solved=True, passes=truth, certified=verdict,
-                                anchors=anchors, bounds=energy_bound,
-                                ideal=[certified(energy_bound, dot(reference, reference) + epsilon, d) for d in DIVISORS],
-                                timing={str(t): prefix_timing(data_ready, prefix, t) for t in (0, 1, 3)}))
+            else:
+                records.append(prefix_record(ordinal, prefix, suffix, anchor, reference, tail_kernel_,
+                                             exponents, (127,) * len(exponents), bound, ranges, epsilon, data_ready))
+            if prefix == 1:
+                options = []
+                for caps in product((63, 127), repeat=2):
+                    lower = tuple(header(max(map(abs, block)), q) for block, q in zip(chunks(suffix, K), caps, strict=True))
+                    capped_bounds = tuple(tuple((v // 127) * q for v, q in zip(lane, caps, strict=True))
+                                          for lane in tail_kernel_.bounds)
+                    chosen, _ = solve(lower, tail_kernel_.shifts, capped_bounds, width)
+                    if chosen is not None:
+                        options.append((sum(((1 << e) // 2)**2 for e in chosen), -sum(caps),
+                                        caps, chosen, capped_bounds))
+                if options:
+                    _, _, caps, chosen, capped_bounds = min(options)
+                    candidate = Kernel(tail_kernel_.codes, tail_kernel_.shifts, capped_bounds, tail_kernel_.matrix)
+                    certified_row = prefix_record(ordinal, prefix, suffix, anchor, reference, candidate,
+                                                  chosen, caps, bound, ranges, epsilon, data_ready)
+                    capped.append(dict(**certified_row, caps=caps))
+                else:
+                    capped.append(dict(row=ordinal, solved=False))
         cases[str(prefix)] = records
-    return cases
+    return cases, capped, domain
 
 
 def main():
@@ -587,10 +627,11 @@ def main():
     weights, rows, bias, epsilon, keys = captured(json.loads(specification))
     checks = controls()
     result = run(weights, rows, bias, epsilon)
+    prefix_reuse, prefix_caps, pair_domain = prefix_reuse_study(weights, rows, bias, epsilon)
     report = dict(sha=sha256(specification).hexdigest(), control_checks=checks, source=keys,
                   rows=result, summary=summarize(result), quality=summarize_quality(result),
                   capped=capped_activation_study(weights, rows, bias, epsilon),
-                  prefix_reuse=prefix_reuse_study(weights, rows, bias, epsilon))
+                  prefix_reuse=prefix_reuse, prefix_caps=prefix_caps, pair_domain=pair_domain)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "learned-gemm-causal-scales.json.gz").write_bytes(
         gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
