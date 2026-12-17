@@ -13,7 +13,7 @@ from ltx_operand_link import transport
 from ltx_resident_context_replay import ROOT, parent
 from operand_link_reservation import Operand, controls, deadline_witnesses, occupy, replay, UNIT, WIDE_HALF
 from paired_prefix_service import observer
-from reserved_operand_extension import controls as extension_controls, reserve
+from reserved_operand_extension import controls as extension_controls, reserve, split_controls, split_reserve
 from protected_cohort_schedule import Profile, simulate
 
 
@@ -181,9 +181,12 @@ def recheck_late_guard(extensions):
             embedded = reserve(operands, lengths, bandwidth, 2, aligned, sideband)
             embedded["matrix"] = reclaim(cal, embedded, keys, ticks)
             embedded.pop("arrivals")
+            split = split_reserve(operands, lengths, bandwidth, 2, aligned, sideband)
+            split["matrix"] = reclaim(cal, split, keys, ticks)
+            split.pop("arrivals")
             records.append(dict(bandwidth=bandwidth, issue_ticks=ticks, guard_delay=delay,
                                 aligned=aligned, sideband=sideband, cohort=start//4, mask=mask,
-                                matrix_deadline=cal["matrix"], results=output, extensions=fallbacks, embedded=embedded))
+                                matrix_deadline=cal["matrix"], results=output, extensions=fallbacks, embedded=embedded, split_embedded=split))
     return dict(parent=digest, records=records)
 
 def main():
@@ -195,7 +198,7 @@ def main():
     extension = study_extensions()
     report = dict(controls=checks, gemm=learned(), extension=extension, convolution=transport(),
                   pressure=recheck_late_guard(extension), witnesses=deadline_witnesses(),
-                  extension_controls=shared_prefix_checks)
+                  extension_controls=shared_prefix_checks, split_controls=split_controls())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))

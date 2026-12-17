@@ -194,10 +194,14 @@ def learned_extensions(ideal):
         assert tuple(q for (q,) in struct.iter_unpack("<b", prefix_bytes[4:])) == tuple(codes)
         assert len(prefix_bytes) == 260 and len(suffix_bytes) == -(-suffix_bits // 8)
         assert decode_packet(prefix_bytes, suffix_bytes, table) == words
+        half_packets = [encode_packet(half, input_exponent + scales[index], table) for half in chunks(words, K // 2)]
+        assert [len(suffix) for _, suffix in half_packets] == half_bytes
+        assert all(decode_packet(packet, suffix, table) == half for (packet, suffix), half in
+                   zip(half_packets, chunks(words, K // 2), strict=True))
         extensions.append(dict(row=index, zeros=zeros, suffix_bits=suffix_bits,
                                fallback_bytes=256 + 4 + -(-suffix_bits // 8),
                                raw_bytes=512, half_suffix_bytes=half_bytes))
-    return dict(capture=fingerprint, source=source["layer"], bit_exact_blocks=len(extensions), rows=extensions)
+    return dict(capture=fingerprint, source=source["layer"], bit_exact_blocks=len(extensions), bit_exact_halves=2 * len(extensions), rows=extensions)
 
 
 def study_extensions():
