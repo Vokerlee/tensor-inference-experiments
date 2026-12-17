@@ -221,7 +221,7 @@ def simulate(operands, extensions, profile, mode):
                 receiver.append((started[i, part] + 1, end, size))
     data = raw_bytes + packed_bytes + suffix_bytes
     scale_bytes = 4 * len(selected) if profile.sideband else 0
-    announce_bytes = 4 * len(conversion) if profile.announce else 0
+    announce_bytes = 4 * len(conversion)
     return dict(arrivals=result, encoded=sorted(selected), narrow=sorted(accepted), exact=sorted(decoders),
                 bytes=data + scale_bytes + announce_bytes, bytes_payload=data,
                 bytes_metadata=scale_bytes + announce_bytes, occupied_bytes=transferred * UNIT,
