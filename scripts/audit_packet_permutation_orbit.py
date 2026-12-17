@@ -131,7 +131,7 @@ def wan_results(measure=witness_rows):
 
 def gemm_results(measure=witness_rows, formats=('int4', 'int8')):
     spec = json.loads(GEMM_PROTOCOL.read_bytes())
-    weights, inputs, bias, _, keys = captured(spec)
+    weights, inputs, bias, _, keys = captured(spec, return_source_exponent=True)
     decoded = np.array([flatten(quantize(row[i:i+PACKET_WIDTH], 8)
                                 for i in range(0, len(row), PACKET_WIDTH)) for row in weights], dtype=float)
     scale = np.max(abs(decoded))
@@ -152,7 +152,7 @@ def gemm_results(measure=witness_rows, formats=('int4', 'int8')):
 
             vectors, coded = run(range(len(row)))
             result = measure(vectors, coded, run, relu_error, plan, raw=(row,), unit=unit,
-                             route="gemm", fmt=fmt, maps=((matrix,),), bias=bias_unit)
+                             route="gemm", fmt=fmt, maps=((matrix,),), bias=bias_unit, source_shift=keys["source_exponent"]+133)
             yield dict(domain='convnext-affine-relu', identity=index, route='gemm', format=fmt, **result)
 
 
