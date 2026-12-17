@@ -65,6 +65,7 @@ def dataset():
     kernels = {name: compile_kernel(weights, name) for name in MODES}
     q = [[], []]
     deltas, reference = [], []
+    all_outputs = []
     for index, values in enumerate(inputs):
         want = [dot(row, values) + offset for row, offset in zip(weights, bias, strict=True)]
         outputs = []
@@ -76,7 +77,8 @@ def dataset():
             outputs.append(result)
         deltas.append(tuple(b - a for a, b in zip(*outputs, strict=True)))
         reference.append(want)
-    return [kernels[name].matrix for name in MODES], q, deltas, reference, identity
+        all_outputs.append(tuple(outputs))
+    return [kernels[name].matrix for name in MODES], q, deltas, reference, all_outputs, identity
 
 
 def sign_set(lo, hi):
@@ -141,7 +143,9 @@ def graph_controls(reference, records, bank):
 
 
 def gemm():
-    weights, q, deltas, reference, identity = dataset()
+    from route_coupling_scope import supports
+
+    weights, q, deltas, reference, outputs, identity = dataset()
     _, edges = graph()
     pairs = [(offset + i, offset + j) for offset in range(0, len(deltas), 8) for i, j, _, _ in edges]
     study = []
@@ -160,8 +164,11 @@ def gemm():
             frontier = interactions(pairs, bank, sources, deltas)
             dimension = len(rows[0])
             payments = ledger(8, 12, dimension, 8 * 128 * 768, expanded)
+            groups = [(reference[i:i + 8], *map(tuple, zip(*outputs[i:i + 8], strict=True)))
+                      for i in range(0, len(outputs), 8)]
+            scope = supports(groups, frontier, gain, [(i, j) for i, j, _, _ in edges], (3, 6))
     return dict(capture=identity, rows=len(deltas), edges=len(pairs), variants=study,
-                expanded_pilots=frontier, payments=payments)
+                expanded_pilots=frontier, payments=payments, scope=scope)
 
 
 def main():
