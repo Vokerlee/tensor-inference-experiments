@@ -43,7 +43,8 @@ def frozen(parent, member):
 class Inverse:
     """Consume one complete plane/tick, with one finite handoff pair per tile."""
 
-    def __init__(self, lanes, link_ticks, panels, share_receiver, norm_gate=None, updates_first=False):
+    def __init__(self, lanes, link_ticks, panels, share_receiver, norm_gate=None, updates_first=False,
+                 handoff_pairs=None):
         self.horizontal_free = self.vertical_free = self.link_free = 0
         self.handoff = {}
         self.position = {}
@@ -58,6 +59,8 @@ class Inverse:
         self.work = Counter()
         self.norm_gate = norm_gate
         self.updates_first = updates_first
+        self.pair_releases = None if handoff_pairs is None else [0] * handoff_pairs
+        assert handoff_pairs is None or handoff_pairs > 0 and norm_gate is None
         self.gate_stats = Counter()
         self.max_wait = 0
         self.vertical_cost = tuple(max(copies, ceil(adds / lanes))
@@ -101,7 +104,9 @@ class Inverse:
         if column == 3:
             # The final horizontal update writes the handoff at its end.
             # It may run in the last tick of the old pair's vertical read.
-            accept = max(accept, self.handoff.get(tile, 0) - 1)
+            pair_free = (self.handoff.get(tile, 0) if self.pair_releases is None
+                         else heappop(self.pair_releases))
+            accept = max(accept, pair_free - 1)
         self.horizontal_free = accept + 1
         self.work["horizontal_adds"] += (0, 1, 2, 1)[column]
         self.work["horizontal_copies"] += int(column < 2)
@@ -136,6 +141,8 @@ class Inverse:
         self.work["vertical_copies"] += copies
         self.vertical_free = max(ready, self.vertical_free) + self.vertical_cost[row]
         self.handoff[tile] = self.vertical_free
+        if self.pair_releases is not None:
+            heappush(self.pair_releases, self.vertical_free)
         if row >= 2:
             self.link_free = max(self.link_free, self.vertical_free) + self.link_ticks * 2
         if row != 3:
@@ -179,15 +186,18 @@ def plane_calendar(requests, issue_ticks, rhs_ticks):
 
 
 @lru_cache(maxsize=2048)
-def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_ticks, receiver, norm_gate=None):
+def replay(channels, panels, pitch, order, axis, style, cap, matrix_ticks, link_ticks, receiver, norm_gate=None,
+           handoff="named"):
     batches, misses, slots, packets = request_plan(channels, panels, pitch, order, axis)
     record = RECORDS[style]
     credits = cap // record
     if max(count for count, _ in batches) > credits:
         return None
     assert norm_gate is None or (style == "stream" and receiver == "shared")
+    assert handoff in ("named", "pooled")
+    assert handoff == "named" or (style == "stream" and norm_gate is None)
     engine = Inverse(1, link_ticks, panels, receiver in ("shared", "updates-first"), norm_gate,
-                     updates_first=receiver == "updates-first")
+                     updates_first=receiver == "updates-first", handoff_pairs=credits if handoff == "pooled" else None)
     rhs_ticks = ceil(RHS_BYTES / 4096)
     tick = blocked = cap_wait = 0
     issued = 0
