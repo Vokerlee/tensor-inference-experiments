@@ -41,8 +41,8 @@ def dot(left, right):
     return sum(a * b for a, b in zip(left, right, strict=True))
 
 
-def header(peak):
-    return (max(0, peak - 1) // 127).bit_length()
+def header(peak, capacity=127):
+    return (max(0, peak - 1) // capacity).bit_length()
 
 
 def encode(row, exponent):
@@ -123,10 +123,10 @@ def visible(original, received, epsilon):
     return float(sqrt(fsum((x / a - y / b)**2 for x, y in zip(original, received, strict=True))))
 
 
-def output(kernel, activation, exponents, offset):
+def output(kernel, activation, exponents, offset, capacities=(127,) * BLOCKS):
     groups = chunks(activation, K)
     q = [encode(row, shift) for row, shift in zip(groups, exponents, strict=True)]
-    assert all(abs(v) <= 127 for block in q for v in block)
+    assert all(abs(v) <= cap for block, cap in zip(q, capacities, strict=True) for v in block)
     result = []
     for codes, weights, bias in zip(kernel.codes, kernel.shifts, offset, strict=True):
         result.append(bias + sum(dot(a, w) << (e + s) for a, w, e, s in zip(q, codes, exponents, weights, strict=True)))
@@ -314,7 +314,8 @@ def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, act
         ideal_anchor = [certified(uppers["projected"], wide2, k) for k in DIVISORS]
         ideal_error = [certified(truth2, lower, k) for k in DIVISORS]
         timings = {}
-        for shared, rate in product((False, True), PROBE_RATES):
+        resources = product((False, True), PROBE_RATES) if schedules else ()
+        for shared, rate in resources:
             selected, = (c for c in schedules if (c["shared"], c["hint"], c["service"]) == (shared, "exponent", 2))
             _, reads = bank_reads(shared)
             ref_credits = probe_service(reads, count * WORD, rate)
@@ -339,6 +340,54 @@ def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, act
         results.append(dict(probes=count, admits=admitted, lower=lower, uppers=uppers,
                             ideal_anchor=ideal_anchor, ideal_error=ideal_error, timing=timings))
     return results
+
+
+def capped_activation_study(weights, rows, bias, epsilon):
+    """Change the code-bound contract at fixed signed width and 8-bit storage."""
+    prototype = compile_kernel(weights, "lane")
+    quality = compile_probes(prototype)
+    lane_caps = [sum(row) for row in prototype.bounds]
+    limit = (1 << 21) - 1
+    programs = {}
+    for caps in product((63, 127), repeat=BLOCKS):
+        bounds = tuple(tuple((v // 127) * q for v, q in zip(row, caps, strict=True))
+                       for row in prototype.bounds)
+        if all(sum(terms) <= limit for terms in bounds):
+            programs[caps] = bounds
+    cases = []
+    for index, row in enumerate(rows):
+        peaks = [max(map(abs, part)) for part in chunks(row, K)]
+        options = {}
+        for caps, bounds in programs.items():
+            lower = tuple(header(p, q) for p, q in zip(peaks, caps, strict=True))
+            selected, _ = solve(lower, prototype.shifts, bounds, 22)
+            if selected is not None:
+                # Rank without measuring receiver residuals or evaluating
+                # any candidate dense output.
+                bound = sum(((1 << e) // 2)**2 for e in selected)
+                options[caps] = bound, selected
+        if not options:
+            cases.append(dict(row=index, found=False))
+            continue
+        reference = [dot(w, row) + b for w, b in zip(prototype.matrix, bias, strict=True)]
+        native = [dot(w, row) + b for w, b in zip(weights, bias, strict=True)]
+        winner = min(options, key=lambda caps: (options[caps][0], -sum(caps), options[caps][1], caps))
+        candidates = {}
+        for policy, caps in (("uniform", (63,) * BLOCKS), ("mixed", winner)):
+            _, exponents = options[caps]
+            proxy = Kernel(prototype.codes, prototype.shifts, programs[caps], prototype.matrix)
+            exact = output(proxy, row, exponents, bias, caps)
+            w = width_bound(exponents, proxy)
+            assert w <= 22
+            candidates[policy] = dict(caps=caps, solution=exponents, width=w,
+                                      visible=visible(reference, exact, epsilon), original=visible(native, exact, epsilon),
+                                      passes=[exact_norm_accept(reference, exact, epsilon, d) for d in DIVISORS],
+                                      passes_original=[exact_norm_accept(native, exact, epsilon, d) for d in DIVISORS],
+                                      gates=quality_gate(row, exponents, proxy, quality, bias, epsilon,
+                                                         reference, exact, ()))
+        cases.append(dict(row=index, found=True, choices=candidates))
+    return dict(width=22, full_code_blocked_lanes=sum(value > limit for value in lane_caps),
+                max_full_code_bound=max(lane_caps), limit=limit, viable_cap_descriptors=list(programs), rows=cases)
 
 
 def run(weights, rows, bias, epsilon):
@@ -462,7 +511,8 @@ def main():
     checks = controls()
     result = run(weights, rows, bias, epsilon)
     report = dict(sha=sha256(specification).hexdigest(), control_checks=checks, source=keys,
-                  rows=result, summary=summarize(result), quality=summarize_quality(result))
+                  rows=result, summary=summarize(result), quality=summarize_quality(result),
+                  capped=capped_activation_study(weights, rows, bias, epsilon))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "learned-gemm-causal-scales.json.gz").write_bytes(
         gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
