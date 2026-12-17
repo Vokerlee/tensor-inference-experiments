@@ -9,6 +9,7 @@ from random import Random
 
 from audit_exact_gap_capacity_certificate import control_duals, targeted_cases
 from exact_operand_gap import Gap, Service, exhaustive, menus, minimum
+from learned_exact_operand_gap import study as learned
 
 
 def controls():
@@ -57,7 +58,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    study = {"controls": controls(), "certificates": targeted_cases(), "dual_controls": control_duals()}
+    study = {"controls": controls(), "certificates": targeted_cases(), "dual_controls": control_duals(), "learned": learned()}
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(study, allow_nan=False).encode(), mtime=0))
