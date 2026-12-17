@@ -43,7 +43,7 @@ def compare(reference, candidate):
     return reference_energy, error, radial, angular
 
 
-def norm_regions(report):
+def norm_sources(report):
     config = CONFIG.read_bytes()
     config_hash = sha256(config).hexdigest()
     assert config_hash == report["checkpoint"]["config_sha256"]
@@ -54,27 +54,38 @@ def norm_regions(report):
     assert implementation_hash == "190108cb99ae5d49ddc18447e2394215441a9db8225021cb35a12755c2f6f3a8"
     manifest = json.loads((ARCHIVE / "evidence.json").read_bytes())
     identities = {item["archive"]: item["sha256"] for item in manifest["files"]}
+    return identities, dict(config=config_hash, implementation=implementation_hash)
+
+
+def load_norm_operator(operator, identities):
+    number = operator["operator"]
+    relative = f"{CAPTURE}/operator{number:03d}-outputs.npz"
+    path = ARCHIVE / relative
+    assert identities[relative] == operator["arrays_sha256"] == sha256(path.read_bytes()).hexdigest()
+    with ZipFile(path) as archive:
+        shape, reference = load_array(archive, "reference_fp64", "<f8")
+        candidates = {mode: load_array(archive, mode + "__output", "<f4") for mode in SCHEMES}
+    assert shape[2:] == (2, 4, 4) and shape[:2] == (operator["samples"], operator["outputs"])
+    assert all(candidate_shape == shape for candidate_shape, _ in candidates.values())
+    return shape, reference, {mode: values for mode, (_, values) in candidates.items()}
+
+
+def norm_regions(report):
+    identities, provenance = norm_sources(report)
     controls()
     records = {}
     for operator in report["operators"]:
         if not operator["layer"].endswith(".conv1.conv"):
             continue
         number = operator["operator"]
-        relative = f"{CAPTURE}/operator{number:03d}-outputs.npz"
-        path = ARCHIVE / relative
-        assert identities[relative] == operator["arrays_sha256"] == sha256(path.read_bytes()).hexdigest()
-        with ZipFile(path) as archive:
-            shape, reference = load_array(archive, "reference_fp64", "<f8")
-            arrays = {mode: load_array(archive, mode + "__output", "<f4") for mode in SCHEMES}
+        shape, reference, arrays = load_norm_operator(operator, identities)
         regions, channels = shape[:2]
         count = 32
-        assert shape[2:] == (2, 4, 4) and (regions, channels) == (operator["samples"], operator["outputs"])
-        assert all(candidate_shape == shape for candidate_shape, _ in arrays.values())
         width = channels * count
         for region in range(regions):
             start = region * width
             per_mode = {}
-            for mode, (_, values) in arrays.items():
+            for mode, values in arrays.items():
                 moments = [compare(reference[start + pos:start + width:count],
                                    values[start + pos:start + width:count]) for pos in range(count)]
                 norm, sse, radial, angular = map(fsum, zip(*moments, strict=True))
@@ -82,7 +93,7 @@ def norm_regions(report):
             assert per_mode[SCHEMES[0]]["reference_energy"] == per_mode[SCHEMES[1]]["reference_energy"]
             records[number, region] = per_mode
     assert len(records) == 105 and len({key[0] for key in records}) == 20
-    return records, dict(config=config_hash, implementation=implementation_hash)
+    return records, provenance
 
 
 def controls():
