@@ -132,7 +132,7 @@ class PackedBudget:
         return self.stats | {"unavoidable_roundtrip_bytes": 2*extent}
 
 
-def timeline(case, traced, bits, expanded_traffic):
+def timeline(case, traced, bits, expanded_traffic, make_budget=PackedBudget):
     history = case["encoded_history_state"]
     assert history["native_feature_cache_cleared_after_decode"] is True
     selected = set(history["layers"])
@@ -144,7 +144,7 @@ def timeline(case, traced, bits, expanded_traffic):
         for token in info["history"]:
             future.setdefault(token, []).append(clock)
     last_read = {token: visits[-1] for token, visits in future.items()}
-    budgets = {(mib, rule): PackedBudget(mib*2**20, rule, future)
+    budgets = {(mib, rule): make_budget(mib*2**20, rule, future)
                for mib, rule in product((48, 64), ("next-read", "largest"))}
 
     stored = {}
