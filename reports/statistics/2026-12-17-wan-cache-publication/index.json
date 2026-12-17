@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50132900023,
+  "job": 154584709586,
+  "source_tag": "snapshot/wan-cache-publication-v4-20261217",
+  "source_commit": "64fbc7b5fddecc46ea510014842d1d5a882aed51",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/wan-cache-publication.yml",
+      "bytes": 4909,
+      "sha256": "b66066cfc031e047fc1564c2bff715bbeab280f3ed6f7ad572a19ea734962362"
+    },
+    {
+      "path": "scripts/audit_wan_cache_publication.py",
+      "bytes": 12878,
+      "sha256": "8b78dc15a69fa7f843d4f0bdfc4d8c70f1ff4358e610a43bbab7cfd3aa46d767"
+    },
+    {
+      "path": "scripts/decoder_source_audit.py",
+      "bytes": 6908,
+      "sha256": "5f94a5ff12b58db43b41a0420d1519079b6ced7f38e9bb622e74950501d44816"
+    },
+    {
+      "path": "scripts/wan_frame_lineage.py",
+      "bytes": 6484,
+      "sha256": "ad3dd3b2c11af7d97b79b84d3917827c696f854a040823e498a5e407d7d8c5ae"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/index.json",
+      "bytes": 9890,
+      "sha256": "55e0089e92b98e4bc29ff2b946b1eb24ec308aafa6de3d48546cb589546d90e2"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/wan22-source-consumers-options-20261201.json.gz",
+      "bytes": 59832,
+      "sha256": "d149db0b91f47b4ca041d3c86e616e0cc85b64b071784974b883851600f8a0cd"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-decoder-source-consumers/wan22-decoder-meta-20261130-clean.json.gz",
+      "bytes": 3496,
+      "sha256": "0da02bd79227a6983e401902f22e4f3432b0e7be05b397859560325c71f34dfb"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/index.json",
+      "bytes": 2046,
+      "sha256": "8da37417238f7944005f99b0f02e09b397410eb979e64606a1475b0340cc409a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/evidence.json",
+      "bytes": 1545,
+      "sha256": "22a61f0de8bed34c4aa2a4e18ab93cc75acc215ab354869d8bfdd04efd0ef35d"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/wan-bear-native-packed-cache4-two-tap-20261201/report.json.gz",
+      "bytes": 11225,
+      "sha256": "ae884f22a1903d25b3a29b801892ab3f8839b155df0d78e90ddc2fb99bee5c4a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/wan-bear-native-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "bytes": 5135491,
+      "sha256": "2e6f3cc9839aac5a2b6cac0c9073017ae40fb48963c2e2117325e4b1ce31a332"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/wan-bear-native-packed-cache6-two-tap-20261201/report.json.gz",
+      "bytes": 11162,
+      "sha256": "6ad5e66dd4227c5c346933a90cb4261d688bb9c9d24fdbfc80859a5bfeec0d22"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-native-packed-cache/wan-bear-native-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "bytes": 5108881,
+      "sha256": "65f3887a98741200be84024ca12d901ceb1febc693bdd2022e5f3b7a0673e41f"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/index.json",
+      "bytes": 2018,
+      "sha256": "2c920b297c4b4f5d3f76a77a7879cb98a0af934c1f983aa3f805855728b9603c"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/evidence.json",
+      "bytes": 1489,
+      "sha256": "825eed84a0e317dec99f1194ae597b083964e9d497f0eefe01d1150e8e7030e5"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/wan-bear-packed-cache4-two-tap-20261201/report.json.gz",
+      "bytes": 11203,
+      "sha256": "0cd7a9423209ad026a73ac5fa8a7afbd5dea4b2cb4164e90f23d8f0c5e09679a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/wan-bear-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "bytes": 5135491,
+      "sha256": "2e6f3cc9839aac5a2b6cac0c9073017ae40fb48963c2e2117325e4b1ce31a332"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/wan-bear-packed-cache6-two-tap-20261201/report.json.gz",
+      "bytes": 11139,
+      "sha256": "20ea989c6618b19dd203e2f06d37a1d89dd1739ccc57efa3e2e300722a246abc"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-bear-packed-cache/wan-bear-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "bytes": 5108881,
+      "sha256": "65f3887a98741200be84024ca12d901ceb1febc693bdd2022e5f3b7a0673e41f"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/index.json",
+      "bytes": 2050,
+      "sha256": "6369fb45b5baed1ebad8d40aefb1b1daef44e31445551eea317cf5d8cdf4da77"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/evidence.json",
+      "bytes": 1553,
+      "sha256": "8325c8faf38e13ed202576de2e6c8e209fa14b6a9343e4e63523103cde8d97d2"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache4-two-tap-20261201/report.json.gz",
+      "bytes": 11230,
+      "sha256": "bc0717ec45286c813042d410f1e1c7ae44fbf25ad28a86f5df373fcc037d2d86"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "bytes": 4904434,
+      "sha256": "8c1a8109143f61685093e67e83797250d0097c696724d3be740ea1f5f49af752"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache6-two-tap-20261201/report.json.gz",
+      "bytes": 11168,
+      "sha256": "1e14f82fb120ae17fd4b05a00a63bbff8037b85d482a1ed91c7d4fe6aabcfd8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-native-packed-cache/wan-vtest-native-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "bytes": 4891827,
+      "sha256": "01a12ea030e4fefccda7492961b6d5720f7f8b5cee12107729683349ac4359dc"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/index.json",
+      "bytes": 2022,
+      "sha256": "d5d5b8f5eb8738ff4603e88bd2bdbc01aefdf42666002f38a0a8215f3f4d54df"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/evidence.json",
+      "bytes": 1497,
+      "sha256": "9b21d781826aa1b938200c1555986818ccd20ca6da5596c74c3b975ed05e036c"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/wan-vtest-packed-cache4-two-tap-20261201/report.json.gz",
+      "bytes": 11209,
+      "sha256": "53384db46ae525b82912f8c711f55c832ca80745b1fcb605305e22ab40c14edc"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/wan-vtest-packed-cache4-two-tap-20261201/a8-w7.npz",
+      "bytes": 4904434,
+      "sha256": "8c1a8109143f61685093e67e83797250d0097c696724d3be740ea1f5f49af752"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/wan-vtest-packed-cache6-two-tap-20261201/report.json.gz",
+      "bytes": 11145,
+      "sha256": "45f5e42afdd7f72933db9279227161a79edf8f5ccd701486b6e7185032740394"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-vtest-packed-cache/wan-vtest-packed-cache6-two-tap-20261201/a8-w7.npz",
+      "bytes": 4891827,
+      "sha256": "01a12ea030e4fefccda7492961b6d5720f7f8b5cee12107729683349ac4359dc"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 3740,
+      "sha256": "b82f5ab4341ea3dbe2ba3040256494153696399c0438a07453b8faeaf63a7d99"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 8885,
+      "sha256": "b3362034c9a277797df494e699edb174108fe854189e75bb5513e0b3aa3adcc8",
+      "payload_bytes": 46282,
+      "payload_sha256": "3e96d4c7c5d0f6a87c85a66eafb25aea20724440a1543945cd90381180616838"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5351,
+      "sha256": "e5b3cc045d63d578e0b9334fbbd6a5e3e7aca345101f2d1894767abe07652009",
+      "payload_bytes": 47348,
+      "payload_sha256": "2d0dd7ace2d03515019dd95a8306364127fc3ee1afc6528c109294cea862d245"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 4913,
+      "sha256": "e0ede9aba5936008658edfcd26ca6674926ca30acbaf2eadd39eaca062eee21f",
+      "payload_bytes": 42797,
+      "payload_sha256": "7d10a8a768c03b285a0a241c8bc32ebbe53774cfa3dbf4641bc1d31e11bfa85b"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 9167,
+      "sha256": "3d64f750acb8f4b38e8aed839df74d147b09d0a8b65cae208d81f9cf9e8e95ed",
+      "payload_bytes": 50545,
+      "payload_sha256": "358c16ebea3e79655a462bb894de6d274622f2b3ef1c993e38f04e099945ada2"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50132043838,
+      "job": 154581695004,
+      "source_tag": "snapshot/wan-cache-publication-20261217",
+      "source_commit": "eff13fbe2cd254f8a436efdf54b2d640523e493a",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 50132388475,
+      "job": 154582925760,
+      "source_tag": "snapshot/wan-cache-publication-v2-20261217",
+      "source_commit": "1018e0b1d7e140f6352ac8b59c7ada0a348fc0c1",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 50132549489,
+      "job": 154583510245,
+      "source_tag": "snapshot/wan-cache-publication-v3-20261217",
+      "source_commit": "153a13bc48451c1a7e647ecc5f5a9b44fa7fb4c3",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ],
+  "matching_earlier_cases": 4
+}
