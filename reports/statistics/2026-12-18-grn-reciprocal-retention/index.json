@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50171101261,
+  "job": 154719053168,
+  "source_tag": "snapshot/grn-reciprocal-retention-v4-20261218",
+  "source_commit": "d76242762f8b66257ae75f1cd87d8d091c20173c",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/grn-reciprocal-retention.yml",
+      "bytes": 3216,
+      "sha256": "418a636170779c0dc518d9b2211748035aa09b162ffc1da5e0c8bd3b4d8f82ce"
+    },
+    {
+      "path": "scripts/audit_grn_joint_projection_state.py",
+      "bytes": 11744,
+      "sha256": "c02d79df64ec34c4f05887fe5b3b97b3c969b6c91156a8ce156b8513d2665c4d"
+    },
+    {
+      "path": "scripts/grn_signed_statistic_update.py",
+      "bytes": 16400,
+      "sha256": "d6fac6c4c34b0ed980ae9dd5baf567fffa416dd239da2fd1b9138f4be1f378a4"
+    },
+    {
+      "path": "scripts/archived_grn_fc2_credit.py",
+      "bytes": 10651,
+      "sha256": "b52298f64de20e3e57a7c619c139db71b79517eaf971b036e0f638889f6f8ecf"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz",
+      "bytes": 4202,
+      "sha256": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 4470065,
+      "sha256": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 4443240,
+      "sha256": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 4436565,
+      "sha256": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz",
+      "bytes": 53380,
+      "sha256": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 366446,
+      "sha256": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 367651,
+      "sha256": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 370057,
+      "sha256": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+    },
+    {
+      "path": "scripts/audit_grn_reciprocal_retention.py",
+      "bytes": 16200,
+      "sha256": "47f71fcafff0bed919650c708ac50868456090fe4e269efc76b8dd303fcbbbe9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 9077,
+      "sha256": "d3b3dc8b943137028248c3f2b773391225924e485b150e876feaae8bdf8d8fb8"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 13775,
+      "sha256": "4851e0ac1f2934366042f7e8b322fdc6eb30b600f78692bf8d3994934a00292a",
+      "payload_bytes": 54458,
+      "payload_sha256": "b35b01589d7e0a030a50afec4efbfd40894441f9ae3c856482296b2df9e36a43"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 14559,
+      "sha256": "bd2e2f22dc6dc0d0dded5b59f779e5c48b79f1d24e6b1ed6776fe7180fb4738e",
+      "payload_bytes": 55542,
+      "payload_sha256": "1de88542dad82cf1a1c81b1650d1bf0df03e05124cd1e60853c1cdaaa3fb6b86"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 14576,
+      "sha256": "32f2c9164094fbab7eb153239ceffe8db23f75050a841563a53f52e19a3d752a",
+      "payload_bytes": 55540,
+      "payload_sha256": "b4d39ce831c531b18265799c97abaf7a58f7818d5d43d98cf523a79f0ed93e2f"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 15244,
+      "sha256": "3a69af481d31c8ed769257fbd7659fdf6801c390104f3eeb0820979be685e75e",
+      "payload_bytes": 56411,
+      "payload_sha256": "b31a322ab7e4ee3a0e35066592312741c883757acbee872689631f66e5b4d52e"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50170470923,
+      "job": 154716845593,
+      "source_tag": "snapshot/grn-reciprocal-retention-20261218",
+      "source_commit": "5ec49508e58e7f28d08136d3ad722da155612c60",
+      "status": "completed/success"
+    },
+    {
+      "run": 50170636267,
+      "job": 154717432593,
+      "source_tag": "snapshot/grn-reciprocal-retention-v2-20261218",
+      "source_commit": "abc6c885fe789b394855394ece7dee5fc63926a8",
+      "status": "completed/success"
+    },
+    {
+      "run": 50170724369,
+      "job": 154717733949,
+      "source_tag": "snapshot/grn-reciprocal-retention-v3-20261218",
+      "source_commit": "1589ce4a26c1ad4c9c2922040033530210735fbf",
+      "status": "completed/success"
+    }
+  ]
+}
