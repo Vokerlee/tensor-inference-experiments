@@ -5,7 +5,10 @@ from math import lcm
 
 import numpy as np
 
+from dyadic_packet_ceiling import round_energy_up
 from dyadic_partition_receiver import PartitionReceiver
+from dyadic_signed_observer import ceil_sqrt
+from observed_receiver_box import Box, ceil_ratio
 
 
 @dataclass(frozen=True)
@@ -51,6 +54,8 @@ class WeightedGroupReceiver:
     receiver: PartitionReceiver
     powers: tuple[int, ...]
     metric_scale: int
+    lift: np.ndarray
+    tail_diagonal: tuple[int, ...]
 
     @classmethod
     def compile(cls, matrix, layout, signs, exponent, observation, powers):
@@ -70,7 +75,7 @@ class WeightedGroupReceiver:
         lift = responses * np.asarray(factors, dtype=object)
         tail = common * (weighted @ matrix.T) - lift @ responses.T
         receiver = PartitionReceiver.from_lift(order, starts, signs[order], common, factors, lift, tail, exponent)
-        return cls(receiver, tuple(powers), scale)
+        return cls(receiver, tuple(powers), scale, lift, tuple(map(int, tail.diagonal())))
 
     def remaining(self, sums, energies):
         weighted = sum(int(value) << power for value, power in zip(energies, self.powers, strict=True))
@@ -79,9 +84,17 @@ class WeightedGroupReceiver:
         assert remaining >= 0
         return remaining
 
-    def bounds(self, sums, energies):
+    def projected_remaining(self, numerator, divisor):
         plan = self.receiver
-        remaining = self.remaining(sums, energies)
+        assert plan.common % divisor == 0
+        return (plan.common // divisor) * sum(int(value) << power
+                                               for value, power in zip(numerator, self.powers, strict=True))
+
+    def bounds(self, sums, energies):
+        return self.bounds_remaining(sums, self.remaining(sums, energies))
+
+    def bounds_remaining(self, sums, remaining):
+        plan = self.receiver
         exact_center = int(sums @ plan.center @ sums)
         packed_center = int(sums @ plan.compact @ sums) << plan.compact_shift
         assert packed_center >= exact_center >= 0
@@ -96,3 +109,43 @@ class WeightedGroupReceiver:
     def diagnostic(self, sums, energies, candidate, candidate_energy):
         remaining = self.remaining(sums, energies) / self.metric_scale
         return self.receiver.diagnostic(sums, remaining, candidate, candidate_energy)
+
+
+    def reference_boxes(self, sums, remaining, candidate):
+        """Intersect the coordinate ellipsoid enclosure with the output lattice."""
+        plan = self.receiver
+        weight = 1 << plan.weight_shift
+        centers = self.lift @ sums
+        boxes = []
+        for value, center, variance in zip(candidate, centers, self.tail_diagonal, strict=True):
+            radius = ceil_sqrt(ceil_ratio(variance * remaining * weight**2, self.metric_scale))
+            position = int(value) * plan.common - int(center) * weight
+            boxes.append(Box(ceil_ratio(position - radius, plan.common),
+                             (position + radius) // plan.common))
+        return tuple(boxes)
+
+
+@dataclass(frozen=True)
+class CenteredBuckets:
+    common: int
+    groups: tuple[tuple[int, int, int], ...]
+
+    @classmethod
+    def compile(cls, layout, observation):
+        labels = [tuple({int(observation.labels[lane]) for lane in group}) for group in layout.groups]
+        if any(len(buckets) != 1 for buckets in labels):
+            return None
+        common = lcm(*layout.sizes)
+        return cls(common, tuple((idx, buckets[0], common // size)
+                                 for idx, (buckets, size) in enumerate(zip(labels, layout.sizes, strict=True))))
+
+    def numerators(self, sums, energies):
+        result = [self.common * int(energy) for energy in energies]
+        for group, bucket, factor in self.groups:
+            result[bucket] -= factor * int(sums[group])**2
+        assert min(result) >= 0
+        return tuple(result)
+
+
+def compress_energies(energies, bits):
+    return tuple(round_energy_up(int(value), bits) for value in energies)
