@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import ceil
 
 from observed_receiver_box import (
-    Box, compress_error, difference, joint_risk, reference_box, relu_box, risk_at, separate_risk,
+    Box, compress_error, difference, joint_risk, minimum_joint_risk, reference_box, relu_box, risk_at, separate_risk,
 )
 
 
@@ -19,11 +19,7 @@ class Assessment:
     joint: int
     separate: int
 
-    def scale(self, shift):
-        return Assessment(self.truth << shift, self.joint << shift, self.separate << shift)
-
-    def __add__(self, other):
-        return Assessment(self.truth + other.truth, self.joint + other.joint, self.separate + other.separate)
+    prospective: int | None = None
 
 
 def view(domain, values, boxes, receiver):
@@ -64,11 +60,15 @@ def assess(case):
                 observed, exact, boxes = view(case["domain"], values, references, receiver)
                 assert all(box.contains(ref) for box, ref in zip(boxes, exact, strict=True))
                 for divisor in DIVISORS:
+                    prediction = tuple(v.fine_prospective if encoding == "fine8" else v.prospective for v in values)
+                    lower = (minimum_joint_risk(prediction, errors, divisor)
+                             if receiver == "local" and all(box is not None for box in prediction) else None)
                     truth = sum(risk_at(y, r, divisor) for y, r in zip(observed, exact, strict=True))
                     joint = joint_risk(observed, boxes, divisor)
                     separate = separate_risk(observed, boxes, divisor)
                     assert truth <= joint <= separate
-                    alternatives[encoding, receiver, divisor] = Assessment(truth, joint, separate)
+                    assert lower is None or lower <= joint
+                    alternatives[encoding, receiver, divisor] = Assessment(truth, joint, separate, lower)
         results[mode] = alternatives
     return results
 
@@ -93,7 +93,10 @@ def pooled(batch, mode, key, field, unit):
     risks = []
     for case, results in batch:
         record = results[mode][key]
-        risks.append(getattr(record, field) << (2 * (case["unit"] - unit)))
+        value = getattr(record, field)
+        if value is None:
+            return None
+        risks.append(value << (2 * (case["unit"] - unit)))
     return sum(risks)
 
 
@@ -130,13 +133,13 @@ def selective_retries(batch, mode, key, field, unit, credit, rates):
     return sum(debts), selected, attempts, scans
 
 
-def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=False):
+def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=False, precheck=False):
     encoding, _, _ = key
     unit = min(case["unit"] for case, _ in sequence)
     spent = dict(ticks=0, issues=0, operand_bytes=0, accepted=0, retried=0, capacity_fallback=0,
                  completed=0, finite_blocks=0, worst=0, peak=0, wide_cases=0, selection_ticks=0)
     credit = true_credit = 0
-    spent["capacity_blocked"] = 0
+    spent["capacity_blocked"] = spent["precheck_bypass"] = spent["precheck_ticks"] = 0
     for start in range(0, len(sequence), checkpoint):
         batch = sequence[start:start + checkpoint]
         speculative = service(batch, mode, encoding, *rates)
@@ -149,16 +152,28 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=Fa
         if not capacity_ok and wide_peak > capacity:
             spent["capacity_blocked"] += 1
             break
-        branch = speculative if capacity_ok else fallback
+        prospective = pooled(batch, mode, key, "prospective", unit) if precheck and capacity_ok else None
+        precheck_ticks = 0
+        bypass = prospective is not None and credit + prospective > 0
+        if prospective is not None:
+            endpoints = sum(len(case["values"][mode]) for case, _ in batch)
+            precheck_ticks = ceil(8 * endpoints / rates[1])
+            if bypass:
+                precheck_ticks += speculative["observation"]
+                spent["precheck_bypass"] += 1
+        spent["precheck_ticks"] += precheck_ticks
+        spent["ticks"] += precheck_ticks
+        attempted = capacity_ok and not bypass
+        branch = speculative if attempted else fallback
         if mode != "wide" and not capacity_ok:
             spent["capacity_fallback"] += 1
-        choice = mode if capacity_ok else "wide"
+        choice = mode if attempted else "wide"
         selected = [choice] * len(batch)
         candidate = pooled(batch, choice, key, field, unit)
         executed = [branch]
         scans = 0
-        tried_wide = not capacity_ok
-        if capacity_ok and credit + candidate > 0:
+        tried_wide = not attempted
+        if attempted and credit + candidate > 0:
             spent["retried"] += 1
             tried_wide = True
             if selective:
@@ -180,7 +195,7 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=Fa
             peak = max(peak, fallback["retention"])
             assert peak <= capacity
         spent["peak"] = max(spent["peak"], peak)
-        spent["worst"] = max(spent["worst"], scans + sum(x["ticks"] for x in executed))
+        spent["worst"] = max(spent["worst"], precheck_ticks + scans + sum(x["ticks"] for x in executed))
         if not success:
             break
         credit += candidate
@@ -189,6 +204,6 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=Fa
         assert true_credit <= credit <= 0
         spent["accepted"] += 1
         spent["completed"] += len(batch)
-        spent["finite_blocks"] += int(capacity_ok and not tried_wide)
+        spent["finite_blocks"] += int(attempted and not tried_wide)
     spent["success"] = spent["completed"] == len(sequence)
     return spent
