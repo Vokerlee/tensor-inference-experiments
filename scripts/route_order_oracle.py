@@ -59,6 +59,10 @@ def event_reference(order, labels, group, service):
         return max(sum(v for a, b, v in spans if a <= t < b) for t in boundaries)
 
     assert peak(result_spans) <= service.result_credits
+    if service.footprints:
+        launches = {i: span[1] for i, span in zip(order, input_spans, strict=True)}
+        input_spans = [(tick, max(launches[i] for i in order if users & (1 << i)), weight)
+                       for tick, users, weight in service.footprints]
     if peak(input_spans) > service.capacity:
         return None
     resources = (array, rhs, inverse, switches) if service.account_resources else ()
@@ -107,7 +111,7 @@ def check_trace(result, group, predecessors, service, unary, edges):
 def controls():
     random = Random(20261217)
     cases = 0
-    unequal = reprice = 0
+    unequal = reprice = shared = 0
     for n, repetitions in ((2, 22), (3, 22), (4, 22), (5, 15), (6, 8)):
         for trial in range(repetitions):
             group = [0]
@@ -129,6 +133,15 @@ def controls():
             if trial % 3 == 0:
                 service = replace(service, account_resources=True, inverse_adds=(0, 4))
                 reprice += 1
+            if trial % 4 == 0:
+                footprints = []
+                for i, tick in enumerate(service.release):
+                    for j, later in enumerate(service.release):
+                        if j != i and later >= tick and random.randrange(3) == 0:
+                            footprints.append((tick, (1 << i) | (1 << j), 1))
+                if footprints:
+                    service = replace(service, footprints=tuple(footprints))
+                    shared += 1
             result = solve(tuple(group), predecessors, service, unary, edges)
             assert tuple(point for point, _ in result["frontier"]) == brute(group, predecessors, service, unary, edges)
             check_trace(result, group, predecessors, service, unary, edges)
@@ -144,4 +157,4 @@ def controls():
     flexible = solve(group, (0, 0, 0), service, unary, {})
     assert not fixed["frontier"] and flexible["frontier"][0][0] == (4, 0, 3)
     assert flexible["frontier"][0][1][0] == (1, 0)
-    return dict(cases=cases, unequal=unequal, repriced=reprice, arrival_witness=flexible["frontier"][0])
+    return dict(cases=cases, unequal=unequal, repriced=reprice, shared=shared, arrival_witness=flexible["frontier"][0])
