@@ -11,6 +11,7 @@ import numpy as np
 
 from dyadic_packet_ceiling import PacketCeiling, minimum_bound, round_energy_up, spectral_ceiling
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
+from dyadic_signed_packet_ceiling import SignedPacketCeiling
 from learned_rank_geometry_inputs import gemm, sana, wan
 from packet_residual_envelope import packet_gram, partition, query, shift_profiles, source_witness
 
@@ -30,6 +31,8 @@ def controls():
         matrix = np.asarray(columns, dtype=object).T
         gram = packet_gram(matrix, (1, 2))
         certs = [PacketCeiling.compile(gram, weights, 0) for weights in ((0, 0), (-1, 0), (0, -2))]
+        signed = [SignedPacketCeiling.compile(matrix, gram, (1, 2), weights, 0)
+                  for weights in ((0, 0), (-1, 0), (0, -2))]
         for values in product(range(-4, 5), repeat=3):
             errors = np.asarray(values, dtype=object)
             energies = (values[0]**2, values[1]**2 + values[2]**2)
@@ -38,6 +41,10 @@ def controls():
                 hi, scale = certificate.bound(energies)
                 assert exact * scale <= hi
                 tests += 1
+            for certificate in signed:
+                for hi, scale in certificate.bounds(energies, errors).values():
+                    assert exact * scale <= hi
+                    tests += 1
     for value, bits in product(range(513), (2, 3, 5, 8)):
         upper = round_energy_up(value, bits)
         assert value <= upper and (not value or upper <= value * (1 + 2.0**(1-bits)))
@@ -97,6 +104,7 @@ def inspect_case(case, counters):
         profiles = shift_profiles(float_gram, sizes)
         certificates = {name: PacketCeiling.compile(grams, exponent_values, exponent)
                         for name, exponent_values in profiles.items()}
+        signed = SignedPacketCeiling.compile(matrix, grams, sizes, profiles["power-0"], exponent) if cap == 256 else None
         for bits in FORMATS:
             for index, (y, r, residual) in enumerate(zip(finite[bits], reference, errors[bits], strict=True)):
                 energies = tuple(square_norm(residual[a:b]) for a, b in zip(starts[:-1], starts[1:], strict=True))
@@ -107,6 +115,8 @@ def inspect_case(case, counters):
                 for precision in (8, 12):
                     outward = tuple(round_energy_up(value, precision) for value in energies)
                     upper[f"compact-{precision}"] = minimum_bound(item.bound(outward) for item in certificates.values())
+                if signed is not None:
+                    upper.update(signed.bounds(energies, residual))
                 assert all(absolute * scale <= value for value, scale in upper.values())
                 diagnostic = {}
                 if cap == 256:
@@ -147,6 +157,9 @@ def inspect_case(case, counters):
                                  else sum(key.startswith("power-") for key in certificates) if mode == "shape-bank"
                                  else 1)
                         costs = scan_cost(matrix.shape[1], matrix.shape[0], len(sizes), count, mode.startswith("compact"))
+                                if mode.startswith("signed-packet"):
+                                    costs = (costs[0] + matrix.shape[1] + 3 * len(sizes),
+                                             costs[1] + 2 * len(sizes)**2)
                         for rate in RATES:
                             ticks = typical_cost(case.K128, case.K256, *costs, rate, accept)
                             counters[f"{prefix}/{mode}/{rate}/ticks"] += ticks
