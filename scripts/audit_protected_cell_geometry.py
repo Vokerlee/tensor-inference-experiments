@@ -18,6 +18,7 @@ from measured_residual_ambiguity import compatible_alternatives, unresolved_dire
 from measured_residual_correction import prepare, singular_basis
 from protected_cell_geometry import controls, coordinate_envelope, optimize
 from protected_cell_raw_frames import restrict as restrict_raw_frames, verify as verify_raw_frames
+from protected_cell_raw_frames import preimage_controls
 from protected_normalization_radius import point_limit
 from quantizer_cell_support import signed_cell
 
@@ -187,16 +188,18 @@ def main():
     args = parser.parse_args()
     args.output.resolve().relative_to(Path.cwd()/"results")
     checks = controls()
+    lattice_controls = preimage_controls()
     results,witnesses = study()
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/"report.json.gz").write_bytes(
-        gzip.compress(json.dumps(dict(records=results,controls=checks),allow_nan=False).encode(),mtime=0))
+        gzip.compress(json.dumps(dict(records=results,controls=checks,lattice_controls=lattice_controls),allow_nan=False).encode(),mtime=0))
     (args.output/"residual-witnesses.bin").write_bytes(witnesses)
     for route in ("im2col","winograd"):
         cases = [x for x in results if x["route"] == route]
         print(route, "accepted", sum(x["accepted"] for x in cases),
               "flips", {k:sum(k in x["flips"] for x in cases) for k in DIVISORS},flush=True)
     print(f"Verified {len(results)} matched cell alternatives and {checks} geometry controls.",flush=True)
+    print(f"Checked {lattice_controls} exact fixed-exponent inverse controls.",flush=True)
 
 
 if __name__ == "__main__":
