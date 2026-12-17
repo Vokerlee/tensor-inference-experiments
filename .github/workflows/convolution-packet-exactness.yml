@@ -1,0 +1,44 @@
+name: Convolution packet exactness verification
+run-name: Convolution packet exactness at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/convolution-packet-exactness-*
+
+permissions:
+    contents: read
+
+jobs:
+    convolution-packet-exactness:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/convolution-packet-exactness.yml
+                      /data/conv-budgeted-issues-20261216/protocol.json
+                      /scripts/audit_convolution_packet_exactness.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+            - name: Audit matched prepared operands and receivers
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python3 scripts/audit_convolution_packet_exactness.py --output results/convolution-packet-exactness/report.json
+            - name: Preserve the result in the job log
+              run: python3 scripts/research_log_capsule.py results/convolution-packet-exactness
