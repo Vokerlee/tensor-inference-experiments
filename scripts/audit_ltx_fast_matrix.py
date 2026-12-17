@@ -21,21 +21,22 @@ RETURN_TICKS = 4
 RECORD_BYTES = dict(zip(MODES, (2048, 10240), strict=True))
 
 
-def choose(operator, shape, cut, capacity, pitch, inverse, issue, rhs, references):
+def choose(operator, shape, cut, capacity, pitch, inverse, issue, rhs, references,
+           lhs_ticks=None, lhs_slots=1):
     channels, panels = shape
     choices = {}
     for mode, prep in zip(MODES, (1, pitch), strict=True):
         key = mode, "aligned", "split", 1, prep
         candidates = []
         archived = ()
-        if (issue, rhs, cut) == (10, 9, "spatial"):
+        if (issue, rhs, cut) == (10, 9, "spatial") and lhs_ticks in (None, 0):
             archived = variants(references[operator, mode, prep], capacity, inverse)
         for policy in POLICIES:
             batch = int(policy.split("/")[1]) if policy.startswith("weight-major/") else 1
             if batch * RECORD_BYTES[mode] > capacity:
                 continue
             row = service(key, channels, panels, policy, issue, RETURN_TICKS, inverse,
-                          capacity, TICK_SCALE, rhs * TICK_SCALE)
+                          capacity, TICK_SCALE, rhs * TICK_SCALE, lhs_ticks, lhs_slots)
             if archived:
                 assert row["last_spatial_group"] == TICK_SCALE * archived[policy]["last_spatial_group"]
                 for field in ("rhs_bytes", "array_lhs_bytes", "fp32_return_bytes", "result_peak"):

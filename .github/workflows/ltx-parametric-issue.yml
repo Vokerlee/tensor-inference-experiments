@@ -24,6 +24,7 @@ jobs:
                       /.github/workflows/ltx-parametric-issue.yml
                       /scripts/audit_ltx_issue_envelopes.py
                       /scripts/audit_ltx_fast_matrix.py
+                      /scripts/audit_ltx_lhs_fifo.py
                       /scripts/audit_ltx_lowering_deadline.py
                       /scripts/audit_ltx_joint_service.py
                       /scripts/conv_bank_deadlines.py
@@ -49,6 +50,8 @@ jobs:
                   audit=scripts/audit_ltx_issue_envelopes.py
                   if [[ "$GITHUB_REF_NAME" == ci/ltx-parametric-issue-fast-matrix-* ]]; then
                       audit=scripts/audit_ltx_fast_matrix.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/ltx-parametric-issue-lhs-fifo-* ]]; then
+                      audit=scripts/audit_ltx_lhs_fifo.py
                   fi
                   /usr/bin/time -v timeout 360s python "$audit" --output results/ltx-parametric-issue
             - name: Preserve complete evidence in the job log
