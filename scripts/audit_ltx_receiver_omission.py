@@ -6,14 +6,14 @@ from functools import lru_cache
 import gzip
 from itertools import groupby, product
 import json
-from math import fsum
 from pathlib import Path
 
 from ltx_partial_tile_accuracy import POINTS, VECTORS, panel_tiles
 from ltx_partial_tile_service import ROUTES, device_receiver, tile_schedules
 from ltx_receiver_omission import FULL, admits, compile_receiver, controls, direct_check, kept_sites
 from receiver_omission_frontier import (
-    best_region, controls as frontier_controls, greedy_prefix, independent_tiles, possibilities, region_frontier,
+    best_region, controls as frontier_controls, exact_lattice, greedy_prefix, independent_tiles, possibilities,
+    region_frontier,
 )
 
 
@@ -66,8 +66,8 @@ def best_choice(choices, energy, divisor, full=False):
 
 
 def append_region(cohorts, channels, operator, region, receiver, compiled, witnesses):
-    refs, tables = zip(*compiled, strict=True)
-    total = fsum(refs)
+    refs, tables, scale = exact_lattice(compiled)
+    total = sum(refs)
     partial = tuple(possibilities(channels, table) for table in tables)
     fixed_extent = tuple(possibilities(channels, table, allow_omission=False) for table in tables)
     frontier = region_frontier(partial)
@@ -79,7 +79,7 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
         shared = best_region(frontier, total, div)
         assert not full or shared is not None and shared[0] <= full[0]
         assert not local or shared is not None and shared[0] <= local[0]
-        budgets = tuple(fsum(refs[:i + 1]) / div**2 for i in range(len(refs)))
+        budgets = tuple(sum(refs[:i + 1]) // div**2 for i in range(len(refs)))
         prefix = best_region(region_frontier(partial, budgets), total, div)
         greedy = greedy_prefix(partial, budgets)
         assert prefix is None or shared is not None and shared[0] <= prefix[0]
@@ -98,8 +98,8 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
             cohorts[f"{key}/saved-issues"] += gain
             cohorts[f"{key}/improved-regions"] += int(gain > 0)
             if gain > 0:
-                row = dict(operator=operator, region=region, reference_energy=total, full_issues=full[0],
-                           shared_issues=shared[0], error=shared[1],
+                row = dict(operator=operator, region=region, reference_energy=total / scale, full_issues=full[0],
+                           shared_issues=shared[0], error=shared[1] / scale,
                            plan=[[x.route, x.keep] for x in shared[2]])
                 if key not in witnesses or witnesses[key]["gain"] < gain:
                     witnesses[key] = dict(gain=gain, **row)
@@ -115,15 +115,15 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
             cohorts[f"{key}/prefix-cost-gap-regions"] += int(prefix[0] > shared[0])
         if prefix is not None and greedy is not None:
             cohorts[f"{key}/greedy-extra-issues"] += greedy[0] - prefix[0]
-        report.append([div, short(full), short(local), short(shared), short(prefix), short(greedy)])
+        report.append([div, *(short(entry, scale) for entry in (full, local, shared, prefix, greedy))])
     return report
 
 
-def short(label):
+def short(label, scale):
     if label is None:
         return None
     issues, score, plan = label
-    return [issues, score, [[row.route, row.keep] for row in plan]]
+    return [issues, score / scale, [[row.route, row.keep] for row in plan]]
 
 
 def append_time(time_totals, channels, receiver, energy, tables):
