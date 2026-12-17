@@ -63,6 +63,31 @@ jobs:
                       /scripts/operand_link_reservation.py
                       /scripts/audit_protected_metadata_link.py
                       /scripts/audit_folded_receiver_projection.py
+                      /scripts/audit_coordinate_protection.py
+                      /scripts/coordinate_protection.py
+                      /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
+                      /reports/statistics/2026-12-02-ltx-full-encoded-decoder/ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-outputs.npz
                       /scripts/folded_receiver_projection.py
                       /scripts/protected_metadata_link.py
                       /reports/statistics/2026-12-17-protected-metadata-allocation/evidence.zip
@@ -93,6 +118,8 @@ jobs:
                       audit=scripts/audit_protected_metadata_link.py
                   elif [[ "$GITHUB_REF_NAME" == ci/operand-link-reservation-folded-* ]]; then
                       audit=scripts/audit_folded_receiver_projection.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/operand-link-reservation-coordinate-* ]]; then
+                      audit=scripts/audit_coordinate_protection.py
                   fi
                   /usr/bin/time -v timeout 180s python "$audit" --output results/operand-link-reservation
             - name: Preserve complete evidence in the job log
