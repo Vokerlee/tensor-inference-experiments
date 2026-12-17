@@ -1,0 +1,122 @@
+"""Use learned guarded row pairs to replay work-conserving matrix cohorts."""
+
+import argparse
+from collections import Counter
+import gzip
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+
+from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, dot, tail_kernel
+from learned_paired_prefix import sources
+from ltx_resident_context_replay import ROOT, parent
+from paired_prefix_bound import pair_energy, prefix_dyadic
+from parametric_receiver_admission import budget_coefficients, covered
+from protected_cohort_schedule import Profile, controls, resident_lower_bound, simulate
+
+
+PARENT = ROOT / "reports/statistics/2026-12-17-paired-prefix-bound"
+DIVISORS = (32, 64, 128)
+RANGES = ((-1, 1), (-1, 0), (0, 1))
+ARRIVALS = ("resident", "split", "shared")
+
+
+def captured_pairs():
+    past, checksum = parent(PARENT, "report.json.gz")
+    protocol = PROTOCOL.read_bytes()
+    weights, inputs, bias, _, source = captured(json.loads(protocol))
+    assert len(inputs) == 48
+    full = compile_kernel(weights, "lane")
+    prefix = 2
+    raw = sources(inputs, bias, full, tail_kernel(full, prefix), prefix, 22)
+    reference = next(row for row in past["gemm"]["cases"] if row["prefix"] == prefix)
+    cap = reference["spectral_window"]["upper"]
+    pairs = []
+    for inherited in reference["pairs"]:
+        left, right = raw[inherited["left"]], raw[inherited["right"]]
+        energy = pair_energy(left["reference"], right["reference"])
+        assert tuple(inherited["energy"]["reference"]) == energy
+        # Replace the first partial anchor by its real wide completion.
+        anchor = pair_energy(left["reference"], right["anchor"])
+        tail = (cap * dot(right["input"], right["input"]), 0, 0)
+        error = (cap * dot(right["residual"], right["residual"]), 0, 0)
+        assert tuple(inherited["protected_first"]["error_bound"]) == error
+        actual = tuple(inherited["protected_first"]["exact_error"])
+        verdicts = []
+        for (low, high), div in product(RANGES, DIVISORS):
+            exact = covered((budget_coefficients(energy, actual, div),), low, high)
+            decision = prefix_dyadic(anchor, tail, error, div, low, high, 4, payload_bits=30)
+            assert not decision or exact
+            verdicts.append(dict(low=low, high=high, divisor=div, accepted=decision, oracle=exact))
+        pairs.append(dict(left=inherited["left"], right=inherited["right"], pairing=inherited["pairing"],
+                          anchor=anchor, reference=energy, tail_bound=tail, error_bound=error, verdicts=verdicts))
+    assert len(pairs) == 48
+    return dict(parent=checksum, protocol=sha256(protocol).hexdigest(),
+                layer=source["layer"], selected=source["selected"], pairs=pairs)
+
+
+def releases(pairs, arrival):
+    if arrival == "resident":
+        return [(0,) * 48 for _ in range(2 * pairs)]
+    # Eight words per tick. Split read/write ports can immediately read
+    # a preceding write; the shared case reserves separate six-slot
+    # write and read windows for each row.
+    stride, latency = (6, 2) if arrival == "split" else (12, 7)
+    return [tuple(row * stride + latency + i // 8 for i in range(48)) for row in range(2 * pairs)]
+
+
+def brief(trace):
+    return {key: value for key, value in trace.items() if key != "trace"}
+
+
+def profile_cases(data, arrival, group, profile):
+    row_releases = releases(group, arrival)
+    baseline = simulate(row_releases, [False] * group, profile, priority="fifo", observe=False)
+    assert baseline["matrix"] == resident_lower_bound(row_releases, profile.matrix_ticks)
+    control = simulate(row_releases, [False] * group, profile)
+    assert control["last"] == baseline["last"]
+    settings = list(product(RANGES, DIVISORS))
+    scenarios = []
+    cache = {tuple([False] * group): control}
+    for start in range(0, len(data["pairs"]), group):
+        cohort = data["pairs"][start:start + group]
+        for (low, high), k in settings:
+            verdicts = [next(v for v in pair["verdicts"] if (v["low"], v["high"], v["divisor"]) == (low, high, k))
+                        for pair in cohort]
+            mask = tuple(v["accepted"] for v in verdicts)
+            if mask not in cache:
+                cache[mask] = simulate(row_releases, mask, profile)
+            candidate = cache[mask]
+            assert all(verdicts[index]["oracle"] for index in candidate["switches"])
+            assert candidate["issues"] + len(candidate["switches"]) == baseline["issues"]
+            scenarios.append(dict(cohort=start // group, low=low, high=high, divisor=k, admitted=list(mask),
+                                  **brief(candidate)))
+    return dict(arrivals=arrival, group=group, profile=profile.__dict__, baseline=brief(baseline),
+                protected_wide=brief(control), scenarios=scenarios)
+
+
+def compare(data):
+    profiles = []
+    for arrival, group, rate, ticks in product(ARRIVALS, (1, 2, 4, 8), (128, 512), (1, 4)):
+        profile = Profile(matrix_ticks=ticks, observer_rate=rate)
+        profiles.append(profile_cases(data, arrival, group, profile))
+    assert len(profiles) == 48
+    return profiles
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    checks = controls()
+    data = captured_pairs()
+    result = dict(controls=checks, source=data, profiles=compare(data))
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "report.json.gz").write_bytes(gzip.compress(
+        json.dumps(result, allow_nan=False).encode(), mtime=0))
+    print(f"Verified {checks} schedule controls and {len(result['profiles'])} learned cohort profiles.")
+
+
+if __name__ == "__main__":
+    main()
