@@ -11,6 +11,7 @@ from gemm_receiver_route_selection import graph as gemm_graph
 from learned_receiver_route_selection import regions
 from learned_route_coupling import dataset as gemm_dataset
 from receiver_route_objective import check_materialized, compile_receiver, enumerate_scores
+from route_partition_feedback import controls as feedback_controls, menu as feedback_menu
 from route_partition_service import controls as service_controls, schedule_menu
 from route_partition_topology import adjacency, assignment_menu, controls, labels_agree, minimum_capacity
 from route_partition_window_audit import audit as window_audit
@@ -61,10 +62,11 @@ def compare(work, tiles, graph, values, activation):
     norm, unary, pairs, _ = receiver
     edges = tuple((i, j) for i, j, _, _ in graph)
     _, _, capacity = topology(edges)
+    _, feedback = feedback_menu(edges, WIDTH)
     switch = max(1, min(work) // 4)
     options = list(enumerate_scores(work, unary, pairs, switch))
     fixed = lambda row: len(set(row[2])) == 1
-    budgets, schedules, expanded = [], [], []
+    budgets, schedules, expanded, cut_tradeoff = [], [], [], []
     profiles = times(edges, work, 3, (2, 4))
     wider = times(edges, work, 4, (1, 2, 4)) + times(edges, work, 8, (1, 2, 4))
     for divisor in DIVISORS:
@@ -73,6 +75,12 @@ def compare(work, tiles, graph, values, activation):
         base = best_rows(options, limit, fixed, lambda row: row[0])
         caps = {cap: best_rows(options, limit, lambda row: fixed(row) or (
             capacity[row[2]] is not None and capacity[row[2]] <= cap), lambda row: row[0]) for cap in CAPS}
+        for cap, pin_count in product((2, 3, 4), (1, 2)):
+            best = best_rows(options, limit, lambda row: fixed(row) or any(
+                n <= cap and p <= pin_count for n, p in feedback[row[2]].items()), lambda row: row[0])
+            assert best is None or ideal <= best
+            assert caps[cap] is None or (best is not None and best <= caps[cap])
+            cut_tradeoff.append(dict(divisor=divisor, cap=cap, pins=pin_count, work=best))
         assert all(value is None or ideal <= value for value in caps.values())
         budgets.append(dict(divisor=divisor, ideal=ideal, fixed=base, caps=caps))
         for profile in profiles + wider:
@@ -88,7 +96,7 @@ def compare(work, tiles, graph, values, activation):
                 schedules.append(record)
             else:
                 expanded.append(dict(cap=profile["cap"], **record))
-    return dict(activation=activation, budgets=budgets, schedules=schedules, expanded=expanded)
+    return dict(activation=activation, budgets=budgets, schedules=schedules, expanded=expanded, cut_tradeoff=cut_tradeoff)
 
 
 def convolution():
@@ -127,7 +135,7 @@ def main():
                       within={cap: sum(v is not None and v <= cap for v in caps.values()) for cap in CAPS})
     assert structural["max_groups"] == 3
     report = dict(controls=controls(), service_controls=service_controls(), topology=structural,
-                  convolution=convolution(), gemm=projection(), inversion=window_audit(edges))
+                  convolution=convolution(), gemm=projection(), inversion=window_audit(edges), feedback=feedback_controls(edges, WIDTH))
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0))
     print("Verified", len(report["convolution"]), "convolution regions and", len(report["gemm"]["rows"]), "GEMM cohorts.")
