@@ -119,15 +119,17 @@ def protected_choices(timing, pair):
         switch = (case["prefix"] and available <= record["deadline"] and
                   record["narrow_end"] < timing["wide_end"])
         guards = {}
-        for guard, affordable in case["fixed"].items():
+        guards30 = {}
+        for (guard, affordable), (mode30, affordable30) in zip(case["fixed"].items(), case["fixed30"].items(), strict=True):
+            assert guard == mode30
             for service_ticks in (1, 2, 4, 8):
-                use = (switch and affordable and
-                       max(record["check_ready"] + service_ticks - 1, record["sign_ready"] if sign else 0)
-                       <= record["deadline"])
-                guards[f"{guard}/{service_ticks}"] = record["narrow_end"] if use else timing["wide_end"]
+                timely = (switch and max(record["check_ready"] + service_ticks - 1,
+                                         record["sign_ready"] if sign else 0) <= record["deadline"])
+                guards[f"{guard}/{service_ticks}"] = record["narrow_end"] if timely and affordable else timing["wide_end"]
+                guards30[f"{guard}/{service_ticks}"] = record["narrow_end"] if timely and affordable30 else timing["wide_end"]
         rows.append(dict(left=pair["left"], right=pair["right"], pairing=pair["pairing"],
                          divisor=case["divisor"], low=case["low"], high=case["high"],
-                         chosen=record["narrow_end"] if switch else timing["wide_end"], fixed=guards))
+                         chosen=record["narrow_end"] if switch else timing["wide_end"], fixed=guards, fixed30=guards30))
     return rows
 
 def study(cases):

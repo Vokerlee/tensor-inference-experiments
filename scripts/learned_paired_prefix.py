@@ -15,7 +15,7 @@ from learned_gemm_causal_scales import (
 )
 from ltx_resident_context_replay import GEMM, parent
 from paired_convolution_lowering import study as study_lowering
-from paired_prefix_bound import add, controls, fixed_guard_controls, pair_energy, prefix_dyadic, prefix_encloses, scaled, subtract
+from paired_prefix_bound import add, controls, fixed_guard_controls, pair_energy, prefix_dyadic, prefix_encloses, reduced_guard_controls, scaled, subtract
 from paired_prefix_service import study as study_service
 from parametric_receiver_admission import budget_coefficients, covered
 from receiver_spectral_information import controls as spectral_controls, dyadic_metric, spectral_window
@@ -142,7 +142,11 @@ def protected_first(energy, right, spectral):
         fixed = {str(d): prefix_dyadic(energy["anchor"], energy["tight_tail_bound"], upper,
                                       divisor, low, high, d) for d in (2, 4, 8)}
         assert not any(fixed.values()) or prefix
-        choices.append(dict(divisor=divisor, low=low, high=high, truth=truth, prefix=prefix, fixed=fixed))
+        fixed30 = {str(d): prefix_dyadic(energy["anchor"], energy["tight_tail_bound"], upper,
+                                        divisor, low, high, d, payload_bits=30) for d in (2, 4, 8)}
+        assert all(not admitted or fixed[mode] for mode, admitted in fixed30.items())
+        choices.append(dict(divisor=divisor, low=low, high=high, truth=truth, prefix=prefix,
+                            fixed=fixed, fixed30=fixed30))
     return dict(exact_error=actual, error_bound=upper, choices=choices)
 
 def pair_evidence(left, right, spectral, lanes, metrics, pairing):
@@ -210,7 +214,8 @@ def main():
     checks = controls()
     learned = experiment()
     report = dict(controls=checks, gemm=learned, service=study_service(learned["cases"]),
-                  spectral_controls=spectral_controls(), lowering=study_lowering(), fixed_controls=fixed_guard_controls())
+                  spectral_controls=spectral_controls(), lowering=study_lowering(), fixed_controls=fixed_guard_controls(),
+                  reduced_controls=reduced_guard_controls())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
