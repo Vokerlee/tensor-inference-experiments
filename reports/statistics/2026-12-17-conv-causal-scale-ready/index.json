@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49949576883,
+  "job": 153957789196,
+  "source_tag": "snapshot/conv-causal-scale-ready-v4-20261217",
+  "source_commit": "71fa7bcf10249c4ef4877f1077529f583d2bdc5c",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/conv-causal-scale-ready.yml",
+      "bytes": 3113,
+      "sha256": "6198a0c8275addf0a31826a83997929b527418b1f0655b91755ba685b4448324"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "scripts/conv_causal_scale_ready.py",
+      "bytes": 18520,
+      "sha256": "7d4ba4f82826a08a2f8fd4c94f0a6a729e0e76bd20a67f36a53156c925922dc8"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "members": [
+    "causal-scale-ready.json.gz"
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 181572,
+      "sha256": "f6b690b0b9bbf19a60fd935249c7fc6429adcd1147c10dd6045612b37acb378d"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 190480,
+      "sha256": "6a122c50617babbfed49b6e93e997d6e4e15ae940769f9b16008dba785be45b7",
+      "payload_bytes": 290131,
+      "payload_sha256": "e08723934f973e6c5ba918079bad60cb40f77db2c68a8aed18b720b3545d7961"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 32427,
+      "sha256": "e19d908ed9ea3a6de27b7a877c132a14294a68bdd3df7cb27ca212eac9ef8f27",
+      "payload_bytes": 80098,
+      "payload_sha256": "ad49dc40fbba2fbf49f17d4c31b8507614b3b688069a23d27507cb8a2ca097f9"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 54181,
+      "sha256": "0cf828266d4ae1447d1cc7dcbf62778d5d38429cf6e4935514cf7a7f19317ab5",
+      "payload_bytes": 106605,
+      "payload_sha256": "c27138465cbb1c277faf5f9b14ae316088361013e93759511c3f0d40c38027d7"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 168686,
+      "sha256": "177f763a3b7c62bcb6335ed8c16185a45c5fad1df387b56bc009db1f0bdd315e",
+      "payload_bytes": 260847,
+      "payload_sha256": "774497afe09a1fcddf6b13c8aac98baf1848324e38fdb3922ac5d5fc6746b48e"
+    }
+  ],
+  "prior": [
+    {
+      "run": 49948563416,
+      "job": 153954375500,
+      "source_tag": "snapshot/conv-causal-scale-ready-v1-20261217",
+      "source_commit": "f9e37114748c88dfd253ec4219ee7363b2c2cfdd",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49948850442,
+      "job": 153955342195,
+      "source_tag": "snapshot/conv-causal-scale-ready-v2-20261217",
+      "source_commit": "05cde44435556bb01222e965eb04c582eaf940fb",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49949230977,
+      "job": 153956609654,
+      "source_tag": "snapshot/conv-causal-scale-ready-v3-20261217",
+      "source_commit": "3f937167cbad94183d2464972f10ab276c19a1d0",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ],
+  "baseline": {
+    "path": "reports/statistics/2026-12-17-conv-receiver-exponent-graph/evidence.zip",
+    "sha256": "b500e6d8a50bd8b73d42fa7236ef4cd79f4a6a52e6f9dc05f13232d30328e2c4"
+  }
+}
