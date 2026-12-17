@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 
 from contrast_operand_lowering import controls
+from learned_temporal_contrast_lowering import study as learned
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    result = {"controls": controls()}
+    result = {"controls": controls(), "learned": learned()}
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))
