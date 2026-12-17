@@ -1,6 +1,7 @@
 """Compile disjoint signed output projections into scalar source reductions."""
 
 from dataclasses import dataclass
+from fractions import Fraction
 
 from paired_prefix_bound import nonnegative_unit_quadratic, pair_energy
 
@@ -42,6 +43,22 @@ def compile_probe(weights, bias, rank, mode):
                          for index in range(len(weights[0]))) for group in groups)
     offset = tuple(sum(sign * bias[lane] for lane, sign in group) for group in groups)
     return Probe(tuple(groups), folded, offset, len(groups[0]))
+
+
+def fixed_coefficients(probe, bits):
+    """Round folded rows and bias to one dyadic scale and measure residual energy."""
+    peak = max(abs(value) for row in probe.folded for value in row)
+    exponent = max(0, peak.bit_length() - bits + 1)
+    limit = (1 << (bits - 1)) - 1
+    while round(Fraction(peak, 1 << exponent)) > limit:
+        exponent += 1
+    scale = 1 << exponent
+    rows = tuple(tuple(round(Fraction(value, scale)) for value in row) for row in probe.folded)
+    bias = tuple(round(Fraction(value, scale)) for value in probe.offset)
+    residual = sum((x - scale * y)**2 for full, approx in zip(probe.folded, rows, strict=True)
+                   for x, y in zip(full, approx, strict=True))
+    residual += sum((x - scale * y)**2 for x, y in zip(probe.offset, bias, strict=True))
+    return Probe(probe.groups, rows, bias, probe.size), exponent, residual
 
 
 def residual_weights(weights, probe, skip):
