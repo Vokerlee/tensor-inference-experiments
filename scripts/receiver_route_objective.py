@@ -3,6 +3,7 @@
 from itertools import product
 
 from binary_receiver_cut import cost, interaction, minimize
+from receiver_sign_information import screen
 from receiver_switch_phase import phase
 
 
@@ -18,6 +19,7 @@ def compile_receiver(reference, modes, positions, edges):
     residuals = [[x - y for x, y in zip(values, reference, strict=True)] for values in modes]
     unary = tuple(tuple(square(row[idx] for idx in part) for row in residuals) for part in positions)
     pairs = []
+    energies = []
     norm = square(reference)
     for i, j, left, right in edges:
         norm += differences((reference[k] for k in left), (reference[k] for k in right))
@@ -27,8 +29,9 @@ def compile_receiver(reference, modes, positions, edges):
                          for x, y in zip(left, right, strict=True))
         assert interaction(values) == exact
         pairs.append((i, j, values))
+        energies.append(tuple(square(modes[1][k] - modes[0][k] for k in endpoint) for endpoint in (left, right)))
     assert norm > 0
-    return norm, unary, pairs
+    return norm, unary, pairs, energies
 
 
 def check_materialized(reference, modes, positions, edges, receiver):
@@ -42,7 +45,7 @@ def check_materialized(reference, modes, positions, edges, receiver):
         for _, _, left, right in edges:
             direct += sum(((hybrid[i] - hybrid[j]) - (reference[i] - reference[j]))**2
                           for i, j in zip(left, right, strict=True))
-        _, unary, pairs = receiver
+        _, unary, pairs, _ = receiver
         assert direct == cost(unary, pairs, labels)
 
 
@@ -83,7 +86,7 @@ def normalized(value, norm):
 
 
 def solve(receiver, work, switch):
-    norm, unary, pairs = receiver
+    norm, unary, pairs, energies = receiver
     samples = list(enumerate_scores(work, unary, pairs, switch))
     feasible = frontier(samples)
     scalarized = supported(feasible)
@@ -112,7 +115,8 @@ def solve(receiver, work, switch):
         c1, e1 = by_label[chosen]
         assert c0 * norm + dual * e0 >= c1 * norm + dual * e1
         prices.append(dict(multiplier=mult, cuts=cuts, labels=chosen, independent=independent,
-                           score_gap=normalized((c0 - c1) * norm + dual * (e0 - e1), norm)))
+                           score_gap=normalized((c0 - c1) * norm + dual * (e0 - e1), norm),
+                           sign_information=screen(len(unary), pairs, energies, norm, switch, dual)))
     return dict(frontier=len(feasible), supported=len(scalarized), constraints=cheapest_allowed, prices=prices,
                 points=[dict(work=c, error=normalized(e, norm), labels=lab) for c, e, lab in feasible],
                 phases=phase(len(unary), pairs, norm, switch))
