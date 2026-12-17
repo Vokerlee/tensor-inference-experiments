@@ -7,6 +7,7 @@ on:
             - ci/receiver-rank-observer-*
             - ci/piecewise-receiver-observer-*
             - ci/normalized-cone-observer-*
+            - ci/coordinate-repair-transfer-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -75,6 +76,11 @@ jobs:
                       /scripts/audit_receiver_rank_observer.py
                       /scripts/audit_piecewise_receiver_observer.py
                       /scripts/audit_normalized_cone_observer.py
+                      /scripts/audit_ltx_coordinate_repair.py
+                      /scripts/audit_coordinate_repair_transfer.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/normalized_coordinate_repair.py
                       /scripts/audit_packet_residual_envelope.py
                       /scripts/audit_receiver_partitions.py
                       /scripts/audit_quantizer_cell_risk.py
@@ -178,6 +184,7 @@ jobs:
                   case "$GITHUB_REF_NAME" in
                       ci/piecewise-receiver-observer-*) audit=scripts/audit_piecewise_receiver_observer.py ;;
                       ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
+                      ci/coordinate-repair-transfer-*) audit=scripts/audit_coordinate_repair_transfer.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
