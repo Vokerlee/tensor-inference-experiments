@@ -14,7 +14,7 @@ from contrast_operand_lowering import (
 from learned_column_observer_inputs import PROTOCOL as GEMM_PROTOCOL, captured
 from learned_spatial_contrast_lowering import matrix, patches_and_weights
 from learned_temporal_contrast_lowering import common_shift
-from learned_wan_receiver_admission import PROTOCOL as WAN_PROTOCOL, files, wan_sources, wan_weights
+from learned_wan_receiver_admission import PROTOCOL as WAN_PROTOCOL, SOURCE_UNIT, files, wan_sources, wan_weights
 from paired_convolution_lowering import OUTPUT, two_axes
 from sana_preparation_cut import lineages, load_protocol
 
@@ -34,6 +34,7 @@ class Geometry:
     exact_weights: np.ndarray | None = None
     exact_bias: tuple[int, ...] = ()
     raw_frames: tuple = ()
+    frame_exponents: tuple[int, ...] = ()
 
     def encode(self, bits):
         edges = [0]
@@ -98,19 +99,20 @@ def wan(outputs=None, *, raw_frames=False):
         shift = common_shift(chain.from_iterable(chain.from_iterable(frames)))
         raw = tuple(flatten(tuple(value >> shift for value in tap) for tap in frame) for frame in frames)
         entries = cases.setdefault(layer, [])
-        entries.append(((call, pair, location), raw))
+        entries.append(((call, pair, location), raw, SOURCE_UNIT+shift))
     modes = ("filter-difference", "winograd")
     for layer, cases_here in cases.items():
         weights_by_mode = wan_geometry_bank(frozen[coefficient_files[layer]], output_count, modes)
         nominal = {}
         for mode, name, counts in zip(modes, ("im2col", "winograd"), ((108, 54), (54, 27)), strict=True):
-            inputs = tuple(flatten(source_terms(mode, raw)) for _, raw in cases_here)
+            inputs = tuple(flatten(source_terms(mode, raw)) for _, raw, _ in cases_here)
             weights = weights_by_mode[mode]
             nominal[mode] = np.asarray(inputs, dtype=np.float64) @ weights.T
             identity = (layer, *(order for order, _ in cases_here))
             yield Geometry("wan", identity, name, "temporal-contrast", weights, inputs,
                            np.zeros(output_count), *counts,
-                           raw_frames=tuple(raw for _,raw in cases_here) if raw_frames else ())
+                           raw_frames=tuple(raw for _,raw,_ in cases_here) if raw_frames else (),
+                           frame_exponents=tuple(unit for _,_,unit in cases_here) if raw_frames else ())
         assert np.allclose(nominal[modes[0]], nominal[modes[1]],
                            atol=max(np.max(np.abs(nominal[modes[0]])), 1.0) * 1e-12, rtol=0.0)
 
