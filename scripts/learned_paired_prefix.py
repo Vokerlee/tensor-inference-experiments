@@ -15,6 +15,7 @@ from learned_gemm_causal_scales import (
 )
 from ltx_resident_context_replay import GEMM, parent
 from paired_prefix_bound import add, controls, pair_energy, prefix_encloses, scaled, subtract
+from paired_prefix_service import study as study_service
 from parametric_receiver_admission import budget_coefficients, covered
 
 
@@ -151,7 +152,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    report = dict(controls=checks, gemm=experiment())
+    learned = experiment()
+    report = dict(controls=checks, gemm=learned, service=study_service(learned["cases"]))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
