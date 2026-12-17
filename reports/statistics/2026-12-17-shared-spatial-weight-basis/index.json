@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50000954538,
+  "job": 154126864895,
+  "source_tag": "snapshot/shared-spatial-weight-basis-v3-20261217",
+  "source_commit": "37a79e27bb0b5952f225e5c5e2d73da04c5b34b1",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/shared-spatial-weight-basis.yml",
+      "bytes": 6380,
+      "sha256": "92621ab5afed25154e4872a85f2c9ebe4b6dc26792e048bbf281fefecbaae3d1"
+    },
+    {
+      "path": "data/learned-wan-receiver-admission-20261217/protocol.json",
+      "bytes": 3789,
+      "sha256": "b96aa842ed58d2882fa790339047251fd9797fb6cacd947812ecd218988ba5eb"
+    },
+    {
+      "path": "data/sana-preparation-cut-20261216/protocol.json",
+      "bytes": 6897,
+      "sha256": "bd9d6fed1e6e3bc140c6eb7a525f136cb5eb3e26c4825042ce496783a4888405"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz",
+      "bytes": 9069949,
+      "sha256": "0b1fa13afebeb93c6a5a66609bf458bc5f14ec00fd0635f154c8d8f1bf35088c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator012.npz",
+      "bytes": 2637878,
+      "sha256": "92aa73e313e6a9fc6a9018e4dd3683132ee5c971efc7b2dac9c5fd24b7e42f64"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz",
+      "bytes": 1323349,
+      "sha256": "6b6fc297b8d979eecaf2d66397a2b20e84ebf192874def5a705d9a699470bf88"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/report.json.gz",
+      "bytes": 633494,
+      "sha256": "ef8bd03058b53afcde091591f46b8594f8fd7aa9af4229db0bc6cf5036eeb416"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz",
+      "bytes": 1369195,
+      "sha256": "9eb2fdf16e53fc3ce834f21c9f9bafb58061585ce2ff1ebee2520e08ccd4969f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz",
+      "bytes": 1350448,
+      "sha256": "43894b6cc3be744ba8bafaac418da47e554833428a78dd9936ad389ce5e8e5c1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz",
+      "bytes": 1371636,
+      "sha256": "9493a06b0fcefd5eac0100a639e781690203589cd69bd0877dcb9551fc3b8fb1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz",
+      "bytes": 11842,
+      "sha256": "0d77ef18d8b0ba668c311086ca1183894de58e1016f42d1d4a70089b80eec5a5"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator000.npz",
+      "bytes": 143470,
+      "sha256": "e2895e0c263ea648a958334c64fc3d15c1458a2d16d811f582f6f9d500f43075"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator004.npz",
+      "bytes": 164725,
+      "sha256": "ab9d9d2f4ca40c7e65c705e8fb5460afeeede4d83a5392df79f5014d0be17eb7"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator008.npz",
+      "bytes": 162518,
+      "sha256": "d51a4227d8a53be5564cda2c373fe9b5d8004b89f9f38ff4b8ec0ecf8c3f3403"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator012.npz",
+      "bytes": 126277,
+      "sha256": "71fc13df368606618b3c7e9cfd7439e1f9bf3dee537005a773988f7c0db69c14"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator016.npz",
+      "bytes": 123533,
+      "sha256": "4243ea94d8485faaa7c63d31b1fa97dae9a4d0992aa185486c6270446f4896af"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz",
+      "bytes": 104574,
+      "sha256": "94487ad7b5c4866eb52c792f5ce2731d9990ef0a65ac2161f47bc18c3658e51d"
+    },
+    {
+      "path": "reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz",
+      "bytes": 139333,
+      "sha256": "5a1ccca19c72be608ad8fe01ee04903ef411cd4c733d87bf7e34cca26be047d2"
+    },
+    {
+      "path": "scripts/audit_shared_spatial_weight_basis.py",
+      "bytes": 5118,
+      "sha256": "c2ad3f567deef71a3dde1bc1117471d6f2ce122eda84d3b95dbb2719a6a7d6b7"
+    },
+    {
+      "path": "scripts/banked_compact_observer.py",
+      "bytes": 21919,
+      "sha256": "e7d370b7791d40eefae0266d12c1fe3e93068ff5783a1af4dc9546669d7c4e7e"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/compact_observer_feeder.py",
+      "bytes": 19711,
+      "sha256": "36dfe9c33a871fc78dd5db952c3ade43b23a27cf6e6da54a3f3d5c7108f6471c"
+    },
+    {
+      "path": "scripts/compact_variance_observer.py",
+      "bytes": 14968,
+      "sha256": "ad904e8d20d99889aa4ab99cd307841b1e18beb44ed6e3ed13e587c1041c33d1"
+    },
+    {
+      "path": "scripts/contrast_operand_lowering.py",
+      "bytes": 6221,
+      "sha256": "b10d91f227b46ea26493298e977e93a3919ced4f8d06267f6f82bb9c378c864d"
+    },
+    {
+      "path": "scripts/contrast_operand_error_bound.py",
+      "bytes": 3507,
+      "sha256": "559bd9e45d12609c65a72ca988f0cca56e5ce49d55c49eef169bf657bfe68aae"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "scripts/conv_finite_format.py",
+      "bytes": 19071,
+      "sha256": "312055893f38cd14376e2567dc38f8da3c1d774efedd9fcce9ccb2d77e2df8bf"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_energy.py",
+      "bytes": 9898,
+      "sha256": "eadea7375ea7d773a427cc7725223de5354fada3c222765cb5152da3613694a5"
+    },
+    {
+      "path": "scripts/conv_register_read_tradeoff.py",
+      "bytes": 7825,
+      "sha256": "ef0995d04ba6ba2de244e0211790ede29fa3b4787497f54d3e85724dce9688d4"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/learned_spatial_contrast_lowering.py",
+      "bytes": 6399,
+      "sha256": "92297b3fc362cd2c27c8c83c230acbd5035ae4d649017394331488e123c98e8b"
+    },
+    {
+      "path": "scripts/learned_wan_receiver_admission.py",
+      "bytes": 23845,
+      "sha256": "ad34c72c68e30c053b6bae93f2fbc0c33ee4301f3af56aff4892b9da4b40a4ac"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ordered_buffer_flow.py",
+      "bytes": 23046,
+      "sha256": "343d13b40af09772c4d5c159aeb51e1f830239febbad0e5b8925f16eb4ecbda7"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/receiver_certificate_frontier.py",
+      "bytes": 24452,
+      "sha256": "0904594fa12c4236fb875a3c26227bb25fce10ce55d743b8001d72295759d5a0"
+    },
+    {
+      "path": "scripts/shared_spatial_weight_basis.py",
+      "bytes": 2488,
+      "sha256": "a47af53a7e7dbe8c0d6ce2ee0be49e31a7a4302b3babbc737acbf651c4e3d0fb"
+    },
+    {
+      "path": "scripts/shared_spatial_weight_bank.py",
+      "bytes": 10729,
+      "sha256": "8ca048402cb0ba52a31d389c279d6bb59baaab1d2d30dd0dbd586883feaa5169"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/retention_read_lower_bound.py",
+      "bytes": 1550,
+      "sha256": "6d6d921b24782ce37e57e0082c2241d02ad4ba2ee4fc8541ca45b7cc8f455175"
+    },
+    {
+      "path": "scripts/sana_preparation_cut.py",
+      "bytes": 13490,
+      "sha256": "ab34b6e3dcf6a51dcd6aa553527fd45164170552d617f2fadad98685a277dfe4"
+    },
+    {
+      "path": "scripts/service_duration_frontier.py",
+      "bytes": 19249,
+      "sha256": "d1f39eebe10a695f277d047f6b0cc978a37afe17ec9563b90923155496b4ecd1"
+    },
+    {
+      "path": "scripts/shift_radius_receivers.py",
+      "bytes": 12806,
+      "sha256": "b166523334e631879fc0c3ac510f3dbf9fe8248af33a392e4e8cbd0c512d0d02"
+    },
+    {
+      "path": "scripts/spatial_readout_frontier.py",
+      "bytes": 11665,
+      "sha256": "ab58698685914cc8530718e8afc6e6c75fec1cd50b6f53c9413c301fd6308d79"
+    },
+    {
+      "path": "scripts/spatial_receiver_issue_floor.py",
+      "bytes": 1643,
+      "sha256": "b33573f809991ac592f042a4e62f486908d2cd00cd40cfccd2af315e05c41b5b"
+    },
+    {
+      "path": "scripts/stable_cut_state.py",
+      "bytes": 5971,
+      "sha256": "5ee44ff2a31115b91d83f61cf99fad0e831dffd4b174f280240926b55ecbcb79"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/window_read_retention.py",
+      "bytes": 5742,
+      "sha256": "fab8428a81fc356ffeb860419bf51d4c482079656da1b98a5039ca40b0da9de4"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 18436,
+      "sha256": "cf949dbce0aba96d099935fac40f891341d9dc2027dbd9a8deffc32b7cce9dad"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 23025,
+      "sha256": "899e1a37afc2bb472de294dabfd5092ed0a506454e60cad96e20e7458788d572",
+      "payload_bytes": 70829,
+      "payload_sha256": "51fb44f7d0e617e61472973245278f0015d551c7101a78dba09995dacab6844a"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 25389,
+      "sha256": "34b8b9b03a6a85e1403bcf74a8dcf6390faedd871526e07148d3e82ab4cb6e04",
+      "payload_bytes": 73870,
+      "payload_sha256": "cc0436e2ea1838d2b03cd4fbfd6c3731e5494baeeaab62217b16942bd62cbbe3"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 25528,
+      "sha256": "3087aecd995c41c3e85f2dc70a70dd4393b8e905c48a8315258312d62ef1f66d",
+      "payload_bytes": 74289,
+      "payload_sha256": "788be6afffe3864d6a71effa3e5cb3896f27ad161a75e801ac47523f96bede2c"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50000679073,
+      "job": 154125935456,
+      "source_tag": "snapshot/shared-spatial-weight-basis-v1-20261217",
+      "source_commit": "febb5b019b9891f0050f39efddf628ba620034a6",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50000811497,
+      "job": 154126384461,
+      "source_tag": "snapshot/shared-spatial-weight-basis-v2-20261217",
+      "source_commit": "80f7ace4ff1af281e42dc4a2d953ad3053de7b58",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
