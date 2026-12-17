@@ -76,6 +76,7 @@ def solve(lower, weight_shifts, weights_bound, bits, upper=MAX_SHIFT):
     """Least activation exponents with one shared physical floor per output lane."""
     capacity = (1 << (bits - 1)) - 1
     current = list(lower)
+    support = tuple(range(len(lower)))
     if max(current) > upper:
         return None, 0
     rounds = 0
@@ -83,7 +84,7 @@ def solve(lower, weight_shifts, weights_bound, bits, upper=MAX_SHIFT):
         previous = current.copy()
         for shifts, bound in zip(weight_shifts, weights_bound, strict=True):
             physical = [a + w for a, w in zip(current, shifts, strict=True)]
-            floor = minimal_fan_floor(physical, FAN, (bound,), capacity)
+            floor = minimal_fan_floor(physical, support, (bound,), capacity)
             if floor is None:
                 return None, rounds
             current = [max(a, floor - w) for a, w in zip(current, shifts, strict=True)]
@@ -502,6 +503,82 @@ def summarize_quality(rows):
     return result
 
 
+def tail_kernel(kernel, prefix):
+    return Kernel(tuple(row[prefix:] for row in kernel.codes), tuple(row[prefix:] for row in kernel.shifts),
+                  tuple(row[prefix:] for row in kernel.bounds), [row[prefix*K:] for row in kernel.matrix])
+
+
+def prefix_reference_floor(anchor, suffix, weights, epsilon, width):
+    sums = [(sum(max(0, v) for v in group), sum(max(0, -v) for v in group)) for group in chunks(suffix, width)]
+    result = epsilon
+    for bias, ranges in zip(anchor, weights, strict=True):
+        lo = hi = bias
+        for (minimum, maximum), (pos, neg) in zip(ranges, sums, strict=True):
+            lo += minimum * pos - maximum * neg
+            hi += maximum * pos - minimum * neg
+        result += max(lo, -hi, 0)**2
+    return result
+
+
+def prefix_timing(ready, prefix, check):
+    prior = -1
+    all_wide = []
+    for word in ready:
+        prior = max(prior + 1, word) + 1
+        all_wide.append(prior)
+    packed = calendar(ready[prefix:], [max(ready) + 3] * (BLOCKS - prefix))["packed_ready"]
+    gate = max(max(packed), all_wide[prefix - 1] + 1) + check
+    finish = max(gate, max(packed)) + len(packed) - 1
+    return finish, all_wide[-1]
+
+
+def prefix_reuse_study(weights, rows, bias, epsilon):
+    """Use useful wide-block dots as a lower anchor, without duplicate probes."""
+    full = compile_kernel(weights, "lane")
+    width = 22
+    _, reads = bank_reads(True)
+    data_ready = [max(p) for p in chunks(reads, K // WORD)]
+    cases = {}
+    for prefix in (1, 2):
+        tail_kernel_ = tail_kernel(full, prefix)
+        gramian = gram(list(zip(*tail_kernel_.matrix, strict=True)))
+        bound = spectral_cap(gramian)
+        ranges = {size: [[(min(group), max(group)) for group in chunks(row, size)] for row in tail_kernel_.matrix]
+                  for size in (32, K)}
+        records = []
+        for ordinal, source in enumerate(rows):
+            prefix_raw, suffix = source[:prefix*K], source[prefix*K:]
+            anchor = [dot(row[:prefix*K], prefix_raw) + b for row, b in zip(full.matrix, bias, strict=True)]
+            reference = [p + dot(x, suffix) for p, x in zip(anchor, tail_kernel_.matrix, strict=True)]
+            lower = tuple(header(max(map(abs, block))) for block in chunks(suffix, K))
+            exponents, _ = solve(lower, tail_kernel_.shifts, tail_kernel_.bounds, width)
+            if exponents is None:
+                records.append(dict(row=ordinal, solved=False))
+                continue
+            actual = output(tail_kernel_, suffix, exponents, anchor, (127,) * len(exponents))
+            residual = [(q << e) - x for block, e in zip(chunks(suffix, K), exponents, strict=True)
+                        for x, q in zip(block, encode(block, e), strict=True)]
+            energy_bound = bound * dot(residual, residual)
+            actual_error = sum((x - y)**2 for x, y in zip(actual, reference, strict=True))
+            remainder = bound * dot(suffix, suffix)
+            root = isqrt(remainder)
+            triangle = max(0, isqrt(dot(anchor, anchor)) - root - (root * root < remainder))**2 + epsilon
+            anchors = {"triangle": triangle, **{
+                f"box_{size}": prefix_reference_floor(anchor, suffix, terms, epsilon, size)
+                for size, terms in ranges.items()
+            }}
+            assert actual_error <= energy_bound and all(a <= dot(reference, reference) + epsilon for a in anchors.values())
+            verdict = {name: [certified(energy_bound, a, d) for d in DIVISORS] for name, a in anchors.items()}
+            truth = [exact_norm_accept(reference, actual, epsilon, d) for d in DIVISORS]
+            assert all(not yes or passed for decisions in verdict.values() for yes, passed in zip(decisions, truth, strict=True))
+            records.append(dict(row=ordinal, solved=True, passes=truth, certified=verdict,
+                                anchors=anchors, bounds=energy_bound,
+                                ideal=[certified(energy_bound, dot(reference, reference) + epsilon, d) for d in DIVISORS],
+                                timing={str(t): prefix_timing(data_ready, prefix, t) for t in (0, 1, 3)}))
+        cases[str(prefix)] = records
+    return cases
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -512,7 +589,8 @@ def main():
     result = run(weights, rows, bias, epsilon)
     report = dict(sha=sha256(specification).hexdigest(), control_checks=checks, source=keys,
                   rows=result, summary=summarize(result), quality=summarize_quality(result),
-                  capped=capped_activation_study(weights, rows, bias, epsilon))
+                  capped=capped_activation_study(weights, rows, bias, epsilon),
+                  prefix_reuse=prefix_reuse_study(weights, rows, bias, epsilon))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "learned-gemm-causal-scales.json.gz").write_bytes(
         gzip.compress(json.dumps(report, separators=(",", ":")).encode(), mtime=0))
