@@ -14,11 +14,12 @@ from zipfile import ZipFile
 from inverse_state_schedule import RASTER, expression, identity, ready_program
 from ltx_banked_lowering_schedule import LHS_BYTES, MODES, OPERAND_BYTES, RHS_BYTES, load
 from ltx_inverse_capacity_replay import anchors, feeder
-from partial_context_schedule import study as small_frontiers
+from partial_context_schedule import fixed_batch, optimum, study as small_frontiers
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "reports/statistics/2026-12-17-ltx-inverse-state-schedule"
+GEMM = ROOT / "reports/statistics/2026-12-17-learned-gemm-causal-scales"
 VEC = 512
 DEFAULT_CAPS = (16384, 16896, 24576, 32768, 65536, 2097152)
 
@@ -71,15 +72,38 @@ def result_cut(group, scratch, stages, private=False):
                 total_bytes=peak_total * VEC)
 
 
-def parent():
-    manifest = json.loads((PARENT / "index.json").read_bytes())
-    payload = (PARENT / "evidence.zip").read_bytes()
+def parent(directory, member):
+    manifest = json.loads((directory / "index.json").read_bytes())
+    payload = (directory / "evidence.zip").read_bytes()
     digest = sha256(payload).hexdigest()
     assert any(item["archive"] == "evidence.zip" and item["sha256"] == digest
                for item in manifest["files"])
-    with ZipFile(PARENT / "evidence.zip") as archive:
-        data = json.loads(gzip.decompress(archive.read("schedule.json.gz")))
-    return data["capacity"], digest
+    with ZipFile(directory / "evidence.zip") as archive:
+        data = json.loads(gzip.decompress(archive.read(member)))
+    return data, digest
+
+
+def plain_gemm():
+    data, digest = parent(GEMM, "learned-gemm-causal-scales.json.gz")
+    assert data["source"]["layer"] == "stages.1.blocks.0.mlp.fc2"
+    rows = len(data["source"]["selected"])
+    measured = [row for row in data["rows"] if row["mode"] == "lane" and row["width"] == 23]
+    assert len(measured) == rows == 48 and all(len(row["solution"]) == 3 for row in measured)
+    assert data["summary"]["lane/23"]["original_pass"] == [48, 48, 48]
+    fragments = 3
+    models = []
+    for resident, partial in product((1, 2, 3), (1, 2, 4, 8, 16, 48)):
+        exact = optimum(rows, fragments, resident, partial)["loads"]
+        batches = fixed_batch(rows, fragments, resident, partial)
+        if resident == 1:
+            assert exact == fragments * ceil(rows / partial)
+        elif resident >= fragments or partial >= rows:
+            assert exact == fragments
+        models.append(dict(rhs_slots=resident, partial_slots=partial, loads=exact,
+                           batches=batches, matrix_issues=rows * fragments,
+                           resident_rhs_bytes=resident * RHS_BYTES, partial_bytes=partial * VEC))
+    return dict(shape=[rows, fragments * 256, 128], source=digest,
+                original_accuracy_pass=data["summary"]["lane/23"]["original_pass"], models=models)
 
 
 @lru_cache(maxsize=256)
@@ -226,7 +250,9 @@ def timed_varying(trace, capacity, vector_rate, stages):
 
 
 def profiles(ledger):
-    data, digest = parent()
+    parent_data, digest = parent(PARENT, "schedule.json.gz")
+    data = parent_data["capacity"]
+    precision = {(row["operator"], row["region"]): row for row in parent_data["precision"]["records"]}
     reference_cases = {(row["operator"], row["region"], row["shared_ports"], row["matrix_ticks"], row["vector_ops"]): row
                        for row in data["profiles"]}
     stages = spatial_steps()
@@ -254,6 +280,8 @@ def profiles(ledger):
                                          **result_cut(group, scratch, stages), **timed(trace, vector_ops, False)))
             frontier = {}
             varying = {}
+            decisions = {}
+            quality = precision[operator, region]
             traces = [(group, varying_options(channels, panels, mask, shared, group, matrix_ticks))
                       for group in range(1, 9)]
             for capacity in DEFAULT_CAPS:
@@ -281,9 +309,19 @@ def profiles(ledger):
                 if fastest is not None and frontier[str(capacity)]["resident"] is not None:
                     assert fastest["time"] <= frontier[str(capacity)]["resident"]
                 varying[str(capacity)] = fastest
+                best = frontier[str(capacity)]
+                variants = dict(direct=(best["direct"], "direct"), mixed=(best["mixed"], "spatial_mixed_state"),
+                                private=(best["private"], "spatial32"),
+                                resident=(best["resident"], "spatial32"),
+                                varying=(fastest["time"] if fastest else None, "spatial32"))
+                for cut, limit in product(quality["reference"], (64, 128, 256)):
+                    allowed = [name for name, (time, numerics) in variants.items() if time is not None
+                               and quality["errors"][numerics][cut] * limit**2 <= quality["reference"][cut]]
+                    timing = sorted((variants[name][0], name) for name in allowed)
+                    decisions[f"{capacity}/{cut}/{limit}"] = timing
             all_profiles.append(dict(operator=operator, region=region, channels=channels, panels=panels,
                                      shared=shared, matrix_ticks=matrix_ticks, vector_ops=vector_ops,
-                                     rows=rows, frontier=frontier, varying=varying))
+                                     rows=rows, frontier=frontier, varying=varying, quality=decisions))
     return dict(parent=digest, stages=stages, profiles=all_profiles)
 
 
@@ -295,7 +333,7 @@ def main():
     ledger, _, _ = load()
     hardware = profiles(ledger)
     assert len(hardware["profiles"]) == 120
-    result = dict(**small, hardware=hardware)
+    result = dict(**small, hardware=hardware, gemm=plain_gemm())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))
