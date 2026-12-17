@@ -11,6 +11,7 @@ from gemm_receiver_route_selection import graph as gemm_graph
 from learned_receiver_route_selection import regions
 from learned_route_coupling import dataset as gemm_dataset
 from receiver_route_objective import check_materialized, compile_receiver, enumerate_scores
+from route_partition_budget import compare_partitions
 from route_partition_feedback import controls as feedback_controls, menu as feedback_menu
 from route_partition_service import controls as service_controls, schedule_menu
 from route_partition_topology import adjacency, assignment_menu, controls, labels_agree, minimum_capacity
@@ -96,7 +97,8 @@ def compare(work, tiles, graph, values, activation):
                 schedules.append(record)
             else:
                 expanded.append(dict(cap=profile["cap"], **record))
-    return dict(activation=activation, budgets=budgets, schedules=schedules, expanded=expanded, cut_tradeoff=cut_tradeoff)
+    return dict(activation=activation, budgets=budgets, schedules=schedules, expanded=expanded,
+                cut_tradeoff=cut_tradeoff, exact_budgets=compare_partitions(unary, pairs, work, switch, options))
 
 
 def convolution():
