@@ -12,6 +12,7 @@ import numpy as np
 from audit_paired_activation_rounding import FORMATS, encode, packets
 from learned_rank_geometry_inputs import wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
+from measured_residual_ambiguity import compatible_alternatives, unresolved_direction
 from measured_residual_correction import RANKS, controls, nullspace_witness, prepare, sign_basis, singular_basis
 from protected_normalization_radius import point_limit
 
@@ -87,6 +88,7 @@ def evaluate(raw, residual, wide, weights, target, floor_square, programs, head)
                 np.testing.assert_allclose(raw_correction, correction, rtol=3e-10, atol=1e-11)
             costs = observation_costs(width, program.directions, method)
             modes[count] = dict(remaining=remaining, upper=upper, observe_only_upper=only,
+                                guaranteed_nonworsening_fraction=program.safe_fraction(residual),
                                 corrected_rms=float(actual**.5), observed_unchanged_rms=float(native**.5),
                                 costs=costs,
                                 decisions={str(d): dict(actual_corrected=bool(actual <= 1/d**2),
@@ -126,6 +128,7 @@ def rounding(case, weights):
 def study():
     records = []
     structural = []
+    alternatives = []
     for case in wan(outputs=2*N):
         exponent = frexp(float(np.max(np.abs(case.weights))))[1]
         weights = np.ldexp(case.weights,-exponent)
@@ -139,6 +142,17 @@ def study():
                 programs, opposites = prepare_programs(prepared)
                 structural.append(dict(identity=case.identity, route=case.route, head=head_number,
                                        continuation=transform, structural=opposites))
+                if transform == "rms":
+                    right_head = singular_basis(weights[head])
+                    for rank in ("16","96"):
+                        program = programs["singular"][rank]
+                        restrictions, direction = unresolved_direction(weights[~head], right_head, program.basis)
+                        for row, source, wide, variants in captured:
+                            for fmt in ("int8","e4m3"):
+                                witnesses = compatible_alternatives(source, variants[fmt], wide, weights,
+                                                                    head, restrictions, direction, program)
+                                alternatives.append(dict(identity=case.identity, route=case.route, head=head_number,
+                                                         format=fmt, row=row, rank=rank, witnesses=witnesses))
                 for row, source, wide, variants in captured:
                     target, _, floor_square = domain(wide, errors, head, transform)
                     for name, delta in variants.items():
@@ -146,7 +160,7 @@ def study():
                         records.append(dict(identity=case.identity, row=row, route=case.route, format=name,
                                             head=head_number, continuation=transform, **scores))
     assert len(records) == 192
-    return records, structural
+    return records, structural, alternatives
 
 
 def summary(records):
@@ -168,8 +182,10 @@ def main():
     args = parser.parse_args()
     args.output.resolve().relative_to(Path.cwd()/"results")
     checks = controls()
-    rows, structural = study()
-    result = dict(controls=checks, records=rows, counts=summary(rows), structural=structural)
+    rows, structural, alternatives = study()
+    assert len(alternatives) == 96
+    result = dict(controls=checks, records=rows, counts=summary(rows), structural=structural,
+                  alternative_completions=alternatives)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output/"report.json.gz").write_bytes(
         gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))

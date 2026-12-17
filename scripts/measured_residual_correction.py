@@ -18,6 +18,7 @@ class PreparedCorrection:
     unresolved_cap: float
     factors: np.ndarray
     table: np.ndarray
+    cross_squared: np.ndarray
 
     @property
     def directions(self):
@@ -35,6 +36,18 @@ class PreparedCorrection:
             self.factors * remaining + np.einsum("i,kij,j->k", measured, self.table, measured)))
         return image, upper, uncorrected
 
+
+
+    def safe_fraction(self, residual):
+        """Largest fraction up to one guaranteed not to worsen the error."""
+        measured = self.basis.T @ residual
+        remaining = max(0., float(residual@residual) - float(measured@measured))
+        known = self.response @ measured
+        observed_energy = float(known@known)
+        cross = max(0., float(measured @ self.cross_squared @ measured))
+        if observed_energy == 0:
+            return 0.
+        return float(np.clip(2 - 2*np.sqrt(remaining*cross)/observed_energy, 0., 1.))
 
 def spectrum(matrix):
     left, values = np.linalg.eigh(matrix @ matrix.T)
@@ -75,7 +88,8 @@ def prepare(matrix, basis):
     assert np.all(multipliers > cap)
     weights = multipliers[:,None] / (multipliers[:,None] - values)
     matrices = np.einsum("ij,ki,im->kjm", modes, weights, modes)
-    return PreparedCorrection(basis, response, cap, multipliers, matrices)
+    cross = response.T @ (covariance-response@response.T) @ response
+    return PreparedCorrection(basis, response, cap, multipliers, matrices, cross)
 
 
 
@@ -119,6 +133,10 @@ def controls():
                         remaining = exact - known
                         assert float(remaining @ remaining) <= corrected + 1e-9
                         assert exact_energy <= observe_only + 1e-9
+                        step = program.safe_fraction(residual)
+                        assert 0. <= step <= 1.
+                        updated = exact - step*known
+                        assert float(updated@updated) <= exact_energy + 1e-9
                         checked += 1
                     optimal = prepare(matrix, basis[:, :rank]).unresolved_cap
                     necessary = energy_values[rank] if rank < len(energy_values) else 0.
