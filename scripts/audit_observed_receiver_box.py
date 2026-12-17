@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import gzip
+from functools import partial
 from itertools import groupby, product
 import json
 from pathlib import Path
@@ -60,12 +61,12 @@ def model(rows):
 def run():
     controls_checked = controls()
     cases = []
-    for generator in (sana, wan, gemm):
+    for generator in (sana, wan, gemm, partial(gemm, fixed=True)):
         data = [(row, assess(row)) for row in generator()]
         cases.extend(data)
         print(f'{data[0][0]["domain"]}: {len(data)} learned operand cases', flush=True)
     observed = [count for domain, count in sorted(Counter(case["domain"] for case, _ in cases).items())]
-    assert observed == [24, 48, 6]
+    assert observed == [24, 24, 48, 6]
     counters, records = quality(cases)
     return dict(control_checks=controls_checked, counters=counters, records=records, checkpoints=model(cases))
 
