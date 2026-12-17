@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50187181978,
+  "job": 154774858967,
+  "source_tag": "snapshot/paid-residual-route-v3-20261218",
+  "source_commit": "0a920840e072bdf6d18bbc7815f2ad94effd276a",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/paid-residual-route.yml",
+      "bytes": 2183,
+      "sha256": "0152b61f36a8de0c6456ba910248e6ca4838defc671267772446e4e9648cee76"
+    },
+    {
+      "path": "scripts/audit_paid_residual_route.py",
+      "bytes": 12711,
+      "sha256": "4d0e346a5ce63dc6950708f8b117171b05ee81c268c1aed18543f3f7da33e629"
+    },
+    {
+      "path": "scripts/audit_causal_affine_exclusion.py",
+      "bytes": 14010,
+      "sha256": "8090a1bad58fc4b9d3f0ad3d8a1f93fc43e7fc21eb2705dacd3dd6c62a7e1940"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/whole_receiver_proposals.py",
+      "bytes": 2399,
+      "sha256": "1dcb7348dcfaba53ba51c88efe7a3e1ff4b9215a6cfd0479614f275a68cc9eba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 4600,
+      "sha256": "474733f0e0b86d8e2de027af954d0477db194bb41a298295301a11f45f621384"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 7602,
+      "sha256": "db0a80b8eff9cb0b979ecc99e65c5da8e8b4f183a7996715ec5374fddf6ce5c9",
+      "payload_bytes": 43580,
+      "payload_sha256": "974f5ce1e4719a522ef3deb46cd054994b1b0d49b42f6ffb17801b711f2ab1fb"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 7794,
+      "sha256": "cd8c30800eb38edddbed8a2b30fa0696dd83c1bd62352f613612a53ff4e5b95e",
+      "payload_bytes": 42471,
+      "payload_sha256": "3eb5ed332febb0d25c427920d9a027f79e8103aa84c7f93e2b7a48838868764a"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 10183,
+      "sha256": "3efd4737bb531b1e494e75806c92575141dfcecce1c7876b98106346d1b74162",
+      "payload_bytes": 45441,
+      "payload_sha256": "88f983ae7b8f008045bbab326772aec137789156f6417c3ecffede03cf88eca1"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50186577542,
+      "job": 154772767762,
+      "source_tag": "snapshot/paid-residual-route-20261218",
+      "source_commit": "6ac0aeb455ca5b5d3ee9d07272dcd5108e348935",
+      "status": "completed/success"
+    },
+    {
+      "run": 50186921375,
+      "job": 154773956346,
+      "source_tag": "snapshot/paid-residual-route-v2-20261218",
+      "source_commit": "0fe34ca281a1d64342c55521da13d2f530a5d0ac",
+      "status": "completed/success"
+    }
+  ]
+}
