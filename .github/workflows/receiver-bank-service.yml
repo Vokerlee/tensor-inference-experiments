@@ -32,6 +32,7 @@ jobs:
                       /scripts/parametric_receiver_admission.py
                       /scripts/receiver_bank_precision.py
                       /scripts/receiver_bank_service.py
+                      /scripts/receiver_winograd_pipeline.py
                       /scripts/research_log_capsule.py
                       /scripts/spatial_receiver_issue_floor.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
