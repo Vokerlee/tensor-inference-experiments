@@ -13,6 +13,7 @@ from dyadic_phase_demand import DemandBudget, demand_return, dependencies
 from dyadic_phase_service import useful_phase_requests
 from dyadic_reduction_partition import build_groups
 from dyadic_timed_return import timed_return
+from ltx_archived_demand_panels import panels
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +65,7 @@ def controls():
     return checked
 
 
-def compare(captured, reference):
+def compare(captured, reference=None):
     atoms, ordinary, phases, _, bounds, widths = captured
     supports = dependencies(bounds, phases)
     empty_times = tuple(tuple(None for _ in row) for row in ordinary)
@@ -80,9 +81,10 @@ def compare(captured, reference):
         for hold in (0, 1):
             base = timed_return(groups, release, expiry, len(atoms[0]), outer_bits, link,
                                 hold, deadline, ordinary, ordinary, empty_times, (), None)
-            old, returned, rejects = reference["profiles"][timing]["guarded"][str(hold)]
-            observed = [base.state.returned, list(base.state.stops)] if base.complete else None
-            assert (observed, len(base.state.stops), base.rejected) == (old, returned, rejects)
+            if reference is not None:
+                old, returned, rejects = reference["profiles"][timing]["guarded"][str(hold)]
+                observed = [base.state.returned, list(base.state.stops)] if base.complete else None
+                assert (observed, len(base.state.stops), base.rejected) == (old, returned, rejects)
             traces[str(hold)] = {
                 "baseline": dict(complete=base.complete, returns=len(base.state.stops), returned=base.state.returned)
             }
@@ -105,6 +107,22 @@ def assess(case, reference, counts):
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, records=rows)
 
 
+def full_ltx(counts):
+    cases = {}
+    for index, key, row, panel, captured in panels():
+        identity = (index, key)
+        if identity not in cases:
+            cases[identity] = dict(domain="ltx-native-panel", identity=identity, route="direct",
+                                   receiver="before-bias", records=[])
+        outcomes = compare(captured)
+        counts["record rows"] += 1
+        counts["service profiles"] += sum(len(records) for profile in outcomes.values() for records in profile.values())
+        cases[identity]["records"].append(dict(format="int8-rne", row=row, panel=panel,
+                                               lanes=tuple(range(128)), timings=outcomes))
+    assert len(cases) == 2 and sum(len(c["records"]) for c in cases.values()) == 24
+    return tuple(cases.values())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -120,6 +138,7 @@ def main():
         if case.domain == "wan" or len(cases) % 25 == 0:
             print(f"{len(cases)} geometries checked", flush=True)
     assert len(cases) == 199
+    cases.extend(full_ltx(counts))
     report = dict(controls=checked, counts=counts, cases=cases)
     serialized = json.dumps(report, allow_nan=False, sort_keys=True, separators=(",", ":"))
     args.output.mkdir(parents=True, exist_ok=False)
