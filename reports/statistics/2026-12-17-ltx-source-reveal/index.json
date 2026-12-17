@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50141009230,
+  "job": 154613130864,
+  "jobs": {
+    "256-2": 154613130187,
+    "1024-8--direct-im2col-panel-major": 154613130719,
+    "baseline": 154613130864,
+    "128-1": 154613130952,
+    "1024-8--direct-im2col-tile-major": 154613130976,
+    "1024-8--spatial-f2-panel-major": 154613131014,
+    "512-4": 154613131098,
+    "1024-8--spatial-f2-tile-major": 154613131286
+  },
+  "source_tag": "snapshot/ltx-source-reveal-v4-20261217",
+  "source_commit": "a24201a8afc8130f1cfdcf080fad7eb5d322bcf3",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-source-state.yml",
+      "bytes": 3684,
+      "sha256": "a5baec135d9cc05326293d17c01771ba852b7873d5f83e33483ecec12b0426e1"
+    },
+    {
+      "path": "scripts/audit_ltx_source_state.py",
+      "bytes": 11791,
+      "sha256": "f170c360ad8889d7601ebf81000fe82649921d367aed955f88159b5f99b81d1b"
+    },
+    {
+      "path": "scripts/audit_ltx_source_reveal.py",
+      "bytes": 13295,
+      "sha256": "bf544b33f2f5bb97112174ba13aeb08cfb19571a5dcf2a68ccfeb0a66c89e992"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 27301,
+      "sha256": "baef1a2407eb58452409df8dce1a4fb750165972d0db66a75dd98a68d511a3e3"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-source-state/index.json",
+      "bytes": 4316,
+      "sha256": "5cc585468d045d2e717e8f51aa453902029d80732ec2d2c33f08883bd8dadd81"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-source-state/evidence.zip",
+      "bytes": 1282,
+      "sha256": "109013e594d68b19367e6fb76bdb1eb8af6a480faff4501c153853806f121478"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 5569,
+      "sha256": "6e272be9018fc86619e1760c787bd98f30e8b411c9ff203038cf679074c9ba4e"
+    },
+    {
+      "archive": "hosted-1024-8--direct-im2col-panel-major.log.gz",
+      "bytes": 5093,
+      "sha256": "9dbb281b63be15ff4f8f068c90917052e462c30bc6c8c50b375be89559379c9c",
+      "payload_bytes": 21682,
+      "payload_sha256": "331cb229247befa97e0499ed82515c0d762f90eb555cd61dff6ad0cbbd58309b"
+    },
+    {
+      "archive": "hosted-1024-8--direct-im2col-tile-major.log.gz",
+      "bytes": 5061,
+      "sha256": "4c56cd49aac00105a70eb39271af207ad629941756548d7ff786b715649421f7",
+      "payload_bytes": 21669,
+      "payload_sha256": "edde5d311db807714e41a75a519239706d42389a647d8fa410cfa6453ecb8e87"
+    },
+    {
+      "archive": "hosted-1024-8--spatial-f2-panel-major.log.gz",
+      "bytes": 5036,
+      "sha256": "54bb4f630028dabb05ca5188a9e12a8a9862221697de1cfc57884cbb3a1e9736",
+      "payload_bytes": 21665,
+      "payload_sha256": "83c6944bfcb75b5216d0de208b256921db06eecfc395816ae3510431f758cea3"
+    },
+    {
+      "archive": "hosted-1024-8--spatial-f2-tile-major.log.gz",
+      "bytes": 5095,
+      "sha256": "7752c8dd55f9a2d3cde41ec9bdaab4cdacc4879d79ee680649ac923c9f3efb1a",
+      "payload_bytes": 21678,
+      "payload_sha256": "c75a367a86e63822d1bf60851d298b2b3bf1a69b665679316390f0daeed7225c"
+    },
+    {
+      "archive": "hosted-128-1.log.gz",
+      "bytes": 5283,
+      "sha256": "7bef06b4da025ce16b230ff007c34dce1e681aad71e2beac7e665641961a9717",
+      "payload_bytes": 21803,
+      "payload_sha256": "e7f3439d55983591a7cd947f44c9d0db4728ec42b93fcd7f2bff4b483ef29178"
+    },
+    {
+      "archive": "hosted-256-2.log.gz",
+      "bytes": 5524,
+      "sha256": "ffb0c6886f2b98a87e1190199614bb45cf4e997c9bcb04fe7ebd3d97aa5de9c4",
+      "payload_bytes": 22090,
+      "payload_sha256": "5a0318b1fabab3058f457165a43f2facbb83afc16e692e73bfdb7657586e5034"
+    },
+    {
+      "archive": "hosted-512-4.log.gz",
+      "bytes": 5370,
+      "sha256": "855b1baebc1bb01518aa0a0808abf8c1ac0f47856c18396a05911fb446af55e8",
+      "payload_bytes": 21913,
+      "payload_sha256": "7dabaa16755f9a775d0ca77b0aa805147f4f86b14c7cd533d8c18347d9ef7490"
+    },
+    {
+      "archive": "hosted-baseline.log.gz",
+      "bytes": 5888,
+      "sha256": "853e25c7d03292faf8af40a9ec42f9fe70970072232ea4b9a679d3bd132ff8c9",
+      "payload_bytes": 22325,
+      "payload_sha256": "70cfd62826999283b555e088a091fa43ef0e94f2a21627572655e4fafd8b0baf"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 6392,
+      "sha256": "27d70fc8d72ca67bd46cdf55a35d42aa5e5d151b7face6c75219d18647c37c11",
+      "payload_bytes": 40531,
+      "payload_sha256": "e3c95c970f6c2d723057596145408c4c0f97043380b349d5a5d43e6443332e79"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 6369,
+      "sha256": "c56ed7863f37357e42a709d9f1c900fb88366393fa4f0a93c4a76a5faa1a5ab2",
+      "payload_bytes": 40530,
+      "payload_sha256": "0f85298007dc7e3f34f3b4c982c2451dfaf0d5e55c9c3a15f0fe3ab3b146feb3"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 4347,
+      "sha256": "909423fa1c6bcf0e197dd5a24fecc891eb706d7dbb380c21928345d4d8692867",
+      "payload_bytes": 20557,
+      "payload_sha256": "8c6b2288cad316cbbf5ae4e8bc4d0030a6cea186f71aa297faa52d7101592026"
+    }
+  ],
+  "members": [
+    "1024-8--direct-im2col-panel-major/report.json.gz",
+    "1024-8--direct-im2col-tile-major/report.json.gz",
+    "1024-8--spatial-f2-panel-major/report.json.gz",
+    "1024-8--spatial-f2-tile-major/report.json.gz",
+    "128-1/report.json.gz",
+    "256-2/report.json.gz",
+    "512-4/report.json.gz",
+    "baseline/report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50139311535,
+      "job": 154607217427,
+      "source_tag": "snapshot/ltx-source-reveal-v1-20261217",
+      "source_commit": "71ad0d31bd44e02aeeab0558b40e6e2f2b0eb049",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50139903910,
+      "job": 154609279971,
+      "source_tag": "snapshot/ltx-source-reveal-v2-20261217",
+      "source_commit": "5e979f99940c6c6b519ff2ba7fdfc2fa1eeb0a2f",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50140435303,
+      "job": 154611140071,
+      "source_tag": "snapshot/ltx-source-reveal-v3-20261217",
+      "source_commit": "a6a0b7380bcd1203368a2b9bde74d5621bd11acf",
+      "status": "completed/failure"
+    }
+  ]
+}
