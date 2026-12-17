@@ -17,6 +17,7 @@ class DecisionResult:
     guard_ticks: int
     missed_after_check: int
     late_rejections: int
+    late_ticks: int
     launches: tuple
 
 
@@ -30,7 +31,8 @@ def finish_group(state, group, link, now, reservations):
 
 
 def use_rule(updated, entries, precise, when, tick, outer_bits):
-    checks = missed = 0
+    checks = 0
+    late = None
     feasible = True
     for lane, interval, detailed, ready in zip(updated, entries, precise, when, strict=True):
         low, high, exponent, residue = detailed if ready is not None and ready <= tick else interval
@@ -46,16 +48,15 @@ def use_rule(updated, entries, precise, when, tick, outer_bits):
                 continue
             low, high, exponent, residue = detailed
             if (not low <= 0 <= high or residue) and not has_admissible_total(lane, outer_bits, low, high, exponent, residue):
-                missed = 1
-                break
-    return feasible, checks, missed
+                late = ready-tick if late is None else min(late, ready-tick)
+    return feasible, checks, late
 
 
 def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, deadline,
                  enclosures, phase, ready, reservations, guard_lanes_per_tick):
     state = Schedule(0, 0, ())
     summary = summarize(((0,) * lanes,))
-    start = rejected = checked = ticks = missed = too_late = 0
+    start = rejected = checked = ticks = missed = too_late = late_ticks = 0
     launches = []
     now = 0
     while start < len(groups):
@@ -83,7 +84,9 @@ def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, d
             if not good:
                 rejected += 1
                 continue
-            too_late += unavailable
+            if unavailable is not None:
+                too_late += 1
+                late_ticks += unavailable
             candidate = finish_group(state, group, link, now, reservations)
             if candidate is None or (deadline is not None and candidate.returned > deadline):
                 missed += 1
@@ -93,4 +96,4 @@ def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, d
             break
         else:
             break
-    return DecisionResult(start == len(groups), state, now, rejected, checked, ticks, missed, too_late, tuple(launches))
+    return DecisionResult(start == len(groups), state, now, rejected, checked, ticks, missed, too_late, late_ticks, tuple(launches))
