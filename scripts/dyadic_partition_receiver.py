@@ -40,13 +40,18 @@ class PartitionReceiver:
         responses = np.add.reduceat(matrix[:, order] * signs[order], starts, axis=1).astype(object)
         lift = responses * np.asarray(factors, dtype=object)
         tail = common * gram - lift @ responses.T
+        return cls.from_lift(order, starts, signs[order], common, factors, lift, tail, exponent)
+
+    @classmethod
+    def from_lift(cls, order, starts, signs, common, factors, lift, tail, exponent):
+        """Compile a certificate from an exact orthogonal projection."""
         assert min(tail.diagonal()) >= 0
         upper = max(1, spectral_ceiling(tail))
         combined, denominator = inverse_lift_bound(tail, lift, upper, 15, 16)
         compact, shift = round_majorant(combined, 16)
         diagonal, rotation = np.linalg.eigh(tail.astype(np.float64))
         rotated_lift = rotation.T @ lift.astype(np.float64)
-        return cls(order, starts, signs[order], common, factors, combined, denominator,
+        return cls(order, starts, signs, common, factors, combined, denominator,
                    compact, shift, upper, sum(map(int, tail.diagonal())), rotation[:, -1],
                    np.maximum(0., diagonal), rotation, rotated_lift, exponent)
 
