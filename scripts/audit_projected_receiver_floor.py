@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 
+from convolution_projected_receiver_floor import study as convolution
 from learned_projected_receiver_floor import study as learned
 from projected_receiver_floor import check_controls
 
@@ -13,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    results = {"controls": check_controls(), "learned": learned()}
+    results = {"controls": check_controls(), "learned": learned(), "convolution": convolution()}
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(results, allow_nan=False).encode(), mtime=0))
