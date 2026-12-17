@@ -118,8 +118,10 @@ def study():
     original = next(row for row in manifest["files"]
                     if row["archive"] == f"{CAPTURE}/report.json.gz")
     report_digest = sha256(report_source).hexdigest()
-    assert original["sha256"] == report_digest
-    report = json.loads(gzip.decompress(report_source))
+    assert (original["archive_bytes"], original["archive_sha256"]) == (len(report_source), report_digest)
+    payload = gzip.decompress(report_source)
+    assert (original["payload_bytes"], original["payload_sha256"]) == (len(payload), sha256(payload).hexdigest())
+    report = json.loads(payload)
     identities, provenance = norm_sources(report)
     outcomes = []
     summary = Counter()
