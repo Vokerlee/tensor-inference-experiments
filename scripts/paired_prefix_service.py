@@ -82,11 +82,24 @@ def service(prefix, shared, ticks, rate, slack, pack_ticks=2):
         counts[target] = counts[original]
         ready[target] = ready[original]
     tail_values = K * (BLOCKS - prefix)
-    return dict(shared=shared, issue_ticks=ticks, rate=rate, window_stress=slack, prefix_end=prefix_end,
-                wide_end=wide_end, narrow_end=narrow_end, decision_deadline=first_tail_issue,
-                observer_ready=ready, observer_products=counts,
-                retained_bf16_tail_bytes=2 * tail_values,
-                paired_residual_payload_lanes=tail_values, raw_banks=BANKS)
+    result = dict(shared=shared, issue_ticks=ticks, rate=rate, window_stress=slack, prefix_end=prefix_end,
+                  wide_end=wide_end, narrow_end=narrow_end, decision_deadline=first_tail_issue,
+                  observer_ready=ready, observer_products=counts,
+                  retained_bf16_tail_bytes=2 * tail_values,
+                  paired_residual_payload_lanes=tail_values, raw_banks=BANKS)
+    if prefix == BLOCKS - 1:
+        row_one_deadline = wide_starts[2]
+        jobs = [*raw_products, *prefix_norm, (packed[1], K)]
+        check_ready = observer(jobs, rate) + 1
+        # The optional sign arrives at prefix completion and consumes one
+        # sideband tick. Never defer the first reserved issue of row one.
+        sign_ready = prefix_end + 1
+        narrow_one = max(narrow_reads[1], row_one_deadline) + ticks
+        result["protected_first"] = dict(deadline=row_one_deadline, check_ready=check_ready,
+                                         narrow_end=narrow_one, sign_ready=sign_ready,
+                                         observer_products=sum(work for _, work in jobs))
+    return result
+
 
 
 def apply_policy(timings, accepted):
@@ -95,6 +108,20 @@ def apply_policy(timings, accepted):
                      timings["narrow_end"] < timings["wide_end"] else timings["wide_end"])
             for method in METHODS}
 
+
+
+def protected_choices(timing, pair):
+    record = timing["protected_first"]
+    rows = []
+    for case in pair["protected_first"]["choices"]:
+        sign = (case["low"], case["high"]) != (-1, 1)
+        available = max(record["check_ready"], record["sign_ready"] if sign else 0)
+        switch = (case["prefix"] and available <= record["deadline"] and
+                  record["narrow_end"] < timing["wide_end"])
+        rows.append(dict(left=pair["left"], right=pair["right"], pairing=pair["pairing"],
+                         divisor=case["divisor"], low=case["low"], high=case["high"],
+                         chosen=record["narrow_end"] if switch else timing["wide_end"]))
+    return rows
 
 def study(cases):
     results = []
@@ -113,6 +140,10 @@ def study(cases):
                     assert all(value >= chosen["truth"] for value in chosen.values())
                     rows.append(dict(left=pair["left"], right=pair["right"], pairing=pair["pairing"],
                                      divisor=budget["divisor"], chosen=chosen))
-            results.append(dict(prefix=prefix, timing=timings, rows=rows))
+            record = dict(prefix=prefix, timing=timings, rows=rows)
+            if "protected_first" in timings:
+                record["protected_first"] = [row for pair in case["pairs"]
+                                             for row in protected_choices(timings, pair)]
+            results.append(record)
     assert len(results) == 72
     return results
