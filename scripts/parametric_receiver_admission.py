@@ -114,10 +114,13 @@ def tolerance_resolution(reference, errors, bits=42):
     assert values
     scale = 1 << bits
 
+    def budgets_at(limit):
+        return tuple(tuple(scale * e - limit * r for e, r in zip(error, reference, strict=True))
+                     for error in values)
+
     def bracket(late):
         def admitted(limit):
-            budgets = tuple(tuple(scale * e - limit * r for e, r in zip(error, reference, strict=True))
-                            for error in values)
+            budgets = budgets_at(limit)
             if late:
                 return covered(budgets, -1, 1)
             return any(covered((budget,), -1, 1) for budget in budgets)
@@ -144,7 +147,17 @@ def tolerance_resolution(reference, errors, bits=42):
         assert early == late
     if len(errors) == 1:
         assert dominant
-    return dict(bits=bits, early=early, late=late, pointwise_dominant=dominant)
+    result = dict(bits=bits, early=early, late=late, pointwise_dominant=dominant)
+    if late[1] < early[0]:
+        middle = (late[1] + early[0]) // 2
+        budgets = budgets_at(middle)
+        bins = minimum_bins(budgets, -1, 1)
+        sign_hint = all(any(covered((budget,), low, high) for budget in budgets)
+                        for low, high in ((-1, 0), (0, 1)))
+        assert bins is not None and bins >= 2
+        assert not sign_hint or bins == 2
+        result["band_witness"] = dict(squared_tolerance=middle, minimum_bins=bins, sign_hint=sign_hint)
+    return result
 
 
 def faster_grid_count(menu, deadline, samples=65):
@@ -254,7 +267,8 @@ def controls(extended=False):
                 tested += 1
         reference = (1, 0, 1)
         matched = tolerance_resolution(reference, {"a": (1, 2, 1), "b": (1, -2, 1)}, bits=8)
-        assert matched == dict(bits=8, early=(511, 512), late=(255, 256), pointwise_dominant=[])
+        assert matched == dict(bits=8, early=(511, 512), late=(255, 256), pointwise_dominant=[],
+                               band_witness=dict(squared_tolerance=383, minimum_bins=2, sign_hint=True))
         assert faster_grid_count(((10, (0, 2, 0)), (12, (0, 0, -1))), 12, samples=5) == 3
         tested += 9
     assert common_integer_lattice(((0.5, 0.125), (-1.0,))) == [[4, 1], [-8]]
