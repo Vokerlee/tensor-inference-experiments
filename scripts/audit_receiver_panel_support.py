@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from learned_receiver_panel_support import study as learned
+from receiver_panel_compaction import controls as compaction_controls
 from receiver_panel_support import controls
 
 
@@ -13,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    result = {"controls": controls(), "learned": learned()}
+    result = {"controls": controls(), "learned": learned(), "compaction_controls": compaction_controls()}
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))

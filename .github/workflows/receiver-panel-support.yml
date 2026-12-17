@@ -57,6 +57,7 @@ jobs:
                       /scripts/ltx_common_mode_gate.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/receiver_panel_support.py
+                      /scripts/receiver_panel_compaction.py
                       /scripts/research_log_capsule.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
