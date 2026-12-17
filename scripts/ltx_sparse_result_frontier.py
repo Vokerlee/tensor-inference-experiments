@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from ltx_banked_lowering_schedule import MODES, feed, load, packet_groups
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, load_array
+from ltx_static_padding_bank import packed_padding, region_calendars, spatial_mask, visible
 
 
 NATIVE = ARCHIVE.parent / "2026-12-02-ltx-native-convolution-captures"
@@ -233,23 +234,18 @@ def sample_origin(row, region):
 def geometric_lanes(mode, native, region):
     assert native["module_padding"] == [0, 1, 1] and native["padding_mode"] == "zeros"
     assert native["kernel"] == [3, 3, 3] and native["stride"] == native["dilation"] == [1, 1, 1]
-    origin = sample_origin(native, region)
-
-    def valid(word):
-        row, x, _ = word
-        t, y = divmod(row, 6)
-        return all(0 <= start + offset - pad < limit for start, offset, pad, limit in
-                   zip(origin, (t, y, x), native["module_padding"], native["input_shape"][2:], strict=True))
+    mask = spatial_mask(sample_origin(native, region), native["input_shape"][2:], native["module_padding"])
 
     result = []
     for group in packet_groups(mode, native["input_shape"][1] // 16):
         for _, words in group:
             if mode == MODES[0]:
-                result.append(16 * sum(map(valid, words)))
+                result.append(16 * sum(visible(word, mask) for word in words))
             else:
                 assert len(words) % 4 == 0
-                result.append(16 * sum(any(map(valid, words[i:i+4])) for i in range(0, len(words), 4)))
-    return result
+                result.append(16 * sum(any(visible(word, mask) for word in words[i:i+4])
+                                       for i in range(0, len(words), 4)))
+    return result, mask
 
 
 def panel_data(mode, region, panel, regions, masks, timing, geometric):
@@ -401,11 +397,27 @@ def controls():
     return checked
 
 
+def padding_controls():
+    checked = 0
+    for height, width, channels, block in product(range(1, 5), range(1, 5), (1, 3, 5), (2, 4, 8)):
+        measured = packed_padding(height, width, channels, block)
+        issues = terms = 0
+        for y, x in product(range(height), range(width)):
+            flags = [0 <= y + i - 1 < height and 0 <= x + j - 1 < width
+                     for _, i, j, _ in product(range(3), range(3), range(3), range(channels))]
+            issues += sum(any(flags[offset:offset+block]) for offset in range(0, len(flags), block))
+            terms += sum(flags)
+        assert issues == measured["active_issues"] and terms == measured["active_lanes"]
+        checked += 1
+    return checked
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checked = controls()
+    padding_checked = padding_controls()
     ledger, _, parent = load()
     native_bytes = gzip.decompress(NATIVE_REPORT.read_bytes())
     native_hash = sha256(native_bytes).hexdigest()
@@ -415,11 +427,16 @@ def main():
     manifest = json.loads((ARCHIVE / "evidence.json").read_bytes())
     hashes = {item["archive"]: item["sha256"] for item in manifest["files"]}
     panels = []
+    banks = []
+    layers = []
     zero_values = 0
     for row in ledger["operators"]:
         native_row = native["calls"][row["operator"]]
         assert row["layer"] == native_row["layer"] and row["samples"] == native_row["samples"]
         assert row["native_arrays_sha256"] == native_row["arrays_sha256"]
+        h, w = native_row["output_shape"][-2:]
+        layers.append(dict(operator=row["operator"], shape=[h, w], channels=row["channels"],
+                           padding=packed_padding(h, w, row["channels"], 256)))
         for mode in MODES:
             work = next(s for s in row["schemes"] if s["scheme"] == mode)
             masks = load_masks(row, work, mode, hashes)
@@ -427,15 +444,24 @@ def main():
             _, timing = feed(mode, row["channels"], "aligned", False, 1, 1 if mode == MODES[0] else 4)
             assert "first_prepare" in timing
             geometry = [geometric_lanes(mode, native_row, region) for region in range(row["samples"])]
-            partition = [inspect_panel(mode, panel, region, row, masks, timing, lanes)
-                         for region, lanes in enumerate(geometry) for panel in range(work["Npanels"])]
+            partition = []
+            for region, (lanes, mask) in enumerate(geometry):
+                bank = region_calendars(mode, row["channels"], mask)
+                assert all(case["bypass"]["active_packets"] == sum(value > 0 for value in lanes) for case in bank)
+                banks.append(dict(operator=row["operator"], region=region, mode=mode, calendars=bank))
+                partition.extend(inspect_panel(mode, panel, region, row, masks, timing, lanes)
+                                 for panel in range(work["Npanels"]))
             assert sum(case["issued"] for case in partition) == work["conditional_zero_gated_vectors"]
             assert sum(case["dense"] for case in partition) == work["integer_partial_vectors"]
             panels.extend(partition)
     assert len(panels) == 2 * len({(p["operator"], p["region"], p["panel"]) for p in panels})
     args.output.mkdir(parents=True, exist_ok=False)
-    result = dict(controls=checked, parent=parent, native_source=native_hash, operators=len(ledger["operators"]),
-                  zero_result_values=zero_values, panels=panels)
+    scaling = [dict(shape=[size, size], channels=channels, block=block,
+                    **packed_padding(size, size, channels, block))
+               for size, channels, block in product((4, 8, 16, 32, 64, 128), (128, 256, 1024), (128, 256))]
+    result = dict(controls=checked, padding_controls=padding_checked, parent=parent,
+                  native_source=native_hash, operators=len(ledger["operators"]), zero_result_values=zero_values,
+                  panels=panels, banks=banks, layers=layers, padding_scaling=scaling)
     (args.output / "report.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
     print(f"Verified {checked} small legal orders and {len(panels)} learned panel/lowering pairs", flush=True)
 
