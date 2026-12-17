@@ -169,7 +169,7 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
 
 
 @lru_cache(maxsize=None)
-def service(key, channels, panels, order, matrix_ticks, return_ticks, placement):
+def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap):
     mode, layout, ports, gap, price = key
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
@@ -179,12 +179,20 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement)
     assert rhs_slots > 0
     block_cache = OrderedDict()
     tick = misses = returns = adds = 0
-    first_output = None
+    link = inverse = 0
+    launches, complete = [], []
     schedule = (product(range(panels), range(len(group_plan))) if order == "panel-major"
                 else ((panel, tile) for tile, panel in product(range(len(group_plan)), range(panels))))
     packets_per_result = 4 if mode == MODES[0] else 16
     assert entries % packets_per_result == 0
-    for panel, tile in schedule:
+    # Reserve both plane sums and the inverse destination for each live group.
+    record = (packets_per_result + (4 if mode == MODES[1] else 0)) * 512
+    credits = result_cap // record if result_cap else 1
+    assert credits >= 1
+    for group_index, (panel, tile) in enumerate(schedule):
+        if group_index >= credits:
+            tick = max(tick, complete[group_index - credits])
+        launches.append(tick)
         for index, (weight, _) in enumerate(group_plan[tile]):
             prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
             prepared += 2 if mode == MODES[0] else 6
@@ -198,20 +206,30 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement)
                 tick += ceil(RHS_BYTES / 4096)
             block_cache.move_to_end(key)
             tick += matrix_ticks
-        # Accumulate all K fragments locally. The inverse may run on either
-        # side of the FP32 return link. Each tile/panel holds at most 16 vectors.
-        assert packets_per_result * 512 <= RESULT_BYTES
+        # Local K reductions produce one vector per spatial position or plane.
+        # The inverse and link stages can advance on earlier groups while the
+        # matrix engine works on a later group with a reserved result credit.
         inverse_adds = 0 if mode == MODES[0] else 24
         emitted = 4 if placement == "local" else packets_per_result
         returns += emitted
-        tick += return_ticks * emitted + ceil(inverse_adds / 4)
+        inverse_ticks = ceil(inverse_adds / 4)
+        if placement == "local":
+            inverse = max(tick, inverse) + inverse_ticks
+            link = max(inverse, link) + return_ticks * emitted
+            finish = link
+        else:
+            link = max(tick, link) + return_ticks * emitted
+            inverse = max(link, inverse) + inverse_ticks
+            finish = inverse
         adds += inverse_adds
-        if first_output is None:
-            first_output = tick
-    return dict(first_spatial_group=first_output, last_spatial_group=tick, rhs_loads=misses,
+        complete.append(finish)
+    result_peak = peak((begin, end, record) for begin, end in zip(launches, complete, strict=True))
+    assert result_peak <= record * credits
+    return dict(first_spatial_group=complete[0], last_spatial_group=complete[-1], rhs_loads=misses,
                 rhs_bytes=misses * RHS_BYTES, array_lhs_bytes=panels * entries * len(group_plan) * 256,
                 fp32_return_bytes=returns * 512, inverse_vector_adds=adds, operand_reserved=reserve,
-                rhs_slots=rhs_slots, completed_spatial_vectors=32 * panels)
+                rhs_slots=rhs_slots, completed_spatial_vectors=32 * panels,
+                result_peak=result_peak, result_record=record)
 
 
 def controls():
@@ -249,6 +267,28 @@ def load():
     return ledger, receiver["records"], quality_hash
 
 
+def best_times(item, matrix, link, placement, cap):
+    series = item["credit_series"] if cap else item["series"]
+    times = []
+    for order in ("panel-major", "tile-major"):
+        label = f"{order}/{matrix}/{link}/{placement}"
+        if label in series:
+            row = series[label][str(cap)] if cap else series[label]
+            times.append(row["last_spatial_group"])
+    return min(times, default=None)
+
+
+def compare(counts, quality, ticks, cut, tolerance):
+    for region in quality:
+        reference = region["reference_energy"][cut]
+        admissible = [mode for mode, time in zip(MODES, ticks, strict=True) if time is not None
+                      and region["modes"][mode]["sse"][cut] * tolerance**2 <= reference]
+        counts["/".join(admissible) or "none"] += 1
+        if len(admissible) == 2:
+            winner = "tie" if ticks[0] == ticks[1] else MODES[int(ticks[1] < ticks[0])]
+            counts["fastest/" + winner] += 1
+
+
 def generate(ledger, quality):
     compared = defaultdict(Counter)
     outcomes = []
@@ -267,7 +307,7 @@ def generate(ledger, quality):
             plan, metrics = feed(mode, channels, layout, ports == "shared", gap, price)
             key = (mode, layout, ports, gap, price)
             item = dict(operator=operator, mode=mode, layout=layout, ports=ports,
-                        write_gap=gap, prep_pitch=price, feed=metrics, series={})
+                        write_gap=gap, prep_pitch=price, feed=metrics, series={}, credit_series={})
             operator_results[operator, key] = item
             outcomes.append(item)
             if plan is None:
@@ -277,25 +317,26 @@ def generate(ledger, quality):
             for order, matrix, link, placement in product(("panel-major", "tile-major"), (1, 4), (1, 4),
                                                            ("local", "external")):
                 label = f"{order}/{matrix}/{link}/{placement}"
-                item["series"][label] = service(key, channels, panels, order, matrix, link, placement)
+                serial = service(key, channels, panels, order, matrix, link, placement, 0)
+                item["series"][label] = serial
+                profiles = {str(cap): service(key, channels, panels, order, matrix, link, placement, cap)
+                            for cap in (2**14, 2**16, RESULT_BYTES)}
+                times = [serial["last_spatial_group"], *(p["last_spatial_group"] for p in profiles.values())]
+                assert times == sorted(times, reverse=True)
+                assert all(case["rhs_loads"] == serial["rhs_loads"] and case["first_spatial_group"] == serial["first_spatial_group"]
+                           for case in profiles.values())
+                item["credit_series"][label] = profiles
         for layout, ports, gap, price in product(("aligned", "rotated"), ("shared", "split"), (1, 2), (1, 4)):
-            direct = operator_results[operator, (MODES[0], layout, ports, gap, 1)]["series"]
-            winograd = operator_results[operator, (MODES[1], layout, ports, gap, price)]["series"]
-            for matrix, link, placement in product((1, 4), (1, 4), ("local", "external")):
-                ticks = [min((series[f"{order}/{matrix}/{link}/{placement}"]["last_spatial_group"]
-                              for order in ("panel-major", "tile-major")), default=None) if series else None
-                         for series in (direct, winograd)]
+            direct = operator_results[operator, (MODES[0], layout, ports, gap, 1)]
+            winograd = operator_results[operator, (MODES[1], layout, ports, gap, price)]
+            for matrix, link, placement, cap in product((1, 4), (1, 4), ("local", "external"),
+                                                        (0, 2**14, 2**16, RESULT_BYTES)):
+                ticks = [best_times(item, matrix, link, placement, cap) for item in (direct, winograd)]
                 for cut, tolerance in product(("local", "relu", "x_contrast", "relu_x_contrast"), (32, 64, 128)):
                     key = f"{layout}/{ports}/{gap}/{price}/{matrix}/{link}/{placement}/{cut}/{tolerance}"
-                    counts = compared[key]
-                    for region in per_region[operator]:
-                        reference = region["reference_energy"][cut]
-                        admissible = [mode for mode, time in zip(MODES, ticks, strict=True) if time is not None
-                                      and region["modes"][mode]["sse"][cut] * tolerance**2 <= reference]
-                        counts["/".join(admissible) or "none"] += 1
-                        if len(admissible) == 2:
-                            winner = "tie" if ticks[0] == ticks[1] else MODES[int(ticks[1] < ticks[0])]
-                            counts["fastest/" + winner] += 1
+                    if cap:
+                        key = f"credit-{cap}/{key}"
+                    compare(compared[key], per_region[operator], ticks, cut, tolerance)
     return outcomes, dict(compared)
 
 
