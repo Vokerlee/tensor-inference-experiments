@@ -20,6 +20,8 @@ class Service:
     result_sizes: tuple = (1, 1)
     rhs_sizes: tuple = (0, 0)
     rhs_capacity: int | None = None
+    inverse_adds: tuple = (0, 0)
+    account_resources: bool = False
 
 
 @dataclass(frozen=True)
@@ -29,6 +31,7 @@ class Point:
     error: int
     effort: int
     trace: tuple
+    resources: tuple = ()
 
 
 def source_deadlines(release, size, capacity):
@@ -51,8 +54,10 @@ def source_deadlines(release, size, capacity):
 
 def context_cost(service, resident, last, label):
     new = 1 << label
-    miss = service.refill[label] if not resident & new else 0
-    setup = service.setup if last is not None and last != label else 0
+    missing = not resident & new
+    changed = last is not None and last != label
+    miss = service.refill[label] if missing else 0
+    setup = service.setup if changed else 0
     updated = (resident | new) if service.rhs_slots == 2 else new
     if service.rhs_capacity is not None:
         if service.rhs_sizes[label] > service.rhs_capacity:
@@ -60,7 +65,7 @@ def context_cost(service, resident, last, label):
             updated = 0
         elif sum(service.rhs_sizes[j] for j in range(2) if updated & (1 << j)) > service.rhs_capacity:
             updated = new
-    return miss + setup, updated
+    return miss + setup, updated, missing, changed
 
 
 def boundary_data(group, edges, preserve_labels):
@@ -104,6 +109,8 @@ def credit_ready(events, tick, capacity, demand):
 def dominates(first, second):
     if first.matrix > second.matrix or first.error > second.error or first.effort > second.effort:
         return False
+    if any(a > b for a, b in zip(first.resources, second.resources, strict=True)):
+        return False
     boundaries = {second.matrix}
     boundaries.update(t for t, _ in first.returns + second.returns if t > second.matrix)
     return all(releases_by(first.returns, tick) <= releases_by(second.returns, tick) for tick in boundaries)
@@ -124,7 +131,7 @@ def frontier(points):
     found = {}
     for point in points:
         finish = point.returns[-1][0] if point.returns else point.matrix
-        coordinate = (finish, point.error, point.effort)
+        coordinate = (finish, point.error, point.effort, *point.resources)
         if coordinate not in found:
             found[coordinate] = point
     survivors = []
@@ -141,7 +148,8 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     adjacent, boundary = boundary_data(group, edges, preserve_labels)
     ready = group_ready(group, service.release, service.observation)
     consume_by = source_deadlines(service.release, service.size, service.capacity)
-    levels = {0: {((), None, 0): [Point(0, (), 0, 0, ())]}}
+    empty_resources = (0, 0, 0, 0) if service.account_resources else ()
+    levels = {0: {((), None, 0): [Point(0, (), 0, 0, (), empty_resources)]}}
     attempted, max_labels, peak_points, masks = 0, 0, 1, 0
     for _ in range(n):
         later = {}
@@ -168,7 +176,9 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
                         if not started[g]:
                             local = unary[g][label] + sum(values[2 * label + known[h]]
                                                           for h, values in adjacent[g] if started[h])
-                        added, next_rhs = context_cost(service, resident, last, label)
+                        added, next_rhs, missing, changed = context_cost(service, resident, last, label)
+                        resources = (service.matrix[label], service.rhs_sizes[label] if missing else 0,
+                                     service.inverse_adds[label], int(changed))
                         next_key = tuple(pending[v] for v in next_live), label, next_rhs
                         for point in points:
                             attempted += 1
@@ -184,7 +194,8 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
                             trace = point.trace + ((i, label),)
                             effort = point.effort + added + service.matrix[label] + service.receiver[label]
                             row = later.setdefault(target, {}).setdefault(next_key, [])
-                            admit(row, Point(end, tail, point.error + local, effort, trace))
+                            total = tuple(a + b for a, b in zip(point.resources, resources)) if point.resources else ()
+                            admit(row, Point(end, tail, point.error + local, effort, trace, total))
         levels = later
         peak_points = max(peak_points, sum(len(row) for state in levels.values() for row in state.values()))
     complete = levels.get(all_issued, {})

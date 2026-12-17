@@ -17,5 +17,6 @@ def apply_costs(compiled, unary, edges):
     for labels, options in compiled["catalog"].items():
         error = sum(row[labels[i]] for i, row in enumerate(unary)) + sum(
             row[2 * labels[i] + labels[j]] for (i, j), row in edges.items())
-        points.extend(Point(time, (), error, effort, trace) for (time, _, effort), trace in options)
+        points.extend(Point(time, (), error, effort, trace, tuple(resource))
+                      for (time, _, effort, *resource), trace in options)
     return frontier(points)
