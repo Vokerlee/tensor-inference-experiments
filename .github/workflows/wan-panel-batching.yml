@@ -28,6 +28,7 @@ jobs:
                       /scripts/audit_wan_segmented_accumulation.py
                       /scripts/audit_wan_partial_service.py
                       /scripts/audit_wan_panel_batching.py
+                      /scripts/receiver_service_admission.py
                       /scripts/audit_convolution_shared_rhs.py
                       /scripts/audit_convolution_packet_exactness.py
                       /scripts/bf16_common_lattice.py
