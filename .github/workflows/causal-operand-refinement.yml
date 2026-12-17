@@ -1,0 +1,43 @@
+name: Causal operand refinement verification
+
+on:
+    push:
+        branches:
+            - ci/causal-operand-refinement-*
+
+permissions:
+    contents: read
+
+jobs:
+    causal-operand-refinement:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/causal-operand-refinement.yml
+                      /scripts/causal_operand_refinement.py
+                      /scripts/operand_link_reservation.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Verify causal packed refinement and serial wide decode
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  mkdir -p results/causal-operand-refinement
+                  /usr/bin/time -v timeout 180s python -c 'import json, sys; sys.path.insert(0, "scripts"); from causal_operand_refinement import controls; print(json.dumps({"controls": controls()}))' > results/causal-operand-refinement/report.json
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/causal-operand-refinement ]]; then
+                      python scripts/research_log_capsule.py results/causal-operand-refinement
+                  fi
