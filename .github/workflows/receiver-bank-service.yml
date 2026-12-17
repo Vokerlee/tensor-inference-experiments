@@ -1,0 +1,51 @@
+name: Receiver bank service verification
+run-name: Receiver bank service at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/receiver-bank-service-*
+
+permissions:
+    contents: read
+
+jobs:
+    receiver-bank-service:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/receiver-bank-service.yml
+                      /scripts/audit_receiver_bank_service.py
+                      /scripts/contrast_operand_lowering.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/receiver_bank_precision.py
+                      /scripts/receiver_bank_service.py
+                      /scripts/research_log_capsule.py
+                      /scripts/spatial_receiver_issue_floor.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate matched convolution service
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 390
+                  /usr/bin/time -v timeout 420s python scripts/audit_receiver_bank_service.py --output results/receiver-bank-service
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/receiver-bank-service ]]; then
+                      python scripts/research_log_capsule.py results/receiver-bank-service
+                  fi
