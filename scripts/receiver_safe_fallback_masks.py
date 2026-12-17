@@ -166,17 +166,20 @@ def convolution(captured):
     records = []
     for start, lead, reveal, reduction in product(range(0, 16, 2), (0, 2), (1, 4), (8, 16)):
         routes = {}
+        widths = None
         for mode in ("direct", "spatial-f2"):
             pairs = [conv_input(row, mode) for row in captured[start:start + 2]]
-            widths = tuple(width for sizes, _ in pairs for width in sizes)
-            gaps = times(widths, lead, True, 32)
-            cap = 128 - reduction
-            domain = families(gaps, 20, reveal, cap, Service(scratch=64))
+            mode_widths = tuple(width for sizes, _ in pairs for width in sizes)
+            if widths is None:
+                widths = mode_widths
+                gaps = times(widths, lead, True, 32)
+                domain = families(gaps, 20, reveal, 128 - reduction, Service(scratch=64))
+            else:
+                assert widths == mode_widths
             result = compare_numerical([item for _, item in pairs], domain,
                                        product(((-1, 0), (0, 1), (-1, -1)), (1, 2, 4)))
             routes[mode] = dict(domain=domain, results=result)
-        assert routes["direct"]["domain"] == routes["spatial-f2"]["domain"]
-        records.append(dict(pairs=[start, start + 1], lead=lead, reveal=reveal, capacity=cap, routes=routes))
+        records.append(dict(pairs=[start, start + 1], lead=lead, reveal=reveal, capacity=128 - reduction, routes=routes))
     return records
 
 
