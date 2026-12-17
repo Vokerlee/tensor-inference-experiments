@@ -27,7 +27,9 @@ def project_budget(reference, outputs, stride, denominators):
         late = covered(tuple(budgets.values()), -1, 1)
         assert not before or all(sign_hint)
         assert not all(sign_hint) or late
-        decisions.append(dict(denominator=denominator, before=before, sign_hint=all(sign_hint),
+        bins = minimum_bins(tuple(budgets.values()), -1, 1)
+        assert late == (bins is not None)
+        decisions.append(dict(denominator=denominator, before=before, sign_hint=all(sign_hint), bins=bins,
                               late=late, false_endpoint=false_endpoint))
     return dict(reference=gram, errors=errors, decisions=decisions)
 
