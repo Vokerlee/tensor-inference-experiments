@@ -32,11 +32,27 @@ class PreparedStore:
 
 
 @dataclass(frozen=True)
+class PreparedPlanePort:
+    plane_bytes: int
+    bytes_per_tick: int
+    tile_slots: int
+    retained_slots: int
+    shared_writes: bool
+
+    def ticks(self, planes=1):
+        return -(-(planes * self.plane_bytes) // self.bytes_per_tick)
+
+    def read(self, program, kind, dependencies, lagged=()):
+        return program.add(kind, self.ticks(), dependencies, lagged, server="prepared_plane_read")
+
+
+@dataclass(frozen=True)
 class TrialPacking:
     prefix: int
     flag_ticks: int
     pack_first: bool = True
     output_slots: int = 0
+    port: PreparedPlanePort | None = None
 
 
 class Program:
@@ -53,6 +69,8 @@ class Program:
         self.prepared_leases = []
         self.staged = []
         self.packed_leases = []
+        self.retained_leases = []
+        self.wide_feed_leases = []
         self.matrix_starts = []
         self.matrix_returns = []
         self.cast = None
@@ -124,9 +142,12 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     latency, interval, cast_slots, issue, prepare, invert = rate
     wino = mode != "direct"
     assert wino or (winograd_tail is None and prepared_store is None and trial_packing is None)
+    port = None if trial_packing is None else trial_packing.port
     if trial_packing is not None:
         assert prepared_store is None and not observe_ticks and not source_observe_ticks
         assert trial_packing.prefix >= 0 and trial_packing.flag_ticks >= 0 and trial_packing.output_slots >= 0
+    if port is not None:
+        assert port.plane_bytes > 0 and port.bytes_per_tick > 0 and port.tile_slots > 0 and port.retained_slots >= 0
     order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
     plan = plan_for(row, "winograd" if wino else "joint", order)
     _, durations, jobs, targets, _ = plan
@@ -140,11 +161,16 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     early = None
     if source_observe_ticks:
         early = program.add("observe_source", source_observe_ticks, (writer,), server="observer_source")
-    prepared_credit = None if prepared_store is None else previous(program.prepared_ends, prepared_store.slots)
+    store = port if port is not None else prepared_store
+    store_slots = port.tile_slots if port is not None else (prepared_store.slots if prepared_store else 0)
+    prepared_credit = previous(program.prepared_ends, store_slots) if store is not None else None
     transform = program.add("transform", prepare, (writer, prepared_credit), server="transform") if wino else writer
     ready = transform
     if prepared_store is not None:
         ready = program.add("prepared_write", prepared_store.write_ticks, (transform,), server="transform")
+    if port is not None:
+        writer_server = "prepared_plane_read" if port.shared_writes else "prepared_plane_write"
+        ready = program.add("plane_write", port.ticks(len(order)), (transform,), server=writer_server)
     if early is not None:
         ready = program.add("format_ready", 0, (ready, early))
     raw_commit = ready
@@ -160,9 +186,18 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             gate = program.lease(1, capacity, ready)
         trial = trial_packing is not None and cut < trial_packing.prefix
         tentative = trial and trial_packing.pack_first
-        flag_before = None
+        flag_before = retained = retained_end = trial_commit = wide_read = None
+        reuse_read = trial and port is not None and port.retained_slots > 0
+        retain_credit = program.retained_leases[-port.retained_slots][1] if (
+            reuse_read and len(program.retained_leases) >= port.retained_slots
+        ) else None
         if trial and not tentative:
-            flag_before = program.add("pack_flag", trial_packing.flag_ticks, (ready,), server="pack_flag")
+            flag_source = ready
+            if port is not None:
+                flag_source = port.read(program, "plane_read_guard", (ready, retain_credit))
+                if reuse_read:
+                    retained = flag_source
+            flag_before = program.add("pack_flag", trial_packing.flag_ticks, (flag_source,), server="pack_flag")
         output_slots = trial_packing.output_slots if trial else 0
         packed = None
         for _ in range(1 if tentative else cast_counts[cut]):
@@ -172,7 +207,13 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             if prepared_store is not None:
                 encoded = program.add("prepared_read_narrow", prepared_store.narrow_read_ticks,
                                       (ready, credit), server="prepared_read")
+            if port is not None and retained is None:
+                encoded = port.read(program, "plane_read_cast", (encoded, credit, retain_credit), earlier)
+                if reuse_read:
+                    retained = encoded
             launch = program.add("cast_launch", 0, (encoded, credit), earlier)
+            if retained is not None and not tentative:
+                retained_end = launch
             program.cast = launch
             if output_slots:
                 packed_credit = program.packed_leases[-output_slots][1] if len(program.packed_leases) >= output_slots else None
@@ -186,6 +227,9 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
                 flag = program.add("pack_flag", trial_packing.flag_ticks,
                                    lagged=((launch, latency),), server="pack_flag")
                 done = program.add("cast_commit", 0, (*dependencies, flag))
+                trial_commit = done
+                if retained is not None and cast_counts[cut]:
+                    retained_end = flag
             else:
                 done = program.add("cast_commit", 0, dependencies, ((launch, latency),))
             program.staged.append(done)
@@ -198,6 +242,12 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             if prepared_store is not None and not cast_counts[cut]:
                 operand = program.add("prepared_read_wide", prepared_store.wide_read_ticks,
                                       (gate, credit), server="prepared_read")
+            if port is not None and not cast_counts[cut] and retained is None:
+                if wide_read is None:
+                    wide_credit = program.wide_feed_leases[-1][1] if program.wide_feed_leases else None
+                    wide_read = port.read(program, "plane_read_wide",
+                                          (gate, credit, flag_before, trial_commit, wide_credit))
+                operand = wide_read
             staged = program.add("input_ready", 0, (gate, previous(program.staged, 1), credit, operand, flag_before))
             feed = program.token("F", staged)
             if packed is not None and serial == 0:
@@ -209,6 +259,10 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             start = program.add("issue_start", 0, (feed, credit, program.last.get("matrix")))
             program.matrix_starts.append(start)
             result = program.add("matrix", issue, (start,), server="matrix")
+        if retained is not None:
+            program.retained_leases.append((retained, feed if retained_end is None else retained_end))
+        if wide_read is not None:
+            program.wide_feed_leases.append((wide_read, feed))
         if cut not in targets:
             continue
         if mode == "local":
@@ -223,10 +277,10 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             program.release(gate, [placed])
             out.append(placed)
     raw_release = result
-    if prepared_store is not None:
+    if store is not None:
         program.prepared_ends.append(result)
         program.prepared_leases.append((transform, result))
-        if prepared_store.release_raw_on_commit:
+        if prepared_store is not None and prepared_store.release_raw_on_commit:
             raw_release = raw_commit
     program.input_ends.append(raw_release)
     program.input_leases.append((writer, raw_release))
