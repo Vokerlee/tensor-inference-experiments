@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50138159135,
+  "job": 154603191185,
+  "source_tag": "snapshot/ltx-source-state-v3-20261217",
+  "source_commit": "812a6acd44ecb4310e9f5fe655c39c14e6757f8e",
+  "status": "completed/success",
+  "attempt": 1,
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-source-state.yml",
+      "bytes": 2401,
+      "sha256": "4b46148015d98d934d38595304ebe969c74d8e1ddc7c1e5a9fdc0ad7de28249f"
+    },
+    {
+      "path": "scripts/audit_ltx_source_state.py",
+      "bytes": 11336,
+      "sha256": "949a7c965ba3d3857bc1abc6dcdffe91c7c099f71aa974d25c0e996bb9a83f99"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 27301,
+      "sha256": "baef1a2407eb58452409df8dce1a4fb750165972d0db66a75dd98a68d511a3e3"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 1282,
+      "sha256": "109013e594d68b19367e6fb76bdb1eb8af6a480faff4501c153853806f121478"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 6097,
+      "sha256": "2760c3153366d5f517eb11705147d5a6e8d58ef8a4a427291a3e450f76b485e8",
+      "payload_bytes": 38026,
+      "payload_sha256": "a5a1f861abfd2f600c4a57e6a892ebc547f11b4f24969d4a1747fccad10fd680"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 4817,
+      "sha256": "6cf6548b9dcd1d5a0f2375499a65f4b885f9041d7d1cd010b624e7cde0e56fcc",
+      "payload_bytes": 37925,
+      "payload_sha256": "560ee174429e787d3a8f765e1490e263724b53c5b296c7b3b7a6fbf3544dbc37"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 4883,
+      "sha256": "c194985e41059c9aa77ee64349a8ca8416d0c63685bb28ba64c5e3cf9a3160a4",
+      "payload_bytes": 38333,
+      "payload_sha256": "59ae12dd079f21d97cf188f4175ea2bb15a03bb9002afe71acd58f5604f750a7"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50137547330,
+      "job": 154601033792,
+      "source_tag": "snapshot/ltx-source-state-v1-20261217",
+      "source_commit": "599f1f532cfe16668337136fad8b5ac354872e22",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50137896852,
+      "job": 154602266890,
+      "source_tag": "snapshot/ltx-source-state-v2-20261217",
+      "source_commit": "4e8432fe6c798dad20e00a95e51bf819ec3fbeb6",
+      "status": "completed/failure"
+    }
+  ]
+}
