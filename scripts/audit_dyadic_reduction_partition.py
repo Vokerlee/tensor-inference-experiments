@@ -148,7 +148,7 @@ def subtotals(vectors, stops):
                  for a, b in zip((0, *stops[:-1]), stops, strict=True))
 
 
-def replay(atoms, enclosures, config, max_entries):
+def replay(atoms, enclosures, phases, config, max_entries):
     p, q, length, spacing, lease, adds, link, drain = config
     n = len(atoms)
     releases = tuple(i * spacing for i in range(n))
@@ -160,6 +160,7 @@ def replay(atoms, enclosures, config, max_entries):
     exact_static = static is not None and accepts(summarize(subtotals(atoms, static.stops)), q)
     baselines = {}
     guarded = {}
+    with_phase = {}
     for hold in (0, 1, 2):
         causal, issued, _ = observed_greedy(groups, releases, expirations, len(atoms[0]), q, link, hold, deadline)
         if causal is not None:
@@ -167,62 +168,94 @@ def replay(atoms, enclosures, config, max_entries):
             if not counts.get("incomplete", 0):
                 assert any(o.returned <= causal.returned and len(o.stops) <= len(causal.stops) for o in exact)
         baselines[str(hold)] = (None if causal is None else (causal.returned, causal.stops), issued)
-        candidate, attempted, rejects = observed_greedy(
-            groups, releases, expirations, len(atoms[0]), q, link, hold, deadline, enclosures
-        )
-        if candidate is not None:
-            assert accepts(summarize(subtotals(atoms, candidate.stops)), q)
-            if not counts.get("incomplete", 0):
-                assert any(o.returned <= candidate.returned and len(o.stops) <= len(candidate.stops) for o in exact)
-        guarded[str(hold)] = (None if candidate is None else (candidate.returned, candidate.stops), attempted, rejects)
+        for name, metadata in ((guarded, enclosures), (with_phase, phases)):
+            candidate, attempted, rejects = observed_greedy(
+                groups, releases, expirations, len(atoms[0]), q, link, hold, deadline, metadata
+            )
+            if candidate is not None:
+                assert accepts(summarize(subtotals(atoms, candidate.stops)), q)
+                if not counts.get("incomplete", 0):
+                    assert any(o.returned <= candidate.returned and len(o.stops) <= len(candidate.stops) for o in exact)
+            name[str(hold)] = (None if candidate is None else (candidate.returned, candidate.stops), attempted, rejects)
     return dict(frontier=[(s.returned, s.stops) for s in exact],
                 farthest=None if static is None else (static.returned, static.stops, exact_static),
-                causal=baselines, guarded=guarded, trace=counts,
+                causal=baselines, guarded=guarded, phase=with_phase, trace=counts,
                 subset_exact=accepts(summarize(atoms), q))
 
 
+def bitplane(values, unit):
+    if unit is None:
+        return 0
+    return sum(((value >> unit) & 1) << index for index, value in enumerate(values))
+
+
+def fixed_metadata(weights):
+    geometry = ExtremalSubsets.observe(weights)
+    unit = min(geometry.minima) if geometry.minima else None
+    return geometry, unit, bitplane(weights, unit)
+
+
 def observed_operand_bounds(values, weight_stats, spans):
-    """Use encoded activation extrema and static signed weight reductions."""
-    extents = []
-    for lo, hi in spans:
+    """Use activation extrema and a packed low-bit dot on each scale grid."""
+    enclosures = []
+    for (lo, hi), weights in zip(spans, weight_stats, strict=True):
         observed = values[lo:hi]
         moment = ExtremalSubsets.observe(observed)
         low, high = min(observed), max(observed)
         unit = min(moment.minima) if moment.minima else None
-        extents.append((low, high, unit))
-    enclosures = []
-    for (low, high, unit), weights in zip(extents, weight_stats, strict=True):
-        enclosures.append(tuple(
-            (low*w.positive-high*w.negative, high*w.positive-low*w.negative,
-             min(w.minima)+unit if w.minima and unit is not None else None)
-            for w in weights
-        ))
+        activation_mask = bitplane(observed, unit)
+        metadata = []
+        for weight, weight_unit, mask in weights:
+            floor = low*weight.positive-high*weight.negative
+            cap = high*weight.positive-low*weight.negative
+            if weight_unit is None or unit is None:
+                metadata.append((floor, cap, None, 0))
+            else:
+                power = weight_unit + unit
+                parity = (activation_mask & mask).bit_count() & 1
+                metadata.append((floor, cap, power, parity << power))
+        enclosures.append(tuple(metadata))
     return enclosures
 
 
 def tail_enclosures(bounds):
-    future = [tuple((0, 0, None) for _ in bounds[0])]
+    future = [tuple((0, 0, None, 0) for _ in bounds[0])]
     for window in reversed(bounds):
         cells = []
-        for (low, high, unit), (more_low, more_high, more_unit) in zip(window, future[-1], strict=True):
+        for (low, high, unit, phase), tail in zip(window, future[-1], strict=True):
+            more_low, more_high, more_unit, more_phase = tail
             powers = (u for u in (unit, more_unit) if u is not None)
-            cells.append((low+more_low, high+more_high, min(powers, default=None)))
+            power = min(powers, default=None)
+            residue = (phase + more_phase) % (1 << (power+1)) if power is not None else 0
+            cells.append((low+more_low, high+more_high, power, residue))
         future.append(tuple(cells))
-    return tuple(tuple((a, b, unit or 0) for a, b, unit in row) for row in reversed(future))
+    ordinary = tuple(tuple((a, b, unit or 0, 0) for a, b, unit, _ in row) for row in reversed(future))
+    detailed = tuple(tuple((a, b, unit+1 if unit is not None else 0, residue)
+                           for a, b, unit, residue in row) for row in reversed(future))
+    return ordinary, detailed
 
 
 def captured_vectors(values, weights, spans, selected, stats):
     result = []
     bounds = []
+    checks = 0
     for (lo, hi), enclosure in zip(spans, observed_operand_bounds(values, stats, spans), strict=True):
         rows = [weights[i][lo:hi] for i in selected]
         if any(any(row) for row in rows):
             vector = tuple(sum(w * x for w, x in zip(row, values[lo:hi], strict=True)) for row in rows)
-            for (low, high, unit), actual in zip(enclosure, vector, strict=True):
-                assert low <= actual <= high and actual % (1 << (unit or 0)) == 0
+            for (low, high, unit, residue), actual in zip(enclosure, vector, strict=True):
+                assert low <= actual <= high
+                assert (actual-residue) % (1 << (unit+1 if unit is not None else 0)) == 0
+                checks += (hi-lo+63)//64 if unit is not None else 0
             bounds.append(enclosure)
             result.append(vector)
-    return tuple(result), tail_enclosures(bounds)
+    conservative, parity = tail_enclosures(bounds)
+    suffix = [0] * len(result[0])
+    for atom, row in zip(reversed(result), reversed(parity[:-1]), strict=True):
+        suffix = [a + b for a, b in zip(suffix, atom, strict=True)]
+        for actual, (low, high, exponent, residue) in zip(suffix, row, strict=True):
+            assert low <= actual <= high and (actual-residue) % (1 << exponent) == 0
+    return tuple(result), conservative, parity, checks
 
 
 def assess(case):
@@ -237,19 +270,19 @@ def assess(case):
         receivers = [tuple(range(len(rows)))]
     captured = encoded_inputs(case, spans)
     statistics = {
-        group: tuple(tuple(ExtremalSubsets.observe(rows[i][lo:hi]) for i in group) for lo, hi in spans)
+        group: tuple(tuple(fixed_metadata(rows[i][lo:hi]) for i in group) for lo, hi in spans)
         for group in receivers
     }
     outcome = []
     for fmt in FORMATS:
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
-                vectors, enclosures = captured_vectors(values, rows, spans, selected, statistics[selected])
+                vectors, enclosures, phases, probes = captured_vectors(values, rows, spans, selected, statistics[selected])
                 limit = 1000 if case.domain == "wan" else None
-                profile = {k: replay(vectors, enclosures, parameters, limit) for k, parameters in PROFILES.items()}
+                profile = {k: replay(vectors, enclosures, phases, parameters, limit) for k, parameters in PROFILES.items()}
                 output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
                 outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
-                                    exact_output_bits=max(map(significand_width, output)), profiles=profile))
+                                    exact_output_bits=max(map(significand_width, output)), phase_word_checks=probes, profiles=profile))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, records=outcome)
 
 
