@@ -1,13 +1,13 @@
 """Price equivalent im2col and F(2,3) weight representations on frozen arrays."""
 
-from collections import Counter, OrderedDict
+from collections import Counter, OrderedDict, defaultdict, deque
 from itertools import product
 from math import ceil
+from struct import unpack
 
 from contrast_operand_lowering import KERNEL_X2
 from learned_wan_receiver_admission import LANES, SOURCE_UNIT, read_npz, wan_weights
 from shared_spatial_weight_basis import BASIS, direct, packed, signed_width, spatial, square, weight_codes
-from struct import unpack
 
 
 FRAMES = 3
@@ -128,8 +128,25 @@ def control_trees():
         assert usage["adds"] == adds * COEFFICIENTS and usage["shifts"] == shifts * COEFFICIENTS
 
 
-def trace(modes, strategy, capacity, basis, aliases):
-    if strategy == "independent":
+def tile_requests(modes, strategy, aliases):
+    for mode in modes:
+        for frame in range(FRAMES):
+            keys = []
+            for plane in range(9 if mode == "direct" else 16):
+                alias = aliases.get((frame, plane), {})
+                if strategy == "raw" and (mode == "direct" or alias.get("same_values")):
+                    key = None
+                elif strategy in ("prebuilt-exact-alias", "prebuilt-code-alias") and mode == "winograd":
+                    match = "same_values" if strategy == "prebuilt-exact-alias" else "same_codes"
+                    key = ("direct", frame, CORNERS[plane]) if alias.get(match) else (mode, frame, plane)
+                else:
+                    key = (mode, frame, plane)
+                keys.append(key)
+            yield mode, frame, keys
+
+
+def trace(modes, strategy, capacity, basis, aliases, policy):
+    if strategy.startswith("prebuilt"):
         backing = {}
     elif strategy == "raw":
         backing = dict.fromkeys(basis, PLANE_BYTES)
@@ -140,46 +157,52 @@ def trace(modes, strategy, capacity, basis, aliases):
         return None
     cache_planes = (capacity - resident) // PLANE_BYTES
     cache = OrderedDict()
+    tiles = list(tile_requests(modes, strategy, aliases))
+    future = defaultdict(deque)
+    remaining = 0
+    for _, _, keys in tiles:
+        for key in keys:
+            if key is not None:
+                future[key].append(remaining)
+                remaining += 1
     usage = Counter(dict(backing_bytes=resident, resident_bytes=resident,
                          cache_planes=cache_planes))
-    for mode in modes:
-        usage["array_issues"] += 108 if mode == "direct" else 48
-        for frame in range(FRAMES):
-            misses = []
-            for i in range(9 if mode == "direct" else 16):
-                if strategy == "raw" and mode == "direct":
-                    usage["local_direct_bytes"] += PLANE_BYTES
-                    continue
-                if mode == "winograd" and (frame, i) in aliases and aliases[frame, i]["same_values"]:
-                    if strategy == "raw":
-                        usage["local_direct_bytes"] += PLANE_BYTES
-                        continue
-                    key = ("direct", frame, CORNERS[i]) if strategy == "independent" else (mode, frame, i)
-                else:
-                    key = (mode, frame, i)
-                if key in cache:
-                    cache.move_to_end(key)
-                    continue
-                misses.append(i)
-                if cache_planes:
-                    cache[key] = None
-                    if len(cache) > cache_planes:
+    usage["array_issues"] = sum(108 if mode == "direct" else 48 for mode in modes)
+    for mode, frame, keys in tiles:
+        misses = []
+        for plane, key in enumerate(keys):
+            if key is None:
+                usage["local_direct_bytes"] += PLANE_BYTES
+                continue
+            future[key].popleft()
+            if key in cache:
+                cache.move_to_end(key)
+                continue
+            misses.append(plane)
+            if cache_planes:
+                cache[key] = None
+                if len(cache) > cache_planes:
+                    if policy == "lru":
                         cache.popitem(last=False)
-            if strategy == "independent":
-                usage["backing_bytes"] += PLANE_BYTES * len(misses)
-                continue
-            if not misses:
-                continue
-            if strategy == "raw":
-                kind = "raw-to-winograd"
-            else:
-                kind = "basis-to-winograd" if mode == "winograd" else "basis-to-direct"
-            byte_sizes = [backing[frame, plane] for plane in range(9)]
-            # Choose one shared separable axis order for the missing planes.
-            candidates = [resources(kind, misses, byte_sizes, transpose) for transpose in (False, True)]
-            choice = min(candidates, key=lambda x: (x["adds"], x["source_bytes"], x["shifts"]))
-            usage.update(choice)
-            usage["generated_planes"] += len(misses)
+                    else:
+                        # Staging permits bypass when the missed block is the victim.
+                        victim = max(cache, key=lambda x: future[x][0] if future[x] else remaining)
+                        del cache[victim]
+        if strategy.startswith("prebuilt"):
+            usage["backing_bytes"] += PLANE_BYTES * len(misses)
+            continue
+        if not misses:
+            continue
+        if strategy == "raw":
+            kind = "raw-to-winograd"
+        else:
+            kind = "basis-to-winograd" if mode == "winograd" else "basis-to-direct"
+        byte_sizes = [backing[frame, plane] for plane in range(9)]
+        # Choose one shared separable axis order for the missing planes.
+        candidates = [resources(kind, misses, byte_sizes, transpose) for transpose in (False, True)]
+        choice = min(candidates, key=lambda x: (x["adds"], x["source_bytes"], x["shifts"]))
+        usage.update(choice)
+        usage["generated_planes"] += len(misses)
     return dict(usage)
 
 
@@ -190,19 +213,28 @@ def compare(basis, aliases):
         "alternating": ["direct", "winograd"] * 4,
         "blocked": ["direct"] * 4 + ["winograd"] * 4,
     }
-    strategies = ("independent", "raw", "basis")
+    strategies = ("prebuilt-unaliased", "prebuilt-code-alias", "prebuilt-exact-alias", "raw", "basis")
+    capacities = (1024**2, 1536 * 1024, OPERAND_BYTES - LHS_AND_STAGING)
     result = []
-    for (name, modes), capacity in product(schedules.items(), (1024**2, 1536 * 1024, OPERAND_BYTES - LHS_AND_STAGING)):
-        row = dict(schedule=name, bytes_available=capacity)
+    for (name, modes), capacity, policy in product(schedules.items(), capacities, ("lru", "farthest")):
+        row = dict(schedule=name, bytes_available=capacity, policy=policy)
         for key in strategies:
-            row[key] = trace(modes, key, capacity, basis, aliases)
-        winners = {}
-        for rate in (128, 1024, 4096):
-            def estimate(value):
-                # Optimistic disjoint resources. Costs are coordinates, not chip timing.
-                return max(value["array_issues"], ceil(value["backing_bytes"] / BACKING_BYTES_PER_TICK),
-                           ceil(sum(value.get(k, 0) for k in ("adds", "shifts", "packed")) / rate))
-            winners[rate] = {key: estimate(row[key]) for key in strategies if row[key] is not None}
-        row["optimistic_ticks"] = winners
+            row[key] = trace(modes, key, capacity, basis, aliases, policy)
+        row["optimistic_ticks"] = {
+            rate: {key: projection(row[key], rate) for key in strategies if row[key] is not None}
+            for rate in (128, 1024, 4096)
+        }
         result.append(row)
     return result
+
+
+def projection(counts, rate):
+    """Combine declared resource bounds with ideal overlap and no release constraints."""
+    preparation = sum(counts.get(k, 0) for k in ("adds", "shifts", "packed"))
+    # Before normal array use, only generated operands read a separate source
+    # and are written to the staging/cache interface.
+    preparation_traffic = counts.get("source_bytes", 0) + PLANE_BYTES * counts.get("generated_planes", 0)
+    return max(counts["array_issues"],
+               ceil(counts["backing_bytes"] / BACKING_BYTES_PER_TICK),
+               ceil(preparation_traffic / 16384),
+               ceil(preparation / rate))
