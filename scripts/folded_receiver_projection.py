@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
-from paired_prefix_bound import nonnegative_unit_quadratic, pair_energy
+from paired_prefix_bound import guarded_unit_quadratic, nonnegative_unit_quadratic, pair_energy
 
 
 @dataclass(frozen=True)
@@ -84,3 +84,12 @@ def guard(left, right, error, residual_energy, full_cap, complement_cap, size, d
         error_bound = min(error_bound, size * dot(error, error) + complement_cap * residual_energy)
     slack = (size * a - divisor**2 * error_bound, side * size * b, size * c)
     return nonnegative_unit_quadratic(slack), error_bound
+
+
+def one_ratio_guard(anchor, discrepancy, error, divisor, side, numerator, denominator):
+    """Use one rational Young ratio with an outward signed 30-bit quadratic."""
+    weight = numerator + denominator
+    a, b, c = (numerator * denominator * x - numerator * weight * y
+               - denominator * weight * divisor**2 * z
+               for x, y, z in zip(anchor, discrepancy, error, strict=True))
+    return guarded_unit_quadratic((a, side * b, c), 30)
