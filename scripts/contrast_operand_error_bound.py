@@ -19,9 +19,17 @@ def radius(values, coefficients):
                sum(map(abs, values)) * max(map(abs, coefficients)))
 
 
-def bound(terms, width, source_bits, weight_bits, unit, source_unit=None):
+def partial_support(source, fixed, source_error, weight_error):
+    a, b = signed_support(source_error, fixed)
+    c, d = signed_support(source, weight_error)
+    symmetric = radius(source_error, fixed) + radius(source, weight_error)
+    return a + c, b + d, symmetric
+
+
+def bound(terms, width, source_bits, weight_bits, unit, source_unit=None, observer_group=None):
     """Bound signed decoded error and a conservative ordered FP32 allowance."""
-    lower = upper = absolute = magnitude = issue = 0
+    lower = upper = absolute = magnitude = issue = updates = 0
+    observer_group = observer_group or width
     for term in terms:
         for start in range(0, len(term.source), width):
             left = term.source[start:start + width]
@@ -32,12 +40,14 @@ def bound(terms, width, source_bits, weight_bits, unit, source_unit=None):
             weights = fixed if weight_bits is None else quantize(fixed, weight_bits)
             source_error = tuple(a - b for a, b in zip(source, left, strict=True))
             weight_error = tuple(a - b for a, b in zip(weights, fixed, strict=True))
-            a, b = signed_support(source_error, fixed)
-            c, d = signed_support(source, weight_error)
-            added = tuple(term.coefficient * value for value in (a + c, b + d))
-            lower += min(added)
-            upper += max(added)
-            absolute += abs(term.coefficient) * (radius(source_error, fixed) + radius(source, weight_error))
+            for first in range(0, len(left), observer_group):
+                group = slice(first, first + observer_group)
+                a, b, delta = partial_support(source[group], fixed[group], source_error[group], weight_error[group])
+                added = (term.coefficient * a, term.coefficient * b)
+                lower += min(added)
+                upper += max(added)
+                absolute += abs(term.coefficient) * delta
+                updates += 1
             magnitude += abs(term.coefficient) * radius(source, weights)
             issue += 1
     # Every partial dot and accumulation error is propagated by at
@@ -49,7 +59,7 @@ def bound(terms, width, source_bits, weight_bits, unit, source_unit=None):
     normal = -(-(2 * depth * magnitude) // (1 << 24))
     coefficient = max(abs(term.coefficient) for term in terms)
     subnormal = 2 * depth * coefficient * (1 << max(0, -149 - unit))
-    return dict(lower=lower, upper=upper, absolute=absolute, roundoff=normal + subnormal)
+    return dict(lower=lower, upper=upper, absolute=absolute, roundoff=normal + subnormal, updates=updates)
 
 
 def verify(terms, budget, result):
