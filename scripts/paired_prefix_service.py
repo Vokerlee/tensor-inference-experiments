@@ -7,7 +7,7 @@ from learned_gemm_causal_scales import BANKS, BLOCKS, K, LANES, WORD, bank_reads
 
 RATES = (128, 512, 2048)
 METHODS = ("truth", "ideal_reference", "anchor_signed", "anchor_unsigned_error",
-           "probe4", "probe8", "probe16")
+           "probe4", "probe8", "probe16", "anchor_tight", "tight_ideal_reference")
 
 
 def issue(releases, ticks, clock=0):
@@ -78,6 +78,9 @@ def service(prefix, shared, ticks, rate, slack, pack_ticks=2):
         counts[name] = sum(work for _, work in (*probe_reads, *probe_jobs))
         ready[name] = observer(probe_jobs, rate) + 1
     assert all(value >= ready["ideal_reference"] for key, value in ready.items() if key not in ("truth", "anchor_unsigned_error"))
+    for target, original in (("anchor_tight", "anchor_signed"), ("tight_ideal_reference", "ideal_reference")):
+        counts[target] = counts[original]
+        ready[target] = ready[original]
     tail_values = K * (BLOCKS - prefix)
     return dict(shared=shared, issue_ticks=ticks, rate=rate, window_stress=slack, prefix_end=prefix_end,
                 wide_end=wide_end, narrow_end=narrow_end, decision_deadline=first_tail_issue,

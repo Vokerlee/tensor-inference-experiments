@@ -17,6 +17,7 @@ from ltx_resident_context_replay import GEMM, parent
 from paired_prefix_bound import add, controls, pair_energy, prefix_encloses, scaled, subtract
 from paired_prefix_service import study as study_service
 from parametric_receiver_admission import budget_coefficients, covered
+from receiver_spectral_information import controls as spectral_controls, spectral_window
 
 
 DIVISORS = (16, 32, 64, 128)
@@ -80,6 +81,11 @@ def decisions(energy, divisor, low, high):
         verdicts[f"probe{count}"] = covered((budget_coefficients(floor, signed_error, divisor),), low, high)
         verdicts[f"probe{count}_ideal_error"] = covered((budget_coefficients(floor, exact_error, divisor),), low, high)
     verdicts["ideal_reference"] = covered((budget_coefficients(reference, signed_error, divisor),), low, high)
+    verdicts["tight_ideal_reference"] = covered((budget_coefficients(reference, energy["tight_error_bound"], divisor),), low, high)
+    verdicts["optimistic_ideal_reference"] = covered(
+        (budget_coefficients(reference, energy["optimistic_error_bound"], divisor),), low, high)
+    verdicts["anchor_tight"] = prefix_encloses(anchor, energy["tight_tail_bound"], energy["tight_error_bound"],
+                                              divisor, low, high)
     verdicts["anchor_signed"] = prefix_encloses(anchor, bound, signed_error, divisor, low, high)
     verdicts["anchor_exact_tail"] = prefix_encloses(anchor, energy["exact_tail"], signed_error, divisor, low, high)
     verdicts["anchor_exact_error"] = prefix_encloses(anchor, bound, exact_error, divisor, low, high)
@@ -95,7 +101,10 @@ def decisions(energy, divisor, low, high):
         covered((subtract(add(scaled(bound, 1 + theta), scaled(error, 1 + 1 / theta)), anchor),), low, high)
         for theta in (Fraction(1, 4), Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4))
     )
-    assert all(not admitted or truth for admitted in verdicts.values())
+    assert all(not admitted or truth for name, admitted in verdicts.items() if name != "optimistic_ideal_reference")
+    assert not verdicts["ideal_reference"] or verdicts["tight_ideal_reference"]
+    assert not verdicts["tight_ideal_reference"] or verdicts["optimistic_ideal_reference"]
+    assert not verdicts["anchor_signed"] or verdicts["anchor_tight"]
     assert not verdicts["anchor_unsigned_error"] or verdicts["anchor_signed"]
     assert not verdicts["anchor_young"] or verdicts["anchor_signed"]
     assert not verdicts["anchor_signed"] or verdicts["ideal_reference"]
@@ -106,18 +115,22 @@ def decisions(energy, divisor, low, high):
     return dict(divisor=divisor, low=low, high=high, accepted=verdicts)
 
 
-def pair_evidence(left, right, cap, lanes, pairing):
+def pair_evidence(left, right, spectral, lanes, pairing):
     physical = {name: pair_energy(left[name], right[name])
                 for name in ("anchor", "reference", "input", "residual", "errors", "tail")}
     probes = {str(count): pair_energy([left["reference"][i] for i in indices], [right["reference"][i] for i in indices])
               for count, indices in lanes.items()}
-    error_upper = scaled(physical["residual"], cap)
-    tail_upper = scaled(physical["input"], cap)
+    error_upper = scaled(physical["residual"], spectral["baseline"])
+    tail_upper = scaled(physical["input"], spectral["baseline"])
     assert loewner_upper(physical["errors"], error_upper) and loewner_upper(physical["tail"], tail_upper)
     assert all(loewner_upper(floor, physical["reference"]) for floor in probes.values())
     energy = dict(anchor=physical["anchor"], reference=physical["reference"], exact_error=physical["errors"],
                   signed_error_bound=error_upper, exact_tail=physical["tail"], signed_tail_bound=tail_upper,
-                  probes=probes)
+                  probes=probes, tight_error_bound=scaled(physical["residual"], spectral["upper"]),
+                  tight_tail_bound=scaled(physical["input"], spectral["upper"]),
+                  optimistic_error_bound=scaled(physical["residual"], int(spectral["lower"])))
+    assert loewner_upper(physical["errors"], energy["tight_error_bound"])
+    assert loewner_upper(physical["tail"], energy["tight_tail_bound"])
     verdicts = [decisions(energy, div, *interval) for div, interval in product(DIVISORS, RANGES)]
     return dict(left=left["row"], right=right["row"], pairing=pairing,
                 exponents=[left["exponents"], right["exponents"]], energy=energy, decisions=verdicts)
@@ -134,16 +147,19 @@ def experiment():
     cases = []
     for prefix, bits in PREFIXES.items():
         suffix = tail_kernel(full, prefix)
-        cap = spectral_cap(gram(list(zip(*suffix.matrix, strict=True))))
+        covariance = gram(list(zip(*suffix.matrix, strict=True)))
+        spectral = spectral_window(covariance, spectral_cap(covariance))
         raw = sources(source_rows, bias, full, suffix, prefix, bits)
         saved = {(row["row"], row["mode"]): row for row in source_archive["rows"] if row["width"] == 23}
         if prefix == 0:
             assert all(tuple(saved[row["row"], "lane"]["solution"]) == row["exponents"] for row in raw)
-        records = [pair_evidence(raw[left], raw[right], cap, lanes, kind)
+        records = [pair_evidence(raw[left], raw[right], spectral, lanes, kind)
                    for kind, pairs in (("adjacent", ((i, i + 1) for i in range(0, 48, 2))),
                                        ("halves", ((i, i + 24) for i in range(24))))
                    for left, right in pairs]
-        cases.append(dict(prefix=prefix, width=bits, spectral_cap=cap, pairs=records))
+        cases.append(dict(prefix=prefix, width=bits, spectral_cap=spectral["baseline"],
+                          spectral_window=dict(**{key: value for key, value in spectral.items() if key != "lower"},
+                                               lower=int(spectral["lower"])), pairs=records))
     return dict(source=digest, layer=source["layer"], selected=source["selected"], lanes=lanes, cases=cases)
 
 
@@ -153,7 +169,8 @@ def main():
     args = parser.parse_args()
     checks = controls()
     learned = experiment()
-    report = dict(controls=checks, gemm=learned, service=study_service(learned["cases"]))
+    report = dict(controls=checks, gemm=learned, service=study_service(learned["cases"]),
+                  spectral_controls=spectral_controls())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
