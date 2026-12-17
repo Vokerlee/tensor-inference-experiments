@@ -77,7 +77,8 @@ def latest_opening(mirrored, phases):
     phases = tuple(phases)
     if not phases or any(p.release >= p.deadline for p in phases):
         return None
-    reverse = tuple(Phase(p.beats, horizon - p.deadline, horizon - p.release,
+    reverse = tuple(Phase(p.beats, horizon - p.deadline,
+                          horizon - (p.release if i else max(p.release, p.gap)),
                           phases[i + 1].gap if i + 1 < len(phases) else 0)
                     for i, p in reversed(tuple(enumerate(phases))))
     placed = mirrored.place(reverse)
