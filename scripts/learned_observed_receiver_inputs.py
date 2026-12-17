@@ -8,7 +8,7 @@ import json
 
 from contrast_operand_error_bound import bound
 from contrast_operand_lowering import (
-    INPUT, KERNEL_X2, Term, arithmetic, exact, flatten, pair_terms, round_binary, source_terms,
+    INPUT, KERNEL_X2, Term, arithmetic, exact, flatten, pair_terms, quantize, round_binary, source_terms,
 )
 from learned_column_observer_inputs import PROTOCOL as GEMM_PROTOCOL, captured
 from learned_spatial_contrast_lowering import matrix, patches_and_weights
@@ -30,10 +30,10 @@ class Value:
     fine_updates: int
 
 
-def execute(terms, unit, bits, bias=0):
+def execute(terms, unit, bits, bias=0, quantize_weights=True):
     """Run the candidate and separately bound its error using group summaries."""
     width = 128 if bits is None else 256
-    weight_bits = None if bits is None else 8
+    weight_bits = 8 if bits is not None and quantize_weights else None
     proof = bound(terms, width, bits, weight_bits, unit)
     fine = bound(terms, width, bits, weight_bits, unit, observer_group=32)
     result = arithmetic(terms, width, bits, weight_bits, unit)
@@ -88,16 +88,21 @@ def sana():
                        source_groups=groups, values=values)
 
 
-def gemm():
+def gemm(fixed=False):
     specification = json.loads(GEMM_PROTOCOL.read_bytes())
     weights, rows, bias, _, keys = captured(specification)
+    if fixed:
+        weights = [flatten(quantize(row[start:start + 256], 8) for start in range(0, len(row), 256))
+                   for row in weights]
     for ordinal in range(0, len(rows), 2):
         terms = [(Term(tuple(source), tuple(weight), 1),) for source in rows[ordinal:ordinal + 2]
                  for weight in weights]
-        values = {mode: tuple(execute(row, keys["common_exponent"], bits, bias[i % len(bias)])
+        values = {mode: tuple(execute(row, keys["common_exponent"], bits, bias[i % len(bias)],
+                                      quantize_weights=not fixed)
                               for i, row in enumerate(terms))
                   for mode, bits in (("wide", None), ("d8", 8), ("d4", 4))}
-        yield dict(domain="gemm", identity=(keys["layer"], *keys["selected"][ordinal:ordinal + 2]),
+        yield dict(domain="gemm-fixed" if fixed else "gemm",
+                   identity=(keys["layer"], *keys["selected"][ordinal:ordinal + 2]),
                    unit=keys["common_exponent"], raw_bytes=2 * 768 * 2,
                    source_groups={"wide": (12, 128), "d8": (6, 256), "d4": (6, 256)}, values=values)
 
