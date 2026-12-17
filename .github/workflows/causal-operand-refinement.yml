@@ -59,6 +59,7 @@ jobs:
                       /scripts/conv_scale_window.py
                       /scripts/fragment_transport.py
                       /scripts/inverse_state_schedule.py
+                      /scripts/int4_operand_refinement.py
                       /scripts/learned_causal_refinement.py
                       /scripts/learned_column_observer_inputs.py
                       /scripts/learned_gemm_causal_scales.py

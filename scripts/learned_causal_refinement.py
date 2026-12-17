@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from causal_operand_refinement import CodecProfile, controls, simulate
+from int4_operand_refinement import study as int4_study
 from learned_operand_link import decisions, feed_calendar, reclaim, scheduled
 from learned_protected_cohorts import releases
 from ltx_causal_refinement import study as convolution
@@ -99,7 +100,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    results = dict(controls=checks, gemm=experiment(), convolution=convolution(), screening=screen_study())
+    results = dict(controls=checks, gemm=experiment(), convolution=convolution(), screening=screen_study(), int4=int4_study())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(results, allow_nan=False).encode(), mtime=0))
