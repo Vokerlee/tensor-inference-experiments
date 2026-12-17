@@ -46,7 +46,7 @@ def groups(observations, width, rank, signs):
     lengths = np.diff(boundaries)
     assert np.all(lengths > 0)
     normalized = np.sqrt(lengths)
-    inner = observations[:, boundaries[:-1]:boundaries[-1]] * signs
+    inner = observations * signs
     return np.add.reduceat(inner, boundaries[:-1], axis=1) / normalized
 
 
