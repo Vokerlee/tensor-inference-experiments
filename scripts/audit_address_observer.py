@@ -22,7 +22,7 @@ from receiver_column_partitions import Partition, worst_window_load
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "reports/statistics/2026-12-17-quantizer-cell-risk"
-MODES = ("base", "parity", "selected-bit", "split-parity")
+MODES = ("base", "parity", "selected-bit", "minimax-bit", "split-parity")
 BUDGETS = (0, 24)
 FORMATS = (8, 4)
 DIVISORS = (16, 32, 64, 128)
@@ -39,7 +39,7 @@ def controls():
         for layout in (Partition((((0, 1, 2, 3, 4),),)), Partition((((0, 1, 3), (2, 4)),))):
             part = split_on_address(layout, sizes, (0,))
             refined = PartitionReceiver.compile(matrix, gram, part, signs, 0)
-            for mode in ("parity", "selected-bit"):
+            for mode in ("parity", "selected-bit", "minimax-bit"):
                 plan = AddressReceiver.compile(matrix, gram, layout, signs, 0, sizes, mode)
                 for src in product((-3, -1, 0, 2), repeat=5):
                     delta = np.asarray(src, dtype=object)
@@ -91,7 +91,7 @@ def frozen_partition(groups, sizes):
 
 
 def compile_observer(matrix, gram, sizes, signs, layout, exponent, mode):
-    if mode in ("parity", "selected-bit"):
+    if mode in ("parity", "selected-bit", "minimax-bit"):
         address = AddressReceiver.compile(matrix, gram, layout, signs, exponent, sizes, mode)
         bits = [0]*len(sizes)
         for contrast in address.contrasts:
@@ -107,10 +107,13 @@ def model(base, active, addresses, width, lanes, packets, mode):
     observed = len(base.factors)
     metadata = (width*((max(map(len, active.packets))-1).bit_length()+1)+7)//8
     metadata += observed*(observed+1)
-    if mode == "selected-bit":
+    if mode in ("selected-bit", "minimax-bit"):
         metadata += (3*packets+7)//8
+    probe_peak = max((min(c.span.stop, start+32) - max(c.span.start, start)
+                      for c in addresses for start in range(0, width, 32)), default=0)
     return dict(observed=observed, groups=groups, static_bytes=metadata,
                 window_peak=worst_window_load(active, width, 32),
+                probe_window_peak=probe_peak,
                 source_slots=4*width + sum(c.span.stop-c.span.start for c in addresses) + 3*observed,
                 vector_slots=2*lanes + 2*observed**2 + 4*packets,
                 orthogonal_scale_bits=base.common.bit_length())
