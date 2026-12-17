@@ -122,8 +122,8 @@ def mask_rows(cases, raw, masked_error):
             for sector, divisor in cases]
 
 
-def study():
-    identity, pairs, _, _ = measured_source()
+def study(measured):
+    identity, pairs, _, _ = measured
     cases = tuple(product(SECTORS, RELATIVE))
     results = []
     for pair in pairs:
@@ -146,8 +146,8 @@ def study():
 
 
 
-def rank_one_study():
-    identity, pairs, weight, outputs = measured_source()
+def rank_one_study(measured):
+    identity, pairs, weight, outputs = measured
     profile = preprocess(weight, compile_direction(weight))
     rows = []
     for pair in pairs:
