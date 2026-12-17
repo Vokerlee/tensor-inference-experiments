@@ -12,8 +12,8 @@ from ltx_partial_tile_accuracy import POINTS, VECTORS, panel_tiles
 from ltx_partial_tile_service import ROUTES, device_receiver, tile_schedules
 from ltx_receiver_omission import FULL, admits, compile_receiver, controls, direct_check, kept_sites
 from receiver_omission_frontier import (
-    best_region, controls as frontier_controls, exact_lattice, greedy_prefix, independent_tiles, possibilities,
-    region_frontier,
+    best_region, checkpoint_budgets, controls as frontier_controls, exact_lattice, greedy_prefix,
+    independent_tiles, possibilities, region_frontier,
 )
 
 
@@ -65,6 +65,20 @@ def best_choice(choices, energy, divisor, full=False):
                 and admits(option[1], energy, divisor)), default=None)
 
 
+def checkpoint_storage(channels, step):
+    """Conservative output staging and one raw source copy until each commit."""
+    tiles = tuple(product(range(2), repeat=3))
+    points = []
+    for first in range(0, len(tiles), step):
+        required = {(t + dt, 2 * y + dy, 2 * x + dx)
+                    for t, y, x in tiles[first:first + step]
+                    for dt, dy, dx in product(range(3), range(4), range(4))}
+        points.append(len(required))
+    return dict(raw_bytes=2 * max(points) * channels,
+                raw_positions=max(points),
+                dense_output_bytes=4 * 4 * 128 * step)
+
+
 def append_region(cohorts, channels, operator, region, receiver, compiled, witnesses):
     refs, tables, scale = exact_lattice(compiled)
     total = sum(refs)
@@ -82,6 +96,14 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
         budgets = tuple(sum(refs[:i + 1]) // div**2 for i in range(len(refs)))
         prefix = best_region(region_frontier(partial, budgets), total, div)
         greedy = greedy_prefix(partial, budgets)
+        checkpoints = [best_region(region_frontier(partial, checkpoint_budgets(budgets, step)), total, div)
+                       for step in (2, 4)]
+        unskipped_checkpoints = [
+            best_region(region_frontier(fixed_extent, checkpoint_budgets(budgets, step)), total, div)
+            for step in (1, 2, 4)
+        ]
+        for earlier, later in zip((prefix, *checkpoints), (*checkpoints, shared), strict=True):
+            assert earlier is None or later is not None and earlier[0] >= later[0]
         assert prefix is None or shared is not None and shared[0] <= prefix[0]
         assert local is None or prefix is not None and prefix[0] <= local[0]
         assert greedy is None or prefix is not None and prefix[0] <= greedy[0]
@@ -110,12 +132,19 @@ def append_region(cohorts, channels, operator, region, receiver, compiled, witne
         cohorts[f"{key}/greedy"] += int(greedy is not None)
         cohorts[f"{key}/global-over-prefix-coverage"] += int(prefix is None and shared is not None)
         cohorts[f"{key}/greedy-stranded"] += int(prefix is not None and greedy is None)
+        for step, candidate in zip((2, 4), checkpoints, strict=True):
+            cohorts[f"{key}/checkpoint-{step}"] += int(candidate is not None)
+            if candidate is not None and shared is not None:
+                cohorts[f"{key}/checkpoint-{step}-extra-issues"] += candidate[0] - shared[0]
+        for step, candidate in zip((1, 2, 4), unskipped_checkpoints, strict=True):
+            cohorts[f"{key}/full-checkpoint-{step}"] += int(candidate is not None)
         if prefix is not None and shared is not None:
             cohorts[f"{key}/prefix-extra-issues"] += prefix[0] - shared[0]
             cohorts[f"{key}/prefix-cost-gap-regions"] += int(prefix[0] > shared[0])
         if prefix is not None and greedy is not None:
             cohorts[f"{key}/greedy-extra-issues"] += greedy[0] - prefix[0]
-        report.append([div, *(short(entry, scale) for entry in (full, local, shared, prefix, greedy))])
+        report.append([div, *(short(entry, scale) for entry in
+                              (full, local, shared, prefix, greedy, *checkpoints, *unskipped_checkpoints))])
     return report
 
 
@@ -181,7 +210,9 @@ def compare():
     assert len(records) == 232 * len(VECTORS)
     return dict(control_configurations=checked, frontier_configurations=exact_cases, region=cohorts,
                 physical=time_totals, witnesses=witnesses, records=records,
-                error_tables=summaries, selected_controls=local_witnesses)
+                error_tables=summaries, selected_controls=local_witnesses,
+                checkpoint_bytes={channels: {step: checkpoint_storage(channels, step) for step in (1, 2, 4, 8)}
+                                  for channels in (128, 256, 512, 1024)})
 
 
 def main():
