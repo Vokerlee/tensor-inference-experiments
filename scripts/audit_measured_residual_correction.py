@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 import gzip
 import json
-from math import ceil, frexp
+from math import frexp
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +12,7 @@ import numpy as np
 from audit_paired_activation_rounding import FORMATS, encode, packets
 from learned_rank_geometry_inputs import wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
-from measured_residual_correction import RANKS, controls, prepare, sign_basis, singular_basis
+from measured_residual_correction import RANKS, controls, nullspace_witness, prepare, sign_basis, singular_basis
 from protected_normalization_radius import point_limit
 
 
@@ -47,13 +47,16 @@ def prepare_programs(weights):
     directions = singular_basis(weights)
     width = weights.shape[1]
     out = {}
+    opposites = {}
     for method in ("signed", "singular"):
         out[method] = {}
         for count in RANKS:
             basis = (directions[:, :count] if method == "singular" else
                      sign_basis(width, count, directions[:, 0]))
             out[method][str(count)] = prepare(weights, basis)
-    return out
+            if method == "signed":
+                opposites[str(count)] = nullspace_witness(weights, directions, basis)
+    return out, opposites
 
 
 def evaluate(raw, residual, wide, weights, target, floor_square, programs, head):
@@ -122,6 +125,7 @@ def rounding(case, weights):
 
 def study():
     records = []
+    structural = []
     for case in wan(outputs=2*N):
         exponent = frexp(float(np.max(np.abs(case.weights))))[1]
         weights = np.ldexp(case.weights,-exponent)
@@ -132,7 +136,9 @@ def study():
             errors[head] = 0.
             for transform in ("rms", "centered"):
                 _, prepared, _ = domain(captured[0][2], errors, head, transform)
-                programs = prepare_programs(prepared)
+                programs, opposites = prepare_programs(prepared)
+                structural.append(dict(identity=case.identity, route=case.route, head=head_number,
+                                       continuation=transform, structural=opposites))
                 for row, source, wide, variants in captured:
                     target, _, floor_square = domain(wide, errors, head, transform)
                     for name, delta in variants.items():
@@ -140,7 +146,7 @@ def study():
                         records.append(dict(identity=case.identity, row=row, route=case.route, format=name,
                                             head=head_number, continuation=transform, **scores))
     assert len(records) == 192
-    return records
+    return records, structural
 
 
 def summary(records):
@@ -162,8 +168,8 @@ def main():
     args = parser.parse_args()
     args.output.resolve().relative_to(Path.cwd()/"results")
     checks = controls()
-    rows = study()
-    result = dict(controls=checks, records=rows, counts=summary(rows))
+    rows, structural = study()
+    result = dict(controls=checks, records=rows, counts=summary(rows), structural=structural)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output/"report.json.gz").write_bytes(
         gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
