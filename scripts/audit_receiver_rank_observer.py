@@ -34,11 +34,38 @@ def first_rank(ladder, field, caps):
     return min(acceptable, default=None)
 
 
-def mean_score(cost, high, low, accepted, rate):
+def mean_score(cost, high, low, accepted, rate, already_issued):
     probe = -(-cost // rate)
-    guarded = [probe + (low if allow else high) for allow in accepted]
+    if already_issued:
+        guarded = [probe + low + (0 if allow else high) for allow in accepted]
+        overlapped = [max(probe, low) + (0 if allow else high) for allow in accepted]
+    else:
+        guarded = [probe + (low if allow else high) for allow in accepted]
+        overlapped = guarded
     return dict(probe_ticks=probe, guarded_ticks=sum(guarded), baseline_ticks=len(accepted) * high,
-                ideal_overlap_ticks=sum(max(probe, low) if allow else high + probe for allow in accepted))
+                ideal_overlap_ticks=sum(overlapped))
+
+
+def early_reference(case, mode, rank, spectrum, directions, signs, original):
+    """Lower bound on the same linear receiver before the first full issue."""
+    if case.receiver == "relu" or not rank:
+        return None
+    operator = case.weights
+    if mode == "canonical":
+        head = directions[:rank]
+        left = (operator @ head.T) / np.sqrt(spectrum[:rank])
+        visible = (original @ head.T) * np.sqrt(spectrum[:rank]) + case.bias @ left
+        return energy(visible)
+    if mode == "packet-energy":
+        return None
+    from receiver_rank_observer import groups
+    projections = groups(original, operator.shape[1], rank, signs)
+    response = groups(operator, operator.shape[1], rank, signs)
+    known = projections @ response.T + case.bias
+    remainder = np.maximum(0.0, energy(original) - energy(projections))
+    covariance = operator @ operator.T - response @ response.T
+    sigma = max(0.0, float(np.linalg.eigvalsh(covariance)[-1]))
+    return np.square(np.maximum(0.0, np.sqrt(energy(known)) - np.sqrt(sigma * remainder)))
 
 
 def judge(case, bits, totals):
@@ -46,6 +73,7 @@ def judge(case, bits, totals):
     true = energy(observed - ref)
     ref_energy, visible = energy(ref), energy(observed)
     count, width = errors.shape
+    original = np.asarray(case.inputs, dtype=np.float64)
     out_lanes = case.weights.shape[0]
     ranks = range(out_lanes + 1)
     spectrum, vectors, ladder = canonical(case.weights, errors, ranks)
@@ -66,6 +94,12 @@ def judge(case, bits, totals):
                                                          signs if mode == "signed" else np.ones(width))
     widths = tuple(min(256, n - start) for n in (case.scale_groups or (width,)) for start in range(0, n, 256))
     series["packet-energy", 0] = packet_energy(case.weights, errors, widths)
+    early = {}
+    for (mode, rank), result in series.items():
+        signs_used = signs if mode == "signed" else np.ones(width)
+        early[mode, rank] = early_reference(case, mode, result["actual"], spectrum, vectors, signs_used, original)
+        if early[mode, rank] is not None:
+            assert np.all(early[mode, rank] <= ref_energy + np.maximum(ref_energy, 1.0) * 1e-10)
     for divisor in DIVISORS:
         known = ref_energy / divisor**2
         runtime = visible / (divisor + 1)**2
@@ -98,15 +132,30 @@ def judge(case, bits, totals):
             else:
                 pricing = meters(mode, result["actual"], width, out_lanes, selection=result.get("selection_madds", 0))
             priced = {}
+            bound = early[mode, rank]
+            early_accepted = None if bound is None else qualify(certificate, bound / divisor**2)
+            if early_accepted is not None:
+                assert np.all(~early_accepted | realized)
+                totals[f"{prefix}/early-accepted"] += int(np.count_nonzero(early_accepted))
             if case.domain != "sana":
                 for rate in RATES:
-                    total = mean_score(pricing["scalar_operations"], case.K128, case.K256, arrived, rate)
+                    total = mean_score(pricing["scalar_operations"] + out_lanes, case.K128, case.K256,
+                                       arrived, rate, already_issued=True)
                     priced[str(rate)] = total
                     totals[f"{prefix}/{rate}/guarded-ticks"] += total["guarded_ticks"]
                     totals[f"{prefix}/{rate}/baseline-ticks"] += total["baseline_ticks"]
                     totals[f"{prefix}/{rate}/ideal-overlap-ticks"] += total["ideal_overlap_ticks"]
+                    if early_accepted is not None:
+                        reference_observe = (width * result["actual"] if mode == "canonical"
+                                             else width + out_lanes * result["actual"]) + out_lanes
+                        pre = mean_score(pricing["scalar_operations"] + reference_observe,
+                                         case.K128, case.K256, early_accepted, rate, already_issued=False)
+                        priced[f"early-{rate}"] = pre
+                        totals[f"{prefix}/{rate}/early-ticks"] += pre["guarded_ticks"]
+                        totals[f"{prefix}/{rate}/early-baseline-ticks"] += pre["baseline_ticks"]
             reports.append(dict(mode=mode, rank=rank, actual_rank=result["actual"], divisor=divisor,
                                 accepted=int(np.count_nonzero(arrived)),
+                                early_accepted=None if early_accepted is None else int(np.count_nonzero(early_accepted)),
                                 error_over_true_median=float(np.median(ratios)) if len(ratios) else None,
                                 **pricing, modeled_ticks=priced))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, bits=bits,
