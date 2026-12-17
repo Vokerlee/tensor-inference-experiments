@@ -13,6 +13,7 @@ from gemm_receiver_route_selection import MODES, PARENT, graph
 from learned_gemm_causal_scales import PROTOCOL, captured, chunks, compile_kernel, encode, exact_norm_accept, output
 from receiver_sign_information import parity_graph, robust_cut
 from route_coupling_certificate import certificate, compile_with_gram, controls, dot, row_gram
+from route_coupling_payment import ledger, tail_control
 from wan_route_coupling import study as wan
 
 
@@ -97,7 +98,10 @@ def interactions(cases, bank, sources, deltas):
             first = certificate(bank, projected[i], projected[j], moments, count)
             early = certificate(bank, projected[i], projected[j], moments, count, dyadic=True)
             assert early[0] <= first[0] <= gold <= first[1] <= early[1]
-            profiles.append(dict(lanes=count, exact=first, dyadic=early))
+            tail_lo, tail_hi, guess = tail_control(deltas[i], deltas[j], projected[i], projected[j], count, bank.gain)
+            assert tail_lo <= gold <= tail_hi
+            profiles.append(dict(lanes=count, exact=first, dyadic=early,
+                                 oracle_tail=(tail_lo, tail_hi), partial_guess=guess))
         records.append(dict(edge=(i, j), gold=gold, intervals=profiles))
     return records
 
@@ -150,7 +154,14 @@ def gemm():
             study.append(dict(representation=name, policy=policy, scale_power=power, dimension=len(rows[0]),
                               upper=bank.upper, gain=gain, order=bank.order, edges=reports,
                               graph=graph_controls(reference, reports, bank)))
-    return dict(capture=identity, rows=len(deltas), edges=len(pairs), variants=study)
+        if name == "balanced":
+            expanded = COUNTS + (32, 64, 128)
+            bank = compile_with_gram(rows, gram, expanded, "deletion", gain)
+            frontier = interactions(pairs, bank, sources, deltas)
+            dimension = len(rows[0])
+            payments = ledger(8, 12, dimension, 8 * 128 * 768, expanded)
+    return dict(capture=identity, rows=len(deltas), edges=len(pairs), variants=study,
+                expanded_pilots=frontier, payments=payments)
 
 
 def main():
