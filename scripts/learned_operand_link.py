@@ -11,7 +11,7 @@ from bf16_operand_extension import study_extensions
 from learned_protected_cohorts import releases
 from ltx_operand_link import transport
 from ltx_resident_context_replay import ROOT, parent
-from operand_link_reservation import Operand, controls, occupy, replay, UNIT, WIDE_HALF
+from operand_link_reservation import Operand, controls, deadline_witnesses, occupy, replay, UNIT, WIDE_HALF
 from paired_prefix_service import observer
 from protected_cohort_schedule import Profile, simulate
 
@@ -131,12 +131,61 @@ def learned():
     return dict(parent=digest, records=rows)
 
 
+
+def exact_extension_check(item, row, bandwidth, cast, aligned, sideband):
+    """Optimistic per-packet deadline check for a conditional exact extension.
+
+    Other packets and decoder service are removed. A failure at this
+    earliest possible schedule is a deadline miss for the tested
+    packed-first, suffix-after-report policy, at its declared lengths.
+    """
+    prefix = 256 if sideband else 260
+    prefix_end = item.right_ready + cast + int(sideband) + ceil_div(prefix, bandwidth)
+    left, right = row["half_suffix_bytes"]
+    start = max(prefix_end, item.decision)
+    left_end = start + ceil_div(left, bandwidth)
+    right_end = (left_end + ceil_div(right, bandwidth) if aligned
+                 else start + ceil_div(left + right, bandwidth))
+    return dict(left=left_end, right=right_end, bytes=prefix + left + right + 4 * int(sideband),
+                feasible=left_end <= item.first_issue and right_end <= item.last_issue)
+
+
+def recheck_late_guard(extensions):
+    capture, digest = parent(PARENT, "report.json.gz")
+    numerical = capture["source"]["pairs"]
+    by_row = {row["row"]: row for row in extensions["learned"]["rows"]}
+    inputs = releases(4, "resident")
+    records = []
+    for bandwidth, ticks, delay, (aligned, sideband) in product((128, 256), (1, 4), (0, 2, 4, 8),
+                                                               ((False, False), (True, True))):
+        cal = feed_calendar(inputs, bandwidth, ticks, aligned)
+        stamps = {row: ready + delay for row, ready in decisions(cal, 128, 4, 2, 1).items()}
+        for start in range(0, len(numerical), 4):
+            pair_group = numerical[start:start+4]
+            mask = tuple(next(v for v in pair["verdicts"] if
+                              (v["low"], v["high"], v["divisor"]) == (0, 1, 64))["accepted"]
+                         for pair in pair_group)
+            operands, keys = scheduled(cal, mask, stamps)
+            output = outcomes(cal, operands, keys, bandwidth, ticks, 2, aligned, sideband)
+            fallbacks = []
+            for item, (row, block) in zip(operands, keys, strict=True):
+                if item.eligible and not item.admitted:
+                    reference = by_row[pair_group[row // 2]["right"]]
+                    fallbacks.append(dict(capture_row=reference["row"],
+                                          **exact_extension_check(item, reference, bandwidth, 2, aligned, sideband)))
+            records.append(dict(bandwidth=bandwidth, issue_ticks=ticks, guard_delay=delay,
+                                aligned=aligned, sideband=sideband, cohort=start//4, mask=mask,
+                                matrix_deadline=cal["matrix"], results=output, extensions=fallbacks))
+    return dict(parent=digest, records=records)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    report = dict(controls=checks, gemm=learned(), extension=study_extensions(), convolution=transport())
+    extension = study_extensions()
+    report = dict(controls=checks, gemm=learned(), extension=extension, convolution=transport(),
+                  pressure=recheck_late_guard(extension), witnesses=deadline_witnesses())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))

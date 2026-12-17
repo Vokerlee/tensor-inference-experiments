@@ -298,3 +298,22 @@ def slot_controls():
             assert feasible == (latest(messages, 0, capacity, 4) is not None)
             checked += 1
     return checked
+
+
+def deadline_witnesses():
+    """Cover a useful speculation case and its observationally identical rejection."""
+    cases = []
+    for admitted in (False, True):
+        # By report time 5 the three occupied packed beats no longer
+        # fit before the first wide deadline 7. Earlier idle beats exist.
+        item = Operand(1, 2, 7, 9, 5, admitted)
+        rows = {mode: replay((item,), 128, mode, 1, aligned=True, included_trace=True)
+                for mode in ("wide", "wait", "eager", "cutoff")}
+        assert not rows["wait"]["accepted"]
+        assert bool(rows["eager"]["accepted"]) == admitted
+        assert bool(rows["cutoff"]["accepted"]) == admitted
+        if not admitted:
+            assert rows["eager"]["data_bytes"] == rows["wide"]["data_bytes"] + 260
+            assert rows["eager"]["arrivals"] == rows["wide"]["arrivals"]
+        cases.append(dict(admitted=admitted, records=rows))
+    return cases
