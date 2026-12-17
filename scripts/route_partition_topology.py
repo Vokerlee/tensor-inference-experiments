@@ -83,7 +83,7 @@ def interfaces(groups, edges):
     return endpoints
 
 
-def tree_capacity(graph, ports, size):
+def tree_capacity(graph, ports, size, windows):
     """Minimum capacity after closing mandatory port sets along unique paths."""
     parent = [-1] * len(graph)
     depth = [0] * len(graph)
@@ -117,42 +117,59 @@ def tree_capacity(graph, ports, size):
                 roots[find(i)] = find(up)
                 i = up
     total = [0] * len(graph)
-    for vertex, weight in enumerate(size):
-        total[find(vertex)] += weight
+    partition = tuple(find(vertex) for vertex in range(len(graph)))
+    if windows is not None and not fits(partition, windows):
+        return None
+    for root, weight in zip(partition, size, strict=True):
+        total[root] += weight
     return max(total)
 
 
-def minimum_local_capacity(vertices, edges, attachments, size):
+def fits(group, windows):
+    bounds = {}
+    for i, g in enumerate(group):
+        begin, end = windows[i]
+        a, b = bounds.get(g, (begin, end))
+        bounds[g] = max(a, begin), min(b, end)
+        if bounds[g][0] > bounds[g][1]:
+            return False
+    return True
+
+
+def minimum_local_capacity(vertices, edges, attachments, size, windows):
     """Solve one monochromatic component, with its external ports tied."""
     width = len(vertices)
     indices = {vertex: i for i, vertex in enumerate(vertices)}
     local = [(indices[i], indices[j]) for i, j in edges if i in indices and j in indices]
     graph = adjacency(width, local)
     constraints = [tuple(indices[i] for i in ports) for ports in attachments]
+    local_windows = None if windows is None else tuple(windows[v] for v in vertices)
     if len(local) == width - 1:
-        return tree_capacity(graph, constraints, [size[v] for v in vertices])
+        return tree_capacity(graph, constraints, [size[v] for v in vertices], local_windows)
     best = None
     for group in connected_forest_partitions(graph, local):
         if any(len({group[i] for i in ports}) > 1 for ports in constraints):
+            continue
+        if local_windows is not None and not fits(group, local_windows):
             continue
         counts = [0] * (max(group) + 1)
         for i, vertex in enumerate(vertices):
             counts[group[i]] += size[vertex]
         peak = max(counts)
         best = peak if best is None else min(best, peak)
-    assert best is not None
     return best
 
 
-def minimum_capacity(graph, edges, labels, size):
+def minimum_capacity(graph, edges, labels, size, windows=None):
     """Decompose a compatible forest refinement along monochromatic interfaces."""
     groups, members = monochromatic(graph, labels)
     if not forest(quotient(len(graph), groups, edges)):
         return None
     attachments = interfaces(groups, edges)
-    return max(minimum_local_capacity(part, edges,
-                                      [ports for (u, _), ports in attachments.items() if u == i], size)
-               for i, part in enumerate(members))
+    local = [minimum_local_capacity(part, edges,
+                                    [ports for (u, _), ports in attachments.items() if u == i],
+                                    size, windows) for i, part in enumerate(members)]
+    return None if any(value is None for value in local) else max(local)
 
 
 def labels_agree(labels, group):
