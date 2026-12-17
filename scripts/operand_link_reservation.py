@@ -272,3 +272,29 @@ def controls():
                     assert result["data_bytes"] == 3 * 512
                 checked += 1
     return checked
+
+
+def slot_controls():
+    """Compare reverse placement with forward EDF on small complete window grids."""
+    windows = [(first, stop) for first in range(3) for stop in range(first + 1, 5)]
+    checked = 0
+    for intervals in product(windows, repeat=3):
+        for units, capacity in product((1, 2), (1, 2)):
+            messages = [Message(i, "left", start, deadline, units)
+                        for i, (start, deadline) in enumerate(intervals)]
+            waiting = [(row.due, row.ready)
+                       for row in messages for _ in range(row.remaining)]
+            feasible = True
+            for tick in range(4):
+                if any(due <= tick for due, _ in waiting):
+                    feasible = False
+                    break
+                for _ in range(capacity):
+                    available = [work for work in waiting if work[1] <= tick]
+                    if not available:
+                        break
+                    waiting.remove(min(available))
+            feasible = feasible and not waiting
+            assert feasible == (latest(messages, 0, capacity, 4) is not None)
+            checked += 1
+    return checked
