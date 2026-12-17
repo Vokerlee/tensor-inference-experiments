@@ -75,7 +75,7 @@ def ranks(weights, coefficients):
     return dict(prefixes=sections, independent_denominators=independent, anchor_controls=anchors)
 
 
-def fixed_coefficients(values, source_unit, gamma):
+def represented_norms(values, source_unit):
     energy = [0] * K
     for p in range(SPATIAL):
         for i, value in enumerate(values[p * K:(p + 1) * K]):
@@ -92,21 +92,27 @@ def fixed_coefficients(values, source_unit, gamma):
         else:
             assert x <= (decoded(1) / 2)**2
         norms.append(norm)
+    return norms, energy
+
+
+def fixed_coefficients(values, source_unit, gamma):
+    norms, energy = represented_norms(values, source_unit)
     coefficients = [units(rounded_word(gain * norm)) for gain, norm in zip(gamma, norms, strict=True)]
     common = 1 / (sum(norms) / K + EPS)
     upper = [isqrt(e) for e in energy]
     return coefficients, common, energy, [n + int(n*n < e) for n, e in zip(upper, energy, strict=True)]
 
 
-def narrow_integer(values):
+def narrow_integer(values, bits=8):
     peak = max(map(abs, values))
-    needed = (peak + 126) // 127
+    limit = (1 << (bits - 1)) - 1
+    needed = (peak + limit - 1) // limit
     step = (1 << (needed - 1).bit_length()) if needed else 1
     result = []
     for value in values:
         quotient, rest = divmod(value, step)
         code = quotient + (2 * rest > step or (2 * rest == step and quotient % 2 != 0))
-        assert -127 <= code <= 127
+        assert -limit <= code <= limit
         result.append(code * step)
     return result
 
