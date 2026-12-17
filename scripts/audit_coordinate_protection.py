@@ -10,7 +10,9 @@ import json
 from math import fsum, isclose, sqrt
 from pathlib import Path
 
-from coordinate_protection import allocate, chord, credit, deflation_order, minimum_size, ratio_choice
+from coordinate_protection import (
+    allocate, chord, credit, deflation_order, minimum_size, ratio_choice, signed_reach, signed_receiver_budget,
+)
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, dot, gram, spectral_cap, tail_kernel
 from learned_paired_prefix import sources
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
@@ -67,6 +69,21 @@ def check_controls():
                        for widths in product(range(3), repeat=3) if sum(widths) == budget)
             assert sum(widths) == budget and observed == min(options)
             count += 1
+    for x, y, error, q, side in product(((-1, 1), (0, 0), (1, 1), (3, -1)),
+                                         ((1, 0), (1, 1), (3, -1)), range(3), (2, 4), (-1, 1)):
+        gramian = pair_energy(x, y)
+        bins = 16
+        actual = signed_reach(gramian, q, side, error, bins)
+        expected = 0
+        for k in range(1, bins + 1):
+            t = Fraction(side * k, bins)
+            limits = (min(0, t), max(0, t))
+            expected_ok = covered((budget_coefficients(gramian, (error, 0, 0), q),), *limits)
+            assert expected_ok == (error <= signed_receiver_budget(gramian, q, side, abs(t)))
+            if expected_ok:
+                expected = k
+        assert actual == expected
+        count += 1
     return count + 3
 
 
@@ -118,7 +135,12 @@ def gemm():
                                  without_overwrite=gates(reference, floor, actual, previous),
                                  overwrite=gates(reference, floor, corrected, upper),
                                  uncorrected=actual, corrected=corrected,
-                                 original_upper=previous, corrected_upper=upper))
+                                 original_upper=previous, corrected_upper=upper,
+                                 sign_hint=dict(
+                                     original=signed_reach(floor, 64, -1, previous, 16),
+                                     repaired=signed_reach(floor, 64, -1, upper, 16),
+                                     full_reference=signed_reach(reference, 64, -1, upper, 16),
+                                     output_floor_zero=not signed_receiver_budget(floor, 64, -1))))
             results.append(dict(mode=mode, width=width, selected=selected, bound=bound, pairs=rows))
     return dict(layer=source["layer"], protocol=sha256(spec).hexdigest(),
                 learned_parent=parent_sha, records=results)
