@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from contrast_operand_lowering import flatten, quantize
-from dyadic_signed_observer import observe
+from dyadic_signed_observer import controls as exact_controls, observe, prepare as prepare_dyadic
 from learned_rank_geometry_inputs import gemm, sana, wan
 from receiver_rank_observer import BLOCK_RANKS, RANKS, canonical, controls, meters, packet_energy, side_information
 
@@ -172,25 +172,30 @@ def exact_control(case, bits, counters):
     signs = np.where(projection[0] >= 0, 1, -1) if len(bounds) else np.ones(width, dtype=int)
     compact = [flatten(quantize(row[start:start + 256], bits) for start in range(0, len(row), 256))
                for row in case.inputs]
-    assert np.max(np.abs(case.bias)) <= 1 << 53 and np.array_equal(case.bias.astype(np.int64), case.bias)
+    bias = case.exact_bias or (0,) * case.weights.shape[0]
+    source = case.exact_weights if case.exact_weights is not None else case.weights
+    compiled = prepare_dyadic(source)
     rows = []
-    for rank, divisor in product((1, 4, 8, 16, 32), (16, 64)):
-        outcome = observe(case.weights, case.inputs, compact, case.bias.astype(np.int64),
-                          rank, signs, divisor, case.receiver == "relu")
-        prefix = f"{case.domain}/{case.route}/{case.receiver}/{bits}/{divisor}/exact-signed/{rank}"
-        if outcome is None:
-            counters[f"{prefix}/unavailable"] += len(case.inputs)
-            continue
-        rows.append(dict(rank=rank, divisor=divisor, **outcome))
-        for key in ("observed", "early", "actual"):
-            if outcome[key] is not None:
-                counters[f"{prefix}/{key}"] += outcome[key]
-        counters[f"{prefix}/tested"] += len(case.inputs)
+    for rank in (0, 1, 4, 8, 16, 32):
+        outcomes = None if compiled is None else observe(compiled, case.inputs, compact, bias,
+                                                          rank, signs, (16, 64), case.receiver == "relu")
+        for divisor in (16, 64):
+            prefix = f"{case.domain}/{case.route}/{case.receiver}/{bits}/{divisor}/exact-signed/{rank}"
+            if outcomes is None:
+                counters[f"{prefix}/unavailable"] += len(case.inputs)
+                continue
+            outcome = outcomes[divisor]
+            rows.append(dict(rank=rank, divisor=divisor, **outcome))
+            for key in ("observed", "early", "actual"):
+                if outcome[key] is not None:
+                    counters[f"{prefix}/{key}"] += outcome[key]
+            counters[f"{prefix}/tested"] += len(case.inputs)
     return rows
 
 
 def run():
     checked = controls()
+    exact_checked = exact_controls()
     results, counters = [], Counter()
     for source in (gemm, wan, sana):
         number = 0
@@ -201,7 +206,7 @@ def run():
                 results.append(result)
                 number += 1
         print(f"{source.__name__}: {number} representation and format cases", flush=True)
-    return dict(controls=checked, cases=results, counters=counters, numpy=np.__version__)
+    return dict(controls=checked, exact_controls=exact_checked, cases=results, counters=counters, numpy=np.__version__)
 
 
 def main():
@@ -213,7 +218,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     payload = json.dumps(result, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
     (args.output / "report.json.gz").write_bytes(gzip.compress(payload, mtime=0))
-    print(f'{result["controls"]} directional controls and {len(result["cases"])} learned representation cases',
+    print(f'{result["controls"]} directional and {result["exact_controls"]} integer controls; '
+          f'{len(result["cases"])} learned representation cases',
           flush=True)
 
 

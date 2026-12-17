@@ -31,6 +31,8 @@ class Geometry:
     K128: int
     K256: int
     scale_groups: tuple[int, ...] = ()
+    exact_weights: np.ndarray | None = None
+    exact_bias: tuple[int, ...] = ()
 
     def finite(self, bits):
         edges = [0]
@@ -63,7 +65,8 @@ def gemm():
     offset = np.asarray(bias, dtype=np.float64)
     for receiver in ("local", "relu"):
         yield Geometry("gemm-fixed", (keys["layer"], *keys["selected"]), "direct", receiver,
-                       bank, inputs, offset, 6, 3)
+                       bank, inputs, offset, 6, 3, exact_weights=np.asarray(fixed, dtype=object),
+                       exact_bias=tuple(bias))
 
 
 def wan():
@@ -84,12 +87,12 @@ def wan():
         assert sha256(frozen[coefficients_file]).hexdigest() == static["sha256"]
         if layer not in banks:
             _, kernels, _ = compile_bank(frozen[coefficients_file], spec["outputs"])
-            banks[layer] = {
-                mode: np.asarray([flatten(tuple(coefficient * w for w in band)
-                                          for band, coefficient in row) for row in kernels[mode]],
-                                 dtype=np.float64)
-                for mode in ("filter-difference", "winograd")
-            }
+            banks[layer] = {}
+            for mode in ("filter-difference", "winograd"):
+                aligned = [flatten(tuple(coefficient * w for w in band)
+                                   for band, coefficient in row) for row in kernels[mode]]
+                assert max(abs(value) for row in aligned for value in row) <= 1 << 53
+                banks[layer][mode] = np.asarray(aligned, dtype=np.float64)
         source_file = spec["capture"] + "/" + native["arrays"]
         assert sha256(frozen[source_file]).hexdigest() == native["arrays_sha256"]
         position = spec["positions"][index % len(spec["positions"])]
