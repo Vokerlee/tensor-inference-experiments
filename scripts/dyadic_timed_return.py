@@ -53,7 +53,8 @@ def use_rule(updated, entries, precise, when, tick, outer_bits):
 
 
 def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, deadline,
-                 enclosures, phase, ready, reservations, guard_lanes_per_tick):
+                 enclosures, phase, ready, reservations, guard_lanes_per_tick,
+                 cancellation_only=False):
     state = Schedule(0, 0, ())
     summary = summarize(((0,) * lanes,))
     start = rejected = checked = ticks = missed = too_late = late_ticks = 0
@@ -74,6 +75,14 @@ def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, d
             updated = extend(summary, group.total)
             if not accepts(updated, outer_bits):
                 continue
+            if cancellation_only:
+                budget = service(lanes, guard_lanes_per_tick)
+                with_check = finish_group(state, group, link, now + budget, reservations)
+                visible = any(t is not None and t <= now for t in ready[group.stop])
+                if with_check != candidate or not visible:
+                    launches.append((now, group.stop))
+                    state, start, summary = candidate, group.stop, updated
+                    break
             good, new_checks, unavailable = use_rule(
                 updated, enclosures[group.stop], phase[group.stop], ready[group.stop], now, outer_bits,
             )
@@ -83,6 +92,9 @@ def timed_return(groups, releases, expirations, lanes, outer_bits, link, hold, d
             now += charge
             if not good:
                 rejected += 1
+                if cancellation_only:
+                    return DecisionResult(False, state, now, rejected, checked, ticks, missed,
+                                          too_late, late_ticks, tuple(launches))
                 continue
             if unavailable is not None:
                 too_late += 1
