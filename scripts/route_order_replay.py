@@ -101,9 +101,20 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
     return dict(activation=activation, reference_sse=norm, programs=rows)
 
 
+def first_output_panel(positions, graph, values, n=128):
+    """Project the numerical experiment to exactly one physical output panel."""
+    width = 32 * n
+    assert all(len(vector) >= width for vector in values)
+    selected = [tuple(i for i in row if i < width) for row in positions]
+    links = [(i, j, tuple(a for a in left if a < width), tuple(b for b in right if b < width))
+             for i, j, left, right in graph]
+    assert sorted(i for row in selected for i in row) == list(range(width))
+    return selected, links, tuple(vector[:width] for vector in values)
+
+
 def convolution():
     dimensions = checked_dimensions()
-    rows = []
+    rows, physical = [], []
     for operator, region, work, tiles, edges, values in regions():
         channels, panels = dimensions[operator]
         feeder = neutral_releases(channels, False, 1)
@@ -116,7 +127,15 @@ def convolution():
         shared_readback = None if shared is None else {k: v for k, v in shared.items() if k != "footprints"}
         rows.append(dict(operator=operator, region=region, work=work, cases=cases, feeder=readback,
                          shared_feeder=shared_readback))
-    return rows
+        if region == 0:
+            local, graph, output = first_output_panel(tiles, edges, values)
+            assert all(value % panels == 0 for value in work)
+            units = tuple(value // panels for value in work)
+            cases = [compare(units, local, graph, output, name, profiles=(), banked=(feeder, 1, ledger_check))
+                     for name in ("identity", "relu")]
+            physical.append(dict(operator=operator, work=units, cases=cases, feeder=readback))
+    assert len(physical) == 45
+    return rows, physical
 
 
 def projection():
@@ -136,7 +155,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    result = dict(controls=controls(), convolution=convolution(), gemm=projection())
+    test = controls()
+    full, panels = convolution()
+    result = dict(controls=test, convolution=full, physical_n128_panels=panels, gemm=projection())
     assert len(result["convolution"]) == 232 and len(result["gemm"]["rows"]) == 6
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
