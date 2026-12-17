@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50032373613,
+  "job": 154233175120,
+  "source_tag": "snapshot/ltx-parametric-issue-v2-20261217",
+  "source_commit": "e18ea4e2cb80e6c8e044e2644ad07c25287c81c0",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-parametric-issue.yml",
+      "bytes": 2577,
+      "sha256": "ec7449f3f58f105a01925263fb71a5f14acdded0af7542ad382c3fa7bb4cb105"
+    },
+    {
+      "path": "scripts/audit_ltx_issue_envelopes.py",
+      "bytes": 9056,
+      "sha256": "62bd4abee11bfeeb3e3abedfc28e5807d3863b46ba82b88333f6faf941b45107"
+    },
+    {
+      "path": "scripts/audit_ltx_joint_service.py",
+      "bytes": 5365,
+      "sha256": "d5d3625585aa482916ae9a2cb69040fc1abe45be0314796742d773e72b1480dd"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24762,
+      "sha256": "129e309bb4a4cc374e0f0b96d9c8dd5009a59c3be3554b68a7e5d6079699b16c"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/parametric_issue_schedule.py",
+      "bytes": 3467,
+      "sha256": "94529a6e8a9425fc650f307aa54c093a92855dc9856271802f31bba085c1ceca"
+    },
+    {
+      "path": "scripts/parametric_service_planes.py",
+      "bytes": 3738,
+      "sha256": "01cab6e7504bc81fa4772a9eafea6231a83c1422c561dc072e674a346180b32c"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 13670,
+      "sha256": "931c77c3f2081089b7fa06c916efd0b0d91106a15833178098de65059149437c"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 18939,
+      "sha256": "641b2927f4000de37f9c01abf498093346dd0c277f2fa855a1c4f9048134a6e2",
+      "payload_bytes": 59193,
+      "payload_sha256": "0c0220ecbb9d145a85b4a62aa26ddc1e79af73352b196d219bb94b4158f47569"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 20164,
+      "sha256": "78dc4f9c72ade6951378edcf85c7d30ef1238946f89f69a8ce6b82140b08f11d",
+      "payload_bytes": 60952,
+      "payload_sha256": "7b94d917cd18e79aa1beabd6842071bd1f8c3accaa7a67e7a385d5e69ed0ecca"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50031824339,
+      "job": 154231310275,
+      "source_tag": "snapshot/ltx-parametric-issue-v1-20261217",
+      "source_commit": "22033c9e1dfc1df3ac92773cc8da898090e1f193",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ],
+  "overlap_check": [
+    {
+      "unchanged_one_dimensional_profiles": 224,
+      "unchanged_fixed_schedules": 2432
+    }
+  ]
+}
