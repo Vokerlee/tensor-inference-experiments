@@ -10,7 +10,8 @@ from gemm_receiver_route_selection import graph as gemm_graph
 from learned_receiver_route_selection import regions
 from learned_route_coupling import dataset as gemm_dataset
 from receiver_route_objective import check_materialized, compile_receiver
-from route_order_frontier import Service, solve
+from route_order_catalog import apply_costs, compile_catalog
+from route_order_frontier import Service
 from route_order_oracle import check_trace, controls
 from route_partition_budget import compile_partition
 
@@ -60,16 +61,17 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",)):
             service = alternatives(arrival, work, profile)
             decisions = []
             for order, constraints in orders:
-                result = solve(group, constraints, service, source, edges)
-                check_trace(result, group, constraints, service, source, edges)
+                compiled = compile_catalog(group, constraints, service)
+                frontier = apply_costs(compiled, source, edges)
+                check_trace(dict(frontier=frontier), group, constraints, service, source, edges)
                 budgets = []
                 for div in DIVISORS:
-                    accepted = [(coord, trace) for coord, trace in result["frontier"] if coord[1] * div**2 <= norm]
+                    accepted = [(coord, trace) for coord, trace in frontier if coord[1] * div**2 <= norm]
                     fastest = min(accepted, key=lambda row: (row[0][0], row[0][2], row[0][1]), default=None)
                     cheapest = min(accepted, key=lambda row: (row[0][2], row[0][0], row[0][1]), default=None)
                     budgets.append(dict(divisor=div, fastest=fastest, least_effort=cheapest))
-                counts = {key: result[key] for key in ("attempted", "max_labels", "peak_points", "masks")}
-                decisions.append(dict(order=order, count=len(result["frontier"]), budgets=budgets, **counts))
+                counts = {key: compiled[key] for key in ("attempted", "max_labels", "peak_points", "masks")}
+                decisions.append(dict(order=order, count=len(frontier), budgets=budgets, **counts))
             free = decisions[-1]["budgets"]
             for row in decisions[:2]:
                 for baseline, candidate in zip(row["budgets"], free, strict=True):

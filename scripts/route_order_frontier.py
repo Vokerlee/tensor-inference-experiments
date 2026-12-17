@@ -53,7 +53,7 @@ def context_cost(service, resident, last, label):
     return miss + setup, (resident | new) if service.rhs_slots == 2 else new
 
 
-def boundary_data(group, edges):
+def boundary_data(group, edges, preserve_labels):
     count = max(group) + 1
     members = [0] * count
     adjacent = [[] for _ in range(count)]
@@ -67,7 +67,7 @@ def boundary_data(group, edges):
     def describe(mask):
         started = tuple(bool(part & mask) for part in members)
         live = tuple(g for g, part in enumerate(members) if started[g] and (
-            part & mask != part or any(not started[h] for h, _ in adjacent[g])))
+            preserve_labels or part & mask != part or any(not started[h] for h, _ in adjacent[g])))
         return started, live
 
     return adjacent, describe
@@ -106,11 +106,11 @@ def frontier(points):
     return tuple((key, found[key].trace) for key in survivors)
 
 
-def solve(group, predecessors, service, unary, edges):
+def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     """Search legal issue orders and route labels while retaining the live boundary."""
     n = len(group)
     all_issued = (1 << n) - 1
-    adjacent, boundary = boundary_data(group, edges)
+    adjacent, boundary = boundary_data(group, edges, preserve_labels)
     ready = group_ready(group, service.release, service.observation)
     consume_by = source_deadlines(service.release, service.size, service.capacity)
     levels = {0: {((), None, 0): [Point(0, (), 0, 0, ())]}}
@@ -154,6 +154,13 @@ def solve(group, predecessors, service, unary, edges):
                             admit(row, Point(end, tail, point.error + local, effort, trace))
         levels = later
         peak_points = max(peak_points, sum(len(row) for state in levels.values() for row in state.values()))
-    points = [p for row in levels.get(all_issued, {}).values() for p in row]
-    return dict(frontier=frontier(points), attempted=attempted, max_labels=max_labels,
-                peak_points=peak_points, masks=masks)
+    complete = levels.get(all_issued, {})
+    result = dict(attempted=attempted, max_labels=max_labels, peak_points=peak_points, masks=masks)
+    if preserve_labels:
+        catalog = {}
+        for (labels, _, _), row in complete.items():
+            catalog.setdefault(labels, []).extend(row)
+        result["catalog"] = {labels: frontier(points) for labels, points in catalog.items()}
+    else:
+        result["frontier"] = frontier(p for row in complete.values() for p in row)
+    return result
