@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50162809670,
+  "job": 154690032228,
+  "source_tag": "snapshot/grn-joint-projection-state-v2-20261218",
+  "source_commit": "4f9a6894dbe715348f4450a51f827bf118dd4bd1",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/grn-joint-projection-state.yml",
+      "bytes": 3146,
+      "sha256": "a304a3b8e7ff3ba9b88e99eec146aa820d9d2d3ebfe15901526a6b32101827db"
+    },
+    {
+      "path": "scripts/audit_grn_joint_projection_state.py",
+      "bytes": 11560,
+      "sha256": "83794c8fb4fa6ecc2230e33edc7bfb4231240f51562d29254b3c6a987990741f"
+    },
+    {
+      "path": "scripts/grn_signed_statistic_update.py",
+      "bytes": 16400,
+      "sha256": "d6fac6c4c34b0ed980ae9dd5baf567fffa416dd239da2fd1b9138f4be1f378a4"
+    },
+    {
+      "path": "scripts/archived_grn_fc2_credit.py",
+      "bytes": 10651,
+      "sha256": "b52298f64de20e3e57a7c619c139db71b79517eaf971b036e0f638889f6f8ecf"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz",
+      "bytes": 4202,
+      "sha256": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 4470065,
+      "sha256": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 4443240,
+      "sha256": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 4436565,
+      "sha256": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz",
+      "bytes": 53380,
+      "sha256": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 366446,
+      "sha256": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 367651,
+      "sha256": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 370057,
+      "sha256": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 2495,
+      "sha256": "0737dda751ff518d07abe624eba476a3177f3691a8c1b69b86b3725459e2b369"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 8152,
+      "sha256": "dbe1d67eecd2b191c34e11248ea3e562405b83907c108203f9ff8f9dc7590fd9",
+      "payload_bytes": 46104,
+      "payload_sha256": "da291f2dd8e47cb2762606058e39cf6c476965acf72a75607c76e004aa2af32f"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 7294,
+      "sha256": "e3916d900136c3a97cfb8b291031f571442b6158f5fe2833fd546cd395ff06fb",
+      "payload_bytes": 45134,
+      "payload_sha256": "825cd7fa339a3e90a5c01674da74afc957b80627541eab832cb2d482fa11ce48"
+    }
+  ],
+  "members": [
+    "report.json"
+  ],
+  "prior": [
+    {
+      "run": 50162569696,
+      "job": 154689206991,
+      "source_tag": "snapshot/grn-joint-projection-state-20261218",
+      "source_commit": "0d00daaa1c62f7181a1a829c0b36d5eb7766ed7b",
+      "status": "completed/success"
+    }
+  ]
+}
