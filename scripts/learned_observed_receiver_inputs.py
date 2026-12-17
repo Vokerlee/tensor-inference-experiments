@@ -47,7 +47,7 @@ def execute(terms, unit, bits, bias=0):
     error = translated(proof)
     narrower = translated(fine)
     assert error.lo <= narrower.lo <= value - baseline <= narrower.hi <= error.hi
-    return Value(value, error, narrower, baseline, result["issues"], proof["updates"], fine["updates"])
+    return Value(value, error, narrower, baseline, result["issues"], result["issues"], fine["updates"])
 
 
 def sana_terms(patches, weights, winograd):
