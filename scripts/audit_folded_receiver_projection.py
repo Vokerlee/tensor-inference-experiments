@@ -10,14 +10,14 @@ from pathlib import Path
 from random import Random
 
 from audit_protected_metadata_link import calendar, commit, place
-from folded_receiver_projection import compile_probe, dot, guard, residual_weights
+from folded_receiver_projection import compile_probe, dot, fixed_coefficients, guard, residual_weights
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, gram, spectral_cap, tail_kernel
 from learned_operand_link import decisions, feed_calendar, scheduled
 from learned_paired_prefix import sources
 from learned_protected_cohorts import releases
 from ltx_resident_context_replay import ROOT, parent
 from paired_convolution_lowering import im2col, transformed
-from paired_prefix_bound import pair_energy, scaled, subtract
+from paired_prefix_bound import pair_energy, prefix_dyadic, prefix_encloses, scaled, subtract
 from parametric_receiver_admission import budget_coefficients, covered
 from protected_metadata_link import Phase
 from receiver_spectral_information import spectral_window
@@ -32,6 +32,47 @@ TOLERANCES = (32, 64, 128)
 def dominates(upper, lower):
     a, b, c = subtract(upper, lower)
     return a >= 0 and c >= 0 and b * b <= 4 * a * c
+
+
+
+def bounded_probes(full, bias, inputs, records):
+    result = []
+    for mode, rank in (("lane", 1), ("signed", 4), ("signed", 8)):
+        exact = compile_probe(full, bias, rank, mode)
+        exact_points = tuple(exact.observe_source(row) for row in inputs)
+        for bits in (4, 8, 12, 16):
+            probe, exponent, error = fixed_coefficients(exact, bits)
+            scale = 1 << exponent
+            points = tuple(probe.observe_source(x) for x in inputs)
+            deviations = tuple(subtract(y, scaled(z, scale)) for y, z in zip(exact_points, points, strict=True))
+            energy = tuple(dot(x, x) + 1 for x in inputs)
+            peaks = tuple(sum(len(x[start:start + 128]) * max(map(abs, x[start:start + 128]))**2
+                              for start in range(0, len(x), 128)) + 1 for x in inputs)
+            amplitude = max(abs(b) + sum(abs(w * x) for w, x in zip(row, values, strict=True))
+                            for row, b in zip(probe.folded, probe.offset, strict=True) for values in inputs)
+            verdicts = []
+            for record in records:
+                left, right = record["left"], record["right"]
+                floor = scaled(pair_energy(points[left], points[right]), scale**2)
+                actual_projection_error = pair_energy(deviations[left], deviations[right])
+                pressure = (probe.size * record["upper_error"], 0, 0)
+                outcomes = {}
+                for source, field in ((energy, "energy"), (peaks, "peaks")):
+                    discrepancy = scaled((source[right], 0, source[left]), 2 * error)
+                    assert dominates(discrepancy, actual_projection_error)
+                    for divisor, sign in product(TOLERANCES, (-1, 1)):
+                        low, high = min(0, sign), max(0, sign)
+                        enclosure = prefix_encloses(floor, discrepancy, pressure, divisor, low, high)
+                        integer = any(prefix_dyadic(floor, discrepancy, pressure, divisor, low, high, theta,
+                                                   payload_bits=30) for theta in (4, 16, 64, 256))
+                        assert not integer or enclosure
+                        assert not enclosure or record["eligible"][f"{divisor}/{sign}"]["oracle"]
+                        outcomes[f"{field}/{divisor}/{sign}"] = dict(exact=enclosure, fixed30=integer)
+                verdicts.append(outcomes)
+            result.append(dict(mode=mode, rank=rank, bits=bits, shift=exponent,
+                               accumulator_bits=1 + amplitude.bit_length(), residual_frobenius_squared=error,
+                               rows=verdicts))
+    return result
 
 
 def cases():
@@ -105,7 +146,8 @@ def cases():
             bounds.append(dict(verdicts=verdicts, error=error, left=left_projection, right=right_projection))
         measurements.append(dict(mode=mode, rank=rank, size=probe.size, coefficient_bits=coefficient_bits,
                                  accumulator_bits=runtime_signed_bits, complement=complement, rows=bounds))
-    return dict(parent=parent_sha, layer=source["layer"], records=records, measurements=measurements)
+    return dict(parent=parent_sha, layer=source["layer"], records=records, measurements=measurements,
+                bounded=bounded_probes(full.matrix, bias, inputs, records))
 
 
 def source_tasks(cal, row, rank, hybrid, residual):
@@ -171,6 +213,25 @@ def transport(numerical):
                 profiles.append(dict(arrivals=arrival, bandwidth=bandwidth, matrix=matrix, row=row, hybrid=hybrid,
                                      residual=residual, rank=rank, mode=measurement["mode"], rate=rate, guard=cost,
                                      observed_at=arrive, raw_tail_ready=first_raw_tail, original_ready=old_stamps[row],
+                                     deadline=operand.first_issue, observation_ops=sum(work for _, work in tasks),
+                                     eligible=admitted, committed=admitted if report["packed"] else 0,
+                                     old_committed=old_count if original["packed"] else 0,
+                                     added=new_only, report=report))
+            for measurement, (field, rate, cost) in product(
+                    numerical["bounded"], product(("energy", "peaks"), (128, 512), (1, 4))):
+                rank = measurement["rank"]
+                tasks = source_tasks(baseline, row, rank + 1, False, False)
+                arrive = ready(tasks, rate, cost)
+                report = attempt(i, arrive)
+                method = f"{field}/64/1"
+                admitted = sum(measurement["rows"][j][method]["fixed30"] for j in eligible)
+                new_only = sum(measurement["rows"][j][method]["fixed30"] and
+                               not (original["packed"] and numerical["records"][j]["eligible"]["64/1"]["late"])
+                               for j in eligible) if report["packed"] else 0
+                profiles.append(dict(arrivals=arrival, bandwidth=bandwidth, matrix=matrix, row=row,
+                                     bounded=measurement["bits"], field=field, rank=rank,
+                                     mode=measurement["mode"], rate=rate, guard=cost, observed_at=arrive,
+                                     raw_tail_ready=first_raw_tail, original_ready=old_stamps[row],
                                      deadline=operand.first_issue, observation_ops=sum(work for _, work in tasks),
                                      eligible=admitted, committed=admitted if report["packed"] else 0,
                                      old_committed=old_count if original["packed"] else 0,
