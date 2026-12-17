@@ -9,12 +9,12 @@ import json
 import numpy as np
 
 from contrast_operand_lowering import (
-    INPUT, KERNEL_X2, flatten, quantize, source_terms,
+    INPUT, KERNEL_X2, flatten, quantize, source_terms, weight_terms,
 )
 from learned_column_observer_inputs import PROTOCOL as GEMM_PROTOCOL, captured
 from learned_spatial_contrast_lowering import matrix, patches_and_weights
-from learned_temporal_contrast_lowering import common_shift, compile_bank
-from learned_wan_receiver_admission import PROTOCOL as WAN_PROTOCOL, files, wan_sources
+from learned_temporal_contrast_lowering import common_shift
+from learned_wan_receiver_admission import PROTOCOL as WAN_PROTOCOL, files, wan_sources, wan_weights
 from paired_convolution_lowering import OUTPUT, two_axes
 from sana_preparation_cut import lineages, load_protocol
 
@@ -81,7 +81,7 @@ def wan(outputs=None):
     capture = json.loads(captured_report)
     coefficients = json.loads(gzip.decompress(frozen[spec["weights"] + "/report.json.gz"]))
     assert coefficients["capture_sha256"] == sha256(captured_report).hexdigest()
-    banks, cases = {}, {}
+    coefficient_files, cases = {}, {}
     for index, (layer, call) in enumerate(spec["pairs"]):
         native = capture["calls"][call]
         static = coefficients["layers"][layer]
@@ -89,14 +89,7 @@ def wan(outputs=None):
         assert native["kernel"] == [3, 3, 3] and native["groups"] == 1
         coefficients_file = spec["weights"] + "/" + static["file"]
         assert sha256(frozen[coefficients_file]).hexdigest() == static["sha256"]
-        if layer not in banks:
-            _, kernels, _ = compile_bank(frozen[coefficients_file], output_count)
-            banks[layer] = {}
-            for mode in ("filter-difference", "winograd"):
-                aligned = [flatten(tuple(coefficient * w for w in band)
-                                   for band, coefficient in row) for row in kernels[mode]]
-                assert max(abs(value) for row in aligned for value in row) <= 1 << 53
-                banks[layer][mode] = np.asarray(aligned, dtype=np.float64)
+        coefficient_files[layer] = coefficient_file
         source_file = spec["capture"] + "/" + native["arrays"]
         assert sha256(frozen[source_file]).hexdigest() == native["arrays_sha256"]
         position = spec["positions"][index % len(spec["positions"])]
@@ -105,18 +98,37 @@ def wan(outputs=None):
         raw = tuple(flatten(tuple(value >> shift for value in tap) for tap in frame) for frame in frames)
         entries = cases.setdefault(layer, [])
         entries.append(((call, pair, location), raw))
+    modes = ("filter-difference", "winograd")
     for layer, cases_here in cases.items():
-        modes = ("filter-difference", "winograd")
+        weights_by_mode = wan_geometry_bank(frozen[coefficient_files[layer]], output_count, modes)
         nominal = {}
         for mode, name, counts in zip(modes, ("im2col", "winograd"), ((108, 54), (54, 27)), strict=True):
             inputs = tuple(flatten(source_terms(mode, raw)) for _, raw in cases_here)
-            weights = banks[layer][mode]
+            weights = weights_by_mode[mode]
             nominal[mode] = np.asarray(inputs, dtype=np.float64) @ weights.T
             identity = (layer, *(order for order, _ in cases_here))
             yield Geometry("wan", identity, name, "temporal-contrast", weights, inputs,
                            np.zeros(output_count), *counts)
         assert np.allclose(nominal[modes[0]], nominal[modes[1]],
                            atol=max(np.max(np.abs(nominal[modes[0]])), 1.0) * 1e-12, rtol=0.0)
+
+
+def wan_geometry_bank(blob, outputs, modes):
+    """Build only the needed coefficient rows, releasing each temporary kernel."""
+    prepared, _ = wan_weights(blob, outputs)
+    weight_shift = common_shift(chain.from_iterable(chain.from_iterable(prepared)))
+    step = len(prepared[0][0])*9
+    widths = {"filter-difference": 4*step, "winograd": 3*step}
+    banks = {mode: np.empty((outputs, widths[mode]), dtype=np.float64) for mode in modes}
+    for out in range(outputs):
+        filters = tuple(flatten(tuple(value >> weight_shift for value in prepared[frame*9+tap][out])
+                                for tap in range(9)) for frame in range(3))
+        for mode, bank in banks.items():
+            row = flatten(tuple(coefficient*w for w in band)
+                          for band, coefficient in weight_terms(mode, filters))
+            assert max(map(abs, row)) <= 1 << 53
+            bank[out] = row
+    return banks
 
 
 def sana():
