@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50003253448,
+  "job": 154134421179,
+  "source_tag": "snapshot/receiver-bank-service-v5-20261217",
+  "source_commit": "3fa59ce5c82ffb9dbd1aa621cc50255235932c37",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/receiver-bank-service.yml",
+      "bytes": 2156,
+      "sha256": "59d43331630ea2c152ee221b1733271473a0f5a54979af1b919311b925335dd4"
+    },
+    {
+      "path": "scripts/audit_receiver_bank_service.py",
+      "bytes": 10475,
+      "sha256": "42c9d7d05802c75462f02cad1d084acbe8e5064ce828928ef9d023d3c81248a6"
+    },
+    {
+      "path": "scripts/contrast_operand_lowering.py",
+      "bytes": 6221,
+      "sha256": "b10d91f227b46ea26493298e977e93a3919ced4f8d06267f6f82bb9c378c864d"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/receiver_bank_precision.py",
+      "bytes": 5495,
+      "sha256": "3ada45a9f0024ddaa6e45f39c2a991584e271c77e57593687b34dd97d222cb17"
+    },
+    {
+      "path": "scripts/receiver_bank_service.py",
+      "bytes": 10567,
+      "sha256": "dec9fe8885c4985b27d3529b816aa94f4f85f984b3075758fa198caf2688401b"
+    },
+    {
+      "path": "scripts/receiver_winograd_pipeline.py",
+      "bytes": 4448,
+      "sha256": "fa318018e18b575ba5594b0f3cb392a1f6b99df5323b0f2f407e3ee41442c1ce"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/spatial_receiver_issue_floor.py",
+      "bytes": 1643,
+      "sha256": "b33573f809991ac592f042a4e62f486908d2cd00cd40cfccd2af315e05c41b5b"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 141672,
+      "sha256": "a5ba323179ceafffc5c2345b138ad8ed80d522337142eafcd209f1d61ab90d84"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 90197,
+      "sha256": "587d80932c3713c718bcceb90044309401ca9d6dfdbf0aa08f289dd71da0d9b3",
+      "payload_bytes": 152731,
+      "payload_sha256": "b3209ee23dc9a53538dc2af4a370d2cf798478e9a0164ce44c580b3c4375a078"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 101675,
+      "sha256": "d742a8a8edb1f851c2f5693ccfee1b4002ab4a7d330757ce06806b11837e9672",
+      "payload_bytes": 168244,
+      "payload_sha256": "49dc51f8da2af3c6d2a28d8a29cb122815926659e3b26f599403654ead5a600f"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 110748,
+      "sha256": "95052febae3ca4ff37304d3c27ebb01822329642ceaeda9ac0f22ce0112915f3",
+      "payload_bytes": 180472,
+      "payload_sha256": "481e99a5a31f6f556236cafd283ef1d438d04073a20ac85074d5e06a1b971fb3"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 144848,
+      "sha256": "47464ec0f5d614cf70a4104f018a47b9e3af56b1ff35a0565b39f9ee0291fc48",
+      "payload_bytes": 226603,
+      "payload_sha256": "5f11f445a7152d6606469a16d57d6ff7aab962b176de63e2686463f39dc4ab07"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 149865,
+      "sha256": "26888d963ebf5665bca4d9a53fd9a105756033837252a670d9804b86d5796974",
+      "payload_bytes": 233231,
+      "payload_sha256": "5d2c5dba6fead5dc669e72db2d92339a5d7ed11ec524d5cd5fead51f46c4cda0"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50002193999,
+      "job": 154130920851,
+      "source_tag": "snapshot/receiver-bank-service-v1-20261217",
+      "source_commit": "855fb62be0c13bd692ef20ea3b42d438ce7f48d0",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50002329357,
+      "job": 154131370256,
+      "source_tag": "snapshot/receiver-bank-service-v2-20261217",
+      "source_commit": "3f69ebae8e19cbb96b237f7423db1dee853e4466",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50002427391,
+      "job": 154131697141,
+      "source_tag": "snapshot/receiver-bank-service-v3-20261217",
+      "source_commit": "e30250116bc584da95818cee7fdcca8767c57b7d",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50002805618,
+      "job": 154132947371,
+      "source_tag": "snapshot/receiver-bank-service-v4-20261217",
+      "source_commit": "ab7faaacda1711367e92594cce30607071b6dc66",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
