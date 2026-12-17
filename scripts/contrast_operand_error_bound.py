@@ -26,9 +26,10 @@ def partial_support(source, fixed, source_error, weight_error):
     return a + c, b + d, symmetric
 
 
-def bound(terms, width, source_bits, weight_bits, unit, source_unit=None, observer_group=None):
+def bound(terms, width, source_bits, weight_bits, unit, source_unit=None, observer_group=None, prospective=False):
     """Bound signed decoded error and a conservative ordered FP32 allowance."""
     lower = upper = absolute = magnitude = issue = updates = 0
+    output_low = output_high = 0
     observer_group = width if observer_group is None else observer_group
     assert observer_group > 0
     for term in terms:
@@ -48,6 +49,11 @@ def bound(terms, width, source_bits, weight_bits, unit, source_unit=None, observ
                 lower += min(added)
                 upper += max(added)
                 absolute += abs(term.coefficient) * delta
+                if prospective:
+                    out_lo, out_hi = signed_support(source[group], weights[group])
+                    limits = (term.coefficient * out_lo, term.coefficient * out_hi)
+                    output_low += min(limits)
+                    output_high += max(limits)
                 updates += 1
             magnitude += abs(term.coefficient) * radius(source, weights)
             issue += 1
@@ -63,6 +69,8 @@ def bound(terms, width, source_bits, weight_bits, unit, source_unit=None, observ
     result = dict(lower=lower, upper=upper, absolute=absolute, roundoff=normal + subnormal)
     if observer_group != width:
         result["updates"] = updates
+    if prospective:
+        result["output"] = (output_low - result["roundoff"], output_high + result["roundoff"])
     return result
 
 

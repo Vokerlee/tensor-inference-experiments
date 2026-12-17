@@ -28,14 +28,16 @@ class Value:
     issues: int
     packets: int
     fine_updates: int
+    prospective: Box | None
+    fine_prospective: Box | None
 
 
-def execute(terms, unit, bits, bias=0, quantize_weights=True):
+def execute(terms, unit, bits, bias=0, quantize_weights=True, prospective=True):
     """Run the candidate and separately bound its error using group summaries."""
     width = 128 if bits is None else 256
     weight_bits = 8 if bits is not None and quantize_weights else None
-    proof = bound(terms, width, bits, weight_bits, unit)
-    fine = bound(terms, width, bits, weight_bits, unit, observer_group=32)
+    proof = bound(terms, width, bits, weight_bits, unit, prospective=prospective)
+    fine = bound(terms, width, bits, weight_bits, unit, observer_group=32, prospective=prospective)
     result = arithmetic(terms, width, bits, weight_bits, unit)
     baseline = exact(terms) + bias
     biased = result["fp32"] + bias
@@ -47,7 +49,13 @@ def execute(terms, unit, bits, bias=0, quantize_weights=True):
     error = translated(proof)
     narrower = translated(fine)
     assert error.lo <= narrower.lo <= value - baseline <= narrower.hi <= error.hi
-    return Value(value, error, narrower, baseline, result["issues"], result["issues"], fine["updates"])
+    coarse_prediction, fine_prediction = None, None
+    if prospective:
+        assert bias == 0
+        coarse_prediction, fine_prediction = Box(*proof["output"]), Box(*fine["output"])
+        assert coarse_prediction.contains(value) and fine_prediction.contains(value)
+    return Value(value, error, narrower, baseline, result["issues"], result["issues"], fine["updates"],
+                 coarse_prediction, fine_prediction)
 
 
 def sana_terms(patches, weights, winograd):
@@ -98,7 +106,7 @@ def gemm(fixed=False):
         terms = [(Term(tuple(source), tuple(weight), 1),) for source in rows[ordinal:ordinal + 2]
                  for weight in weights]
         values = {mode: tuple(execute(row, keys["common_exponent"], bits, bias[i % len(bias)],
-                                      quantize_weights=not fixed)
+                                      quantize_weights=not fixed, prospective=False)
                               for i, row in enumerate(terms))
                   for mode, bits in (("wide", None), ("d8", 8), ("d4", 4))}
         yield dict(domain="gemm-fixed" if fixed else "gemm",

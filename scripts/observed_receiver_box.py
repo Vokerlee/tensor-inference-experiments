@@ -55,6 +55,22 @@ def joint_risk(observed, reference, divisor):
     return total
 
 
+def minimum_joint_risk(outputs, errors, divisor):
+    """Lower bound on the certificate score, before the result is available."""
+    assert divisor >= 1
+    total = 0
+    for result, error in zip(outputs, errors, strict=True):
+        # The maximum of two concave quadratics switches at this point.
+        # Each active piece is minimized at a domain endpoint.
+        switch_twice = -(divisor**2 - 1) * (error.lo + error.hi)
+        candidates = [result.lo, result.hi]
+        candidates.extend(x for x in (switch_twice // 2, ceil_ratio(switch_twice, 2)) if result.contains(x))
+        def evaluate(candidate):
+            return max((divisor * delta)**2 - (candidate - delta)**2 for delta in (error.lo, error.hi))
+        total += min(map(evaluate, candidates))
+    return total
+
+
 def separate_risk(observed, reference, divisor):
     """Subtract the independently minimized reference energy."""
     err = sum(max(abs(y - band.lo), abs(y - band.hi))**2
@@ -104,4 +120,12 @@ def controls():
             compact, _ = compress_error(boxes, bits)
             assert all(c.contains(b.lo) and c.contains(b.hi) for b, c in zip(boxes, compact, strict=True))
             checked += 1
+    for _ in range(256):
+        outputs = tuple(Box(low := random.randrange(-4, 5), low + random.randrange(8)) for _ in range(3))
+        errors = tuple(Box(low := random.randrange(-4, 5), low + random.randrange(8)) for _ in range(3))
+        divisor = random.choice((1, 2, 4, 8))
+        direct = min(joint_risk(point, tuple(reference_box(y, err) for y, err in zip(point, errors, strict=True)),
+                                divisor) for point in product(*(range(box.lo, box.hi + 1) for box in outputs)))
+        assert minimum_joint_risk(outputs, errors, divisor) == direct
+        checked += 1
     return checked
