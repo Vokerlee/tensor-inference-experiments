@@ -10,6 +10,7 @@ on:
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
+            - ci/address-observer-*
 
 permissions:
     contents: read
@@ -62,12 +63,15 @@ jobs:
                       /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz
                       /reports/statistics/2026-12-17-packet-residual-envelope/evidence.zip
                       /reports/statistics/2026-12-17-packet-residual-envelope/index.json
+                      /reports/statistics/2026-12-17-quantizer-cell-risk/evidence.zip
+                      /reports/statistics/2026-12-17-quantizer-cell-risk/index.json
                       /scripts/audit_receiver_rank_observer.py
                       /scripts/audit_piecewise_receiver_observer.py
                       /scripts/audit_normalized_cone_observer.py
                       /scripts/audit_packet_residual_envelope.py
                       /scripts/audit_receiver_partitions.py
                       /scripts/audit_quantizer_cell_risk.py
+                      /scripts/audit_address_observer.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -92,6 +96,7 @@ jobs:
                       /scripts/dyadic_signed_packet_ceiling.py
                       /scripts/dyadic_packet_ceiling.py
                       /scripts/dyadic_partition_receiver.py
+                      /scripts/dyadic_address_observer.py
                       /scripts/ellipsoid_cone.py
                       /scripts/interval_relative_risk.py
                       /scripts/quantizer_cell_support.py
@@ -139,6 +144,7 @@ jobs:
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
+                      ci/address-observer-*) audit=scripts/audit_address_observer.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
