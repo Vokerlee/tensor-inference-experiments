@@ -6,6 +6,7 @@ from heapq import heappop, heappush
 from itertools import product
 
 from conv_bank_deadlines import SUPPORT
+from conv_circular_feeder import place_reads
 from paired_convolution_lowering import OUTPUT
 from spatial_receiver_issue_floor import ceil_ratio, dependencies
 
@@ -76,6 +77,8 @@ def winograd_operands(sites, channels, width, order):
 
 def bank_reads(operands, ring):
     """Serve the earliest outstanding first use from each independent bank."""
+    if ring.shared_port and ring.banks == ring.write_width and ring.write_gap == 1:
+        return None
     by_bank = defaultdict(list)
     first = {}
     for i, operand in enumerate(operands):
@@ -116,7 +119,8 @@ def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate
             issue_gap, matrix_latency, downstream_ticks, output_lanes=128):
     """Evaluate ordered preparation, array issues and earliest-ready inverse."""
     ready = [1 + max(reads[word] for word in op.words) for op in operands]
-    preparation_done, array_issues, prep_free, issue_free = [], [], 0, 0
+    prepare_starts, prepare_ends, array_issues = [], [], []
+    prep_free = issue_free = 0
     input_work, cast_work = 0, 0
     for op, stamp in zip(operands, ready, strict=True):
         transform = 3 * op.lanes if route == "winograd" else 0
@@ -124,12 +128,14 @@ def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate
         cast = op.lanes if cast_rate else 0
         stages = (ceil_ratio(transform, prepare_rate) if prepare_rate else 0,
                   ceil_ratio(cast, cast_rate) if cast_rate else 0)
-        prep_free = max(prep_free, stamp) + sum(stages)
+        prep_start = max(prep_free, stamp)
+        prep_free = prep_start + sum(stages)
         issue = max(issue_free, prep_free)
         issue_free = issue + issue_gap
         input_work += transform
         cast_work += cast
-        preparation_done.append(prep_free)
+        prepare_starts.append(prep_start)
+        prepare_ends.append(prep_free)
         array_issues.append(issue)
     required = output_dependencies(sites, route, operands)
     # A matrix command merges a K partial into its coordinate. Ordered
@@ -146,7 +152,8 @@ def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate
         outputs[site] = downstream_free
     return dict(last=max(outputs.values()), first=min(outputs.values()), trips=len(operands),
                 input_adds=input_work, inverse_adds=inverse_work, cast_lanes=cast_work,
-                reads=len(reads), staged_peak=retained(operands, reads, preparation_done),
+                reads=len(reads), staged_peak=retained(operands, reads, prepare_ends),
+                prepare_starts=prepare_starts, prepare_ends=prepare_ends,
                 issues=array_issues, outputs=[[list(site), t] for site, t in sorted(outputs.items())])
 
 
@@ -164,3 +171,33 @@ def retained(operands, reads, consumed):
         peak = max(peak, live)
     assert live == 0
     return peak
+
+
+def retime_reads(operands, ring, service):
+    """Minimize retained words at the given preparation times."""
+    first_use = {}
+    for operand, stamp in zip(operands, service["prepare_starts"], strict=True):
+        for word in operand.words:
+            first_use.setdefault(word, stamp)
+    jobs = []
+    for word, first in first_use.items():
+        bank, release, expiry = ring.window(word)
+        jobs.append((release, bank, expiry, first, word))
+    jobs.sort(reverse=True)
+    horizon = max(first_use.values())
+    calendars = [[tick for tick in range(horizon) if ring.can_read(bank, tick)]
+                 for bank in range(ring.banks)]
+    latest = place_reads(jobs, calendars, launch=0)
+    assert latest is not None
+    validate_reads(latest, ring, first_use)
+    return retained(operands, latest, service["prepare_ends"])
+
+
+def validate_reads(reads, ring, deadlines):
+    assert set(reads) == set(deadlines)
+    occupied = set()
+    for word, tick in reads.items():
+        bank, release, expiry = ring.window(word)
+        assert release <= tick < min(expiry, deadlines[word])
+        assert ring.can_read(bank, tick) and (bank, tick) not in occupied
+        occupied.add((bank, tick))
