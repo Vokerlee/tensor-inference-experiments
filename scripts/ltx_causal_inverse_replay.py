@@ -31,7 +31,9 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
     counts = Counter()
     forecast = None
     peak_bytes = 0
-    envelope = RoundingEnvelope(controller.nodes, controller.sinks)
+    channels = len(planes[0])
+    group_lengths = tuple(min(32, channels - offset) for offset in range(0, channels, 32))
+    envelope = RoundingEnvelope(controller.nodes, controller.sinks, group_lengths)
     compressed = frozenset(fixed["compressed"]) if fixed else ()
     for stage, (node, before, after) in enumerate(controller.events):
         if node < controller.leaves:
@@ -78,7 +80,9 @@ def execute(planes, controller, fixed=None, fixed_mode=BF16):
         if measured is None and node < controller.leaves:
             measured = max(map(abs, values))
             counts["certificate_only_ranges"] += 1
-        envelope.visit(node, mode, measured)
+        envelope.visit(node, mode, measured, values, live[node])
+        if mode != FP32:
+            counts["certificate_residual_lanes"] += len(values)
         actual = BF16 if mode == HALF and peak > 65504.0 else mode
         counts[actual] += 1
         peak_bytes = max(peak_bytes, controller.occupied(after, state))
@@ -120,6 +124,8 @@ def replay(row, schedules, encoded_index, native_index):
         work = {mode: Counter() for mode in MODES}
         sites = {mode: [0.0] * 32 for mode in MODES}
         pairs = {mode: [0.0] * 16 for mode in MODES}
+        certified_sites = {kind: {mode: [0.0] * 32 for mode in MODES} for kind in ("whole", "segments")}
+        certified_pairs = {kind: {mode: [0.0] * 16 for mode in MODES} for kind in ("whole", "segments")}
         for tile in range(8):
             source = archive_row("spatial-f2", region, regions, tile, 0)
             base = forward_offsets(channels, 0, (tile % 4) * 2 + tile // 4)
@@ -144,11 +150,21 @@ def replay(row, schedules, encoded_index, native_index):
                         sites[mode][position] += (stop - channel) * bound**2
                     for position, bound in zip((base//2, (base+4)//2), contrast_bound, strict=True):
                         pairs[mode][position] += (stop - channel) * bound**2
+                    for kind, (spatial_energy, contrast_energy) in envelope.energy_outputs(bias_peak).items():
+                        for position, energy in zip(positions, spatial_energy, strict=True):
+                            certified_sites[kind][mode][position] += energy
+                        for position, energy in zip((base//2, (base+4)//2), contrast_energy, strict=True):
+                            certified_pairs[kind][mode][position] += energy
                     if mode == "fixed":
                         for position, lanes in zip(positions, envelope.ideal(panel, panel_bias), strict=True):
                             for index, value in enumerate(lanes, channel):
                                 ideal[position + index * 32] = value
         certified = {mode: certification(outputs[mode], ideal, sites[mode], pairs[mode], channels) for mode in MODES}
+        energy_certificates = {
+            kind: {mode: certification(outputs[mode], ideal, certified_sites[kind][mode],
+                                       certified_pairs[kind][mode], channels)["bound"] for mode in MODES}
+            for kind in certified_sites
+        }
         ref = reference[start:start + width]
         outputs.update(direct=direct[start:start+width], archived=archived[start:start+width])
         references = dict(spatial=ref, contrast=contrast(ref, 1), norm2=norm_view(ref, channels))
@@ -158,7 +174,7 @@ def replay(row, schedules, encoded_index, native_index):
             errors[mode] = {cut: squared_error(vector, references[cut]) for cut, vector in views.items()}
         result.append(dict(operator=row["operator"], region=region, channels=channels,
                            reference={cut: squared(vector) for cut, vector in references.items()},
-                           errors=errors, work=work, certificate=certified,
+                           errors=errors, work=work, certificate=certified, energy_certificates=energy_certificates,
                            shadow_bytes=8 * ((channels + 127) // 128) * 16 * 512))
     return result
 
