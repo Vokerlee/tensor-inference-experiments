@@ -15,6 +15,7 @@ from bracket_error_feedback import (
     SignedPath, block_paths, difference_maps, feedback, packet_brackets, prefix_states,
 )
 from coordinate_protection import conditioned_chord
+from contrast_operand_lowering import quantize
 from learned_rank_geometry_inputs import gemm, wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
 from paired_activation_metric import prepare
@@ -47,6 +48,15 @@ def controls():
         assert np.array_equal(weights @ diff, delta @ interior + last @ terminal)
         assert abs(terminal[0]) <= sum(set(widths))/2
         assert states["fixed_error"] == 0
+        # The independent segmented prefix form produces the same legal bit.
+        totals = Counter()
+        for lane, sign in zip(paths[0].lanes, paths[0].signs, strict=True):
+            lower, upper = brackets[lane]
+            gap = upper-lower
+            prior = (2*totals[gap]+gap)//(2*gap)
+            totals[gap] += raw[lane]-lower if sign > 0 else upper-raw[lane]
+            after = (2*totals[gap]+gap)//(2*gap)
+            assert packed[lane] == (upper if (after > prior) == (sign > 0) else lower)
         checked += 1
     # Positive feedback can increase the individual quantization error
     # yet cancel it under an equal-column receiver.
@@ -60,6 +70,7 @@ def controls():
 def prepare_heads(weights, spans, paired):
     block = weights.shape[0] // 2
     results = []
+    shared = block_paths(weights, spans, 32, "nearest") if paired else None
     heads = range(2) if paired else range(1)
     for head in heads:
         if paired:
@@ -70,12 +81,13 @@ def prepare_heads(weights, spans, paired):
             tail = slice(None)
         w = weights[tail]
         base = spectral(w)
+        configured = {f"{mode}/{size}": block_paths(w, spans, size, mode) for mode, size in PROFILES}
+        if shared is not None:
+            configured["shared/32"] = shared
         options = {}
-        for mode, size in PROFILES:
-            paths = block_paths(w, spans, size, mode)
+        for key, paths in configured.items():
             delta, boundary = difference_maps(w, paths)
             cap_d, cap_b = spectral(delta), spectral(boundary)
-            key = f"{mode}/{size}"
             options[key] = dict(paths=paths, delta=delta, boundary=boundary,
                                 caps=(cap_d, cap_b), blocks=len(paths),
                                 crossed=sum(lane != native
@@ -85,7 +97,8 @@ def prepare_heads(weights, spans, paired):
     return results
 
 
-def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, want, kept, tail, program, paired):
+def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, want, kept, tail, program, paired,
+                 repair=False):
     unit = ldexp(1.0, -shift)/scale
     error = np.asarray(tuple(y-x for x,y in zip(reference, decoded, strict=True)), dtype=float)*unit
     residual_energy = energy(error)
@@ -93,6 +106,8 @@ def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, w
     error_energy = energy(image)
     source_cap = base_cap*residual_energy
     assert error_energy <= source_cap*(1+1e-10)
+    correction = None
+    extra_issues = 0
     if program is not None:
         in_state, last = prefix_states(reference, decoded, program["paths"])
         interior = np.asarray(in_state, dtype=float)*unit
@@ -100,11 +115,25 @@ def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, w
         assert np.allclose(image, program["delta"] @ interior+program["boundary"] @ terminal,
                            rtol=2e-8, atol=1e-11)
         a,b = program["caps"]
+        if repair:
+            packed_boundary = tuple(value for start in range(0, len(last), 256)
+                                    for value in quantize(last[start:start+256], 8))
+            reconstructed = np.asarray(packed_boundary, dtype=float)*unit
+            correction = program["boundary"] @ reconstructed
+            image -= correction
+            error_energy = energy(image)
+            terminal -= reconstructed
+            source_cap = (sqrt(source_cap) + sqrt(energy(correction)))**2
+            extra_issues = -(-len(last)//256)
+            assert np.allclose(image, program["delta"] @ interior+program["boundary"] @ terminal,
+                               rtol=2e-8, atol=1e-11)
         change_cap = (sqrt(a*energy(interior))+sqrt(b*energy(terminal)))**2
         assert error_energy <= change_cap*(1+1e-10)
     else:
         change_cap = source_cap
     mixed = (weights @ (np.asarray(decoded, dtype=float)*unit))+bias
+    if correction is not None:
+        mixed[tail] -= correction
     mixed[kept] = want[kept]
     assert np.allclose(mixed[tail]-want[tail], image, rtol=2e-8, atol=1e-11)
     if paired:
@@ -124,8 +153,11 @@ def row_outcomes(reference, decoded, shift, scale, w, base_cap, weights, bias, w
         decision = {str(cut): {key: bool((cut+1)*sqrt(score) <= observed) for key,score in scores.items()}
                     | {"actual": bool(exact <= 1/cut**2)} for cut in TOLERANCES}
     assert all(v["actual"] or not any(v.values()) for v in decision.values())
-    return dict(actual_rms=sqrt(exact), residual_energy=residual_energy, actual_error=error_energy,
-                source_cap=source_cap, difference_cap=change_cap, decisions=decision)
+    result = dict(actual_rms=sqrt(exact), residual_energy=residual_energy, actual_error=error_energy,
+                  source_cap=source_cap, difference_cap=change_cap, decisions=decision)
+    if repair:
+        result.update(boundary_terms=program["blocks"], extra_k256_issues=extra_issues)
+    return result
 
 
 def test(case, paired):
@@ -158,6 +190,10 @@ def test(case, paired):
                         neutral = row_outcomes(reference, codes, shift, scale, w, base, weights,
                                                bias, wanted, kept, tail, program, paired)
                         options["rne-difference"] = neutral
+                    if label in ("nearest/32", "shared/32"):
+                        options[f"{label}-boundary-int8"] = row_outcomes(
+                            reference, candidate, shift, scale, w, base, weights, bias, wanted,
+                            kept, tail, program, paired, repair=True)
                     options[label] = candidate_result
                 rows.append(dict(identity=case.identity, route=case.route, row=index, format=name,
                                  head=head, paired=paired, options=options))

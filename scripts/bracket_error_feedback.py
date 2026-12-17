@@ -83,9 +83,10 @@ def feedback(reference, brackets, paths):
     """State is a residual per active gap and is reset at a path boundary."""
     codes = list(reference)
     states = []
-    fixed = moved = 0
+    fixed = moved = longest = 0
     for path in paths:
         carry = {}
+        chain = {}
         for lane, sign in zip(path.lanes, path.signs, strict=True):
             lower, upper = brackets[lane]
             source = reference[lane]
@@ -99,11 +100,14 @@ def feedback(reference, brackets, paths):
             pending = carry.get(gap, 0) + fraction
             upward = 2*pending >= gap
             carry[gap] = pending - upward*gap
+            chain[gap] = chain.get(gap, 0) + 1
+            longest = max(longest, chain[gap])
             assert -gap <= 2*carry[gap] < gap
             codes[lane] = upper if upward == (sign > 0) else lower
             moved += 1
         states.append(len(carry))
-    return tuple(codes), dict(gap_states=max(states, default=0), active=moved, fixed_error=fixed)
+    return tuple(codes), dict(gap_states=max(states, default=0), active=moved,
+                              fixed_error=fixed, longest_gap_chain=longest)
 
 
 def prefix_states(reference, coded, paths):
