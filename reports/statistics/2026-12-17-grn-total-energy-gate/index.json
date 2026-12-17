@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "source_commit": "cc475b4dc18fcadf07592bed01b12125e052ea77",
+  "source_tag": "snapshot/grn-total-energy-gate-v2-20261217",
+  "run": 49940319713,
+  "job": 153926358856,
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/grn-total-energy-gate.yml",
+      "bytes": 3305,
+      "sha256": "0e85bd4216b0321fab03255a0b7fe69d37057eb6d7181ea864c9e211014af9a7"
+    },
+    {
+      "path": "scripts/grn_total_energy_gate.py",
+      "bytes": 11033,
+      "sha256": "343118eeb636e6fdac6637e3817a3d7e95e5edc812b2c22d43fe28a452e7e6d5"
+    },
+    {
+      "path": "scripts/grn_prefix_retention_gate.py",
+      "bytes": 15514,
+      "sha256": "72c18470e5b009e06cbac1f131adc4cbebfbb59a04792d429cd0bd9caf347be2"
+    },
+    {
+      "path": "scripts/grn_signed_statistic_update.py",
+      "bytes": 16400,
+      "sha256": "d6fac6c4c34b0ed980ae9dd5baf567fffa416dd239da2fd1b9138f4be1f378a4"
+    },
+    {
+      "path": "scripts/archived_grn_fc2_credit.py",
+      "bytes": 10651,
+      "sha256": "b52298f64de20e3e57a7c619c139db71b79517eaf971b036e0f638889f6f8ecf"
+    },
+    {
+      "path": "scripts/partial_gram_contrast.py",
+      "bytes": 7603,
+      "sha256": "121864f447f1a96594825a41fe69e41f7537306301793c3d0100c62691964a72"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz",
+      "bytes": 4202,
+      "sha256": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 4470065,
+      "sha256": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 4443240,
+      "sha256": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 4436565,
+      "sha256": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz",
+      "bytes": 53380,
+      "sha256": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz",
+      "bytes": 366446,
+      "sha256": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz",
+      "bytes": 367651,
+      "sha256": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz",
+      "bytes": 370057,
+      "sha256": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 4702,
+      "sha256": "289b541ea2ffb312e88bcc8a9fe345961d0b39be2f235446c98286072314eec4"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 9174,
+      "sha256": "06e31f0554454edfec022afd41faae012bffdb75e8e1f0fbfcb9916015e469f5",
+      "payload_sha256": "ead462c4dd6e3e8c5d8c6eccfbb0e457b81f27c49f719e7ef46e163ffcd3832c",
+      "payload_bytes": 52816
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 10935,
+      "sha256": "bd31d08cd661279dc3bf861f93480543fe1dc469a761a009dea9d4ed13ecc114",
+      "payload_sha256": "93717828e14e7a98edff8cdb3384dc7c1a64de9fe2d339bbb79f7307390f1699",
+      "payload_bytes": 55122
+    }
+  ],
+  "members": [
+    "block-0.json.gz",
+    "block-1.json.gz",
+    "block-2.json.gz"
+  ],
+  "baseline": {
+    "path": "reports/statistics/2026-12-17-grn-prefix-retention-gate/evidence.zip",
+    "sha256": "8429070a1617b8a37dcefe9c13fe03a9e124bbf071bb8c20ec2e83ff61eadc11"
+  },
+  "prior": [
+    {
+      "run": 49940116437,
+      "outcome": "success",
+      "job": 153925663428,
+      "attempt": 1,
+      "tag": "snapshot/grn-total-energy-gate-v1-20261217",
+      "source_commit": "be41be660352149abb26e75fc1d0c5a790993f7b"
+    }
+  ]
+}
