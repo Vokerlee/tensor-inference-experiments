@@ -77,11 +77,12 @@ def service_controls():
     from itertools import product
 
     checked = 0
-    for words, bits, service, credit in product(range(1,7),(1,4,8),(1,2,4),(1,2,4,8)):
+    for words, bits, service, credit in product(range(1,7),(1,4,8,12,16,24,32,64,80),(1,2,4),(1,2,4,8)):
         ready = 0
         state = [(0,0)]
         if bits > 8*credit:
             assert credited_arrival(1,bits,words,service,credit,1) is None
+            checked += 1
             continue
         while min(index for index,_ in state)<words:
             assert ready < 100
