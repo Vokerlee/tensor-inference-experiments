@@ -210,7 +210,7 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
         now += 1
 
     copies = []
-    for pair, (start, ready_at) in anchor_reads.items():
+    for pair, (start, _) in anchor_reads.items():
         end = station.ends(pair, "anchor", 0)
         if end is None:
             end = station.cut[pair]
@@ -234,7 +234,8 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
         if row % 2 and pair in packed and packed[pair] < station.cut[pair]:
             end = full_end[row] if pair in switches else station.cut[pair]
             packets.append((packed[pair], end, PACKET_BYTES))
-        last = max(write_end[row], station.ends(pair, "anchor", 0) or 0)
+        transfer_end = min(anchor_reads[pair][1], station.cut[pair]) if pair in anchor_reads else 0
+        last = max(write_end[row], station.ends(pair, "anchor", 0) or 0, transfer_end)
         outputs.append((first[row], last, RESULT_BYTES))
     result = dict(matrix=available, last=tail_egress, switches=switches, issues=len(issues),
                   raw_peak=peak(raw), argument_peak=peak([*raw, *packets]), result_peak=peak(outputs),
