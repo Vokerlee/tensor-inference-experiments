@@ -5,6 +5,7 @@ on:
     push:
         branches:
             - ci/ltx-banked-lowering-schedule-*
+            - ci/ltx-normalized-geometry-*
 
 permissions:
     contents: read
@@ -24,10 +25,12 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-banked-lowering-schedule.yml
                       /scripts/conv_bank_deadlines.py
+                      /scripts/audit_ltx_normalized_geometry.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/research_log_capsule.py
                       /scripts/ltx_norm2_lowering_comparison.py
                       /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/normalized_receiver_bounds.py
                       /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
                       /reports/statistics/2026-12-02-ltx-full-encoded-decoder/ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
@@ -62,7 +65,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/ltx_banked_lowering_schedule.py --output results/ltx-banked-lowering-schedule
+                  audit=scripts/ltx_banked_lowering_schedule.py
+                  if [[ "$GITHUB_REF_NAME" == ci/ltx-normalized-geometry-* ]]; then
+                      audit=scripts/audit_ltx_normalized_geometry.py
+                  fi
+                  /usr/bin/time -v timeout 180s python "$audit" --output results/ltx-banked-lowering-schedule
             - name: Preserve complete evidence in the job log
               if: always()
               run: |

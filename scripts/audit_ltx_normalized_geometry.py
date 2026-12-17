@@ -28,11 +28,10 @@ def controls():
             (0., 1., 4., 10.), range(-6, 8), range(7), (0.25, 1., 6.)):
         y = (length, 0.)
         r = (length + axial, perpendicular)
-        actual_energy, actual_sse, _, _ = compare(r, y) if eta == 1e-8 else (
-            2 * energy(r) / (energy(r) + eta),
-            2 * energy(a/sqrt(energy(r)+eta)-b/sqrt(energy(y)+eta) for a, b in zip(r, y, strict=True)),
-            0, 0,
-        )
+        r_squared = energy(r)
+        r_scale, y_scale = sqrt(r_squared + eta), sqrt(energy(y) + eta)
+        actual_energy = 2 * r_squared / (r_squared + eta)
+        actual_sse = 2 * energy(a/r_scale - b/y_scale for a, b in zip(r, y, strict=True))
         for looseness, bits in product((1., 1.5), BITS):
             radius = nextafter(hypot(axial, perpendicular) * looseness, inf)
             interval = signed_band(axial, radius, bits) if radius >= 1e-16 else (-radius, radius)
