@@ -1,0 +1,162 @@
+"""Replay useful-prefix receiver bounds on pairs of learned GEMM source rows."""
+
+import argparse
+from fractions import Fraction
+import gzip
+from hashlib import sha256
+from itertools import product
+import json
+from math import isqrt
+from pathlib import Path
+
+from learned_gemm_causal_scales import (
+    K, PROTOCOL, captured, chunks, compile_kernel, dot, encode, gram, header,
+    output, solve, spectral_cap, tail_kernel, width_bound,
+)
+from ltx_resident_context_replay import GEMM, parent
+from paired_prefix_bound import add, controls, pair_energy, prefix_encloses, scaled, subtract
+from parametric_receiver_admission import budget_coefficients, covered
+
+
+DIVISORS = (16, 32, 64, 128)
+RANGES = ((-1, 1), (-1, 0), (0, 1))
+PREFIXES = {0: 23, 1: 23, 2: 22}
+
+
+def loewner_upper(actual, bound):
+    first, cross, second = subtract(bound, actual)
+    return first >= 0 and second >= 0 and cross**2 <= 4 * first * second
+
+
+def unsigned_gram(gramian, high):
+    a, _, c = gramian
+    radius = isqrt(a * c)
+    if radius * radius < a * c:
+        radius += 1
+    return a, (2 if high > 0 else -2) * radius, c
+
+
+def sector(gramian, low, high, predicate):
+    if low < 0 < high:
+        return all(predicate(unsigned_gram(gramian, end), start, end) for start, end in ((low, 0), (0, high)))
+    return predicate(unsigned_gram(gramian, high), low, high)
+
+
+def choose_lanes(kernel, count):
+    width = len(kernel.matrix) // count
+    return tuple(max(range(i, i + width), key=lambda lane: dot(kernel.matrix[lane], kernel.matrix[lane]))
+                 for i in range(0, len(kernel.matrix), width))
+
+
+def sources(rows, bias, full, suffix, prefix, bits):
+    raw = []
+    for index, row in enumerate(rows):
+        remains = row[prefix * K:]
+        anchor = [b + dot(weight[:prefix * K], row[:prefix * K]) for weight, b in zip(full.matrix, bias, strict=True)]
+        reference = [a + dot(weight, remains) for weight, a in zip(suffix.matrix, anchor, strict=True)]
+        minima = tuple(header(max(map(abs, values))) for values in chunks(remains, K))
+        exponents, _ = solve(minima, suffix.shifts, suffix.bounds, bits)
+        assert exponents is not None and width_bound(exponents, suffix) <= bits
+        residual = [(packed << shift) - x for values, shift in zip(chunks(remains, K), exponents, strict=True)
+                    for packed, x in zip(encode(values, shift), values, strict=True)]
+        reconstructed = output(suffix, remains, exponents, anchor, (127,) * len(exponents))
+        errors = [value - target for value, target in zip(reconstructed, reference, strict=True)]
+        assert errors == [dot(weight, residual) for weight in suffix.matrix]
+        raw.append(dict(row=index, input=remains, exponents=exponents, anchor=anchor,
+                        reference=reference, residual=residual, errors=errors,
+                        tail=[y - a for y, a in zip(reference, anchor, strict=True)]))
+    return raw
+
+
+def decisions(energy, divisor, low, high):
+    reference, exact_error = energy["reference"], energy["exact_error"]
+    signed_error = energy["signed_error_bound"]
+    bound = energy["signed_tail_bound"]
+    anchor = energy["anchor"]
+    truth = covered((budget_coefficients(reference, exact_error, divisor),), low, high)
+    verdicts = dict(truth=truth)
+    for count, floor in energy["probes"].items():
+        verdicts[f"probe{count}"] = covered((budget_coefficients(floor, signed_error, divisor),), low, high)
+        verdicts[f"probe{count}_ideal_error"] = covered((budget_coefficients(floor, exact_error, divisor),), low, high)
+    verdicts["ideal_reference"] = covered((budget_coefficients(reference, signed_error, divisor),), low, high)
+    verdicts["anchor_signed"] = prefix_encloses(anchor, bound, signed_error, divisor, low, high)
+    verdicts["anchor_exact_tail"] = prefix_encloses(anchor, energy["exact_tail"], signed_error, divisor, low, high)
+    verdicts["anchor_exact_error"] = prefix_encloses(anchor, bound, exact_error, divisor, low, high)
+    verdicts["anchor_both_exact"] = prefix_encloses(anchor, energy["exact_tail"], exact_error, divisor, low, high)
+    verdicts["anchor_unsigned_error"] = sector(
+        signed_error, low, high, lambda error, start, end: prefix_encloses(anchor, bound, error, divisor, start, end))
+    verdicts["ideal_reference_unsigned"] = sector(
+        signed_error, low, high, lambda error, start, end: covered((budget_coefficients(reference, error, divisor),), start, end))
+    # Testing a fixed coefficient across the whole interval underlies
+    # a simpler observer with a quadratic check only.
+    error = scaled(signed_error, divisor**2)
+    verdicts["anchor_young"] = any(
+        covered((subtract(add(scaled(bound, 1 + theta), scaled(error, 1 + 1 / theta)), anchor),), low, high)
+        for theta in (Fraction(1, 4), Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4))
+    )
+    assert all(not admitted or truth for admitted in verdicts.values())
+    assert not verdicts["anchor_unsigned_error"] or verdicts["anchor_signed"]
+    assert not verdicts["anchor_young"] or verdicts["anchor_signed"]
+    assert not verdicts["anchor_signed"] or verdicts["ideal_reference"]
+    assert not verdicts["anchor_signed"] or verdicts["anchor_exact_tail"]
+    assert not verdicts["anchor_exact_tail"] or verdicts["anchor_both_exact"]
+    for count in energy["probes"]:
+        assert not verdicts[f"probe{count}"] or verdicts[f"probe{count}_ideal_error"]
+    return dict(divisor=divisor, low=low, high=high, accepted=verdicts)
+
+
+def pair_evidence(left, right, cap, lanes, pairing):
+    physical = {name: pair_energy(left[name], right[name])
+                for name in ("anchor", "reference", "input", "residual", "errors", "tail")}
+    probes = {str(count): pair_energy([left["reference"][i] for i in indices], [right["reference"][i] for i in indices])
+              for count, indices in lanes.items()}
+    error_upper = scaled(physical["residual"], cap)
+    tail_upper = scaled(physical["input"], cap)
+    assert loewner_upper(physical["errors"], error_upper) and loewner_upper(physical["tail"], tail_upper)
+    assert all(loewner_upper(floor, physical["reference"]) for floor in probes.values())
+    energy = dict(anchor=physical["anchor"], reference=physical["reference"], exact_error=physical["errors"],
+                  signed_error_bound=error_upper, exact_tail=physical["tail"], signed_tail_bound=tail_upper,
+                  probes=probes)
+    verdicts = [decisions(energy, div, *interval) for div, interval in product(DIVISORS, RANGES)]
+    return dict(left=left["row"], right=right["row"], pairing=pairing,
+                exponents=[left["exponents"], right["exponents"]], energy=energy, decisions=verdicts)
+
+
+def experiment():
+    source_archive, digest = parent(GEMM, "learned-gemm-causal-scales.json.gz")
+    protocol = PROTOCOL.read_bytes()
+    assert source_archive["sha"] == sha256(protocol).hexdigest()
+    weights, source_rows, bias, _, source = captured(json.loads(protocol))
+    assert source == source_archive["source"] and len(source_rows) == 48
+    full = compile_kernel(weights, "lane")
+    lanes = {count: choose_lanes(full, count) for count in (4, 8, 16)}
+    cases = []
+    for prefix, bits in PREFIXES.items():
+        suffix = tail_kernel(full, prefix)
+        cap = spectral_cap(gram(list(zip(*suffix.matrix, strict=True))))
+        raw = sources(source_rows, bias, full, suffix, prefix, bits)
+        saved = {(row["row"], row["mode"]): row for row in source_archive["rows"] if row["width"] == 23}
+        if prefix == 0:
+            assert all(tuple(saved[row["row"], "lane"]["solution"]) == row["exponents"] for row in raw)
+        records = [pair_evidence(raw[left], raw[right], cap, lanes, kind)
+                   for kind, pairs in (("adjacent", ((i, i + 1) for i in range(0, 48, 2))),
+                                       ("halves", ((i, i + 24) for i in range(24))))
+                   for left, right in pairs]
+        cases.append(dict(prefix=prefix, width=bits, spectral_cap=cap, pairs=records))
+    return dict(source=digest, layer=source["layer"], selected=source["selected"], lanes=lanes, cases=cases)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    checks = controls()
+    report = dict(controls=checks, gemm=experiment())
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "report.json.gz").write_bytes(gzip.compress(
+        json.dumps(report, allow_nan=False).encode(), mtime=0))
+    print(f"Verified {checks} exact controls and 144 learned source-pair cases.")
+
+
+if __name__ == "__main__":
+    main()
