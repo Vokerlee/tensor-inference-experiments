@@ -7,7 +7,7 @@ from learned_gemm_causal_scales import (
     PROTOCOL, captured, compile_kernel, dot, exact_norm_accept, output,
 )
 from ltx_resident_context_replay import GEMM, parent
-from parametric_receiver_admission import budget_coefficients, covered, pair_gram, rational_point, value_sign
+from parametric_receiver_admission import budget_coefficients, covered, minimum_bins, pair_gram, rational_point, value_sign
 
 
 def project_budget(reference, outputs, stride, denominators):
@@ -27,7 +27,9 @@ def project_budget(reference, outputs, stride, denominators):
         late = covered(tuple(budgets.values()), -1, 1)
         assert not before or all(sign_hint)
         assert not all(sign_hint) or late
-        decisions.append(dict(denominator=denominator, before=before, sign_hint=all(sign_hint),
+        bins = minimum_bins(tuple(budgets.values()), -1, 1)
+        assert late == (bins is not None)
+        decisions.append(dict(denominator=denominator, before=before, sign_hint=all(sign_hint), bins=bins,
                               late=late, false_endpoint=false_endpoint))
     return dict(reference=gram, errors=errors, decisions=decisions)
 
