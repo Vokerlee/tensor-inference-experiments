@@ -9,6 +9,7 @@ on:
             - ci/ltx-coordinate-repair-*
             - ci/ltx-normalized-contrast-*
             - ci/ltx-contrast-residual-moments-*
+            - ci/ltx-paired-format-commit-*
 
 permissions:
     contents: read
@@ -32,6 +33,7 @@ jobs:
                       /scripts/audit_ltx_coordinate_repair.py
                       /scripts/audit_ltx_normalized_contrast.py
                       /scripts/audit_ltx_contrast_residual_moments.py
+                      /scripts/audit_ltx_paired_format_commit.py
                       /scripts/normalized_contrast_bound.py
                       /scripts/normalized_coordinate_repair.py
                       /scripts/ltx_banked_lowering_schedule.py
@@ -82,6 +84,8 @@ jobs:
                       audit=scripts/audit_ltx_normalized_contrast.py
                   elif [[ "$GITHUB_REF_NAME" == ci/ltx-contrast-residual-moments-* ]]; then
                       audit=scripts/audit_ltx_contrast_residual_moments.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/ltx-paired-format-commit-* ]]; then
+                      audit=scripts/audit_ltx_paired_format_commit.py
                   fi
                   /usr/bin/time -v timeout 180s python "$audit" --output results/ltx-banked-lowering-schedule
             - name: Preserve complete evidence in the job log
