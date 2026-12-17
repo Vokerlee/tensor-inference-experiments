@@ -133,3 +133,29 @@ def hessian_norm(values, epsilon):
     t = length/augmented
     radial_factor = 3*t*(1-t*t) if t*t <= 1/3 else 2/sqrt(3)
     return sqrt(n)*radial_factor / augmented**2
+
+
+def single_scale_contrast(left, right, epsilon):
+    """Use one RMS scale and a first-order correction for a difference."""
+    left_sq,right_sq = dot(left,left),dot(right,right)
+    n = len(left)
+    average = (left_sq+right_sq)/2+n*epsilon
+    ratio = (right_sq-left_sq)/(2*average)
+    imbalance = abs(ratio)
+    if imbalance > .5:
+        return None
+    scale = sqrt(n/average)
+    delta = difference(left,right)
+    mean = tuple((a+b)/2 for a,b in zip(left,right,strict=True))
+    result = tuple(scale*(d-ratio*m) for d,m in zip(delta,mean,strict=True))
+    if imbalance <= .125:
+        even,odd = .625,1.
+    elif imbalance <= .25:
+        even,odd = .875,1.75
+    else:
+        even,odd = 2.25,7.25
+    # Second order in the contrast coefficient, third order in the
+    # difference of scaling coefficients. Dyadic constants dominate
+    # the Taylor remainders for the selected imbalance interval.
+    cap = scale*imbalance**2*(even*norm(delta)+odd*imbalance*norm(mean))
+    return result,cap,imbalance
