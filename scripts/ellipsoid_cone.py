@@ -18,30 +18,39 @@ def diagonal_quadratic_maximum(spectrum, slopes, constant, radius_squared):
     """Solve the same quadratic when the ascending eigensystem is supplied."""
     if not radius_squared:
         return constant, constant
-    scale = max(abs(spectrum[0]), abs(spectrum[-1]), np.linalg.norm(slopes), 1e-280)
+    slope_norm = np.linalg.norm(slopes)
+    if not slope_norm:
+        exact = float(constant + max(0., spectrum[-1]) * radius_squared)
+        return exact, exact
+    scale = max(abs(spectrum[0]), abs(spectrum[-1]), slope_norm, 1e-280)
     radius = np.sqrt(radius_squared)
     boundary = max(0.0, float(spectrum[-1]))
-    lo = boundary + scale * 1e-13
-    hi = lo + np.linalg.norm(slopes) / radius
+    offsets = boundary - spectrum
+    # Work in distances from the largest nonnegative eigenvalue.
+    # Forming lambda - lambda_max by subtraction loses the hard case.
+    lo = max(np.finfo(float).tiny, scale * 1e-16)
+    hi = max(lo, slope_norm / radius)
     for _ in range(52):
         middle = (lo + hi) / 2
-        unconstrained = slopes / (middle - spectrum)
+        unconstrained = slopes / (middle + offsets)
         if np.dot(unconstrained, unconstrained) > radius_squared:
             lo = middle
         else:
             hi = middle
-    denominators = hi - spectrum
+    denominators = hi + offsets
     optimal = slopes / denominators
-    dual = constant + hi * radius_squared + np.dot(slopes, optimal)
+    feasible = optimal.copy()
     norm = np.linalg.norm(optimal)
     if norm > radius:
-        optimal *= radius / norm
+        feasible *= radius / norm
     elif spectrum[-1] > 0:
         # Complete a feasible witness in the nearly singular top direction.
         free = np.sqrt(max(0.0, radius_squared - np.dot(optimal[:-1], optimal[:-1])))
-        optimal[-1] = -free if slopes[-1] < 0 else free
-    witness = constant + np.dot(spectrum, np.square(optimal)) + 2 * np.dot(slopes, optimal)
-    return float(dual), float(witness)
+        feasible[-1] = -free if slopes[-1] < 0 else free
+    witness = constant + np.dot(spectrum, np.square(feasible)) + 2 * np.dot(slopes, feasible)
+    unused = max(0.0, radius_squared - np.dot(feasible, feasible))
+    gap = (boundary + hi) * unused + np.dot(denominators, np.square(optimal - feasible))
+    return float(witness + gap), float(witness)
 
 
 def containment(center, axis, covariance, radius_squared, divisor):
