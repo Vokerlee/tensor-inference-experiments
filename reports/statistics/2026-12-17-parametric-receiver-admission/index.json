@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49969625117,
+  "job": 154024386264,
+  "source_tag": "snapshot/parametric-receiver-admission-v8-20261217",
+  "source_commit": "0de8c7f41c110d0b2f2314aade24596d2f6f8db8",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/parametric-receiver-admission.yml",
+      "bytes": 8795,
+      "sha256": "ad04b8443e8f7546dcbae7fc93db3bc1b316005e8a7c37bddf5668495b5b84d3"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json",
+      "bytes": 97445,
+      "sha256": "59484738246a6c945688ba340b569a8073446d2661acf1690c8060b121660b3b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-outputs.npz",
+      "bytes": 991961,
+      "sha256": "46cb7ced2e6b68fbc964346470363ac95a6299e8633bf1d14abf1fcc51b9045d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-spatial-f2-operands.npz",
+      "bytes": 512322,
+      "sha256": "d84c51902bfd1eb51509124d41262a601fade18f0d7676dbac3b7a27c991a55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz",
+      "bytes": 1023237,
+      "sha256": "b0595590c815f7ce5bc541f5ffe5eebad2094b4a259174e1a69969f7057e2a1a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz",
+      "bytes": 601920,
+      "sha256": "b93b692aa23f40d23ec40dd0272bef1a4c88a385382e6b3237892eb901804968"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator011-outputs.npz",
+      "bytes": 4012591,
+      "sha256": "39503120c83411f5598d35f2f6b81325e53317108d94891c11aed155b687278c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator011-spatial-f2-operands.npz",
+      "bytes": 2065033,
+      "sha256": "92c1a98e90f622e2d546c58a7b10188cf55666ce38e41fbbbc66b6f372a72a84"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz",
+      "bytes": 1996566,
+      "sha256": "fe2a433a6147de656a0df64e372c37a881765482bbeb8ab82449b018215ea1be"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz",
+      "bytes": 1310475,
+      "sha256": "e3bdcc28eea72e4198a0d0c284fbd8828e5698b6e8d46729d4d2d8e9dcb8809c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator022-outputs.npz",
+      "bytes": 7996279,
+      "sha256": "de31cd1226dbe9471b8ae0cc906258bd52f395dab44ac2e1fe713a809e589474"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator022-spatial-f2-operands.npz",
+      "bytes": 4230183,
+      "sha256": "5aa4dccee1ef51d58819e2d6f074a91a555a3fafedc2d2a0816c335c45dc9d87"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz",
+      "bytes": 2007305,
+      "sha256": "2a616af86513335933447fd78edeb52bc18e1dcf17eb92ab8389a418626a6b81"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz",
+      "bytes": 1372721,
+      "sha256": "21c04aaf43f14d9ee9f962659478143bece6da3038e615443dd209a4fb41e295"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator033-outputs.npz",
+      "bytes": 7967367,
+      "sha256": "88034c4c7e402447482db44af682fac570d8fa63208843b480258d03e890670d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator033-spatial-f2-operands.npz",
+      "bytes": 4304329,
+      "sha256": "d128d56a49e82e4106f677280e7c5dcd373233124dec1a31c0cec8133cc23075"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz",
+      "bytes": 991825,
+      "sha256": "35e96866f602cdad93819c37ca0fa396e3090ef52491396af9792b2810e44d7d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz",
+      "bytes": 772729,
+      "sha256": "a1b4b55e0be4634c86a472ebcbaa74c88981468ab6bd2edb65ceaf54e169e627"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator044-outputs.npz",
+      "bytes": 377916,
+      "sha256": "f94a75bfec7feb2bbc10e7602626f01199f86ccf852f73ef3d09dafee231a78b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator044-spatial-f2-operands.npz",
+      "bytes": 450490,
+      "sha256": "407650ac0268157cfd2555552584ce8763db33fb78db7384d05119907a06203f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json",
+      "bytes": 63890,
+      "sha256": "edacab080eec10fd5211383dac070196651de46327b923ba0bf38e39c300585b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call011.npz",
+      "bytes": 337559,
+      "sha256": "a2eb286db56add435a247cc72590803df7c27f50085d7a91584887e8d4c962d1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call012.npz",
+      "bytes": 439935,
+      "sha256": "53b1f492966fe053eb18073c9c568a83b3738cfeba55944475914be91ca2a974"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call022.npz",
+      "bytes": 830594,
+      "sha256": "1918229377c2d23c3b84d8874fa6bc27c5e76b8dd708cce101bd8c589df23dfa"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call023.npz",
+      "bytes": 539855,
+      "sha256": "0727b02fc54a7a275ad53062ebadfdf4bfd51fa94e8f0cb0abdb963d80aa654c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call033.npz",
+      "bytes": 926221,
+      "sha256": "de05643fd586a077ef45352321dd8a5967721d71ded450842ec213152b99792d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call034.npz",
+      "bytes": 296117,
+      "sha256": "89c5766d3acfb2884454f8a1cb4381ed51f66e841aaa26173f0f3fdde8942364"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call044.npz",
+      "bytes": 260937,
+      "sha256": "ac5bb9701681ad27cb5dd55f720f061cbc5bb34269f370fe56127914709850a4"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz",
+      "bytes": 9148,
+      "sha256": "537a4d6a17d709255f40ec8d2eace3caba70c9a5efd2565d9fcb503cec9e17bb"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip",
+      "bytes": 68848,
+      "sha256": "be135263aebb439fdea75417d9b049252fa03f6379f6d8fbefec9e6d3ecaa093"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json",
+      "bytes": 6587,
+      "sha256": "6336f104b4dd97b44afd7c042d85b0239801a9b978e481cdddbc3e1e1c2a8a8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-fragment-transport/evidence.zip",
+      "bytes": 73156,
+      "sha256": "28b7cfa8558499bbc0c9f905dd6c9356a7b9da3d05147c9505a4111a7573b143"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-fragment-transport/index.json",
+      "bytes": 6619,
+      "sha256": "46e1dce2d5bbcbfeda9ce33a6bbe277aa631a8f256ca3719396375e59a5aace6"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip",
+      "bytes": 164830,
+      "sha256": "ad735a76412ce08a1e3d55eba1042db947edcdda4b68d0ac95449f06c1e9b47f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json",
+      "bytes": 42089,
+      "sha256": "534fa31f89917c62fda4a0b9e93d1c4b8825d74de59ac1a3d6cb01b25662a91d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/inverse_state_precision_plan.py",
+      "bytes": 5271,
+      "sha256": "bc4c79adc3d7d5cb3426bc9bf3794fdc8574825407b9ab687a9f7f8bf12870a6"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/learned_gemm_causal_scales.py",
+      "bytes": 30976,
+      "sha256": "d29b2f954685e917cd15beb854222456913e8a9c8b0f27edd055d2e7ca5d2fec"
+    },
+    {
+      "path": "scripts/learned_gemm_parametric_receivers.py",
+      "bytes": 3540,
+      "sha256": "5f976af8ca2b442f731066a9b371e261543e05c70e37ea556f731d4f37ab561a"
+    },
+    {
+      "path": "scripts/learned_parametric_receivers.py",
+      "bytes": 8381,
+      "sha256": "05cc59b9547fae0b2dcadef94d2e5b3ac09164e686d42c9944501e3603cadee2"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24130,
+      "sha256": "b33455c69ced7037c3bc002f61c70d9763301532caadcb3bf310eea7249199ff"
+    },
+    {
+      "path": "scripts/ltx_common_mode_gate.py",
+      "bytes": 8347,
+      "sha256": "d72c91bd9a8996ae79227b5f685993f6693542ed20f70f7daeb983067ce6c792"
+    },
+    {
+      "path": "scripts/ltx_inverse_capacity_replay.py",
+      "bytes": 11545,
+      "sha256": "df081d32b60f876f2107457fec12e1efe9221dcdea03d0e66348510d82841b9a"
+    },
+    {
+      "path": "scripts/ltx_inverse_precision_state.py",
+      "bytes": 10883,
+      "sha256": "ab26fa2cdf5f20c9dbc6cea8c19ef42ca84f679af84445020f158c1f809ade3b"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4360,
+      "sha256": "d0e5d88beed9dfd9a3be4cc0c6a157d57aa97ece055d324fe8bd6a12e4a4e9a8"
+    },
+    {
+      "path": "scripts/ltx_resident_context_replay.py",
+      "bytes": 17040,
+      "sha256": "a079b4025e72e9bb1a75b447f19b16a8fc2d70d5b2276705f0c647bc634f0f08"
+    },
+    {
+      "path": "scripts/ltx_sparse_result_frontier.py",
+      "bytes": 22008,
+      "sha256": "75022d762966fcfe88bca69452935baca104f0473befed081c33f33b094aacdb"
+    },
+    {
+      "path": "scripts/ltx_static_padding_bank.py",
+      "bytes": 7474,
+      "sha256": "ff03c6200160b6f463d3aa6c7ec108865fe5d79977fe3d9ad5282ba699817833"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/partial_context_schedule.py",
+      "bytes": 8615,
+      "sha256": "16089ca86c07c335affa5cc7dc6a8c2131cda827e7fe7b96f370663f1a1b23e9"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 62873,
+      "sha256": "6b76e54c668590db16b108b3e7059d6facb6ac43fc6a776151468308dbae231c"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5153,
+      "sha256": "8d0926db944217991d085e85b2dbf0162bc054a7c514e5a39a1fa92f1e519d3f",
+      "payload_bytes": 41394,
+      "payload_sha256": "4a8b882c2d0880154959aba621f08883c1e2cde1925f9f3e70b663a94def4494"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 38810,
+      "sha256": "63793e39820977f77e7742fde7eb363465e848f2d69adc942d96bd62e05685cc",
+      "payload_bytes": 101889,
+      "payload_sha256": "7294fec30faa85106f30ac41aefeacec9f0b1f9409b28d43dd845f01d0f32d6b"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 67264,
+      "sha256": "d0de81194977507ba7c77876c1d7996b49bbe72368b04b0a865fd633104db6e0",
+      "payload_bytes": 144471,
+      "payload_sha256": "cf72a0ce98d9556a156517283810cec422553c1fdb32aafc2c807070cf9ad23e"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 6977,
+      "sha256": "fb7479c5698f0e49927b229f9d908b9b0b59b787c96f662c8ac00bd9f02232f6",
+      "payload_bytes": 66435,
+      "payload_sha256": "372a88fb34ccefaf504853fc822546f6f508bb891b6968787ed8b69398f958b1"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 6992,
+      "sha256": "76e7fe80b242fb718c2168b1bfbddf771ba46ca9ae75cd19b66724e42b294da4",
+      "payload_bytes": 66435,
+      "payload_sha256": "b1f3f286cc8f5d436d6c773f90ba31f89e98a4b76eccf84ce845859c6ac52768"
+    },
+    {
+      "archive": "hosted-v6.log.gz",
+      "bytes": 68782,
+      "sha256": "6fc0471f0a3b5471c900406e3820f668e40ca4519a565f4e8b568614dc3cdfb2",
+      "payload_bytes": 146589,
+      "payload_sha256": "2a4b692bda88df1bd9a517eed0f5da5a3e6917541b5baa1baba0963de1332aca"
+    },
+    {
+      "archive": "hosted-v7.log.gz",
+      "bytes": 70740,
+      "sha256": "48e8499249023861440f2126e815e2aeb6e147e168f4d0af6d4940927a4a04e1",
+      "payload_bytes": 144791,
+      "payload_sha256": "b7611335337557c419ee103dc2cbe10279566bbc17e6bff487e4b60620bbb395"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 71649,
+      "sha256": "8e2cb41021f6c69a9099112752a3f15ab13fd77b67d14d8af14c490a15934ed4",
+      "payload_bytes": 150416,
+      "payload_sha256": "bd32fd01a8d1094ffbd0012edfe81b50b8ee5e460dd5605bbd56d11e9612b980"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49968659821,
+      "job": 154021232789,
+      "source_tag": "snapshot/parametric-receiver-admission-v1-20261217",
+      "source_commit": "e19bec2ad155494cfd934e6a1ac0eb0315e1219a",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49968864320,
+      "job": 154021899471,
+      "source_tag": "snapshot/parametric-receiver-admission-v2-20261217",
+      "source_commit": "f44d3445b51f51abb25e3099c5b94856cb9770a7",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49968966990,
+      "job": 154022231750,
+      "source_tag": "snapshot/parametric-receiver-admission-v3-20261217",
+      "source_commit": "3dd9eaa017f4951cd2e0cb4b9351f3b68e9538e8",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49969158397,
+      "job": 154022851608,
+      "source_tag": "snapshot/parametric-receiver-admission-v4-20261217",
+      "source_commit": "38109fe5e8f5f10fbbedfce9470d44b929bf6b04",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 49969298824,
+      "job": 154023315846,
+      "source_tag": "snapshot/parametric-receiver-admission-v5-20261217",
+      "source_commit": "022a934e28998bc0d2db2ff6b2f0a6963291fa8a",
+      "attempt": 1,
+      "status": "completed/failure"
+    },
+    {
+      "run": 49969369924,
+      "job": 154023552721,
+      "source_tag": "snapshot/parametric-receiver-admission-v6-20261217",
+      "source_commit": "27447ffca9e1a8a97f0af7fbb432f3bad5bbedd5",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49969369231,
+      "job": 154023550146,
+      "source_tag": "snapshot/parametric-receiver-admission-v7-20261217",
+      "source_commit": "62f765a91e4545a6d01afa4a01f186005223cf26",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
