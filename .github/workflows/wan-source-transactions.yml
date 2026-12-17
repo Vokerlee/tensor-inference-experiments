@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/wan-source-transactions.yml
                       /scripts/audit_wan_source_transactions.py
+                      /scripts/audit_wan_source_staging.py
                       /scripts/audit_wan_cache_publication.py
                       /scripts/wan_frame_lineage.py
                       /scripts/decoder_source_audit.py
@@ -50,6 +51,11 @@ jobs:
                   ulimit -v 524288
                   ulimit -t 90
                   timeout 100s python scripts/audit_wan_source_transactions.py --output results/wan-source-transactions
+            - name: Replay active and prefetch staging
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  timeout 100s python scripts/audit_wan_source_staging.py --output results/wan-source-transactions/staging
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
