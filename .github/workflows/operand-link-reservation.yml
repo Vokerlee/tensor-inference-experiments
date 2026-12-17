@@ -62,6 +62,8 @@ jobs:
                       /scripts/ltx_static_padding_bank.py
                       /scripts/operand_link_reservation.py
                       /scripts/audit_protected_metadata_link.py
+                      /scripts/audit_folded_receiver_projection.py
+                      /scripts/folded_receiver_projection.py
                       /scripts/protected_metadata_link.py
                       /reports/statistics/2026-12-17-protected-metadata-allocation/evidence.zip
                       /reports/statistics/2026-12-17-protected-metadata-allocation/index.json
@@ -89,6 +91,8 @@ jobs:
                   audit=scripts/learned_operand_link.py
                   if [[ "$GITHUB_REF_NAME" == ci/operand-link-reservation-metadata-* ]]; then
                       audit=scripts/audit_protected_metadata_link.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/operand-link-reservation-folded-* ]]; then
+                      audit=scripts/audit_folded_receiver_projection.py
                   fi
                   /usr/bin/time -v timeout 180s python "$audit" --output results/operand-link-reservation
             - name: Preserve complete evidence in the job log
