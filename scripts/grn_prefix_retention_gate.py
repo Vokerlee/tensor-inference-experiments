@@ -82,6 +82,32 @@ def freeze_unknown(residual, gamma, unit):
     return (sum(residual)+max(0,vertex_change))*unit**2
 
 
+def quadratic_max(a,b,c,upper):
+    vertex = max(0,min(upper,-b/(2*a))) if a < 0 else None
+    if vertex is not None:
+        return a*vertex**2+b*vertex+c
+    return max(c,a*upper**2+b*upper+c)
+
+
+def simplex_upper(quadratics, extent):
+    """Bound the maximum sum of separable quadratics on a simplex."""
+    convex = [a*extent+b for a,b,_ in quadratics if a >= 0]
+    trial = {0,max(0,max(convex,default=0)),max(0,max(b for _,b,_ in quadratics))}
+    return min(lam*extent + sum(quadratic_max(a,b-lam,c,extent) for a,b,c in quadratics)
+               for lam in trial)
+
+
+def joint_gap(energy,signed,residual,size,unit,gamma,beta,divisor):
+    """Keep the same gain in the encoding error and reference anchor."""
+    quadratics = []
+    for s,x,r,g,z in zip(energy,signed,residual,gamma,beta,strict=True):
+        a = (r*divisor**2-s)*unit**2
+        b = -2*x*z*unit
+        c = -size*z*z
+        quadratics.append((a*g*g,(2*a+b)*g,a+b+c))
+    return simplex_upper(quadratics,K)
+
+
 def recomputed_unknown(energy, change, residual, gamma, unit):
     old = [root(a,unit) for a in energy]
     new = [root(a+d,unit) for a,d in zip(energy,change,strict=True)]
@@ -132,19 +158,21 @@ def stream_policy(chunks,total,signed,wide_gain,unit,gamma,beta,divisor,informat
         count += width
         current = merge(current,col["energy"])
         linear = merge(linear,col["signed"])
-        prefix_floor = reference_floor(current,linear,count,beta,envelope,unit)
-        floor = full_floor if information=="summary" else prefix_floor
+        floor = (full_floor if information=="summary" else
+                 reference_floor(current,linear,count,beta,envelope,unit) if information=="stream" else 0)
         picked = 16
         for bits in menu:
             d,e = col["actions"][bits]
             proposed_d,proposed_e = merge(change,d),merge(residual,e)
             if information=="summary":
                 upper = summary_bound(total,proposed_d,proposed_e,wide_gain,gamma,unit,mode)
+            elif information=="joint":
+                upper = joint_gap(current,linear,proposed_e,count,unit,gamma,beta,divisor)
             elif mode=="freeze":
                 upper = freeze_unknown(proposed_e,gamma,unit)
             else:
                 upper = recomputed_unknown(current,proposed_d,proposed_e,gamma,unit)
-            if upper*divisor**2 <= floor:
+            if (upper <= 0 if information=="joint" else upper*divisor**2 <= floor):
                 change,residual = proposed_d,proposed_e
                 last_bound = upper
                 picked = bits
@@ -155,24 +183,45 @@ def stream_policy(chunks,total,signed,wide_gain,unit,gamma,beta,divisor,informat
                            + quant_width(max(menu),width))
         used += quant_width(picked,width)
         choices.append(picked)
-    return dict(bits=choices, storage=used, scratch_peak=scratch_peak, final_bound=float(last_bound)),change,residual
+    return dict(bits=choices, storage=used, scratch_peak=scratch_peak,
+                final_bound=None if information=="joint" else float(last_bound),
+                final_gap=float(last_bound) if information=="joint" else None),change,residual
 
 
-def audit_final(source,chunks,policy,total,signed,change,residual,unit,gamma,beta,divisor,mode):
-    original = [0] * K
-    encoded = [0] * K
-    errors = [0] * K
+def audit_chunks(source,chunks):
+    results = []
     p = 0
-    for block,bits in zip(chunks,policy["bits"],strict=True):
+    for block in chunks:
+        original = zeros()
+        actions = {bits: (zeros(), zeros()) for bits in (4,8)}
         for _ in range(block["size"]):
             x = source[p*K:(p+1)*K]
-            q = x if bits==16 else [v for panel in groups(x,256) for v in covering_quantize(panel,bits)]
-            for i,(a,b) in enumerate(zip(x,q,strict=True)):
+            for i,a in enumerate(x):
                 original[i] += a*a
-                encoded[i] += b*b
-                errors[i] += (b-a)**2
+            for bits,(encoded,errors) in actions.items():
+                q = [v for panel in groups(x,256) for v in covering_quantize(panel,bits)]
+                for i,(a,b) in enumerate(zip(x,q,strict=True)):
+                    encoded[i] += b*b
+                    errors[i] += (b-a)**2
             p += 1
-    assert p==SPATIAL and original==total and encoded==merge(total,change) and errors==residual
+        assert original == block["energy"]
+        for bits,(q,e) in actions.items():
+            assert (sub_vector(q,original),e) == block["actions"][bits]
+        results.append({**actions, 16: (original, zeros())})
+    assert p == SPATIAL
+    return results
+
+
+def sub_vector(a,b):
+    return [x-y for x,y in zip(a,b,strict=True)]
+
+
+def audit_final(checked,policy,total,signed,change,residual,unit,gamma,beta,divisor,mode):
+    encoded,errors = zeros(),zeros()
+    for block,bits in zip(checked,policy["bits"],strict=True):
+        q,e = block[bits]
+        encoded,errors = merge(encoded,q),merge(errors,e)
+    assert encoded==merge(total,change) and errors==residual
     bounds = gains_from_energy(total,gamma,unit)
     proof = summary_bound(total,change,residual,bounds,gamma,unit,mode)
     anchor = reference_floor(total,signed,SPATIAL,beta,bounds,unit)
@@ -206,6 +255,13 @@ def controls():
         assert summary_bound(final,changes,residual,gains,gamma,F(1),"recompute") <= universal
         assert summary_bound(final,changes,residual,gains,gamma,F(1),"freeze") <= freeze
         checked += 2
+    quadratics = [(F(-1),F(4),F(-2)),(F(1),F(-2),F(-1)),(F(0),F(3,2),F(1))]
+    upper = simplex_upper(quadratics,2)
+    for n in itertools.product(range(17),repeat=3):
+        if sum(n) <= 16:
+            point = [F(x,8) for x in n]
+            assert sum(a*t*t+b*t+c for (a,b,c),t in zip(quadratics,point,strict=True)) <= upper
+            checked += 1
     return checked
 
 
@@ -217,15 +273,18 @@ def main():
     checks = controls()
     data,unit,_,_,gamma,beta,inputs = source_data(args.block)
     chunks = capture(data)
+    verified_chunks = audit_chunks(data,chunks)
     total = [sum(v) for v in zip(*(r["energy"] for r in chunks),strict=True)]
     signed = [sum(v) for v in zip(*(r["signed"] for r in chunks),strict=True)]
     wide_gain = gains_from_energy(total,gamma,unit)
     results = []
-    for divisor,information,mode,menu in itertools.product(
-            DIVISORS,("stream","summary"),("freeze","recompute"),((8,),(4,8))):
+    variants = [("stream","freeze"),("stream","recompute"),
+                ("summary","freeze"),("summary","recompute"),("joint","freeze")]
+    for divisor,(information,mode),menu in itertools.product(DIVISORS,variants,((8,),(4,8))):
         result,changes,errors = stream_policy(chunks,total,signed,wide_gain,unit,gamma,
                                               beta,divisor,information,mode,menu)
-        verified = audit_final(data,chunks,result,total,signed,changes,errors,unit,gamma,beta,divisor,mode)
+        verified = audit_final(verified_chunks,result,total,signed,changes,errors,
+                               unit,gamma,beta,divisor,mode)
         results.append(dict(divisor=divisor,info=information,mode=mode,menu=menu,**result,**verified))
     args.output.mkdir(parents=True,exist_ok=True)
     payload = dict(block=args.block,checks=checks,inputs=inputs,capacity=CAPACITY,results=results)
