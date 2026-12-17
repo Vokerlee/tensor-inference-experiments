@@ -247,7 +247,8 @@ def captured_vectors(values, weights, spans, selected, stats):
             for (low, high, unit, residue), actual in zip(enclosure, vector, strict=True):
                 assert low <= actual <= high
                 assert (actual-residue) % (1 << (unit+1 if unit is not None else 0)) == 0
-                checks += (hi-lo+63)//64 if unit is not None else 0
+                if unit is not None:
+                    checks += (int(hi - lo) + 63) // 64
             bounds.append(enclosure)
             result.append(vector)
     conservative, parity = tail_enclosures(bounds)
@@ -300,10 +301,9 @@ def main():
             print(f"{len(cases)} geometries checked", flush=True)
     assert len(cases) == 199
     report = dict(controls=checked, profiles=PROFILES, cases=cases)
+    serialized = json.dumps(report, allow_nan=False, sort_keys=True, separators=(",", ":"))
     args.output.mkdir(parents=True, exist_ok=False)
-    (args.output / "report.json.gz").write_bytes(
-        gzip.compress(json.dumps(report, allow_nan=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)
-    )
+    (args.output / "report.json.gz").write_bytes(gzip.compress(serialized.encode(), mtime=0))
     print(f"{checked} exact partition controls and {len(cases)} geometry fixtures", flush=True)
 
 
