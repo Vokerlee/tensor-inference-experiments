@@ -34,17 +34,19 @@ class Geometry:
     exact_weights: np.ndarray | None = None
     exact_bias: tuple[int, ...] = ()
 
-    def finite(self, bits):
+    def encode(self, bits):
         edges = [0]
         for size in self.scale_groups or (len(self.inputs[0]),):
             edges.append(edges[-1] + size)
         assert edges[-1] == len(self.inputs[0])
-        candidate = tuple(flatten(quantize(row[start:min(start + 256, end)], bits)
-                                  for first, end in zip(edges, edges[1:])
-                                  for start in range(first, end, 256))
-                          for row in self.inputs)
+        return tuple(flatten(quantize(row[start:min(start + 256, end)], bits)
+                             for first, end in zip(edges, edges[1:])
+                             for start in range(first, end, 256))
+                     for row in self.inputs)
+
+    def finite(self, bits):
         original = np.asarray(self.inputs, dtype=np.float64)
-        reconstructed = np.asarray(candidate, dtype=np.float64)
+        reconstructed = np.asarray(self.encode(bits), dtype=np.float64)
         error = reconstructed - original
         reference = original @ self.weights.T + self.bias
         observed = reconstructed @ self.weights.T + self.bias
@@ -126,15 +128,15 @@ def sana():
             raw = tuple(tuple(p[y + i][x + j] for p in patches for i, j in product(range(3), repeat=2))
                         for y, x in sites)
             kernel9 = tuple(4 * w[i][j] for w in weights for i, j in product(range(3), repeat=2))
-            direct = np.kron(np.eye(4), np.asarray(kernel9, dtype=np.float64)[None, :])
+            direct = np.kron(np.eye(4, dtype=int), np.asarray(kernel9, dtype=object)[None, :])
             input_planes = [two_axes(INPUT, p) for p in patches]
             weight_planes = [two_axes(KERNEL_X2, w) for w in weights]
             planes = tuple(tuple(p[i][j] for p in input_planes) for i, j in product(range(4), repeat=2))
             wino = np.asarray([flatten(tuple(OUTPUT[y][i] * OUTPUT[x][j] * w[i][j] for w in weight_planes)
-                                       for i, j in product(range(4), repeat=2)) for y, x in sites], dtype=np.float64)
-            a = direct @ np.asarray(flatten(raw), dtype=np.float64)
-            b = wino @ np.asarray(flatten(planes), dtype=np.float64)
-            assert np.allclose(a, b, atol=max(np.max(np.abs(a)), 1.0) * 1e-12, rtol=0.0)
+                                       for i, j in product(range(4), repeat=2)) for y, x in sites], dtype=object)
+            a = direct @ np.asarray(flatten(raw), dtype=object)
+            b = wino @ np.asarray(flatten(planes), dtype=object)
+            assert np.array_equal(a, b)
             identity = (item["operator"], sources[item["operator"]], out, position, channels)
             grouping = {"im2col": raw, "winograd": planes}
             for route, linear in (("im2col", direct), ("winograd", wino)):
@@ -148,5 +150,6 @@ def sana():
                     issues = tuple(sum(-(-len(row) // width) for row in kept_groups) for width in (128, 256))
                     # Keep archive scale groups separate without adding
                     # their known physical padding to the uncertainty space.
-                    yield Geometry("sana", identity, route, receiver, output, (flatten(kept_groups),),
-                                   np.zeros(output.shape[0]), *issues, tuple(map(len, kept_groups)))
+                    yield Geometry("sana", identity, route, receiver, output.astype(np.float64),
+                                   (flatten(kept_groups),), np.zeros(output.shape[0]), *issues,
+                                   tuple(map(len, kept_groups)), exact_weights=output)
