@@ -6,6 +6,7 @@ on:
         branches:
             - ci/ltx-banked-lowering-schedule-*
             - ci/ltx-normalized-geometry-*
+            - ci/ltx-coordinate-repair-*
 
 permissions:
     contents: read
@@ -26,6 +27,8 @@ jobs:
                       /.github/workflows/ltx-banked-lowering-schedule.yml
                       /scripts/conv_bank_deadlines.py
                       /scripts/audit_ltx_normalized_geometry.py
+                      /scripts/audit_ltx_coordinate_repair.py
+                      /scripts/normalized_coordinate_repair.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/research_log_capsule.py
                       /scripts/ltx_norm2_lowering_comparison.py
@@ -68,6 +71,8 @@ jobs:
                   audit=scripts/ltx_banked_lowering_schedule.py
                   if [[ "$GITHUB_REF_NAME" == ci/ltx-normalized-geometry-* ]]; then
                       audit=scripts/audit_ltx_normalized_geometry.py
+                  elif [[ "$GITHUB_REF_NAME" == ci/ltx-coordinate-repair-* ]]; then
+                      audit=scripts/audit_ltx_coordinate_repair.py
                   fi
                   /usr/bin/time -v timeout 180s python "$audit" --output results/ltx-banked-lowering-schedule
             - name: Preserve complete evidence in the job log
