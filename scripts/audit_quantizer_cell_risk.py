@@ -124,7 +124,8 @@ def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponen
         upper_base, lower_base = relative_risk((center[::-1], widths[::-1], observed[::-1]), divisor)
         true_risk = divisor**2*(true@true) - (observed-true)@(observed-true)
         assert true_risk <= upper_base + max(1., abs(true_risk)) * 1e-8
-        compared = {}
+        compared = {f"{feature}-{name}-{head}": upper_base
+                    for feature in ("cell", "peak") for name in ("box", "joint") for head in HEADS}
         for label, band in modes.items():
             for head in HEADS:
                 upper = upper_risk(center, widths, observed, divisor, band[:head])
