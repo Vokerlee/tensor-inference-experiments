@@ -33,6 +33,8 @@ def controls():
         certs = [PacketCeiling.compile(gram, weights, 0) for weights in ((0, 0), (-1, 0), (0, -2))]
         signed = [SignedPacketCeiling.compile(matrix, gram, (1, 2), weights, 0)
                   for weights in ((0, 0), (-1, 0), (0, -2))]
+        signed.extend(SignedPacketCeiling.compile(matrix, gram, (1, 2), (0, -2), 0, stability)
+                      for stability in ((3, 4), (15, 16)))
         for values in product(range(-4, 5), repeat=3):
             errors = np.asarray(values, dtype=object)
             energies = (values[0]**2, values[1]**2 + values[2]**2)
@@ -104,7 +106,11 @@ def inspect_case(case, counters):
         profiles = shift_profiles(float_gram, sizes)
         certificates = {name: PacketCeiling.compile(grams, exponent_values, exponent)
                         for name, exponent_values in profiles.items()}
-        signed = SignedPacketCeiling.compile(matrix, grams, sizes, profiles["power-0"], exponent) if cap == 256 else None
+        signed = {}
+        if cap == 256:
+            for name, stability in (("", None), ("-three-quarters", (3, 4)), ("-fifteen-sixteenths", (15, 16))):
+                signed[name] = SignedPacketCeiling.compile(matrix, grams, sizes, profiles["power-0"],
+                                                           exponent, stability)
         for bits in FORMATS:
             for index, (y, r, residual) in enumerate(zip(finite[bits], reference, errors[bits], strict=True)):
                 energies = tuple(square_norm(residual[a:b]) for a, b in zip(starts[:-1], starts[1:], strict=True))
@@ -115,8 +121,13 @@ def inspect_case(case, counters):
                 for precision in (8, 12):
                     outward = tuple(round_energy_up(value, precision) for value in energies)
                     upper[f"compact-{precision}"] = minimum_bound(item.bound(outward) for item in certificates.values())
-                if signed is not None:
-                    upper.update(signed.bounds(energies, residual))
+                for name, certificate in signed.items():
+                    upper.update({key + name: value for key, value in certificate.bounds(energies, residual).items()})
+                if signed:
+                    upper["signed-packet16-bank"] = minimum_bound(upper["signed-packet16" + key] for key in signed)
+                    upper["signed-packet16-or-full"] = minimum_bound(
+                        upper[key] for key in ("signed-packet16-bank", "full-bank")
+                    )
                 assert all(absolute * scale <= value for value, scale in upper.values())
                 diagnostic = {}
                 if cap == 256:
@@ -158,8 +169,10 @@ def inspect_case(case, counters):
                                  else 1)
                         costs = scan_cost(matrix.shape[1], matrix.shape[0], len(sizes), count, mode.startswith("compact"))
                         if mode.startswith("signed-packet"):
+                            profiles_used = len(signed) if mode in ("signed-packet16-bank", "signed-packet16-or-full") else 1
+                            packet_cost = len(certificates) * (2 * len(sizes) + 4) if mode.endswith("-or-full") else 0
                             costs = (costs[0] + matrix.shape[1] + 3 * len(sizes),
-                                     costs[1] + 2 * len(sizes)**2)
+                                     costs[1] + 2 * len(sizes)**2 * profiles_used + packet_cost)
                         for rate in RATES:
                             ticks = typical_cost(case.K128, case.K256, *costs, rate, accept)
                             counters[f"{prefix}/{mode}/{rate}/ticks"] += ticks
