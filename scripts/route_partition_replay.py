@@ -13,6 +13,7 @@ from learned_route_coupling import dataset as gemm_dataset
 from receiver_route_objective import check_materialized, compile_receiver, enumerate_scores
 from route_partition_service import controls as service_controls, schedule_menu
 from route_partition_topology import adjacency, assignment_menu, controls, labels_agree, minimum_capacity
+from route_partition_window_audit import audit as window_audit
 
 
 WIDTH = 8
@@ -120,7 +121,7 @@ def main():
                       within={cap: sum(v is not None and v <= cap for v in caps.values()) for cap in CAPS})
     assert structural["max_groups"] == 3
     report = dict(controls=controls(), service_controls=service_controls(), topology=structural,
-                  convolution=convolution(), gemm=projection())
+                  convolution=convolution(), gemm=projection(), inversion=window_audit(edges))
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0))
     print("Verified", len(report["convolution"]), "convolution regions and", len(report["gemm"]["rows"]), "GEMM cohorts.")
