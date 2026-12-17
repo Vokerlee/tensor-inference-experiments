@@ -18,6 +18,7 @@ class Operand:
     last_issue: int
     decision: int
     admitted: bool
+    eligible: bool = True
 
 
 @dataclass(frozen=True)
@@ -107,8 +108,16 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
     speculative_sent = 0
     speculative = mode in ("eager", "cutoff")
     due_at = {}
+    conversion = {}
+    converter_clock = 0
+    if speculative:
+        for i, row in sorted(enumerate(operands), key=lambda x: (x[1].right_ready, x[0])):
+            if row.eligible:
+                start = max(converter_clock, row.right_ready)
+                conversion[i] = start + cast + int(sideband)
+                converter_clock = start + 1
     for i, item in enumerate(operands):
-        if mode in ("wide", "post"):
+        if mode == "wide" or not item.eligible:
             continue
         if item.decision <= item.first_issue:
             due_at.setdefault(item.decision, []).append(i)
@@ -121,9 +130,23 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
             resolved.add(i)
             if not row.admitted or tick > row.first_issue:
                 continue
-            available = row.right_ready + cast
-            if sideband:
-                available += 1
+            start = converter_clock
+            if mode == "post":
+                required = row.first_issue - cast
+                if tick > required:
+                    continue
+                proposed = [Message(job.operand, job.part, job.ready,
+                                    min(job.due, required) if job.operand == i else job.due, job.remaining)
+                            for job in messages]
+                if latest(proposed, tick, capacity, horizon) is not None:
+                    accepted.add(i)
+                    messages = proposed
+                continue
+            if speculative:
+                available = conversion[i]
+            else:
+                start = max(converter_clock, row.right_ready, tick)
+                available = start + cast + int(sideband)
             rest = packed - counts[i, "packed"]
             proposed = [job for job in messages if job.operand != i]
             if rest:
@@ -131,6 +154,9 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
             if latest(proposed, tick, capacity, horizon) is not None:
                 accepted.add(i)
                 grants[i] = tick
+                if mode == "wait":
+                    conversion[i] = available
+                    converter_clock = start + 1
                 messages = proposed
         for i, row in enumerate(operands):
             if tick == row.first_issue:
@@ -144,9 +170,8 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
         if speculative and used < capacity:
             credit = capacity - used
             for i, row in sorted(enumerate(operands), key=lambda x: (x[1].first_issue, x[0])):
-                available = row.right_ready + cast + int(sideband)
                 remaining = packed - counts[i, "packed"]
-                if i in resolved or not remaining or tick < available:
+                if i not in conversion or i in resolved or not remaining or tick < conversion[i]:
                     continue
                 # Cutoff sends a prefix only as the last opportunities before
                 # the wide deadline approach; it uses the reservation as seen
@@ -178,17 +203,17 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
     assert not messages
 
     if mode == "post":
-        accepted = {i for i, row in enumerate(operands)
-                    if row.admitted and max(finished[i, "left"], finished[i, "right"], row.decision) + cast <= row.first_issue}
         grants = {i: max(finished[i, "left"], finished[i, "right"], operands[i].decision) + cast for i in accepted}
     arrivals = []
     retained = []
+    source_packets = []
     recv = []
     padded = wide_bytes = packed_bytes = 0
     headers = 0
     for i, row in enumerate(operands):
         if i in accepted:
             if mode == "post":
+                assert grants[i] <= row.first_issue
                 arrivals.append((grants[i],))
                 retained.extend(((row.left_ready, finished[i, "left"], 256),
                                  (row.right_ready, finished[i, "right"], 256)))
@@ -198,19 +223,23 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
                 assert finished[i, "packed"] <= row.first_issue and row.decision <= row.first_issue
                 arrivals.append((finished[i, "packed"],))
                 for part, ready in (("left", row.left_ready), ("right", row.right_ready)):
-                    retained.append((ready, max(ready, grants[i]), 256))
+                    retained.append((ready, max(conversion[i], grants[i]), 256))
                     if counts[i, part]:
                         recv.append((first[i, part] + 1, grants[i], 256))
                 recv.append((first[i, "packed"] + 1, row.first_issue + 1, 260))
         else:
             assert finished[i, "left"] <= row.first_issue and finished[i, "right"] <= row.last_issue
             arrivals.append((finished[i, "left"], finished[i, "right"]))
-            retained.extend(((row.left_ready, finished[i, "left"], 256),
-                             (row.right_ready, finished[i, "right"], 256)))
+            cast_end = conversion.get(i, 0)
+            retained.extend(((row.left_ready, max(finished[i, "left"], cast_end), 256),
+                             (row.right_ready, max(finished[i, "right"], cast_end), 256)))
             recv.extend(((first[i, "left"] + 1, row.first_issue + 1, 256),
                          (first[i, "right"] + 1, row.last_issue + 1, 256)))
             if counts[i, "packed"]:
                 recv.append((first[i, "packed"] + 1, min(row.decision, row.first_issue), 260))
+        if i in conversion:
+            discarded = min(row.first_issue, row.decision)
+            source_packets.append((conversion[i], finished[i, "packed"] if i in accepted else discarded, 260))
         wide_bytes += sum(min(WIDE_HALF, counts[i, part]) * UNIT for part in ("left", "right"))
         packed_bytes += min(PACKED_PAYLOAD + (0 if sideband else PACKED_HEADER), counts[i, "packed"]) * UNIT
         padded += sum(counts[i, part] for part in ("left", "right", "packed")) * UNIT
@@ -219,7 +248,8 @@ def replay(operands, capacity_bytes, mode, cast, aligned=False, sideband=False, 
     result = dict(accepted=sorted(accepted), arrivals=arrivals, data_bytes=wide_bytes + packed_bytes,
                   wide_bytes=wide_bytes, packed_bytes=packed_bytes, sideband_bytes=headers,
                   occupied_bytes=padded, speculation_bytes=speculative_sent * UNIT,
-                  raw_retained=peak(retained), receive_reserved=peak(recv))
+                  raw_retained=peak(retained), source_with_packed=peak([*retained, *source_packets]),
+                  receive_reserved=peak(recv), source_conversions=len(conversion))
     if included_trace:
         result["trace"] = transactions
     return result
