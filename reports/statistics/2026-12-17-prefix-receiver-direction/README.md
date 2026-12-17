@@ -10,9 +10,11 @@ The frozen inputs come from the [joint-tail audit](../2026-12-17-reused-prefix-j
 They comprise 48 archived ConvNeXt V2 panel inputs and six archived Wan
 temporal pairs, the latter evaluated with implicit im2col and temporal
 Winograd. Four candidate formats and four wide-prefix orders or lengths
-give 240 input/format pairs and 960 prefix cases. The two convolution modes
-implement the same spatial operation. The normalization diagnostic acts on
-the temporal difference after the contraction and spatial reconstruction.
+give 240 input/format pairs and 960 prefix cases. The two Wan paths lower the same temporal contrast of a 3D convolution.
+Implicit im2col packs raw tap values. Temporal Winograd transforms four
+input frames along the time axis and folds the difference of the spatial
+outputs into its inverse. Each mode uses its own native prefix schedule.
+The normalization diagnostic consumes the temporal difference.
 The measured error is the absolute RMS of the difference from the normalized
 wide reference. The diagnostic applies RMSNorm to that temporal difference
 as one input. It measures a different quantity from taking the difference of
@@ -113,6 +115,56 @@ the [banked convolution replay](../2026-12-17-ltx-banked-lowering-schedule)
 and the [shared-source circular-buffer replay](../2026-12-16-conv-circular-feeder).
 These are diagnostic errors and modeled schedules. Chip time, energy and
 generated-video quality remain open.
+
+## Comparing the two complete hardware paths
+
+Use equal raw source arrivals, learned filters and consumer outputs. Both
+implicit im2col and Winograd can execute on the matrix unit. Compare
+bank reads, retained input, prepared-weight traffic and storage, array
+issues, transform arithmetic and the result store at their own boundaries.
+
+For dense spatial \(F(2,3)\), one 2×2 tile and one N128 panel, a simple
+mapping uses \(4\lceil9C/K\rceil\) implicit im2col issues and
+\(16\lceil C/K\rceil\) Winograd issues, with \(C\) input channels and
+\(K\) terms per array issue. This assumes one output position or one
+transform plane per issue and cross-tap packing for implicit im2col.
+With 64 input channels and K128 the counts are 20 and 16. With K256 they
+are 12 and 16. Issue width can reverse the order for the same convolution.
+
+A K-width issue sends up to 256 B to the matrix unit. A completed N128
+FP32 vector takes 512 B on the result path. If the inverse is external
+and all 16 planes cross that path, it sends 6,144 B more than four direct
+spatial vectors on the same link. A local inverse exports four vectors
+and retains its intermediate traffic and operations locally. In the
+external case Winograd must avoid more than 24 full array issues just to
+reduce the sum of those two movement terms. This calculation assumes each
+plane is accumulated over all its fragments before return and treats both
+interfaces' payload as bytes. The two links can have different rates and
+different energy per byte.
+
+The [LTX banked replay](../2026-12-17-ltx-banked-lowering-schedule)
+gives an example under matched operands and receiver tolerance. Both
+routes satisfy a relative RMS budget of 1/128 after RMSNorm on call 1.
+With 16 KiB of result storage, the modeled last spatial output arrives at
+40,124 ticks for implicit im2col and 124,953 for Winograd. With 2 MiB,
+the times become 39,424 and 32,264. In the larger store Winograd saves
+15,360 issues and reads 22,364,160 more prepared weight bytes. At equal
+quality, more or fewer modeled ticks and joules depend on different
+resource costs.
+
+The [matrix-rate replay](../2026-12-16-conv-matrix-rate) holds preparation,
+link service and buffers fixed while changing only the matrix issue
+duration. Its narrow Winograd path wins all eight tested comparisons at
+five modeled ticks per issue and loses them at four. It uses fewer
+matrix issues in both cases. This explains why a faster matrix multiplier
+can remove a Winograd advantage. A combined comparison should report
+completed spatial vectors per common clock tick and error after the same
+consumer, with source bank mapping, transform rates and inverse placement
+declared. The [stencil replay](../2026-12-17-ltx-stencil-receiver) shows
+why that last detail matters: at the RMSNorm cut im2col gives lower pooled
+error in all 105 regions, yet a diagnostic spatial stencil can reverse
+the ordering in 83 of them. A bank layout or transform must fit both the
+service budget and the numerical budget of the relevant graph.
 
 ## Reproduction
 
