@@ -1,6 +1,6 @@
 # Implicit im2col and Winograd with faster matrix service
 
-This replay compares implicit im2col and spatial Winograd (F(2,3))
+This replay compares implicit im2col and spatial Winograd F(2,3)
 on the same archived INT8 LTX-Video convolutions. Each path uses the
 same input arrivals, trained filters, reference spatial outputs and
 K256/N128 array interface. Both use the bank windows, packed-operand
@@ -22,11 +22,11 @@ An additional zero-latency weight service control keeps the original
 weight bytes and misses for each schedule. The winning schedule can
 change under this control.
 
-Of 105 native RMSNorm regions, both paths satisfy relative RMS
-(1/128) in 85, only im2col does so in 17, and both INT8 candidates
-exceed the budget in three. The table counts the 85 regions where
-Winograd finishes sooner. All other regions in that subset finish
-sooner with im2col. Eligibility is computed from captured errors.
+Of 105 native RMSNorm regions, both paths satisfy a relative RMS budget of
+1/128 in 85, only im2col does so in 17, and both INT8 candidates
+exceed the budget in three. Each table entry counts the regions where Winograd finishes sooner
+out of the 85 accepted by both paths. Im2col finishes sooner in the
+rest of that subset. Eligibility is computed from captured errors.
 
 | Profile with 2 MiB total result storage | Original matrix rate | 5× matrix rate | 10× matrix rate |
 | --- | ---: | ---: | ---: |
@@ -37,7 +37,7 @@ sooner with im2col. Eligibility is computed from captured errors.
 
 With the local inverse and nine-tick weight misses, a tenfold increase
 in matrix issue rate improves median modeled RMSNorm completion by
-(2.24	imes) for im2col and (1.46	imes) for Winograd relative to
+2.24× for im2col and 1.46× for Winograd relative to
 the original rate of each path, over the 20 operators with that
 receiver. The corresponding 2 MiB spatial comparison favors
 Winograd in 45, 21 and 11 of the 45 calls at the original, fivefold
