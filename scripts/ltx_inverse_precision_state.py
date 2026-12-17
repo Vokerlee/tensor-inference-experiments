@@ -12,6 +12,7 @@ from struct import Struct
 from zipfile import ZipFile
 
 from inverse_state_schedule import AXIS, FLOAT, expression, evaluate, f32, identity, study
+from inverse_state_precision_plan import plan as mixed_plan
 from ltx_banked_lowering_schedule import load
 from ltx_common_mode_gate import NATIVE, NATIVE_CAPTURE, checked_file, forward_offsets, read_files
 from ltx_inverse_capacity_replay import replay as replay_capacity
@@ -21,7 +22,7 @@ from ltx_sparse_result_frontier import archive_row
 
 
 U32 = Struct("<I")
-SCHEMES = ("vertical32", "horizontal32", "spatial32", "vertical_bf16_state")
+SCHEMES = ("vertical32", "horizontal32", "spatial32", "vertical_bf16_state", "spatial_mixed_state")
 
 
 def bf16(value):
@@ -31,14 +32,15 @@ def bf16(value):
     return FLOAT.unpack(U32.pack(rounded))[0]
 
 
-def rounded_state(planes, nodes, sinks):
-    values = [bf16(value) for value in planes]
-    outputs = set(sinks)
+def rounded_state(planes, nodes, sinks, compressed=None):
+    if compressed is None:
+        compressed = set(range(16 + len(nodes))) - set(sinks)
+    values = [bf16(value) if index in compressed else value for index, value in enumerate(planes)]
     for index, (left, right) in enumerate(nodes, 16):
         a = values[left] if left >= 0 else -values[~left]
         b = values[right] if right >= 0 else -values[~right]
         added = f32(a + b)
-        values.append(added if index in outputs else bf16(added))
+        values.append(bf16(added) if index in compressed else added)
     return tuple(values[index] for index in sinks)
 
 
@@ -115,11 +117,12 @@ def read_operator(row, encoded_index, native_index):
     return products, bias, reference, direct, winograd
 
 
-def replay(row, schedules, encoded_index, native_index):
+def replay(row, schedules, encoded_index, native_index, mixed):
     planes, bias, reference, direct, archived = read_operator(row, encoded_index, native_index)
     regions, channels = row["samples"], row["outputs"]
     expressions = {name: expression(name) for name in ("vertical", "horizontal", "spatial")}
-    programs = (expressions["vertical"], expressions["horizontal"], expressions["spatial"], expressions["vertical"])
+    programs = (*expressions.values(), expressions["vertical"], expression("spatial", mixed["order"]))
+    compressed = frozenset(mixed["compressed"])
     width = 32 * channels
     plane_step = regions * 8 * channels
     result = []
@@ -136,7 +139,12 @@ def replay(row, schedules, encoded_index, native_index):
             for lane, offset in enumerate(range(base, base + width, 32)):
                 values = [planes[address + lane] for address in addresses]
                 for mode, program in zip(SCHEMES, programs, strict=True):
-                    raw = rounded_state(values, *program) if mode == "vertical_bf16_state" else evaluate(values, *program)
+                    if mode == "vertical_bf16_state":
+                        raw = rounded_state(values, *program)
+                    elif mode == "spatial_mixed_state":
+                        raw = rounded_state(values, *program, compressed)
+                    else:
+                        raw = evaluate(values, *program)
                     final = tuple(f32(value + bias[lane]) for value in raw)
                     assert all(isfinite(value) for value in final)
                     for position, value in zip((offset, offset + 1, offset + 4, offset + 5), final, strict=True):
@@ -147,7 +155,7 @@ def replay(row, schedules, encoded_index, native_index):
                                        zip((offset, offset+1, offset+4, offset+5), final, strict=True)]
                         assert max(differences) <= envelope
                         peak_seen = max(peak_seen, max(differences))
-                    if lane == 0 and mode != "vertical_bf16_state":
+                    if lane == 0 and mode.endswith("32"):
                         kind = mode.removesuffix("32")
                         for program_name in ("raster", "optimal"):
                             actual = stream_order(values, *program, schedules[kind]["hold"][program_name])
@@ -172,7 +180,7 @@ def replay(row, schedules, encoded_index, native_index):
     return result, peak_seen
 
 
-def study_precision(schedules):
+def study_precision(schedules, mixed):
     precision_controls()
     ledger, _, parent = load()
     config_bytes = CONFIG.read_bytes()
@@ -184,7 +192,7 @@ def study_precision(schedules):
     cases = []
     maximum = 0.0
     for row in ledger["operators"]:
-        records, difference = replay(row, schedules, enc, nat)
+        records, difference = replay(row, schedules, enc, nat, mixed)
         cases.extend(records)
         maximum = max(maximum, difference)
     assert len(cases) == 232 and sum("norm2" in record["reference"] for record in cases) == 105
@@ -196,10 +204,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     schedule = study()
-    precision = study_precision(schedule["programs"])
+    mixed = mixed_plan()
+    precision = study_precision(schedule["programs"], mixed)
     ledger, _, _ = load()
-    capacity = replay_capacity(ledger, schedule["programs"], precision)
-    result = dict(schedule=schedule, precision=precision, capacity=capacity)
+    capacity = replay_capacity(ledger, schedule["programs"], precision, mixed)
+    result = dict(schedule=schedule, precision=precision, capacity=capacity, mixed=mixed)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "schedule.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
     print("Verified 232 matched output regions and streamed DAG equivalence", flush=True)
