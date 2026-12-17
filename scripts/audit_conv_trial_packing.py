@@ -127,7 +127,7 @@ def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study, pack
     return checks
 
 
-def certificate(program, spec, link, study, slots, packed_slots=0):
+def certificate(program, spec, link, study, slots, packed_slots=0, trace_audit=None):
     ticks = spec["token_ticks"]
     cycle = solve(program, spec["tiles_per_input_pattern"], ticks)
     lower, edges = verify_bound(program, cycle, spec)
@@ -166,7 +166,8 @@ def certificate(program, spec, link, study, slots, packed_slots=0):
             check(program, witness, spec, calendar)
             assert upper >= lower
             counters["periods"] += 1
-        results[calendar] = dict(lower=encode(lower), upper=None if upper is None else encode(upper),
+        extra = {} if trace_audit is None else trace_audit(other)
+        results[calendar] = dict(**extra, lower=encode(lower), upper=None if upper is None else encode(upper),
                                  first=ends[program.faces[0][0]], last=ends[program.faces[-1][-1]],
                                  cast_peak=high, packed_peak=packed_peak, witness=witness)
     return dict(cycle=cycle, schedules=results), counters
