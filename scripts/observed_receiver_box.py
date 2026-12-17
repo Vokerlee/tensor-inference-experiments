@@ -38,11 +38,21 @@ def risk_at(observed, reference, divisor):
     return ((observed - reference) * divisor)**2 - reference**2
 
 
+def worst_endpoint(observed, reference, divisor):
+    """Select the worse endpoint by the sign of a first-order difference."""
+    direction = (divisor**2 - 1) * (reference.lo + reference.hi) - 2 * divisor**2 * observed
+    return reference.hi if direction > 0 else reference.lo
+
+
 def joint_risk(observed, reference, divisor):
     """Maximum of the exact relative-error residual on a reference box."""
     assert divisor >= 1
-    return sum(max(risk_at(y, band.lo, divisor), risk_at(y, band.hi, divisor))
-               for y, band in zip(observed, reference, strict=True))
+    total = 0
+    for y, band in zip(observed, reference, strict=True):
+        endpoint = worst_endpoint(y, band, divisor)
+        delta = (y - endpoint) * divisor
+        total += (delta - endpoint) * (delta + endpoint)
+    return total
 
 
 def separate_risk(observed, reference, divisor):
