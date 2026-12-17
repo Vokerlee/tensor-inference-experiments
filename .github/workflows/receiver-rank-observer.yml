@@ -14,6 +14,7 @@ on:
             - ci/bucket-receiver-*
             - ci/sparse-sign-observer-*
             - ci/packet-residual-refinement-*
+            - ci/dyadic-reduction-exactness-*
 
 permissions:
     contents: read
@@ -79,6 +80,8 @@ jobs:
                       /scripts/audit_sparse_sign_observer.py
                       /scripts/audit_packet_residual_refinement.py
                       /scripts/dyadic_packet_refinement.py
+                      /scripts/dyadic_reduction_exactness.py
+                      /scripts/audit_dyadic_reduction_exactness.py
                       /scripts/dyadic_sign_interval_receiver.py
                       /scripts/dyadic_candidate_norm.py
                       /reports/statistics/2026-12-17-bucket-receiver/evidence.zip
@@ -161,6 +164,7 @@ jobs:
                       ci/bucket-receiver-*) audit=scripts/audit_bucket_receiver.py ;;
                       ci/sparse-sign-observer-*) audit=scripts/audit_sparse_sign_observer.py ;;
                       ci/packet-residual-refinement-*) audit=scripts/audit_packet_residual_refinement.py ;;
+                      ci/dyadic-reduction-exactness-*) audit=scripts/audit_dyadic_reduction_exactness.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
