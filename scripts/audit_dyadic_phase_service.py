@@ -29,6 +29,7 @@ SYSTEMS = {
     "early-sidecar": (PhaseProfile(4, 512, 256, 16), 32),
     "shared-return": (PhaseProfile(4, 512, None, 256, True), 32),
     "sparse-sidecar": (PhaseProfile(4, 512, 256, 16), 32),
+    "slack-cancel": (PhaseProfile(8, 512, None, 16), 128),
 }
 
 
@@ -60,7 +61,18 @@ def controls():
                                bounds, phase, ((event,), (event,), (None,)), (), None)
         assert not outcome.complete and len(outcome.state.stops) == expected
         checked += 1
-    return checked
+    atoms = ((0,), (8,), (1,))
+    groups = build_groups(atoms, (0, 1, 2), (6, 8, 9), set(), 1, 5, 1)
+    bounds = (((0, 12, 0, 0),), ((0, 12, 0, 0),), ((0, 1, 0, 0),), ((0, 0, 0, 0),))
+    phase = (bounds[0], bounds[1], ((0, 1, 1, 1),), bounds[-1])
+    ready = ((0,), (0,), (0,), (None,))
+    options = (groups, (0, 1, 2), (6, 8, 9), 1, 3, 2, 0, None, bounds, phase, ready, (), 1)
+    cancelled = timed_return(*options, cancellation_only=True)
+    no_phase = timed_return(*options[:8], bounds, bounds, ready, (), None)
+    assert not cancelled.complete and not no_phase.complete
+    assert cancelled.state.stops == (1,) and no_phase.state.stops == (1, 2)
+    assert cancelled.guard_ticks == 1 and cancelled.last_decision == 2
+    return checked + 3
 
 
 def parent_cases():
@@ -104,9 +116,9 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
     groups = build_groups(atoms, releases, expirations, set(), length, inner, adds)
     all_ready = tuple(tuple(-1 if u is not None else None for u in row)
                       for row in suffix_phase_readiness(unit_rows, (0,) * len(atoms)))
-    def run(hold, observed, ready, blocks, rate):
+    def run(hold, observed, ready, blocks, rate, cancellation=False):
         outcome = timed_return(groups, releases, expirations, len(atoms[0]), outer, link, hold, deadline,
-                               ordinary, observed, ready, blocks, rate)
+                               ordinary, observed, ready, blocks, rate, cancellation)
         if outcome.complete:
             grouped = grouped_subtotals(atoms, outcome.state.stops)
             assert accepts(summarize(grouped), outer)
@@ -130,7 +142,10 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
             outcomes[label] = encode_outcome(outcome)
         outcomes["range-paid"] = encode_outcome(run(hold, ordinary, all_ready, (), 32))
         for name, (ready, blocks, rate, events) in phases_by_service.items():
-            outcome = run(hold, phases, ready, blocks, rate)
+            outcome = run(hold, phases, ready, blocks, rate, name == "slack-cancel")
+            if name == "slack-cancel" and outcomes["range"]["complete"]:
+                assert outcome.complete and outcome.state.returned == outcomes["range"]["returned"]
+                assert outcome.state.stops == outcomes["range"]["stops"]
             outcomes[name] = encode_outcome(outcome, events)
     return records
 
