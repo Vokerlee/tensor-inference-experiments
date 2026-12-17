@@ -7,6 +7,7 @@ import numpy as np
 
 from dyadic_packet_ceiling import spectral_ceiling
 from dyadic_signed_packet_ceiling import inverse_lift_bound, round_majorant
+from ellipsoid_cone import diagonal_quadratic_maximum
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,9 @@ class PartitionReceiver:
     tail_ceiling: int
     tail_trace: int
     adverse_axis: np.ndarray
+    diagonal: np.ndarray
+    rotation: np.ndarray
+    rotated_lift: np.ndarray
     weight_shift: int
 
     @classmethod
@@ -40,19 +44,24 @@ class PartitionReceiver:
         upper = max(1, spectral_ceiling(tail))
         combined, denominator = inverse_lift_bound(tail, lift, upper, 15, 16)
         compact, shift = round_majorant(combined, 16)
-        axis = np.linalg.eigh(tail.astype(np.float64))[1][:, -1]
+        diagonal, rotation = np.linalg.eigh(tail.astype(np.float64))
+        rotated_lift = rotation.T @ lift.astype(np.float64)
         return cls(order, starts, signs[order], common, factors, combined, denominator,
-                   compact, shift, upper, sum(map(int, tail.diagonal())), axis, exponent)
+                   compact, shift, upper, sum(map(int, tail.diagonal())), rotation[:, -1],
+                   np.maximum(0., diagonal), rotation, rotated_lift, exponent)
 
     def sums(self, residual):
         return np.add.reduceat(residual[self.order] * self.signs, self.starts)
 
-    def bounds(self, residual, energy):
+    def observe(self, residual, energy):
         sums = self.sums(residual)
         remaining = self.common * energy - sum(
             factor * int(value)**2 for factor, value in zip(self.factors, sums, strict=True)
         )
         assert remaining >= 0
+        return sums, remaining
+
+    def bounds(self, sums, remaining):
         center = int(sums @ self.center @ sums)
         compact = int(sums @ self.compact @ sums) << self.compact_shift
         assert compact >= center >= 0
@@ -62,3 +71,23 @@ class PartitionReceiver:
             "exact": (((15 * center) + tail) << (2 * self.weight_shift), denominator),
             "packed16": (((15 * compact) + tail) << (2 * self.weight_shift), denominator),
         }
+
+    def diagnostic(self, sums, remaining, candidate, candidate_energy):
+        """Normalize the ellipsoid by the observed norm for the full receiver oracle."""
+        if not candidate_energy:
+            return None
+        scale = (1 << self.weight_shift) / (self.common * np.sqrt(float(candidate_energy)))
+        center = (self.rotated_lift @ sums.astype(np.float64)) * scale
+        widths = np.sqrt(self.diagonal) * np.sqrt(float(remaining)) * scale
+        direction = self.rotation.T @ (np.asarray(candidate, dtype=np.float64) / np.sqrt(float(candidate_energy)))
+        return center, widths, direction
+
+
+def relative_risk(diagnostic, divisor):
+    """Full numerical maximum of k²||e||² - ||y-e||² over one shared ellipsoid."""
+    center, widths, direction = diagnostic
+    factor = divisor**2 - 1
+    diagonal = factor * widths**2
+    linear = widths * (factor * center + direction)
+    constant = factor * (center @ center) + 2 * (direction @ center) - 1
+    return diagonal_quadratic_maximum(diagonal, linear, constant, 1.)
