@@ -14,6 +14,7 @@ class CodecProfile:
     decode: int
     aligned: bool
     sideband: bool
+    screen: bool = False
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,29 @@ def compact_messages(i, operand, suffix, start, decoder, profile):
     return jobs
 
 
+
+def screen_attempt(i, row, messages, tick, announced, occupied, profile, mode, horizon):
+    """Reserve time to learn the length only if some optimistic route can fit."""
+    capacity = profile.bandwidth // UNIT
+    other = [job for job in messages if job.operand != i]
+    held = other + [Message(job.operand, job.part, max(job.ready, announced), job.due, job.remaining)
+                    for job in messages if job.operand == i]
+    if latest(held, tick, capacity, horizon) is None:
+        return None
+    can_narrow = mode == "refine" and (row.decision > tick or row.admitted)
+    if can_narrow and max(row.decision, announced) <= row.first_issue:
+        optimistic = other + compact_messages(i, row, (0, 0), announced, None, profile)
+        if latest(optimistic, tick, capacity, horizon) is not None:
+            return held
+    ready = max(announced, row.decision) if mode == "refine" else announced
+    windows = decoder_slots(occupied, ready, row.first_issue, row.last_issue, profile.decode)
+    if windows is not None:
+        optimistic = other + compact_messages(i, row, (0, 0), announced, windows, profile)
+        if latest(optimistic, tick, capacity, horizon) is not None:
+            return held
+    return None
+
+
 def simulate(operands, extensions, profile, mode):
     """Reveal each packet length at a causal time and keep exact wide deadlines.
 
@@ -97,7 +121,13 @@ def simulate(operands, extensions, profile, mode):
                 for part, ready, due in (("left", row.left_ready, row.first_issue),
                                          ("right", row.right_ready, row.last_issue))]
     assert latest(messages, 0, capacity, horizon) is not None
-    events, conversion = release_schedule(operands, extensions, profile)
+    pending = []
+    encode_clock = announce_clock = 0
+    if profile.screen:
+        events, conversion = {}, {}
+        pending = sorted(extensions, key=lambda i: (operands[i].right_ready, i))
+    else:
+        events, conversion = release_schedule(operands, extensions, profile)
     decisions = {}
     if mode == "refine":
         for i in extensions:
@@ -126,6 +156,21 @@ def simulate(operands, extensions, profile, mode):
                 accepted.add(i)
                 occupied.difference_update(decoders.pop(i).ticks())
                 messages = proposed
+
+        while pending and tick >= encode_clock and operands[pending[0]].right_ready <= tick:
+            i = pending.pop(0)
+            row = operands[i]
+            if (i, "left") in started or (i, "right") in started:
+                continue
+            converted = tick + profile.encode
+            announced = max(announce_clock, converted) + profile.announce
+            reservation = screen_attempt(i, row, messages, tick, announced, occupied, profile, mode, horizon)
+            if reservation is not None:
+                messages = reservation
+                conversion[i] = converted
+                events.setdefault(announced, []).append(i)
+                encode_clock = tick + 1
+                announce_clock = announced
 
         for i in events.get(tick, ()):
             row = operands[i]
@@ -251,4 +296,11 @@ def controls():
         assert not result["narrow"] or (mode == "refine" and accept)
         assert not result["exact"] or result["decoder_ticks"] == 2 * cost
         checked += 1
+    tight = (Operand(0, 1, 2, 3, 1, True),)
+    profile = CodecProfile(256, 2, 1, 1, True, True, screen=True)
+    skipped = simulate(tight, {0: (90, 110)}, profile, "refine")
+    assert skipped["encode_attempts"] == 0 and skipped["bytes"] == 512
+    flexible = (Operand(0, 1, 12, 16, 5, False),)
+    held = simulate(flexible, {0: (64, 64)}, profile, "lossless")
+    assert held["encoded"] == [0] and not held["narrow"] and held["bytes"] == 392
     return checked
