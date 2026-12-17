@@ -24,7 +24,7 @@ def four_or_three(rng, group, normal):
     return (order[index:index+size].tolist() for index in range(0, len(order)-size+1, size))
 
 
-def seed_permutation(signed, signs, raw_min, raw_max, codes, lower, upper, groups, scores):
+def seed_permutation(signed, signs, raw_min, raw_max, codes, lower, upper, groups, scores, source_unit=1):
     """Reorder within equal cell and resolution classes, respecting exact source endpoints."""
     candidate = signed.copy()
     for group in groups:
@@ -34,7 +34,7 @@ def seed_permutation(signed, signs, raw_min, raw_max, codes, lower, upper, group
             ends = (s*(q-raw_min[index]), s*(q-raw_max[index]))
             lo, hi = max(lower[index], min(ends)), min(upper[index], max(ends))
             magnitude = max(abs(q-s*lo), abs(q-s*hi))
-            unit = 1 << max(0, magnitude.bit_length()-8)
+            unit = max(source_unit, 1 << max(0, magnitude.bit_length()-8))
             if (q-s*signed[index]) % unit:
                 continue
             buckets[lo, hi, unit, (s*q) % unit].append(index)
@@ -70,12 +70,19 @@ def paired_moves(rng, couples):
 
 
 def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed, rounds, axis=None,
-              address_bits=None):
+              address_bits=None, codebook=None, source_lift=0, divisor=64):
     """Ascend exact relative risk while retaining codes, ranges, energy and sums."""
+    assert codebook is not None or source_lift == 0
+    source_unit = 1 << source_lift
     width = len(raw)
     signed = [int(s)*(q-x) for s, q, x in zip(signs, codes, raw, strict=True)]
     initial = signed.copy()
-    lower, upper = signed_cell(raw, codes, bits, spans, signs, True)
+    if codebook is None:
+        lower, upper = signed_cell(raw, codes, bits, spans, signs, True)
+    else:
+        lower, upper = codebook.signed_cells(raw, codes, spans, signs, source_lift)
+        assert all(lo <= value <= hi for value, lo, hi in zip(initial, lower, upper, strict=True))
+
     minimum, maximum = [0]*width, [0]*width
     fixed = set()
     for lo, hi in spans:
@@ -95,7 +102,7 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
         return exact_outputs(matrix, [[int(s)*d for s, d in zip(signs, residual, strict=True)]])[0] * scale
 
     def risk(vector):
-        return 64**2*square_norm(vector) - square_norm(y-vector)
+        return divisor**2*square_norm(vector) - square_norm(y-vector)
 
     error = output(signed)
     before = risk(error)
@@ -103,7 +110,8 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
     if axis is not None:
         scores = weights.astype(np.float64).T @ axis
         for direction in (scores, -scores):
-            proposal = seed_permutation(initial, signs, minimum, maximum, codes, lower, upper, free, direction)
+            proposal = seed_permutation(initial, signs, minimum, maximum, codes, lower, upper, free, direction,
+                                        source_unit)
             vector = output(proposal)
             score = risk(vector)
             if score > before:
@@ -122,7 +130,7 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
         for i, value in zip(indices, proposed, strict=True):
             source = codes[i] - int(signs[i])*value
             if not (lower[i] <= value <= upper[i] and minimum[i] <= source <= maximum[i]
-                    and significant_bits(source) <= 8):
+                    and not source % source_unit and significant_bits(source) <= 8):
                 return False
         delta = np.asarray([a-b for a, b in zip(proposed, prior, strict=True)], dtype=object)
         outcome = error + (weights[:, list(indices)] @ delta) * scale
@@ -144,10 +152,17 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
     assert before >= original_risk
     candidate = tuple(q-int(s)*d for q, s, d in zip(codes, signs, signed, strict=True))
     for lo, hi in spans:
-        assert cover(candidate[lo:hi], bits) == cover(raw[lo:hi], bits)
-        assert quantize(candidate[lo:hi], bits) == codes[lo:hi]
+        if codebook is None:
+            assert cover(candidate[lo:hi], bits) == cover(raw[lo:hi], bits)
+            assert quantize(candidate[lo:hi], bits) == codes[lo:hi]
         assert (min(candidate[lo:hi]), max(candidate[lo:hi])) == (min(raw[lo:hi]), max(raw[lo:hi]))
         assert square_norm(initial[lo:hi]) == square_norm(signed[lo:hi])
+    if codebook is not None:
+        assert all(value % source_unit == 0 for value in candidate)
+        raw_unscaled = tuple(value >> source_lift for value in raw)
+        rebuilt, exponent, scales = codebook.packet_row(tuple(value >> source_lift for value in candidate), spans)
+        assert rebuilt == codes and exponent == source_lift
+        assert scales == codebook.packet_row(raw_unscaled, spans)[2]
     for group in layout.groups:
         assert sum(initial[i] for i in group) == sum(signed[i] for i in group)
         if address_bits is None:
