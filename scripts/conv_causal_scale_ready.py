@@ -184,10 +184,11 @@ def observe(path, payload, hint, service, reserve=False):
     return dict(reference=reference, chosen=chosen, scans=scans, cover=cover, ready=ready,
                 chosen_headers=[a - b for a, b in zip(expected, shifts, strict=True)],
                 metadata_bytes=BYTES_PER_HINT[hint] * len(ranges), hint_last=max(hints.values(), default=0),
-                included_reads=len(reads), exact_jobs=exact_jobs)
+                included_reads=len(reads), exact_jobs=exact_jobs,
+                hint_events=list(hints.values()))
 
 
-def raw_peak(packets, ready, reads, path):
+def raw_events(packets, ready, reads, path):
     last = {word: time - (4 if path == "winograd" else 0)
             for words, time in zip(packets, ready, strict=True) for word in words}
     deltas = defaultdict(int)
@@ -195,37 +196,53 @@ def raw_peak(packets, ready, reads, path):
         assert time <= last[word]
         deltas[time] += WORD_LANES * 2
         deltas[last[word]] -= WORD_LANES * 2
-    live = peak = 0
-    for time in sorted(deltas):
-        live += deltas[time]
-        peak = max(peak, live)
-    assert live == 0
+    return deltas
+
+
+def peak_live(events):
+    occupancy = peak = 0
+    for time in sorted(events):
+        occupancy += events[time]
+        peak = max(peak, occupancy)
+        assert occupancy >= 0
+    assert occupancy == 0
     return peak
 
 
-def issue_calendar(ready, scales, path):
+def issue_calendar(ready, scales, path, raw, hint_events=(), hint_bytes=0):
     events = defaultdict(int)
     converter = 0
     issue = -1
-    first = None
+    issued = []
     for data, header in zip(ready, scales, strict=True):
         start = max(data, header, converter)
         converter = start + 1
         code = start + 2
         issue = max(issue + 1, code)
-        if first is None:
-            first = issue
+        issued.append(issue)
         wide_bytes = LANES * (4 if path == "winograd" else 2)
         events[data] += wide_bytes
         events[code] -= wide_bytes
         events[code] += LANES
         events[issue] -= LANES
-    occupancy = peak = 0
-    for time in sorted(events):
-        occupancy += events[time]
-        peak = max(peak, occupancy)
-    assert occupancy == 0
-    return dict(first=first, last=issue, peak=peak)
+    peak = peak_live(events)
+    for time, change in raw.items():
+        events[time] += change
+    final_commit = max(scales)
+    for time in hint_events:
+        if time < final_commit:
+            events[time] += hint_bytes
+            events[final_commit] -= hint_bytes
+    previous = -1
+    output = []
+    spatial_supports = FANS if path == "winograd" else COMPONENTS[path]
+    reduction = 3 if path == "winograd" else 1
+    for support in spatial_supports:
+        release = max(issued[index] for index in support) + 1 + reduction
+        previous = max(previous + 1, release)
+        output.append(previous)
+    return dict(first=issued[0], last=issued[-1], peak=peak, joint_peak=peak_live(events),
+                first_output=output[0], last_output=output[-1])
 
 
 def controls():
@@ -263,15 +280,21 @@ def run(spec):
                 for layout, shared in product(("aligned", "rotated"), (False, True)):
                     packets, release, ready, reads = bank_schedule(path, layout, shared)
                     payload = packets, release, ready, reads, peaks, maxima, shifts, solve
-                    raw = raw_peak(packets, ready, reads, path)
-                    for hint, (service, reserve) in product(HINTS, ((0, False), (2, False), (2, True))):
+                    raw = raw_events(packets, ready, reads, path)
+                    raw_peak = peak_live(raw)
+                    calendars = ((0, False), (2, False), (2, True), (4, True), (8, True))
+                    for hint, (service, reserve) in product(HINTS, calendars):
                         observation = observe(path, payload, hint, service, reserve)
-                        before = issue_calendar(ready, observation["reference"], path)
-                        after = issue_calendar(ready, observation["chosen"], path)
+                        local_metadata = 2 if hint == "read_peak" else BYTES_PER_HINT[hint]
+                        before = issue_calendar(ready, observation["reference"], path, raw)
+                        after = issue_calendar(ready, observation["chosen"], path, raw,
+                                               observation["hint_events"], local_metadata)
                         if reserve:
                             assert after["first"] <= before["first"] and after["last"] <= before["last"]
+                            assert after["first_output"] <= before["first_output"]
+                            assert after["last_output"] <= before["last_output"]
                         outcomes.append(dict(path=path, layout=layout, shared=shared, hint=hint, service=service,
-                                             reserve=reserve, raw_peak=raw, before=before, after=after, **observation))
+                                             reserve=reserve, raw_peak=raw_peak, before=before, after=after, **observation))
             yield dict(key=key, outcomes=outcomes)
 
 
@@ -283,7 +306,9 @@ def summarize(rows):
             name = tuple(case[n] for n in dimensions)
             stats = result.setdefault(name, dict(cases=0, early=0, scans=0, first=0, earlier_last=0,
                                                   same_last=0, later_last=0, last_delta=0, peak_delta=0,
-                                                  metadata=0, exact_jobs=0, all_ready_exact=0))
+                                                  metadata=0, exact_jobs=0, all_ready_exact=0,
+                                                  output_delta=0, earlier_output=0, joint_delta=0,
+                                                  higher_joint=0, output_after=0))
             stats["cases"] += 1
             stats["early"] += sum(a < b for a, b in zip(case["chosen"], case["cover"], strict=True))
             stats["scans"] += case["scans"]
@@ -294,6 +319,13 @@ def summarize(rows):
             stats["later_last"] += last < 0
             stats["last_delta"] += last
             stats["peak_delta"] += case["before"]["peak"] - case["after"]["peak"]
+            ready_delta = case["before"]["last_output"] - case["after"]["last_output"]
+            stats["output_delta"] += ready_delta
+            stats["earlier_output"] += ready_delta > 0
+            stats["output_after"] += case["after"]["last_output"]
+            joint_delta = case["before"]["joint_peak"] - case["after"]["joint_peak"]
+            stats["joint_delta"] += joint_delta
+            stats["higher_joint"] += joint_delta < 0
             stats["metadata"] += case["metadata_bytes"]
             stats["exact_jobs"] += case["exact_jobs"]
             stats["all_ready_exact"] += sum(a <= b for a, b in zip(case["chosen"], case["ready"], strict=True))
