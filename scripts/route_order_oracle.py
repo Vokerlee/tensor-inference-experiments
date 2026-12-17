@@ -17,6 +17,7 @@ def event_reference(order, labels, group, service):
     cache = []
     last = None
     effort = 0
+    array = rhs = inverse = switches = 0
     for i in order:
         mode = labels[group[i]]
         ready = max(service.release[j] for j, g in enumerate(group) if g == group[i]) + service.observation
@@ -24,6 +25,7 @@ def event_reference(order, labels, group, service):
         if mode not in cache:
             matrix += service.refill[mode]
             effort += service.refill[mode]
+            rhs += service.rhs_sizes[mode]
             if len(cache) == service.rhs_slots:
                 cache.pop(0)
         else:
@@ -35,6 +37,7 @@ def event_reference(order, labels, group, service):
         if last is not None and last != mode:
             matrix += service.setup
             effort += service.setup
+            switches += 1
         demand = service.result_sizes[mode]
         if demand > service.result_credits:
             return None
@@ -47,6 +50,8 @@ def event_reference(order, labels, group, service):
         result_spans.append((start, ready_result, demand))
         input_spans.append((service.release[i], start, service.size[i]))
         effort += service.matrix[mode] + service.receiver[mode]
+        array += service.matrix[mode]
+        inverse += service.inverse_adds[mode]
         last = mode
 
     def peak(spans):
@@ -56,7 +61,8 @@ def event_reference(order, labels, group, service):
     assert peak(result_spans) <= service.result_credits
     if peak(input_spans) > service.capacity:
         return None
-    return receiver_finished[-1], effort
+    resources = (array, rhs, inverse, switches) if service.account_resources else ()
+    return receiver_finished[-1], effort, resources
 
 
 def error_of(labels, unary, edges):
@@ -65,9 +71,7 @@ def error_of(labels, unary, edges):
 
 
 def independent_pareto(entries):
-    return tuple(sorted(row for row in entries if not any(
-        other != row and other[0] <= row[0] and other[1] <= row[1] and other[2] <= row[2]
-        for other in entries)))
+    return tuple(sorted(row for row in entries if not any(other != row and all(a <= b for a, b in zip(other, row, strict=True)) for other in entries)))
 
 
 def brute(group, predecessors, service, unary, edges):
@@ -79,8 +83,8 @@ def brute(group, predecessors, service, unary, edges):
         for labels in product(range(2), repeat=max(group) + 1):
             result = event_reference(order, labels, group, service)
             if result is not None:
-                last, effort = result
-                entries.add((last, error_of(labels, unary, edges), effort))
+                last, effort, resources = result
+                entries.add((last, error_of(labels, unary, edges), effort, *resources))
     return independent_pareto(entries)
 
 
@@ -97,13 +101,13 @@ def check_trace(result, group, predecessors, service, unary, edges):
         assert sorted(order) == list(range(len(group)))
         timing = event_reference(order, labels, group, service)
         assert tuple(labels[group[i]] for i in order) == modes and timing is not None
-        assert (timing[0], error_of(labels, unary, edges), timing[1]) == score
+        assert (timing[0], error_of(labels, unary, edges), timing[1], *timing[2]) == score
 
 
 def controls():
     random = Random(20261217)
     cases = 0
-    unequal = 0
+    unequal = reprice = 0
     for n, repetitions in ((2, 22), (3, 22), (4, 22), (5, 15), (6, 8)):
         for trial in range(repetitions):
             group = [0]
@@ -122,6 +126,9 @@ def controls():
                 service = replace(service, result_sizes=(1, 3),
                                   rhs_sizes=(2, 5), rhs_capacity=random.randrange(1, 8))
                 unequal += 1
+            if trial % 3 == 0:
+                service = replace(service, account_resources=True, inverse_adds=(0, 4))
+                reprice += 1
             result = solve(tuple(group), predecessors, service, unary, edges)
             assert tuple(point for point, _ in result["frontier"]) == brute(group, predecessors, service, unary, edges)
             check_trace(result, group, predecessors, service, unary, edges)
@@ -137,4 +144,4 @@ def controls():
     flexible = solve(group, (0, 0, 0), service, unary, {})
     assert not fixed["frontier"] and flexible["frontier"][0][0] == (4, 0, 3)
     assert flexible["frontier"][0][1][0] == (1, 0)
-    return dict(cases=cases, unequal=unequal, arrival_witness=flexible["frontier"][0])
+    return dict(cases=cases, unequal=unequal, repriced=reprice, arrival_witness=flexible["frontier"][0])
