@@ -33,6 +33,7 @@ on:
             - ci/packet-residual-refinement-*
             - ci/dyadic-reduction-exactness-*
             - ci/dyadic-reduction-partition-*
+            - ci/ordered-reduction-tree-*
             - ci/dyadic-phase-service-*
             - ci/dyadic-phase-demand-*
 
@@ -176,6 +177,7 @@ jobs:
                       /reports/statistics/2026-12-17-dyadic-reduction-partition/evidence.zip
                       /reports/statistics/2026-12-17-dyadic-reduction-partition/index.json
                       /scripts/audit_dyadic_reduction_partition.py
+                      /scripts/audit_ordered_reduction_tree.py
                       /scripts/dyadic_sign_interval_receiver.py
                       /scripts/dyadic_candidate_norm.py
                       /reports/statistics/2026-12-17-bucket-receiver/evidence.zip
@@ -280,6 +282,7 @@ jobs:
                       ci/packet-residual-refinement-*) audit=scripts/audit_packet_residual_refinement.py ;;
                       ci/dyadic-reduction-exactness-*) audit=scripts/audit_dyadic_reduction_exactness.py ;;
                       ci/dyadic-reduction-partition-*) audit=scripts/audit_dyadic_reduction_partition.py ;;
+                      ci/ordered-reduction-tree-*) audit=scripts/audit_ordered_reduction_tree.py ;;
                       ci/dyadic-phase-service-*) audit=scripts/audit_dyadic_phase_service.py ;;
                       ci/dyadic-phase-demand-*) audit=scripts/audit_dyadic_phase_demand.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
