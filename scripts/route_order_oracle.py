@@ -3,6 +3,7 @@
 from itertools import permutations, product
 from random import Random
 
+from route_order_catalog import apply_costs, compile_catalog
 from route_order_frontier import Service, solve
 
 
@@ -112,6 +113,10 @@ def controls():
             result = solve(tuple(group), predecessors, service, unary, edges)
             assert tuple(point for point, _ in result["frontier"]) == brute(group, predecessors, service, unary, edges)
             check_trace(result, group, predecessors, service, unary, edges)
+            catalog = compile_catalog(tuple(group), predecessors, service)
+            priced = apply_costs(catalog, unary, edges)
+            assert tuple(coord for coord, _ in priced) == tuple(coord for coord, _ in result["frontier"])
+            check_trace(dict(frontier=priced), group, predecessors, service, unary, edges)
             cases += 1
     group = (0, 1, 0)
     service = Service((0, 0, 2), (1, 1, 1), 1, (1, 2), (0, 0), 2, 0, (0, 0), 2)
