@@ -16,7 +16,7 @@ from ltx_lowering_receiver_comparison import ARCHIVE, SCHEMES
 from ltx_resident_context_replay import PARENT, ROOT, parent
 from ltx_sparse_result_frontier import archive_row
 from parametric_receiver_admission import (
-    budget_coefficients, common_integer_lattice, controls, covered, minimum_deadlines,
+    bin_deadline, budget_coefficients, common_integer_lattice, controls, covered, minimum_deadlines,
     pair_gram, rational_point, value_sign,
 )
 
@@ -113,7 +113,10 @@ def admission(moments, denominator, times):
     sign_hint = None if None in halves else max(halves)
     assert sign_hint is None or (late is not None and sign_hint >= late)
     assert early is None or (sign_hint is not None and sign_hint <= early)
-    return dict(early=early, sign_hint=sign_hint, late=late, false_endpoint=false_endpoint,
+    threshold_hint = bin_deadline(menu, 2, -1, 1)
+    assert sign_hint is None or (threshold_hint is not None and threshold_hint <= sign_hint)
+    assert threshold_hint is None or (late is not None and late <= threshold_hint)
+    return dict(early=early, sign_hint=sign_hint, threshold_hint=threshold_hint, late=late, false_endpoint=false_endpoint,
                 endpoint_deadline=min(endpoints_only, default=None))
 
 
@@ -147,7 +150,8 @@ def main():
     checks = controls()
     from learned_gemm_parametric_receivers import gemm
 
-    report = dict(controls=checks, convolution=convolution(), gemm=gemm(DIVISORS))
+    report = dict(controls=checks, threshold_checks=controls(extended=True) - checks,
+                  convolution=convolution(), gemm=gemm(DIVISORS))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
