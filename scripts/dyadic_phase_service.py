@@ -33,6 +33,7 @@ class PhaseEvent:
     observe: int
     read: int
     probe: int
+    message_start: int
     message: int
     read_cost: int
     probes: int
@@ -48,7 +49,7 @@ def schedule_phase(jobs, matrix_releases, profile):
     for job, release in zip(jobs, matrix_releases, strict=True):
         observed = release - profile.lead
         if not job.word_probes:
-            events.append(PhaseEvent(observed, observed, observed, observed, 0, 0, 0))
+            events.append(PhaseEvent(observed, observed, observed, observed, observed, 0, 0, 0))
             continue
         read = max(observed, read_ready)
         read_ready = read + service(job.read_bytes, profile.read_bytes_per_tick)
@@ -57,7 +58,7 @@ def schedule_phase(jobs, matrix_releases, profile):
         msg = max(probe_ready, message_ready)
         message_ready = msg + service(job.message_bytes, profile.message_bytes_per_tick)
         cost = job.read_bytes if profile.read_bytes_per_tick is not None else 0
-        events.append(PhaseEvent(observed, read, probe, message_ready, cost, job.word_probes, job.message_bytes))
+        events.append(PhaseEvent(observed, read, probe, msg, message_ready, cost, job.word_probes, job.message_bytes))
         if profile.shared_return and msg < message_ready:
             reservations.append((msg, message_ready))
     return tuple(events), tuple(reservations)

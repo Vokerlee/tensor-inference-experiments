@@ -257,7 +257,7 @@ def captured_vectors(values, weights, spans, selected, stats):
         suffix = [a + b for a, b in zip(suffix, atom, strict=True)]
         for actual, (low, high, exponent, residue) in zip(suffix, row, strict=True):
             assert low <= actual <= high and (actual-residue) % (1 << exponent) == 0
-    return tuple(result), conservative, parity, checks
+    return tuple(result), conservative, parity, checks, tuple(bounds)
 
 
 def assess(case):
@@ -279,7 +279,7 @@ def assess(case):
     for fmt in FORMATS:
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
-                vectors, enclosures, phases, probes = captured_vectors(values, rows, spans, selected, statistics[selected])
+                vectors, enclosures, phases, probes, _ = captured_vectors(values, rows, spans, selected, statistics[selected])
                 limit = 256 if case.domain == "wan" else None
                 profile = {k: replay(vectors, enclosures, phases, parameters, limit) for k, parameters in PROFILES.items()}
                 output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
