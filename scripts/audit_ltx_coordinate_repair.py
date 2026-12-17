@@ -11,7 +11,7 @@ from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy, load_norm_operator, norm_sources
-from normalized_coordinate_repair import Observed, gap_at
+from normalized_coordinate_repair import Observed, gap_at, unit_norm_gain
 
 
 PROBES = ("none", "first4", "first16", "first32", "first64", "spread32", "magnitude32")
@@ -63,12 +63,24 @@ def controls():
     _, unchanged, _, _ = compare(r, y)
     _, repaired, _, _ = compare(r, (1., 2., 2.))
     assert unchanged < 1e-14 and repaired > .1
-    return checked + 1
+    checked += 1
+    # Compare the closed form minimax gain with every point on a discrete
+    # gain grid. The positive-epsilon evaluator tends to the same optimum.
+    for known_sq, unseen_sq, radius_sq in product((.25, 1., 25.), (1., 4.), (.01, .3, .9)):
+        gain = unit_norm_gain(known_sq, unseen_sq, radius_sq)
+        control = Observed(3, 1e-14, known_sq, unseen_sq, radius_sq, 2)
+        optimum = control.gap(gain**2*known_sq, gain*known_sq, 0.)
+        for k in range(1, 1501):
+            other = k/500
+            assert optimum <= control.gap(other**2*known_sq, other*known_sq, 0.) + 2e-13
+            checked += 1
+    return checked
 
 
-def site(reference, candidate):
+def site(reference, candidate, divisors=DIVISORS, epsilon=EPSILON):
     channels = len(candidate)
-    regularizer = channels*EPSILON
+    assert epsilon == EPSILON
+    regularizer = channels*epsilon
     signal, error, _, _ = compare(reference, candidate)
     reference_sq = energy(reference)
     candidate_sq = energy(candidate)
@@ -92,15 +104,19 @@ def site(reference, candidate):
                                cross-xy+rr, regularizer, 0.)*channels
             assert isclose(predicted, repaired, abs_tol=4e-12)
             worsened[probe] = int(repaired > error + 1e-12)
-        for factor, divisor in product(FACTORS, DIVISORS):
+        for factor, divisor in product(FACTORS, divisors):
             radius_sq = max(0., (factor**2*full_error_sq)*(1+1e-12)-known_error_sq)
-            observed = Observed(channels, EPSILON, rr, unseen_y, radius_sq, channels-len(indices))
+            observed = Observed(channels, epsilon, rr, unseen_y, radius_sq, channels-len(indices))
+            options = known_actions.copy()
+            if indices:
+                gain = round(unit_norm_gain(rr, unseen_y, radius_sq)*4096)/4096
+                options["gain:cone"] = (rr*gain**2, rr*gain)
             tolerance_sq = 1 / divisor**2
             choices = {
                 name: (observed.gap(a, b, tolerance_sq),
                        gap_at(reference_sq+regularizer, a+unseen_y+regularizer,
                               cross-xy+b, regularizer, tolerance_sq))
-                for name, (a, b) in known_actions.items()
+                for name, (a, b) in options.items()
             }
             assert abs(choices["keep"][1]*channels - (error-tolerance_sq*signal)) < 4e-12
             assert all(bound + 2e-13 >= actual for bound, actual in choices.values())
