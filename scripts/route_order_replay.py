@@ -38,12 +38,13 @@ def chain(order):
 
 def alternatives(arrival, work, profile="credit2"):
     scale = min(work)
-    gap = max(1, scale // 2)
+    gap = max(work) + 2 if profile == "paced-gemm" else max(1, scale // 2)
     release = [0] * WIDTH
     for i, vertex in enumerate(ORDERS[arrival]):
         release[vertex] = gap * i
-    credits, slots, observation = (2, 1, 0) if profile == "credit2" else (8, 2, 0)
-    return Service(tuple(release), (1,) * WIDTH, 4, work, (max(1, scale // 4), max(1, scale // 2)),
+    credits, slots, observation = 2, 1, 0
+    receiver = (1, 3) if profile == "paced-gemm" else (max(1, scale // 4), max(1, scale // 2))
+    return Service(tuple(release), (1,) * WIDTH, 4, work, receiver,
                    credits, max(1, scale // 8), (max(1, scale // 8), max(1, scale // 4)), slots,
                    observation)
 
@@ -154,7 +155,8 @@ def projection():
         first, second = zip(*outputs[i:i + WIDTH], strict=True)
         values = tuple(tuple(a for row in mode for a in row)
                        for mode in (reference[i:i + WIDTH], first, second))
-        rows.append(dict(cohort=i // WIDTH, cases=[compare((3, 3), positions, edges, values, name)
+        rows.append(dict(cohort=i // WIDTH, cases=[compare((3, 3), positions, edges, values, name,
+                                                          profiles=("credit2", "paced-gemm"))
                                                   for name in ("identity", "relu")]))
     return dict(capture=identity, rows=rows)
 
