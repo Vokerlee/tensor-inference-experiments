@@ -17,8 +17,9 @@ from inverse_state_schedule import FLOAT, expression, identity, ready_program
 FP32 = "fp32"
 BF16 = "bf16"
 HALF = "half"
+HYBRID = "range16"
 POT8 = "int8"
-WIDTH = {FP32: 512, BF16: 256, HALF: 256, POT8: 132}
+WIDTH = {FP32: 512, BF16: 256, HALF: 256, HYBRID: 256, POT8: 132}
 U32 = Struct("<I")
 F16 = Struct("<e")
 
@@ -60,22 +61,27 @@ def radius(peak, mode):
 
 
 def encode(values, mode, peak):
+    mode = actual_format(peak, mode)
     if mode == FP32:
         return values
     if mode == BF16:
         return [bf16(value) for value in values]
     if mode == HALF:
-        if peak <= 65504.0:
-            return [F16.unpack(F16.pack(value))[0] for value in values]
-        return [bf16(value) for value in values]
+        return [F16.unpack(F16.pack(value))[0] for value in values]
     if mode == POT8:
         exponent = int8_grid(peak)
         return [ldexp(round(ldexp(value, -exponent)), exponent) for value in values]
     raise ValueError(f"unknown format {mode}")
 
 
+def actual_format(peak, mode):
+    if mode == HYBRID:
+        return BF16 if peak > 65504.0 or radius(peak, BF16) < radius(peak, HALF) else HALF
+    return BF16 if mode == HALF and peak > 65504.0 else mode
+
+
 def actual_radius(peak, mode):
-    return radius(peak, BF16 if mode == HALF and peak > 65504.0 else mode)
+    return radius(peak, actual_format(peak, mode))
 
 
 class WidthController:
@@ -151,6 +157,10 @@ def observations():
                                      {FP32: 0, HALF: 1}, readout),
             "integer": WidthController(nodes, sinks, schedule["order"], 2048, (FP32, HALF, POT8),
                                        {FP32: 0, HALF: 1, POT8: 16}, readout),
+            "hybrid": WidthController(nodes, sinks, schedule["order"], 2048, (FP32, HYBRID),
+                                      {FP32: 0, HYBRID: 1}, readout),
+            "hybrid_int": WidthController(nodes, sinks, schedule["order"], 2048, (FP32, HYBRID, POT8),
+                                          {FP32: 0, HYBRID: 1, POT8: 16}, readout),
         }
     return controllers
 
@@ -180,7 +190,7 @@ def controls():
     for exponent in range(-60, 61):
         for mantissa in (0.5, 0.51, 0.75, 0.99999):
             value = float32(ldexp(mantissa, exponent))
-            for mode in (BF16, HALF, POT8):
+            for mode in (BF16, HALF, POT8, HYBRID):
                 out, = encode([value], mode, value)
                 assert abs(value - out) <= actual_radius(value, mode)
                 checked += 1
