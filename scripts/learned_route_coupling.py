@@ -13,6 +13,7 @@ from gemm_receiver_route_selection import MODES, PARENT, graph
 from learned_gemm_causal_scales import PROTOCOL, captured, chunks, compile_kernel, encode, exact_norm_accept, output
 from receiver_sign_information import parity_graph, robust_cut
 from route_coupling_certificate import certificate, compile_with_gram, controls, dot, row_gram
+from wan_route_coupling import study as wan
 
 
 COUNTS = (0, 2, 4, 8, 16)
@@ -156,7 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    results = dict(controls=controls(), gemm=gemm())
+    results = dict(controls=controls(), gemm=gemm(), wan=wan(interactions))
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(results, allow_nan=False).encode(), mtime=0))
     print("Verified", results["gemm"]["edges"], "learned GEMM edges.", flush=True)
