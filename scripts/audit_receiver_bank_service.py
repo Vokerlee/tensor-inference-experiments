@@ -185,9 +185,10 @@ def run():
                                               profile=profile, trips=trips, ready=ready))
             for pattern, bits, tol in product(CASES, (8, 4), TOLERANCES):
                 masks = numeric[channels, pattern, bits][sites][tol]
-                assert masks["direct"]["reference"] == masks["winograd"]["reference"]
-                admissible = {mode: stamp if masks[mode]["pass_receiver"] else None
-                              for mode, stamp in ready.items()}
+                assert len({value["reference"] for value in masks.values()}) == 1
+                wino = "winograd-separable" if profile in PIPELINED else "winograd"
+                eligible = {"direct": masks["direct"]["pass_receiver"], "winograd": masks[wino]["pass_receiver"]}
+                admissible = {mode: stamp if eligible[mode] else None for mode, stamp in ready.items()}
                 admitted = comparison(admissible["direct"], admissible["winograd"])
                 totals[f"joint/{profile}/{capacity}/a{bits}/{tol}/{admitted}"] += 1
         compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak", "deadline_peak", "deadline_first")]
