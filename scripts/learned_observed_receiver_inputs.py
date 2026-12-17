@@ -23,9 +23,11 @@ from sana_preparation_cut import lineages, load_protocol
 class Value:
     observed: int
     error: Box
+    fine: Box
     exact: int
     issues: int
     packets: int
+    fine_updates: int
 
 
 def execute(terms, unit, bits, bias=0):
@@ -33,15 +35,19 @@ def execute(terms, unit, bits, bias=0):
     width = 128 if bits is None else 256
     weight_bits = None if bits is None else 8
     proof = bound(terms, width, bits, weight_bits, unit)
+    fine = bound(terms, width, bits, weight_bits, unit, observer_group=32)
     result = arithmetic(terms, width, bits, weight_bits, unit)
     baseline = exact(terms) + bias
     biased = result["fp32"] + bias
     value = round_binary(biased, unit, 24, -149) if bias else biased
     epilogue = value - biased
-    error = Box(max(proof["lower"], -proof["absolute"]) - proof["roundoff"] + epilogue,
-                min(proof["upper"], proof["absolute"]) + proof["roundoff"] + epilogue)
-    assert error.contains(value - baseline)
-    return Value(value, error, baseline, result["issues"], result["issues"])
+    def translated(record):
+        return Box(max(record["lower"], -record["absolute"]) - record["roundoff"] + epilogue,
+                   min(record["upper"], record["absolute"]) + record["roundoff"] + epilogue)
+    error = translated(proof)
+    narrower = translated(fine)
+    assert error.lo <= narrower.lo <= value - baseline <= narrower.hi <= error.hi
+    return Value(value, error, narrower, baseline, result["issues"], proof["updates"], fine["updates"])
 
 
 def sana_terms(patches, weights, winograd):
