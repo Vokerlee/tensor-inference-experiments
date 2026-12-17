@@ -23,6 +23,8 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-parametric-issue.yml
                       /scripts/audit_ltx_issue_envelopes.py
+                      /scripts/audit_ltx_fast_matrix.py
+                      /scripts/audit_ltx_lowering_deadline.py
                       /scripts/audit_ltx_joint_service.py
                       /scripts/conv_bank_deadlines.py
                       /scripts/ltx_banked_lowering_schedule.py
@@ -44,7 +46,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 330
-                  /usr/bin/time -v timeout 360s python scripts/audit_ltx_issue_envelopes.py --output results/ltx-parametric-issue
+                  audit=scripts/audit_ltx_issue_envelopes.py
+                  if [[ "$GITHUB_REF_NAME" == ci/ltx-parametric-issue-fast-matrix-* ]]; then
+                      audit=scripts/audit_ltx_fast_matrix.py
+                  fi
+                  /usr/bin/time -v timeout 360s python "$audit" --output results/ltx-parametric-issue
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
