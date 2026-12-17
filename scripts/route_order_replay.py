@@ -1,0 +1,114 @@
+"""Reevaluate learned routes with fixed source arrival and selectable issue order."""
+
+import argparse
+import gzip
+from itertools import product
+import json
+from pathlib import Path
+
+from gemm_receiver_route_selection import graph as gemm_graph
+from learned_receiver_route_selection import regions
+from learned_route_coupling import dataset as gemm_dataset
+from receiver_route_objective import check_materialized, compile_receiver
+from route_order_frontier import Service, solve
+from route_order_oracle import check_trace, controls
+from route_partition_budget import compile_partition
+
+
+WIDTH = 8
+ORDERS = (tuple(range(WIDTH)), (0, 4, 1, 5, 2, 6, 3, 7))
+GROUPS = (
+    ("singletons", tuple(range(WIDTH))),
+    ("spatial-pairs", (0, 0, 1, 1, 2, 2, 3, 3)),
+    ("temporal-pairs", (0, 1, 2, 3, 0, 1, 2, 3)),
+)
+DIVISORS = (32, 64, 128, 256, 512)
+
+
+def chain(order):
+    result = [0] * len(order)
+    for i, j in zip(order, order[1:]):
+        result[j] = 1 << i
+    return tuple(result)
+
+
+def alternatives(arrival, work, profile="credit2"):
+    scale = min(work)
+    gap = max(1, scale // 2)
+    release = [0] * WIDTH
+    for i, vertex in enumerate(ORDERS[arrival]):
+        release[vertex] = gap * i
+    credits, slots, observation = (2, 1, 0) if profile == "credit2" else (8, 2, 0)
+    return Service(tuple(release), (1,) * WIDTH, 4, work, (max(1, scale // 4), max(1, scale // 2)),
+                   credits, max(1, scale // 8), (max(1, scale // 8), max(1, scale // 4)), slots,
+                   observation)
+
+
+def compare(work, tiles, graph, values, activation, profiles=("credit2",)):
+    reference, *modes = values if activation == "identity" else tuple([max(0, v) for v in x] for x in values)
+    compiled = compile_receiver(reference, modes, tiles, graph)
+    norm, unary, pairs, _ = compiled
+    check_materialized(reference, modes, tiles, graph, compiled)
+    orders = (("raster", chain(ORDERS[0])), ("interleaved", chain(ORDERS[1])),
+              ("two-stream", tuple((1 << (i - 1)) if i % 4 else 0 for i in range(WIDTH))))
+    rows = []
+    for name, group in GROUPS:
+        grouped_unary, grouped_edges = compile_partition(group, (0, 0), unary, pairs, 0)
+        source = tuple(tuple(e for _, e in row) for row in grouped_unary)
+        edges = {k: tuple(e for _, e in row) for k, row in grouped_edges.items()}
+        for arrival, profile in product(range(2), profiles):
+            service = alternatives(arrival, work, profile)
+            decisions = []
+            for order, constraints in orders:
+                result = solve(group, constraints, service, source, edges)
+                check_trace(result, group, constraints, service, source, edges)
+                budgets = []
+                for div in DIVISORS:
+                    accepted = [(coord, trace) for coord, trace in result["frontier"] if coord[1] * div**2 <= norm]
+                    fastest = min(accepted, key=lambda row: (row[0][0], row[0][2], row[0][1]), default=None)
+                    cheapest = min(accepted, key=lambda row: (row[0][2], row[0][0], row[0][1]), default=None)
+                    budgets.append(dict(divisor=div, fastest=fastest, least_effort=cheapest))
+                counts = {key: result[key] for key in ("attempted", "max_labels", "peak_points", "masks")}
+                decisions.append(dict(order=order, count=len(result["frontier"]), budgets=budgets, **counts))
+            free = decisions[-1]["budgets"]
+            for row in decisions[:2]:
+                for baseline, candidate in zip(row["budgets"], free, strict=True):
+                    assert candidate["fastest"] is not None or baseline["fastest"] is None
+                    if baseline["fastest"] is not None:
+                        assert candidate["fastest"][0][0] <= baseline["fastest"][0][0]
+            rows.append(dict(group=name, arrival=arrival, profile=profile, decisions=decisions))
+    return dict(activation=activation, reference_sse=norm, programs=rows)
+
+
+def convolution():
+    return [dict(operator=operator, region=region, work=work,
+                 cases=[compare(work, tiles, edges, values, name) for name in ("identity", "relu")])
+            for operator, region, work, tiles, edges, values in regions()]
+
+
+def projection():
+    _, _, _, reference, outputs, identity = gemm_dataset()
+    positions, edges = gemm_graph()
+    rows = []
+    for i in range(0, len(reference), WIDTH):
+        first, second = zip(*outputs[i:i + WIDTH], strict=True)
+        values = tuple(tuple(a for row in mode for a in row)
+                       for mode in (reference[i:i + WIDTH], first, second))
+        rows.append(dict(cohort=i // WIDTH, cases=[compare((3, 3), positions, edges, values, name)
+                                                  for name in ("identity", "relu")]))
+    return dict(capture=identity, rows=rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    target = parser.parse_args().output
+    result = dict(controls=controls(), convolution=convolution(), gemm=projection())
+    assert len(result["convolution"]) == 232 and len(result["gemm"]["rows"]) == 6
+    target.mkdir(parents=True, exist_ok=False)
+    (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(result, allow_nan=False).encode(), mtime=0))
+    print("Verified", len(result["convolution"]), "convolution and", len(result["gemm"]["rows"]), "GEMM replays.")
+
+
+if __name__ == "__main__":
+    main()
