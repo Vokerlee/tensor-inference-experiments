@@ -108,11 +108,33 @@ def service(batch, mode, encoding, descriptor_rate, endpoint_rate):
                 operand_bytes=sum(x["operand_bytes"] for x in items))
 
 
-def replay(sequence, mode, key, field, checkpoint, capacity, rates):
+def selective_retries(batch, mode, key, field, unit, credit, rates):
+    """Retry a current high-debt block; future wide scores are still hidden."""
+    encoding, _, _ = key
+    debts = [pooled((row,), mode, key, field, unit) for row in batch]
+    selected = [mode] * len(batch)
+    costs = [service((row,), "wide", encoding, *rates) for row in batch]
+    attempts = []
+    scans = 0
+    while credit + sum(debts) > 0:
+        active = [i for i, current in enumerate(selected) if current == mode]
+        if not active:
+            break
+        # The cost is fixed by the wide plan. Only debt already observed
+        # in the current group goes into this ranking.
+        scans += 1
+        worst = max(active, key=lambda i: (debts[i], -costs[i]["ticks"], -i))
+        selected[worst] = "wide"
+        attempts.append(costs[worst])
+        debts[worst] = pooled((batch[worst],), "wide", key, field, unit)
+    return sum(debts), selected, attempts, scans
+
+
+def replay(sequence, mode, key, field, checkpoint, capacity, rates, selective=False):
     encoding, _, _ = key
     unit = min(case["unit"] for case, _ in sequence)
     spent = dict(ticks=0, issues=0, operand_bytes=0, accepted=0, retried=0, capacity_fallback=0,
-                 completed=0, finite_blocks=0, worst=0, peak=0)
+                 completed=0, finite_blocks=0, worst=0, peak=0, wide_cases=0, selection_ticks=0)
     credit = true_credit = 0
     spent["capacity_blocked"] = 0
     for start in range(0, len(sequence), checkpoint):
@@ -130,16 +152,25 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates):
         branch = speculative if capacity_ok else fallback
         if mode != "wide" and not capacity_ok:
             spent["capacity_fallback"] += 1
-        selected = mode if capacity_ok else "wide"
-        candidate = pooled(batch, selected, key, field, unit)
+        choice = mode if capacity_ok else "wide"
+        selected = [choice] * len(batch)
+        candidate = pooled(batch, choice, key, field, unit)
         executed = [branch]
+        scans = 0
         tried_wide = not capacity_ok
         if capacity_ok and credit + candidate > 0:
             spent["retried"] += 1
             tried_wide = True
-            selected = "wide"
-            candidate = pooled(batch, selected, key, field, unit)
-            executed.append(fallback)
+            if selective:
+                candidate, selected, attempts, scans = selective_retries(batch, mode, key, field, unit, credit, rates)
+                executed.extend(attempts)
+            else:
+                selected[:] = ["wide"] * len(batch)
+                candidate = pooled(batch, "wide", key, field, unit)
+                executed.append(fallback)
+        spent["wide_cases"] += sum(choice == "wide" for choice in selected)
+        spent["selection_ticks"] += scans
+        spent["ticks"] += scans
         success = credit + candidate <= 0
         for option in executed:
             for field_name in ("ticks", "issues", "operand_bytes"):
@@ -149,11 +180,12 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates):
             peak = max(peak, fallback["retention"])
             assert peak <= capacity
         spent["peak"] = max(spent["peak"], peak)
-        spent["worst"] = max(spent["worst"], sum(x["ticks"] for x in executed))
+        spent["worst"] = max(spent["worst"], scans + sum(x["ticks"] for x in executed))
         if not success:
             break
         credit += candidate
-        true_credit += pooled(batch, selected, key, "truth", unit)
+        true_credit += sum(pooled((row,), choice, key, "truth", unit)
+                           for row, choice in zip(batch, selected, strict=True))
         assert true_credit <= credit <= 0
         spent["accepted"] += 1
         spent["completed"] += len(batch)

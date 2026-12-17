@@ -44,12 +44,16 @@ def model(rows):
         menus = tuple(available)
         keys = tuple(available[menus[0]])
         trials = []
+        selective = []
         for mode, key, checkpoint, cap, rates, field in product(menus, keys, BATCHES, CAPACITIES,
                                                                RATES, ("joint", "separate")):
             result = replay(sequence, mode, key, field, checkpoint, cap, rates)
             trials.append((mode, key, checkpoint, cap, rates, field, result))
+            if mode != "wide" and key[0] in ("e8", "fine8") and field == "joint" and checkpoint > 1:
+                result = replay(sequence, mode, key, field, checkpoint, cap, rates, selective=True)
+                selective.append((mode, key, checkpoint, cap, rates, field, result))
         cohorts.append(dict(domain=first["domain"], region=first["identity"][0],
-                            samples=len(sequence), policy_results=trials))
+                            samples=len(sequence), policy_results=trials, selective_results=selective))
     return cohorts
 
 
