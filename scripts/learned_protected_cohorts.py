@@ -126,13 +126,48 @@ def prefetch_study(data):
     assert len(profiles) == 90
     return profiles
 
+
+def capacity_envelopes():
+    """Enumerate admission masks before treating a cohort footprint as safe."""
+    records = []
+    port_modes = (
+        ("fused", Profile()),
+        ("separate-read", Profile(result_read_ticks=2)),
+        ("shared-read-write", Profile(result_read_ticks=2, result_calendar="WWWR")),
+    )
+    for size, setting, (port, profile) in product((2, 4, 8), (0, 4, 8, 12, 24, "resident"), port_modes):
+        lead = 0 if setting == "resident" else setting
+        arrival = "resident" if setting == "resident" else "split"
+        row_releases = releases(size, arrival, lead)
+        wide = simulate(row_releases, [False] * size, profile, priority="fifo", observe=False)
+        metrics = ("last", "matrix", "argument_peak", "result_peak") if port == "fused" else (
+            "last", "matrix", "argument_peak", "result_peak", "result_with_copy_peak")
+        worst = {}
+        endpoints = {}
+        slower = 0
+        for mask in product((False, True), repeat=size):
+            replay = simulate(row_releases, mask, profile)
+            slower += replay["last"] > wide["last"]
+            for field in metrics:
+                if field not in worst or replay[field] > worst[field]["value"]:
+                    worst[field] = dict(value=replay[field], mask=list(mask))
+                if not any(mask) or all(mask):
+                    endpoints[field] = max(replay[field], endpoints.get(field, 0))
+        assert worst["matrix"]["value"] <= wide["matrix"]
+        assert worst["argument_peak"]["value"] <= 2 * size * 1536 + size * 260
+        assert worst["result_peak"]["value"] <= 2 * size * 512
+        records.append(dict(group=size, arrivals=arrival, lead=lead, port=port, masks=1 << size, wide=brief(wide),
+                            slower=slower, worst=worst, endpoints=endpoints))
+    assert len(records) == 54
+    return records
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
     data = captured_pairs()
-    result = dict(controls=checks, source=data, profiles=compare(data), prefetch=prefetch_study(data))
+    result = dict(controls=checks, source=data, profiles=compare(data), prefetch=prefetch_study(data), capacity_envelopes=capacity_envelopes())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))
