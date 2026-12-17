@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50143363039,
+  "job": 154621343284,
+  "source_tag": "snapshot/ltx-raw-side-information-v3-20261217",
+  "source_commit": "d498bb0de47b84cf7d6d34c16b20cce291434eed",
+  "status": "completed/success",
+  "attempt": 1,
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-raw-side-information.yml",
+      "bytes": 3443,
+      "sha256": "51563012e25e12533b6a4f5d29e11663b8b7d9219c340e4c99418ebc0ad29fd8"
+    },
+    {
+      "path": "scripts/audit_ltx_raw_side_information.py",
+      "bytes": 17533,
+      "sha256": "2a2af349b7ff797a506c916797f21716fec03351385378029eb2bfb5ff1c1a11"
+    },
+    {
+      "path": "scripts/audit_ltx_source_state.py",
+      "bytes": 11791,
+      "sha256": "f170c360ad8889d7601ebf81000fe82649921d367aed955f88159b5f99b81d1b"
+    },
+    {
+      "path": "scripts/binary_receiver_cut.py",
+      "bytes": 5152,
+      "sha256": "49c5af074b213501bd6e34fef0c15ab346d9f879dc86574428d7012aba303ccf"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 27301,
+      "sha256": "baef1a2407eb58452409df8dce1a4fb750165972d0db66a75dd98a68d511a3e3"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_common_mode_gate.py",
+      "bytes": 8347,
+      "sha256": "d72c91bd9a8996ae79227b5f685993f6693542ed20f70f7daeb983067ce6c792"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json",
+      "bytes": 63890,
+      "sha256": "edacab080eec10fd5211383dac070196651de46327b923ba0bf38e39c300585b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call023.npz",
+      "bytes": 539855,
+      "sha256": "0727b02fc54a7a275ad53062ebadfdf4bfd51fa94e8f0cb0abdb963d80aa654c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call033.npz",
+      "bytes": 926221,
+      "sha256": "de05643fd586a077ef45352321dd8a5967721d71ded450842ec213152b99792d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call044.npz",
+      "bytes": 260937,
+      "sha256": "ac5bb9701681ad27cb5dd55f720f061cbc5bb34269f370fe56127914709850a4"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 3728,
+      "sha256": "5c07281176d8ef0906505f47c0d64f402cf209c052f3f28caa81c0992cacaae8"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 8906,
+      "sha256": "df5dec1a6e44f2e6415c1b378bb82b7fbe554188a6a4c90f5b5dc9383f6968d7",
+      "payload_bytes": 45177,
+      "payload_sha256": "4a641443bed57dcaa058bdbde2ba5fbaf05211bb9087f61ae1cba327e3ece2d2"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 8195,
+      "sha256": "145d069d41706d2e8431cddb5316cbbaa8e6c47f57c97c8e2df5ddb5c699bafc",
+      "payload_bytes": 44080,
+      "payload_sha256": "629f79185f9372b680d5aca951e3fc88971cb8faecf369c2c400c461c2ca894e"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 8597,
+      "sha256": "d5980d807e9314e3cad637f840386082b89edbad44e832c21226945b084f4d5c",
+      "payload_bytes": 44797,
+      "payload_sha256": "a4b7ae0b604b42da5eed4d37bbf0a95b639cc099aad55625adb7b6ee94ffa12d"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50142929073,
+      "job": 154619806087,
+      "source_tag": "snapshot/ltx-raw-side-information-v1-20261217",
+      "source_commit": "1cf673ee8b44d8bbf801b1d961ff01b40cc6158c",
+      "status": "completed/success"
+    },
+    {
+      "run": 50143169820,
+      "job": 154620657568,
+      "source_tag": "snapshot/ltx-raw-side-information-v2-20261217",
+      "source_commit": "1e7763cdc2db367e7d6238e50c2413740508a3d5",
+      "status": "completed/success"
+    }
+  ]
+}
