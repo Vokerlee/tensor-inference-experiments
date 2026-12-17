@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from audit_dyadic_reduction_partition import PROFILES, captured_reductions
 from audit_receiver_partitions import fixtures
-from dyadic_phase_service import PhaseJob, PhaseProfile, schedule_phase, suffix_phase_readiness
+from dyadic_phase_service import PhaseJob, PhaseProfile, schedule_phase, suffix_phase_readiness, useful_phase_requests
 from dyadic_reduction_partition import accepts, build_groups, grouped_subtotals, summarize
 from dyadic_timed_return import timed_return
 
@@ -30,6 +30,7 @@ SYSTEMS = {
     "shared-return": (PhaseProfile(4, 512, None, 256, True), 32),
     "sparse-sidecar": (PhaseProfile(4, 512, 256, 16), 32),
     "slack-cancel": (PhaseProfile(8, 512, None, 16), 128),
+    "slack-cancel-masked": (PhaseProfile(8, 512, None, 16), 128),
 }
 
 
@@ -72,7 +73,14 @@ def controls():
     assert not cancelled.complete and not no_phase.complete
     assert cancelled.state.stops == (1,) and no_phase.state.stops == (1, 2)
     assert cancelled.guard_ticks == 1 and cancelled.last_decision == 2
-    return checked + 3
+    # The suffix bit can be skipped while the prefix has headroom, but
+    # after adding the value at the precision cliff it can rule out a cut.
+    atom_bounds = (((1, 1, 0, 1),), ((7, 7, 0, 1),), ((0, 1, 0, 1),))
+    tail_bounds = (((8, 9, 1, 1),), ((7, 8, 1, 0),), ((0, 1, 1, 1),), ((0, 0, 0, 0),))
+    masked, need = useful_phase_requests(atom_bounds, tail_bounds, 3)
+    assert need == ((False,), (False,), (True,), (False,))
+    assert masked == ((None,), (None,), (0,))
+    return checked + 5
 
 
 def parent_cases():
@@ -108,7 +116,7 @@ def phase_jobs(widths, observed):
     return jobs
 
 
-def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
+def run_timing(atoms, widths, unit_rows, bounds, ordinary, phases, timing, archived):
     inner, outer, length, spacing, lease, adds, link, drain = PROFILES[timing]
     releases = tuple(i * spacing for i in range(len(atoms)))
     expirations = tuple(r + lease for r in releases)
@@ -124,12 +132,18 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
             assert accepts(summarize(grouped), outer)
         return outcome
     phases_by_service = {}
+    masked, needed = useful_phase_requests(bounds, phases, outer)
     for name, (budget, rate) in SYSTEMS.items():
         observed = unit_rows
         if name == "sparse-sidecar":
             observed = tuple(tuple(u if i < 8 else None for i, u in enumerate(row)) for row in unit_rows)
+        if name == "slack-cancel-masked":
+            observed = masked
         events, blocks = schedule_phase(phase_jobs(widths, observed), releases, budget)
         ready = suffix_phase_readiness(observed, tuple(e.message for e in events))
+        if name == "slack-cancel-masked":
+            ready = tuple(tuple(t if keep else None for t, keep in zip(row, mask, strict=True))
+                          for row, mask in zip(ready, needed, strict=True))
         phases_by_service[name] = (ready, blocks, rate, events)
     records = {}
     for hold in (0, 1):
@@ -142,8 +156,9 @@ def run_timing(atoms, widths, unit_rows, ordinary, phases, timing, archived):
             outcomes[label] = encode_outcome(outcome)
         outcomes["range-paid"] = encode_outcome(run(hold, ordinary, all_ready, (), 32))
         for name, (ready, blocks, rate, events) in phases_by_service.items():
-            outcome = run(hold, phases, ready, blocks, rate, name == "slack-cancel")
-            if name == "slack-cancel" and outcomes["range"]["complete"]:
+            cancel = name.startswith("slack-cancel")
+            outcome = run(hold, phases, ready, blocks, rate, cancel)
+            if cancel and outcomes["range"]["complete"]:
                 assert outcome.complete and outcome.state.returned == outcomes["range"]["returned"]
                 assert outcome.state.stops == outcomes["range"]["stops"]
             outcomes[name] = encode_outcome(outcome, events)
@@ -157,7 +172,7 @@ def assess(case, reference, counts):
         atoms, ordinary, phases, _, bounds, widths = captured
         units = tuple(tuple(cell[2] for cell in atom) for atom in bounds)
         expected = archived[(fmt, row, selected)]
-        outcomes = {t: run_timing(atoms, widths, units, ordinary, phases, t, expected["profiles"][t]) for t in TIMINGS}
+        outcomes = {t: run_timing(atoms, widths, units, bounds, ordinary, phases, t, expected["profiles"][t]) for t in TIMINGS}
         counts["record rows"] += 1
         counts["service profiles"] += sum(len(records) for profile in outcomes.values() for records in profile.values())
         rows.append(dict(format=fmt, row=row, lanes=selected, n=len(atoms), timings=outcomes))
