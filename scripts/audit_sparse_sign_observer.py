@@ -15,7 +15,7 @@ from audit_address_observer import frozen_layouts, frozen_partition, identity_ke
 from audit_bucket_receiver import encoded_inputs, refine
 from audit_receiver_partitions import fixtures, positions
 from dyadic_activation_codebook import E2M1, E4M3FN
-from dyadic_candidate_norm import CandidateNormEnvelope
+from dyadic_candidate_norm import CandidateNormEnvelope, SuffixNormEnvelope
 from dyadic_packet_ceiling import minimum_bound
 from dyadic_partition_receiver import PartitionReceiver
 from dyadic_sign_interval_receiver import SparseIntervalReceiver, choose_coordinates, minimum_group_energy
@@ -88,6 +88,15 @@ def controls():
             exact = square_norm(matrix @ original + (bias << lift))
             assert bounds[0]**2 <= exact*norm.common**2 <= bounds[1]**2
             tested += 1
+    tail = frozen_partition([[0, 1]], (2,))
+    suffix = SuffixNormEnvelope.compile(matrix[:, 3:], tail, signs[3:], 0)
+    for row in product((-2, 0, 3), repeat=5):
+        original = np.asarray(row, dtype=object)
+        observed = matrix[:, :3] @ original[:3] + bias
+        limits = suffix.range(observed, original[3:])
+        exact = square_norm(matrix @ original + bias)
+        assert limits[0]**2 <= exact*suffix.common**2 <= limits[1]**2
+        tested += 1
     return tested
 
 
@@ -132,6 +141,36 @@ def known_pairs(case):
     return examples
 
 
+def prefix_plans(matrix, exponent, signs, sizes, layout):
+    count = len(sizes)
+    choices = sorted({count // 3, 2 * count // 3} - {0, count})
+    plans = []
+    for prefix in choices:
+        offset = sum(sizes[:prefix])
+        groups = [tuple(i-offset for i in group) for packet in layout.packets[prefix:] for group in packet]
+        tail = frozen_partition(groups, sizes[prefix:])
+        plan = SuffixNormEnvelope.compile(matrix[:, offset:], tail, signs[offset:], exponent)
+        plans.append((prefix, offset, plan))
+    return plans
+
+
+def prefix_ranges(matrix, factor, bias, q, lift, plans, complete_energy):
+    values = np.asarray(q, dtype=object)
+    results = {}
+    for prefix, start, plan in plans:
+        seen = exact_outputs(matrix[:, :start], [q[:start]])[0] * factor + (bias << lift)
+        low, high = plan.range(seen, values[start:])
+        assert low**2 <= complete_energy*plan.common**2 <= high**2
+        results[prefix] = (low**2, high**2, plan.common**2)
+    return results
+
+
+def decide_with_norm(upper, den, divisor, available):
+    low2, high2, scale = available
+    threshold = (divisor+1)**2 * upper * scale
+    return threshold <= low2*den, threshold > high2*den
+
+
 def assess(case, frozen, previous, counters):
     weights = case.exact_weights if case.exact_weights is not None else case.weights
     matrix, exponent, gram = prepare(weights, allow_wide=weights.shape[0] <= 4)
@@ -143,6 +182,7 @@ def assess(case, frozen, previous, counters):
     layout = frozen_partition(frozen["layouts"]["24"], sizes)
     base = PartitionReceiver.compile(matrix, gram, layout, signs, exponent)
     candidate_norm = CandidateNormEnvelope.compile(matrix, bias, base)
+    prefix = prefix_plans(matrix, exponent, signs, sizes, layout)
     plans = {n: SparseIntervalReceiver.compile(matrix, gram, layout, signs, exponent,
                                                choose_coordinates(matrix, signs, layout, n)) for n in BUDGETS}
     witnesses = known_pairs(previous)
@@ -166,8 +206,10 @@ def assess(case, frozen, previous, counters):
             q_sums, q_remaining = base.observe(np.asarray(q, dtype=object), square_norm(q))
             available = candidate_norm.range(q_sums, q_remaining, lifted)
             assert available[0]**2 <= candidate_energy*base.common**2 <= available[1]**2
+            preissue_norm2 = (available[0]**2, available[1]**2, base.common**2)
+            prefix_norm2 = prefix_ranges(matrix, factor, bias, q, lifted, prefix, candidate_energy)
             report = dict(format=fmt, row=row, err=err, signal=exact_energy, caps=[],
-                          preissue_norm2=(available[0]**2, available[1]**2, base.common**2))
+                          preissue_norm2=preissue_norm2, prefix_norm2=prefix_norm2)
             for budget, plan in plans.items():
                 measured = {}
                 for mode in MODES:
@@ -193,7 +235,7 @@ def assess(case, frozen, previous, counters):
                                            for i, box in zip(plan.coordinates, intervals, strict=True))
                                 found.update(original=x, codes=q, coordinates=plan.coordinates,
                                              signs=signs.tolist(), bucket_labels=old["labels"])
-                    tests, preissue = {}, {}
+                    tests, preissue, checkpoints = {}, {}, {}
                     for divisor in DIVISORS:
                         true = divisor**2 * err <= exact_energy
                         packed = (divisor+1)**2 * upper <= candidate_energy*den
@@ -202,9 +244,7 @@ def assess(case, frozen, previous, counters):
                                          and found["error"]*divisor**2 > found["signal"])
                         assert not ((packed and not true) or (original and not packed) or (packed and collision))
                         key = f"{case.domain}/{case.route}/{case.receiver}/{fmt}/{budget}/{mode}/{divisor}"
-                        criterion = (divisor+1)**2 * upper * base.common**2
-                        early = criterion <= available[0]**2 * den
-                        impossible = criterion > available[1]**2 * den
+                        early, impossible = decide_with_norm(upper, den, divisor, preissue_norm2)
                         assert (packed or not early) and (not packed or not impossible)
                         for label, good in (("passes", true), ("packed", packed), ("pooled", original),
                                             ("new-collision", collision), ("before-array-pass", early),
@@ -216,8 +256,16 @@ def assess(case, frozen, previous, counters):
                             counters[f"{key}/separated/{route}"] += int(different)
                         tests[divisor] = (true, packed, original, collision)
                         preissue[divisor] = (early, impossible)
+                        branch = {}
+                        for passed, profile in prefix_norm2.items():
+                            yes, no = decide_with_norm(upper, den, divisor, profile)
+                            assert (packed or not yes) and (not packed or not no)
+                            for label, good in (("accept", yes), ("reject", no), ("reject-with-actual-pass", no and true)):
+                                counters[f"{key}/prefix-{passed}/{label}"] += int(good)
+                            branch[passed] = (yes, no)
+                        checkpoints[divisor] = branch
                     measured[mode] = dict(bounds=(upper, den), tests=tests, preissue=preissue,
-                                          separated=differences, witness=found)
+                                          prefix=checkpoints, separated=differences, witness=found)
                 report["caps"].append(dict(budget=budget, observed=len(plan.coordinates), modes=measured))
             reports.append(report)
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
