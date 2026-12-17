@@ -1,0 +1,166 @@
+"""Earliest fixed-order convolution service with independent bank prefetch."""
+
+from collections import defaultdict
+from dataclasses import dataclass
+from heapq import heappop, heappush
+from itertools import product
+
+from conv_bank_deadlines import SUPPORT
+from paired_convolution_lowering import OUTPUT
+from spatial_receiver_issue_floor import ceil_ratio, dependencies
+
+
+@dataclass(frozen=True)
+class Operand:
+    words: tuple
+    coordinate: tuple[int, int]
+    lanes: int
+
+
+@dataclass(frozen=True)
+class Ring:
+    pitch: int
+    channels: int
+    rows_per_bank: int
+    banks: int
+    write_width: int
+    write_gap: int
+    shared_port: bool
+
+    def position(self, word):
+        y, x, c = word
+        packed = (y * self.pitch + x) * self.channels + c
+        packet, lane = divmod(packed, self.write_width)
+        return packet, (packet * self.write_width + lane) % self.banks
+
+    def window(self, word):
+        packet, bank = self.position(word)
+        release = packet * self.write_gap + 1
+        recycle = self.rows_per_bank * (self.banks // self.write_width)
+        return bank, release, (packet + recycle) * self.write_gap
+
+    def can_read(self, bank, tick):
+        write_packet, offset = divmod(tick, self.write_gap)
+        return (not self.shared_port or offset != 0
+                or write_packet % (self.banks // self.write_width) != bank // self.write_width)
+
+
+def direct_operands(sites, channels, width, order):
+    entries = []
+    for y, x in sites:
+        words = tuple((y + dy, x + dx, c) for dy, dx, c in product(range(3), range(3), range(channels)))
+        entries.extend((part, Operand(words[i:i + width], (y, x), len(words[i:i + width])))
+                       for part, i in enumerate(range(0, len(words), width)))
+    if order == "interleave":
+        entries.sort(key=lambda item: (item[0], item[1].coordinate))
+    return tuple(op for _, op in entries)
+
+
+def winograd_operands(sites, channels, width, order):
+    remaining = set(dependencies(sites))
+    planes = []
+    if order == "receiver":
+        for y, x in sites:
+            needed = sorted(remaining & dependencies(((y, x),)))
+            planes.extend(needed)
+            remaining.difference_update(needed)
+    planes.extend(sorted(remaining))
+    operators = []
+    for i, j in planes:
+        for start in range(0, channels, width):
+            stop = min(start + width, channels)
+            words = tuple(product(SUPPORT[i], SUPPORT[j], range(start, stop)))
+            operators.append(Operand(words, (i, j), stop - start))
+    return tuple(operators)
+
+
+def bank_reads(operands, ring):
+    """Serve the earliest outstanding first use from each independent bank."""
+    by_bank = defaultdict(list)
+    first = {}
+    for i, operand in enumerate(operands):
+        for word in operand.words:
+            if word in first:
+                continue
+            first[word] = i
+            bank, release, _ = ring.window(word)
+            by_bank[bank].append((release, i, word))
+    reads = {}
+    for bank, incoming in by_bank.items():
+        incoming.sort()
+        remaining, tick, pending = 0, incoming[0][0], []
+        while remaining < len(incoming) or pending:
+            if not pending and remaining < len(incoming):
+                tick = max(tick, incoming[remaining][0])
+            while remaining < len(incoming) and incoming[remaining][0] <= tick:
+                _, demand, word = incoming[remaining]
+                heappush(pending, (demand, word))
+                remaining += 1
+            if pending and ring.can_read(bank, tick):
+                _, word = heappop(pending)
+                if tick >= ring.window(word)[2]:
+                    return None
+                reads[word] = tick
+            tick += 1
+    return reads
+
+
+def output_dependencies(sites, route, operands):
+    return {site: tuple(i for i, op in enumerate(operands)
+                        if (op.coordinate == site if route == "direct"
+                            else OUTPUT[site[0]][op.coordinate[0]] and OUTPUT[site[1]][op.coordinate[1]]))
+            for site in sites}
+
+
+def service(sites, route, operands, reads, prepare_rate, inverse_rate, cast_rate,
+            issue_gap, matrix_latency, downstream_ticks, output_lanes=128):
+    """Evaluate ordered preparation, array issues and earliest-ready inverse."""
+    ready = [1 + max(reads[word] for word in op.words) for op in operands]
+    preparation_done, array_issues, prep_free, issue_free = [], [], 0, 0
+    input_work, cast_work = 0, 0
+    for op, stamp in zip(operands, ready, strict=True):
+        transform = 3 * op.lanes if route == "winograd" else 0
+        # The same abstract per-lane scale/cast operation on each INT path.
+        cast = op.lanes if cast_rate else 0
+        stages = (ceil_ratio(transform, prepare_rate) if prepare_rate else 0,
+                  ceil_ratio(cast, cast_rate) if cast_rate else 0)
+        prep_free = max(prep_free, stamp) + sum(stages)
+        issue = max(issue_free, prep_free)
+        issue_free = issue + issue_gap
+        input_work += transform
+        cast_work += cast
+        preparation_done.append(prep_free)
+        array_issues.append(issue)
+    required = output_dependencies(sites, route, operands)
+    # A matrix command merges a K partial into its coordinate. Ordered
+    # issue with fixed return latency preserves those arrival orders.
+    arrivals = sorted((array_issues[indices[-1]] + matrix_latency, site)
+                      for site, indices in required.items())
+    inverse_free = downstream_free = inverse_work = 0
+    outputs = {}
+    for stamp, site in arrivals:
+        work = 8 * output_lanes if route == "winograd" else 0
+        inverse_work += work
+        inverse_free = max(inverse_free, stamp) + (ceil_ratio(work, inverse_rate) if inverse_rate else 0)
+        downstream_free = max(downstream_free, inverse_free) + downstream_ticks
+        outputs[site] = downstream_free
+    return dict(last=max(outputs.values()), first=min(outputs.values()), trips=len(operands),
+                input_adds=input_work, inverse_adds=inverse_work, cast_lanes=cast_work,
+                reads=len(reads), staged_peak=retained(operands, reads, preparation_done),
+                issues=array_issues, outputs=[[list(site), t] for site, t in sorted(outputs.items())])
+
+
+def retained(operands, reads, consumed):
+    last = {word: stamp for operand, stamp in zip(operands, consumed, strict=True)
+            for word in operand.words}
+    events = defaultdict(int)
+    for word, read in reads.items():
+        events[read + 1] += 1
+        events[last[word]] -= 1
+    peak = live = 0
+    for tick in sorted(events):
+        live += events[tick]
+        assert live >= 0
+        peak = max(peak, live)
+    assert live == 0
+    return peak
