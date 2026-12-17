@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import replace
 from functools import lru_cache
 import gzip
 from itertools import combinations, product
@@ -13,7 +14,7 @@ from learned_protected_cohorts import releases
 from ltx_operand_link import deadlines
 from ltx_resident_context_replay import ROOT, parent
 from operand_link_reservation import Message, latest, update
-from protected_metadata_link import IntervalCredit, Phase, fixed_credit
+from protected_metadata_link import IntervalCredit, Phase, fixed_credit, latest_opening, mirrored_budget
 
 
 REPORTS = ROOT / "reports/statistics"
@@ -103,6 +104,11 @@ def controls():
             flattened = (tuple(tuple(t for t, size in phase for _ in range(size)) for phase in actual)
                          if actual is not None else None)
             assert flattened == expected
+            reflected = mirrored_budget(caps, jobs)
+            reverse_opening = latest_opening(reflected, phases)
+            brute_openings = [t for t in range(opening, horizon)
+                              if brute(jobs, caps, (replace(phases[0], release=t), *phases[1:]))[1] is not None]
+            assert reverse_opening == max(brute_openings, default=None)
         checked += 1
     # A frozen latest schedule spends tick 1 on wide. Retiming wide to tick 0
     # is the only way to transmit a report whose release is 1 and deadline 2.
@@ -149,12 +155,15 @@ def gemm():
         operands, keys = scheduled(baseline, [False] * 4, stamps)
         spec = calendar(operands, bandwidth)
         ordinary = latest(spec[0], 0, spec[1], spec[2])
+        reflected = mirrored_budget([spec[1]] * spec[2], spec[0])
         for i, operand in enumerate(operands):
             if not operand.eligible:
                 continue
             row, _ = keys[i]
             phases = (Phase(1, operand.decision, operand.first_issue),)
             shared, frozen = place(spec, phases)
+            latest_report = latest_opening(reflected, (replace(phases[0], release=0),))
+            assert (shared is not None) == (latest_report is not None and operand.decision <= latest_report)
             ideal_commit = (commit(spec, ordinary, i, operand, operand.decision)
                             if operand.decision <= operand.first_issue else None)
             actual_commit = None
@@ -168,6 +177,7 @@ def gemm():
                                 row=row, corpus_size=len(members), numerically_eligible=sum(fits[j] for j in members),
                                 report_ready=operand.decision, deadline=operand.first_issue,
                                 report_arrival=verdict_at, frozen_report=frozen,
+                                latest_report_release=latest_report,
                                 if_admitted_sideband=ideal_commit, if_admitted_shared=actual_commit))
     return dict(parent=digest, records=records)
 
@@ -207,11 +217,16 @@ def convolution():
                           for part, due in zip(("left", "right"), windows, strict=True))
         spec = bus(mandatory, bandwidth // BEAT_BYTES, max(reserve[-1]))
         route = "im2col" if row["lowering"] == "direct-im2col" else "winograd"
+        reflected = mirrored_budget([spec[1]] * spec[2], spec[0])
 
         @lru_cache(maxsize=None)
         def probe(phases):
             result, frozen = place(spec, phases)
-            return result is not None, frozen
+            earliest = phases[0].release
+            opened = (replace(phases[0], release=0), *phases[1:])
+            cutoff = latest_opening(reflected, opened)
+            assert (result is not None) == (cutoff is not None and earliest <= cutoff)
+            return result is not None, frozen, cutoff
 
         for rank, depth, anchor, target in product((16, 96), (2, 4, 6), ("prepared", "head"), (2, 5)):
             seen = releases[0] + 1 if anchor == "prepared" else reserve[0][0] + 2
@@ -220,12 +235,12 @@ def convolution():
             full = ceil_beats(bits(rank, 10))
             coarse = ceil_beats(bits(rank, depth))
             suffix = ceil_beats(bits(rank, 10) - bits(rank, depth))
-            full_fit, full_frozen = probe((Phase(full, seen, deadline),))
-            coarse_fit, _ = probe((Phase(coarse, seen, deadline),))
+            full_fit, full_frozen, full_cutoff = probe((Phase(full, seen, deadline),))
+            coarse_fit, _, _ = probe((Phase(coarse, seen, deadline),))
             for propagation in (0, 2):
                 phases = (Phase(coarse, seen, deadline), Phase(1, 0, deadline, 1),
                           Phase(suffix, 0, deadline, propagation))
-                pull, pull_frozen = probe(phases)
+                pull, pull_frozen, pull_cutoff = probe(phases)
                 assert not pull or coarse_fit
                 recorded = stops[route, rank]
                 cases = {kind: dict(samples=recorded[kind], stops=recorded[depth, kind],
@@ -238,6 +253,7 @@ def convolution():
                                     bandwidth=bandwidth, rank=rank, depth=depth, anchor=anchor, target=target,
                                     propagation=propagation, ready=seen, deadline=deadline, full=full_fit,
                                     full_frozen=full_frozen, prefix=coarse_fit, pull=pull, pull_frozen=pull_frozen,
+                                    full_latest_release=full_cutoff, pull_latest_release=pull_cutoff,
                                     realized=cases))
         probe.cache_clear()
     return dict(metadata=digest, transport=transport, records=records)
