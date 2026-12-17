@@ -9,6 +9,7 @@ from pathlib import Path
 
 from audit_learned_wan_rhs_scales import PROTOCOL, load, source_tiles
 from audit_wan_partial_service import DOT_LATENCY, VECTOR_BYTES, Job, get_work, local_service, service_ticks
+from receiver_service_admission import issue_credit_gate
 
 
 RETURN_TICKS = 4
@@ -30,7 +31,7 @@ def first_eligible(updates, jobs, owners, size):
     return None
 
 
-def live_schedule(jobs, depth, fanout, size, mode):
+def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None):
     """The destination reservation moves with the result until the join starts."""
     owners = set()
     returned_waiting = set()
@@ -47,6 +48,9 @@ def live_schedule(jobs, depth, fanout, size, mode):
     vector_ticks = normal_ticks = blocked_updates = 0
     last_issue = None
     first_vector_start = None
+    gate_stats = Counter()
+    max_wait = 0
+    guard_through = -1
 
     while completed_norms < total_norms:
         if vector_job is not None and tick == vector_end:
@@ -75,15 +79,39 @@ def live_schedule(jobs, depth, fanout, size, mode):
 
         eligible = first_eligible(updates, jobs, owners, size)
         allow_norm = mode == "independent" or vector_job is None and (mode == "normalize-first" or eligible is None)
+        observation_ticks = 0
+        if norm_gate is not None and norms and norm_job is None and vector_job is None:
+            lookahead, limit, decision_ticks = norm_gate
+            ready, _ = norms[0]
+            if tick - ready >= limit:
+                gate_stats["age_override"] += 1
+                allow_norm = True
+            else:
+                decision = issue_credit_gate(
+                    tick, NORM_TICKS + decision_ticks, depth - live, max(tick, earliest),
+                    (1 + jobs[i].preparation for i in
+                     range(next_issue + 1, min(len(jobs), next_issue + 1 + lookahead))),
+                    len(jobs) - next_issue, lookahead,
+                )
+                gate_stats["tests"] += 1
+                gate_stats["descriptors"] += decision.reads
+                allow_norm = decision.allowed
+                if allow_norm:
+                    gate_stats["admit"] += 1
+                    observation_ticks = decision_ticks
+                    guard_through = tick + NORM_TICKS + observation_ticks
+                else:
+                    gate_stats["defer"] += 1
         if norms and norm_job is None and allow_norm:
-            _, norm_job = heappop(norms)
+            ready, norm_job = heappop(norms)
+            max_wait = max(max_wait, tick - ready)
             tile, time = norm_job
             for panel in range(2):
                 target = (tile, panel, time)
                 owners.remove(target)
                 returned_waiting.remove(target)
-            norm_end = tick + NORM_TICKS
-            normal_ticks += NORM_TICKS
+            norm_end = tick + NORM_TICKS + observation_ticks
+            normal_ticks += NORM_TICKS + observation_ticks
             eligible = first_eligible(updates, jobs, owners, size)
         if vector_job is None and (mode == "independent" or norm_job is None):
             if eligible is not None:
@@ -97,6 +125,8 @@ def live_schedule(jobs, depth, fanout, size, mode):
             elif updates:
                 blocked_updates += 1
 
+        if next_issue < len(jobs) and earliest <= tick and tick <= guard_through:
+            assert live < depth, "a credit guard admitted an issue stall"
         if next_issue < len(jobs) and earliest <= tick and live < depth:
             job = jobs[next_issue]
             released = max(tick + DOT_LATENCY, block_begin + job.sideband_delay)
@@ -135,6 +165,8 @@ def live_schedule(jobs, depth, fanout, size, mode):
             events.append(link_end)
         if norm_job is not None:
             events.append(norm_end)
+        elif norm_gate is not None and norms:
+            events.append(norms[0][0] + norm_gate[1])
         future = [event for event in events if event > tick]
         if not future:
             assert updates and first_eligible(updates, jobs, owners, size) is None
@@ -151,12 +183,13 @@ def live_schedule(jobs, depth, fanout, size, mode):
     shared_floor = first_vector_start + vector_ticks + normal_ticks
     if mode != "independent":
         assert tick >= shared_floor
+    guarded = dict(gate=dict(gate_stats), max_receiver_wait=max_wait) if norm_gate is not None else {}
     return dict(deadlock=False, finish=tick, matrix_stall=last_issue - prep_and_issue,
                 peak_result_vectors=peak_result, peak_join_vectors=peak_join,
                 peak_partial_vectors=peak_local_credits, peak_total_bytes=peak_combined * VECTOR_BYTES,
                 vector_update_service=vector_ticks, normalization_service=normal_ticks,
                 shared_work_floor=shared_floor if mode != "independent" else None,
-                blocked_update_events=blocked_updates)
+                blocked_update_events=blocked_updates, **guarded)
 
 
 def controls():
