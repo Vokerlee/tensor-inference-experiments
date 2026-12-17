@@ -103,7 +103,10 @@ def paired_schedules(channels, sites, pitch, port):
                 assert scores["latest_peak"] <= scores["staged_peak"]
                 anchored = backward_deadline(sites, mode, operands, scores, *rates, issue_gap=1,
                                              matrix_latency=4, downstream_ticks=2)
-                scores["deadline_peak"] = retime_reads(operands, ring, anchored)
+                unchanged = anchored["prepare_starts"] == scores["prepare_starts"]
+                scores["deadline_peak"] = scores["latest_peak"] if unchanged else retime_reads(operands, ring, anchored)
+                scores["deadline_first"] = anchored["first"]
+                assert anchored["last"] == scores["last"]
                 del scores["prepare_starts"], scores["prepare_ends"]
                 profiles[name] = scores
             result[f"{mode}/{order}"] = profiles
@@ -113,11 +116,15 @@ def paired_schedules(channels, sites, pitch, port):
 def mode_best(by_schedule, profile, capacity, allow_slack):
     best = {}
     for mode in MODES:
-        feasible = [((scores[profile]["last"], scores[profile]["first"]), schedule)
-                    for schedule, scores in by_schedule.items()
-                    if schedule.startswith(mode + "/")
-                    and min(scores[profile]["latest_peak"], scores[profile]["deadline_peak"]
-                            if allow_slack else capacity + 1) <= capacity]
+        feasible = []
+        for schedule, scores in by_schedule.items():
+            if not schedule.startswith(mode + "/"):
+                continue
+            row = scores[profile]
+            if row["latest_peak"] <= capacity:
+                feasible.append(((row["last"], row["first"]), schedule))
+            if allow_slack and row["deadline_peak"] <= capacity:
+                feasible.append(((row["last"], row["deadline_first"]), schedule))
         best[mode] = min(feasible, default=None)
     return best
 
@@ -173,7 +180,7 @@ def run():
                               for mode, stamp in ready.items()}
                 admitted = comparison(admissible["direct"], admissible["winograd"])
                 totals[f"joint/{profile}/{capacity}/a{bits}/{tol}/{admitted}"] += 1
-        compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak", "deadline_peak")]
+        compact = {key: {profile: [score[field] for field in ("last", "first", "latest_peak", "staged_peak", "deadline_peak", "deadline_first")]
                          for profile, score in values.items()} for key, values in schedules.items()}
         measured.append(dict(channels=channels, sites=sites, pitch=pitch, port=port, trips=trips,
                              reads=schedules["direct/raster"]["free"]["reads"], schedules=compact))
