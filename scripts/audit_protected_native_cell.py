@@ -17,8 +17,9 @@ from learned_rank_geometry_inputs import wan
 from ltx_norm2_lowering_comparison import compare
 from measured_residual_correction import singular_basis
 from protected_cell_raw_frames import reconstruct
-from protected_native_cell import (BITS, STEPS, compatible_native, controls, observer_message,
-                                   original_cells, spectral_box_upper, terms_at)
+from protected_native_cell import (BITS, STEPS, compatible_native, controls, integer_projections,
+                                   observer_message, original_cells, prepare_integer_probes,
+                                   spectral_box_upper, terms_at)
 from protected_normalization_radius import point_limit
 
 
@@ -75,7 +76,40 @@ def flips(before, after):
     return [d for d in DIVISORS if before*d<=1<after*d]
 
 
-def measure(record, packed, frames, native_unit, weights, basis, response, eigen):
+def check_messages(original, reference, e, observed_projection, target, response, eigen, probe_error):
+    output = {}
+    decision_bits = 0
+    for bits in BITS:
+        original_message,base_projection,base_value = original[bits]
+        message,observed = observer_message(reference[:PANEL],e,observed_projection,bits)
+        same = original_message==message
+        candidate = np.concatenate((reference[:PANEL],target-response@observed))
+        value = rms(reference,candidate)
+        passed_flips = flips(base_value,value)
+        if same and passed_flips:
+            decision_bits = bits
+            assert np.array_equal(base_projection,observed)
+        bound,floor = spectral_box_upper(message,observed,eigen,bits,probe_error)
+        base_bound,base_floor = spectral_box_upper(original_message,base_projection,eigen,bits,probe_error)
+        actual_error = candidate[PANEL:]-reference[PANEL:]
+        assert float(actual_error@actual_error) <= bound + 2e-10
+        certified = point_limit(floor,bound)**.5
+        assert value <= certified+2e-10
+        output[str(bits)] = dict(same=same,flips=passed_flips if same else [],
+                                 baseline=base_value,candidate=value,upper=certified,
+                                 base_upper=point_limit(base_floor,base_bound)**.5)
+    return decision_bits,output
+
+
+def messages(wide,residual,observed_projection,target,response):
+    original = {}
+    for bits in BITS:
+        message,project = observer_message(wide[:PANEL],residual,observed_projection,bits)
+        original[bits] = message,project,rms(wide,np.concatenate((wide[:PANEL],target-response@project)))
+    return original
+
+
+def measure(record, packed, frames, native_unit, weights, basis, response, eigen, prepared_probes):
 
     route,fmt = record["route"],record["format"]
     raw = terms_at(route,frames)
@@ -89,11 +123,13 @@ def measure(record, packed, frames, native_unit, weights, basis, response, eigen
     wide = weights@source
     target = weights[PANEL:]@codes
     base_exact = rms(wide,np.concatenate((wide[:PANEL],target-response@projected)))
-    exact_bases = {bits: observer_message(wide[:PANEL],residual,projected,bits) for bits in BITS}
+    encoded_base = integer_projections(prepared_probes,numerators,raw,lattice,unit)
+    exact_bases = messages(wide,residual,projected,target,response)
+    integer_bases = messages(wide,residual,encoded_base,target,response)
     aim = decode_witness(codes,frames,route,packed,record,unit)
     evaluations = []
-    chosen = None
-    chosen_score = (-1,-1.)
+    chosen = chosen_integer = None
+    chosen_score = integer_score = (-1,-1.)
     for fraction in STEPS:
         fresh,terms,edits,reverted = compatible_native(frames,raw,aim,fraction,route,fmt,native_unit,cell)
         y = np.asarray(terms,dtype=float)/unit
@@ -105,39 +141,35 @@ def measure(record, packed, frames, native_unit, weights, basis, response, eigen
                                           ==wide[:PANEL].astype("<f4").view("<u4")))
         same_ideal = dict(wide=bool(np.array_equal(reference[:PANEL],wide[:PANEL])),
                           projection=bool(np.array_equal(z,projected)),energy=bool(e@e==residual@residual))
-        controls_here = {}
-        decision_bits = 0
-        for bits in BITS:
-            original_message,base_projection = exact_bases[bits]
-            message,observed = observer_message(reference[:PANEL],e,z,bits)
-            same = original_message==message
-            base_value = rms(wide,np.concatenate((wide[:PANEL],target-response@base_projection)))
-            value = rms(reference,np.concatenate((reference[:PANEL],target-response@observed)))
-            passed_flips = flips(base_value,value)
-            bound, floor = spectral_box_upper(message,observed,eigen,bits)
-            base_bound, base_floor = spectral_box_upper(original_message,base_projection,eigen,bits)
-            actual_error = weights[PANEL:]@e-response@observed
-            assert float(actual_error@actual_error) <= bound + 2e-10
-            certified = point_limit(floor,bound)**.5
-            assert value <= certified+2e-10
-            if same and passed_flips:
-                decision_bits = bits
-                assert np.array_equal(base_projection,observed)
-            controls_here[str(bits)] = dict(same=same,flips=passed_flips if same else [],
-                                            baseline=base_value,candidate=value,
-                                            upper=certified,base_upper=point_limit(base_floor,base_bound)**.5)
+        decision_bits,controls_here = check_messages(exact_bases,reference,e,z,target,response,eigen,None)
+        measured = integer_projections(prepared_probes,numerators,terms,lattice,unit)
+        quantized_bits,quantized_here = check_messages(integer_bases,reference,e,measured,target,response,eigen,
+                                                       prepared_probes[2])
         score = (decision_bits,exact)
         if score>chosen_score:
             chosen_score = score
             chosen = fresh
+            chosen_fraction = fraction
+        score_int = (quantized_bits,exact)
+        if score_int>integer_score:
+            integer_score = score_int
+            chosen_integer = fresh
+            integer_fraction = fraction
         evaluations.append(dict(fraction=fraction, edits=edits,reverted=reverted,
                                 equal_wide_fp32_lanes=equal_lanes,same_ideal=same_ideal,exact_rms=exact,
-                                exact_flips=flips(base_exact,exact),metadata=controls_here))
-    assert chosen is not None
+                                exact_flips=flips(base_exact,exact),metadata=controls_here,
+                                integer_metadata=quantized_here))
+    assert chosen is not None and chosen_integer is not None
     words = np.asarray([bf16_word(i,native_unit) for frame in chosen for i in frame],dtype="<u2").tobytes()
+    integer_words = np.asarray([bf16_word(i,native_unit) for frame in chosen_integer
+                                for i in frame],dtype="<u2").tobytes()
     return dict(base_exact=base_exact,results=evaluations,
                 selected_bits=chosen_score[0],selected_rms=chosen_score[1],word_sha256=sha256(words).hexdigest(),
-                frame_terms=len(frames[0]),unit=native_unit),words
+                selected_fraction=chosen_fraction,integer_selected_fraction=integer_fraction,
+                integer_selected_bits=integer_score[0],integer_selected_rms=integer_score[1],
+                integer_word_sha256=sha256(integer_words).hexdigest(),
+                integer_probe_error=float(np.max(prepared_probes[2])),
+                frame_terms=len(frames[0]),unit=native_unit),words,integer_words
 
 
 def study():
@@ -153,15 +185,17 @@ def study():
         identity = json.dumps(case.identity)
         for rank in (16,96):
             directions = full_basis[:,:rank]
+            prepared = prepare_integer_probes(directions)
             for row,frames in enumerate(case.raw_frames):
                 for fmt in ("int8","e4m3"):
                     prior = cases[identity,row,case.route,rank,fmt]
-                    data,words = measure(prior,witnesses,frames,case.frame_exponents[row],
-                                         weights,directions,weights[PANEL:]@directions,eigen)
+                    data,words,integer_words = measure(prior,witnesses,frames,case.frame_exponents[row],
+                                         weights,directions,weights[PANEL:]@directions,eigen,prepared)
                     np.testing.assert_allclose(data["base_exact"],prior["base"],rtol=3e-8,atol=1e-11)
                     records.append(dict(identity=case.identity, row=row,route=case.route,rank=rank,format=fmt,
-                                        offset=len(log),**data))
+                                        offset=len(log),integer_offset=len(log)+len(words),**data))
                     log.extend(words)
+                    log.extend(integer_words)
     assert len(records)==48
     return commit,records,log
 
