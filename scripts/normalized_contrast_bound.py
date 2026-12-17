@@ -135,6 +135,55 @@ def hessian_norm(values, epsilon):
     return sqrt(n)*radial_factor / augmented**2
 
 
+def contrast_parameters(ratio, higher_order):
+    """Polynomial contrast weights and outward remainder coefficients."""
+    imbalance = abs(ratio)
+    ratio_sq = ratio*ratio
+    if higher_order:
+        contrast_weight = 1+3*ratio_sq/8
+        common_weight = ratio*(1+5*ratio_sq/8)
+        if imbalance <= .125:
+            even,odd = .5,1.125
+        elif imbalance <= .25:
+            even,odd = 1.125,2.5
+        else:
+            even,odd = 6.25,22.5
+        remainder = imbalance**4
+    else:
+        contrast_weight = 1.
+        common_weight = ratio
+        if imbalance <= .125:
+            even,odd = .625,1.
+        elif imbalance <= .25:
+            even,odd = .875,1.75
+        else:
+            even,odd = 2.25,7.25
+        remainder = imbalance**2
+    return contrast_weight,common_weight,even*remainder,odd*remainder*imbalance
+
+
+def contrast_guard(left, right, epsilon, divisors, higher_order=False):
+    """Certify the one-scale contrast before evaluating its reciprocal norm."""
+    ls,rs,cross = dot(left,left),dot(right,right),dot(left,right)
+    ratio = (rs-ls)/(ls+rs+2*len(left)*epsilon)
+    if abs(ratio) > .5:
+        return ()
+    diff_sq = max(0.,ls+rs-2*cross)
+    mean_sq = max(0.,(ls+rs+2*cross)/4)
+    cross_dm = (rs-ls)/2
+    a,b,u,v = contrast_parameters(ratio,higher_order)
+    energy = a*a*diff_sq+b*b*mean_sq-2*a*b*cross_dm
+    diagonal = u*u*diff_sq+v*v*mean_sq
+    cross_sq = 4*u*u*v*v*diff_sq*mean_sq
+    admitted = []
+    for k in divisors:
+        rate = (1+k)**2
+        margin = energy-rate*diagonal
+        if margin > 0 and margin**2 > rate**2*cross_sq*(1+1e-13):
+            admitted.append(k)
+    return tuple(admitted)
+
+
 def single_scale_contrast(left, right, epsilon, higher_order=False):
     """Use one RMS scale and a bounded correction for a difference."""
     left_sq,right_sq = dot(left,left),dot(right,right)
@@ -147,27 +196,7 @@ def single_scale_contrast(left, right, epsilon, higher_order=False):
     scale = sqrt(n/average)
     delta = difference(left,right)
     mean = tuple((a+b)/2 for a,b in zip(left,right,strict=True))
-    ratio_sq = ratio*ratio
-    if higher_order:
-        contrast_weight = 1+3*ratio_sq/8
-        common_weight = ratio*(1+5*ratio_sq/8)
-        if imbalance <= .125:
-            even,odd = .5,1.125
-        elif imbalance <= .25:
-            even,odd = 1.125,2.5
-        else:
-            even,odd = 6.25,22.5
-        factor = imbalance**4
-    else:
-        contrast_weight = 1.
-        common_weight = ratio
-        if imbalance <= .125:
-            even,odd = .625,1.
-        elif imbalance <= .25:
-            even,odd = .875,1.75
-        else:
-            even,odd = 2.25,7.25
-        factor = imbalance**2
-    result = tuple(scale*(contrast_weight*d-common_weight*m) for d,m in zip(delta,mean,strict=True))
-    cap = scale*factor*(even*norm(delta)+odd*imbalance*norm(mean))
+    a,b,u,v = contrast_parameters(ratio,higher_order)
+    result = tuple(scale*(a*d-b*m) for d,m in zip(delta,mean,strict=True))
+    cap = scale*(u*norm(delta)+v*norm(mean))
     return result,cap,imbalance

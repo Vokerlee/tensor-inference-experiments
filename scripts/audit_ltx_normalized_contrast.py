@@ -11,7 +11,7 @@ from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, load_norm_operator, norm_sources
-from normalized_contrast_bound import (Region, difference, dot, hessian_norm, jacobian_gap, norm,
+from normalized_contrast_bound import (Region, contrast_guard, difference, dot, hessian_norm, jacobian_gap, norm,
                                        normalize, silu, single_scale_contrast)
 from normalized_receiver_bounds import rms_energy_bounds
 
@@ -97,6 +97,8 @@ def controls():
             got,cap,_=fused
             full=difference(normalize(left,epsilon),normalize(right,epsilon))
             assert norm(difference(full,got)) <= cap+1e-14
+            admitted = contrast_guard(left,right,epsilon,DIVISORS,order)
+            assert all(k*norm(difference(full,got)) <= norm(full)+1e-13 for k in admitted)
             checked += 1
     return checked
 
@@ -144,8 +146,10 @@ def contrast_evidence(x0,x1,y0,y1,epsilon,composed=False):
             estimated,cap,imbalance = result
             introduced = norm(difference(candidate,estimated))
             assert introduced <= cap+1e-10
+            passes = contrast_guard(y0,y1,epsilon,DIVISORS,order)
+            assert all(k*introduced <= norm(candidate)+1e-10 for k in passes)
             fused[name] = dict(candidate=norm(estimated),cap=cap,actual=introduced,
-                               total=norm(difference(truth,estimated)),imbalance=imbalance)
+                               total=norm(difference(truth,estimated)),imbalance=imbalance,guard=passes)
     return dict(actual=actual, reference=norm(truth), candidate=norm(candidate),
                 geometry=(left,right,common,differential), bounds=bounds) | fused
 
@@ -170,8 +174,7 @@ def pool(edges):
         fused = [edge[name] for edge in edges]
         hybrid = {}
         for k in DIVISORS:
-            selected = [item for item in fused if item is not None
-                        and item["candidate"] > (k+1)*item["cap"]+1e-10]
+            selected = [item for item in fused if item is not None and k in item["guard"]]
             hybrid[k] = len(selected)
         extra[f"{name}_hybrid"] = hybrid
         if all(item is not None for item in fused):
