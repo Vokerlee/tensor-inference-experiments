@@ -1,0 +1,149 @@
+"""Frozen GEMM and two equivalent convolution representations for rank tests."""
+
+from dataclasses import dataclass
+import gzip
+from hashlib import sha256
+from itertools import chain, product
+import json
+
+import numpy as np
+
+from contrast_operand_lowering import (
+    INPUT, KERNEL_X2, flatten, quantize, source_terms,
+)
+from learned_column_observer_inputs import PROTOCOL as GEMM_PROTOCOL, captured
+from learned_spatial_contrast_lowering import matrix, patches_and_weights
+from learned_temporal_contrast_lowering import common_shift, compile_bank
+from learned_wan_receiver_admission import PROTOCOL as WAN_PROTOCOL, files, wan_sources
+from paired_convolution_lowering import OUTPUT, two_axes
+from sana_preparation_cut import lineages, load_protocol
+
+
+@dataclass(frozen=True)
+class Geometry:
+    domain: str
+    identity: tuple
+    route: str
+    receiver: str
+    weights: np.ndarray
+    inputs: tuple
+    bias: np.ndarray
+    K128: int
+    K256: int
+
+    def finite(self, bits):
+        candidate = tuple(flatten(quantize(row[start:start + 256], bits)
+                                  for start in range(0, len(row), 256)) for row in self.inputs)
+        original = np.asarray(self.inputs, dtype=np.float64)
+        reconstructed = np.asarray(candidate, dtype=np.float64)
+        error = reconstructed - original
+        reference = original @ self.weights.T + self.bias
+        observed = reconstructed @ self.weights.T + self.bias
+        assert np.allclose(observed - reference, error @ self.weights.T,
+                           atol=max(np.max(np.abs(reference)), 1.0) * 1e-12, rtol=0.0)
+        if self.receiver == "relu":
+            reference = np.maximum(0.0, reference)
+            observed = np.maximum(0.0, observed)
+        return error, reference, observed
+
+
+def gemm():
+    specification = json.loads(GEMM_PROTOCOL.read_bytes())
+    weights, rows, bias, _, keys = captured(specification)
+    fixed = [flatten(quantize(row[start:start + 256], 8) for start in range(0, len(row), 256)) for row in weights]
+    bank = np.asarray(fixed, dtype=np.float64)
+    inputs = tuple(tuple(row) for row in rows)
+    offset = np.asarray(bias, dtype=np.float64)
+    for receiver in ("local", "relu"):
+        yield Geometry("gemm-fixed", (keys["layer"], *keys["selected"]), "direct", receiver,
+                       bank, inputs, offset, 6, 3)
+
+
+def wan():
+    specification = WAN_PROTOCOL.read_bytes()
+    spec = json.loads(specification)
+    frozen = files(spec)
+    captured_report = gzip.decompress(frozen[spec["capture"] + "/report.json.gz"])
+    capture = json.loads(captured_report)
+    coefficients = json.loads(gzip.decompress(frozen[spec["weights"] + "/report.json.gz"]))
+    assert coefficients["capture_sha256"] == sha256(captured_report).hexdigest()
+    banks, cases = {}, {}
+    for index, (layer, call) in enumerate(spec["pairs"]):
+        native = capture["calls"][call]
+        static = coefficients["layers"][layer]
+        assert native["layer"] == static["layer"] and native["input_shape"][1] == 256
+        assert native["kernel"] == [3, 3, 3] and native["groups"] == 1
+        coefficients_file = spec["weights"] + "/" + static["file"]
+        assert sha256(frozen[coefficients_file]).hexdigest() == static["sha256"]
+        if layer not in banks:
+            _, kernels, _ = compile_bank(frozen[coefficients_file], spec["outputs"])
+            banks[layer] = {
+                mode: np.asarray([flatten(tuple(coefficient * w for w in band)
+                                          for band, coefficient in row) for row in kernels[mode]],
+                                 dtype=np.float64)
+                for mode in ("filter-difference", "winograd")
+            }
+        source_file = spec["capture"] + "/" + native["arrays"]
+        assert sha256(frozen[source_file]).hexdigest() == native["arrays_sha256"]
+        position = spec["positions"][index % len(spec["positions"])]
+        pair, location, frames = next(wan_sources(frozen[source_file], (position,)))
+        shift = common_shift(chain.from_iterable(chain.from_iterable(frames)))
+        raw = tuple(flatten(tuple(value >> shift for value in tap) for tap in frame) for frame in frames)
+        entries = cases.setdefault(layer, [])
+        entries.append(((call, pair, location), raw))
+    for layer, cases_here in cases.items():
+        modes = ("filter-difference", "winograd")
+        nominal = {}
+        for mode, name, counts in zip(modes, ("im2col", "winograd"), ((108, 54), (54, 27)), strict=True):
+            inputs = tuple(flatten(source_terms(mode, raw)) for _, raw in cases_here)
+            weights = banks[layer][mode]
+            nominal[mode] = np.asarray(inputs, dtype=np.float64) @ weights.T
+            identity = (layer, *(order for order, _ in cases_here))
+            yield Geometry("wan", identity, name, "temporal-contrast", weights, inputs,
+                           np.zeros(spec["outputs"]), *counts)
+        assert np.allclose(nominal[modes[0]], nominal[modes[1]],
+                           atol=max(np.max(np.abs(nominal[modes[0]])), 1.0) * 1e-12, rtol=0.0)
+
+
+def sana():
+    protocol = load_protocol()
+    sources = lineages(protocol)
+    for item in protocol["archives"]:
+        for out, position, channels, patch, kernel, _, _ in patches_and_weights(item, protocol["patches"]):
+            patches = tuple(matrix(patch[i:i + 16], 4) for i in range(0, len(patch), 16))
+            weights = tuple(matrix(kernel[i:i + 9], 3) for i in range(0, len(kernel), 9))
+            sites = tuple(product(range(2), repeat=2))
+            raw = tuple(tuple(p[y + i][x + j] for p in patches for i, j in product(range(3), repeat=2))
+                        for y, x in sites)
+            kernel9 = tuple(4 * w[i][j] for w in weights for i, j in product(range(3), repeat=2))
+            direct = np.kron(np.eye(4), np.asarray(kernel9, dtype=np.float64)[None, :])
+            input_planes = [two_axes(INPUT, p) for p in patches]
+            weight_planes = [two_axes(KERNEL_X2, w) for w in weights]
+            planes = tuple(tuple(p[i][j] for p in input_planes) for i, j in product(range(4), repeat=2))
+            wino = np.asarray([flatten(tuple(OUTPUT[y][i] * OUTPUT[x][j] * w[i][j] for w in weight_planes)
+                                       for i, j in product(range(4), repeat=2)) for y, x in sites], dtype=np.float64)
+            a = direct @ np.asarray(flatten(raw), dtype=np.float64)
+            b = wino @ np.asarray(flatten(planes), dtype=np.float64)
+            assert np.allclose(a, b, atol=max(np.max(np.abs(a)), 1.0) * 1e-12, rtol=0.0)
+            identity = (item["operator"], sources[item["operator"]], out, position, channels)
+            grouping = {"im2col": raw, "winograd": planes}
+            for route, linear in (("im2col", direct), ("winograd", wino)):
+                kept_groups = grouping[route]
+                for receiver in ("local", "relu", "horizontal"):
+                    if receiver == "horizontal":
+                        cut = np.asarray(((-1, 1, 0, 0), (0, 0, -1, 1)))
+                        output = cut @ linear
+                    else:
+                        output = linear
+                    issues = tuple(sum(-(-len(row) // width) for row in kept_groups) for width in (128, 256))
+                    # Each scale domain must be kept separate. The observed
+                    # archive channel fragments fit in the padded packets.
+                    padded = tuple(tuple(row) + (0,) * ((-len(row)) % 256) for row in kept_groups)
+                    wide = np.zeros((output.shape[0], sum(map(len, padded))))
+                    r = q = 0
+                    for row, widened in zip(kept_groups, padded, strict=True):
+                        wide[:, q:q + len(row)] = output[:, r:r + len(row)]
+                        r += len(row)
+                        q += len(widened)
+                    yield Geometry("sana", identity, route, receiver, wide, (flatten(padded),),
+                                   np.zeros(wide.shape[0]), *issues)
