@@ -93,7 +93,7 @@ def outside_inverse(values):
             for axis, col in product(AT, list(zip(*stage, strict=True)))]
 
 
-def project(packets, headers, bits, path):
+def project(packets, headers, bits, path, weight_exponents=None):
     products = []
     limit = (1 << (bits - 1)) - 1
     for (values, kernels, _), exponent in zip(packets, headers, strict=True):
@@ -107,9 +107,10 @@ def project(packets, headers, bits, path):
             sum_abs = sum(map(abs, row))
             output.append((sum(q * w for q, w in zip(coded, row, strict=True)), maximum * sum_abs, limit * sum_abs))
         products.append(output)
+    physical = headers if weight_exponents is None else [a + w for a, w in zip(headers, weight_exponents, strict=True)]
     exact, external, impacts = [], [], []
     for terms in zip(*products, strict=True):
-        scaled = [p << (exponent - UNIT) for (p, _, _), exponent in zip(terms, headers, strict=True)]
+        scaled = [p << (exponent - UNIT) for (p, _, _), exponent in zip(terms, physical, strict=True)]
         returned = [fp32(p, PRODUCT_UNIT) for p in scaled]
         if path == "winograd":
             output = [sum(v[i // 4] * h[i % 4] * x for i, x in enumerate(scaled))
@@ -126,7 +127,7 @@ def project(packets, headers, bits, path):
                     placement_changed=sum(a != b for a, b in zip(impacts, external, strict=True)),
                     placement_peak=max(abs(a - b) for a, b in zip(impacts, external, strict=True)))
     return dict(local=impacts, remote=external, exact=exact, rounding=rounding,
-                widths=inverse_widths(products, headers) if path == "winograd" else None)
+                widths=inverse_widths(products, physical) if path == "winograd" else None)
 
 
 def measure(protocol, coordinate_supports):
