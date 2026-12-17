@@ -25,6 +25,7 @@ jobs:
                       /scripts/inverse_state_schedule.py
                       /scripts/research_log_capsule.py
                       /scripts/ltx_inverse_precision_state.py
+                      /scripts/ltx_inverse_capacity_replay.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/ltx_common_mode_gate.py
                       /scripts/ltx_lowering_receiver_comparison.py
@@ -36,6 +37,7 @@ jobs:
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
                       /reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
                       /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
