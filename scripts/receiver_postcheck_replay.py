@@ -9,7 +9,7 @@ from observed_receiver_box import (
 
 
 DIVISORS = (16, 32, 64)
-ENCODINGS = ("exact", "e8", "e4")
+ENCODINGS = ("exact", "e8", "e4", "fine8")
 CHUNK = 32
 
 
@@ -55,9 +55,10 @@ def assess(case):
             if encoding == "exact":
                 errors = originals
             else:
-                bits = int(encoding[1:])
-                errors = tuple(band for start in range(0, len(originals), CHUNK)
-                               for band in compress_error(originals[start:start + CHUNK], bits)[0])
+                pieces = tuple(item.fine for item in values) if encoding == "fine8" else originals
+                bits = int(encoding[-1])
+                errors = tuple(band for start in range(0, len(pieces), CHUNK)
+                               for band in compress_error(pieces[start:start + CHUNK], bits)[0])
             references = tuple(reference_box(value.observed, error) for value, error in zip(values, errors, strict=True))
             for receiver in receivers:
                 observed, exact, boxes = view(case["domain"], values, references, receiver)
@@ -81,9 +82,10 @@ def bytes_and_work(case, mode, encoding):
         width = 1 + max(max(abs(item.error.lo), abs(item.error.hi)).bit_length() for item in values)
         message = ceil(2 * width * n / 8)
     else:
-        bits = int(encoding[1:])
+        bits = int(encoding[-1])
         message = ceil(2 * bits * n / 8) + 4 * ceil(n / CHUNK)
-    return dict(raw=case["raw_bytes"], values=4 * n, bounds=message, issues=issue, updates=sum(x.packets for x in values),
+    updates = sum(x.fine_updates if encoding == "fine8" else x.packets for x in values)
+    return dict(raw=case["raw_bytes"], values=4 * n, bounds=message, issues=issue, updates=updates,
                 endpoints=2 * n, operand_bytes=issue * 256)
 
 
