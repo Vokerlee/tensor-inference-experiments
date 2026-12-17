@@ -16,7 +16,6 @@ from fractions import Fraction as F
 
 
 HEIGHT = 32
-DIAGNOSTIC_POSITIONS = (0, 1, 2, 3, 1024, 1025, 1026, 1027, 3128, 3129, 3130, 3131)
 DIVISORS = (16, 32, 64)
 CAPACITY = 2 * 1024**2
 
@@ -29,25 +28,31 @@ def merge(a, b):
     return [x+y for x,y in zip(a,b,strict=True)]
 
 
-def capture(source):
+def capture(source,unit):
     """Source-owned statistics and candidate summaries, with no GRN output."""
     data = []
+    shift = unit.numerator.bit_length()-unit.denominator.bit_length()
     for frame in range(0, SPATIAL, HEIGHT):
         size = min(HEIGHT, SPATIAL-frame)
         energy, signed = zeros(), zeros()
         actions = {bits: (zeros(), zeros()) for bits in (4,8)}
+        escapes = 0
         for p in range(frame, frame+size):
             x = source[p*K:(p+1)*K]
             for i,a in enumerate(x):
                 energy[i] += a*a
                 signed[i] += a
+            for cell in groups(x,32):
+                codes = [max(0,abs(v).bit_length()+shift+126) if v else 0 for v in cell]
+                top = max(codes)
+                escapes += sum(0 < word <= top-14 for word in codes)
             for bits,(difference,residual_energy) in actions.items():
                 q = [v for panel in groups(x, 256) for v in covering_quantize(panel,bits)]
                 for i,(a,b) in enumerate(zip(x,q,strict=True)):
                     e = b-a
                     difference[i] += e*(2*a+e)
                     residual_energy[i] += e*e
-        data.append(dict(size=size, energy=energy, signed=signed, actions=actions))
+        data.append(dict(size=size, energy=energy, signed=signed, actions=actions, escapes=escapes))
     return data
 
 
@@ -192,12 +197,13 @@ def audit_chunks(source,chunks):
     results = []
     p = 0
     for block in chunks:
-        original = zeros()
+        original,signed = zeros(),zeros()
         actions = {bits: (zeros(), zeros()) for bits in (4,8)}
         for _ in range(block["size"]):
             x = source[p*K:(p+1)*K]
             for i,a in enumerate(x):
                 original[i] += a*a
+                signed[i] += a
             for bits,(encoded,errors) in actions.items():
                 q = [v for panel in groups(x,256) for v in covering_quantize(panel,bits)]
                 for i,(a,b) in enumerate(zip(x,q,strict=True)):
@@ -205,6 +211,7 @@ def audit_chunks(source,chunks):
                     errors[i] += (b-a)**2
             p += 1
         assert original == block["energy"]
+        assert signed == block["signed"]
         for bits,(q,e) in actions.items():
             assert (sub_vector(q,original),e) == block["actions"][bits]
         results.append({**actions, 16: (original, zeros())})
@@ -241,6 +248,54 @@ def audit_final(checked,policy,total,signed,change,residual,unit,gamma,beta,divi
     return dict(relative=float(sqrt(max(0,numerator)/denominator)), final_certificate=float(proof))
 
 
+def memory_trace(chunks,bits,lossless=False):
+    used = scratch = 0
+    for block,format_ in zip(chunks,bits,strict=True):
+        size = block["size"]
+        baseline = (3*K*size//2 + 6*K*size//32 + 4 + block["escapes"]
+                    if lossless else quant_width(16,size))
+        payload = baseline if format_==16 else quant_width(format_,size)
+        # Stage a fresh raw chunk and its candidate representation.
+        scratch = max(scratch,used + quant_width(16,size)
+                      + (max(baseline,quant_width(8,size)) if lossless else quant_width(8,size)))
+        used += payload
+    return dict(storage=used,scratch_peak=scratch,within=scratch <= CAPACITY)
+
+
+def budget_baselines(chunks,checked,total,signed,unit,gamma,beta,wide_gain,divisor):
+    """Uniform-size INT8 candidates, frozen gain, two advance-budget controls."""
+    assert all(c["size"]==HEIGHT for c in chunks)
+    budget = reference_floor(total,signed,SPATIAL,beta,wide_gain,unit)/divisor**2
+    costs = [summary_bound(total,c["actions"][8][0],c["actions"][8][1],
+                           wide_gain,gamma,unit,"freeze") for c in chunks]
+    saved = quant_width(16,HEIGHT)-quant_width(8,HEIGHT)
+    scratch = quant_width(16,HEIGHT)+quant_width(8,HEIGHT)
+    needed = max(1,-(-(quant_width(16,SPATIAL)+scratch-CAPACITY)//saved))
+    minimum = []
+    used = 0
+    for j in sorted(range(len(chunks)), key=lambda k: (costs[k],k)):
+        if used+costs[j] > budget:
+            break
+        used += costs[j]
+        minimum.append(j)
+    allocations = [i for i,value in enumerate(costs) if value <= budget/needed][:needed]
+    report = {}
+    for name,picks in (("cost_order",minimum),("fixed_reserve",allocations)):
+        selected = set(picks)
+        flags = [8 if j in selected else 16 for j in range(len(chunks))]
+        differences = zeros()
+        error = zeros()
+        for j in picks:
+            d,e = chunks[j]["actions"][8]
+            differences = merge(differences,d)
+            error = merge(error,e)
+        what = audit_final(checked,dict(bits=flags),total,signed,differences,error,
+                           unit,gamma,beta,divisor,"freeze")
+        report[name] = dict(selected=picks,candidate_count=len(picks),
+                            **memory_trace(chunks,flags),**what)
+    return dict(divisor=divisor,goal_chunks=needed,**report)
+
+
 def controls():
     gamma = [F(-1,4),F(1,16),F(-1,32)] + [F(0)]*(K-3)
     residual = [31,6,9]+zeros()[3:]
@@ -272,7 +327,7 @@ def main():
     args = parser.parse_args()
     checks = controls()
     data,unit,_,_,gamma,beta,inputs = source_data(args.block)
-    chunks = capture(data)
+    chunks = capture(data,unit)
     verified_chunks = audit_chunks(data,chunks)
     total = [sum(v) for v in zip(*(r["energy"] for r in chunks),strict=True)]
     signed = [sum(v) for v in zip(*(r["signed"] for r in chunks),strict=True)]
@@ -285,9 +340,15 @@ def main():
                                               beta,divisor,information,mode,menu)
         verified = audit_final(verified_chunks,result,total,signed,changes,errors,
                                unit,gamma,beta,divisor,mode)
-        results.append(dict(divisor=divisor,info=information,mode=mode,menu=menu,**result,**verified))
+        wide_codec = memory_trace(chunks,result["bits"],True)
+        results.append(dict(divisor=divisor,info=information,mode=mode,menu=menu,
+                            lossless_fallback=wide_codec,**result,**verified))
+    base = [budget_baselines(chunks,verified_chunks,total,signed,unit,gamma,beta,wide_gain,k)
+            for k in DIVISORS]
+    all_wide = memory_trace(chunks,[16]*len(chunks),True)
     args.output.mkdir(parents=True,exist_ok=True)
-    payload = dict(block=args.block,checks=checks,inputs=inputs,capacity=CAPACITY,results=results)
+    payload = dict(block=args.block,checks=checks,inputs=inputs,capacity=CAPACITY,results=results,
+                   lossless=all_wide,allocation=base)
     (args.output/f"block-{args.block}.json.gz").write_bytes(
         gzip.compress(json.dumps(payload,allow_nan=False).encode(),mtime=0)
     )
