@@ -30,7 +30,7 @@ def transfers(nodes, sinks, readout, leaves=16):
 class RoundingEnvelope:
     """Track scalar error and magnitude bounds for a single output panel."""
 
-    def __init__(self, nodes, sinks):
+    def __init__(self, nodes, sinks, group_lengths=()):
         identity_rows = tuple(tuple(int(i == j) for i in range(len(sinks))) for j in range(len(sinks)))
         self.nodes = nodes
         self.sinks = sinks
@@ -38,8 +38,11 @@ class RoundingEnvelope:
         self.contrast = transfers(nodes, sinks, HORIZONTAL)
         self.magnitude = [0.0] * (16 + len(nodes))
         self.radius = [0.0] * len(self.magnitude)
+        self.group_lengths = group_lengths
+        self.segmented = [[0.0] * len(group_lengths) for _ in range(6)]
+        self.unsplit = [0.0] * 6
 
-    def visit(self, node, mode, observed):
+    def visit(self, node, mode, observed, values=(), coded=()):
         operation_error = 0.0
         if node < 16:
             assert observed is not None
@@ -54,19 +57,55 @@ class RoundingEnvelope:
         narrowed = actual_radius(before, mode) if mode != FP32 else 0.0
         self.radius[node] = operation_error + narrowed
         self.magnitude[node] = before + narrowed
+        if self.group_lengths:
+            self.accumulate(node, mode, values, coded, operation_error)
+
+    def accumulate(self, node, mode, values, coded, operation_error):
+        offset = 0
+        local = []
+        actual_square = 0.0
+        for length in self.group_lengths:
+            energy = 0.0
+            if mode != FP32:
+                energy = fsum((values[i] - coded[i])**2 for i in range(offset, offset + length))
+            local.append(sqrt(energy) + sqrt(length) * operation_error)
+            actual_square += energy
+            offset += length
+        unsplit = sqrt(actual_square) + sqrt(offset) * operation_error
+        for output, row in enumerate((*self.spatial, *self.contrast)):
+            influence = abs(row[node])
+            if influence:
+                self.unsplit[output] += influence * unsplit
+                for segment, amount in enumerate(local):
+                    self.segmented[output][segment] += influence * amount
 
     def outputs(self, bias_peak):
-        bias_round = [(self.magnitude[node] + bias_peak) * UNIT + MIN_ROUND for node in self.sinks]
+        bias_round, contrast_bias = self.bias_errors(bias_peak)
         spatial = tuple(
             fsum(abs(coefficient) * error for coefficient, error in zip(row, self.radius, strict=True)) + bias
             for row, bias in zip(self.spatial, bias_round, strict=True)
         )
         contrast = tuple(
             fsum(abs(coefficient) * error for coefficient, error in zip(row, self.radius, strict=True)) + bias
-            for row, bias in zip(self.contrast, (bias_round[0] + bias_round[1], bias_round[2] + bias_round[3]),
-                                 strict=True)
+            for row, bias in zip(self.contrast, contrast_bias, strict=True)
         )
         return spatial, contrast
+
+    def bias_errors(self, peak):
+        spatial = tuple((self.magnitude[node] + peak) * UNIT + MIN_ROUND for node in self.sinks)
+        return spatial, (spatial[0] + spatial[1], spatial[2] + spatial[3])
+
+    def energy_outputs(self, bias_peak):
+        spatial, contrast = self.bias_errors(bias_peak)
+        lengths = self.group_lengths
+        unsplit = []
+        segmented = []
+        for output, bias in enumerate((*spatial, *contrast)):
+            unsplit.append((self.unsplit[output] + sqrt(sum(lengths)) * bias) ** 2)
+            segmented.append(fsum((value + sqrt(length) * bias) ** 2
+                                  for value, length in zip(self.segmented[output], lengths, strict=True)))
+            assert segmented[-1] <= unsplit[-1] * (1.0 + 1e-12) + 1e-30
+        return dict(whole=(unsplit[:4], unsplit[4:]), segments=(segmented[:4], segmented[4:]))
 
     def ideal(self, planes, bias):
         return tuple(
