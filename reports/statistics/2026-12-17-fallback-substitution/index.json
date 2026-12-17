@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49982963347,
+  "job": 154068192408,
+  "source_tag": "snapshot/fallback-substitution-v7-20261217",
+  "source_commit": "61bdbde28ef82c211b79c5e83bfc7bab38938479",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/fallback-substitution.yml",
+      "bytes": 2520,
+      "sha256": "2c8f088d3fc73c8efcb149eac54da53f1739c04228ced23bb0b51cac4f1fd5fb"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip",
+      "bytes": 248838,
+      "sha256": "3dda7984a31e1c6d24d3e3bff3f908840584a9ef9948dff4b21debde84305a56"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/index.json",
+      "bytes": 12863,
+      "sha256": "13ca8ab8c86d7c046de0945b4266871ef0ddfbba268d6d63ecf1056746f31204"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-causal-operand-refinement/evidence.zip",
+      "bytes": 14871,
+      "sha256": "dce3a28a45bf96e912840533e1c9fae0cb9b7a7aaae6b270d46e71655bf24f72"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-causal-operand-refinement/index.json",
+      "bytes": 16098,
+      "sha256": "e7c605f7ce88a238a10d9f61f3a1adf36e3142faee52e973707ac7b8ea6da208"
+    },
+    {
+      "path": "scripts/audit_fallback_substitution.py",
+      "bytes": 890,
+      "sha256": "7dca5f97e12baf135101904ce7e65efd1ea3a88809e6cafc8b8dd29ef6f56423"
+    },
+    {
+      "path": "scripts/receiver_safe_fallback_masks.py",
+      "bytes": 9267,
+      "sha256": "818dc19650fe7666b602e3bd4aaa9d9a1f31d1e73bd602b1a8f682bfd75ab1d0"
+    },
+    {
+      "path": "scripts/reported_receiver_masks.py",
+      "bytes": 5315,
+      "sha256": "81cc9bd84dbb0f53a3fb50f7e6bf604999d6a25bf33bd9a41cc3a711ed6b44b4"
+    },
+    {
+      "path": "scripts/learned_exact_operand_gap.py",
+      "bytes": 5078,
+      "sha256": "63a0737b5ca71ecb3c7c26b81bbe648a66369ea3f71028d9bc4c817352e94325"
+    },
+    {
+      "path": "scripts/exact_gap_capacity_certificate.py",
+      "bytes": 3055,
+      "sha256": "8f4780addb57bb39d770022d0b01db041cd90ff72279f721ab61d37e90985b49"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/fallback_substitution.py",
+      "bytes": 7429,
+      "sha256": "2f4d92620ca9ea7a71720027ede7cddd085a982118efba57048bbdce4d942a6a"
+    },
+    {
+      "path": "scripts/exact_operand_gap.py",
+      "bytes": 6976,
+      "sha256": "7d8aaf53e4a05e0125ba64a84636e2cd0b47e8403c1091348d635d37cec1e363"
+    },
+    {
+      "path": "scripts/exact_gap_recourse.py",
+      "bytes": 4490,
+      "sha256": "d27e164a0175886e7a473095b94dadccd606ce12b601c15173972b2c696c5dc0"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 42629,
+      "sha256": "f15fbd252407612894e004c99817a2369051fe00034f074ca96c0e787d28e0d6"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5523,
+      "sha256": "605208c18cb5dd980088d36926fb7f245afd02ed8b04707bfc17a251fb5f3af5",
+      "payload_bytes": 40222,
+      "payload_sha256": "a368e649a81e4ad6f419986aebda22667089175e6ed65b8124c7dca652c35263"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5653,
+      "sha256": "daa69c2f6991c9bdc51b710df3a7592ec47da16a93040d487a2b881bc7187d81",
+      "payload_bytes": 44571,
+      "payload_sha256": "a9fa8dc1c6ee644eb3503431a7564d6ccc3b5b01c637068618eef8211f2a4362"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 5014,
+      "sha256": "ad71e4fb4e3c4ff83682ebcdd81eda3fe576d32b8f928145baa2807eb42aaf38",
+      "payload_bytes": 40388,
+      "payload_sha256": "47131f42a3a14631f9055cdbedaaf0e576389c0dc00a17282326fd2a08d1f0ce"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 5041,
+      "sha256": "556297360a221eda4b84dd25808d3ca9fddaa7cb1a71af7655c0f2025e107bce",
+      "payload_bytes": 40508,
+      "payload_sha256": "f845509e29212b657d1210663550c5802fb65379728ec00040a4e243b00dcaf7"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 47579,
+      "sha256": "5d570a9dff0c59b7dd2a95ab3d35e593ff4bc767bdf0fcfca4ca6eb8296d6508",
+      "payload_bytes": 96492,
+      "payload_sha256": "e0d5b85d6fd67f6ab11066016e12f2b2d6a93c04669d895dc8f0f8d0f848bc7f"
+    },
+    {
+      "archive": "hosted-v6.log.gz",
+      "bytes": 47539,
+      "sha256": "457aa787611b2c7a2b6342e9d7ffdfc6212f91a3e64c32cf2fff3723f4835574",
+      "payload_bytes": 96485,
+      "payload_sha256": "54e5faea8392d955ffd8d231adc9c1f54636dc099dc718a59e70f3d55375c141"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 49571,
+      "sha256": "42ee9063a30d4a84a282f4075f7e7d9d8e4ca161f6f017c9110b08f7c2c49564",
+      "payload_bytes": 99147,
+      "payload_sha256": "cd77560557375d91618fd480aa27dba8a0c1cfef44b1e9dda8e85ea4adc6db23"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49982265880,
+      "job": 154065890087,
+      "source_tag": "snapshot/fallback-substitution-v1-20261217",
+      "source_commit": "f27f5cd049719164ec7a589639ba41c209401e63",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49982432738,
+      "job": 154066439692,
+      "source_tag": "snapshot/fallback-substitution-v2-20261217",
+      "source_commit": "23a9c270fee0b4512b735c9913ee165d3a7ef75d",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "A fixed receiver coefficient was sent to an interval-only check"
+    },
+    {
+      "run": 49982479750,
+      "job": 154066596252,
+      "source_tag": "snapshot/fallback-substitution-v3-20261217",
+      "source_commit": "c62cf276e53d414e6d382f7cabb2477f3ed2a9d0",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "The unfactored branch Cartesian product hit the CPU limit"
+    },
+    {
+      "run": 49982596201,
+      "job": 154066978366,
+      "source_tag": "snapshot/fallback-substitution-v4-20261217",
+      "source_commit": "154052cbd0f6b15fde14878bc1a53e60e703e769",
+      "attempt": 1,
+      "status": "completed/failure",
+      "failure": "The unfactored branch Cartesian product hit the CPU limit"
+    },
+    {
+      "run": 49982789731,
+      "job": 154067629627,
+      "source_tag": "snapshot/fallback-substitution-v5-20261217",
+      "source_commit": "ddf5545270f03fe82ef3a116dc9df679b81ed368",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49982903942,
+      "job": 154067996660,
+      "source_tag": "snapshot/fallback-substitution-v6-20261217",
+      "source_commit": "9d67c7d18b5ee688c4651502e3a29a683ceef667",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
