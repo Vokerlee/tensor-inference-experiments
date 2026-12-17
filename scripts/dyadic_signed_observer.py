@@ -4,6 +4,8 @@ from math import isqrt, lcm
 
 import numpy as np
 
+from observed_receiver_box import Box, joint_risk, relu_box
+
 
 MAX_INT64 = (1 << 63) - 1
 
@@ -32,6 +34,10 @@ def integer_matrix(source):
 def ceil_sqrt(value):
     root = isqrt(value)
     return root + (root * root < value)
+
+
+def power_two_radius(value):
+    return 0 if not value else 1 << (((value - 1).bit_length() + 1) // 2)
 
 
 def square_norm(row):
@@ -75,7 +81,7 @@ def plan(matrix, gram, rank, signs):
     complement = covariance - (projections * factors) @ projections.T
     assert min(complement.diagonal()) >= 0
     ceiling = power_ceiling(complement)
-    return starts, denominator, factors, projections, ceiling
+    return starts, denominator, factors, projections, ceiling, complement.diagonal()
 
 
 def constrained_radius_squared(rows, signs, starts, denominator, factors):
@@ -99,7 +105,7 @@ def observe(compiled, raw, compact, bias, rank, signs, divisors, relu=False):
     preactivation_error = [square_norm(row) for row in observed - reference]
 
     if rank:
-        starts, denominator, factors, projections, ceiling = plan(matrix, gram, rank, signs)
+        starts, denominator, factors, projections, ceiling, variance = plan(matrix, gram, rank, signs)
         error_sums, residual = constrained_radius_squared(delta, signs, starts, denominator, factors)
         known = (error_sums * factors) @ projections.T
         radius = [(ceil_sqrt(square_norm(center)) + ceil_sqrt(ceiling * tail)) * shift
@@ -107,9 +113,22 @@ def observe(compiled, raw, compact, bias, rank, signs, divisors, relu=False):
     else:
         denominator = 1
         ceiling = power_ceiling(gram)
-        radius = [ceil_sqrt(ceiling * square_norm(row)) * shift for row in delta]
+        residual = [square_norm(row) for row in delta]
+        variance = gram.diagonal()
+        known = np.zeros_like(observed, dtype=object)
+        radius = [ceil_sqrt(ceiling * tail) * shift for tail in residual]
     assert all(actual * denominator**2 <= bound**2
                for actual, bound in zip(preactivation_error, radius, strict=True))
+    intervals = []
+    for output, exactly, center, tail in zip(observed, reference, known, residual, strict=True):
+        boxes = []
+        for y, r, value, spread in zip(output, exactly, center, variance, strict=True):
+            uncertainty = power_two_radius(spread * tail) * shift
+            midpoint = y * denominator - value * shift
+            declared = Box(midpoint - uncertainty, midpoint + uncertainty)
+            assert declared.contains(r * denominator)
+            boxes.append(relu_box(declared) if relu else declared)
+        intervals.append(tuple(boxes))
     if relu:
         observed = np.maximum(observed, 0)
         reference = np.maximum(reference, 0)
@@ -128,9 +147,13 @@ def observe(compiled, raw, compact, bias, rank, signs, divisors, relu=False):
                 for bound, row in zip(radius, observed, strict=True)]
         early = None if floor is None else [divisor * bound <= lo for bound, lo in zip(radius, floor, strict=True)]
         actual = [err * divisor**2 <= ref for err, ref in zip(true, exact_energy, strict=True)]
+        joint = [joint_risk(tuple(int(y) * denominator for y in row), boxes, divisor) <= 0
+                 for row, boxes in zip(observed, intervals, strict=True)]
+        assert all(not bound or truth for bound, truth in zip(joint, actual, strict=True))
         assert all(not bound or truth for bound, truth in zip(head, actual, strict=True))
         assert early is None or all(not bound or truth for bound, truth in zip(early, actual, strict=True))
         outcomes[divisor] = dict(observed=sum(head), early=None if early is None else sum(early), actual=sum(actual),
+                                 joint=sum(joint), both_techniques=sum(a or b for a, b in zip(head, joint, strict=True)),
                                  squared_error=sum(true), absolute_bound_scaled=sum(r**2 for r in radius),
                                  scale=denominator**2)
     return outcomes
@@ -145,4 +168,7 @@ def controls():
         test = observe(compiled, points, masked, (128, -1), rank, np.asarray((1, -1, 1)), (2, 4, 8))
         assert sum(entry["observed"] for entry in test.values()) > 0
     assert power_ceiling(np.diag(np.asarray([64, 25, 1], dtype=object))) == 64
-    return len(points) * 3 * 3 + 1
+    for value in range(129):
+        r = power_two_radius(value)
+        assert r * r >= value and (r == 0 or r & (r - 1) == 0)
+    return len(points) * 3 * 3 + 130
