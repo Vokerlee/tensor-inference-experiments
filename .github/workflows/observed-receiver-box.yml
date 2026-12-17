@@ -1,0 +1,109 @@
+name: Observed receiver box verification
+run-name: Observed receiver box at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/observed-receiver-box-*
+
+permissions:
+    contents: read
+
+jobs:
+    observed-receiver-box:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/observed-receiver-box.yml
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /data/sana-preparation-cut-20261216/protocol.json
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator000.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator012.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator020.npz
+                      /reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator000.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator004.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator008.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator012.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator016.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/operator020.npz
+                      /reports/statistics/2026-12-06-compatible-winograd-weights/compatible-filter-screen-20261206/report.json.gz
+                      /scripts/audit_observed_receiver_box.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/contrast_feeder_schedule.py
+                      /scripts/contrast_operand_lowering.py
+                      /scripts/contrast_operand_error_bound.py
+                      /scripts/contrast_retained_weights.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/conv_register_read_tradeoff.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_observed_receiver_inputs.py
+                      /scripts/observed_receiver_box.py
+                      /scripts/receiver_postcheck_replay.py
+                      /scripts/learned_spatial_contrast_lowering.py
+                      /scripts/learned_temporal_contrast_lowering.py
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/research_log_capsule.py
+                      /scripts/retention_read_lower_bound.py
+                      /scripts/sana_preparation_cut.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/stable_cut_state.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/window_read_retention.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit observed receiver certificates
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 420
+                  /usr/bin/time -v timeout 460s python scripts/audit_observed_receiver_box.py --output results/observed-receiver-box
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/observed-receiver-box ]]; then
+                      python scripts/research_log_capsule.py results/observed-receiver-box
+                  fi
