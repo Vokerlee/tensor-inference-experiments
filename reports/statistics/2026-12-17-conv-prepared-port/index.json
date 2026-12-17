@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "repository": "Vokerlee/tensor-inference-experiments",
-  "run": 50035783172,
-  "job": 154244907746,
-  "source_tag": "snapshot/conv-prepared-port-v2-20261217",
-  "source_commit": "40144fa623c76c7147004f137fd078690cdf870c",
+  "run": 50036107172,
+  "job": 154246023647,
+  "source_tag": "snapshot/conv-prepared-port-v3-20261217",
+  "source_commit": "1b865deb61f165da296cf3c716bfbbb8df6b5552",
   "attempt": 1,
   "status": "completed/success",
   "source_files": [
@@ -15,8 +15,8 @@
     },
     {
       "path": "scripts/audit_conv_prepared_port.py",
-      "bytes": 9753,
-      "sha256": "c4ebca3f2b9db53b2b79ed88fcfc5dc41b2bf037c0d6030708e69e6d6bd51147"
+      "bytes": 10572,
+      "sha256": "fa91a5a54579a77557da43cfcc5c9f7bc397d2ed38448445dd920aabb3a300e0"
     },
     {
       "path": "scripts/audit_conv_trial_packing.py",
