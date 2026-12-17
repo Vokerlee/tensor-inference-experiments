@@ -10,10 +10,14 @@ def cone_tangent_squared(divisor):
 
 def quadratic_maximum(matrix, linear, constant, radius_squared):
     """Return a trust-region dual value and the value of a feasible witness."""
+    spectrum, vectors = np.linalg.eigh(matrix)
+    return diagonal_quadratic_maximum(spectrum, vectors.T @ linear, constant, radius_squared)
+
+
+def diagonal_quadratic_maximum(spectrum, slopes, constant, radius_squared):
+    """Solve the same quadratic when the ascending eigensystem is supplied."""
     if not radius_squared:
         return constant, constant
-    spectrum, vectors = np.linalg.eigh(matrix)
-    slopes = vectors.T @ linear
     scale = max(abs(spectrum[0]), abs(spectrum[-1]), np.linalg.norm(slopes), 1e-280)
     radius = np.sqrt(radius_squared)
     boundary = max(0.0, float(spectrum[-1]))
