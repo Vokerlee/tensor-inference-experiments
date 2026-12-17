@@ -1,0 +1,183 @@
+"""Guarantee relative error using a useful partial result and a signed tail."""
+
+from fractions import Fraction
+from itertools import product
+from math import comb
+
+from parametric_receiver_admission import covered
+
+
+def trim(values):
+    end = len(values)
+    while end and not values[end - 1]:
+        end -= 1
+    return tuple(values[:end])
+
+
+def at(poly, x):
+    value = 0
+    for coefficient in reversed(poly):
+        value = value * x + coefficient
+    return value
+
+
+def derivative(poly):
+    return tuple(i * c for i, c in enumerate(poly) if i)
+
+
+def divide(left, right):
+    """Polynomial division in ascending coefficient order over the rationals."""
+    assert right
+    rest = list(map(Fraction, left))
+    quotient = [Fraction(0)] * max(0, len(rest) - len(right) + 1)
+    while len(rest) >= len(right):
+        shift = len(rest) - len(right)
+        coefficient = rest[-1] / right[-1]
+        quotient[shift] = coefficient
+        for i, value in enumerate(right):
+            rest[shift + i] -= coefficient * value
+        rest = list(trim(rest))
+    return trim(quotient), tuple(rest)
+
+
+def divide_exact(left, right):
+    quotient, rest = divide(left, right)
+    assert not rest
+    return quotient
+
+
+def gcd(left, right):
+    while right:
+        left, right = right, divide(left, right)[1]
+    return tuple(Fraction(value) / left[-1] for value in left) if left else ()
+
+
+def variation(chain, point):
+    values = [value for poly in chain if (value := at(poly, point))]
+    return sum(a * b < 0 for a, b in zip(values, values[1:]))
+
+
+def has_open_root(squarefree, low, high):
+    remaining = squarefree
+    for point in (low, high):
+        if not at(remaining, point):
+            remaining = divide_exact(remaining, (-point, Fraction(1)))
+    if len(remaining) < 2:
+        return False
+    chain = [remaining, derivative(remaining)]
+    while result := divide(*chain[-2:])[1]:
+        chain.append(tuple(-x for x in result))
+    return variation(chain, low) > variation(chain, high)
+
+
+def nonnegative(poly, low, high):
+    """Exact nonnegativity on a closed rational interval."""
+    poly = trim(poly)
+    low, high = map(Fraction, (low, high))
+    assert low <= high
+    if not poly or low == high:
+        return at(poly, low) >= 0
+    # The first nonzero translated coefficient gives the sign immediately
+    # to the right of low, including when low is a root.
+    for j in range(len(poly)):
+        term = sum(poly[i] * comb(i, j) * low**(i - j) for i in range(j, len(poly)))
+        if term:
+            if term < 0:
+                return False
+            break
+    if len(poly) == 1:
+        return True
+
+    repeated = gcd(poly, derivative(poly))
+    distinct = divide_exact(poly, repeated)
+    odd = True
+    while len(distinct) > 1:
+        next_distinct = gcd(distinct, repeated)
+        factor = divide_exact(distinct, next_distinct)
+        if odd and len(factor) > 1 and has_open_root(factor, low, high):
+            return False
+        distinct = next_distinct
+        repeated = divide_exact(repeated, next_distinct)
+        odd = not odd
+    return True
+
+
+def multiply(left, right):
+    terms = [0] * (len(left) + len(right) - 1)
+    for i, a in enumerate(left):
+        for j, b in enumerate(right):
+            terms[i + j] += a * b
+    return tuple(terms)
+
+
+def subtract(left, right):
+    return tuple(a - b for a, b in zip(left, right, strict=True))
+
+
+def scaled(poly, coefficient):
+    return tuple(coefficient * value for value in poly)
+
+
+def add(left, right):
+    return tuple(a + b for a, b in zip(left, right, strict=True))
+
+
+def prefix_encloses(anchor, tail, error, denominator, low, high):
+    """Check sqrt(anchor) >= sqrt(tail) + denominator*sqrt(error) on an interval.
+
+    Input quadratics are nonnegative squared-norm bounds, in descending
+    order as in parametric_receiver_admission. The two polynomial tests
+    are equivalent to this sufficient triangle inequality.
+    """
+    pressure = scaled(error, denominator**2)
+    slack = subtract(subtract(anchor, tail), pressure)
+    if not covered((scaled(slack, -1),), low, high):
+        return False
+    quartic = subtract(multiply(slack, slack), scaled(multiply(tail, pressure), 4))
+    return nonnegative(tuple(reversed(quartic)), low, high)
+
+
+def pair_energy(left, right):
+    aa, ab, bb = 0, 0, 0
+    for a, b in zip(left, right, strict=True):
+        aa += a * a
+        ab += a * b
+        bb += b * b
+    return bb, 2 * ab, aa
+
+
+def controls():
+    assert nonnegative((0, 0, 1), -1, 1)
+    assert nonnegative((4, 0, -4, 0, 1), -2, 2)
+    assert nonnegative((0, 1, -1), 0, 1)
+    assert nonnegative((0, 1), 0, 2)
+    assert not nonnegative((2, 0, -1), -2, 2)
+    assert not nonnegative((0, 0, 0, 1), -1, 1)
+    assert not nonnegative((-1, 0, 2, 0, -1), -1, 1)
+    assert nonnegative((0, -1), 0, 0) and not nonnegative((0, -1), 0, 1)
+    checked = 8
+
+    # Compare independent exact radicals at rational probe points. The
+    # square root of the pressure sum is squared only with known sign.
+    for a, b, e, k in product(range(8), range(6), range(5), (1, 2)):
+        slack = a - b - k * k * e
+        expected = slack >= 0 and slack**2 >= 4 * b * k * k * e
+        assert prefix_encloses((0, 0, a), (0, 0, b), (0, 0, e), k, -1, 1) == expected
+        checked += 1
+    # The minimum of the fixed-weight quadratic certificate can be more
+    # conservative than the triangle condition with varying directions.
+    # (1+t)^2 + (1-t)^2 is not the relevant comparison: the sum of
+    # magnitudes of 1+t and 1-t is exactly two throughout [-1,1].
+    assert prefix_encloses((0, 0, 4), (1, 2, 1), (1, -2, 1), 1, -1, 1)
+    assert not prefix_encloses((0, 0, 3), (1, 2, 1), (1, -2, 1), 1, -1, 1)
+    # Exhaustive integer-factor controls hit even and odd multiplicities
+    # at boundaries and inside the interval.
+    for locations in product(range(-2, 3), repeat=4):
+        poly = (1,)
+        for root in locations:
+            poly = multiply(poly, (-root, 1))
+        points = [Fraction(x, 2) for x in range(-2, 3)]
+        expected = all(at(poly, p) >= 0 for p in points)
+        assert nonnegative(poly, -1, 1) == expected
+        checked += 1
+    return checked + 2
