@@ -27,6 +27,10 @@ def cheap_radius(a, b):
     return min(bounds)
 
 
+def sign_set(lo, hi):
+    return tuple(v for v, possible in ((-1, lo < 0), (0, lo <= 0 <= hi), (1, hi > 0)) if possible)
+
+
 def orientation_bounds(a, b, c, lower, upper, *, dyadic=False):
     """Return doubled outward bounds on x^T G y given their source Gram."""
     assert a >= 0 and b >= 0 and c * c <= a * b and 0 <= lower <= upper
@@ -76,10 +80,6 @@ class Bank:
 
     def sketch(self, source):
         return tuple(dot(self.rows[i], source) for i in self.order)
-
-
-def compile_bank(rows, counts, policy, gain=1):
-    return compile_with_gram(rows, row_gram(rows), counts, policy, gain)
 
 
 def compile_with_gram(rows, gram, counts, policy, gain=1):
