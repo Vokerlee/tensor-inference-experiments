@@ -10,7 +10,7 @@ def significant_bits(value):
     return value.bit_length() - ((value & -value).bit_length() - 1) if value else 0
 
 
-def reorder_packet(raw, codes, gradient, bits, significand=None, observed_signs=None):
+def reorder_packet(raw, codes, gradient, bits, significand=None, observed_signs=None, group_labels=None):
     exponent = cover(raw, bits)
     stride = 1 << exponent
     residual = [q-x for q, x in zip(codes, raw, strict=True)]
@@ -27,7 +27,8 @@ def reorder_packet(raw, codes, gradient, bits, significand=None, observed_signs=
         resolution = max(0, (abs(codes[index]) + stride // 2).bit_length() - significand) if significand else 0
         if value % (1 << resolution):
             continue
-        group = (resolution, int(observed_signs[index]) if observed_signs is not None else 0)
+        group = (resolution, int(observed_signs[index]) if observed_signs is not None else 0,
+                 int(group_labels[index]) if group_labels is not None else 0)
         buckets[group].append(index)
     for indices in buckets.values():
         if observed_signs is not None:
@@ -54,4 +55,9 @@ def reorder_packet(raw, codes, gradient, bits, significand=None, observed_signs=
         assert all(significant_bits(x) <= significand for x in candidate_raw)
     if observed_signs is not None:
         assert sum(int(s) * (a-b) for s, a, b in zip(observed_signs, altered, residual, strict=True)) == 0
+    if group_labels is not None:
+        sums = defaultdict(int)
+        for label, sign, prior, current in zip(group_labels, observed_signs, residual, altered, strict=True):
+            sums[int(label)] += int(sign) * (current-prior)
+        assert all(delta == 0 for delta in sums.values())
     return altered
