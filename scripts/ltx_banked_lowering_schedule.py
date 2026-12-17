@@ -2,7 +2,7 @@
 
 import argparse
 from bisect import bisect_left
-from collections import Counter, OrderedDict, defaultdict
+from collections import Counter, OrderedDict, defaultdict, deque
 from functools import lru_cache
 import gzip
 from hashlib import sha256
@@ -174,8 +174,8 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
                             raw_read_bytes=len(reads) * WORD_BYTES, raw_copy_peak=cache)
 
 
-@lru_cache(maxsize=None)
-def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1, rhs_ticks=None):
+@lru_cache(maxsize=64)
+def matrix_requests(key, channels, panels, order):
     mode, layout, ports, gap, price = key
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
@@ -183,8 +183,6 @@ def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1, rhs_t
     reserve = len(group_plan) * entries * LHS_BYTES
     rhs_slots = (OPERAND_BYTES - reserve) // RHS_BYTES
     assert rhs_slots > 0
-    if rhs_ticks is None:
-        rhs_ticks = tick_scale * ceil(RHS_BYTES / 4096)
     block_cache = OrderedDict()
     misses = 0
     tiles = range(len(group_plan))
@@ -201,51 +199,107 @@ def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1, rhs_t
     else:
         assert order == "tile-major"
         schedule = ((panel, (tile,), False) for tile, panel in product(tiles, range(panels)))
-    trace = []
+    batches = []
     for panel, tile_batch, stationary in schedule:
-        earliest = duration = 0
-        milestones = []
+        requests = []
         refs = (((tile, index) for indices in weights.values() for tile in tile_batch for index in indices)
                 if stationary else product(tile_batch, range(entries)))
         for tile, index in refs:
             weight = group_plan[tile][index][0]
             prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
-            prepared = tick_scale * (prepared + (2 if mode == MODES[0] else 6))
+            prepared += 2 if mode == MODES[0] else 6
             cache_key = (panel, weight)
-            ticks = matrix_ticks
-            if cache_key not in block_cache:
+            miss = cache_key not in block_cache
+            if miss:
                 if len(block_cache) == rhs_slots:
                     block_cache.popitem(last=False)
                 block_cache[cache_key] = None
                 misses += 1
-                ticks += rhs_ticks
             block_cache.move_to_end(cache_key)
-            earliest = max(earliest, prepared) + ticks
-            duration += ticks
-            if index == entries - 1:
-                milestones.append((tile, earliest, duration))
-        assert tuple(tile for tile, _, _ in milestones) == tile_batch
-        assert milestones[-1][1:] == (earliest, duration)
-        trace.append(milestones)
+            requests.append((prepared, miss, tile if index == entries - 1 else None))
+        assert tuple(tile for _, _, tile in requests if tile is not None) == tile_batch
+        assert requests[-1][2] is not None
+        batches.append((len(tile_batch), tuple(requests)))
     if order == "weight-major/8":
         assert misses == panels * len(weights)
-    return trace, misses, reserve, rhs_slots, entries * len(group_plan)
+    return batches, misses, reserve, rhs_slots, entries * len(group_plan)
+
+
+@lru_cache(maxsize=None)
+def matrix_trace(key, channels, panels, order, matrix_ticks, tick_scale=1, rhs_ticks=None):
+    batches, misses, reserve, slots, packets = matrix_requests(key, channels, panels, order)
+    if rhs_ticks is None:
+        rhs_ticks = tick_scale * ceil(RHS_BYTES / 4096)
+    trace = []
+    for _, requests in batches:
+        earliest = duration = 0
+        milestones = []
+        for prepared, miss, tile in requests:
+            ticks = matrix_ticks + rhs_ticks * miss
+            earliest = max(earliest, tick_scale * prepared) + ticks
+            duration += ticks
+            if tile is not None:
+                milestones.append((tile, earliest, duration))
+        assert milestones[-1][1:] == (earliest, duration)
+        trace.append(milestones)
+    return trace, misses, reserve, slots, packets
+
+
+class OrderedOperandDelivery:
+    """Reserve credit at transfer start and release it at consumer acceptance.
+
+    The caller provides releases in the fixed transfer/consumption order.
+    Its ready time includes previous consumer work and any external dependency.
+    Transfers are nonpreemptive. The credit count includes the in-flight packet.
+    """
+
+    def __init__(self, ticks, slots):
+        if ticks < 0 or slots <= 0:
+            raise ValueError("Nonnegative transfer time and positive credit are required.")
+        self.ticks = ticks
+        self.freedom = deque([0] * slots)
+        self.finish = 0
+
+    def accept(self, release, consumer_ready):
+        self.finish = max(release, self.finish, self.freedom.popleft()) + self.ticks
+        accepted = max(consumer_ready, self.finish)
+        self.freedom.append(accepted)
+        return accepted
+
+
+def matrix_batch(delivery, requests, tick, matrix_ticks, rhs_ticks, tick_scale):
+    """Place the ordered LHS transfers independently of matrix/weight service."""
+    for prepared, miss, tile in requests:
+        accepted = delivery.accept(tick_scale * prepared, tick)
+        tick = accepted + matrix_ticks + rhs_ticks * miss
+        if tile is not None:
+            yield tile, tick
 
 
 @lru_cache(maxsize=None)
 def service(key, channels, panels, order, matrix_ticks, return_ticks, placement, result_cap, tick_scale=1,
-            rhs_ticks=None):
+            rhs_ticks=None, lhs_ticks=None, lhs_slots=1):
     """Use integer time units, with one base tick equal to tick_scale units.
 
     Matrix issue duration and optional RHS load duration use units.
     The number and identity of loads are independent of load duration.
-    Feeder, inverse and
-    return durations are in base ticks. Storage and traffic are unchanged.
+    Feeder, inverse and return service use base ticks. The optional LHS
+    transfer uses time units and a dedicated credit pool outside the
+    operand store. Its consumer latch is released from FIFO credit when
+    the serialized weight/array service accepts the operand.
     """
     mode = key[0]
-    trace, misses, reserve, rhs_slots, packets = matrix_trace(
-        key, channels, panels, order, matrix_ticks, tick_scale, rhs_ticks
-    )
+    if lhs_ticks is None:
+        trace, misses, reserve, rhs_slots, packets = matrix_trace(
+            key, channels, panels, order, matrix_ticks, tick_scale, rhs_ticks
+        )
+        batches = [(len(group), group) for group in trace]
+        delivery = None
+    else:
+        batches, misses, reserve, rhs_slots, packets = matrix_requests(key, channels, panels, order)
+        delivery = OrderedOperandDelivery(lhs_ticks, lhs_slots)
+        if rhs_ticks is None:
+            rhs_ticks = tick_scale * ceil(RHS_BYTES / 4096)
     return_ticks *= tick_scale
     tick = returns = adds = 0
     link = inverse = 0
@@ -256,15 +310,18 @@ def service(key, channels, panels, order, matrix_ticks, return_ticks, placement,
     record = (packets_per_result + (4 if mode == MODES[1] else 0)) * 512
     credits = result_cap // record if result_cap else 1
     assert credits >= 1
-    for milestones in trace:
-        next_group = len(complete) + len(milestones) - credits
-        assert len(milestones) <= credits
+    for count, group in batches:
+        next_group = len(complete) + count - credits
+        assert count <= credits
         if next_group > 0:
             tick = max(tick, complete[next_group - 1])
-        launches.extend([tick] * len(milestones))
+        launches.extend([tick] * count)
         start = tick
-        for tile, earliest, duration in milestones:
-            tick = max(start + duration, earliest)
+        if delivery is None:
+            completions = ((tile, max(start + duration, earliest)) for tile, earliest, duration in group)
+        else:
+            completions = matrix_batch(delivery, group, start, matrix_ticks, rhs_ticks, tick_scale)
+        for tile, tick in completions:
             # Local K reductions produce one vector per spatial position or plane.
             inverse_adds = 0 if mode == MODES[0] else 24
             emitted = 4 if placement == "local" else packets_per_result
