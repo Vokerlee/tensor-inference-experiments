@@ -17,7 +17,7 @@ from ltx_resident_context_replay import PARENT, ROOT, parent
 from ltx_sparse_result_frontier import archive_row
 from parametric_receiver_admission import (
     bin_deadline, budget_coefficients, common_integer_lattice, controls, covered, minimum_deadlines,
-    pair_gram, rational_point, value_sign,
+    faster_grid_count, pair_gram, rational_point, tolerance_resolution, value_sign,
 )
 
 
@@ -117,7 +117,7 @@ def admission(moments, denominator, times):
     assert sign_hint is None or (threshold_hint is not None and threshold_hint <= sign_hint)
     assert threshold_hint is None or (late is not None and late <= threshold_hint)
     return dict(early=early, sign_hint=sign_hint, threshold_hint=threshold_hint, late=late, false_endpoint=false_endpoint,
-                endpoint_deadline=min(endpoints_only, default=None))
+                endpoint_deadline=min(endpoints_only, default=None), faster_grid=faster_grid_count(menu, early))
 
 
 def convolution():
@@ -139,7 +139,7 @@ def convolution():
         results.append(dict(**shape, cases=cases))
     assert len(results) == 120
     return dict(transport=digest, inverse=inverse,
-                moments=[dict(operator=key[0], region=key[1], direction=key[2], **record)
+                moments=[dict(operator=key[0], region=key[1], direction=key[2], **record, continuous=tolerance_resolution(record["reference"], record["errors"]))
                          for key, record in sorted(moments.items())], profiles=results)
 
 
