@@ -9,6 +9,7 @@ on:
             - ci/normalized-cone-observer-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
+            - ci/quantizer-cell-risk-*
 
 permissions:
     contents: read
@@ -66,6 +67,7 @@ jobs:
                       /scripts/audit_normalized_cone_observer.py
                       /scripts/audit_packet_residual_envelope.py
                       /scripts/audit_receiver_partitions.py
+                      /scripts/audit_quantizer_cell_risk.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -91,6 +93,8 @@ jobs:
                       /scripts/dyadic_packet_ceiling.py
                       /scripts/dyadic_partition_receiver.py
                       /scripts/ellipsoid_cone.py
+                      /scripts/interval_relative_risk.py
+                      /scripts/quantizer_cell_support.py
                       /scripts/normalized_receiver_bounds.py
                       /scripts/observed_receiver_box.py
                       /scripts/packet_residual_envelope.py
@@ -132,6 +136,7 @@ jobs:
                       ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
+                      ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
                       *) audit=scripts/audit_receiver_rank_observer.py ;;
                   esac
                   /usr/bin/time -v timeout 460s python "$audit" --output results/receiver-rank-observer
