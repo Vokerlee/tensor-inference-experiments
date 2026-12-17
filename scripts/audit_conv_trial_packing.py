@@ -27,9 +27,9 @@ FLAG_TICKS = (0, 1, 2, 4)
 CHANNELS = (192, 256)
 
 
-def proposal(group, setup, study, link, spec, prefix, flag_ticks, pack_first):
+def proposal(group, setup, study, link, spec, prefix, flag_ticks, pack_first, packed_slots):
     eligible = set(LIVE[:prefix])
-    trial = TrialPacking(prefix, flag_ticks, pack_first)
+    trial = TrialPacking(prefix, flag_ticks, pack_first, packed_slots)
     tail = WinogradTail(LIVE, 14, 2, emit_contrast)
     masks = [sorted(plane for plane in eligible if row["planes"][str(plane)]["peak"] <= study["int8_limit"])
              for row in group]
@@ -45,11 +45,12 @@ def proposal(group, setup, study, link, spec, prefix, flag_ticks, pack_first):
     return program, masks
 
 
-def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study, pack_first):
+def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study, pack_first, packed_slots):
     checks = Counter()
     latency, interval, slots, *_ = setup["rate"]
     previous_launch = previous_flag = None
     commits = []
+    packed_history = []
     for tile, (start, stop) in enumerate(zip(program.tile_boundaries, program.tile_boundaries[1:])):
         record = group[tile % len(group)]
         narrow = masks[tile % len(group)]
@@ -110,12 +111,23 @@ def audit_attempts(program, masks, group, setup, prefix, flag_ticks, study, pack
             else:
                 assert (launch, latency) in commit.parents
             assert all((committed, 0) in event.parents for _, event in feeds)
+            if packed_slots:
+                # Validate the exact credit predecessor and which operation
+                # consumes each committed packed vector.
+                parents = set() if not commits else {(commits[-1], 0)}
+                if len(packed_history) >= packed_slots:
+                    parents.add((packed_history[-packed_slots][1], 0))
+                parents.add((flag, 0) if pack_first else (launch, latency))
+                assert set(commit.parents) == parents
+                first_feed = next(i for i, event in entries if event.kind == "F")
+                packed_history.append((committed, first_feed if plane in narrow else committed))
             previous_launch = launch
             commits.append(committed)
+    assert packed_history == program.packed_leases
     return checks
 
 
-def certificate(program, spec, link, study, slots):
+def certificate(program, spec, link, study, slots, packed_slots=0):
     ticks = spec["token_ticks"]
     cycle = solve(program, spec["tiles_per_input_pattern"], ticks)
     lower, edges = verify_bound(program, cycle, spec)
@@ -138,6 +150,16 @@ def certificate(program, spec, link, study, slots):
             used += inflight[stamp]
             high = max(high, used)
         assert 0 <= high <= slots and used == 0
+        packed_live = Counter()
+        for start, end in program.packed_leases:
+            assert ends[start] <= ends[end]
+            packed_live[ends[start]] += 1
+            packed_live[ends[end]] -= 1
+        packed, packed_peak = 0, 0
+        for stamp in sorted(packed_live):
+            packed += packed_live[stamp]
+            packed_peak = max(packed_peak, packed)
+        assert packed == 0 and packed_peak <= packed_slots
         witness = find(program, ends, spec, calendar)
         upper = Fraction(witness["period"], witness["patterns"]) if witness is not None else None
         if witness is not None:
@@ -146,16 +168,17 @@ def certificate(program, spec, link, study, slots):
             counters["periods"] += 1
         results[calendar] = dict(lower=encode(lower), upper=None if upper is None else encode(upper),
                                  first=ends[program.faces[0][0]], last=ends[program.faces[-1][-1]],
-                                 cast_peak=high, witness=witness)
+                                 cast_peak=high, packed_peak=packed_peak, witness=witness)
     return dict(cycle=cycle, schedules=results), counters
 
 
-def controls(group, setup, study, link, spec, prefix, price, side):
+def controls(group, setup, study, link, spec, prefix, price, side, packed_slots=0):
     pack_first = side == "pack-first"
-    program, masks = proposal(group, setup, study, link, spec, prefix, price, pack_first)
-    audit = audit_attempts(program, masks, group, setup, prefix, price, study, pack_first)
-    outcome, proof = certificate(program, spec, link, study, setup["rate"][2])
-    return dict(prefix=prefix, flag_ticks=price, side=side, masks=masks, **outcome, audit=audit), audit + proof
+    program, masks = proposal(group, setup, study, link, spec, prefix, price, pack_first, packed_slots)
+    audit = audit_attempts(program, masks, group, setup, prefix, price, study, pack_first, packed_slots)
+    outcome, proof = certificate(program, spec, link, study, setup["rate"][2], packed_slots)
+    return (dict(prefix=prefix, flag_ticks=price, side=side, packed_slots=packed_slots, masks=masks,
+                 **outcome, audit=audit), audit + proof)
 
 
 def baseline(group, setup, study, link, spec, mode, guard):
@@ -189,7 +212,17 @@ def sweep(study, spec, link, rates, groups):
                     for name, reference in baselines.items():
                         decision = classify(result, reference["schedules"][calendar])
                         counts[f"{channels}/{rate_id}/{side}/{prefix}/{price}/{name}/{decision}"] += 1
-            records.append(dict(setup=setup, baselines=baselines, trials=cases_at_setup))
+            buffered = []
+            for price, side, slots in product((0, 1, 4), ("pack-first", "guard-first"), (1, 2)):
+                case, tot = controls(group, setup, study, link, spec, len(LIVE), price, side, slots)
+                assert case["masks"] == baselines["peak"]["masks"]
+                counts.update(tot)
+                buffered.append(case)
+                for calendar, result in case["schedules"].items():
+                    for name, reference in baselines.items():
+                        decision = classify(result, reference["schedules"][calendar])
+                        counts[f"buffer/{channels}/{rate_id}/{slots}/{side}/{price}/{name}/{decision}"] += 1
+            records.append(dict(setup=setup, baselines=baselines, trials=cases_at_setup, buffered=buffered))
             print(f"Verified {cohort=} {channels=} {mode=} {rate_id=}", flush=True)
     return records, counts
 
