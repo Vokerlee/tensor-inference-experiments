@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-sparse-result-frontier.yml
                       /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_static_padding_bank.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/ltx_norm2_lowering_comparison.py
