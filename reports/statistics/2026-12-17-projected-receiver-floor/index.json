@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 49984705086,
+  "job": 154073885093,
+  "source_tag": "snapshot/projected-receiver-floor-v6-20261217",
+  "source_commit": "40200eabdba5ce770f521b059093ed2a89c702ed",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/projected-receiver-floor.yml",
+      "bytes": 4328,
+      "sha256": "2d24a7844d83fff673540db18ec601307c66f37b4998e47aa1366efe13619447"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip",
+      "bytes": 68848,
+      "sha256": "be135263aebb439fdea75417d9b049252fa03f6379f6d8fbefec9e6d3ecaa093"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json",
+      "bytes": 6587,
+      "sha256": "6336f104b4dd97b44afd7c042d85b0239801a9b978e481cdddbc3e1e1c2a8a8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip",
+      "bytes": 248838,
+      "sha256": "3dda7984a31e1c6d24d3e3bff3f908840584a9ef9948dff4b21debde84305a56"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/index.json",
+      "bytes": 12863,
+      "sha256": "13ca8ab8c86d7c046de0945b4266871ef0ddfbba268d6d63ecf1056746f31204"
+    },
+    {
+      "path": "scripts/audit_projected_receiver_floor.py",
+      "bytes": 1376,
+      "sha256": "800f27c68866eff6bcbbeaa35ae7d1d982e372bf3a8891bec0dfa5da49452d53"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/convolution_projected_receiver_floor.py",
+      "bytes": 3995,
+      "sha256": "510e4b199496465617cd6eae4d53cb9d989ccf6e9a2d02a8f5e297fe737b8fef"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 2939,
+      "sha256": "5276925bb2f942213fb30338fe29d2aa999ce5a5b2fde226db2e3f9c3e07cf53"
+    },
+    {
+      "path": "scripts/learned_gemm_causal_scales.py",
+      "bytes": 30976,
+      "sha256": "d29b2f954685e917cd15beb854222456913e8a9c8b0f27edd055d2e7ca5d2fec"
+    },
+    {
+      "path": "scripts/learned_paired_prefix.py",
+      "bytes": 13530,
+      "sha256": "a2f38b17237d36a44a1d408a36b875151f0d6a52889daeb36d60e5e0021f7cfc"
+    },
+    {
+      "path": "scripts/learned_projected_receiver_floor.py",
+      "bytes": 8221,
+      "sha256": "de4b86349108ef977e2c3cb71deb0d30275c0524b729a257113fe31a7c36e93e"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 24130,
+      "sha256": "b33455c69ced7037c3bc002f61c70d9763301532caadcb3bf310eea7249199ff"
+    },
+    {
+      "path": "scripts/ltx_inverse_capacity_replay.py",
+      "bytes": 11545,
+      "sha256": "df081d32b60f876f2107457fec12e1efe9221dcdea03d0e66348510d82841b9a"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4360,
+      "sha256": "d0e5d88beed9dfd9a3be4cc0c6a157d57aa97ece055d324fe8bd6a12e4a4e9a8"
+    },
+    {
+      "path": "scripts/ltx_resident_context_replay.py",
+      "bytes": 17040,
+      "sha256": "a079b4025e72e9bb1a75b447f19b16a8fc2d70d5b2276705f0c647bc634f0f08"
+    },
+    {
+      "path": "scripts/ltx_sparse_result_frontier.py",
+      "bytes": 22008,
+      "sha256": "75022d762966fcfe88bca69452935baca104f0473befed081c33f33b094aacdb"
+    },
+    {
+      "path": "scripts/ltx_static_padding_bank.py",
+      "bytes": 7474,
+      "sha256": "ff03c6200160b6f463d3aa6c7ec108865fe5d79977fe3d9ad5282ba699817833"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/paired_prefix_service.py",
+      "bytes": 8661,
+      "sha256": "ca681cb12db5c1b5cdee7389079b047284dd9003ae62668a9350eb73b7681798"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/partial_context_schedule.py",
+      "bytes": 8615,
+      "sha256": "16089ca86c07c335affa5cc7dc6a8c2131cda827e7fe7b96f370663f1a1b23e9"
+    },
+    {
+      "path": "scripts/projected_receiver_floor.py",
+      "bytes": 4881,
+      "sha256": "4d3081a4a54a1c1670c45e58461dfbd514c3491766e55fec75296c185c2de354"
+    },
+    {
+      "path": "scripts/projected_receiver_service.py",
+      "bytes": 3836,
+      "sha256": "dcbbda76fd06fb5aac29ceb90d49826563048f82e8b6f7018e6a4cfda99b3290"
+    },
+    {
+      "path": "scripts/rank_one_receiver_error.py",
+      "bytes": 4634,
+      "sha256": "34ab8a8502e86c14f8450711e3662893c9684ed121db7715059877ee5985277d"
+    },
+    {
+      "path": "scripts/receiver_spectral_information.py",
+      "bytes": 3472,
+      "sha256": "d6958c8c956dbc480552a5f181b8c7efc493bcb119f09c689353a6a916a5d4cb"
+    },
+    {
+      "path": "scripts/receiver_bound_improvement_frontier.py",
+      "bytes": 2411,
+      "sha256": "0362e56b5ac4e4cc6fb428a47a2f6737411229b6761b79a860b24f60bf17be06"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 57268,
+      "sha256": "3702a0a3d5d9f9df1455e9c858b053752e2db703614c0485aec3f29dcbb83939"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5256,
+      "sha256": "fa31447aa9889a68a721c2f48a532cc85dce688bc16f687f75be49cc91a400ed",
+      "payload_bytes": 40115,
+      "payload_sha256": "f5b556ef5f691da2a170e68aa706076eb6f90fd627102b1a1e86192f4f743573"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 16946,
+      "sha256": "db632814353208ba9daceed9573d58ea3eca5d65c9b80ca90618ff2970b95615",
+      "payload_bytes": 58647,
+      "payload_sha256": "dd1403d93e32495f62689f820b41986edd685cca61ac754b771e2b3d401e4964"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 30143,
+      "sha256": "ea62e26296fc0a91ff0782417c34b0b41a01e9333ea654131cf36d68dc5440a0",
+      "payload_bytes": 81351,
+      "payload_sha256": "c97f7da97491ec3ba918f459e0b21bf928501fac0c20cad7e2c4040413525cb7"
+    },
+    {
+      "archive": "hosted-v4.log.gz",
+      "bytes": 32706,
+      "sha256": "ab4c98954df040496fbacbea27ac138dbd9b39ed3fdd51225402c67e7ef98843",
+      "payload_bytes": 79528,
+      "payload_sha256": "d3fd32d2144c30ce724783e53b35fb80cd34fb7c25eb289abd5e83c362fee023"
+    },
+    {
+      "archive": "hosted-v5.log.gz",
+      "bytes": 60698,
+      "sha256": "5a3962200be5f18065b3bd181f7edd87dd6a65e368f7f315a6e308206831d5a8",
+      "payload_bytes": 117316,
+      "payload_sha256": "95b14d94840db26a6f51798ef811324a5946e69aa341d50ea563ee38488deaf2"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 64740,
+      "sha256": "a65c266aa3abe2149d2de630c228f6427bda74a5be3036ef464627e384cebb2c",
+      "payload_bytes": 122884,
+      "payload_sha256": "bb296127d460923ebf60608644f7d19f5223e97b7ecb593e8af88498e55b4a23"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 49983845037,
+      "job": 154071095860,
+      "source_tag": "snapshot/projected-receiver-floor-v1-20261217",
+      "source_commit": "8fb4efaeadd130c0d89ac0d30973b825033ab972",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49983984733,
+      "job": 154071571894,
+      "source_tag": "snapshot/projected-receiver-floor-v2-20261217",
+      "source_commit": "4ae057c71b7b3ae27b57a02ffab5c54698e6de89",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49984076215,
+      "job": 154071879846,
+      "source_tag": "snapshot/projected-receiver-floor-v3-20261217",
+      "source_commit": "0bc3121cfe225b466f594519f9a642e47c110368",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49984346872,
+      "job": 154072730448,
+      "source_tag": "snapshot/projected-receiver-floor-v4-20261217",
+      "source_commit": "d0187fc59cdbd952817e6a56f364ba408e9103c8",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 49984437533,
+      "job": 154073027326,
+      "source_tag": "snapshot/projected-receiver-floor-v5-20261217",
+      "source_commit": "6a3b551fc7693e19738d1fe6ec5e89c8ba339507",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
