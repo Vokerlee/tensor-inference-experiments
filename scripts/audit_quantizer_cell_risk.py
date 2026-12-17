@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from audit_receiver_partitions import fixtures, frozen_pairs, positions
+from cell_quadratic_majorant import solve as joint_cell_upper
 from contrast_operand_lowering import cover, quantize, rnd_div
 from dyadic_partition_receiver import relative_risk
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
@@ -75,7 +76,18 @@ def controls():
             assert sum(values) == sum(other) and square_norm(values) == square_norm(other)
             checked += 1
     assert reflect((0, 0, 0, 2), (1, 1, -1, -1)) == (1, 1, -1, 1)
-    return checked + 2
+    linear = np.asarray((.01, -.01, .02, -.02))
+    factor = np.asarray(((1., -1., 0., 0.), (0., 0., .4, -.4)))
+    lower, upper = np.asarray((-.1, -.4, -.7, -.7)), np.asarray((.4, .1, .7, .7))
+    majorant, _, _ = joint_cell_upper(factor, linear, -.5, lower, upper, (2, 2), 2.)
+    assert majorant < .4
+    for i, j in product(range(-7, 8), repeat=2):
+        x = np.asarray((i, -i, j, -j))/10
+        if np.all(x >= lower) and np.all(x <= upper) and x@x <= 1:
+            ax = factor@x
+            assert ax@ax + 2*linear@x - .5 <= majorant + 1e-10
+            checked += 1
+    return checked + 3
 
 
 def geometry(matrix, signs, layout):
@@ -90,11 +102,11 @@ def geometry(matrix, signs, layout):
     rotation = rotation[:, ::-1]
     count = min(max(HEADS), int(np.count_nonzero(eig > eig.max() * 1e-14)))
     axes = (rotation[:, :count].T @ centered) / np.sqrt(eig[:count, None])
-    return eig, rotation, axes, columns, common, factors
+    return eig, rotation, axes, columns, centered, common, factors
 
 
-def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponent):
-    eigen, rotation, axes, columns, common, factors = matrices
+def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponent, joint_divisor):
+    eigen, rotation, axes, columns, centered, common, factors = matrices
     residual = (np.asarray(codes, dtype=object) - raw) * signs
     mean_lattice = np.zeros(len(residual), dtype=object)
     projected_energy = 0
@@ -114,6 +126,7 @@ def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponen
     widths = np.sqrt(eigen) * np.sqrt(float(tail)/common)*scale
     true = rotation.T @ (error.astype(np.float64)/normal)
     modes = {}
+    peak_cells = None
     if len(axes) and tail:
         labels = layout.labels(len(residual))
         denominator = np.sqrt(float(tail)*common)
@@ -123,6 +136,8 @@ def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponen
             assert all(a <= e <= b for a, e, b in zip(lo, residual, hi, strict=True))
             lower = ((lo*common-mean_lattice).astype(np.float64)) / denominator
             upper = ((hi*common-mean_lattice).astype(np.float64)) / denominator
+            if peak:
+                peak_cells = lower, upper
             simple, joint = intervals(axes, lower, upper, layout.groups, labels)
             for name, enclosure in (("box", simple), ("joint", joint)):
                 assert np.all(exact_coordinate >= enclosure[:, 0]-1e-9)
@@ -141,7 +156,20 @@ def evaluate(codes, raw, bits, y, error, matrices, signs, layout, spans, exponen
                 upper = upper_risk(center, widths, observed, divisor, band[:head])
                 assert true_risk <= upper + max(1., abs(true_risk)) * 1e-8
                 compared[f"{label}-{head}"] = min(upper, upper_base)
-        rows.append(dict(divisor=divisor, baseline=(upper_base, lower_base), bounds=compared,
+        joint = None
+        if joint_divisor == divisor and peak_cells is not None:
+            order = [lane for group in layout.groups for lane in group]
+            lower, upper = (edge[order] for edge in peak_cells)
+            image = ((rotation.T @ centered[:, order]) * (np.sqrt(float(tail)/common) * scale))
+            c = divisor**2-1
+            linear = image.T @ (c*center+observed)
+            constant = c*(center@center) + 2*(observed@center) - 1
+            diagnostic, priced, steps = joint_cell_upper(np.sqrt(c)*image, linear, constant,
+                                                         lower, upper, layout.sizes, c*widths[0]**2)
+            assert true_risk <= diagnostic + max(1., abs(true_risk)) * 1e-8
+            compared["joint-cells-dual"] = min(diagnostic, compared["peak-joint-8"])
+            joint = dict(upper=diagnostic, priced_lanes=priced, improvements=steps)
+        rows.append(dict(divisor=divisor, baseline=(upper_base, lower_base), bounds=compared, joint=joint,
                          spans={k: v.tolist() for k, v in modes.items()} if divisor == DIVISORS[0] else None))
     return rows
 
@@ -174,8 +202,9 @@ def assess(case, counters, root_signs, source_signs):
             for index, (y, r) in enumerate(zip(observed, reference, strict=True)):
                 error = y-r
                 numerator, denominator = square_norm(error), square_norm(r)
+                joint_divisor = (16 if case.domain == "wan" else 64) if budget == 24 and bits == 8 else None
                 details = evaluate(codes[index], case.inputs[index], bits, y, error, matrices, signs, layout,
-                                   spans, exponent)
+                                   spans, exponent, joint_divisor)
                 reflection = None
                 if case.domain == "gemm-fixed" and bits == 8:
                     reflection = alternate(matrix, exponent, signs, layout, spans, case.inputs[index], codes[index],
