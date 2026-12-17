@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/exact-operand-gap.yml
                       /scripts/exact_operand_gap.py
+                      /scripts/exact_gap_recourse.py
                       /reports/statistics/2026-12-17-causal-operand-refinement/evidence.zip
                       /reports/statistics/2026-12-17-causal-operand-refinement/index.json
                       /scripts/audit_exact_operand_gap.py
