@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from dyadic_reduction_exactness import ExtremalSubsets
+from dyadic_suffix_congruence import admissible_totals
 
 
 def summarize(vectors):
@@ -151,16 +152,17 @@ def farthest(groups, link, deadline=None):
     return state
 
 
-def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold, deadline=None):
+def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold, deadline=None,
+                    enclosures=None):
     """Select from arrived operands after a fixed wait, then enforce prefix exactness."""
     state = Schedule(0, 0, ())
     summary = summarize(((0,) * lanes,))
-    start = 0
+    start = rejected = 0
     while start < len(groups):
         ready = max(state.commit, releases[start])
         now = min(ready + hold, expirations[start] - 1)
         if now < ready:
-            return None, len(state.stops)
+            return None, len(state.stops), rejected
         for group in reversed(groups[start]):
             if group.release > now:
                 continue
@@ -168,9 +170,16 @@ def observed_greedy(groups, releases, expirations, lanes, outer_bits, link, hold
             if candidate is None or (deadline is not None and candidate.returned > deadline):
                 continue
             updated = extend(summary, group.total)
-            if accepts(updated, outer_bits):
-                state, start, summary = candidate, group.stop, updated
-                break
+            if not accepts(updated, outer_bits):
+                continue
+            if enclosures is not None and not all(
+                admissible_totals(lane, outer_bits, low, high, exponent)
+                for lane, (low, high, exponent) in zip(updated, enclosures[group.stop], strict=True)
+            ):
+                rejected += 1
+                continue
+            state, start, summary = candidate, group.stop, updated
+            break
         else:
-            return None, len(state.stops)
-    return state, len(state.stops)
+            return None, len(state.stops), rejected
+    return state, len(state.stops), rejected
