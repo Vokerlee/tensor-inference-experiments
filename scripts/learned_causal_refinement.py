@@ -72,12 +72,34 @@ def experiment():
     return dict(learned=source_identity, codec=codec_identity, records=records)
 
 
+
+def screen_study():
+    source, _ = parent(SOURCE, "report.json.gz")
+    previous, _ = parent(PRIOR, "report.json.gz")
+    lengths = {row["row"]: row["half_suffix_bytes"] for row in previous["extension"]["learned"]["rows"]}
+    records = []
+    for arrival, rate, ticks, delay in product(("resident", "split"), (128, 256), (1, 4), (0, 4)):
+        aligned = sideband = True
+        config = CodecProfile(rate, 2, 1, 2, aligned, sideband, screen=True)
+        for index, mask, calendar, operands, keys, suffixes in cohorts(
+                source["source"]["pairs"], lengths, arrival, rate, ticks, aligned, sideband, delay):
+            outputs = {}
+            for mode in ("lossless", "refine"):
+                measured = simulate(operands, suffixes, config, mode)
+                matrix = reclaim(calendar, measured, keys, ticks)
+                assert all(operands[i].admitted for i in measured["narrow"])
+                outputs[mode] = {k: v for k, v in measured.items() if k != "arrivals"} | dict(matrix=matrix)
+            records.append(dict(arrivals=arrival, bandwidth=rate, issue_ticks=ticks, guard_delay=delay,
+                                cohort=index, mask=mask, wide=calendar["matrix"], results=outputs))
+    assert len(records) == 64
+    return records
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
-    results = dict(controls=checks, gemm=experiment(), convolution=convolution())
+    results = dict(controls=checks, gemm=experiment(), convolution=convolution(), screening=screen_study())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(results, allow_nan=False).encode(), mtime=0))
