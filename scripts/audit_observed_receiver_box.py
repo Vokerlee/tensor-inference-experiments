@@ -32,7 +32,10 @@ def quality(rows):
                 counts[f"{key}/oracle"] += int(debt.truth <= 0)
                 counts[f"{key}/joint"] += int(debt.joint <= 0)
                 counts[f"{key}/separate"] += int(debt.separate <= 0)
-                mode_data.append((mode, packing, receiver, divisor, debt.truth, debt.joint, debt.separate))
+                if debt.prospective is not None:
+                    counts[f"{key}/precheck-available"] += 1
+                    counts[f"{key}/precheck-excludes"] += int(debt.prospective > 0)
+                mode_data.append((mode, packing, receiver, divisor, debt.truth, debt.joint, debt.separate, debt.prospective))
         records.append(dict(domain=case["domain"], identity=case["identity"], unit=case["unit"], debt=mode_data))
     return counts, records
 
@@ -46,6 +49,7 @@ def model(rows):
         keys = tuple(available[menus[0]])
         trials = []
         selective = []
+        screened = []
         for mode, key, checkpoint, cap, rates, field in product(menus, keys, BATCHES, CAPACITIES,
                                                                RATES, ("joint", "separate")):
             result = replay(sequence, mode, key, field, checkpoint, cap, rates)
@@ -53,8 +57,12 @@ def model(rows):
             if mode != "wide" and key[0] in ("e8", "fine8") and field == "joint" and checkpoint > 1:
                 result = replay(sequence, mode, key, field, checkpoint, cap, rates, selective=True)
                 selective.append((mode, key, checkpoint, cap, rates, field, result))
-        cohorts.append(dict(domain=first["domain"], region=first["identity"][0],
-                            samples=len(sequence), policy_results=trials, selective_results=selective))
+            if (first["domain"] in ("sana", "wan") and mode != "wide" and key[0] in ("e8", "fine8")
+                    and key[1] == "local" and field == "joint"):
+                result = replay(sequence, mode, key, field, checkpoint, cap, rates, precheck=True)
+                screened.append((mode, key, checkpoint, cap, rates, field, result))
+        cohorts.append(dict(domain=first["domain"], region=first["identity"][0], samples=len(sequence),
+                            policy_results=trials, selective_results=selective, screened_results=screened))
     return cohorts
 
 
