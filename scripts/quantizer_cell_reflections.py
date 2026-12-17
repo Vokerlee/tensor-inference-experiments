@@ -70,7 +70,7 @@ def paired_moves(rng, couples):
 
 
 def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed, rounds, axis=None,
-              address_bits=None, codebook=None, source_lift=0, divisor=64):
+              address_bits=None, codebook=None, source_lift=0, divisor=64, reported_intervals=()):
     """Ascend exact relative risk while retaining codes, ranges, energy and sums."""
     assert codebook is not None or source_lift == 0
     source_unit = 1 << source_lift
@@ -174,6 +174,7 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
             assert sum(((-1)**(((i-lo) >> bit) & 1))*(signed[i]-initial[i]) for i in range(lo, hi)) == 0
     assert np.array_equal(error, exact_outputs(matrix, [[q-x for q, x in zip(codes, candidate, strict=True)]])[0] * scale)
     assert all(significant_bits(x) <= 8 for x in candidate)
+    assert all(lo <= signed[index] <= hi for index, lo, hi in reported_intervals)
     histogram_changed = any(sorted(initial[i] for i in group) != sorted(signed[i] for i in group)
                             for group in layout.groups)
     return dict(operations=accepted, cross_updates=cross_updates, original_risk=original_risk, seed_risk=seed_risk,
