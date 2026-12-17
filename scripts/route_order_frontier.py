@@ -1,6 +1,5 @@
 """Exact ordered route search with fixed source releases and finite result credits."""
 
-from bisect import bisect_right
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -22,6 +21,7 @@ class Service:
     rhs_capacity: int | None = None
     inverse_adds: tuple = (0, 0)
     account_resources: bool = False
+    footprints: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -34,20 +34,21 @@ class Point:
     resources: tuple = ()
 
 
-def source_deadlines(release, size, capacity):
-    """Deadline for the next consumption given total already consumed size."""
-    arrivals = {}
-    for tick, weight in zip(release, size, strict=True):
-        arrivals[tick] = arrivals.get(tick, 0) + weight
-    ticks = sorted(arrivals)
-    totals = []
-    for tick in ticks:
-        totals.append((totals[-1] if totals else 0) + arrivals[tick])
+def source_deadlines(service):
+    """Latest next issue for any shared source-storage footprint."""
+    records = service.footprints or tuple((tick, 1 << i, weight)
+                                          for i, (tick, weight) in enumerate(zip(service.release, service.size, strict=True)))
+    records = tuple(sorted(records))
 
     @lru_cache(maxsize=None)
-    def lookup(consumed):
-        index = bisect_right(totals, consumed + capacity)
-        return ticks[index] if index < len(ticks) else None
+    def lookup(issued):
+        live = 0
+        for tick, users, weight in records:
+            if users & ~issued:
+                live += weight
+                if live > service.capacity:
+                    return tick
+        return None
 
     return lookup
 
@@ -147,7 +148,7 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
     all_issued = (1 << n) - 1
     adjacent, boundary = boundary_data(group, edges, preserve_labels)
     ready = group_ready(group, service.release, service.observation)
-    consume_by = source_deadlines(service.release, service.size, service.capacity)
+    consume_by = source_deadlines(service)
     empty_resources = (0, 0, 0, 0) if service.account_resources else ()
     levels = {0: {((), None, 0): [Point(0, (), 0, 0, (), empty_resources)]}}
     attempted, max_labels, peak_points, masks = 0, 0, 1, 0
@@ -157,8 +158,7 @@ def solve(group, predecessors, service, unary, edges, *, preserve_labels=False):
             masks += 1
             started, live = boundary(issued)
             max_labels = max(max_labels, len(live))
-            consumed = sum(service.size[i] for i in range(n) if issued & (1 << i))
-            deadline = consume_by(consumed)
+            deadline = consume_by(issued)
             candidates = [i for i in range(n) if not issued & (1 << i) and predecessors[i] & ~issued == 0]
             for (labels, last, resident), points in states.items():
                 known = dict(zip(live, labels, strict=True))

@@ -62,6 +62,8 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
         feeder, panels, _ = banked
         scenarios.extend((None, f"banked-{cap}", banked_service(feeder, panels, work, cap))
                          for cap in (65536, 2097152))
+        scenarios.extend((None, f"shared-raw-{raw}-{cap}", banked_service(feeder, panels, work, cap, raw))
+                         for raw in (262144, 524288) for cap in (65536, 2097152))
     for name, group in GROUPS:
         grouped_unary, grouped_edges = compile_partition(group, (0, 0), unary, pairs, 0)
         source = tuple(tuple(e for _, e in row) for row in grouped_unary)
@@ -87,11 +89,13 @@ def compare(work, tiles, graph, values, activation, profiles=("credit2",), *,
                     if baseline["fastest"] is not None:
                         assert candidate["fastest"][0][0] <= baseline["fastest"][0][0]
             rows.append(dict(group=name, arrival=arrival, profile=profile, decisions=decisions))
-            if profile.startswith("banked"):
+            if profile.startswith(("banked", "shared-raw")):
                 rows[-1]["release"] = service.release
                 rows[-1]["return_sizes"] = service.result_sizes
                 rows[-1]["rhs_sizes"] = service.rhs_sizes
                 rows[-1]["rhs_capacity"] = service.rhs_capacity
+                if profile.startswith("shared-raw"):
+                    rows[-1]["raw_capacity"] = service.capacity
                 if banked[2] and name == "singletons":
                     rows[-1]["repriced"] = reprice(group, orders[-1][1], service, norm, source, edges)
     return dict(activation=activation, reference_sse=norm, programs=rows)
@@ -108,8 +112,10 @@ def convolution():
         ledger_check = region == 0 and operator in (0, 1, 11, 12, 22, 44)
         cases = [compare(work, tiles, edges, values, name, banked=(feeder, panels, ledger_check))
                  for name in ("identity", "relu")]
-        rows.append(dict(operator=operator, region=region, work=work, cases=cases, feeder=feeder,
-                         shared_feeder=shared))
+        readback = {k: v for k, v in feeder.items() if k != "footprints"}
+        shared_readback = None if shared is None else {k: v for k, v in shared.items() if k != "footprints"}
+        rows.append(dict(operator=operator, region=region, work=work, cases=cases, feeder=readback,
+                         shared_feeder=shared_readback))
     return rows
 
 
