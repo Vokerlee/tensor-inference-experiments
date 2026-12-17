@@ -31,8 +31,9 @@ def first_eligible(updates, jobs, owners, size):
     return None
 
 
-def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None):
+def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None, norm_release="dispatch"):
     """The destination reservation moves with the result until the join starts."""
+    assert norm_release in ("dispatch", "completion")
     owners = set()
     returned_waiting = set()
     necessary = Counter(target for job in jobs for target in job.destinations)
@@ -52,6 +53,13 @@ def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None):
     max_wait = 0
     guard_through = -1
 
+    def release_norm_slots(key):
+        tile, time = key
+        for panel in range(2):
+            target = (tile, panel, time)
+            owners.remove(target)
+            returned_waiting.remove(target)
+
     while completed_norms < total_norms:
         if vector_job is not None and tick == vector_end:
             for target in jobs[vector_job].destinations:
@@ -61,6 +69,8 @@ def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None):
             vector_job = None
             live -= 1
         if norm_job is not None and tick == norm_end:
+            if norm_release == "completion":
+                release_norm_slots(norm_job)
             norm_job = None
             completed_norms += 1
         if link_job is not None and tick == link_end:
@@ -105,11 +115,8 @@ def live_schedule(jobs, depth, fanout, size, mode, norm_gate=None):
         if norms and norm_job is None and allow_norm:
             ready, norm_job = heappop(norms)
             max_wait = max(max_wait, tick - ready)
-            tile, time = norm_job
-            for panel in range(2):
-                target = (tile, panel, time)
-                owners.remove(target)
-                returned_waiting.remove(target)
+            if norm_release == "dispatch":
+                release_norm_slots(norm_job)
             norm_end = tick + NORM_TICKS + observation_ticks
             normal_ticks += NORM_TICKS + observation_ticks
             eligible = first_eligible(updates, jobs, owners, size)
