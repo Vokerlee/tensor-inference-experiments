@@ -1,0 +1,43 @@
+name: Paired prefix bounds verification
+
+on:
+    push:
+        branches:
+            - ci/paired-prefix-bound-*
+
+permissions:
+    contents: read
+
+jobs:
+    paired-prefix-bound:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/paired-prefix-bound.yml
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Verify exact nonnegativity and paired prefix bounds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  mkdir -p results/paired-prefix-bound
+                  /usr/bin/time -v timeout 180s python -c 'import json, sys; sys.path.insert(0, "scripts"); from paired_prefix_bound import controls; print(json.dumps({"controls": controls()}))' > results/paired-prefix-bound/report.json
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/paired-prefix-bound ]]; then
+                      python scripts/research_log_capsule.py results/paired-prefix-bound
+                  fi
