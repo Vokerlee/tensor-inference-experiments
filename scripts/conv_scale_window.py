@@ -173,11 +173,15 @@ def measure(protocol, coordinate_supports):
                                         "window_1": (HEADER_BITS + len(exponents) + 7) // 8,
                                         "tight_window": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8,
                                         "window_3": (HEADER_BITS + TAG_BITS * len(exponents) + 7) // 8}
+                            payload_bits = min(HEADER_BITS * len(exponents),
+                                               HEADER_BITS * (1 + escapes) + TAG_BITS * len(exponents))
+                            inband = (1 + payload_bits + 7) // 8 if mode == "independent" else metadata[mode]
                             for label in ("local", "remote", "exact"):
                                 errors = [got - ref for ref, got in zip(reference, result[label], strict=True)]
                                 result[label] = spatial_energies(reference, errors)
                             outcomes.append(dict(bits=bits, path=path, observation=observation, mode=mode,
                                                  headers=exponents, metadata=metadata[mode], packed=packed,
+                                                 metadata_with_selector=inband,
                                                  escapes=escapes, return_bytes=[4 * VECTOR_BYTES, len(packets) * VECTOR_BYTES],
                                                  **result))
             yield dict(key=key, outcomes=outcomes)
@@ -198,13 +202,29 @@ def controls():
     return checks
 
 
+def placement_witness():
+    """Independent legal I8 dot operands at the inverse boundary."""
+    large = LANES * 125 * 125
+    small = 64 * 125 * 125 + 1
+    partials = [large << 2, small, -large << 2] + [0] * 13
+    on_product_grid = [v << -PRODUCT_UNIT for v in partials]
+    assert max(large, small) < 1 << 22
+    returned = [fp32(p, PRODUCT_UNIT) for p in on_product_grid]
+    assert returned == on_product_grid
+    local = fp32(sum(partials[:4]) << -PRODUCT_UNIT, PRODUCT_UNIT)
+    remote = outside_inverse(returned)[0]
+    assert local == 1_000_001 << -PRODUCT_UNIT and remote == 1_000_000 << -PRODUCT_UNIT
+    return dict(local=local >> -PRODUCT_UNIT, remote=remote >> -PRODUCT_UNIT,
+                largest_dot=large, span=2)
+
+
 def summarize(rows):
     cases = {}
     for row in rows:
         for result in row["outcomes"]:
             key = "/".join(str(result[name]) for name in ("bits", "path", "observation", "mode"))
             entry = cases.setdefault(key, dict(
-                count=0, total_metadata=0, max_metadata=0, escapes=0, max_spread=0,
+                count=0, total_metadata=0, total_metadata_with_selector=0, max_metadata=0, escapes=0, max_spread=0,
                 widths={name: [0, 0, 0] for name in ("tile_floor", "fan_floor")},
                 rounding=dict(local_changed=0, remote_changed=0, placement_changed=0, placement_peak=0),
                 energies={placement: [[0, 0] for _ in range(3)] for placement in ("local", "remote", "exact")},
@@ -212,6 +232,7 @@ def summarize(rows):
             ))
             entry["count"] += 1
             entry["total_metadata"] += result["metadata"]
+            entry["total_metadata_with_selector"] += result["metadata_with_selector"]
             entry["max_metadata"] = max(entry["max_metadata"], result["metadata"])
             entry["escapes"] += result["escapes"]
             spread = max(result["headers"]) - min(result["headers"])
@@ -240,7 +261,7 @@ def main():
     _, basis = supports()
     rows = list(measure(json.loads(protocol), basis))
     payload = dict(protocol_sha256=sha256(protocol).hexdigest(), checked_width_cases=tested, rows=rows,
-                   summary=summarize(rows),
+                   summary=summarize(rows), placement_witness=placement_witness(),
                    roundoff_unit=PRODUCT_UNIT)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "scale-window.json.gz").write_bytes(
