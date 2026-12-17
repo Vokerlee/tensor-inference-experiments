@@ -23,16 +23,37 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-fragment-transport.yml
                       /scripts/fragment_transport.py
+                      /scripts/ltx_fragment_transport.py
+                      /scripts/partial_context_schedule.py
                       /scripts/research_log_capsule.py
+                      /scripts/ltx_resident_context_replay.py
+                      /scripts/inverse_state_schedule.py
+                      /scripts/ltx_inverse_capacity_replay.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_static_padding_bank.py
+                      /scripts/conv_bank_deadlines.py
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
+                      /reports/statistics/2026-12-17-ltx-resident-context/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-resident-context/index.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Verify fixed fragment transport and credit controls
+            - name: Verify fixed fragment transport and learned convolution replay
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  mkdir -p results/ltx-fragment-transport
-                  /usr/bin/time -v timeout 180s python -c 'import json, sys; sys.path.insert(0, "scripts"); from fragment_transport import controls; print(json.dumps({"controls": controls()}))' > results/ltx-fragment-transport/report.json
+                  /usr/bin/time -v timeout 180s python scripts/ltx_fragment_transport.py --output results/ltx-fragment-transport
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
