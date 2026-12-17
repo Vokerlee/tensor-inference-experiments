@@ -161,13 +161,48 @@ def capacity_envelopes():
     assert len(records) == 54
     return records
 
+
+def readiness_controls(data):
+    """Distinguish a missing ready wide-half from observer latency."""
+    limits = []
+    port_modes = (
+        ("fused", Profile()),
+        ("separate-read", Profile(result_read_ticks=2)),
+        ("shared-read-write", Profile(result_read_ticks=2, result_calendar="WWWR")),
+    )
+    for size, (port, profile) in product((2, 4, 8), port_modes):
+        cold = releases(size, "split")
+        ref = simulate(cold, [False] * size, profile, priority="fifo", observe=False)
+        oracle = simulate(cold, [True] * size, profile, oracle=True)
+        assert not oracle["switches"] and oracle["last"] == ref["last"]
+        # Also sweep single-tick lead increments with the held-out
+        # coefficient interval and measured guard rather than impose the
+        # favorable all-admitted mask.
+        source_verdicts = [next(v for v in pair["verdicts"]
+                                if (v["low"], v["high"], v["divisor"]) == (0, 1, 64))["accepted"]
+                           for pair in data["pairs"]]
+        slots = []
+        for lead in range(13):
+            rows = releases(size, "split", lead)
+            baseline = simulate(rows, [False] * size, profile, priority="fifo", observe=False)
+            candidates = [simulate(rows, source_verdicts[i:i+size], profile)
+                          for i in range(0, len(source_verdicts), size)]
+            slots.append(dict(lead=lead, preloaded_bytes=sum(32 for row in rows for at in row if at == 0),
+                              baseline=baseline["last"], raw_peak=baseline["raw_peak"],
+                              finishes=[row["last"] for row in candidates],
+                              arguments=[row["argument_peak"] for row in candidates],
+                              results=[row.get("result_with_copy_peak", row["result_peak"]) for row in candidates]))
+        limits.append(dict(group=size, port=port, cold_wide=brief(ref), cold_oracle=brief(oracle), leads=slots))
+    return limits
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     checks = controls()
     data = captured_pairs()
-    result = dict(controls=checks, source=data, profiles=compare(data), prefetch=prefetch_study(data), capacity_envelopes=capacity_envelopes())
+    result = dict(controls=checks, source=data, profiles=compare(data), prefetch=prefetch_study(data), capacity_envelopes=capacity_envelopes(),
+                  readiness=readiness_controls(data))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))

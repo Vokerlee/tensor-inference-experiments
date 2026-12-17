@@ -130,7 +130,7 @@ def guard_ready(observer, pair, hint, guard):
     return max(hint, *stamps) + guard
 
 
-def simulate(releases, admitted, profile, priority="protected", hint_delay=1, observe=True):
+def simulate(releases, admitted, profile, priority="protected", hint_delay=1, observe=True, oracle=False):
     """Run the issue/observer clocks and reserve values through their last reads.
 
     The decision is nonblocking: work already owed by the cohort can run
@@ -141,8 +141,9 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
     assert all(len(words) == 48 and tuple(sorted(words)) == tuple(words) for words in releases)
     assert priority in ("fifo", "protected")
     pair_ids = tuple(range(len(admitted))) if observe else ()
-    packed = packing(releases, pair_ids, profile.pack_ticks)
-    station = Observations(initial_tasks(releases, packed), profile.observer_rate)
+    packed = ({pair: releases[2 * pair + 1][-1] for pair in pair_ids} if oracle
+              else packing(releases, pair_ids, profile.pack_ticks))
+    station = Observations(() if oracle else initial_tasks(releases, packed), profile.observer_rate)
     cursor = [0] * len(releases)
     ready = [tuple(words[i] for i in range(7, 48, 8)) for words in releases]
     consumed = [dict() for _ in releases]
@@ -159,7 +160,7 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
     now = 0
     while not all(step == ISSUES for step in cursor):
         assert now < 32768
-        for pair in packed:
+        for pair in (() if oracle else packed):
             left, right = 2 * pair, 2 * pair + 1
             if prefix_end[right] is not None and prefix_end[right] <= now:
                 prefix_reported.add(pair)
@@ -187,7 +188,7 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
                 enable = False
                 if row % 2 and step == PREFIX_ISSUES and pair in packed:
                     hint = prefix_end[row] + hint_delay
-                    conclusive = guard_ready(station, pair, hint, profile.guard_ticks)
+                    conclusive = 0 if oracle else guard_ready(station, pair, hint, profile.guard_ticks)
                     enable = (admitted[pair] and conclusive is not None and conclusive <= now and packed[pair] <= now)
                     station.stop(pair, now)
                     if enable:
