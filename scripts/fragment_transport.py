@@ -114,9 +114,10 @@ def schedule(compiled, matrix_ticks, load_ticks, depth, credits, calendar="", se
     if calendar:
         demand = max(demand, load_work + write_ticks)
     assert returned >= demand
-    return dict(last=returned, first_issue_count=issue, rhs_loads=rhs_loads,
+    return dict(last=returned, matrix_issues=issue, rhs_loads=rhs_loads,
                 rhs_work=load_work, vector_work=vector_ticks, return_work=write_ticks,
-                matrix_wait_lhs=matrix_wait_lhs, matrix_wait_rhs=matrix_wait_rhs, work_bound=demand)
+                matrix_wait_lhs=matrix_wait_lhs, matrix_wait_rhs=matrix_wait_rhs,
+                last_matrix=matrix, last_vector=vector, work_bound=demand)
 
 
 def controls():
@@ -130,7 +131,7 @@ def controls():
         assert transfer(start, count, direction, calendar) == slow
         checked += 1
 
-    # Loading through a spare slot can overlap a prior issue; Eviction
+    # Loading through a spare slot can overlap a prior issue; eviction
     # from that issue's own slot enforces a true read-before-overwrite edge.
     trace = (Cohort((Subgroup((("a", 0), ("b", 0)), 0),), 0),)
     for slots, depth in product((1, 2), (0, 1)):
@@ -162,3 +163,55 @@ def controls():
                 previous = narrow["last"]
                 checked += 1
     return checked + 7
+
+
+def reduced_suffix(jobs):
+    """Eliminate internal clocks in an ordered two-stage tail."""
+    matrix = vector = exposure = 0
+    for first, second in jobs:
+        matrix += first
+        exposure = max(exposure, matrix - vector)
+        vector += second
+    return exposure, vector
+
+
+def finish_suffix(state, jobs):
+    matrix, vector = state
+    for first, second in jobs:
+        matrix += first
+        vector = max(matrix, vector) + second
+    return vector
+
+
+def interface_controls():
+    # One shared key remains resident in either prefix. Resetting the
+    # issue/vector clocks to one scalar would erase a real scheduling choice.
+    x = Subgroup((("a", 3),), 5)
+    y = Subgroup((("a", 0),) * 4, 1)
+    tail = Subgroup((("a", 0),) * 4, 1)
+    results = []
+    for order in ((x, y), (y, x)):
+        prefix = schedule(assign((Cohort(order, 0),), 1), 1, 1, 0, 3)
+        whole = schedule(assign((Cohort((*order, tail), 0),), 1), 1, 1, 0, 3)
+        state = (prefix["last_matrix"], prefix["last_vector"])
+        finish = finish_suffix(state, ((4, 1),))
+        assert prefix["rhs_loads"] == whole["rhs_loads"] == 1
+        assert whole["last"] == finish
+        results.append(dict(state=state, completion=finish))
+    assert results == [dict(state=(8, 10), completion=13), dict(state=(6, 11), completion=12)]
+
+    states = [(m, v) for m in range(5) for v in range(m, 7)]
+    options = tuple(product(range(1, 4), range(1, 4)))
+    suffixes = [jobs for length in (1, 2, 3) for jobs in product(options, repeat=length)]
+    for jobs in suffixes:
+        exposure, work = reduced_suffix(jobs)
+        for matrix, vector in states:
+            assert finish_suffix((matrix, vector), jobs) == max(matrix + exposure, vector) + work
+
+    dominance = 0
+    for (m1, v1), (m2, v2), limit in product(states, states, range(9)):
+        actual = all(max(m1 + a, v1) <= max(m2 + a, v2) for a in range(limit + 1))
+        endpoints = v1 <= v2 and max(m1 + limit, v1) <= max(m2 + limit, v2)
+        assert actual == endpoints
+        dominance += 1
+    return dict(order_witness=results, suffix_checks=len(states) * len(suffixes), dominance_checks=dominance)

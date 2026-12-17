@@ -8,7 +8,7 @@ import json
 from math import ceil
 from pathlib import Path
 
-from fragment_transport import Cohort, Subgroup, assign, controls, schedule
+from fragment_transport import Cohort, Subgroup, assign, controls, interface_controls, schedule
 from ltx_banked_lowering_schedule import LHS_BYTES, MODES, OPERAND_BYTES, RHS_BYTES, load
 from ltx_inverse_capacity_replay import anchors, feeder
 from ltx_resident_context_replay import PARENT, RASTER, ROOT, VEC, parent, spatial_steps
@@ -144,7 +144,7 @@ def gemm():
         compiled = assign(cohorts, slots)
         options = {name: schedule(compiled, 4, LOAD_TICKS, depth, 1, calendar, serial=name == "serial")
                    for name, depth, _, calendar in OPTIONS if name != "split16-q2"}
-        assert all(row["first_issue_count"] == 144 for row in options.values())
+        assert all(row["matrix_issues"] == 144 for row in options.values())
         rows.append(dict(rhs_slots=slots, group=group, options=options))
     return rows
 
@@ -155,7 +155,7 @@ def main():
     args = parser.parse_args()
     checks = controls()
     ledger, _, _ = load()
-    report = dict(controls=checks, convolution=compare(ledger), gemm=gemm())
+    report = dict(controls=checks, interface=interface_controls(), convolution=compare(ledger), gemm=gemm())
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(report, allow_nan=False).encode(), mtime=0))
