@@ -1,0 +1,140 @@
+name: Joint route-order verification
+run-name: Joint route order at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/route-order-replay-*
+
+permissions:
+    contents: read
+
+jobs:
+    route-order-replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/route-order-replay.yml
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator002-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator004-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator006-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator008-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator010-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator011-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator013-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator015-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator017-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator019-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator021-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator022-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator024-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator026-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator028-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator030-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator032-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator033-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator035-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator037-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator039-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator041-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator043-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator044-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
+                      /scripts/banked_compact_observer.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/binary_receiver_cut.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/contrast_operand_lowering.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/conv_receiver_exponent_graph.py
+                      /scripts/conv_relative_sign_ranges.py
+                      /scripts/conv_scale_window.py
+                      /scripts/gemm_receiver_route_selection.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_gemm_causal_scales.py
+                      /scripts/learned_receiver_route_selection.py
+                      /scripts/learned_route_coupling.py
+                      /scripts/learned_temporal_contrast_lowering.py
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/receiver_route_objective.py
+                      /scripts/receiver_sign_information.py
+                      /scripts/receiver_switch_phase.py
+                      /scripts/research_log_capsule.py
+                      /scripts/route_coupling_certificate.py
+                      /scripts/route_coupling_payment.py
+                      /scripts/route_coupling_scope.py
+                      /scripts/route_order_frontier.py
+                      /scripts/route_order_oracle.py
+                      /scripts/route_order_replay.py
+                      /scripts/route_partition_budget.py
+                      /scripts/route_partition_feedback.py
+                      /scripts/route_partition_topology.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/shared_shift_precision_gate.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/wan_route_coupling.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit joint route and issue order
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 260
+                  /usr/bin/time -v timeout 290s python scripts/route_order_replay.py --output results/route-order-replay
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/route-order-replay ]]; then
+                      python scripts/research_log_capsule.py results/route-order-replay
+                  fi
