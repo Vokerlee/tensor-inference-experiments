@@ -1,5 +1,6 @@
 """Audit the ordered frontier against complete independent event schedules."""
 
+from collections import Counter
 from dataclasses import replace
 from itertools import permutations, product
 from random import Random
@@ -55,8 +56,18 @@ def event_reference(order, labels, group, service):
         last = mode
 
     def peak(spans):
-        boundaries = {time for begin, end, _ in spans for time in (begin, end)}
-        return max(sum(v for a, b, v in spans if a <= t < b) for t in boundaries)
+        events = Counter()
+        for begin, end, weight in spans:
+            assert begin <= end
+            events[begin] += weight
+            events[end] -= weight
+        live = maximum = 0
+        for tick in sorted(events):
+            live += events[tick]
+            assert live >= 0
+            maximum = max(live, maximum)
+        assert live == 0
+        return maximum
 
     assert peak(result_spans) <= service.result_credits
     if service.footprints:
