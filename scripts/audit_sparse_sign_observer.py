@@ -15,6 +15,7 @@ from audit_address_observer import frozen_layouts, frozen_partition, identity_ke
 from audit_bucket_receiver import encoded_inputs, refine
 from audit_receiver_partitions import fixtures, positions
 from dyadic_activation_codebook import E2M1, E4M3FN
+from dyadic_candidate_norm import CandidateNormEnvelope
 from dyadic_packet_ceiling import minimum_bound
 from dyadic_partition_receiver import PartitionReceiver
 from dyadic_sign_interval_receiver import SparseIntervalReceiver, choose_coordinates, minimum_group_energy
@@ -77,6 +78,16 @@ def controls():
             upper, denom = plan.bound(sums, energy, boxes)
             assert actual*denom <= upper
             tested += 1
+    bias = np.asarray((3, -2), dtype=object)
+    norm = CandidateNormEnvelope.compile(matrix, bias, base)
+    for row in product((-2, 0, 3), repeat=5):
+        original = np.asarray(row, dtype=object)
+        sums, tail = base.observe(original, square_norm(original))
+        for lift in (0, 2):
+            bounds = norm.range(sums, tail, lift)
+            exact = square_norm(matrix @ original + (bias << lift))
+            assert bounds[0]**2 <= exact*norm.common**2 <= bounds[1]**2
+            tested += 1
     return tested
 
 
@@ -131,6 +142,7 @@ def assess(case, frozen, previous, counters):
     spans = positions(sizes)
     layout = frozen_partition(frozen["layouts"]["24"], sizes)
     base = PartitionReceiver.compile(matrix, gram, layout, signs, exponent)
+    candidate_norm = CandidateNormEnvelope.compile(matrix, bias, base)
     plans = {n: SparseIntervalReceiver.compile(matrix, gram, layout, signs, exponent,
                                                choose_coordinates(matrix, signs, layout, n)) for n in BUDGETS}
     witnesses = known_pairs(previous)
@@ -151,7 +163,11 @@ def assess(case, frozen, previous, counters):
             exact_energy, candidate_energy = square_norm(r), square_norm(y)
             assert err * pooled[1] <= pooled[0]
             cells = cell_boxes(x, q, fmt, spans, signs, lifted)
-            report = dict(format=fmt, row=row, err=err, signal=exact_energy, caps=[])
+            q_sums, q_remaining = base.observe(np.asarray(q, dtype=object), square_norm(q))
+            available = candidate_norm.range(q_sums, q_remaining, lifted)
+            assert available[0]**2 <= candidate_energy*base.common**2 <= available[1]**2
+            report = dict(format=fmt, row=row, err=err, signal=exact_energy, caps=[],
+                          preissue_norm2=(available[0]**2, available[1]**2, base.common**2))
             for budget, plan in plans.items():
                 measured = {}
                 for mode in MODES:
@@ -177,7 +193,7 @@ def assess(case, frozen, previous, counters):
                                            for i, box in zip(plan.coordinates, intervals, strict=True))
                                 found.update(original=x, codes=q, coordinates=plan.coordinates,
                                              signs=signs.tolist(), bucket_labels=old["labels"])
-                    tests = {}
+                    tests, preissue = {}, {}
                     for divisor in DIVISORS:
                         true = divisor**2 * err <= exact_energy
                         packed = (divisor+1)**2 * upper <= candidate_energy*den
@@ -186,14 +202,22 @@ def assess(case, frozen, previous, counters):
                                          and found["error"]*divisor**2 > found["signal"])
                         assert not ((packed and not true) or (original and not packed) or (packed and collision))
                         key = f"{case.domain}/{case.route}/{case.receiver}/{fmt}/{budget}/{mode}/{divisor}"
+                        criterion = (divisor+1)**2 * upper * base.common**2
+                        early = criterion <= available[0]**2 * den
+                        impossible = criterion > available[1]**2 * den
+                        assert (packed or not early) and (not packed or not impossible)
                         for label, good in (("passes", true), ("packed", packed), ("pooled", original),
-                                            ("new-collision", collision)):
+                                            ("new-collision", collision), ("before-array-pass", early),
+                                            ("skip-failed-check", impossible),
+                                            ("skipped-actual-pass", impossible and true)):
                             counters[f"{key}/{label}"] += int(good)
                         for route, different in differences.items():
                             counters[f"{key}/witnesses/{route}"] += 1
                             counters[f"{key}/separated/{route}"] += int(different)
                         tests[divisor] = (true, packed, original, collision)
-                    measured[mode] = dict(bounds=(upper, den), tests=tests, separated=differences, witness=found)
+                        preissue[divisor] = (early, impossible)
+                    measured[mode] = dict(bounds=(upper, den), tests=tests, preissue=preissue,
+                                          separated=differences, witness=found)
                 report["caps"].append(dict(budget=budget, observed=len(plan.coordinates), modes=measured))
             reports.append(report)
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
