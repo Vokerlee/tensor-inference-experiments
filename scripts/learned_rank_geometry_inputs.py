@@ -71,9 +71,11 @@ def gemm():
                        exact_bias=tuple(bias))
 
 
-def wan():
+def wan(outputs=None):
     specification = WAN_PROTOCOL.read_bytes()
     spec = json.loads(specification)
+    output_count = spec["outputs"] if outputs is None else outputs
+    assert output_count in (128, 256)
     frozen = files(spec)
     captured_report = gzip.decompress(frozen[spec["capture"] + "/report.json.gz"])
     capture = json.loads(captured_report)
@@ -88,7 +90,7 @@ def wan():
         coefficients_file = spec["weights"] + "/" + static["file"]
         assert sha256(frozen[coefficients_file]).hexdigest() == static["sha256"]
         if layer not in banks:
-            _, kernels, _ = compile_bank(frozen[coefficients_file], spec["outputs"])
+            _, kernels, _ = compile_bank(frozen[coefficients_file], output_count)
             banks[layer] = {}
             for mode in ("filter-difference", "winograd"):
                 aligned = [flatten(tuple(coefficient * w for w in band)
@@ -112,7 +114,7 @@ def wan():
             nominal[mode] = np.asarray(inputs, dtype=np.float64) @ weights.T
             identity = (layer, *(order for order, _ in cases_here))
             yield Geometry("wan", identity, name, "temporal-contrast", weights, inputs,
-                           np.zeros(spec["outputs"]), *counts)
+                           np.zeros(output_count), *counts)
         assert np.allclose(nominal[modes[0]], nominal[modes[1]],
                            atol=max(np.max(np.abs(nominal[modes[0]])), 1.0) * 1e-12, rtol=0.0)
 
