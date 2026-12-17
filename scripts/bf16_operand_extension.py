@@ -91,10 +91,12 @@ def learned_extensions(ideal):
         # Exact restoration can store a raw original for zeros, and an
         # index in the fixed-scale finite BF16 cell for other codes.
         # Cell sizes are bounded by the ideal exponent-unrestricted cell.
-        suffix_bits = zeros * 16 + sum((ideal[abs(q)] - 1).bit_length() for q in codes if q)
+        per_code = [16 if q == 0 else (ideal[abs(q)] - 1).bit_length() for q in codes]
+        suffix_bits = sum(per_code)
+        half_bytes = [-(-sum(values) // 8) for values in chunks(per_code, K // 2)]
         extensions.append(dict(row=index, zeros=zeros, suffix_bits=suffix_bits,
                                fallback_bytes=256 + 4 + -(-suffix_bits // 8),
-                               raw_bytes=512))
+                               raw_bytes=512, half_suffix_bytes=half_bytes))
     return dict(capture=fingerprint, source=source["layer"], rows=extensions)
 
 
