@@ -166,7 +166,7 @@ def correction_codec(original, predicted):
                 maximum_offset=int(np.max(np.abs(offset))))
 
 
-def replay(planes, archived):
+def replay(planes, archived, *, trace=False):
     left, right, mean, delta, bound0, bound1, transform_bound = planes
     assert left.dtype == right.dtype == mean.dtype == delta.dtype == np.float32
     before = np.stack((left, right), axis=-2)
@@ -196,6 +196,7 @@ def replay(planes, archived):
     fused_budget = np.linalg.norm(candidate, axis=-1)
     archive_budget = np.linalg.norm(archive_contrast, axis=-1)
     data = {}
+    certified_trace = {}
     for name in FORMATS:
         qm, qd = encode_rows(mean, name), encode_rows(delta, name)
         next_contrast = normal(qm+qd)-normal(qm-qd)
@@ -218,7 +219,14 @@ def replay(planes, archived):
             entries[str(divisor)] = dict(certified=int(certified.sum()), modeled_actual=int(actual.sum()),
                                         against_archive=int(against_archive.sum()), materialized=int(materialized.sum()),
                                         archive_changed=int(np.count_nonzero(materialized != against_archive)))
+            if trace and (name, divisor) in (("INT6", 16), ("INT8", 64)):
+                certified_trace[f"{name}/{divisor}"] = certified.tolist()
         data[name] = entries
+    if trace:
+        order0 = ordered_words(before.view(np.uint32)).astype(np.int64)
+        order1 = ordered_words(reconstructed.view(np.uint32)).astype(np.int64)
+        stats["pair_trace"] = dict(escapes=np.sum(np.abs(order0-order1) > 1, axis=(-1, -2)).tolist(),
+                                   certified=certified_trace)
     return stats | {"formats": data, "fallback_codec": correction_codec(before, reconstructed)}
 
 
@@ -258,7 +266,7 @@ def controls():
     return count+2
 
 
-def study():
+def study(*, trace=False):
     packed = (ARCHIVE / CAPTURE / "report.json.gz").read_bytes()
     index = json.loads((ARCHIVE / "index.json").read_bytes())
     identity, = [r for r in index["files"] if r["archive"] == f"{CAPTURE}/report.json.gz"]
@@ -288,7 +296,7 @@ def study():
                         assert np.array_equal(operands["inverse_axis"], [[1, 1, 1, 0], [0, 1, -1, -1]])
                     planes = build(operands["plane_products"], bias, regions)
                     archived = stored[mode+"__output"].transpose(0, 2, 3, 4, 1).reshape(regions, 16, 2, len(bias))
-                    details[mode] = replay(planes, archived)
+                    details[mode] = replay(planes, archived, trace=trace)
                     if mode == "direct-im2col":
                         assert details[mode]["lanes"] == details[mode]["inverse_equal_lanes"]
                         details[mode]["source_blocks"] = masked_width(operands["codes"], operands["scales"], regions)
