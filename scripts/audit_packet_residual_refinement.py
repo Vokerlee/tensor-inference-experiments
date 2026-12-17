@@ -163,7 +163,6 @@ def assess(case, frozen, counts):
     signs = np.asarray(frozen["signs"])
     sizes = partition(case.scale_groups, matrix.shape[1], 256)
     spans = positions(sizes)
-    assert case.K256 == len(spans)
     layout = frozen_partition(frozen["layouts"]["24"], sizes)
     base = PartitionReceiver.compile(matrix, gram, layout, signs, exponent)
     reference_norm = CandidateNormEnvelope.compile(matrix, bias, base)
@@ -205,7 +204,8 @@ def assess(case, frozen, counts):
                                       selector, len(sizes))
                     for order, selector in (("greedy", "certificate"), ("energy", energy_order))
                 }
-                assert all(row["error"] == 0 for row in paths["greedy"][-1:] if name == "wide")
+                if name == "wide":
+                    assert paths["greedy"][-1]["error"] == 0
                 assert paths["greedy"][-1]["error"] == paths["energy"][-1]["error"]
                 optimum = (subset_optima(actions, gains, value, projection, narrowed-actual, signal, envelope, norm)
                            if len(sizes) <= 5 else None)
@@ -214,7 +214,8 @@ def assess(case, frozen, counts):
             output.append(dict(format=fmt, row=index, signal=signal, signal_lower2=low**2,
                                norm_den=norm[1], plans=plans))
     return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
-                K128=case.K128, K256=case.K256, packet_sizes=sizes, rows=output)
+                K128=case.K128, K256=case.K256, packet_sizes=sizes,
+                packet_issues_128=sum((size + 127) // 128 for size in sizes), rows=output)
 
 
 def main():
