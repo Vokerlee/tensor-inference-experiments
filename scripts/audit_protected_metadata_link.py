@@ -115,7 +115,10 @@ def controls():
     fixture = bus((Message(0, "wide", 0, 2, 1),), 1, 2)
     result, frozen = place(fixture, (Phase(1, 1, 2),))
     assert result is not None and not frozen
-    return checked + 1
+    reflected = mirrored_budget((1, 1), ())
+    assert latest_opening(reflected, (Phase(1, 0, 2, 1),)) == 1
+    assert latest_opening(reflected, (Phase(1, 0, 2, 2),)) is None
+    return checked + 3
 
 
 def commit(bus_spec, schedule, candidate_index, operand, report):
