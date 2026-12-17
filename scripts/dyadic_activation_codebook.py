@@ -42,7 +42,7 @@ class DyadicCodebook:
             positive = tuple(code << shift for code in self.codes)
             levels = tuple(-value for value in reversed(positive[1:])) + positive
             parity = {value: index % 2 for index, value in enumerate(positive)}
-            for code, sign in zip(decoded[start:stop], signs[start:stop], strict=True):
+            for code, sign, original in zip(decoded[start:stop], signs[start:stop], raw[start:stop], strict=True):
                 index = bisect_left(levels, code)
                 assert levels[index] == code
                 odd = parity[abs(code)]
@@ -53,6 +53,13 @@ class DyadicCodebook:
                 if index < len(levels) - 1:
                     midpoint = code + levels[index + 1]
                     hi = min(hi, midpoint // 2 - int(odd and midpoint % 2 == 0))
+                # A floating zero retains the sign of a nonzero input
+                # even when its decoded numerical value is zero.
+                if code == 0:
+                    if original < 0:
+                        hi = min(hi, -(1 << common))
+                    else:
+                        lo = max(lo, 0)
                 endpoints = (int(sign) * (code - lo), int(sign) * (code - hi))
                 lower.append(min(endpoints))
                 upper.append(max(endpoints))
