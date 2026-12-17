@@ -9,6 +9,7 @@ on:
             - ci/normalized-cone-observer-*
             - ci/coordinate-repair-transfer-*
             - ci/paired-activation-rounding-*
+            - ci/paired-activation-sharing-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -80,6 +81,7 @@ jobs:
                       /scripts/audit_ltx_coordinate_repair.py
                       /scripts/audit_coordinate_repair_transfer.py
                       /scripts/audit_paired_activation_rounding.py
+                      /scripts/audit_paired_activation_sharing.py
                       /scripts/paired_activation_rounding.py
                       /scripts/paired_activation_metric.py
                       /scripts/receiver_spectral_information.py
@@ -191,6 +193,7 @@ jobs:
                       ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
                       ci/coordinate-repair-transfer-*) audit=scripts/audit_coordinate_repair_transfer.py ;;
                       ci/paired-activation-rounding-*) audit=scripts/audit_paired_activation_rounding.py ;;
+                      ci/paired-activation-sharing-*) audit=scripts/audit_paired_activation_sharing.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
