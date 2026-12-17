@@ -54,6 +54,20 @@ def controls():
                             checked += 1
     assert E4M3FN.codes[-1] == 448 * 512 and E2M1.codes[-1] == 12
     assert E2M1.packet_row((0, 1, 2, -3), ((0, 4),)) == ((0, 4, 8, -12), 2, (-1,))
+    for table in (E4M3FN, E2M1):
+        for radius in range(1, 21):
+            source = tuple(range(-radius, radius+1))
+            spans = ((0, len(source)),)
+            codes, binary, _ = table.packet_row(source, spans)
+            lifted = tuple(value << binary for value in source)
+            signs = tuple((-1)**index for index in range(len(source)))
+            lower, upper = table.signed_cells(lifted, codes, spans, signs, binary)
+            for original, code, sign, lo, hi in zip(source, codes, signs, lower, upper, strict=True):
+                for candidate, decoded in zip(source, codes, strict=True):
+                    valid = decoded == code and (code != 0 or (candidate < 0) == (original < 0))
+                    point = sign * (code - (candidate << binary))
+                    assert valid == (lo <= point <= hi)
+                    checked += 1
     return checked + 2
 
 

@@ -159,6 +159,8 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
         assert square_norm(initial[lo:hi]) == square_norm(signed[lo:hi])
     if codebook is not None:
         assert all(value % source_unit == 0 for value in candidate)
+        assert all(code or (original < 0) == (changed < 0)
+                   for code, original, changed in zip(codes, raw, candidate, strict=True))
         raw_unscaled = tuple(value >> source_lift for value in raw)
         rebuilt, lattice, scales = codebook.packet_row(tuple(value >> source_lift for value in candidate), spans)
         assert rebuilt == codes and lattice == source_lift
