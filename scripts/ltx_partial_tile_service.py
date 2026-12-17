@@ -22,7 +22,8 @@ FRAME_ROWS = 6
 ROUTES = ("direct", "winograd")
 ORDERS = (("raster", "interleave"), ("raster", "receiver"))
 PORTS = {"split128": (128, 1, False), "shared128": (128, 2, True), "alternate256": (256, 1, True)}
-RHS_STATES = ("preloaded-ideal", "warm-fit", "cold-stream")
+RHS_STATES = ("preloaded-ideal", "warm-fit", "cold-stream", "cold-prefetch")
+ADD_RATES = (512, 2048)
 
 
 @dataclass(frozen=True)
@@ -67,25 +68,32 @@ def direct_prepare(ops, reads):
 
 def issue_trace(keys, ready, slots, state):
     distinct = len(set(keys))
-    if state == "warm-fit" and distinct > slots or state == "cold-stream" and not slots:
+    cold = state.startswith("cold-")
+    if (state == "warm-fit" and distinct > slots) or (cold and not slots):
         return None
     cache = OrderedDict()
     issues = []
-    previous, misses = -1, 0
+    previous, misses, backing_free = -1, 0, 0
     fill = ceil_ratio(RHS_PACKET_BYTES, RHS_BYTES_PER_TICK)
     for key, stamp in zip(keys, ready, strict=True):
         next_issue = previous + 1
-        if state == "cold-stream":
+        if cold:
             if key in cache:
                 cache.move_to_end(key)
             else:
                 misses += 1
-                cache[key] = None
-                if len(cache) > slots:
-                    cache.popitem(last=False)
-                next_issue += fill
+                free = 0
+                if len(cache) == slots:
+                    _, last_use = cache.popitem(last=False)
+                    free = last_use + 1
+                if state == "cold-stream":
+                    free = max(free, next_issue)
+                backing_free = max(backing_free, free) + fill
+                next_issue = max(next_issue, backing_free)
         previous = max(next_issue, stamp)
         issues.append(previous)
+        if cold:
+            cache[key] = previous
     return issues, misses
 
 
@@ -108,11 +116,15 @@ def device_receiver(outputs, vectors, relu=False, contrast=False):
     return stamps[0], stamps[-1]
 
 
-@lru_cache(maxsize=256)
 def tile_schedules(sites, channels, pitch, port, add_rate):
+    return tile_rate_schedules(sites, channels, pitch, port)[add_rate]
+
+
+@lru_cache(maxsize=256)
+def tile_rate_schedules(sites, channels, pitch, port):
     banks, gap, shared = PORTS[port]
     ring = TemporalRing(pitch, channels, 512, banks, 128, gap, shared)
-    result = {}
+    result = {rate: {} for rate in ADD_RATES}
     raw_union = None
     for route, orders in zip(ROUTES, ORDERS, strict=True):
         for order in orders:
@@ -124,33 +136,42 @@ def tile_schedules(sites, channels, pitch, port, add_rate):
             if raw_union is None:
                 raw_union = set(reads)
             assert raw_union == set(reads)
-            if route == "direct":
-                ready, raw, anchors, input_scratch = direct_prepare(ops, reads)
-            else:
-                ready, raw, anchors, input_scratch = schedule_input(ops, reads, add_rate, K)
-            assert set(reads) == {word for operand in raw for word in operand.words}
-            raw_words = retime_reads(raw, ring, anchors)
-            # Charge a full tile's cast packets and transform-to-cast queue.
-            # The latter fits even when the array waits for cold RHS fills.
-            reserves = dict(raw_bytes=2 * raw_words, input_scratch_bytes=4 * input_scratch,
-                            cast_packet_bytes=len(ops) * LHS_PACKET_BYTES,
-                            bridge_bytes=4 * sum(op.lanes for op in ops) if route == "winograd" else 0)
-            slots = (OPERAND_BYTES - sum(reserves.values())) // RHS_PACKET_BYTES
-            assert slots >= 0
-            info = {}
-            for state in RHS_STATES:
-                trace = issue_trace(keys, ready, slots, state)
-                if trace is None:
-                    continue
-                issues, misses = trace
-                outputs, inverse_scratch = output_trace(sites, route, ops, issues, add_rate)
-                result_planes = len({op.coordinate for op in ops})
-                if route == "winograd":
-                    result_planes += len(sites)
-                result_reserve = 4 * (result_planes * N + inverse_scratch)
-                assert result_reserve <= RESULT_BYTES
-                info[state] = dict(outputs=outputs, issue_count=len(issues), rhs_blocks=len(set(keys)),
-                                   rhs_slots=slots, rhs_refill_bytes=misses * RHS_PACKET_BYTES,
-                                   raw_words=len(reads), result_reserve=result_reserve, **reserves)
-            result[f"{route}/{order}"] = info
+            for add_rate in ADD_RATES:
+                if route == "direct":
+                    ready, raw, anchors, input_scratch = direct_prepare(ops, reads)
+                else:
+                    ready, raw, anchors, input_scratch = schedule_input(ops, reads, add_rate, K)
+                assert set(reads) == {word for operand in raw for word in operand.words}
+                raw_words = retime_reads(raw, ring, anchors)
+                # Charge a full tile's cast packets and transform-to-cast queue.
+                # The latter fits even when the array waits for cold RHS fills.
+                reserves = dict(raw_bytes=2 * raw_words, input_scratch_bytes=4 * input_scratch,
+                                cast_packet_bytes=len(ops) * LHS_PACKET_BYTES,
+                                bridge_bytes=4 * sum(op.lanes for op in ops) if route == "winograd" else 0)
+                slots = (OPERAND_BYTES - sum(reserves.values())) // RHS_PACKET_BYTES
+                assert slots >= 0
+                info = {}
+                issue_times = {}
+                for state in RHS_STATES:
+                    trace = issue_trace(keys, ready, slots, state)
+                    if trace is None:
+                        continue
+                    issues, misses = trace
+                    issue_times[state] = issues
+                    outputs, inverse_scratch = output_trace(sites, route, ops, issues, add_rate)
+                    result_planes = len({op.coordinate for op in ops})
+                    if route == "winograd":
+                        result_planes += len(sites)
+                    result_reserve = 4 * (result_planes * N + inverse_scratch)
+                    assert result_reserve <= RESULT_BYTES
+                    info[state] = dict(outputs=outputs, issue_count=len(issues), rhs_blocks=len(set(keys)),
+                                       rhs_slots=slots, rhs_refill_bytes=misses * RHS_PACKET_BYTES,
+                                       raw_words=len(reads), result_reserve=result_reserve, **reserves)
+                prefetch = info["cold-prefetch"]
+                serial = info["cold-stream"]
+                assert prefetch["rhs_refill_bytes"] == serial["rhs_refill_bytes"]
+                assert all(a <= b for a, b in zip(issue_times["cold-prefetch"], issue_times["cold-stream"], strict=True))
+                if route == "winograd" or order == "interleave":
+                    assert prefetch["rhs_refill_bytes"] == RHS_PACKET_BYTES * len(set(keys))
+                result[add_rate][f"{route}/{order}"] = info
     return result
