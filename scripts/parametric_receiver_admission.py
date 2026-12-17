@@ -1,6 +1,7 @@
 """Exact receiver-parameter coverage for a fixed menu of finite outputs."""
 
 from fractions import Fraction
+from functools import cmp_to_key
 from itertools import combinations, product
 
 
@@ -41,29 +42,70 @@ def roots(coefficients):
     return tuple((-b * sign(a), direction, delta, 2 * abs(a)) for direction in (-1, 1))
 
 
-def contained(point, low, high):
-    return all(value_sign((0, direction * bound.denominator, -direction * bound.numerator), point) >= 0
-               for direction, bound in ((1, low), (-1, high)))
+def compare_points(left, right):
+    """Compare two roots that can have different integer radicands."""
+    p, q, d, s = left
+    r, u, e, v = right
+    offset, weight, other = p * v - r * s, q * v, -u * s
+    first = radical_sign(offset, weight, d)
+    second = sign(other) if e else 0
+    if not first or not second or first == second:
+        return sign(first + second)
+    return first * radical_sign(offset**2 + weight**2 * d - other**2 * e, 2 * offset * weight, d)
 
 
 def witness_points(quadratics, low, high):
     """Check all possible maxima of the pointwise lower envelope."""
-    critical = [rational_point(low), rational_point(high)]
+    critical = [low, high]
     for a, b, _ in quadratics:
         if a < 0:
             critical.append(rational_point(Fraction(-b, 2 * a)))
     for left, right in combinations(quadratics, 2):
         critical.extend(roots(tuple(u - v for u, v in zip(left, right, strict=True))))
-    return set(point for point in critical if contained(point, low, high))
+    return set(point for point in critical if compare_points(low, point) <= 0 <= compare_points(high, point))
+
+
+def covered_between(quadratics, low, high, strict=False):
+    threshold = -1 if strict else 0
+    return bool(quadratics) and all(any(value_sign(row, point) <= threshold for row in quadratics)
+                                    for point in witness_points(quadratics, low, high))
 
 
 def covered(quadratics, low, high, strict=False):
     """Does every real parameter allow at least one quadratic in the menu?"""
-    low, high = map(Fraction, (low, high))
-    assert low <= high
-    threshold = -1 if strict else 0
-    return bool(quadratics) and all(any(value_sign(row, point) <= threshold for row in quadratics)
-                                    for point in witness_points(quadratics, low, high))
+    low, high = map(rational_point, (low, high))
+    assert compare_points(low, high) <= 0
+    return covered_between(quadratics, low, high, strict)
+
+
+def minimum_bins(quadratics, low, high):
+    """Cover the interval using the fewest adjacent hint bins with fixed modes."""
+    low, high = map(rational_point, (low, high))
+    assert compare_points(low, high) < 0
+    boundaries = {high}
+    for curve in quadratics:
+        boundaries.update(point for point in roots(curve)
+                          if compare_points(low, point) < 0 <= compare_points(high, point))
+    targets = sorted(boundaries, key=cmp_to_key(compare_points), reverse=True)
+    bins = 0
+    current = low
+    while compare_points(current, high) < 0:
+        edge = next((point for point in targets if compare_points(current, point) < 0
+                     and any(covered_between((curve,), current, point) for curve in quadratics)), None)
+        if edge is None:
+            return None
+        current = edge
+        bins += 1
+    return bins
+
+
+def bin_deadline(menu, maximum_bins, low, high):
+    for deadline in sorted({stamp for stamp, _ in menu}):
+        possible = tuple(curve for stamp, curve in menu if stamp <= deadline)
+        count = minimum_bins(possible, low, high)
+        if count is not None and count <= maximum_bins:
+            return deadline
+    return None
 
 
 def budget_coefficients(reference, error, denominator):
@@ -101,7 +143,7 @@ def common_integer_lattice(vectors):
     return [[a * (largest // d) for a, d in vector] for vector in ratios]
 
 
-def controls():
+def controls(extended=False):
     # Endpoint passes can hide a relative-error failure at the interior.
     # Reference [1, 1-t], error [sqrt(2)/2, 0], under epsilon^2 = 1/3
     # gives an equivalent integer budget -2*(t-1)^2+1.
@@ -139,5 +181,27 @@ def controls():
             proj = [values[i] + t * values[i + stride] for i in range(4) if (i // stride) % 2 == 0]
             assert sum(v * v for v in proj) == sum(value * t**p for p, value in enumerate(reversed(coeffs)))
             tested += 1
+    if extended:
+        # Complementary modes meet at a late, nonzero threshold. A sign hint
+        # alone cannot represent this exact partition of the coefficient range.
+        shifted = (0, 3, -1), (0, -3, 1)
+        assert minimum_bins(shifted, -1, 1) == 2
+        assert not any(covered((curve,), 0, 1) for curve in shifted)
+        gap_free = (0, 1, -3), (0, -1, 3)
+        assert minimum_bins(gap_free, 0, 4) == 2
+        outside = (-1, 0, 2)
+        inside = (1, 0, -2)
+        assert minimum_bins((outside, inside), -2, 2) == 3
+        assert minimum_bins(((1, 0, -1), (-1, 0, 3)), 0, 2) is None
+        assert compare_points(roots((1, 0, -2))[1], roots((1, 0, -3))[1]) < 0
+        assert compare_points(roots((1, 0, -2))[1], roots((2, 0, -4))[1]) == 0
+        for first in curves[::9]:
+            for second in curves[::13]:
+                pair = first, second
+                counts = minimum_bins(pair, -1, 1)
+                assert (counts is not None) == covered(pair, -1, 1)
+                assert (counts == 1) == any(covered((curve,), -1, 1) for curve in pair)
+                tested += 1
+        tested += 7
     assert common_integer_lattice(((0.5, 0.125), (-1.0,))) == [[4, 1], [-8]]
     return tested + 1
