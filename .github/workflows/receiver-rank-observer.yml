@@ -13,6 +13,8 @@ on:
             - ci/wan-normalized-contrast-*
             - ci/wan-source-moments-*
             - ci/packet-permutation-orbit-*
+            - ci/code-observation-prefix-*
+            - ci/wan-coupled-cells-*
             - ci/packet-residual-envelope-*
             - ci/receiver-partitions-*
             - ci/quantizer-cell-risk-*
@@ -92,6 +94,12 @@ jobs:
                       /scripts/source_moment_bounds.py
                       /scripts/packet_permutation_orbit.py
                       /scripts/audit_packet_permutation_orbit.py
+                      /scripts/code_observation_prefix.py
+                      /scripts/audit_code_observation_prefix.py
+                      /scripts/coupled_cell_reflection.py
+                      /scripts/audit_wan_coupled_cells.py
+                      /reports/statistics/2026-12-17-packet-permutation-orbit/evidence.zip
+                      /reports/statistics/2026-12-17-packet-permutation-orbit/index.json
                       /reports/statistics/2026-12-17-wan-source-moments/index.json
                       /reports/statistics/2026-12-17-wan-source-moments/evidence.zip
                       /scripts/audit_ltx_normalized_contrast.py
@@ -197,7 +205,7 @@ jobs:
               run: |
                   awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/rank-observer-requirements.txt"
                   test -s "$RUNNER_TEMP/rank-observer-requirements.txt"
-                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* ]]; then
+                  if [[ "$GITHUB_REF_NAME" == ci/packet-permutation-orbit-* || "$GITHUB_REF_NAME" == ci/code-observation-prefix-* || "$GITHUB_REF_NAME" == ci/wan-coupled-cells-* ]]; then
                       printf '%s\n' scipy==1.18.1 >> "$RUNNER_TEMP/rank-observer-requirements.txt"
                   fi
                   python -m pip install -r "$RUNNER_TEMP/rank-observer-requirements.txt"
@@ -214,6 +222,8 @@ jobs:
                       ci/wan-normalized-contrast-*) audit=scripts/audit_wan_normalized_contrast.py ;;
                       ci/wan-source-moments-*) audit=scripts/audit_wan_source_moments.py ;;
                       ci/packet-permutation-orbit-*) audit=scripts/audit_packet_permutation_orbit.py ;;
+                      ci/code-observation-prefix-*) audit=scripts/audit_code_observation_prefix.py ;;
+                      ci/wan-coupled-cells-*) audit=scripts/audit_wan_coupled_cells.py ;;
                       ci/packet-residual-envelope-*) audit=scripts/audit_packet_residual_envelope.py ;;
                       ci/receiver-partitions-*) audit=scripts/audit_receiver_partitions.py ;;
                       ci/quantizer-cell-risk-*) audit=scripts/audit_quantizer_cell_risk.py ;;
