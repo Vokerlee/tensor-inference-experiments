@@ -209,15 +209,23 @@ def assess(case, frozen, counters):
                     known = examples.get((budget, i)) if name == "int8" else None
                     separated = known is not None and energy != observation.energy(np.asarray(encoded, dtype=object)-known)
                     witness = None
-                    if case.domain == "gemm-fixed" and budget == 24 and name == "int8" and scheme != "pooled":
+                    if case.domain == "gemm-fixed" and budget == 24 and scheme != "pooled" and name != "int4":
                         local = refine(layout, observation.labels, sizes)
-                        witness = alternate(matrix, exponent, signs, local, spans, raw, encoded, 8, y,
-                                            20261217 + i, 12, axis=plans[cheapest].receiver.adverse_axis)
-                        if witness and witness["candidate"] is not None:
-                            test = np.asarray(encoded, dtype=object)-witness["candidate"]
-                            assert np.array_equal(formula, baseline.receiver.sums(test))
-                            assert energy == observation.energy(test)
-                            witness.update(original=raw, codes=encoded, buckets=observation.labels.tolist())
+                        if name == "int8":
+                            codebook, limit = None, 64
+                        elif name == "e4m3-pot":
+                            codebook, limit = E4M3FN, 64
+                        else:
+                            codebook, limit = E2M1, 16
+                        if limit**2 * error <= signal:
+                            witness = alternate(matrix, exponent, signs, local, spans, raw, encoded, 8, y,
+                                                20261217 + i, 12, axis=plans[cheapest].receiver.adverse_axis,
+                                                codebook=codebook, source_lift=precision, divisor=limit)
+                            if witness and witness["candidate"] is not None:
+                                test = np.asarray(encoded, dtype=object)-witness["candidate"]
+                                assert np.array_equal(formula, baseline.receiver.sums(test))
+                                assert energy == observation.energy(test)
+                                witness.update(original=raw, codes=encoded, buckets=observation.labels.tolist())
                     results = {}
                     for divisor in DIVISORS:
                         actual = error * divisor**2 <= signal

@@ -160,8 +160,8 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
     if codebook is not None:
         assert all(value % source_unit == 0 for value in candidate)
         raw_unscaled = tuple(value >> source_lift for value in raw)
-        rebuilt, exponent, scales = codebook.packet_row(tuple(value >> source_lift for value in candidate), spans)
-        assert rebuilt == codes and exponent == source_lift
+        rebuilt, lattice, scales = codebook.packet_row(tuple(value >> source_lift for value in candidate), spans)
+        assert rebuilt == codes and lattice == source_lift
         assert scales == codebook.packet_row(raw_unscaled, spans)[2]
     for group in layout.groups:
         assert sum(initial[i] for i in group) == sum(signed[i] for i in group)
