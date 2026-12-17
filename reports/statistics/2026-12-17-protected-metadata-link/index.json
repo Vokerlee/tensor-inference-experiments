@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50107370349,
+  "job": 154494872857,
+  "source_tag": "snapshot/protected-metadata-link-v3-20261217",
+  "source_commit": "807446ed99899e5a1217c4b086e466a103fd7b91",
+  "attempt": 1,
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/operand-link-reservation.yml",
+      "bytes": 5742,
+      "sha256": "c149f271a6476575f22b23ca445f6c7d00b718e4ce5b4f2b63df12ecc0285311"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz",
+      "bytes": 9148,
+      "sha256": "537a4d6a17d709255f40ec8d2eace3caba70c9a5efd2565d9fcb503cec9e17bb"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip",
+      "bytes": 68848,
+      "sha256": "be135263aebb439fdea75417d9b049252fa03f6379f6d8fbefec9e6d3ecaa093"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json",
+      "bytes": 6587,
+      "sha256": "6336f104b4dd97b44afd7c042d85b0239801a9b978e481cdddbc3e1e1c2a8a8c"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip",
+      "bytes": 57719,
+      "sha256": "f4004b63415bd3a986519ec056ac1b39b6eba76fe840bc948da3c6f10b0d6e40"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json",
+      "bytes": 13355,
+      "sha256": "182d195596b63f87dca100a2b7fe6520ee05d601e381a8f2b0ea5b54ca1dd71f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip",
+      "bytes": 248838,
+      "sha256": "3dda7984a31e1c6d24d3e3bff3f908840584a9ef9948dff4b21debde84305a56"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-paired-prefix-bound/index.json",
+      "bytes": 12863,
+      "sha256": "13ca8ab8c86d7c046de0945b4266871ef0ddfbba268d6d63ecf1056746f31204"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-protected-cohort-schedule/evidence.zip",
+      "bytes": 79528,
+      "sha256": "7b2c14b06dd87e17b41908910fc9ace1fd802613256597652c8884a74bb91ae0"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-protected-cohort-schedule/index.json",
+      "bytes": 10077,
+      "sha256": "32237f8e8e850d99f6dae1ccbafaa782ce9ea4fefb7b6816e8f529c1c81bb4f4"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/bf16_operand_extension.py",
+      "bytes": 8828,
+      "sha256": "6841a403907acea49ee7c6f7d23982c315c9e2637dfc34cd45338ee605ce769a"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_exponent_graph.py",
+      "bytes": 12599,
+      "sha256": "d7e6c87052511c7567474b13680d04c7afa2b4bbdab4ff7e41ec892efc97b0e8"
+    },
+    {
+      "path": "scripts/conv_relative_sign_ranges.py",
+      "bytes": 11942,
+      "sha256": "8bf707de283021ab6080108d26dc5f3c5aa807d36626cd28077235818fdcbf17"
+    },
+    {
+      "path": "scripts/conv_scale_window.py",
+      "bytes": 14199,
+      "sha256": "885ca93e4fe52ccf0b4aedc84b1e1d5c1db347cea8951d954d2c17b6fa9629c2"
+    },
+    {
+      "path": "scripts/fragment_transport.py",
+      "bytes": 9160,
+      "sha256": "f213081d814a046828352a5080f11869ebd48939cf9ed557cf1516543fa4ceb7"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/learned_gemm_causal_scales.py",
+      "bytes": 30976,
+      "sha256": "d29b2f954685e917cd15beb854222456913e8a9c8b0f27edd055d2e7ca5d2fec"
+    },
+    {
+      "path": "scripts/learned_operand_link.py",
+      "bytes": 9867,
+      "sha256": "8ec70baef41da5954ead07d5ebd7e93160201d90b9c63e888e9a13b0d4bf15de"
+    },
+    {
+      "path": "scripts/learned_paired_prefix.py",
+      "bytes": 13530,
+      "sha256": "a2f38b17237d36a44a1d408a36b875151f0d6a52889daeb36d60e5e0021f7cfc"
+    },
+    {
+      "path": "scripts/learned_protected_cohorts.py",
+      "bytes": 10723,
+      "sha256": "5c81f7783c711085110184bfe414a1b64b8f46be01e631d7312ccf77a91721c5"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 27301,
+      "sha256": "baef1a2407eb58452409df8dce1a4fb750165972d0db66a75dd98a68d511a3e3"
+    },
+    {
+      "path": "scripts/ltx_inverse_capacity_replay.py",
+      "bytes": 11545,
+      "sha256": "df081d32b60f876f2107457fec12e1efe9221dcdea03d0e66348510d82841b9a"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_operand_link.py",
+      "bytes": 3544,
+      "sha256": "7a60a3dd2033d18562aa431c576f7265d3a25eda53f1d89c0486212835a26909"
+    },
+    {
+      "path": "scripts/ltx_resident_context_replay.py",
+      "bytes": 17040,
+      "sha256": "a079b4025e72e9bb1a75b447f19b16a8fc2d70d5b2276705f0c647bc634f0f08"
+    },
+    {
+      "path": "scripts/ltx_sparse_result_frontier.py",
+      "bytes": 22008,
+      "sha256": "75022d762966fcfe88bca69452935baca104f0473befed081c33f33b094aacdb"
+    },
+    {
+      "path": "scripts/ltx_static_padding_bank.py",
+      "bytes": 7474,
+      "sha256": "ff03c6200160b6f463d3aa6c7ec108865fe5d79977fe3d9ad5282ba699817833"
+    },
+    {
+      "path": "scripts/operand_link_reservation.py",
+      "bytes": 14465,
+      "sha256": "c40ceffa380663f62578287b03cc52f3d6971c92415a2955bc49ddb77559db1b"
+    },
+    {
+      "path": "scripts/audit_protected_metadata_link.py",
+      "bytes": 14138,
+      "sha256": "d166ef770d78e12c08f87d48c860a9ebecaa13ff028c42a945acc636c12804d0"
+    },
+    {
+      "path": "scripts/protected_metadata_link.py",
+      "bytes": 4186,
+      "sha256": "3b83121b5ab16ce717df9bf44715866dfc2fb80329130290412d255a01ce289b"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-protected-metadata-allocation/evidence.zip",
+      "bytes": 34848,
+      "sha256": "f8f9086d817eb5a658a5c2d3eb7241508c2495aa2fccaab40106051e4442be51"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-protected-metadata-allocation/index.json",
+      "bytes": 35622,
+      "sha256": "b4dce6f74b8ffe834c99edded0df29a1045fdf4b4d2782a7cd7cff20b985f74f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-operand-link-reservation/evidence.zip",
+      "bytes": 34121,
+      "sha256": "3cc9132d181536ece11358b4a72a02b23c9bd095dce5d1a96d6f068cbd8e994e"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-operand-link-reservation/index.json",
+      "bytes": 15648,
+      "sha256": "91b043db5498035865a131abaad29b12c435ef1f244217b159740c75cda2ef91"
+    },
+    {
+      "path": "scripts/paired_convolution_lowering.py",
+      "bytes": 4093,
+      "sha256": "d3772bbb484e16ffa35d17cab7a760888ab14669bc338038cff4bff55e7bae17"
+    },
+    {
+      "path": "scripts/paired_prefix_bound.py",
+      "bytes": 8428,
+      "sha256": "ec47264f2e7332839d5887a42f313956c63b45d18fe2f66a8c0d43e55cdd6248"
+    },
+    {
+      "path": "scripts/paired_prefix_service.py",
+      "bytes": 8661,
+      "sha256": "ca681cb12db5c1b5cdee7389079b047284dd9003ae62668a9350eb73b7681798"
+    },
+    {
+      "path": "scripts/parametric_receiver_admission.py",
+      "bytes": 11642,
+      "sha256": "e40d4b047bd7780646cd16816dca7618776287b3f64539e2183936eead4dccb5"
+    },
+    {
+      "path": "scripts/partial_context_schedule.py",
+      "bytes": 8615,
+      "sha256": "16089ca86c07c335affa5cc7dc6a8c2131cda827e7fe7b96f370663f1a1b23e9"
+    },
+    {
+      "path": "scripts/protected_cohort_schedule.py",
+      "bytes": 10845,
+      "sha256": "8cefdbc0c568857deeb83087292aff52bf35475de3319b1f9006114910dd05e8"
+    },
+    {
+      "path": "scripts/receiver_spectral_information.py",
+      "bytes": 3472,
+      "sha256": "d6958c8c956dbc480552a5f181b8c7efc493bcb119f09c689353a6a916a5d4cb"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/reserved_operand_extension.py",
+      "bytes": 10709,
+      "sha256": "7ad6522df77eb72256f880caa437a322166ff5fbdf6f08a0bf720e7d3eeef926"
+    },
+    {
+      "path": "scripts/shared_shift_precision_gate.py",
+      "bytes": 11072,
+      "sha256": "bc5ff8828c5d7ff1786588904b978e214b3de520f16ef8b71ff4b0d2ced6693b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 20285,
+      "sha256": "8dd50cee038d9dcf4c7929282461ff32168484be65a0f53046a6e09917ca9f1b"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 26143,
+      "sha256": "1347bbeaae61ad9dbb4c4cdd43dbfdede62c9d738892faec996a4d8db115d6d4",
+      "payload_bytes": 74224,
+      "payload_sha256": "2cd3d5637f8156720c41bd7ab16bbaaa3ac7c705b4f51d32635a6026b11661a0"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 28372,
+      "sha256": "60e5c4aff991ca41432b135d86b13c6aacef41763143a9ce3e47942a639ff1ae",
+      "payload_bytes": 84562,
+      "payload_sha256": "a42d98a4b30ac758f644defafc1ea4fce1238ebc4f0ee08a23dc3549e631b77d"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 27531,
+      "sha256": "ef4fb5a48aef0d8b9a07eeed449e2a296ae83ea93ab40279a96085827a8f6675",
+      "payload_bytes": 76001,
+      "payload_sha256": "80d51f349ab4c299b8ac469064aead23f88af7df32b338db68e7af5a60cbf0e4"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50106853493,
+      "job": 154493036240,
+      "source_tag": "snapshot/protected-metadata-link-v1-20261217",
+      "source_commit": "cfd4d3de552d33ceb53c9a79231ec00689b481a0",
+      "attempt": 1,
+      "status": "completed/success"
+    },
+    {
+      "run": 50107267745,
+      "job": 154494507398,
+      "source_tag": "snapshot/protected-metadata-link-v2-20261217",
+      "source_commit": "3508b6cf6cfb1335156bdd91deb4bf635c896290",
+      "attempt": 1,
+      "status": "completed/success"
+    }
+  ]
+}
