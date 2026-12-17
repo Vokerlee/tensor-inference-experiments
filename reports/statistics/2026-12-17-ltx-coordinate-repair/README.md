@@ -105,3 +105,36 @@ compressed ledger; checking both archive and decoded digests fixed
 it. Later replays preserve the common controls and outcomes while
 adding the gain and complete panels. The [transfer replay](../2026-12-17-coordinate-repair-transfer)
 retains separate 4-bit and 8-bit cases.
+
+## Demand-driven escalation
+
+Start with the candidate run and the no-probe radius check. For a
+region that fails it, either obtain the full wide reference immediately,
+or acquire one panel per site and check again. If the second test
+fails, complete the full wide reference. Given the same arithmetic
+and no repacking, the wide-reference inventory for a rescued region
+is the number of panels probed. For a region still failing, it is the
+full panel count if acquired panels can be reused, or the full count
+plus the probes if they must be repeated. Subtract these totals from
+the immediate-fallback baseline. This comparison shares the cost
+of the original low-precision attempt in both policies.
+
+At tolerance 1/128 and radius factor 1.25, the energy-selected
+panel rescues 69 of 75 Winograd regions requiring escalation.
+Those cases would use 3,680 reference panels under immediate full
+fallback. Conditional acquisition uses 2,592 with reuse and
+2,784 if all probed panels in failed cases must be repeated.
+A fixed first panel uses 2,656 and 2,912 respectively. The 16
+direct cases requiring escalation have only one panel each and
+gain nothing in reference panel count. At 1/192, conditional
+acquisition with the energy-selected panel costs 4,256 instead of
+4,736 reference panels for Winograd if reuse is legal. With no
+reuse it costs 5,600 panels. The tighter test changes the ranking.
+
+Run `python3 scripts/audit_coordinate_repair_fallback.py` to
+recreate the 24 scope-matched inventories. These are counts of
+required reference panels. Different channels and spatial
+positions can have different K-block counts, filter-residency
+costs and timing. Candidate buffering, waiting, probe service,
+per-site panel selection and an implementable initial radius
+all affect whether escalation is advantageous.
