@@ -17,6 +17,7 @@ from ltx_norm2_lowering_comparison import EPSILON, compare, energy
 from measured_residual_ambiguity import compatible_alternatives, unresolved_direction
 from measured_residual_correction import prepare, singular_basis
 from protected_cell_geometry import controls, coordinate_envelope, optimize
+from protected_cell_raw_frames import restrict as restrict_raw_frames, verify as verify_raw_frames
 from protected_normalization_radius import point_limit
 from quantizer_cell_support import signed_cell
 
@@ -91,7 +92,7 @@ def named_witness(array):
     return packed,sha256(packed).hexdigest()
 
 
-def measure(source,raw,unit,fmt,spans,weights,head,wide,observed,direction,program):
+def measure(source,raw,unit,fmt,spans,weights,head,wide,observed,direction,program,frames):
     residual,lower,upper,codes = bounds(raw,spans,fmt,unit)
     tail = weights[~head]
     tail_response = program.response[~head]
@@ -113,6 +114,23 @@ def measure(source,raw,unit,fmt,spans,weights,head,wide,observed,direction,progr
     independently = sqrt_error(alternative_ref,alternative)
     np.testing.assert_allclose(independently,fit["final"],atol=2e-11,rtol=2e-8)
     ties = verify_quantizer(raw,spans,fmt,codes,other_source,revised==residual,unit)
+    raw_fit = None
+    raw_packed = None
+    if frames is not None:
+        verify_raw_frames(source,frames,256)
+        raw_lo,raw_hi = restrict_raw_frames(residual,lower,upper,frames,256)
+        raw_revised,raw_fit = optimize(residual,raw_lo,raw_hi,observed,weights,wide,candidate,head)
+        raw_candidate_source = codes-raw_revised
+        verify_raw_frames(raw_candidate_source,frames,256)
+        raw_fit["verified_ties"] = verify_quantizer(raw,spans,fmt,codes,raw_candidate_source,
+                                                   raw_revised==residual,unit)
+        raw_reference = weights@raw_candidate_source
+        np.testing.assert_allclose(energy(raw_revised),energy(residual),rtol=2e-9,atol=1e-15)
+        np.testing.assert_allclose(program.basis.T@raw_revised,part,rtol=2e-8,atol=2e-10)
+        np.testing.assert_allclose(raw_reference[head],wide[head],rtol=2e-8,atol=2e-10)
+        np.testing.assert_allclose(sqrt_error(raw_reference,candidate),raw_fit["final"],atol=2e-11,rtol=2e-8)
+        raw_packed,raw_fit["witness_sha256"] = named_witness(raw_revised)
+        raw_fit["flips"] = [k for k in DIVISORS if raw_fit["base"]*k<=1<raw_fit["final"]*k]
     outer = coordinate_envelope(residual,lower,upper,observed,tail,remaining)
     known = energy(wide[head])+len(wide)*EPSILON
     bound = point_limit(known,outer)**.5
@@ -120,7 +138,8 @@ def measure(source,raw,unit,fmt,spans,weights,head,wide,observed,direction,progr
     ambient = compatible_alternatives(source,residual,wide,weights,head,observed,direction,program)
     loose = max(z["squared_rms"] for z in ambient)**.5
     packed,digest = named_witness(revised)
-    return packed,dict(**fit,cell_energy_bound=outer,cell_chord_bound=bound,ambient=loose,
+    return packed,raw_packed,dict(**fit,cell_energy_bound=outer,cell_chord_bound=bound,ambient=loose,
+                       raw_frames=raw_fit,
                        verified_ties=ties, flips=[k for k in DIVISORS if fit["base"]*k<=1<fit["final"]*k],
                        witness_sha256=digest,terms=len(raw))
 
@@ -132,7 +151,7 @@ def sqrt_error(reference,candidate):
 def study():
     records = []
     witnesses = bytearray()
-    for case in wan(outputs=2*PANEL):
+    for case in wan(outputs=2*PANEL,raw_frames=True):
         slots = packets(case)
         exponent = frexp(float(np.max(np.abs(case.weights))))[1]
         weights = np.ldexp(case.weights,-exponent)
@@ -148,11 +167,16 @@ def study():
                 unit = max(1.,float(max(map(abs,raw))))
                 source = np.asarray(raw,dtype=float)/unit
                 wide = weights@source
+                frames = np.asarray(case.raw_frames[index],dtype=float)/unit if case.route=="winograd" else None
                 for fmt in FORMATS:
-                    packed,data = measure(source,raw,unit,fmt,slots,weights,head,wide,observed,direction,program)
+                    packed,extra,data = measure(source,raw,unit,fmt,slots,weights,head,wide,observed,
+                                                direction,program,frames)
                     records.append(dict(identity=case.identity, row=index, route=case.route,format=fmt,
                                         rank=rank,witness_offset=len(witnesses),**data))
                     witnesses.extend(packed)
+                    if extra is not None:
+                        data["raw_frames"]["witness_offset"] = len(witnesses)
+                        witnesses.extend(extra)
     assert len(records) == 48
     return records,witnesses
 
