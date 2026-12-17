@@ -10,7 +10,7 @@ from observed_receiver_box import Box, joint_risk, relu_box
 MAX_INT64 = (1 << 63) - 1
 
 
-def integer_matrix(source):
+def integer_matrix(source, allow_wide=False):
     if source.dtype == object:
         codes = source
     else:
@@ -27,7 +27,7 @@ def integer_matrix(source):
     cap = int(np.max(np.abs(aligned)))
     # Bound every partial sum, not just the final dot product.
     if cap**2 * aligned.shape[1] > MAX_INT64:
-        return None
+        return (np.asarray(aligned, dtype=object), exponent) if allow_wide else None
     return np.asarray(aligned, dtype=np.int64), exponent
 
 
@@ -62,8 +62,8 @@ def power_ceiling(gram):
     return min(row_bound, power)
 
 
-def prepare(weights):
-    compiled = integer_matrix(weights)
+def prepare(weights, allow_wide=False):
+    compiled = integer_matrix(weights, allow_wide)
     if compiled is None:
         return None
     matrix, exponent = compiled

@@ -129,7 +129,7 @@ def certify(receiver, observed, reference, lift, tail, scale, divisor_values):
 
 def study_case(case, readouts, aggregate):
     weights = case.exact_weights if case.exact_weights is not None else case.weights
-    compiled = prepare(weights)
+    compiled = prepare(weights, allow_wide=weights.shape[0] <= 4)
     if compiled is None:
         return dict(domain=case.domain, identity=case.identity, route=case.route, unavailable=len(case.inputs))
     matrix, exponent, gram = compiled
@@ -171,7 +171,8 @@ def study_case(case, readouts, aggregate):
                         if case.domain != "sana":
                             aggregate[f"{prefix}/wide_ticks"] += case.K128
     return dict(domain=case.domain, identity=case.identity, route=case.route,
-                coordinates=matrix.shape[1], lanes=matrix.shape[0], rows=rows)
+                coordinates=matrix.shape[1], lanes=matrix.shape[0], rows=rows,
+                wide_static_gram=matrix.dtype == object)
 
 
 def main():
@@ -182,6 +183,11 @@ def main():
     checked = controls()
     counters = Counter()
     cases = [study_case(case, readouts, counters) for case, readouts in fixtures()]
+    spatial = {(tuple(case["identity"]), case["route"]) for case in cases if case["domain"] == "sana"}
+    assert len(spatial) == 96
+    assert all((key, "im2col") in spatial and (key, "winograd") in spatial
+               for key, _ in spatial)
+    assert all("rows" in case for case in cases), "Each archived case needs an exact Gram representation"
     document = dict(controls=checked, cases=cases, counters=counters, numpy=np.__version__)
     args.output.mkdir(parents=True, exist_ok=False)
     payload = json.dumps(document, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
