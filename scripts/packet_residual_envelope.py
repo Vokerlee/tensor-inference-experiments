@@ -11,8 +11,11 @@ def partition(scale_groups, width, cap):
 
 def packet_gram(matrix, sizes):
     stops = np.cumsum((0, *sizes))
-    return np.stack([matrix[:, lo:hi] @ matrix[:, lo:hi].T
-                     for lo, hi in zip(stops[:-1], stops[1:], strict=True)])
+    output = np.empty((len(sizes), matrix.shape[0], matrix.shape[0]), dtype=matrix.dtype)
+    for index, (lo, hi) in enumerate(zip(stops[:-1], stops[1:], strict=True)):
+        packet = matrix[:, lo:hi]
+        output[index] = packet @ packet.T
+    return output
 
 
 def energy_groups(residuals, sizes):
@@ -62,7 +65,7 @@ def query(gram, energies, iterations=10):
     if not np.any(active):
         return dict(witness=0., lower_relaxation=0., upper=0., weights=np.ones(len(gram)),
                     direction=np.zeros(gram.shape[1]))
-    subset, budget = gram[active], energies[active]
+    subset, budget = (gram if np.all(active) else gram[active]), energies[active]
     moments = np.trace(subset, axis1=1, axis2=2) / gram.shape[1]
     initial = moments.copy()
     floor = initial * 2.0**-48

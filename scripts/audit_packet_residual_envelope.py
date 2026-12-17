@@ -90,9 +90,9 @@ def inspect_case(case, counters):
     for cap in PACKETS:
         sizes = partition(case.scale_groups, matrix.shape[1], cap)
         starts = np.cumsum((0, *sizes))
-        grams = packet_gram(matrix, sizes).astype(object)
-        float_gram = np.asarray(grams, dtype=np.float64)
-        gram_scale = max(float(np.max(np.abs(float_gram))), 1.)
+        grams = packet_gram(matrix, sizes)
+        float_gram = grams.astype(np.float64)
+        gram_scale = max(abs(float(float_gram.min())), abs(float(float_gram.max())), 1.)
         float_gram /= gram_scale
         profiles = shift_profiles(float_gram, sizes)
         certificates = {name: PacketCeiling.compile(grams, exponent_values, exponent)
