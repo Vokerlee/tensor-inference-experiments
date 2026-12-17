@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50179564165,
+  "job": 154748556248,
+  "source_tag": "snapshot/rounded-shared-contribution-v2-20261218",
+  "source_commit": "5220645af67b53e08e3e4301a6089345c8e562e3",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/rounded-shared-contribution.yml",
+      "bytes": 2837,
+      "sha256": "e8bc86b5e945dd5433977a1106dc8d46d27e3cd0ed475d8936d92d6b452f2216"
+    },
+    {
+      "path": "scripts/audit_rounded_shared_contribution.py",
+      "bytes": 10425,
+      "sha256": "16767743b60d6b1eb060598d243fbb4fe4935a0ba4416c3c8107241a96b5d5b9"
+    },
+    {
+      "path": "scripts/ltx_common_mode_gate.py",
+      "bytes": 8347,
+      "sha256": "d72c91bd9a8996ae79227b5f685993f6693542ed20f70f7daeb983067ce6c792"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json",
+      "bytes": 97445,
+      "sha256": "59484738246a6c945688ba340b569a8073446d2661acf1690c8060b121660b3b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator000-spatial-f2-operands.npz",
+      "bytes": 512322,
+      "sha256": "d84c51902bfd1eb51509124d41262a601fade18f0d7676dbac3b7a27c991a55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz",
+      "bytes": 601920,
+      "sha256": "b93b692aa23f40d23ec40dd0272bef1a4c88a385382e6b3237892eb901804968"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator039-spatial-f2-operands.npz",
+      "bytes": 770713,
+      "sha256": "86ffab418ecf6305cac259a69d71a552a2a4535bdfabd41ef4859459beb62314"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json",
+      "bytes": 63890,
+      "sha256": "edacab080eec10fd5211383dac070196651de46327b923ba0bf38e39c300585b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call000.npz",
+      "bytes": 75882,
+      "sha256": "5a67892039c5e7518c629e35a9007fdf3aca137671ddfb48c853f1a050afd382"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz",
+      "bytes": 145812,
+      "sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call039.npz",
+      "bytes": 292554,
+      "sha256": "81d0d7aced230b01a4223da34d859469b90847928e6fee3a19f6435652afa3eb"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 4887,
+      "sha256": "466f8083b2c213c7e572d9972a012cd33334c376e02691ca626cd382716ea9fa"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 10613,
+      "sha256": "30538ac029b1f44866c10c85a9ff2577861ec910771f6d542326e2a84f624d35",
+      "payload_bytes": 49085,
+      "payload_sha256": "e78514f3c5a6dc3151360d55356e4c34f2bf6fc96b41c57d023da0c199417e52"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 9575,
+      "sha256": "cb0e1b45c907e9281e245d940cb8a6a79cb248991ff894f5201ebb8027722a3c",
+      "payload_bytes": 47757,
+      "payload_sha256": "4130576451c83cbb74644bdf2fcf89dfc94e4b70a47cd717718f5f8aa38b2d52"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50179141498,
+      "job": 154747116771,
+      "source_tag": "snapshot/rounded-shared-contribution-20261218",
+      "source_commit": "e3e6ffedec3db39a638c8c05011f3dd09d281869",
+      "status": "completed/success"
+    }
+  ]
+}
