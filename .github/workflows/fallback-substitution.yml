@@ -1,0 +1,45 @@
+name: Fallback substitution verification
+run-name: Fallback substitution at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/fallback-substitution-*
+
+permissions:
+    contents: read
+
+jobs:
+    fallback-substitution:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/fallback-substitution.yml
+                      /scripts/audit_fallback_substitution.py
+                      /scripts/fallback_substitution.py
+                      /scripts/exact_operand_gap.py
+                      /scripts/exact_gap_recourse.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit fallback substitution and receiver choices
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 150
+                  /usr/bin/time -v timeout 180s python scripts/audit_fallback_substitution.py --output results/fallback-substitution
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/fallback-substitution ]]; then
+                      python scripts/research_log_capsule.py results/fallback-substitution
+                  fi
