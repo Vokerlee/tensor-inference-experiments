@@ -22,17 +22,57 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/operand-link-reservation.yml
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
+                      /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
+                      /reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip
+                      /reports/statistics/2026-12-17-paired-prefix-bound/index.json
+                      /reports/statistics/2026-12-17-protected-cohort-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-protected-cohort-schedule/index.json
+                      /scripts/bf16_common_lattice.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_exponent_graph.py
+                      /scripts/conv_relative_sign_ranges.py
+                      /scripts/conv_scale_window.py
+                      /scripts/fragment_transport.py
+                      /scripts/inverse_state_schedule.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_gemm_causal_scales.py
+                      /scripts/learned_operand_link.py
+                      /scripts/learned_paired_prefix.py
+                      /scripts/learned_protected_cohorts.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_inverse_capacity_replay.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_resident_context_replay.py
+                      /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_static_padding_bank.py
                       /scripts/operand_link_reservation.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/paired_prefix_service.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/partial_context_schedule.py
+                      /scripts/protected_cohort_schedule.py
+                      /scripts/receiver_spectral_information.py
                       /scripts/research_log_capsule.py
+                      /scripts/shared_shift_precision_gate.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Verify wide fallback and operand transactions
+            - name: Compare reserved wide service and packed placement
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  mkdir -p results/operand-link-reservation
-                  /usr/bin/time -v timeout 180s python -c 'import json, sys; sys.path.insert(0, "scripts"); from operand_link_reservation import controls; print(json.dumps({"controls": controls()}))' > results/operand-link-reservation/report.json
+                  /usr/bin/time -v timeout 180s python scripts/learned_operand_link.py --output results/operand-link-reservation
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
