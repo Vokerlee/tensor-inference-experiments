@@ -11,7 +11,8 @@ from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, load_norm_operator, norm_sources
-from normalized_contrast_bound import Region, difference, dot, hessian_norm, jacobian_gap, norm, normalize, silu
+from normalized_contrast_bound import (Region, difference, dot, hessian_norm, jacobian_gap, norm,
+                                       normalize, silu, single_scale_contrast)
 from normalized_receiver_bounds import rms_energy_bounds
 
 
@@ -90,6 +91,13 @@ def controls():
         explicit = abs((xx+yy)/2)+hypot((xx-yy)/2,xy)
         assert isclose(explicit,jacobian_gap(left,right,epsilon),abs_tol=1e-14)
         checked += 1
+    for left,right in product(product(range(-3,4),repeat=2),repeat=2):
+        fused=single_scale_contrast(left,right,epsilon)
+        if fused is not None:
+            got,cap,_=fused
+            full=difference(normalize(left,epsilon),normalize(right,epsilon))
+            assert norm(difference(full,got)) <= cap+1e-14
+            checked += 1
     return checked
 
 
@@ -126,8 +134,16 @@ def contrast_evidence(x0,x1,y0,y1,epsilon,composed=False):
                        mean_only=min(baseline,common_only,g.local_gap_bound(a,b,c,a+b)))
         assert all(cap+1e-10 >= actual for cap in options.values())
         bounds[str(factor)] = options
+    fused = single_scale_contrast(y0,y1,epsilon) if not composed else None
+    fused_result = None
+    if fused is not None:
+        estimated, cap, imbalance = fused
+        introduced = norm(difference(candidate,estimated))
+        assert introduced <= cap+1e-10
+        fused_result = dict(candidate=norm(estimated), cap=cap, actual=introduced,
+                            total=norm(difference(truth,estimated)), imbalance=imbalance)
     return dict(actual=actual, reference=norm(truth), candidate=norm(candidate),
-                geometry=(left,right,common,differential), bounds=bounds)
+                geometry=(left,right,common,differential), bounds=bounds, single_scale=fused_result)
 
 
 def pool(edges):
@@ -142,9 +158,26 @@ def pool(edges):
             caps[factor][mode] = dict(cap=bound, admissions=[k for k in DIVISORS
                                                               if candidate > (k+1)*bound+1e-10])
             assert all(error*k*k <= reference for k in caps[factor][mode]["admissions"])
+    fused = [edge["single_scale"] for edge in edges]
+    extra = {}
+    if all(item is not None for item in fused):
+        cap = sqrt(fsum(item["cap"]**2 for item in fused))
+        actual_fused = sqrt(fsum(item["actual"]**2 for item in fused))
+        observed = sqrt(fsum(item["candidate"]**2 for item in fused))
+        total = sqrt(fsum(item["total"]**2 for item in fused))
+        passes = [k for k in DIVISORS if observed > (k+1)*cap+1e-10]
+        assert all(actual_fused*k <= candidate for k in passes)
+        final_caps = {
+            factor:[k for k in DIVISORS
+                    if observed > (k+1)*(cap+row["shared"]["cap"])+1e-10]
+            for factor,row in caps.items()
+        }
+        assert all(total*k <= sqrt(reference) for entries in final_caps.values() for k in entries)
+        extra = dict(single_scale=dict(bound=cap, actual=actual_fused, admitted=passes, total=final_caps,
+                                       largest_imbalance=max(item["imbalance"] for item in fused)))
     return dict(error=error, reference=reference, observed=candidate,
                 actual=[k for k in DIVISORS if reference>0 and error*k*k <= reference],
-                caps=caps)
+                caps=caps) | extra
 
 
 def study():
