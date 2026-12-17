@@ -108,9 +108,9 @@ class Observations:
 def initial_tasks(releases, packed):
     tasks = []
     for pair, ready in packed.items():
-        lhs, rhs = releases[2 * pair], releases[2 * pair + 1]
+        rhs = releases[2 * pair + 1]
         for word in range(32, 48):
-            tasks.append(Task(max(lhs[word], rhs[word]), pair, "raw", word, 48))
+            tasks.append(Task(rhs[word], pair, "raw", word, 16))
         tasks.append(Task(ready, pair, "residual", 0, 256))
     return tasks
 
@@ -207,9 +207,9 @@ def simulate(releases, admitted, profile, priority="protected", hint_delay=1, ob
         pair = row // 2
         for i, stamp in enumerate(words):
             stop = consumed[row][i]
-            if i >= 32 and pair in packed:
+            if i >= 32 and row % 2 and pair in packed:
                 stop = max(stop, station.ends(pair, "raw", i) or 0)
-                if row % 2 and packed[pair] <= station.cut[pair]:
+                if packed[pair] <= station.cut[pair]:
                     stop = max(stop, packed[pair], station.ends(pair, "residual", 0) or 0)
             raw.append((stamp, stop, WORD_BYTES))
         if row % 2 and pair in packed and packed[pair] < station.cut[pair]:
