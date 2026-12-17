@@ -6,12 +6,12 @@ import gzip
 from hashlib import sha256
 from itertools import product
 import json
-from math import cos, fsum, isclose, sin, sqrt
+from math import cos, exp, fsum, isclose, sin, sqrt
 from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, load_norm_operator, norm_sources
-from normalized_contrast_bound import Region, difference, dot, hessian_norm, norm, normalize
+from normalized_contrast_bound import Region, difference, dot, hessian_norm, jacobian_gap, norm, normalize
 from normalized_receiver_bounds import rms_energy_bounds
 
 
@@ -55,6 +55,7 @@ def controls():
             difference(normalize(y0,epsilon),normalize(y1,epsilon))))
         left,right,common,diag = error_geometry(x0,x1,y0,y1)
         assert all(bound+1e-13 >= truth for bound in r.bounds(left,right,common,diag))
+        assert r.local_gap_bound(left,right,common,diag)+1e-13 >= truth
         checked += 1
 
     r = Region.from_outputs((1.,1.),(1.,1.),epsilon)
@@ -63,7 +64,22 @@ def controls():
     r = Region.from_outputs((1.,1.),(1.,1.001),epsilon)
     separate,mixed = r.bounds(.01,.01,.01,0.)
     assert mixed < separate/500
-    return checked+2
+    a,b = (1.,1.),(-1.,-1.)
+    assert jacobian_gap(a,b,epsilon) == 0
+    region = Region.from_outputs(a,b,epsilon)
+    assert region.local_gap_bound(.01,.01,.01,0.) < region.bounds(.01,.01,.01,0.)[1]/1000
+
+    def observed_change(step, activation):
+        base = tuple(activation(normalize(v,epsilon)) for v in (a,b))
+        changed = tuple(activation(normalize((v[0]+step,v[1]-step),epsilon)) for v in (a,b))
+        return norm(difference(difference(*base),difference(*changed)))
+
+    def silu(v):
+        return tuple(x/(1+exp(-x)) for x in v)
+
+    assert isclose(observed_change(.01,tuple)/observed_change(.005,tuple),4.,rel_tol=1e-3)
+    assert isclose(observed_change(.01,silu)/observed_change(.005,silu),2.,rel_tol=1e-3)
+    return checked+6
 
 
 def error_geometry(x0,x1,y0,y1):
@@ -90,8 +106,11 @@ def contrast_evidence(x0,x1,y0,y1,epsilon):
         baseline = min(separated,fsum(independent))
         _, differential_only = g.bounds(a,b,(a+b)/2,d)
         _, common_only = g.bounds(a,b,c,a+b)
-        options = dict(independent=baseline, shared=min(baseline,mixed),
-                       difference_only=min(baseline,differential_only), mean_only=min(baseline,common_only))
+        local = g.local_gap_bound(a,b,c,d)
+        options = dict(independent=baseline, segment=min(baseline,mixed),
+                       local=min(baseline,local), shared=min(baseline,mixed,local),
+                       difference_only=min(baseline,differential_only,g.local_gap_bound(a,b,(a+b)/2,d)),
+                       mean_only=min(baseline,common_only,g.local_gap_bound(a,b,c,a+b)))
         assert all(cap+1e-10 >= actual for cap in options.values())
         bounds[str(factor)] = options
     return dict(actual=actual, reference=norm(truth), candidate=norm(candidate),

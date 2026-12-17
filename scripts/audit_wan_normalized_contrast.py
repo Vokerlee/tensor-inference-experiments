@@ -95,7 +95,8 @@ def bound_results(y, bounds, native):
         error,_ = rms_energy_bounds(length,radius,(-radius,radius),len(y[0])*EPSILON,len(y[0]))
         individual.append(sqrt(error))
     cap = min(independent,sum(individual))
-    answers = dict(independent=cap,shared=min(cap,mixed))
+    local = comparison.local_gap_bound(a,b,c,d)
+    answers = dict(independent=cap,segment=min(cap,mixed),local=min(cap,local),shared=min(cap,mixed,local))
     return {key: dict(cap=value, passes=[k for k in DIVISORS
                                          if native["candidate"] > (k+1)*value+1e-10])
             for key,value in answers.items()}
