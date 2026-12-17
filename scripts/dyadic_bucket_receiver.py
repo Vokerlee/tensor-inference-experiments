@@ -50,6 +50,50 @@ def split_energy(matrix, signs, layout, sizes, scheme):
 
 
 @dataclass(frozen=True)
+class BucketGeometry:
+    order: np.ndarray
+    starts: np.ndarray
+    signs: np.ndarray
+    exponent: int
+    grams: tuple
+    responses: tuple
+    counts: tuple
+
+    @classmethod
+    def prepare(cls, matrix, layout, signs, exponent, observation):
+        order = np.asarray([lane for group in layout.groups for lane in group])
+        starts = np.cumsum((0, *layout.sizes[:-1]))
+        signed = matrix[:, order] * signs[order]
+        grams, responses, counts = [], [], []
+        for bucket in range(observation.count):
+            mask = observation.labels == bucket
+            columns = matrix[:, mask]
+            grams.append((columns @ columns.T).astype(object))
+            counts.append(np.add.reduceat(mask[order].astype(int), starts))
+            response = np.add.reduceat(signed * mask[order], starts, axis=1)
+            responses.append(response.astype(object))
+        return cls(order, starts, signs[order], exponent, tuple(grams), tuple(responses), tuple(counts))
+
+    def weighted(self, powers):
+        assert len(powers) == len(self.grams) and min(powers) >= 0
+        # The metric has diagonal entries 2**power in the original
+        # residual domain. Use integer reciprocals on a common scale.
+        up = max(powers)
+        scale = 1 << up
+        inverse = tuple(1 << (up - power) for power in powers)
+        gram = sum(factor * block for factor, block in zip(inverse, self.grams, strict=True))
+        responses = sum(factor * block for factor, block in zip(inverse, self.responses, strict=True))
+        counts = sum(factor * block for factor, block in zip(inverse, self.counts, strict=True))
+        common = lcm(*map(int, counts))
+        factors = tuple(common // int(count) for count in counts)
+        lift = responses * np.asarray(factors, dtype=object)
+        tail = common * gram - lift @ responses.T
+        receiver = PartitionReceiver.from_lift(self.order, self.starts, self.signs, common, factors, lift, tail,
+                                               self.exponent)
+        return WeightedGroupReceiver(receiver, tuple(powers), scale, lift, tuple(map(int, tail.diagonal())))
+
+
+@dataclass(frozen=True)
 class WeightedGroupReceiver:
     receiver: PartitionReceiver
     powers: tuple[int, ...]
@@ -59,23 +103,7 @@ class WeightedGroupReceiver:
 
     @classmethod
     def compile(cls, matrix, layout, signs, exponent, observation, powers):
-        assert len(powers) == observation.count and min(powers) >= 0
-        # The metric has diagonal entries 2**power in the original
-        # residual domain. Use integer reciprocals on a common scale.
-        up = max(powers)
-        scale = 1 << up
-        inverse = np.asarray([1 << (up - powers[int(bucket)]) for bucket in observation.labels], dtype=object)
-        order = np.asarray([lane for group in layout.groups for lane in group])
-        starts = np.cumsum((0, *layout.sizes[:-1]))
-        denominators = tuple(map(int, np.add.reduceat(inverse[order], starts)))
-        common = lcm(*denominators)
-        factors = tuple(common // count for count in denominators)
-        weighted = matrix * inverse
-        responses = np.add.reduceat(weighted[:, order] * signs[order], starts, axis=1)
-        lift = responses * np.asarray(factors, dtype=object)
-        tail = common * (weighted @ matrix.T) - lift @ responses.T
-        receiver = PartitionReceiver.from_lift(order, starts, signs[order], common, factors, lift, tail, exponent)
-        return cls(receiver, tuple(powers), scale, lift, tuple(map(int, tail.diagonal())))
+        return BucketGeometry.prepare(matrix, layout, signs, exponent, observation).weighted(powers)
 
     def remaining(self, sums, energies):
         weighted = sum(int(value) << power for value, power in zip(energies, self.powers, strict=True))

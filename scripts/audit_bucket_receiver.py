@@ -13,7 +13,7 @@ from audit_address_observer import frozen_layouts, frozen_partition, identity_ke
 from audit_receiver_partitions import fixtures, positions
 from dyadic_activation_codebook import E2M1, E4M3FN
 from dyadic_bucket_receiver import (
-    BucketObservation, CenteredBuckets, WeightedGroupReceiver, compress_energies, split_energy,
+    BucketGeometry, BucketObservation, CenteredBuckets, WeightedGroupReceiver, compress_energies, split_energy,
 )
 from dyadic_packet_ceiling import minimum_bound
 from dyadic_partition_receiver import relative_risk
@@ -182,12 +182,11 @@ def assess(case, frozen, counters):
         baseline = WeightedGroupReceiver.compile(matrix, layout, signs, exponent, pooled, (0,))
         for scheme in CUTS:
             observation = pooled if scheme == "pooled" else split_energy(matrix, signs, layout, sizes, scheme)
-            unit = baseline if scheme == "pooled" else WeightedGroupReceiver.compile(
-                matrix, layout, signs, exponent, observation, (0, 0))
-            plans = [unit]
-            if scheme != "pooled":
-                plans.extend(WeightedGroupReceiver.compile(matrix, layout, signs, exponent, observation, powers)
-                             for powers in WEIGHTED)
+            if scheme == "pooled":
+                plans = [baseline]
+            else:
+                geometry = BucketGeometry.prepare(matrix, layout, signs, exponent, observation)
+                plans = [geometry.weighted(powers) for powers in ((0, 0), *WEIGHTED)]
             centered = CenteredBuckets.compile(layout, observation)
             rows = []
             for name, values in cases.items():
@@ -266,7 +265,11 @@ def main():
     args.output.resolve().relative_to(ROOT / "results")
     checked = controls()
     frozen, counters = frozen_layouts(), Counter()
-    cases = [assess(case, frozen[identity_key(case)], counters) for case in fixtures()]
+    cases = []
+    for case in fixtures():
+        cases.append(assess(case, frozen[identity_key(case)], counters))
+        if len(cases) % 25 == 0:
+            print(f"Verified {len(cases)} learned geometry cases", flush=True)
     assert len(cases) == len(frozen) == 199
     report = dict(controls=checked, cases=cases, counts=counters, numpy=np.__version__)
     args.output.mkdir(parents=True, exist_ok=False)
