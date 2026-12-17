@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-streamed-inverse-service.yml
                       /scripts/audit_ltx_streamed_inverse_service.py
+                      /scripts/receiver_service_admission.py
                       /scripts/inverse_state_schedule.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/ltx_norm2_lowering_comparison.py
