@@ -23,10 +23,15 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/operand-link-reservation.yml
                       /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/report.json.gz
                       /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
                       /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
                       /reports/statistics/2026-12-17-learned-gemm-causal-scales/evidence.zip
                       /reports/statistics/2026-12-17-learned-gemm-causal-scales/index.json
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
                       /reports/statistics/2026-12-17-paired-prefix-bound/evidence.zip
                       /reports/statistics/2026-12-17-paired-prefix-bound/index.json
                       /reports/statistics/2026-12-17-protected-cohort-schedule/evidence.zip
@@ -51,6 +56,7 @@ jobs:
                       /scripts/ltx_inverse_capacity_replay.py
                       /scripts/ltx_lowering_receiver_comparison.py
                       /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_operand_link.py
                       /scripts/ltx_resident_context_replay.py
                       /scripts/ltx_sparse_result_frontier.py
                       /scripts/ltx_static_padding_bank.py
