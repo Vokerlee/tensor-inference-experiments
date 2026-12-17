@@ -36,6 +36,7 @@ class TrialPacking:
     prefix: int
     flag_ticks: int
     pack_first: bool = True
+    output_slots: int = 0
 
 
 class Program:
@@ -51,6 +52,7 @@ class Program:
         self.prepared_ends = []
         self.prepared_leases = []
         self.staged = []
+        self.packed_leases = []
         self.matrix_starts = []
         self.matrix_returns = []
         self.cast = None
@@ -124,7 +126,7 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     assert wino or (winograd_tail is None and prepared_store is None and trial_packing is None)
     if trial_packing is not None:
         assert prepared_store is None and not observe_ticks and not source_observe_ticks
-        assert trial_packing.prefix >= 0 and trial_packing.flag_ticks >= 0
+        assert trial_packing.prefix >= 0 and trial_packing.flag_ticks >= 0 and trial_packing.output_slots >= 0
     order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
     plan = plan_for(row, "winograd" if wino else "joint", order)
     _, durations, jobs, targets, _ = plan
@@ -161,6 +163,8 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
         flag_before = None
         if trial and not tentative:
             flag_before = program.add("pack_flag", trial_packing.flag_ticks, (ready,), server="pack_flag")
+        output_slots = trial_packing.output_slots if trial else 0
+        packed = None
         for _ in range(1 if tentative else cast_counts[cut]):
             earlier = () if program.cast is None else ((program.cast, interval),)
             credit = previous(program.staged, cast_slots)
@@ -170,8 +174,11 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
                                       (ready, credit), server="prepared_read")
             launch = program.add("cast_launch", 0, (encoded, credit), earlier)
             program.cast = launch
-            previous_issue = program.last.get("matrix")
-            dependencies = (previous_issue, previous(program.staged, 1))
+            if output_slots:
+                packed_credit = program.packed_leases[-output_slots][1] if len(program.packed_leases) >= output_slots else None
+                dependencies = (packed_credit, previous(program.staged, 1))
+            else:
+                dependencies = (program.last.get("matrix"), previous(program.staged, 1))
             if tentative:
                 # The attempt is scheduled regardless of its eventual width.
                 # A packed code cannot be issued, even on a false predicted
@@ -182,6 +189,9 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
             else:
                 done = program.add("cast_commit", 0, dependencies, ((launch, latency),))
             program.staged.append(done)
+            if output_slots:
+                assert packed is None
+                packed = done
         for serial in range(count):
             credit = previous(program.matrix_starts, spec["lhs_slots"])
             operand = None
@@ -190,6 +200,10 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
                                       (gate, credit), server="prepared_read")
             staged = program.add("input_ready", 0, (gate, previous(program.staged, 1), credit, operand, flag_before))
             feed = program.token("F", staged)
+            if packed is not None and serial == 0:
+                # A useful packed value leaves its slot upon transfer.
+                # When the flag rejects it, no narrow payload is retained.
+                program.packed_leases.append((packed, feed if cast_counts[cut] else packed))
             terminal = serial == count - 1 and cut in targets
             credit = previous(program.matrix_returns, spec["pending_slots"]) if terminal else None
             start = program.add("issue_start", 0, (feed, credit, program.last.get("matrix")))
