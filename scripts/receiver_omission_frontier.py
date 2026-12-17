@@ -98,6 +98,12 @@ def independent_tiles(options, references, divisor):
     return sum(option.issues for option in selected), sum(option.error for option in selected), tuple(selected)
 
 
+def checkpoint_budgets(prefix_budgets, step):
+    """Only enforce receiving error at complete group boundaries."""
+    return tuple(value if (i + 1) % step == 0 or i + 1 == len(prefix_budgets) else float("inf")
+                 for i, value in enumerate(prefix_budgets))
+
+
 def greedy_prefix(options, prefix_budgets):
     selected, issues, spent = [], 0, 0
     for choices, ceiling in zip(options, prefix_budgets, strict=True):
@@ -148,4 +154,6 @@ def controls():
     references, errors, scale = exact_lattice(((1.0, ((1.0,),)), (0.0, ((2.0**-54,),))))
     assert scale == 2**54 and sum(row[0][0] for row in errors) == sum(references) + 1
     assert not admits(sum(row[0][0] for row in errors), sum(references), 1)
-    return checked + 1
+    assert checkpoint_budgets((3, 5, 6, 8), 2) == (float("inf"), 5, float("inf"), 8)
+    assert checkpoint_budgets((3, 5, 6), 2) == (float("inf"), 5, 6)
+    return checked + 3
