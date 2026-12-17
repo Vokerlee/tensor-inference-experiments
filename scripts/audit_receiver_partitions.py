@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from dyadic_partition_receiver import PartitionReceiver
+from dyadic_partition_receiver import PartitionReceiver, relative_risk
 from dyadic_signed_observer import exact_outputs, prepare, square_norm
 from dyadic_signed_packet_ceiling import packet_signs
 from learned_rank_geometry_inputs import gemm, sana, wan
@@ -44,7 +44,8 @@ def controls():
                 for src in product((-3, -1, 0, 2), repeat=5):
                     delta = np.asarray(src, dtype=object)
                     actual = square_norm(matrix @ delta)
-                    for bound, scale in compiled.bounds(delta, square_norm(delta)).values():
+                    sums, remaining = compiled.observe(delta, square_norm(delta))
+                    for bound, scale in compiled.bounds(sums, remaining).values():
                         assert actual * scale <= bound
                         checked += 1
     scores = (1, 5, 0, 3, 5, 2, 2)
@@ -204,7 +205,9 @@ def assess(case, counters, root_signs, examples, upstream):
             for bits in FORMATS:
                 for index, (y, r, residual) in enumerate(zip(candidate[bits], reference, errors[bits], strict=True)):
                     error, signal, observed = square_norm(y-r), square_norm(r), square_norm(y)
-                    bound = certificate.bounds(residual, square_norm(residual))
+                    sums, remaining = certificate.observe(residual, square_norm(residual))
+                    bound = certificate.bounds(sums, remaining)
+                    diagnostic = certificate.diagnostic(sums, remaining, y, observed)
                     assert all(error * denominator <= upper for upper, denominator in bound.values())
                     distinguished = None
                     adverse = None
@@ -221,11 +224,20 @@ def assess(case, counters, root_signs, examples, upstream):
                                            encoded=encoded[bits][index], labels=labels.tolist(),
                                            signs=signs.tolist(), widths=sizes)
                     decisions = {}
+                    oracle = {}
                     for divisor in DIVISORS:
                         exact = error * divisor**2 <= signal
                         accepted = {kind: (divisor+1)**2 * upper <= observed * denominator
                                     for kind, (upper, denominator) in bound.items()}
                         assert exact or not any(accepted.values())
+                        if diagnostic is not None:
+                            dual, witness = relative_risk(diagnostic, divisor)
+                            assert witness <= dual + 1e-9 and dual-witness <= max(1., abs(dual)) * 1e-8
+                            oracle[divisor] = (dual, witness)
+                            accepted["full-ellipsoid"] = bool(dual < -1e-10)
+                            accepted["adverse-ellipsoid"] = bool(witness > 1e-9)
+                            assert not accepted["full-ellipsoid"] or exact
+                            assert not accepted["adverse-ellipsoid"] or not accepted["packed16"]
                         prefix = f"{case.domain}/{case.route}/{case.receiver}/{name}/{budget}/{bits}/{divisor}"
                         counters[f"{prefix}/cases"] += 1
                         counters[f"{prefix}/actual"] += int(exact)
@@ -246,7 +258,7 @@ def assess(case, counters, root_signs, examples, upstream):
                         decisions[divisor] = accepted
                     rows.append(dict(bits=bits, row=index, error=error, energy=signal, bounds=bound,
                                      decisions=decisions, distinguished=distinguished, adverse=adverse,
-                                     single_axis=single_axis, example=example))
+                                     single_axis=single_axis, example=example, oracle=oracle))
             reports.append(dict(order=name, budget=budget, counts=counts, rows=rows,
                                 trace=certificate.tail_trace, ceiling=certificate.tail_ceiling,
                                 tail_denominator=certificate.common))
