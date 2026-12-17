@@ -13,8 +13,14 @@ jobs:
     ltx-source-state:
         runs-on: ubuntu-24.04
         timeout-minutes: 5
+        strategy:
+            fail-fast: false
+            max-parallel: 2
+            matrix:
+                profile: [baseline, "128/1", "256/2", "512/4", "1024/8"]
         env:
             PYTHONDONTWRITEBYTECODE: "1"
+            PROFILE: ${{ matrix.profile }}
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
               with:
@@ -24,6 +30,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-source-state.yml
                       /scripts/audit_ltx_source_state.py
+                      /scripts/audit_ltx_source_reveal.py
                       /scripts/conv_bank_deadlines.py
                       /scripts/ltx_banked_lowering_schedule.py
                       /scripts/ltx_norm2_lowering_comparison.py
@@ -31,6 +38,8 @@ jobs:
                       /scripts/research_log_capsule.py
                       /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json
                       /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-source-state/index.json
+                      /reports/statistics/2026-12-17-ltx-source-state/evidence.zip
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
@@ -39,10 +48,17 @@ jobs:
               with:
                   python-version: "3.12.16"
             - name: Audit the common source and preparation buffer
+              if: matrix.profile == 'baseline'
               run: |
                   ulimit -v 524288
                   ulimit -t 90
                   timeout 100s python scripts/audit_ltx_source_state.py --output results/ltx-source-state
+            - name: Audit a late exact source consumer
+              if: matrix.profile != 'baseline'
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  timeout 100s python scripts/audit_ltx_source_reveal.py --shape "$PROFILE" --output results/ltx-source-state/reveal
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
