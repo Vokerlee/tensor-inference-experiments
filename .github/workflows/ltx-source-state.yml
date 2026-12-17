@@ -1,0 +1,52 @@
+name: LTX source retention and prepared state verification
+run-name: LTX source state at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-source-state-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-source-state:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-source-state.yml
+                      /scripts/audit_ltx_source_state.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json
+                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit the common source and preparation buffer
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  timeout 100s python scripts/audit_ltx_source_state.py --output results/ltx-source-state
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/ltx-source-state ]]; then
+                      python scripts/research_log_capsule.py results/ltx-source-state
+                  fi
