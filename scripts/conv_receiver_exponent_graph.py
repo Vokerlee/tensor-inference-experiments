@@ -14,17 +14,19 @@ from conv_scale_window import HEADER_BITS, TAG_BITS, encoded_window, project
 
 
 WIDTHS = (1, 2, 3)
+ACCUMULATOR_BITS = (22, 23, 24)
 WEIGHT_SHIFTS = tuple(int(y in (0, 3)) + int(x in (0, 3)) for y, x in product(range(4), repeat=2))
 FANS = tuple(tuple(i for i in range(16) if v[i // 4] * h[i % 4]) for v, h in product(AT, repeat=2))
 
 
 def distances(n, fans, span):
-    inf = span * n + 1
+    spans = [span] * len(fans) if isinstance(span, int) else span
+    inf = max(spans) * n + 1
     steps = [[0 if i == j else inf for j in range(n)] for i in range(n)]
-    for fan in fans:
+    for fan, cap in zip(fans, spans, strict=True):
         for i, j in product(fan, repeat=2):
             if i != j:
-                steps[i][j] = span
+                steps[i][j] = min(steps[i][j], cap)
     for k in range(n):
         for i, j in product(range(n), repeat=2):
             steps[i][j] = min(steps[i][j], steps[i][k] + steps[k][j])
@@ -85,6 +87,40 @@ def profiles(lower, graph, span):
             "physical_fans": [x - w for x, w in zip(fan_physical, WEIGHT_SHIFTS, strict=True)]}
 
 
+def compiled_spans(recoded, bits, signed_width):
+    limit = (1 << (signed_width - 1)) - 1
+    codes = (1 << (bits - 1)) - 1
+    weight_norms = [[sum(map(abs, lane)) for lane in kernels] for _, kernels, _ in recoded]
+    spans = []
+    for fan in FANS:
+        norm = codes * max(sum(weight_norms[index][lane] for index in fan) for lane in range(4))
+        if norm > limit:
+            return None
+        spans.append((limit // norm).bit_length() - 1 if norm else 256)
+    return spans
+
+
+def width_cases(recoded, lower, bits, wide):
+    physical = [a + w for a, w in zip(lower, WEIGHT_SHIFTS, strict=True)]
+    for width in ACCUMULATOR_BITS:
+        spans = compiled_spans(recoded, bits, width)
+        if spans is None:
+            continue
+        joint = graph_floor(physical, distances(16, FANS, spans))
+        tile_floor = max(physical) - min(spans)
+        tiled = [max(h, tile_floor) for h in physical]
+        assert all(g <= t for g, t in zip(joint, tiled, strict=True))
+        for mode, chosen in (("physical_tile", tiled), ("physical_fans", joint)):
+            assert all(spread(chosen, fan) <= cap for fan, cap in zip(FANS, spans, strict=True))
+            exponents = [e - w for e, w in zip(chosen, WEIGHT_SHIFTS, strict=True)]
+            result = project(recoded, exponents, bits, "winograd", WEIGHT_SHIFTS)
+            assert result["widths"]["fan_floor"][-1] <= width
+            error = [x - y for x, y in zip(result["local"], wide, strict=True)]
+            yield dict(bits=bits, width=width, mode=mode, spans=spans, headers=exponents, lower=lower,
+                       metadata=codec_bytes(exponents), bound=result["widths"]["fan_floor"][-1],
+                       energies=spatial_energies(wide, error))
+
+
 def run(protocol, graphs):
     for archive in protocol["archives"]:
         for key, raw in grouped(archive, protocol):
@@ -100,10 +136,12 @@ def run(protocol, graphs):
             assert all(v % (1 << OPERAND_SHIFT) == 0 for v in peaks)
             assert all(peaks), "this replay expects no all-zero plane packets"
             records = []
+            width_records = []
             for bits in protocol["widths"]:
                 lower = [peak_header(p >> OPERAND_SHIFT, bits) for p in peaks]
                 reference = project(original, lower, bits, "winograd")
                 assert project(recoded, lower, bits, "winograd", WEIGHT_SHIFTS)["exact"] == reference["exact"]
+                width_records.extend(width_cases(recoded, lower, bits, wide))
                 for span in WIDTHS:
                     for mode, exponents in profiles(lower, graphs[span], span).items():
                         physical = [e + w for e, w in zip(exponents, WEIGHT_SHIFTS, strict=True)]
@@ -115,7 +153,7 @@ def run(protocol, graphs):
                                             global_span=max(physical) - min(physical),
                                             metadata=codec_bytes(exponents), headers=exponents, lower=lower,
                                             widths=result["widths"], energies=spatial_energies(wide, error)))
-            yield dict(key=key, cases=records)
+            yield dict(key=key, cases=records, width_cases=width_records)
 
 
 def summarize(rows):
@@ -136,6 +174,23 @@ def summarize(rows):
     return result
 
 
+def summarize_width(rows):
+    result = {}
+    for tile in rows:
+        for row in tile["width_cases"]:
+            key = "/".join(str(row[name]) for name in ("bits", "width", "mode"))
+            entry = result.setdefault(key, dict(accepted=0, max_bound=0, metadata=0, precise=0,
+                                                energies=[[0, 0] for _ in range(3)]))
+            entry["accepted"] += 1
+            entry["max_bound"] = max(entry["max_bound"], row["bound"])
+            entry["metadata"] += row["metadata"]
+            entry["precise"] += sum(a == b for a, b in zip(row["headers"], row["lower"], strict=True))
+            for totals, (reference, error) in zip(entry["energies"], row["energies"], strict=True):
+                totals[0] += reference
+                totals[1] += error
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -145,7 +200,7 @@ def main():
     graphs = {span: distances(16, FANS, span) for span in WIDTHS}
     rows = list(run(json.loads(raw), graphs))
     data = dict(protocol_sha256=sha256(raw).hexdigest(), checked_graph_cases=checked, rows=rows,
-                summary=summarize(rows))
+                summary=summarize(rows), width_summary=summarize_width(rows))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "receiver-exponent-graph.json.gz").write_bytes(
         gzip.compress(json.dumps(data, separators=(",", ":")).encode(), mtime=0))
