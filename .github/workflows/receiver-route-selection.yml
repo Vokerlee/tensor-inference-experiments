@@ -5,6 +5,7 @@ on:
     push:
         branches:
             - ci/receiver-route-selection-*
+            - ci/protected-output-anchors-*
 
 permissions:
     contents: read
@@ -97,6 +98,11 @@ jobs:
                       /scripts/shared_shift_precision_gate.py
                       /scripts/whole_receiver_bounds.py
                       /scripts/whole_receiver_data.py
+                      /scripts/protected_normalization_radius.py
+                      /scripts/audit_protected_normalization_radius.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
+                      /reports/statistics/2026-12-02-ltx-full-encoded-decoder/ltx-encoded-full128-20261202/installed_autoencoder_kl_ltx.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
@@ -104,7 +110,11 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 260
-                  /usr/bin/time -v timeout 290s python scripts/learned_receiver_route_selection.py --output results/receiver-route-selection
+                  case "$GITHUB_REF_NAME" in
+                      ci/protected-output-anchors-*) audit=scripts/audit_protected_normalization_radius.py ;;
+                      *) audit=scripts/learned_receiver_route_selection.py ;;
+                  esac
+                  /usr/bin/time -v timeout 290s python "$audit" --output results/receiver-route-selection
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
