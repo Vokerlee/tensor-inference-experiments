@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from audit_ltx_joint_service import measure
 from ltx_banked_lowering_schedule import (
     MODES, RESULT_BYTES, ROOT, feed, load, matrix_trace, norm_completion, service,
 )
@@ -182,7 +183,7 @@ def main():
     normalized, reference, digest = read_parent()
     ledger, quality, quality_hash = load()
     report = inspect(ledger["operators"], quality, normalized, reference)
-    report.update(controls=checks, source=digest, spatial_source=quality_hash,
+    report.update(controls=checks, joint=measure(), source=digest, spatial_source=quality_hash,
                   minimum=str(LOW), maximum=str(HIGH))
     args.output.resolve().relative_to(ROOT / "results")
     args.output.mkdir(parents=True, exist_ok=False)
