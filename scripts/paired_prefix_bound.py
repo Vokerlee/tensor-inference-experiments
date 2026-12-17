@@ -137,6 +137,27 @@ def prefix_encloses(anchor, tail, error, denominator, low, high):
     return nonnegative(tuple(reversed(quartic)), low, high)
 
 
+
+def nonnegative_unit_quadratic(terms):
+    """Check a descending integer quadratic on [0,1] without division."""
+    a, b, c = terms
+    if c < 0 or a + b + c < 0:
+        return False
+    if a > 0 and -2 * a < b < 0:
+        return 4 * a * c >= b * b
+    return True
+
+
+def prefix_dyadic(anchor, tail, error, divisor, low, high, inverse_theta=4):
+    """Fixed theta=1/inverse_theta suffices with integer quadratic comparisons."""
+    assert (low, high) in ((-1, 1), (-1, 0), (0, 1))
+    d = inverse_theta
+    slack = subtract(subtract(scaled(anchor, d), scaled(tail, d + 1)),
+                     scaled(error, d * (d + 1) * divisor**2))
+    if high > 0 and not nonnegative_unit_quadratic(slack):
+        return False
+    return low >= 0 or nonnegative_unit_quadratic((slack[0], -slack[1], slack[2]))
+
 def pair_energy(left, right):
     aa, ab, bb = 0, 0, 0
     for a, b in zip(left, right, strict=True):
@@ -181,3 +202,14 @@ def controls():
         assert nonnegative(poly, -1, 1) == expected
         checked += 1
     return checked + 2
+
+
+def fixed_guard_controls():
+    count = 0
+    for terms in product(range(-4, 5), repeat=3):
+        expect = covered((tuple(-value for value in terms),), 0, 1)
+        assert expect == nonnegative_unit_quadratic(terms)
+        count += 1
+    assert prefix_dyadic((0, 0, 16), (0, 0, 4), (0, 0, 1), 1, -1, 1)
+    assert not prefix_dyadic((0, 0, 3), (0, 0, 4), (0, 0, 1), 1, -1, 1)
+    return count + 2

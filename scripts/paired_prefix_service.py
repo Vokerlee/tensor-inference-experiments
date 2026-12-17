@@ -118,9 +118,16 @@ def protected_choices(timing, pair):
         available = max(record["check_ready"], record["sign_ready"] if sign else 0)
         switch = (case["prefix"] and available <= record["deadline"] and
                   record["narrow_end"] < timing["wide_end"])
+        guards = {}
+        for guard, affordable in case["fixed"].items():
+            for service_ticks in (1, 2, 4, 8):
+                use = (switch and affordable and
+                       max(record["check_ready"] + service_ticks - 1, record["sign_ready"] if sign else 0)
+                       <= record["deadline"])
+                guards[f"{guard}/{service_ticks}"] = record["narrow_end"] if use else timing["wide_end"]
         rows.append(dict(left=pair["left"], right=pair["right"], pairing=pair["pairing"],
                          divisor=case["divisor"], low=case["low"], high=case["high"],
-                         chosen=record["narrow_end"] if switch else timing["wide_end"]))
+                         chosen=record["narrow_end"] if switch else timing["wide_end"], fixed=guards))
     return rows
 
 def study(cases):
