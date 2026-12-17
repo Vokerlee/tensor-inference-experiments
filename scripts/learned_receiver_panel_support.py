@@ -9,6 +9,7 @@ from ltx_common_mode_gate import (
     AXIS, ARCHIVE, CAPTURE, INVERSE, NATIVE, NATIVE_CAPTURE, checked_file,
     forward_offsets, load_array, read_files,
 )
+from receiver_panel_compaction import readout_compaction
 from receiver_panel_support import (
     COMMON, INVERSE as MODEL_AXIS, SUPPORT, bit_union,
     costs, demand, layout, lower_count, panels, winograd_bits,
@@ -134,7 +135,10 @@ def summarize(tiles, channels, mode, nonlinear):
     if nonlinear:
         assert all(row["winograd_planes"] <= row["partial_interval_planes"] for row in cost.values())
     return dict(layouts=cost, floor_planes=bound, sibling_lanes=sum(bool(x) for x in siblings),
-                panels=-(-lanes // WIDTH), tiles=len(tiles), lanes=lanes, dense_planes=16 * len(tiles) * -(-lanes // WIDTH))
+                panels=-(-lanes // WIDTH), tiles=len(tiles), lanes=lanes,
+                dense_planes=16 * len(tiles) * -(-lanes // WIDTH),
+                compaction={name: readout_compaction(readouts, order, WIDTH, channels)
+                            for name, order in (("native", natural), ("cohort", fixed))})
 
 
 def load_case(operator, encodings, native):
