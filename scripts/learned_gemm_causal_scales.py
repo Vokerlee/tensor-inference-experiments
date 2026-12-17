@@ -30,6 +30,7 @@ MODES = ("block", "lane")
 HINTS = ("none", "exponent", "exact")
 FAN = tuple(range(BLOCKS))
 PROBE_COUNTS = (8, 16)
+PROBE_RATES = (128, 512, 2048)
 
 
 def chunks(row, size):
@@ -187,10 +188,12 @@ def calendar(data, scales, gate=0):
     converter = 0
     last = -1
     starts = []
+    packed_ready = []
     for ready, scale in zip(data, scales, strict=True):
         begin = max(ready, scale, converter)
         converter = begin + 1
         packed = begin + 2
+        packed_ready.append(packed)
         last = max(last + 1, packed, gate)
         starts.append(last)
         events[ready] += 512
@@ -202,7 +205,7 @@ def calendar(data, scales, gate=0):
         assert live >= 0
         peak = max(peak, live)
     assert live == 0
-    return dict(first=starts[0], last=last, peak=peak)
+    return dict(first=starts[0], last=last, peak=peak, packed_ready=packed_ready)
 
 
 def commit_times(peaks, solve_cached, full, shared, kind, service):
@@ -270,13 +273,11 @@ def certified(upper, lower, divisor):
     return 4 * square**2 * upper <= (4 * square - 1) * lower
 
 
-def probe_ready(count, shared, rate):
-    _, reads = bank_reads(shared)
-    free = 0
-    duration = -(-(count * WORD) // rate)
-    for stamp in reads:
-        free = max(free, stamp) + duration
-    return free
+def probe_service(releases, operations, rate, credits=0):
+    """Use a product-rate server with fill across word boundaries."""
+    for ready in releases:
+        credits = max(credits, ready * rate) + operations
+    return credits
 
 
 def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, actual, schedules):
@@ -313,16 +314,17 @@ def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, act
         ideal_anchor = [certified(uppers["projected"], wide2, k) for k in DIVISORS]
         ideal_error = [certified(truth2, lower, k) for k in DIVISORS]
         timings = {}
-        for shared, rate in product((False, True), (128, 512)):
+        for shared, rate in product((False, True), PROBE_RATES):
             selected, = (c for c in schedules if (c["shared"], c["hint"], c["service"]) == (shared, "exponent", 2))
-            ref_time = probe_ready(count, shared, rate)
-            # Exact residual moments are ready at last packed packet in this
-            # calendar. A residual probe then uses the same probe station.
-            encoded = selected["causal"]["last"]
-            residual_latency = -(-(count * BLOCKS * K) // rate)
+            _, reads = bank_reads(shared)
+            ref_credits = probe_service(reads, count * WORD, rate)
+            ref_time = -(-ref_credits // rate)
+            packed = selected["causal"]["packed_ready"]
+            encoded = max(packed)
+            residual_credits = probe_service(packed, count * K, rate, ref_credits)
             ready = max(ref_time, encoded) + 1
             peak_only = max(ref_time, max(selected["chosen"])) + 1
-            projected_time = max(ref_time, encoded) + residual_latency + 1
+            projected_time = max(encoded, -(-residual_credits // rate)) + 1
             # The separate wide fallback has two ordered K128 issues per
             # source block. Both follow the same captured BF16 arrivals.
             wide_last = -1
@@ -333,7 +335,7 @@ def quality_gate(row, exponents, kernel, compiled, bias, epsilon, reference, act
             final_issue = {method: calendar(selected["raw_ready"], selected["chosen"], gate=start)["last"]
                            for method, start in times.items()}
             timings[f"{shared}/{rate}"] = dict(quality_ready=times, qualified_last=final_issue,
-                                               width_only_last=encoded, wide_last=wide_last)
+                                               width_only_last=selected["causal"]["last"], wide_last=wide_last)
         results.append(dict(probes=count, admits=admitted, lower=lower, uppers=uppers,
                             ideal_anchor=ideal_anchor, ideal_error=ideal_error, timing=timings))
     return results
