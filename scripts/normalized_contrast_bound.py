@@ -1,7 +1,7 @@
 """Finite mixed error bounds at a contrast between normalized vectors."""
 
 from dataclasses import dataclass
-from math import fsum, hypot, sqrt
+from math import e, exp, fsum, hypot, sqrt
 
 
 def dot(a, b):
@@ -19,6 +19,20 @@ def difference(left, right):
 def normalize(values, epsilon):
     scale = sqrt(dot(values,values)/len(values)+epsilon)
     return tuple(value/scale for value in values)
+
+
+def sigmoid(value):
+    exp_abs = exp(-abs(value))
+    return (1. if value >= 0 else exp_abs)/(1+exp_abs)
+
+
+def silu(values):
+    return tuple(value*sigmoid(value) for value in values)
+
+
+def silu_derivative(value):
+    p = sigmoid(value)
+    return p+value*p*(1-p)
 
 
 def segment_floor(start, delta):
@@ -58,13 +72,30 @@ class Region:
     separation: float
     joint_floor: float
     known_jacobian_gap: float
+    outer_slope: float = 1.
+    outer_curvature: float = 0.
 
     @classmethod
-    def from_outputs(cls, left, right, epsilon):
+    def from_outputs(cls, left, right, epsilon, composed=False):
         assert len(left) == len(right) >= 2 and epsilon > 0
         delta = difference(left,right)
-        return cls(len(left),epsilon,norm(left),norm(right),norm(delta),
-                   segment_floor(left,delta),jacobian_gap(left,right,epsilon))
+        a,b = norm(left),norm(right)
+        gap = jacobian_gap(left,right,epsilon)
+        common = (len(left),epsilon,a,b,norm(delta),segment_floor(left,delta))
+        if not composed:
+            return cls(*common,gap)
+        slopes_left = tuple(silu_derivative(z) for z in normalize(left,epsilon))
+        slopes_right = tuple(silu_derivative(z) for z in normalize(right,epsilon))
+        delta_slope = max(abs(x-y) for x,y in zip(slopes_left,slopes_right,strict=True))
+        n = len(left)
+        factor_left = sqrt(n)/hypot(a,sqrt(n*epsilon))
+        factor_right = sqrt(n)/hypot(b,sqrt(n*epsilon))
+        chain_gap = min(max(map(abs,slopes_left))*gap+delta_slope*factor_right,
+                        max(map(abs,slopes_right))*gap+delta_slope*factor_left)
+        return cls(*common,chain_gap,1+1/e,.5)
+
+    def smoothness_numerator(self):
+        return 2*sqrt(self.channels/3)*self.outer_slope+self.channels*self.outer_curvature
 
     def bounds(self, left, right, common, differential):
         """Upper bounds from individual and shared pre-normalization radii."""
@@ -76,11 +107,11 @@ class Region:
 
         left_floor = augmented_floor(self.left_norm,left)
         right_floor = augmented_floor(self.right_norm,right)
-        separate = min(4*sqrt(n), sqrt(n)*(left/left_floor+right/right_floor))
+        separate = min(4*sqrt(n), self.outer_slope*sqrt(n)*(left/left_floor+right/right_floor))
         joint = augmented_floor(self.joint_floor,max(left,right))
         # The differential term only needs the original two trajectories.
-        first = sqrt(n)/2 * (1/left_floor+1/right_floor) * differential
-        second = (2*sqrt(n/3)/(joint*joint))*common*(self.separation+differential/2)
+        first = self.outer_slope*sqrt(n)/2 * (1/left_floor+1/right_floor) * differential
+        second = (self.smoothness_numerator()/(joint*joint))*common*(self.separation+differential/2)
         return separate, first+second
 
     def local_gap_bound(self, left, right, common, differential):
@@ -89,8 +120,8 @@ class Region:
         regularizer = sqrt(n*self.epsilon)
         left_floor = hypot(max(0.,self.left_norm-left),regularizer)
         right_floor = hypot(max(0.,self.right_norm-right),regularizer)
-        first = sqrt(n)/2*(1/left_floor+1/right_floor)*differential
-        drift = sqrt(n/3)*(left/left_floor**2+right/right_floor**2)
+        first = self.outer_slope*sqrt(n)/2*(1/left_floor+1/right_floor)*differential
+        drift = self.smoothness_numerator()/2*(left/left_floor**2+right/right_floor**2)
         return first+(self.known_jacobian_gap+drift)*common
 
 

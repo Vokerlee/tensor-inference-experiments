@@ -6,12 +6,12 @@ import gzip
 from hashlib import sha256
 from itertools import product
 import json
-from math import cos, exp, fsum, isclose, sin, sqrt
+from math import cos, fsum, hypot, isclose, sin, sqrt
 from pathlib import Path
 
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES
 from ltx_norm2_lowering_comparison import EPSILON, load_norm_operator, norm_sources
-from normalized_contrast_bound import Region, difference, dot, hessian_norm, jacobian_gap, norm, normalize
+from normalized_contrast_bound import Region, difference, dot, hessian_norm, jacobian_gap, norm, normalize, silu
 from normalized_receiver_bounds import rms_energy_bounds
 
 
@@ -74,12 +74,23 @@ def controls():
         changed = tuple(activation(normalize((v[0]+step,v[1]-step),epsilon)) for v in (a,b))
         return norm(difference(difference(*base),difference(*changed)))
 
-    def silu(v):
-        return tuple(x/(1+exp(-x)) for x in v)
-
     assert isclose(observed_change(.01,tuple)/observed_change(.005,tuple),4.,rel_tol=1e-3)
     assert isclose(observed_change(.01,silu)/observed_change(.005,silu),2.,rel_tol=1e-3)
-    return checked+6
+    checked += 6
+    for a0,a1,b0,b1 in product((-1.,0.,.5,2.),repeat=4):
+        left,right = (a0,a1),(b0,b1)
+
+        def components(v):
+            x,y = v
+            scale = sqrt(x*x+y*y+2*epsilon)
+            return tuple(sqrt(2)*entry/scale**3 for entry in
+                         (y*y+2*epsilon,-x*y,x*x+2*epsilon))
+
+        xx,xy,yy = difference(components(left),components(right))
+        explicit = abs((xx+yy)/2)+hypot((xx-yy)/2,xy)
+        assert isclose(explicit,jacobian_gap(left,right,epsilon),abs_tol=1e-14)
+        checked += 1
+    return checked
 
 
 def error_geometry(x0,x1,y0,y1):
@@ -88,12 +99,14 @@ def error_geometry(x0,x1,y0,y1):
     return norm(e0),norm(e1),norm(mean),norm(difference(e0,e1))
 
 
-def contrast_evidence(x0,x1,y0,y1,epsilon):
+def contrast_evidence(x0,x1,y0,y1,epsilon,composed=False):
     normed = tuple(normalize(row,epsilon) for row in (x0,x1,y0,y1))
+    if composed:
+        normed = tuple(silu(row) for row in normed)
     truth = difference(*normed[:2])
     candidate = difference(*normed[2:])
     actual = norm(difference(truth,candidate))
-    g = Region.from_outputs(y0,y1,epsilon)
+    g = Region.from_outputs(y0,y1,epsilon,composed)
     left,right,common,differential = error_geometry(x0,x1,y0,y1)
     bounds = {}
     for factor in FACTORS:
@@ -102,7 +115,7 @@ def contrast_evidence(x0,x1,y0,y1,epsilon):
         independent = []
         for length, radius in ((g.left_norm,a),(g.right_norm,b)):
             sse, _ = rms_energy_bounds(length,radius,(-radius,radius),epsilon*g.channels,g.channels)
-            independent.append(sqrt(sse))
+            independent.append(g.outer_slope*sqrt(sse))
         baseline = min(separated,fsum(independent))
         _, differential_only = g.bounds(a,b,(a+b)/2,d)
         _, common_only = g.bounds(a,b,c,a+b)
@@ -161,14 +174,15 @@ def study():
             for mode in SCHEMES:
                 y = tuple(tuple(candidates[mode][begin+i:begin+width:32]) for i in range(32))
                 results[mode] = {}
-                for axis, edges in pairs.items():
-                    data = [contrast_evidence(r[i],r[j],y[i],y[j],EPSILON) for i,j in edges]
-                    results[mode][axis] = pool(data) | {"geometry": [edge["geometry"] for edge in data]}
-                    item = results[mode][axis]
-                    summary.update(f"{mode}/{axis}/actual/{k}" for k in item["actual"])
+                for (axis,edges), composed in product(pairs.items(),(False,True)):
+                    receiver = f"{axis}-silu" if composed else axis
+                    data = [contrast_evidence(r[i],r[j],y[i],y[j],EPSILON,composed) for i,j in edges]
+                    results[mode][receiver] = pool(data) | {"geometry": [edge["geometry"] for edge in data]}
+                    item = results[mode][receiver]
+                    summary.update(f"{mode}/{receiver}/actual/{k}" for k in item["actual"])
                     for factor, entries in item["caps"].items():
                         for policy, evidence in entries.items():
-                            summary.update(f"{mode}/{axis}/{factor}/{policy}/{k}" for k in evidence["admissions"])
+                            summary.update(f"{mode}/{receiver}/{factor}/{policy}/{k}" for k in evidence["admissions"])
             outcomes.append(dict(operator=operator["operator"], region=region, channels=n, results=results))
     assert len(outcomes) == 105 and len({r["operator"] for r in outcomes}) == 20
     return dict(records=outcomes, summary=summary, provenance=provenance)
