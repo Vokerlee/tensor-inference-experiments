@@ -70,14 +70,18 @@ def controls():
     return checked
 
 
+def round_significand(value, precision):
+    extra = abs(value).bit_length() - precision
+    if extra <= 0:
+        return value
+    step = 1 << extra
+    return rnd_div(value, step) * step
+
+
 def ordered_sum(values, precision):
     total = 0
     for value in values:
-        total += value
-        extra = abs(total).bit_length() - precision
-        if extra > 0:
-            step = 1 << extra
-            total = rnd_div(total, step) * step
+        total = round_significand(total + value, precision)
     return total
 
 
@@ -113,6 +117,22 @@ def classify(terms, counts, boundary, summary=None):
                 maximum_error = max(abs(value - exact) for value in (original, small, largest))
                 for divisor in (16, 1024, 1 << 20):
                     counts[f"{boundary}:relative over:{divisor}"] += maximum_error * divisor > abs(exact)
+                # Compare ordinary FP32 adds after each exact subtotal
+                # has been rounded to the return format on its own.
+                wire = [round_significand(term, 24) for term in terms]
+                wire_order = (
+                    ordered_sum(wire, 24),
+                    ordered_sum(sorted(wire, key=abs), 24),
+                    ordered_sum(sorted(wire, key=abs, reverse=True), 24),
+                )
+                counts[f"{boundary}:wire lost leaf"] += wire != terms
+                counts[f"{boundary}:wire order disagrees"] += len(set(wire_order)) > 1
+                counts[f"{boundary}:wire order inexact"] += wire_order[0] != exact
+                if width <= 24:
+                    assert wire == terms and wire_order == (exact, exact, exact)
+                worst = max(abs(value - exact) for value in wire_order)
+                for divisor in (16, 1024, 1 << 20):
+                    counts[f"{boundary}:wire relative over:{divisor}"] += worst * divisor > abs(exact)
     return width
 
 
