@@ -100,8 +100,45 @@ def compiled_spans(recoded, bits, signed_width):
     return spans
 
 
+def minimal_fan_floor(lower, fan, weights_by_lane, limit):
+    def worst(floor):
+        return max(sum(bounds[i] << max(0, lower[i] - floor) for i in fan) for bounds in weights_by_lane)
+
+    lo, hi = min(lower[i] for i in fan), max(lower[i] for i in fan)
+    if worst(hi) > limit:
+        return None
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if worst(mid) <= limit:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
+def direct_width_floor(lower, fans, weights_by_lane, signed_width):
+    """Find the least admissible physical exponents under shared fan lattices."""
+    limit = (1 << (signed_width - 1)) - 1
+    current = list(lower)
+    rounds = 0
+    while True:
+        previous = current.copy()
+        for fan in fans:
+            floor = minimal_fan_floor(current, fan, weights_by_lane, limit)
+            if floor is None:
+                return None, rounds
+            for i in fan:
+                current[i] = max(current[i], floor)
+        rounds += 1
+        if current == previous:
+            return current, rounds
+
+
 def width_cases(recoded, lower, bits, wide):
     physical = [a + w for a, w in zip(lower, WEIGHT_SHIFTS, strict=True)]
+    code = (1 << (bits - 1)) - 1
+    weights_by_lane = [[code * sum(map(abs, lane)) for lane in kernels] for _, kernels, _ in recoded]
+    weights_by_lane = list(zip(*weights_by_lane, strict=True))
     for width in ACCUMULATOR_BITS:
         spans = compiled_spans(recoded, bits, width)
         if spans is None:
@@ -110,14 +147,18 @@ def width_cases(recoded, lower, bits, wide):
         tile_floor = max(physical) - min(spans)
         tiled = [max(h, tile_floor) for h in physical]
         assert all(g <= t for g, t in zip(joint, tiled, strict=True))
-        for mode, chosen in (("physical_tile", tiled), ("physical_fans", joint)):
-            assert all(spread(chosen, fan) <= cap for fan, cap in zip(FANS, spans, strict=True))
+        direct, rounds = direct_width_floor(physical, FANS, weights_by_lane, width)
+        assert direct is not None and all(d <= g for d, g in zip(direct, joint, strict=True))
+        for mode, chosen in (("physical_tile", tiled), ("physical_fans", joint), ("exact_width", direct)):
+            if mode != "exact_width":
+                assert all(spread(chosen, fan) <= cap for fan, cap in zip(FANS, spans, strict=True))
             exponents = [e - w for e, w in zip(chosen, WEIGHT_SHIFTS, strict=True)]
             result = project(recoded, exponents, bits, "winograd", WEIGHT_SHIFTS)
             assert result["widths"]["fan_floor"][-1] <= width
             error = [x - y for x, y in zip(result["local"], wide, strict=True)]
             yield dict(bits=bits, width=width, mode=mode, spans=spans, headers=exponents, lower=lower,
                        metadata=codec_bytes(exponents), bound=result["widths"]["fan_floor"][-1],
+                       rounds=rounds if mode == "exact_width" else 0,
                        energies=spatial_energies(wide, error))
 
 
@@ -179,16 +220,38 @@ def summarize_width(rows):
     for tile in rows:
         for row in tile["width_cases"]:
             key = "/".join(str(row[name]) for name in ("bits", "width", "mode"))
-            entry = result.setdefault(key, dict(accepted=0, max_bound=0, metadata=0, precise=0,
+            entry = result.setdefault(key, dict(accepted=0, max_bound=0, metadata=0, precise=0, max_rounds=0,
                                                 energies=[[0, 0] for _ in range(3)]))
             entry["accepted"] += 1
             entry["max_bound"] = max(entry["max_bound"], row["bound"])
+            entry["max_rounds"] = max(entry["max_rounds"], row["rounds"])
             entry["metadata"] += row["metadata"]
             entry["precise"] += sum(a == b for a, b in zip(row["headers"], row["lower"], strict=True))
             for totals, (reference, error) in zip(entry["energies"], row["energies"], strict=True):
                 totals[0] += reference
                 totals[1] += error
     return result
+
+
+def width_controls():
+    checks = 0
+    fans = ((0, 1), (1, 2))
+    for lane_bounds in (((1, 3, 2),), ((3, 1, 2), (1, 2, 4))):
+        for lower in product(range(3), repeat=3):
+            for width in (2, 3, 4, 5):
+                feasible = []
+                for values in product(range(3), repeat=3):
+                    if any(x < y for x, y in zip(values, lower, strict=True)):
+                        continue
+                    bound = max(sum(b[i] << (values[i] - min(values[j] for j in support)) for i in support)
+                                for b in lane_bounds for support in fans)
+                    if bound <= (1 << (width - 1)) - 1:
+                        feasible.append(values)
+                current, _ = direct_width_floor(lower, fans, lane_bounds, width)
+                expected = [min(v[i] for v in feasible) for i in range(3)] if feasible else None
+                assert current == expected
+                checks += 1
+    return checks
 
 
 def main():
@@ -199,7 +262,8 @@ def main():
     checked = controls()
     graphs = {span: distances(16, FANS, span) for span in WIDTHS}
     rows = list(run(json.loads(raw), graphs))
-    data = dict(protocol_sha256=sha256(raw).hexdigest(), checked_graph_cases=checked, rows=rows,
+    data = dict(protocol_sha256=sha256(raw).hexdigest(), checked_graph_cases=checked,
+                checked_width_cases=width_controls(), rows=rows,
                 summary=summarize(rows), width_summary=summarize_width(rows))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "receiver-exponent-graph.json.gz").write_bytes(
