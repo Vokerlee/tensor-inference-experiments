@@ -175,8 +175,11 @@ def feed(mode, channels, layout, shared, write_gap, pitch):
 
 
 @lru_cache(maxsize=64)
-def matrix_requests(key, channels, panels, order):
+def matrix_requests(key, channels, panels, order, plane_order=()):
+    """Optionally expose completed Winograd planes in a declared issue order."""
     mode, layout, ports, gap, price = key
+    if plane_order:
+        assert mode == MODES[1] and sorted(plane_order) == list(range(16))
     group_plan, feeder = feed(mode, channels, layout, ports == "shared", gap, price)
     entries = len(group_plan[0])
     assert all(len(group) == entries for group in group_plan)
@@ -189,6 +192,14 @@ def matrix_requests(key, channels, panels, order):
     weights = defaultdict(list)
     for index, (weight, _) in enumerate(group_plan[0]):
         weights[weight].append(index)
+    if plane_order:
+        ranks = {plane: rank for rank, plane in enumerate(plane_order)}
+        ordered_weights = sorted(weights, key=lambda weight: (ranks[weight[0]], weight[1]))
+        indices = tuple(index for weight in ordered_weights for index in weights[weight])
+        plane_end = {group_plan[0][index][0][0]: index for index in indices}
+    else:
+        ordered_weights = weights
+        indices = tuple(range(entries))
     if order.startswith("weight-major/"):
         batch = int(order.split("/")[1])
         assert len(tiles) % batch == 0
@@ -202,8 +213,8 @@ def matrix_requests(key, channels, panels, order):
     batches = []
     for panel, tile_batch, stationary in schedule:
         requests = []
-        refs = (((tile, index) for indices in weights.values() for tile in tile_batch for index in indices)
-                if stationary else product(tile_batch, range(entries)))
+        refs = (((tile, index) for weight in ordered_weights for tile in tile_batch for index in weights[weight])
+                if stationary else product(tile_batch, indices))
         for tile, index in refs:
             weight = group_plan[tile][index][0]
             prepared = feeder["first_prepare"] + (tile * entries + index) * feeder["prep_pitch"]
@@ -216,8 +227,16 @@ def matrix_requests(key, channels, panels, order):
                 block_cache[cache_key] = None
                 misses += 1
             block_cache.move_to_end(cache_key)
-            requests.append((prepared, miss, tile if index == entries - 1 else None))
-        assert tuple(tile for _, _, tile in requests if tile is not None) == tile_batch
+            mark = tile if index == entries - 1 else None
+            if plane_order:
+                plane = weight[0]
+                mark = (tile, ranks[plane]) if index == plane_end[plane] else None
+            requests.append((prepared, miss, mark))
+        if plane_order:
+            assert tuple(tile for _, _, mark in requests if mark is not None
+                         for tile, position in (mark,) if position == 15) == tile_batch
+        else:
+            assert tuple(tile for _, _, tile in requests if tile is not None) == tile_batch
         assert requests[-1][2] is not None
         batches.append((len(tile_batch), tuple(requests)))
     if order == "weight-major/8":
