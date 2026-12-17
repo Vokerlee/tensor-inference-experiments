@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from binary_receiver_cut import gauge
+from contrast_operand_lowering import cover, quantize
 from gemm_receiver_route_selection import MODES, PARENT, graph
 from learned_gemm_causal_scales import PROTOCOL, captured, chunks, compile_kernel, encode, exact_norm_accept, output
 from receiver_sign_information import parity_graph, robust_cut
@@ -166,11 +167,30 @@ def gemm():
                 expanded_pilots=frontier, payments=payments, scope=scope)
 
 
+def packing_witness():
+    """Exhibit opposite signs from identical joint histograms under live scales."""
+    a, b = (-4, -3, 112), (-4, 3, 112)
+    first = a, b
+    second = tuple((row[1], row[0], row[2]) for row in first)
+    assert sorted(zip(*first, strict=True)) == sorted(zip(*second, strict=True))
+    written = []
+    for case in (first, second):
+        assert all((cover(x, 8), cover(x, 4)) == (0, 4) for x in case)
+        residual = [tuple(q4 - q8 for q4, q8 in zip(quantize(row, 4), quantize(row, 8), strict=True)) for row in case]
+        x, y = residual
+        gram = dot(x, x), dot(y, y), dot(x, y)
+        assert gram == (25, 25, 7)
+        outputs = [dot((3, 0, 0), row) for row in residual]
+        written.append(dict(source=case, residual=residual, gram=gram, interaction=outputs[0] * outputs[1]))
+    assert [row["interaction"] for row in written] == [144, -81]
+    return written
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     target = parser.parse_args().output
-    results = dict(controls=controls(), gemm=gemm(), wan=wan(interactions))
+    results = dict(controls=controls(), packing_witness=packing_witness(), gemm=gemm(), wan=wan(interactions))
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(json.dumps(results, allow_nan=False).encode(), mtime=0))
     print("Verified", results["gemm"]["edges"], "learned GEMM edges.", flush=True)
