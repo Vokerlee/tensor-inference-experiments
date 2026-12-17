@@ -10,7 +10,7 @@ from source_moment_bounds import exact_scalar_radius
 
 def groups(direction, packet_width, parts, layout, word_width=32):
     """Share one static lane-to-group choice across all residual streams."""
-    streams, width = direction.shape
+    _, width = direction.shape
     if width % packet_width or packet_width % word_width or word_width % parts:
         raise ValueError('packet and word widths must admit equal groups')
     labels = np.empty(width, dtype=np.int64)
@@ -65,15 +65,20 @@ def extremes(direction, residuals, labels):
 
 
 def conditioned_interval(direction, residuals, labels):
-    """Use group sums and original full Gram over arbitrary orientations."""
+    """Use group sums with marginal energies or full source Gram."""
     values = np.column_stack([residuals[:, labels == group].mean(axis=1)
                               for group in range(int(labels.max()) + 1)])[:, labels]
     centered = np.column_stack([direction[:, labels == group].mean(axis=1)
                                 for group in range(int(labels.max()) + 1)])[:, labels]
     exact_center = float(np.sum(centered * values))
     remaining = residuals - values
-    radius = exact_scalar_radius((direction - centered).T, remaining @ remaining.T)
-    return exact_center - radius, exact_center + radius
+    tail = direction - centered
+    # The independent-stream bound needs no cross products. The full Gram
+    # shares the same position-sensitive sums with that cheaper observer.
+    independent = float(np.linalg.norm(tail, axis=1) @ np.linalg.norm(remaining, axis=1))
+    radius = exact_scalar_radius(tail.T, remaining @ remaining.T)
+    assert radius <= independent * (1 + 1e-10) + 1e-12
+    return (exact_center - radius, exact_center + radius), (exact_center - independent, exact_center + independent)
 
 
 def reduction_price(labels, streams, parts, layout, word_width=32):
@@ -101,7 +106,31 @@ def controls():
                 tested.append(int(np.sum(weight*values[:, order])))
             (lo, _), (hi, _) = extremes(weight, values, labels)
             assert (lo, hi) == (min(tested), max(tested))
-            a, b = conditioned_interval(weight, values, labels)
-            assert a <= lo + 1e-10 and b + 1e-10 >= hi
+            for a, b in conditioned_interval(weight, values, labels):
+                assert a <= lo + 1e-10 and b + 1e-10 >= hi
             checked += len(tested)
+    return checked
+
+
+def balanced_controls():
+    rng = np.random.default_rng(20261217)
+    checked = 0
+    for parts in (2, 4):
+        word_size = 4
+        ranks = tuple(dict.fromkeys(permutations(np.repeat(np.arange(parts), word_size // parts))))
+        for _ in range(12):
+            v = rng.integers(-9, 10, size=2 * word_size)
+            observed = groups(v.reshape(1, -1), len(v), parts, 'balanced', word_width=word_size)
+
+            def score(labels):
+                sizes = len(v) // parts
+                counts = np.bincount(labels)
+                assert all(n == sizes for n in counts)
+                sums = [sum(int(a) for a, i in zip(v, labels, strict=True) if i == g) for g in range(parts)]
+                return sum(value**2 for value in sums)
+
+            incumbent = score(observed)
+            for left, right in product(ranks, repeat=2):
+                assert score(left + right) <= incumbent
+                checked += 1
     return checked
