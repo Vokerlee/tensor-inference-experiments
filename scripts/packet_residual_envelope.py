@@ -37,7 +37,7 @@ def line_search(energies, moments, toward):
 
     def derivative(step):
         state = moments + step * delta
-        weight = np.sqrt(energies / np.maximum(state, np.finfo(float).tiny))
+        weight = np.sqrt(energies) / np.sqrt(np.maximum(state, np.maximum(moments * 2.0**-48, np.finfo(float).tiny)))
         return np.dot(delta, weight)
 
     if derivative(1.) >= 0:
@@ -121,6 +121,6 @@ def shift_profiles(gram, sizes):
     unique = {}
     for name, weights in floating.items():
         scale = np.maximum(weights / weights.max(), 2.0**-24)
-        exponents = tuple(np.ceil(np.log2(scale)).astype(int))
+        exponents = tuple(map(int, np.ceil(np.log2(scale))))
         unique.setdefault(exponents, name)
     return {name: exponents for exponents, name in unique.items()}

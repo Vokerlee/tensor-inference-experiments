@@ -1,0 +1,178 @@
+"""Compare packet-only receiver bounds with counterexamples at the same information."""
+
+import argparse
+from collections import Counter
+import gzip
+from itertools import product
+import json
+from pathlib import Path
+
+import numpy as np
+
+from dyadic_packet_ceiling import PacketCeiling, minimum_bound, round_energy_up, spectral_ceiling
+from dyadic_signed_observer import exact_outputs, prepare, square_norm
+from learned_rank_geometry_inputs import gemm, sana, wan
+from packet_residual_envelope import packet_gram, partition, query, shift_profiles, source_witness
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKETS = (256, 64, 32)
+FORMATS = (8, 4)
+DIVISORS = (16, 32, 64, 128)
+RATES = (512, 2048)
+
+
+def controls():
+    tests = 0
+    for columns in (((1, 0), (0, 3), (2, -2)),
+                    ((2, 2), (-2, -2), (1, -3)),
+                    ((0, 0), (2, 0), (0, 4))):
+        matrix = np.asarray(columns, dtype=object).T
+        gram = packet_gram(matrix, (1, 2))
+        certs = [PacketCeiling.compile(gram, weights, 0) for weights in ((0, 0), (-1, 0), (0, -2))]
+        for values in product(range(-4, 5), repeat=3):
+            errors = np.asarray(values, dtype=object)
+            energies = (values[0]**2, values[1]**2 + values[2]**2)
+            exact = square_norm(matrix @ errors)
+            for certificate in certs:
+                hi, scale = certificate.bound(energies)
+                assert exact * scale <= hi
+                tests += 1
+    for value, bits in product(range(513), (2, 3, 5, 8)):
+        upper = round_energy_up(value, bits)
+        assert value <= upper and (not value or upper <= value * (1 + 2.0**(1-bits)))
+        tests += 1
+    matrix = np.asarray(((1., -.5, -.5), (0., np.sqrt(3)/2, -np.sqrt(3)/2)))
+    grams = packet_gram(matrix, (1, 1, 1))
+    solution = query(grams, np.ones(3))
+    true = max(square_norm(np.rint((matrix @ signs) * 2**30)) / 2**60
+               for signs in product((-1, 1), repeat=3))
+    assert abs(true - 4.) < 1e-8 and np.isclose(solution["upper"], 4.5)
+    witness = source_witness(matrix, (1, 1, 1), np.ones(3), solution["direction"])
+    assert np.allclose(np.square(witness), 1.) and np.linalg.norm(matrix @ witness)**2 <= true + 1e-8
+    assert 4 <= spectral_ceiling(np.asarray([[2, -1], [-1, 3]], dtype=object)) <= 4
+    return tests + 3
+
+
+def fixtures():
+    for case in gemm():
+        if case.receiver == "local":
+            yield case
+    yield from wan()
+    for case in sana():
+        if case.receiver == "local":
+            yield case
+
+
+def scan_cost(width, lanes, packets, profiles, compact=False):
+    pre = 3 * width + (3 * packets if compact else 0)
+    post = 2 * lanes + profiles * (2 * packets + 4)
+    return pre, post
+
+
+def typical_cost(high, low, source, check, rate, accept):
+    return -(-source // rate) + -(-check // rate) + low + (0 if accept else high)
+
+
+def inspect_case(case, counters):
+    weights = case.exact_weights if case.exact_weights is not None else case.weights
+    compiled = prepare(weights, allow_wide=weights.shape[0] <= 4)
+    assert compiled is not None
+    matrix, exponent, _ = compiled
+    shift = 1 << exponent
+    bias = np.asarray(case.exact_bias or (0,) * case.weights.shape[0], dtype=object)
+    reference = exact_outputs(matrix, case.inputs) * shift + bias
+    encoded = {bits: case.encode(bits) for bits in FORMATS}
+    finite = {bits: exact_outputs(matrix, codes) * shift + bias for bits, codes in encoded.items()}
+    errors = {bits: np.asarray(codes, dtype=object) - np.asarray(case.inputs, dtype=object)
+              for bits, codes in encoded.items()}
+    rows = []
+    for cap in PACKETS:
+        sizes = partition(case.scale_groups, matrix.shape[1], cap)
+        starts = np.cumsum((0, *sizes))
+        grams = packet_gram(matrix, sizes).astype(object)
+        float_gram = np.asarray(grams, dtype=np.float64)
+        gram_scale = max(float(np.max(np.abs(float_gram))), 1.)
+        float_gram /= gram_scale
+        profiles = shift_profiles(float_gram, sizes)
+        certificates = {name: PacketCeiling.compile(grams, exponent_values, exponent)
+                        for name, exponent_values in profiles.items()}
+        for bits in FORMATS:
+            for index, (y, r, residual) in enumerate(zip(finite[bits], reference, errors[bits], strict=True)):
+                energies = tuple(square_norm(residual[a:b]) for a, b in zip(starts[:-1], starts[1:], strict=True))
+                absolute, actual_energy, output_energy = square_norm(y-r), square_norm(r), square_norm(y)
+                upper = {key: certificate.bound(energies) for key, certificate in certificates.items()}
+                upper["shape-bank"] = minimum_bound(limit for key, limit in upper.items() if key.startswith("power-"))
+                upper["full-bank"] = minimum_bound(upper.values())
+                for precision in (8, 12):
+                    outward = tuple(round_energy_up(value, precision) for value in energies)
+                    upper[f"compact-{precision}"] = minimum_bound(item.bound(outward) for item in certificates.values())
+                assert all(absolute * scale <= value for value, scale in upper.values())
+                diagnostic = {}
+                if cap == 256:
+                    energy_scale = max(1, max(energies))
+                    weights = np.asarray(energies, dtype=np.float64) / energy_scale
+                    result = query(float_gram, weights)
+                    scale = gram_scale * energy_scale * shift**2
+                    full = upper["full-bank"]
+                    best = min(full[0] / full[1], result["upper"] * scale)
+                    diagnostic = dict(witness=result["witness"] * scale, optimum=best,
+                                      relax_lower=result["lower_relaxation"] * scale,
+                                      raw_upper=result["upper"] * scale)
+                    # Check one explicit unit-consistent adverse source per cohort.
+                    if index == 0:
+                        scaled_matrix = np.asarray(matrix, dtype=np.float64) / np.sqrt(gram_scale)
+                        adverse = source_witness(scaled_matrix, sizes, weights, result["direction"])
+                        witnessed = np.linalg.norm(scaled_matrix @ adverse)**2
+                        assert result["witness"] <= witnessed * (1 + 1e-10) + 1e-12
+                        assert absolute <= best * (1 + 1e-10) + max(1., absolute) * 1e-12
+                decisions = {}
+                for divisor in DIVISORS:
+                    actual = absolute * divisor**2 <= actual_energy
+                    outcomes = {key: (divisor+1)**2 * value <= output_energy * scale
+                                for key, (value, scale) in upper.items()}
+                    assert actual or not any(outcomes.values())
+                    outcomes["actual"] = actual
+                    if diagnostic:
+                        outcomes["relax-guard"] = diagnostic["optimum"] * (divisor+1)**2 <= output_energy
+                        outcomes["adverse"] = diagnostic["witness"] * (divisor-1)**2 > output_energy
+                    decisions[divisor] = outcomes
+                    prefix = f"{case.domain}/{case.route}/{case.receiver}/{cap}/{bits}/{divisor}"
+                    counters[f"{prefix}/cases"] += 1
+                    for mode, accept in outcomes.items():
+                        counters[f"{prefix}/{mode}"] += int(accept)
+                        if case.domain == "sana" or mode in ("actual", "adverse", "relax-guard"):
+                            continue
+                        count = (len(certificates) if mode in ("full-bank", "compact-8", "compact-12")
+                                 else sum(key.startswith("power-") for key in certificates) if mode == "shape-bank"
+                                 else 1)
+                        costs = scan_cost(matrix.shape[1], matrix.shape[0], len(sizes), count, mode.startswith("compact"))
+                        for rate in RATES:
+                            ticks = typical_cost(case.K128, case.K256, *costs, rate, accept)
+                            counters[f"{prefix}/{mode}/{rate}/ticks"] += ticks
+                    if case.domain != "sana":
+                        counters[f"{prefix}/wide_ticks"] += case.K128
+                rows.append(dict(bits=bits, packet=cap, row=index, energy=energies, sse=absolute,
+                                 output_energy=output_energy, reference_energy=actual_energy, bounds=upper,
+                                 diagnostic=diagnostic, decisions=decisions, profiles=profiles))
+    return dict(domain=case.domain, route=case.route, receiver=case.receiver, identity=case.identity, rows=rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.resolve().relative_to(ROOT / "results")
+    checked = controls()
+    totals = Counter()
+    records = [inspect_case(case, totals) for case in fixtures()]
+    assert len(records) == 103
+    report = dict(cases=records, counters=totals, controls=checked, numpy=np.__version__)
+    args.output.mkdir(parents=True, exist_ok=False)
+    payload = json.dumps(report, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+    (args.output / "report.json.gz").write_bytes(gzip.compress(payload, mtime=0))
+    print(f"{checked} exact and numerical packet controls and {len(records)} learned geometries", flush=True)
+
+
+if __name__ == "__main__":
+    main()
