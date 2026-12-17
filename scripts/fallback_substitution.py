@@ -1,6 +1,8 @@
 """Capacity-monotone substitution certificates for optional narrow operands."""
 
+from collections import defaultdict
 from dataclasses import replace
+from functools import lru_cache
 from itertools import product
 
 from exact_gap_recourse import compatible, history, narrow_option
@@ -51,18 +53,52 @@ def optimize_envelope(reject, narrow, reveal, cap, service):
     return dict(mask=enabled, fallback_cost=chosen_cost)
 
 
-def families(gaps, prefix, reveal, cap, service):
+def per_history(options, reveal):
+    table = defaultdict(list)
+    for choice in options:
+        table[history(choice, reveal)].append(choice)
+    return {key: tuple(value) for key, value in table.items()}
+
+
+def factor_joint(accept, reject_profiles, reveal, solve):
+    """Match histories first, then solve the two conditional schedules independently."""
+    accept_profiles = tuple(per_history(options, reveal) for options in accept)
+    common = tuple(tuple(key for key in yes if key in no)
+                   for yes, no in zip(accept_profiles, reject_profiles, strict=True))
+    best = None
+    for prefix in product(*common):
+        reject = tuple(layer[key] for layer, key in zip(reject_profiles, prefix, strict=True))
+        cost_no = solve(reject)
+        if cost_no is None or (best is not None and cost_no >= best):
+            continue
+        yes = tuple(layer[key] for layer, key in zip(accept_profiles, prefix, strict=True))
+        cost_yes = solve(yes)
+        if cost_yes is not None:
+            cost = cost_yes + cost_no
+            best = cost if best is None else min(best, cost)
+    return best
+
+
+def families(gaps, prefix, reveal, cap, service, *, crosscheck=False):
     reject = menus(gaps, service, "both")
     horizon = len(reject[0][0].resident)
     narrow = tuple(narrow_option(gap, horizon, prefix, reveal, service) for gap in gaps)
     envelope = optimize_envelope(reject, narrow, reveal, cap, service)
+    reject_profiles = tuple(per_history(options, reveal) for options in reject)
+
+    @lru_cache(maxsize=256)
+    def solve(options):
+        return plan_cost(options, cap, service)
+
     records = []
     for mask in subsets(len(gaps)):
         expected = tuple((() if low is None else (low,)) if required else options
                          for required, low, options in zip(mask, narrow, reject, strict=True))
         exact = restrict_exact(reject, narrow, mask, reveal)
-        scoped = plan_cost(exact, cap, service)
-        paired = plan_cost(compatible(expected, reject, reveal), cap, service)
+        scoped = solve(exact)
+        paired = factor_joint(expected, reject_profiles, reveal, solve)
+        if crosscheck:
+            assert paired == plan_cost(compatible(expected, reject, reveal), cap, service)
         if scoped is not None:
             assert paired is not None
         before = all(not required or gap.first < reveal for required, gap in zip(mask, gaps, strict=True))
@@ -89,7 +125,7 @@ def controls():
             ((0, 1, 2), (0, 2, 4), (0, 0, 2)), (1, 2), (False, True), (1, 2, 3), (768, 1024, 1280)):
         gaps = tuple(Gap(start, 5 + i, 256 + i * 64, 5 + i) for i, start in enumerate(shifts))
         service = Service(decode=decode, shared=scratch)
-        shapes = families(gaps, 132, reveal, cap, service)
+        shapes = families(gaps, 132, reveal, cap, service, crosscheck=True)
         accepted = {tuple(row["mask"]) for row in shapes["masks"] if row["fallback"] is not None}
         assert all(candidate in accepted for row in accepted for candidate in subsets(len(gaps))
                    if contained(candidate, row))
