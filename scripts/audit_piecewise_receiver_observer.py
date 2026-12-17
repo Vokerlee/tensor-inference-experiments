@@ -13,7 +13,7 @@ from dyadic_signed_observer import constrained_radius_squared, exact_outputs, pl
 from learned_rank_geometry_inputs import gemm, sana, wan
 from observed_receiver_box import Box, difference, joint_risk, relu_box
 from piecewise_receiver_observer import (
-    GAIN_SQUARED, ReceiverPlan, admissible, gain_range, sum_of_roots_fits, transport,
+    GAIN_SQUARED, ReceiverPlan, admissible, compact_guard, gain_range, guard_terms, sum_of_roots_fits, transport,
 )
 
 
@@ -22,6 +22,7 @@ RANKS = (0, 4, 16)
 DIVISORS = (16, 32, 64)
 RATES = (512, 2048)
 FORMATS = (8, 4)
+GUARD_BITS = (8, 12, 16, 24)
 SPATIAL_PAIRS = ((0, 1), (2, 3))
 
 
@@ -39,6 +40,12 @@ def controls():
     for first, second, target in product(range(20), repeat=3):
         assert sum_of_roots_fits(first**2, second**2, target**2) == (first + second <= target)
         checked += 1
+    for first, second, target in product(range(16), repeat=3):
+        truth = sum_of_roots_fits(first, second, target)
+        for bits in (2, 3, 4, 5):
+            decision = compact_guard(first, second, target, bits)
+            assert truth or not decision
+            checked += 1
     # The source vectors are enumerated independently of the Gram bound.
     for rows in (((10, 0), (0, 1)), ((2, -1), (2, -1)), ((2, 1), (-1, 3))):
         matrix = np.asarray(rows, dtype=object)
@@ -93,10 +100,12 @@ def service_budget(inputs, outputs, rank, is_pair, mode):
     post = 4 * receivers + 6 + (2 * rank * outputs + outputs if rank else 0)
     if mode.startswith("box"):
         post += 6 * outputs + 6 * receivers
-    if mode in ("active_mask", "dyadic_secants", "box_or_secants"):
+    if mode in ("active_mask", "dyadic_secants", "box_or_secants") or mode.startswith("secants"):
         post += (6 if mode == "active_mask" else 10) * outputs
         # A paired trace compares four corners with integer shifts/adds.
         post += (20 if is_pair else 4) * receivers
+        if mode.startswith("secants"):
+            post += 10
     return source, post
 
 
@@ -115,16 +124,23 @@ def certify(receiver, observed, reference, lift, tail, scale, divisor_values):
     lift_norm = square_norm(lift) * GAIN_SQUARED * (2 if receiver.pairs else 1)
     assert modes["dyadic_secants"] <= modes["active_mask"] <= modes["centered_global"]
     decisions = {}
+    guard_widths = {}
     for divisor in divisor_values:
         actual = error * divisor**2 <= signal
         accepted = {mode: admissible(known, upper, output_energy, divisor) for mode, upper in modes.items()}
         accepted["unshifted_global"] = admissible(lift_norm, modes["centered_global"], output_energy, divisor)
         accepted["box"] = joint_risk(finite, boxes, divisor) <= 0
         accepted["box_or_secants"] = accepted["box"] or accepted["dyadic_secants"]
+        terms = guard_terms(known, modes["dyadic_secants"], output_energy, divisor)
+        guard_widths[divisor] = max(terms).bit_length()
+        for bits in GUARD_BITS:
+            compact = compact_guard(*terms, bits)
+            assert not compact or accepted["dyadic_secants"]
+            accepted[f"secants{bits}"] = compact
         assert actual or not any(accepted.values())
         decisions[divisor] = accepted | {"actual": actual}
     return dict(error=error, reference_energy=signal, shift_energy=known, true_hidden=hidden,
-                cap=modes, decisions=decisions)
+                cap=modes, decisions=decisions, guard_widths=guard_widths)
 
 
 def study_case(case, readouts, aggregate):

@@ -95,6 +95,21 @@ def sum_of_roots_fits(first, second, target):
     return remaining >= 0 and remaining**2 >= 4 * first * second
 
 
-def admissible(known, hidden, candidate_energy, divisor):
+def guard_terms(known, hidden, candidate_energy, divisor):
     factor = (divisor + 1)**2
-    return sum_of_roots_fits(known * factor, hidden * factor, candidate_energy * GAIN_SQUARED)
+    return known * factor, hidden * factor, candidate_energy * GAIN_SQUARED
+
+
+def admissible(known, hidden, candidate_energy, divisor):
+    return sum_of_roots_fits(*guard_terms(known, hidden, candidate_energy, divisor))
+
+
+def compact_guard(first, second, target, bits):
+    """Round guard energies outward on one binary lattice, then compare."""
+    shift = max(0, max(first, second, target).bit_length() - bits + 1)
+    low = target >> shift
+    up = (1 << shift) - 1
+    high_first = (first + up) >> shift
+    high_second = (second + up) >> shift
+    assert max(high_first, high_second, low).bit_length() <= bits
+    return sum_of_roots_fits(high_first, high_second, low)
