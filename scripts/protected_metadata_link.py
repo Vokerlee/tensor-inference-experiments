@@ -63,6 +63,30 @@ class IntervalCredit:
         return tuple(placements)
 
 
+def mirrored_budget(capacity, protected):
+    """Reflect the service calendar and its contiguous protected windows."""
+    horizon = len(capacity)
+    reflected = tuple(type(job)(job.operand, job.part, horizon - job.due,
+                                horizon - job.ready, job.remaining) for job in protected)
+    return IntervalCredit(tuple(reversed(capacity)), reflected)
+
+
+def latest_opening(mirrored, phases):
+    """Largest feasible release of the first phase, subject to all absolute windows."""
+    horizon = mirrored.horizon
+    phases = tuple(phases)
+    if not phases or any(p.release >= p.deadline for p in phases):
+        return None
+    reverse = tuple(Phase(p.beats, horizon - p.deadline, horizon - p.release,
+                          phases[i + 1].gap if i + 1 < len(phases) else 0)
+                    for i, p in reversed(tuple(enumerate(phases))))
+    placed = mirrored.place(reverse)
+    if placed is None:
+        return None
+    assert placed[-1]
+    return horizon - 1 - placed[-1][-1][0]
+
+
 def fixed_credit(capacity, phases):
     """Place phases in unoccupied slots of one already frozen wide schedule."""
     placed = []
