@@ -26,14 +26,91 @@ jobs:
                       /scripts/inverse_state_precision_plan.py
                       /scripts/inverse_state_schedule.py
                       /scripts/research_log_capsule.py
+                      /scripts/ltx_causal_inverse_replay.py
+                      /scripts/ltx_inverse_precision_state.py
+                      /scripts/ltx_inverse_capacity_replay.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_common_mode_gate.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_sparse_result_frontier.py
+                      /scripts/ltx_static_padding_bank.py
+                      /scripts/conv_bank_deadlines.py
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/evidence.json
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
+                      /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call001.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call003.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call005.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call007.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call012.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call014.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call016.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call018.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call020.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call023.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call025.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call027.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call029.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call031.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call034.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call036.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call038.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call040.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-outputs.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call042.npz
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Verify the finite width controller
+            - name: Replay causal precision decisions at learned LTX convolution outputs
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/causal_inverse_precision.py --output results/ltx-causal-inverse-precision
+                  /usr/bin/time -v timeout 180s python scripts/ltx_causal_inverse_replay.py --output results/ltx-causal-inverse-precision
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
