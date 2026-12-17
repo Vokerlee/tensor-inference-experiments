@@ -13,6 +13,7 @@ from gemm_receiver_route_selection import study as gemm_study
 from ltx_lowering_receiver_comparison import ARCHIVE, CAPTURE, SCHEMES, load_array
 from parametric_receiver_admission import common_integer_lattice
 from receiver_route_objective import check_materialized, compile_receiver, solve
+from receiver_sign_information import sign_controls
 from receiver_switch_phase import phase_control
 
 
@@ -104,7 +105,7 @@ def study():
     rows = [dict(operator=operator, region=region, work=work, tests=compare(work, tiles, graph, vectors))
             for operator, region, work, tiles, graph, vectors in regions()]
     assert len(rows) == 232 and len({row["operator"] for row in rows}) == 45
-    return dict(controls=checked, witness=result, phase_control=phase_control(),
+    return dict(controls=checked, witness=result, phase_control=phase_control(), sign_controls=sign_controls(),
                 convolution=rows, gemm=gemm_study(compare))
 
 
