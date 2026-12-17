@@ -6,6 +6,7 @@ from itertools import combinations_with_replacement, product
 import json
 from pathlib import Path
 
+from audit_retention_read_lower_bound import study as interval_controls
 from conv_register_read_tradeoff import compare
 from window_read_retention import (
     Word, enumerate_register_states, latest_schedule, occupancy,
@@ -60,7 +61,8 @@ def main():
     results = controls()
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
-        json.dumps({"controls": results, "feeder": compare()}, allow_nan=False).encode(), mtime=0))
+        json.dumps({"controls": results, "feeder": compare(),
+                    "multi_cut": interval_controls()}, allow_nan=False).encode(), mtime=0))
     print({key: value for key, value in results.items() if key != "witnesses"}, flush=True)
 
 
