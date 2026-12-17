@@ -5,6 +5,7 @@ from collections import defaultdict
 from itertools import product
 
 from conv_bank_deadlines import requests
+from retention_read_lower_bound import gap_intervals, read_floor
 from window_read_retention import Word, latest_schedule, match_available, occupancy, reload_bound
 
 
@@ -100,7 +101,8 @@ def validate_trace(words, slots, trace):
     for key, slot, last in trace:
         word = words[key]
         assert word.ready <= slot < min(word.expiry, last)
-        assert slots[word.bank][(idx := bisect_right(slots[word.bank], slot)) - 1] == slot and idx > 0
+        index = bisect_right(slots[word.bank], slot)
+        assert index > 0 and slots[word.bank][index - 1] == slot
         assert (word.bank, slot) not in occupied
         occupied.add((word.bank, slot))
         parts[key].append((slot + 1, last))
@@ -128,7 +130,10 @@ def compare_launch(words, slots, launch, issue_finish):
         cut_tests.append(dict(cut=cut, lower=lower, before=live[cut], after=final[cut],
                               peak=max(final), reads=len(trace)))
     best = min([(peak, len(baseline)), *((result["peak"], result["reads"]) for result in cut_tests)])
-    return dict(launch=launch, last_issue=end, peak=peak, reads=len(baseline),
+    intervals = gap_intervals(shifted, slots)
+    floors = {cap: read_floor(live, cap, intervals) for cap in sorted({best[0], peak * 3 // 4, peak // 2})}
+    assert floors[best[0]] is not None and floors[best[0]] + len(baseline) <= best[1]
+    return dict(extra_read_floors=floors, launch=launch, last_issue=end, peak=peak, reads=len(baseline),
                 capacity_bound=max(cut["lower"] for cut in cut_tests),
                 attainable_peak=best[0], attainable_reads=best[1], cuts=cut_tests)
 
