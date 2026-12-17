@@ -75,7 +75,7 @@ def wan(outputs=None):
     specification = WAN_PROTOCOL.read_bytes()
     spec = json.loads(specification)
     output_count = spec["outputs"] if outputs is None else outputs
-    assert output_count in (128, 256)
+    assert 0 < output_count <= 256
     frozen = files(spec)
     captured_report = gzip.decompress(frozen[spec["capture"] + "/report.json.gz"])
     capture = json.loads(captured_report)
