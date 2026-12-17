@@ -14,7 +14,6 @@ from ltx_norm2_lowering_comparison import EPSILON, compare, energy, load_norm_op
 from normalized_coordinate_repair import Observed, gap_at, unit_norm_gain
 
 
-PROBES = ("none", "first4", "first16", "first32", "first64", "spread32", "magnitude32")
 FACTORS = (1., 1.25)
 DIVISORS = (128, 192, 256)
 GAINS = (1., 255/256, 257/256, 254/256, 258/256)
@@ -27,6 +26,10 @@ def dot(a, b):
 def select(candidate):
     channels = len(candidate)
     assert channels >= 128
+    panels = [tuple(range(i, min(i+128, channels))) for i in range(0, channels, 128)]
+    highest_energy = max(panels, key=lambda inds: fsum(candidate[i]**2 for i in inds))
+    magnitude = tuple(sorted(range(channels), key=lambda i: (-abs(candidate[i]), i))[:32])
+    covering = sorted({i//128 for i in magnitude})
     return {
         "none": (),
         "first4": tuple(range(4)),
@@ -34,7 +37,10 @@ def select(candidate):
         "first32": tuple(range(32)),
         "first64": tuple(range(64)),
         "spread32": tuple(i*channels//32 for i in range(32)),
-        "magnitude32": tuple(sorted(range(channels), key=lambda i: (-abs(candidate[i]), i))[:32]),
+        "magnitude32": magnitude,
+        "first128": panels[0],
+        "energy128": highest_energy,
+        "cover32": tuple(i for index in covering for i in panels[index]),
     }
 
 
@@ -93,7 +99,7 @@ def site(reference, candidate, divisors=DIVISORS, epsilon=EPSILON):
         yy = fsum(candidate[i]**2 for i in indices)
         xy = fsum(reference[i]*candidate[i] for i in indices)
         known_error_sq = fsum((reference[i]-candidate[i])**2 for i in indices)
-        unseen_y = max(0., candidate_sq-yy)
+        unseen_y = max(0., candidate_sq-yy) if channels > len(indices) else 0.
         known_actions = {"keep": (yy, xy)}
         if indices:
             known_actions.update({f"gain:{gain}": (rr*gain**2, rr*gain) for gain in GAINS})
@@ -105,7 +111,8 @@ def site(reference, candidate, divisors=DIVISORS, epsilon=EPSILON):
             assert isclose(predicted, repaired, abs_tol=4e-12)
             worsened[probe] = int(repaired > error + 1e-12)
         for factor, divisor in product(FACTORS, divisors):
-            radius_sq = max(0., (factor**2*full_error_sq)*(1+1e-12)-known_error_sq)
+            radius_sq = (max(0., (factor**2*full_error_sq)*(1+1e-12)-known_error_sq)
+                         if channels > len(indices) else 0.)
             observed = Observed(channels, epsilon, rr, unseen_y, radius_sq, channels-len(indices))
             options = known_actions.copy()
             if indices:
