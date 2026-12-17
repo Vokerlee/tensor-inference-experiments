@@ -79,6 +79,17 @@ def frozen_layouts():
     return {identity_key(case): case for case in result["cases"]}
 
 
+def frozen_partition(groups, sizes):
+    packets = [[] for _ in sizes]
+    owner = np.repeat(np.arange(len(sizes)), sizes)
+    for group in groups:
+        packet = owner[group[0]]
+        assert all(owner[lane] == packet for lane in group)
+        packets[packet].append(tuple(group))
+    assert tuple(sum(map(len, packet)) for packet in packets) == sizes
+    return Partition(tuple(tuple(packet) for packet in packets))
+
+
 def compile_observer(matrix, gram, sizes, signs, layout, exponent, mode):
     if mode in ("parity", "selected-bit"):
         address = AddressReceiver.compile(matrix, gram, layout, signs, exponent, sizes, mode)
@@ -127,7 +138,7 @@ def assess(case, frozen, counters):
              for record in frozen["records"] if record["reflection"] and record["reflection"]["candidate"] is not None}
     results = []
     for budget in BUDGETS:
-        layout = Partition(tuple(tuple(tuple(group) for group in packet) for packet in frozen["layouts"][str(budget)]))
+        layout = frozen_partition(frozen["layouts"][str(budget)], sizes)
         for mode in MODES:
             base, observe, active, address_bits, contrasts = compile_observer(matrix, gram, sizes, signs, layout,
                                                                             exponent, mode)
