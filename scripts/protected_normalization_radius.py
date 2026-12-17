@@ -91,3 +91,58 @@ def check_controls():
     assert radius([1, 2], 0) == (0.0, [0.0, 0.0])
     assert radius([1, 2], 2)[1] == [2.0, 0.0]
     return checked
+
+
+def capped_chord(norms, total_energy, peak_energy):
+    """Enclose the pooled chord when each site also has an energy ceiling."""
+    if total_energy < 0 or peak_energy < 0:
+        raise ValueError("nonnegative energy bounds required")
+    if min(total_energy, peak_energy) == 0:
+        return 0.0, [0.0] * len(norms)
+    if total_energy >= len(norms) * peak_energy:
+        allocation = [peak_energy] * len(norms)
+        return fsum(point_limit(a*a, peak_energy) for a in norms), allocation
+
+    def assign(level):
+        return [min(peak_energy, max(0.0, 4.0*a*(level-a))) for a in norms]
+
+    lower = min(norms)
+    upper = max(a + peak_energy / (4.0*a) for a in norms)
+    for _ in range(48):
+        level = (lower + upper) / 2.0
+        if fsum(assign(level)) > total_energy:
+            upper = level
+        else:
+            lower = level
+    allocation = assign(lower)
+    multiplier = 1.0 / lower**2
+    # Evaluate the weak dual bound at the last feasible level, and keep the
+    # feasible energy vector to reconstruct the sharpness witness.
+    bound = multiplier*total_energy + fsum(
+        point_limit(a*a, e) - multiplier*e for a, e in zip(norms, allocation, strict=True))
+    return bound, allocation
+
+
+def check_capped_controls():
+    from math import isclose
+    from random import Random
+
+    generator = Random(10758)
+    checked = 0
+    for count in (1, 2, 4, 8, 32):
+        for _ in range(128):
+            norms = [2.0**generator.randrange(-5, 6) for _ in range(count)]
+            peak = 2.0**generator.randrange(-8, 4)
+            total = peak*generator.uniform(0, 1.5*count)
+            bound, alloc = capped_chord(norms, total, peak)
+            assert all(0 <= e <= peak for e in alloc)
+            assert fsum(alloc) <= total * (1.0 + 1e-12)
+            realized = fsum(point_limit(a*a, e) for a, e in zip(norms, alloc, strict=True))
+            assert isclose(bound, realized, rel_tol=1e-8, abs_tol=1e-12)
+            for _ in range(4):
+                feasible = [peak*generator.random() for _ in norms]
+                factor = min(1.0, total/fsum(feasible))
+                trial = fsum(point_limit(a*a, e*factor) for a, e in zip(norms, feasible, strict=True))
+                assert trial <= bound + 1e-12
+            checked += 1
+    return checked
