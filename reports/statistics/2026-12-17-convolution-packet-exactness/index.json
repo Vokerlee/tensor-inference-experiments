@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50151818307,
+  "job": 154651211026,
+  "source_tag": "snapshot/convolution-packet-exactness-v3-20261217",
+  "source_commit": "8c00424b6ba739b39afd307d294d2ae887832e7f",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/convolution-packet-exactness.yml",
+      "bytes": 2358,
+      "sha256": "d495c13617829e4846154c066926e435db40b20a4dae8bafe465785b14fa86a9"
+    },
+    {
+      "path": "data/conv-budgeted-issues-20261216/protocol.json",
+      "bytes": 2223,
+      "sha256": "ac6de0628397bfdb1613fc1693ba59f42f519d4f52b27ff81e637f0c23ca9684"
+    },
+    {
+      "path": "scripts/audit_convolution_packet_exactness.py",
+      "bytes": 12603,
+      "sha256": "1e9a7373f8c2773799d2f792dfec0dbe438d50de48060a603d3e65edf403750c"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call009.npz",
+      "bytes": 145919,
+      "sha256": "55b3a9060b54321fbfb4d7efff2e136520bb4ab4e3fa213bdd357f7021aa47db"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call009.npz",
+      "bytes": 711233,
+      "sha256": "5dedb3fe2917db5fd5e8e5fbc80950519235e9ba242d4b442c71a2aefa0ddf10"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator004.npz",
+      "bytes": 5181568,
+      "sha256": "d74bd1966913e0a0a2dbe8781cadfba0c477a1705aea9d35ef3572ff23befa72"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator008.npz",
+      "bytes": 5172017,
+      "sha256": "980e43c2ed834c2a1b24b4d6b0d530235fec225ca4d91a2769d950bb4178f55d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-followup-common-winograd-observer/sana-followup-common-winograd-observer-20261202/operator016.npz",
+      "bytes": 2647706,
+      "sha256": "9332eab79ba90951a168c3e5dc5aeb1b528ca6d30a34beca22f363372ba7f63d"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 59649,
+      "sha256": "2dd148bce88269a4ecec1116caf791a4b4f03f5cde613a051ecfd2a10c77024f"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 66188,
+      "sha256": "a72738dbfea8e59b3f926784a710ac496488822c8bb14c03ffa1d4b8e462ff43",
+      "payload_bytes": 119083,
+      "payload_sha256": "29d931c09157a5fe7cc4a543b26e834c887a6f2f22d85e47431782c58e4a81ca"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 65356,
+      "sha256": "ccfdca164804fe1cb0746c7d9410d24e9ab35d6bc1b24b944c29c153cba72e1d",
+      "payload_bytes": 117984,
+      "payload_sha256": "4bf7cf629bf89d51b0d5dcead52fb3d9acc192440055fd2307de835be47bc43b"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 65490,
+      "sha256": "afacf69ba598c0b05ea1d8c3efadc2b20d9d996c718e47ecae4879d2aba86c6d",
+      "payload_bytes": 118161,
+      "payload_sha256": "f5aa088950f347c27905f320be8a33147c569044dd8edd9bdc68fc76e91b57ec"
+    }
+  ],
+  "members": [
+    "report.json"
+  ],
+  "prior": [
+    {
+      "run": 50151145218,
+      "job": 154648854371,
+      "source_tag": "snapshot/convolution-packet-exactness-20261217",
+      "source_commit": "18e55d29fbdc13b611c8b2331877012b66847292",
+      "status": "completed/success"
+    },
+    {
+      "run": 50151363840,
+      "job": 154649620067,
+      "source_tag": "snapshot/convolution-packet-exactness-v2-20261217",
+      "source_commit": "d5af04a1a26e5b5fdc235683fb52cb76ea0c5c4f",
+      "status": "completed/success"
+    }
+  ]
+}
