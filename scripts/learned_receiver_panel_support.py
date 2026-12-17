@@ -10,6 +10,7 @@ from ltx_common_mode_gate import (
     forward_offsets, load_array, read_files,
 )
 from receiver_panel_compaction import readout_compaction
+from receiver_panel_distance_bound import joint_lower_count
 from receiver_panel_support import (
     COMMON, DIFFERENCE, FORMS, INVERSE as MODEL_AXIS, LEFT, RIGHT, SUPPORT, bit_union,
     costs, demand, layout, lower_count, panels, winograd_bits,
@@ -123,11 +124,15 @@ def summarize(tiles, channels, mode, nonlinear):
                 accounting["partial_interval_planes"] += late_panel(tile, order, siblings)
             accounting["remapped_lanes"] += sum(i != j for i, j in enumerate(order))
         cost[key] = dict(accounting)
-    bound = sum(lower_count(tuple(winograd_bits(mask) for mask in group), WIDTH) for group in readouts)
+    supports = [tuple(winograd_bits(mask) for mask in group) for group in readouts]
+    bound = sum(lower_count(bits, WIDTH) for bits in supports)
+    co_occurrence = sum(max(lower_count(bits, WIDTH), joint_lower_count(bits, WIDTH)) for bits in supports)
+    assert co_occurrence >= bound
+    assert all(co_occurrence <= row["winograd_planes"] for row in cost.values())
     assert all(bound <= row["winograd_planes"] for row in cost.values())
     if nonlinear:
         assert all(row["winograd_planes"] <= row["partial_interval_planes"] for row in cost.values())
-    return dict(layouts=cost, floor_planes=bound, sibling_lanes=sum(bool(x) for x in siblings),
+    return dict(layouts=cost, floor_planes=bound, co_occurrence_floor=co_occurrence, sibling_lanes=sum(bool(x) for x in siblings),
                 panels=-(-lanes // WIDTH), tiles=len(tiles), lanes=lanes,
                 dense_planes=16 * len(tiles) * -(-lanes // WIDTH),
                 compaction={name: readout_compaction(readouts, order, WIDTH, channels)
