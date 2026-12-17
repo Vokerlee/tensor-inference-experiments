@@ -53,6 +53,7 @@ class TrialPacking:
     pack_first: bool = True
     output_slots: int = 0
     port: PreparedPlanePort | None = None
+    producer_flag: bool = False
 
 
 class Program:
@@ -146,6 +147,8 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
     if trial_packing is not None:
         assert prepared_store is None and not observe_ticks and not source_observe_ticks
         assert trial_packing.prefix >= 0 and trial_packing.flag_ticks >= 0 and trial_packing.output_slots >= 0
+        if trial_packing.producer_flag:
+            assert port is not None and not trial_packing.pack_first and not port.retained_slots
     if port is not None:
         assert port.plane_bytes > 0 and port.bytes_per_tick > 0 and port.tile_slots > 0 and port.retained_slots >= 0
     order = plane_order("site_first") if winograd_tail is None else winograd_tail.order
@@ -193,7 +196,7 @@ def compile_tile(program, row, mode, capacity, rate, spec, observe_ticks=0, wino
         ) else None
         if trial and not tentative:
             flag_source = ready
-            if port is not None:
+            if port is not None and not trial_packing.producer_flag:
                 flag_source = port.read(program, "plane_read_guard", (ready, retain_credit))
                 if reuse_read:
                     retained = flag_source
