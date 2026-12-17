@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from learned_receiver_panel_support import study as learned
+from panel_placement_discriminators import serial_tradeoff
 from receiver_panel_compaction import controls as compaction_controls
 from receiver_panel_distance_bound import controls as distance_controls
 from receiver_panel_support import controls
@@ -17,6 +18,7 @@ def main():
     target = parser.parse_args().output
     result = {"controls": controls(), "learned": learned(), "compaction_controls": compaction_controls(),
               "distance_controls": distance_controls()}
+    result["placement"] = serial_tradeoff(result["learned"]["records"])
     target.mkdir(parents=True, exist_ok=False)
     (target / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(result, allow_nan=False).encode(), mtime=0))

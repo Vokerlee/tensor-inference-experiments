@@ -118,9 +118,11 @@ def summarize(tiles, channels, mode, nonlinear):
     natural = tuple(range(lanes))
     readouts = [tuple(demand(signs if nonlinear else (True,) * 4, siblings[lane])
                       for lane, signs in enumerate(tile["signs"])) for tile in tiles]
+    graph = layout((tuple(demand((True,) * 4, item) for item in siblings),))
     first = layout((readouts[0],))
     fixed = layout(readouts)
-    policies = (("native", [natural] * len(tiles)), ("first-tile", [first] * len(tiles)),
+    policies = (("native", [natural] * len(tiles)), ("graph", [graph] * len(tiles)),
+                ("first-tile", [first] * len(tiles)),
                 ("cohort", [fixed] * len(tiles)), ("per-tile", [layout((group,)) for group in readouts]))
     cost = {}
     for key, orders in policies:
