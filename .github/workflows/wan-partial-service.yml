@@ -1,0 +1,52 @@
+name: Wan scaled partial service verification
+run-name: Wan scaled partial service at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/wan-partial-service-*
+
+permissions:
+    contents: read
+
+jobs:
+    wan-partial-service:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-partial-service.yml
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /scripts/audit_learned_wan_rhs_scales.py
+                      /scripts/audit_wan_segmented_accumulation.py
+                      /scripts/audit_wan_partial_service.py
+                      /scripts/audit_convolution_shared_rhs.py
+                      /scripts/audit_convolution_packet_exactness.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+            - name: Audit finite partial service, cache and return schedules
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python3 scripts/audit_wan_partial_service.py --output results/wan-partial-service/report.json
+            - name: Preserve the result in the job log
+              run: python3 scripts/research_log_capsule.py results/wan-partial-service
