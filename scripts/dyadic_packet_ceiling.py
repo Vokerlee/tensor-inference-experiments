@@ -52,7 +52,8 @@ class PacketCeiling:
     def compile(cls, grams, exponents, weight_shift):
         scale = -min(exponents)
         shifts = tuple(power + scale for power in exponents)
-        weighted = sum(gram * (1 << -power) for gram, power in zip(grams, exponents, strict=True))
+        weighted = sum(gram.astype(object) * (1 << -power)
+                       for gram, power in zip(grams, exponents, strict=True))
         cap = spectral_ceiling(weighted) << (2 * weight_shift)
         return cls(exponents, shifts, cap, 1 << scale)
 
