@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50157485331,
+  "job": 154671159513,
+  "source_tag": "snapshot/wan-segmented-accumulation-v3-20261218",
+  "source_commit": "8b35b2edb97a1ef21d1b61c5c89ad949b056180d",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/wan-segmented-accumulation.yml",
+      "bytes": 3067,
+      "sha256": "71f7daeba8b5c6ef3d91a1c2ad12894fdff4833767528cfa64946470907955cd"
+    },
+    {
+      "path": "data/learned-wan-receiver-admission-20261217/protocol.json",
+      "bytes": 3789,
+      "sha256": "b96aa842ed58d2882fa790339047251fd9797fb6cacd947812ecd218988ba5eb"
+    },
+    {
+      "path": "scripts/audit_learned_wan_rhs_scales.py",
+      "bytes": 17198,
+      "sha256": "27c1ba6fb49a34376c3f6f01614deccbcf330158ec9b2a0c757e7697645540ba"
+    },
+    {
+      "path": "scripts/audit_wan_segmented_accumulation.py",
+      "bytes": 14260,
+      "sha256": "9e7130863f72d750193a3b9d8b2428a1269bd783042e4040edcf2e3ea70bef23"
+    },
+    {
+      "path": "scripts/audit_convolution_shared_rhs.py",
+      "bytes": 13107,
+      "sha256": "6d5aa563818c72cca03be46bd74ae1f901a9a2d82bc2bf968d02096ac588b85a"
+    },
+    {
+      "path": "scripts/audit_convolution_packet_exactness.py",
+      "bytes": 12603,
+      "sha256": "1e9a7373f8c2773799d2f792dfec0dbe438d50de48060a603d3e65edf403750c"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "bytes": 201760,
+      "sha256": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "bytes": 214380,
+      "sha256": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "bytes": 201692,
+      "sha256": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "bytes": 228918,
+      "sha256": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "bytes": 243509,
+      "sha256": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "bytes": 229261,
+      "sha256": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz",
+      "bytes": 1369195,
+      "sha256": "9eb2fdf16e53fc3ce834f21c9f9bafb58061585ce2ff1ebee2520e08ccd4969f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz",
+      "bytes": 1350448,
+      "sha256": "43894b6cc3be744ba8bafaac418da47e554833428a78dd9936ad389ce5e8e5c1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz",
+      "bytes": 1371636,
+      "sha256": "9493a06b0fcefd5eac0100a639e781690203589cd69bd0877dcb9551fc3b8fb1"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 1658,
+      "sha256": "e0d366f774eaccc48194b6f7fb60e60fe2645dfdf304a26076bae968810ac6dd"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 6633,
+      "sha256": "366caaaec18172d2fdcdcce29100228f4d9d6b6e11cc3893ae8d8bc4d64ab292",
+      "payload_bytes": 40781,
+      "payload_sha256": "2fec38fb23780a2670920d09f9afedc62baae9fd41096eb9d653211b62f67f47"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 4807,
+      "sha256": "111cf1643f2dac2f23b949eb3175ca1075f0712b96a8fe8647d5a3a61e34a94e",
+      "payload_bytes": 39650,
+      "payload_sha256": "fefce68b0dae76fb6c4ebb9036168ca0d1c6c043d2b81dcb66d297944e08fbc9"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 6461,
+      "sha256": "3dc697ce4f9a5b894d0827c9d019496dbcd1293ad3ac6dfafbc031a15b15b641",
+      "payload_bytes": 40626,
+      "payload_sha256": "43692ebf836ec2be0d314f86bb079494decf9b3c8322d44b08a6d5492275ea2d"
+    }
+  ],
+  "members": [
+    "report.json"
+  ],
+  "prior": [
+    {
+      "run": 50157009072,
+      "job": 154669501033,
+      "source_tag": "snapshot/wan-segmented-accumulation-20261218",
+      "source_commit": "56c0bac756e5f1557fbaeaa37b550f98489345bc",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50157246564,
+      "job": 154670336552,
+      "source_tag": "snapshot/wan-segmented-accumulation-v2-20261218",
+      "source_commit": "058767392525157141a7e455248bc2fb60937582",
+      "status": "completed/success"
+    }
+  ]
+}
