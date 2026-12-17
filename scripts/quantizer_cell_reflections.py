@@ -45,7 +45,32 @@ def seed_permutation(signed, signs, raw_min, raw_max, codes, lower, upper, group
     return candidate
 
 
-def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed, rounds, axis=None):
+def address_classes(layout, spans, fixed, address_bits):
+    free, couples = [], []
+    for (lo, _), groups, bit in zip(spans, layout.packets, address_bits, strict=True):
+        pairs = []
+        for group in groups:
+            split = tuple(tuple(i for i in group if i not in fixed and ((i-lo) >> bit) & 1 == level)
+                          for level in (0, 1))
+            free.extend(part for part in split if part)
+            if all(split):
+                pairs.append(split)
+        if len(pairs) > 1:
+            couples.append(pairs)
+    return free, couples
+
+
+def paired_moves(rng, couples):
+    for packet in couples:
+        order = rng.permutation(len(packet))
+        for i, j in zip(order[::2], order[1::2]):
+            left, right = packet[i], packet[j]
+            count = min(8, *(len(part) for part in (*left, *right)))
+            yield from zip(*(rng.permutation(part).tolist()[:count] for part in (*left, *right)), strict=True)
+
+
+def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed, rounds, axis=None,
+              address_bits=None):
     """Ascend exact relative risk while retaining codes, ranges, energy and sums."""
     width = len(raw)
     signed = [int(s)*(q-x) for s, q, x in zip(signs, codes, raw, strict=True)]
@@ -58,7 +83,11 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
         mn, mx = min(values), max(values)
         minimum[lo:hi], maximum[lo:hi] = [mn]*(hi-lo), [mx]*(hi-lo)
         fixed.update((lo + values.index(mn), lo + values.index(mx)))
-    free = [tuple(i for i in group if i not in fixed) for group in layout.groups]
+    if address_bits is None:
+        free = [tuple(i for i in group if i not in fixed) for group in layout.groups]
+        couples = []
+    else:
+        free, couples = address_classes(layout, spans, fixed, address_bits)
     weights = matrix.astype(object) * signs
     scale = 1 << exponent
 
@@ -82,41 +111,54 @@ def alternate(matrix, exponent, signs, layout, spans, raw, codes, bits, y, seed,
     seed_risk = before
     rng = np.random.default_rng(seed)
     accepted = 0
+    cross_updates = 0
+
+    def try_move(indices, normal):
+        nonlocal error, before
+        prior = tuple(signed[i] for i in indices)
+        proposed = reflect(prior, normal)
+        if proposed is None or prior == proposed:
+            return False
+        for i, value in zip(indices, proposed, strict=True):
+            source = codes[i] - int(signs[i])*value
+            if not (lower[i] <= value <= upper[i] and minimum[i] <= source <= maximum[i]
+                    and significant_bits(source) <= 8):
+                return False
+        delta = np.asarray([a-b for a, b in zip(proposed, prior, strict=True)], dtype=object)
+        outcome = error + (weights[:, list(indices)] @ delta) * scale
+        score = risk(outcome)
+        if score <= before:
+            return False
+        for i, value in zip(indices, proposed, strict=True):
+            signed[i] = value
+        error, before = outcome, score
+        return True
+
     for _ in range(rounds):
         for normal in ((1, 1, -2), (1, 1, -1, -1)):
             for group in free:
                 for indices in four_or_three(rng, group, normal):
-                    prior = tuple(signed[i] for i in indices)
-                    proposed = reflect(prior, normal)
-                    if proposed is None or prior == proposed:
-                        continue
-                    for i, value in zip(indices, proposed, strict=True):
-                        source = codes[i] - int(signs[i])*value
-                        if not (lower[i] <= value <= upper[i] and minimum[i] <= source <= maximum[i]
-                                and significant_bits(source) <= 8):
-                            break
-                    else:
-                        delta = np.asarray([a-b for a, b in zip(proposed, prior, strict=True)], dtype=object)
-                        outcome = error + (weights[:, indices] @ delta) * scale
-                        score = risk(outcome)
-                        if score > before:
-                            for i, value in zip(indices, proposed, strict=True):
-                                signed[i] = value
-                            error, before = outcome, score
-                            accepted += 1
+                    accepted += try_move(indices, normal)
+        for indices in paired_moves(rng, couples):
+            cross_updates += try_move(indices, (1, -1, -1, 1))
     assert before >= original_risk
     candidate = tuple(q-int(s)*d for q, s, d in zip(codes, signs, signed, strict=True))
     for lo, hi in spans:
         assert cover(candidate[lo:hi], bits) == cover(raw[lo:hi], bits)
         assert quantize(candidate[lo:hi], bits) == codes[lo:hi]
         assert (min(candidate[lo:hi]), max(candidate[lo:hi])) == (min(raw[lo:hi]), max(raw[lo:hi]))
+        assert square_norm(initial[lo:hi]) == square_norm(signed[lo:hi])
     for group in layout.groups:
         assert sum(initial[i] for i in group) == sum(signed[i] for i in group)
-        assert sum(initial[i]**2 for i in group) == sum(signed[i]**2 for i in group)
+        if address_bits is None:
+            assert sum(initial[i]**2 for i in group) == sum(signed[i]**2 for i in group)
+    if address_bits is not None:
+        for (lo, hi), bit in zip(spans, address_bits, strict=True):
+            assert sum(((-1)**(((i-lo) >> bit) & 1))*(signed[i]-initial[i]) for i in range(lo, hi)) == 0
     assert np.array_equal(error, exact_outputs(matrix, [[q-x for q, x in zip(codes, candidate, strict=True)]])[0] * scale)
     assert all(significant_bits(x) <= 8 for x in candidate)
     histogram_changed = any(sorted(initial[i] for i in group) != sorted(signed[i] for i in group)
                             for group in layout.groups)
-    return dict(operations=accepted, original_risk=original_risk, seed_risk=seed_risk,
+    return dict(operations=accepted, cross_updates=cross_updates, original_risk=original_risk, seed_risk=seed_risk,
                 risk=before, histogram_changed=histogram_changed, error=square_norm(error),
                 signal=square_norm(y-error), candidate=candidate if original_risk <= 0 < before else None)
