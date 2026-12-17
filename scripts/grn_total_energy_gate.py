@@ -19,7 +19,8 @@ from grn_signed_statistic_update import (
 
 
 DIVISORS = (16, 32, 64)
-MODES = ("prefix", "one_energy", "one_energy_with_tail")
+MODES = ("prefix", "one_energy", "one_energy_with_tail", "exponent_energy", "three_bit_energy")
+SMALL_SQUARES = (0, 1, 4, 9, 16, 25, 36, 49)
 
 
 @dataclass(frozen=True)
@@ -41,6 +42,18 @@ def max_norm_sum(prefix, total, unit):
     raise AssertionError("the prefix energy must fit the supplied total")
 
 
+def coarse_energy(source, bits):
+    """One dyadic energy summary using exponents and at most three leading bits."""
+    lower = 0
+    for x in source:
+        value = abs(x)
+        shift = max(0, value.bit_length() - bits)
+        lower += SMALL_SQUARES[value >> shift] << (2 * shift)
+    smallest = 1 << (bits - 1)
+    upper = lower * (smallest + 1)**2 // smallest**2
+    return lower, upper
+
+
 def domain(prefix, total, unit):
     channels = len(prefix)
     remaining = total - sum(prefix)
@@ -59,15 +72,16 @@ def domain(prefix, total, unit):
     return Domain(bounds, mass)
 
 
-def tail_floor(bounds, scale, bias, rows, energy, unit):
+def tail_floor(bounds, scale, bias, rows, low_energy, high_energy, unit):
     if not rows:
-        assert energy == 0
+        assert low_energy == high_energy == 0
         return F(0)
     gains = [(min(1 + g * lo, 1 + g * hi), max(1 + g * lo, 1 + g * hi))
              for (lo, hi), g in zip(bounds, scale, strict=True)]
     min_gain = min(max(F(0), a, -b) for a, b in gains)
     max_gain = max(map(magnitude, gains))
-    source_lo, source_hi = root(energy, unit)
+    source_lo = root(low_energy, unit)[0]
+    source_hi = root(high_energy, unit)[1]
     offset_energy = rows * sum(v * v for v in bias)
     return max(0, min_gain * source_lo - norm_upper(offset_energy),
                norm_lower(offset_energy) - max_gain * source_hi)**2
@@ -97,20 +111,25 @@ def gap(energy, signed, residual, rows, unit, gamma, beta, divisor, bounds):
     return quadratic_domain_upper(quadratics, bounds)
 
 
-def replays(chunks, unit, gamma, beta):
-    total = sum(sum(c["energy"]) for c in chunks)
+def replays(chunks, unit, gamma, beta, observations):
     energy, signed = zeros(), zeros()
     states = {(mode, divisor): {"bits": [], "change": zeros(), "residual": zeros()}
               for mode, divisor in product(MODES, DIVISORS)}
-    floor_dominates = 0
-    for index, chunk in enumerate(chunks, 1):
+    active_tail = dict.fromkeys(observations, 0)
+    rows = 0
+    for chunk in chunks:
         energy = merge(energy, chunk["energy"])
         signed = merge(signed, chunk["signed"])
-        rows = index * chunk["size"]
-        bounds = domain(energy, total, unit)
-        tail = tail_floor(bounds.normalized, gamma, beta, SPATIAL - rows,
-                          total - sum(energy), unit)
-        floor_dominates += tail > 0
+        rows += chunk["size"]
+        prefix_energy = sum(energy)
+        unseen = SPATIAL - rows
+        domains, tails = {}, {}
+        for mode, (minimum, maximum) in observations.items():
+            low, high = (max(0, minimum - prefix_energy), maximum - prefix_energy) if unseen else (0, 0)
+            bounds = domain(energy, prefix_energy + high, unit)
+            tail = tail_floor(bounds.normalized, gamma, beta, unseen, low, high, unit)
+            domains[mode], tails[mode] = bounds, tail
+            active_tail[mode] += tail > 0
         delta, error = chunk["actions"][8]
         prefix_cache, conditional_cache = {}, {}
         for (mode, divisor), state in states.items():
@@ -120,17 +139,20 @@ def replays(chunks, unit, gamma, beta):
                 prefix_cache[key] = joint_gap(energy, signed, trial_error, rows, unit, gamma, beta, divisor)
             answer = prefix_cache[key]
             if answer > 0 and mode != "prefix":
-                if key not in conditional_cache:
-                    conditional_cache[key] = gap(energy, signed, trial_error, rows, unit, gamma, beta,
-                                                 divisor, bounds)
-                answer = min(answer, conditional_cache[key] - (tail if mode == "one_energy_with_tail" else 0))
+                observation = "one_energy_with_tail" if mode == "one_energy" else mode
+                conditional = observation, key
+                if conditional not in conditional_cache:
+                    conditional_cache[conditional] = gap(energy, signed, trial_error, rows, unit,
+                                                         gamma, beta, divisor, domains[observation])
+                tail = 0 if mode == "one_energy" else tails[mode]
+                answer = min(answer, conditional_cache[conditional] - tail)
             if answer <= 0:
                 state["bits"].append(8)
                 state["change"] = merge(state["change"], delta)
                 state["residual"] = trial_error
             else:
                 state["bits"].append(16)
-    return states, floor_dominates
+    return states, active_tail
 
 
 def controls():
@@ -158,7 +180,18 @@ def controls():
                 lo, hi = 1 + lo, 1 + hi
                 suffix_upper += max(abs(y * lo + b), abs(y * hi + b))**2
                 gap_lower += quadratic_min(16 - x**2, -2 * b * x, -b**2, (lo, hi))
-            assert tail_floor(bounds.normalized, gamma, beta, 1, total - sum(prefix), F(1)) <= suffix_upper
+            tail_energy = total - sum(prefix)
+            assert tail_floor(bounds.normalized, gamma, beta, 1, tail_energy, tail_energy, F(1)) <= suffix_upper
+            for bits in (1, 3):
+                lower, upper = coarse_energy(original + suffix, bits)
+                assert lower <= total <= upper
+                domain_with_interval = domain(prefix, upper, F(1))
+                assert sum(hi for _, hi in normalized) <= domain_with_interval.mass
+                assert all(a <= lo <= hi <= b for (lo, hi), (a, b)
+                           in zip(normalized, domain_with_interval.normalized, strict=True))
+                lower_tail, upper_tail = max(0, lower - sum(prefix)), upper - sum(prefix)
+                assert tail_floor(domain_with_interval.normalized, gamma, beta, 1,
+                                  lower_tail, upper_tail, F(1)) <= suffix_upper
             assert gap(prefix, original, [1] * len(prefix), 1, F(1), gamma, beta, 4, bounds) >= gap_lower
             checks += 1
     return checks
@@ -177,7 +210,12 @@ def main():
     signed = [sum(v) for v in zip(*(c["signed"] for c in chunks), strict=True)]
     assert sum(c["size"] for c in chunks) == SPATIAL
     assert len({c["size"] for c in chunks}) == 1
-    states, active_tail = replays(chunks, unit, gamma, beta)
+    energy = sum(total)
+    observations = dict(one_energy_with_tail=(energy, energy),
+                        exponent_energy=coarse_energy(source, 1),
+                        three_bit_energy=coarse_energy(source, 3))
+    assert all(lo <= energy <= hi for lo, hi in observations.values())
+    states, active_tail = replays(chunks, unit, gamma, beta, observations)
     results = []
     for (mode, divisor), state in states.items():
         audit = audit_final(checked, state, total, signed, state["change"], state["residual"],
@@ -188,7 +226,9 @@ def main():
                             lossless_fallback=memory_trace(chunks, bits, lossless=True)))
     args.output.mkdir(parents=True, exist_ok=True)
     record = dict(block=args.block, inputs=inputs, checks=checks, active_tail=active_tail,
-                  total_energy=float(sum(total) * unit**2), results=results)
+                  total_energy=float(energy * unit**2), energy_units=energy,
+                  unit_power=unit.numerator.bit_length() - unit.denominator.bit_length(),
+                  observations=observations, results=results)
     (args.output / f"block-{args.block}.json.gz").write_bytes(
         gzip.compress(json.dumps(record, allow_nan=False).encode(), mtime=0))
     print(args.block, len(results), checks, active_tail, flush=True)
