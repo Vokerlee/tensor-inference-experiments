@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50165726915,
+  "job": 154700286514,
+  "source_tag": "snapshot/ltx-streamed-inverse-service-v4-20261218",
+  "source_commit": "aa4203ecc83469d69f6841efef7e2638a1720a4a",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/ltx-streamed-inverse-service.yml",
+      "bytes": 2555,
+      "sha256": "ae6fd60c1318d86174f98df0e3cd170cb3a806cab7835877c592f14652efc2e3"
+    },
+    {
+      "path": "scripts/audit_ltx_streamed_inverse_service.py",
+      "bytes": 15413,
+      "sha256": "eae9af02ab9da3bada8ce89de0d6cd900e32ec1cba77413b9069485006f9f6c6"
+    },
+    {
+      "path": "scripts/inverse_state_schedule.py",
+      "bytes": 9269,
+      "sha256": "350dc4bc2e8d0b52982ebae65fa80bc85405452088ed6074a5c93abb5140fb1c"
+    },
+    {
+      "path": "scripts/ltx_banked_lowering_schedule.py",
+      "bytes": 28349,
+      "sha256": "a18bd2f01086d5e46d56201e6d28616449714aee70e3d664fcb77660b15ecc15"
+    },
+    {
+      "path": "scripts/ltx_norm2_lowering_comparison.py",
+      "bytes": 4679,
+      "sha256": "8db6c260d6af6242c641c2281127b55bab586f1f48d3e5f0745f154266a8e974"
+    },
+    {
+      "path": "scripts/ltx_lowering_receiver_comparison.py",
+      "bytes": 5579,
+      "sha256": "d743f3f48e96d1581c368dea072a689aa60c9b06236bc5f71bb381dfb83bf4bd"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip",
+      "bytes": 946356,
+      "sha256": "0c48ca889d7622bd0485daff55457711ab961d36e6de271cb7d4f6efdfd4f22d"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json",
+      "bytes": 10864,
+      "sha256": "7da2991975cc32c950d754e7a840d86d7aee6a670ce3fc997350ec55c5a8dc38"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip",
+      "bytes": 164830,
+      "sha256": "ad735a76412ce08a1e3d55eba1042db947edcdda4b68d0ac95449f06c1e9b47f"
+    },
+    {
+      "path": "reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json",
+      "bytes": 42089,
+      "sha256": "534fa31f89917c62fda4a0b9e93d1c4b8825d74de59ac1a3d6cb01b25662a91d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json",
+      "bytes": 1795,
+      "sha256": "b1a65b98ed76060e888e42e359ca646ae703ec96144f76aa51a8cf947ad466c6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz",
+      "bytes": 52220,
+      "sha256": "c5f7755f44daf1d246efc065710e89c3c4cec57c26f05246bcb7b7a418ee9547"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 110297,
+      "sha256": "6455cde21c016d7167f043e41bdb6e43c1f2f16ded690af034992d40f545ae33"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5230,
+      "sha256": "1a796cbb7fd87be6a6dac8be52445dd54e00ca6826b9c3684a29b258670fc1e0",
+      "payload_bytes": 44073,
+      "payload_sha256": "326fadc9c64f798b3e1b3d37b68cf7d2422951e5cc8492efb5e88fdeb94b186e"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 5647,
+      "sha256": "9d0519693095aaef30a249078423fcca72b5871248e7902009536e4946fbef24",
+      "payload_bytes": 47366,
+      "payload_sha256": "db6721b53ddafddb3da24518a796d9a12b9332eb745fc29a9b59c8f88cc6e178"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 117007,
+      "sha256": "d86c5ffe40ecfd2f68f80a168ec8e6b49a0ddca9cff90b19f6b21655cfa93feb",
+      "payload_bytes": 192337,
+      "payload_sha256": "e9dd9648e61c822dd9ff870ab7b237c36df2b2b5a4b245c30a1d00d8e5cb2496"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 118342,
+      "sha256": "2bf9ae3fa40c872e72b55f026cc1d2e5f11d9864ae70baf3a89d6b5ba5047600",
+      "payload_bytes": 195269,
+      "payload_sha256": "95589aa61b873d081071213922739d77aa1fc89947eabfce4cc6ca92e506fb01"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50165287164,
+      "job": 154698734866,
+      "source_tag": "snapshot/ltx-streamed-inverse-service-20261218",
+      "source_commit": "c209f47715464d86d9baeb206a71a79016185536",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50165406425,
+      "job": 154699153235,
+      "source_tag": "snapshot/ltx-streamed-inverse-service-v2-20261218",
+      "source_commit": "2221bca420e127f50d8507a901a123b468c59cc7",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50165588188,
+      "job": 154699797345,
+      "source_tag": "snapshot/ltx-streamed-inverse-service-v3-20261218",
+      "source_commit": "0081ff505ad266dcf405cf151a3d407a208e6177",
+      "status": "completed/success"
+    }
+  ]
+}
