@@ -9,6 +9,7 @@ on:
             - ci/normalized-cone-observer-*
             - ci/coordinate-repair-transfer-*
             - ci/paired-activation-rounding-*
+            - ci/bracket-error-feedback-*
             - ci/paired-activation-sharing-*
             - ci/wan-normalized-contrast-*
             - ci/wan-source-moments-*
@@ -93,6 +94,8 @@ jobs:
                       /scripts/audit_ltx_coordinate_repair.py
                       /scripts/audit_coordinate_repair_transfer.py
                       /scripts/audit_paired_activation_rounding.py
+                      /scripts/audit_bracket_error_feedback.py
+                      /scripts/bracket_error_feedback.py
                       /scripts/audit_wan_protected_output.py
                       /scripts/coordinate_protection.py
                       /scripts/audit_measured_residual_correction.py
@@ -251,6 +254,7 @@ jobs:
                       ci/normalized-cone-observer-*) audit=scripts/audit_normalized_cone_observer.py ;;
                       ci/coordinate-repair-transfer-*) audit=scripts/audit_coordinate_repair_transfer.py ;;
                       ci/paired-activation-rounding-*) audit=scripts/audit_paired_activation_rounding.py ;;
+                      ci/bracket-error-feedback-*) audit=scripts/audit_bracket_error_feedback.py ;;
                       ci/paired-activation-sharing-*) audit=scripts/audit_paired_activation_sharing.py ;;
                       ci/wan-normalized-contrast-*) audit=scripts/audit_wan_normalized_contrast.py ;;
                       ci/wan-source-moments-*) audit=scripts/audit_wan_source_moments.py ;;
