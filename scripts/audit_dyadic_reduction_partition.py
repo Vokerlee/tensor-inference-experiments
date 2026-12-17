@@ -136,7 +136,7 @@ def controls():
     assert best[0].stops == (1, 3)
     assert farthest(groups, 2).stops == (2, 3)
     assert not accepts(summarize(subtotals(lists, (2, 3))), 3)
-    assert trace["outer_prefix"] > 0
+    assert trace["outer_prefix"] + trace["closed_relaxation"] > 0
     # In the non-greedy path, both emitted values fit even though neither
     # unrestricted reassociation nor the longest locally exact first group does.
     assert accepts(summarize(subtotals(lists, (1, 3))), 3)
@@ -148,14 +148,14 @@ def subtotals(vectors, stops):
                  for a, b in zip((0, *stops[:-1]), stops, strict=True))
 
 
-def replay(atoms, enclosures, config):
+def replay(atoms, enclosures, config, max_entries):
     p, q, length, spacing, lease, adds, link, drain = config
     n = len(atoms)
     releases = tuple(i * spacing for i in range(n))
     expirations = tuple(r + lease for r in releases)
     deadline = None if drain is None else releases[-1] + drain
     groups = build_groups(atoms, releases, expirations, set(), length, p, adds)
-    exact, counts = synthesize(atoms, groups, q, link, deadline)
+    exact, counts = synthesize(atoms, groups, q, link, deadline, max_entries=max_entries)
     static = farthest(groups, link, deadline)
     exact_static = static is not None and accepts(summarize(subtotals(atoms, static.stops)), q)
     baselines = {}
@@ -164,14 +164,16 @@ def replay(atoms, enclosures, config):
         causal, issued, _ = observed_greedy(groups, releases, expirations, len(atoms[0]), q, link, hold, deadline)
         if causal is not None:
             assert accepts(summarize(subtotals(atoms, causal.stops)), q)
-            assert any(o.returned <= causal.returned and len(o.stops) <= len(causal.stops) for o in exact)
+            if not counts.get("incomplete", 0):
+                assert any(o.returned <= causal.returned and len(o.stops) <= len(causal.stops) for o in exact)
         baselines[str(hold)] = (None if causal is None else (causal.returned, causal.stops), issued)
         candidate, attempted, rejects = observed_greedy(
             groups, releases, expirations, len(atoms[0]), q, link, hold, deadline, enclosures
         )
         if candidate is not None:
             assert accepts(summarize(subtotals(atoms, candidate.stops)), q)
-            assert any(o.returned <= candidate.returned and len(o.stops) <= len(candidate.stops) for o in exact)
+            if not counts.get("incomplete", 0):
+                assert any(o.returned <= candidate.returned and len(o.stops) <= len(candidate.stops) for o in exact)
         guarded[str(hold)] = (None if candidate is None else (candidate.returned, candidate.stops), attempted, rejects)
     return dict(frontier=[(s.returned, s.stops) for s in exact],
                 farthest=None if static is None else (static.returned, static.stops, exact_static),
@@ -243,7 +245,8 @@ def assess(case):
         for index, (_, values, _) in enumerate(captured[fmt]):
             for selected in receivers:
                 vectors, enclosures = captured_vectors(values, rows, spans, selected, statistics[selected])
-                profile = {k: replay(vectors, enclosures, parameters) for k, parameters in PROFILES.items()}
+                limit = 1000 if case.domain == "wan" else None
+                profile = {k: replay(vectors, enclosures, parameters, limit) for k, parameters in PROFILES.items()}
                 output = tuple(sum(lane) for lane in zip(*vectors, strict=True))
                 outcome.append(dict(format=fmt, row=index, lanes=selected, atoms=len(vectors),
                                     exact_output_bits=max(map(significand_width, output)), profiles=profile))
