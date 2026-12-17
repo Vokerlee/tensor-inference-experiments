@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50185534095,
+  "job": 154769183458,
+  "source_tag": "snapshot/causal-affine-exclusion-v3-20261218",
+  "source_commit": "2658c0b0822dd26fe13ba2b1559cc960fef6b828",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/causal-affine-exclusion.yml",
+      "bytes": 2168,
+      "sha256": "4929b6e6c9aefbe5c77b19798f87393d3c7f80c4ffc0d5e4c96b1e9558114223"
+    },
+    {
+      "path": "scripts/audit_causal_affine_exclusion.py",
+      "bytes": 14010,
+      "sha256": "8090a1bad58fc4b9d3f0ad3d8a1f93fc43e7fc21eb2705dacd3dd6c62a7e1940"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/whole_receiver_proposals.py",
+      "bytes": 2399,
+      "sha256": "1dcb7348dcfaba53ba51c88efe7a3e1ff4b9215a6cfd0479614f275a68cc9eba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 38028,
+      "sha256": "ea1bdfd7c0fc94a7e065e42d3fd566ac6801850963eca5e4e90a98f452b42fa5"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 5619,
+      "sha256": "ae7029c8ddde8c3ede65b72b7e18547ba011c7f2252099ce12e935068fdb3f46",
+      "payload_bytes": 44095,
+      "payload_sha256": "6d1d21117528116c49709dc3d2f5a90a613fb3156b1bec68d0b6adf9892647c4"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 40376,
+      "sha256": "12864194f2f6e2ac777da4b04afcb932fc1a6b1a0108e5a34462e1668c4a5638",
+      "payload_bytes": 86763,
+      "payload_sha256": "f22bf133f0f4ebd2a353d30b1804ad555db0bddc589504a8d7e64cafc57455fd"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 44875,
+      "sha256": "7fdd6b9445cfab30b2e5d00d12fef1625810ac1cb57216390681460971ad3510",
+      "payload_bytes": 93427,
+      "payload_sha256": "fb323db26d0502098f870c5019bca45a63020e3b48799556116f03a368406d3d"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50184958229,
+      "job": 154767193902,
+      "source_tag": "snapshot/causal-affine-exclusion-20261218",
+      "source_commit": "e66e59e407528076ee1d204091c6ed426adf8090",
+      "status": "completed/failure"
+    },
+    {
+      "run": 50185138784,
+      "job": 154767822470,
+      "source_tag": "snapshot/causal-affine-exclusion-v2-20261218",
+      "source_commit": "eaf57c2e9623ab7b2783584dcf940ada7b0fd7e1",
+      "status": "completed/success"
+    }
+  ]
+}
