@@ -78,7 +78,8 @@ def bytes_and_work(case, mode, encoding):
     issue, width = case["source_groups"][mode]
     assert width in (128, 256)
     if encoding == "exact":
-        message = 8 * n
+        width = 1 + max(max(abs(item.error.lo), abs(item.error.hi)).bit_length() for item in values)
+        message = ceil(2 * width * n / 8)
     else:
         bits = int(encoding[1:])
         message = ceil(2 * bits * n / 8) + 4 * ceil(n / CHUNK)
@@ -110,35 +111,48 @@ def replay(sequence, mode, key, field, checkpoint, capacity, rates):
     unit = min(case["unit"] for case, _ in sequence)
     spent = dict(ticks=0, issues=0, operand_bytes=0, accepted=0, retried=0, capacity_fallback=0,
                  completed=0, finite_blocks=0, worst=0, peak=0)
-    credit = 0
+    credit = true_credit = 0
+    spent["capacity_blocked"] = 0
     for start in range(0, len(sequence), checkpoint):
         batch = sequence[start:start + checkpoint]
         speculative = service(batch, mode, encoding, *rates)
         fallback = service(batch, "wide", encoding, *rates)
         # Raw words survive until release only for a speculative issue.
         # A predetermined wide-only block releases each raw source at readout.
-        capacity_ok = speculative["retention"] <= capacity
+        speculative_peak = max(speculative["retention"], fallback["retention"])
+        capacity_ok = mode != "wide" and speculative_peak <= capacity
+        wide_peak = fallback["return_storage"] + max(case["raw_bytes"] for case, _ in batch)
+        if not capacity_ok and wide_peak > capacity:
+            spent["capacity_blocked"] += 1
+            break
         branch = speculative if capacity_ok else fallback
-        if not capacity_ok:
+        if mode != "wide" and not capacity_ok:
             spent["capacity_fallback"] += 1
-        candidate = pooled(batch, mode if capacity_ok else "wide", key, field, unit)
+        selected = mode if capacity_ok else "wide"
+        candidate = pooled(batch, selected, key, field, unit)
         executed = [branch]
         tried_wide = not capacity_ok
         if capacity_ok and credit + candidate > 0:
             spent["retried"] += 1
             tried_wide = True
-            candidate = pooled(batch, "wide", key, field, unit)
+            selected = "wide"
+            candidate = pooled(batch, selected, key, field, unit)
             executed.append(fallback)
         success = credit + candidate <= 0
         for option in executed:
             for field_name in ("ticks", "issues", "operand_bytes"):
                 spent[field_name] += option[field_name]
-        peak = speculative["retention"] if capacity_ok else fallback["return_storage"]
+        peak = speculative["retention"] if capacity_ok else wide_peak
+        if capacity_ok and tried_wide:
+            peak = max(peak, fallback["retention"])
+            assert peak <= capacity
         spent["peak"] = max(spent["peak"], peak)
         spent["worst"] = max(spent["worst"], sum(x["ticks"] for x in executed))
         if not success:
             break
         credit += candidate
+        true_credit += pooled(batch, selected, key, "truth", unit)
+        assert true_credit <= credit <= 0
         spent["accepted"] += 1
         spent["completed"] += len(batch)
         spent["finite_blocks"] += int(capacity_ok and not tried_wide)
