@@ -40,16 +40,44 @@ def bypassed_source(chunks, layout, write_gap, valid):
     return active_birth, active_overwrite, active_writes
 
 
+def preparation_packets(mode, chunks, mask):
+    packets = []
+    for group, items in enumerate(packet_groups(mode, chunks)):
+        for key, words in items:
+            required = tuple(word for word in words if visible(word, mask))
+            packets.append((len(packets), group, key, required))
+    return packets
+
+
+def witness_packets(packets, births):
+    """Choose two common weight blocks using only geometry and ingress time."""
+    by_key = {}
+    for index, group, key, words in packets:
+        if words:
+            ready = max(births[word] for word in words)
+            options = by_key.setdefault(key, {})
+            options[group] = min((ready, index), options.get(group, (ready, index)))
+    common = [(max(ready for ready, _ in options.values()), key, options)
+              for key, options in by_key.items() if len(options) == 8]
+    if len(common) < 2:
+        return ()
+    pairs = [value for _, _, options in sorted(common)[:2] for value in options.values()]
+    return tuple(index for _, index in sorted(pairs))
+
+
 @lru_cache(maxsize=256)
-def calendar(mode, channels, mask, layout, shared, write_gap):
+def calendar(mode, channels, mask, layout, shared, write_gap, promote=False):
     chunks = channels // 16
     assert chunks * 16 == channels
     pitch = 1 if mode == MODES[0] else 4
-    requests = [tuple(word for word in words if visible(word, mask))
-                for group in packet_groups(mode, chunks) for _, words in group]
-    active = [words for words in requests if words]
+    packets = preparation_packets(mode, chunks, mask)
+    active = {index: words for index, _, _, words in packets if words}
     assert active
-    first, last = bounds(active, pitch)
+    all_births, _, _ = source(chunks, layout, write_gap)
+    proof = witness_packets(packets, all_births)
+    early = set(proof) if promote else set()
+    order = (*proof, *(index for index in active if index not in early)) if early else tuple(active)
+    first, last = bounds([active[index] for index in order], pitch)
     birth, overwrite, writes = bypassed_source(chunks, layout, write_gap, first.keys())
     assert birth.keys() == first.keys()
     busy = writes if shared else [set() for _ in writes]
@@ -68,7 +96,7 @@ def calendar(mode, channels, mask, layout, shared, write_gap):
     def solve(start):
         return latest(windows(start), busy, 0, shared)
 
-    meta = dict(active_packets=len(active), total_packets=len(requests),
+    meta = dict(active_packets=len(active), total_packets=len(packets), witness=list(proof),
                 reads=len(birth), writes=sum(map(len, writes)), input_bytes=len(birth) * WORD_BYTES)
     if solve(ceiling) is None:
         failure = overload(windows(ceiling), busy)
@@ -89,8 +117,18 @@ def calendar(mode, channels, mask, layout, shared, write_gap):
     else:
         failure = None
     copy_peak = peak((slot + 1, low + last[word], WORD_BYTES) for word, slot in reads.items())
+    latency = 2 if mode == MODES[0] else 6
+    available = {index: low + offset * pitch + latency for offset, index in enumerate(order)}
+    last_issue = 0
+    retained = []
+    for index in active:
+        ready = available[index]
+        last_issue = max(last_issue, ready) + 1
+        retained.append((ready, last_issue, 260))
+    witness_time = max(available[index] for index in proof) if proof else None
     return dict(**meta, first_prepare=low, last_prepare=low + (len(active) - 1) * pitch,
-                raw_copy_peak=copy_peak, earlier_failure=failure)
+                raw_copy_peak=copy_peak, earlier_failure=failure, witness_time=witness_time,
+                last_ordered_issue=last_issue, packed_peak=peak(retained))
 
 
 def region_calendars(mode, channels, mask):
@@ -100,7 +138,10 @@ def region_calendars(mode, channels, mask):
         baseline = calendar(mode, channels, no_bypass, layout, shared, gap)
         bypass = calendar(mode, channels, mask, layout, shared, gap)
         assert ("failure" in baseline or "failure" not in bypass)
-        records.append(dict(layout=layout, shared=shared, write_gap=gap, baseline=baseline, bypass=bypass))
+        promoted = calendar(mode, channels, mask, layout, shared, gap, promote=True)
+        assert promoted["witness"] == bypass["witness"]
+        records.append(dict(layout=layout, shared=shared, write_gap=gap,
+                            baseline=baseline, bypass=bypass, promoted=promoted))
     return records
 
 
