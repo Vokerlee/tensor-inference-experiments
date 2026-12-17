@@ -56,7 +56,7 @@ def captured(spec):
     weights = [[w << (ew + ex - common) for w in row] for row in raw_w]
     offset = [v << (eb - common) for v in offset]
     epsilon = outputs << (spec["rms_epsilon_power"] - 2 * common)
-    return weights, rows, offset, epsilon, dict(layer=call["layer"], selected=indices, common_exponent=common)
+    return weights, rows, offset, epsilon, dict(layer=call["layer"], selected=indices, common_exponent=common, source_exponent=ex)
 
 
 def expansion(spec):

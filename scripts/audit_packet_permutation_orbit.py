@@ -152,7 +152,7 @@ def gemm_results(measure=witness_rows, formats=('int4', 'int8')):
 
             vectors, coded = run(range(len(row)))
             result = measure(vectors, coded, run, relu_error, plan, raw=(row,), unit=unit,
-                             route="gemm", fmt=fmt, maps=((matrix,),), bias=bias_unit)
+                             route="gemm", fmt=fmt, maps=((matrix,),), bias=bias_unit, source_shift=keys["source_exponent"]+133)
             yield dict(domain='convnext-affine-relu', identity=index, route='gemm', format=fmt, **result)
 
 
