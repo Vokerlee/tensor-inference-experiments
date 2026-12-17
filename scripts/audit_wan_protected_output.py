@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from audit_paired_activation_rounding import FORMATS, encode, packets
+from coordinate_protection import conditioned_chord
 from learned_rank_geometry_inputs import wan
 from ltx_norm2_lowering_comparison import EPSILON, compare, energy
 from paired_activation_metric import prepare
@@ -53,21 +54,30 @@ def study():
                     floor_square = energy(wide[blocks])+len(wide)*EPSILON
                     assert delta <= bound*(1.0+1e-10)
                     assert actual <= point_limit(floor_square, delta)+1e-12
+                    narrow_tail = energy(narrow[tail*PANEL:(tail+1)*PANEL])
+                    late_source = conditioned_chord(floor_square, narrow_tail, bound)
+                    late_oracle = conditioned_chord(floor_square, narrow_tail, delta)
+                    assert actual <= late_oracle + 1e-12
+                    assert late_source <= point_limit(floor_square, bound) + 1e-12
+                    assert late_oracle <= point_limit(floor_square, delta) + 1e-12
                     choices = {}
                     for divisor in TOLERANCES:
                         budget = 1.0/divisor**2
                         decision = dict(actual=bool(actual <= budget),
                                         source_cap=point_limit(floor_square, bound) <= budget,
-                                        oracle_energy=point_limit(floor_square, delta) <= budget)
-                        assert decision["actual"] or not (decision["source_cap"] or decision["oracle_energy"])
+                                        oracle_energy=point_limit(floor_square, delta) <= budget,
+                                        conditioned_source_cap=late_source <= budget,
+                                        conditioned_oracle=late_oracle <= budget)
+                        assert decision["actual"] or not any(decision.values())
                         for method, passed in decision.items():
                             if passed:
                                 summaries.update([f"{case.route}/{fmt}/{head}/{divisor}/{method}"])
                         choices[str(divisor)] = decision
                     aggregate_error[str(head)] = dict(observed=[float(x) for x in wide[blocks]],
                                                        floor_square=floor_square)
-                    mixed_controls[str(head)] = dict(observed=actual, tail_energy=delta,
-                                                     tail_bound=bound, decisions=choices)
+                    mixed_controls[str(head)] = dict(observed=actual, tail_energy=delta, tail_bound=bound,
+                                                     narrow_tail=narrow_tail, conditioned_source_cap=late_source,
+                                                     conditioned_oracle=late_oracle, decisions=choices)
                 records.append(dict(identity=case.identity, row=raw_index, route=case.route, format=fmt,
                                     moments=aggregate_error, outcomes=mixed_controls, encoded_source_energy=cap,
                                     source_terms=len(raw)))
