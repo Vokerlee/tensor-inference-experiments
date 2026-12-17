@@ -17,7 +17,9 @@ from learned_rank_geometry_inputs import wan
 from ltx_norm2_lowering_comparison import compare
 from measured_residual_correction import singular_basis
 from protected_cell_raw_frames import reconstruct
-from protected_native_cell import BITS, STEPS, compatible_native, controls, original_cells, terms_at
+from protected_native_cell import (BITS, STEPS, compatible_native, controls, observer_message,
+                                   original_cells, spectral_box_upper, terms_at)
+from protected_normalization_radius import point_limit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,8 +75,7 @@ def flips(before, after):
     return [d for d in DIVISORS if before*d<=1<after*d]
 
 
-def measure(record, packed, frames, native_unit, weights, basis, response):
-    from protected_native_cell import observer_message
+def measure(record, packed, frames, native_unit, weights, basis, response, eigen):
 
     route,fmt = record["route"],record["format"]
     raw = terms_at(route,frames)
@@ -113,11 +114,18 @@ def measure(record, packed, frames, native_unit, weights, basis, response):
             base_value = rms(wide,np.concatenate((wide[:PANEL],target-response@base_projection)))
             value = rms(reference,np.concatenate((reference[:PANEL],target-response@observed)))
             passed_flips = flips(base_value,value)
+            bound, floor = spectral_box_upper(message,observed,eigen,bits)
+            base_bound, base_floor = spectral_box_upper(original_message,base_projection,eigen,bits)
+            actual_error = weights[PANEL:]@e-response@observed
+            assert float(actual_error@actual_error) <= bound + 2e-10
+            certified = point_limit(floor,bound)**.5
+            assert value <= certified+2e-10
             if same and passed_flips:
                 decision_bits = bits
                 assert np.array_equal(base_projection,observed)
             controls_here[str(bits)] = dict(same=same,flips=passed_flips if same else [],
-                                            baseline=base_value,candidate=value)
+                                            baseline=base_value,candidate=value,
+                                            upper=certified,base_upper=point_limit(base_floor,base_bound)**.5)
         score = (decision_bits,exact)
         if score>chosen_score:
             chosen_score = score
@@ -141,6 +149,7 @@ def study():
         exponent = frexp(float(np.max(np.abs(case.weights))))[1]
         weights = np.ldexp(case.weights,-exponent)
         full_basis = singular_basis(weights[PANEL:])
+        eigen = np.maximum(0.,np.linalg.eigvalsh(weights[PANEL:]@weights[PANEL:].T)[::-1])
         identity = json.dumps(case.identity)
         for rank in (16,96):
             directions = full_basis[:,:rank]
@@ -148,7 +157,7 @@ def study():
                 for fmt in ("int8","e4m3"):
                     prior = cases[identity,row,case.route,rank,fmt]
                     data,words = measure(prior,witnesses,frames,case.frame_exponents[row],
-                                         weights,directions,weights[PANEL:]@directions)
+                                         weights,directions,weights[PANEL:]@directions,eigen)
                     np.testing.assert_allclose(data["base_exact"],prior["base"],rtol=3e-8,atol=1e-11)
                     records.append(dict(identity=case.identity, row=row,route=case.route,rank=rank,format=fmt,
                                         offset=len(log),**data))

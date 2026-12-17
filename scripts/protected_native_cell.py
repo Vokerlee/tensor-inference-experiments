@@ -142,3 +142,25 @@ def controls():
         assert np.all(np.abs(decoded-observed)<=ldexp(1.,-(-a[0][0]//2)-bits-1)+1e-14)
         checked += 1
     return checked+2
+
+
+def spectral_box_upper(message, decoder, eigen, bits):
+    """Output energy envelope from one finite metadata word.
+
+    The coordinates use exact leading singular vectors in this
+    diagnostic, so measured correction error and unresolved output
+    error occupy orthogonal receiving subspaces.
+    """
+    energy_tag,head_tag,bins = message
+    energy_exponent,energy_mantissa = energy_tag
+    exponent = -(-energy_exponent//2)-bits
+    step = ldexp(1.,exponent)
+    energy_upper = ldexp(energy_mantissa+1,energy_exponent-bits)
+    floor_square = ldexp(head_tag[1],head_tag[0]-bits)
+    lower = np.asarray(bins,dtype=float)*step
+    upper = lower+step
+    tail = eigen[len(bins)]
+    end_low = eigen[:len(bins)]*np.square(lower-decoder)-tail*np.square(lower)
+    end_high = eigen[:len(bins)]*np.square(upper-decoder)-tail*np.square(upper)
+    envelope = max(0.,float(tail*energy_upper+np.sum(np.maximum(end_low,end_high))))
+    return envelope,floor_square
