@@ -12,6 +12,7 @@ from learned_wan_receiver_admission import PROTOCOL, ROOT
 from sana_preparation_cut import lineages, load_protocol
 from shared_spatial_weight_bank import PLANE_BYTES, compare, control_trees, learned_bank, resources
 from shared_spatial_weight_basis import BASIS, controls, direct, spatial, square
+from spatial_receiver_issue_floor import study as receiver_issue_study
 
 
 def sana_check():
@@ -84,7 +85,8 @@ def main():
     control_trees()
     checked = controls()
     print(f"{checked} common-lattice reconstructions passed", flush=True)
-    data = dict(controls=checked, generation=generation_cases(), wan=wan_check(), sana=sana_check())
+    data = dict(controls=checked, generation=generation_cases(), wan=wan_check(), sana=sana_check(),
+                issue_floor=receiver_issue_study())
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "report.json.gz").write_bytes(gzip.compress(
         json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
