@@ -210,7 +210,7 @@ def assess(case, counters, root_signs, source_signs):
                 reflection = None
                 if case.domain == "gemm-fixed" and bits == 8:
                     reflection = alternate(matrix, exponent, signs, layout, spans, case.inputs[index], codes[index],
-                                           bits, y, 20261217 + index, rounds=12)
+                                           bits, y, 20261217 + index, rounds=12, axis=matrices[1][:, 0])
                     if reflection["candidate"] is not None:
                         reflection["encoded"] = codes[index]
                         reflection["original"] = case.inputs[index]
@@ -237,7 +237,9 @@ def assess(case, counters, root_signs, source_signs):
                         counters[f"{result_key}/{label}"] += int(accepted)
                 result.append(dict(budget=budget, bits=bits, row=index, error=numerator, signal=denominator,
                                    details=details, reflection=reflection))
-    return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver, records=result)
+    return dict(domain=case.domain, identity=case.identity, route=case.route, receiver=case.receiver,
+                layouts={budget: layout.groups for budget, layout in limits.items()}, signs=signs.tolist(),
+                records=result)
 
 
 def main():
