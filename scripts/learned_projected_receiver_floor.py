@@ -1,6 +1,7 @@
 """Separate receiver denominator and numerator limitations on frozen learned data."""
 
 from itertools import product
+import json
 from pathlib import Path
 
 from learned_gemm_causal_scales import PROTOCOL, captured, compile_kernel, tail_kernel
@@ -10,8 +11,6 @@ from paired_prefix_bound import pair_energy, scaled, subtract
 from projected_receiver_floor import (
     LEVELS, affine_floor, conditioned, loewner_upper, ratio, supports,
 )
-
-import json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,16 +89,15 @@ def floors(case):
     results = dict(baseline=base, tail_oracle=affine_floor(a, case["raw"]["tail"], REFERENCE_COEFFICIENT),
                    reference_oracle=(case["raw"]["reference"], 1))
     records = {key: (value,) for key, value in results.items()}
+    prev = base
     for n, probe in case["probes"].items():
         gate = conditioned(a, u, probe, REFERENCE_COEFFICIENT)
-        prev = base if n == min(case["probes"]) else results[f"orthogonal{previous}"]
         assert prev[1] == gate[1] and loewner_upper(prev[0], gate[0])
         assert loewner_upper(gate[0], scaled(case["raw"]["reference"], gate[1]))
-        results[f"orthogonal{n}"] = gate
         records[f"probe{n}"] = ((probe["reference"], 1),)
         records[f"orthogonal{n}"] = (gate,)
         records[f"menu{n}"] = tuple(conditioned(a, u, probe, eta) for eta in LEVELS)
-        previous = n
+        prev = gate
     return records
 
 
@@ -141,6 +139,6 @@ def study():
             masks = [dict(mask=mask, decisions=mask_rows(cases, rows, (mask[:2], mask[2:])))
                      for mask in product((False, True), repeat=4)]
             groups.append(dict(pairing=pairing, sources=[(row["left"], row["right"]) for row in rows], masks=masks))
-    cap = [ratio(sum(p["raw"]["errors"][2] + p["raw"]["errors"][0] for p in pairs),
-                 sum(p["error"][2] + p["error"][0] for p in pairs))]
+    cap = ratio(sum(p["raw"]["errors"][2] + p["raw"]["errors"][0] for p in pairs),
+                 sum(p["error"][2] + p["error"][0] for p in pairs))
     return dict(source=identity, pairs=results, groups=groups, exact_to_spectral_trace=cap)
