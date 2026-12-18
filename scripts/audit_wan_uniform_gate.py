@@ -249,6 +249,7 @@ def mixed_attempts(raw, weights, compiled, encoded, contexts):
             for radius,ref,trial in zip(gate['radius'],wide,low,strict=True):
                 assert sum(((x << common)-y)**2 for x,y in zip(ref,trial,strict=True)) <= radius**2
             assert all(not yes or relative(exact[route],target,k) for k,yes in gate['admitted'].items())
+            assert all(not yes or relative(exact[route],target,k) for k,yes in gate['anchor_only']['admitted'].items())
             energy[route] = gate
             coarse[route] = candidate_box(filter_suffix(compiled[route],WIDTH,prefix),pack,exponent,denominator,
                                           scaled_anchor(anchor,0))
@@ -278,7 +279,8 @@ def mixed_attempts(raw, weights, compiled, encoded, contexts):
             wide_tail,*_ = fragments(order,prefix,PACKETS)
             trials_ready[order] = dict(ready=model['narrow_at_gate'],
                                        fallback={route:finish(wide_tail,t+1) for route,t in model['narrow_at_gate'].items()},
-                                       matched_wide=model['matched_wide_earliest'],original_wide=model['original_wide_earliest'])
+                                       matched_wide=model['matched_wide_earliest'],original_wide=model['original_wide_earliest'],
+                                       without_trial=model)
         records.append(dict(prefix=prefix,base=base,calendars=calendars,
                             square_terms=(PACKETS-prefix)*4*WIDTH,energy=energy,energy_schedule=trials_ready))
     return records
