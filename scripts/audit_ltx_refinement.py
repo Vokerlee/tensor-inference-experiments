@@ -47,7 +47,7 @@ def check_region(row,planes,bias,reference,quality):
             for pos,values in zip(positions,base,strict=True):
                 baseline[p*32+pos:(p+128)*32+pos:32] = array('f',values)
             for k in DIVISORS:
-                accepts[k],masks[k] = choose_suffix(stats,b,k,costs)
+                accepts[k],masks[k] = choose_suffix(stats,b,k,costs,verify=True)
                 partial = [x if masks[k]&(1<<i) else y for i,(x,y) in enumerate(zip(exact,high,strict=True))]
                 for keep,output in (('whole',low if accepts[k] else base),('selective',spatial(partial,b))):
                     for pos,values in zip(positions,output,strict=True):
@@ -82,7 +82,8 @@ def main():
         cases.append(check_region(row,planes,bias,reference,original[row['operator'],0]))
     assert len(cases)==20
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    result = dict(controls=checks,cases=cases,service=timing(cases))
+    result = dict(controls=checks,cases=cases,service=timing(cases),
+                  mask_controls=len(DIVISORS)*sum(len(c['items']) for c in cases))
     args.output.write_bytes(gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
 
 

@@ -4,6 +4,7 @@ from itertools import product
 from struct import Struct
 
 from inverse_state_schedule import FLOAT
+from ltx_inverse_precision_state import bf16
 from ltx_return_cut_guard import features, on_grid, pos_support, rounding_radius, squared, upper_root
 
 
@@ -96,7 +97,7 @@ def summary(original,narrow):
     return round_bound(lo,False),round_bound(hi,True),round_bound(upper_root(squared(other)),True),round_bound(error,True)
 
 
-def choose_suffix(summaries,bias,divisor,costs):
+def choose_suffix(summaries,bias,divisor,costs,verify=False):
     """Choose exact refinements for each independent horizontal column."""
     lanes = len(bias)
     _,blo,bhi,_ = features(bias)
@@ -123,6 +124,10 @@ def choose_suffix(summaries,bias,divisor,costs):
                    for mask in (sum(((k>>r)&1)<<(2*r+column) for r in range(4)) for k in range(16))
                    if safe(column,mask) and safe(2+column,mask))
         choice |= best[1]
+    if verify:
+        exhaustive = min((sum(cost for i,cost in enumerate(costs) if mask&(1<<i)),mask)
+                         for mask in range(256) if all(safe(pos,mask) for pos in range(4)))
+        assert exhaustive==(sum(cost for i,cost in enumerate(costs) if choice&(1<<i)),choice)
     return accepted,choice
 
 
@@ -132,6 +137,7 @@ def controls():
         bits = h<<16 | r
         base,low,t = split(bits)
         assert merge(base,low,t)==bits
+        assert base<<16==word(bf16(value(bits)))
         checked += 1
     for sign,offset in product((0,0x80000000),(0,1,32767,32768,32769,65535)):
         data = [value(sign | ((0x3f00+i)<<16) | offset) for i in range(128)]
