@@ -2,7 +2,6 @@
 
 import argparse
 from array import array
-from collections import Counter
 import gzip
 import json
 from pathlib import Path
@@ -15,6 +14,7 @@ from ltx_lowering_receiver_comparison import ARCHIVE
 from ltx_norm2_lowering_comparison import normal
 from ltx_return_codec import horizontal, spatial
 from ltx_return_refinement import admitted, controls, expand, packet, summary, word
+from ltx_refinement_service import controls as clock_controls, timing
 from ltx_sparse_result_frontier import archive_row
 from math import fsum
 
@@ -65,7 +65,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     args = parser.parse_args()
-    checks = controls()
+    checks = controls()+clock_controls()
     original = frozen_quality()
     ledger = load_ledger()
     encoded,native = read_files(ARCHIVE),read_files(NATIVE)
@@ -77,7 +77,8 @@ def main():
         cases.append(check_region(row,planes,bias,reference,original[row['operator'],0]))
     assert len(cases)==20
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,cases=cases),allow_nan=False).encode(),mtime=0))
+    result = dict(controls=checks,cases=cases,service=timing(cases))
+    args.output.write_bytes(gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
 
 
 if __name__=='__main__':
