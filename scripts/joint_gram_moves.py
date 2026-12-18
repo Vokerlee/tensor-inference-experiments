@@ -99,14 +99,15 @@ def along_frame(step, frame):
     return tuple(step if i == frame else 0 for i in range(len(INPUT[0])))
 
 
-def stream_swaps(lanes, signatures, start, stop):
+def stream_swaps(lanes, signatures, start, stop, alternating=False):
     """Swap one stream while holding exactly the neighbors needed by its transform planes."""
     for frame in range(len(INPUT[0])):
         affected, neighbors = interaction(frame)
         groups = defaultdict(list)
         for i in range(start, stop):
             raw, transformed = signatures[i]
-            key = (tuple(lanes[i][j] for j in neighbors), raw[frame], tuple(transformed[j] for j in affected))
+            key = (tuple(lanes[i][j] for j in neighbors), raw[frame], tuple(transformed[j] for j in affected),
+                   i % 2 if alternating else 0)
             groups[key].append(i)
         for positions in groups.values():
             for i, j in combinations(positions, 2):
@@ -115,7 +116,7 @@ def stream_swaps(lanes, signatures, start, stop):
                     yield Reflection((i, j), (1, -1), along_frame(delta, frame))
 
 
-def stream_positional(lanes, planes, raw_cells, plane_cells, native, start, stop, neighborhood):
+def stream_positional(lanes, planes, raw_cells, plane_cells, native, start, stop, neighborhood, alternating=False):
     """Reflect one stream along a normal orthogonal to its transform neighbors."""
     # The leaves of the temporal interaction graph have one neighbor each.
     for frame in (0, 3):
@@ -123,7 +124,8 @@ def stream_positional(lanes, planes, raw_cells, plane_cells, native, start, stop
         groups = defaultdict(list)
         for i, j in combinations(range(start, stop), 2):
             total = lanes[i][frame] + lanes[j][frame]
-            key = (i + j, total % 2, tuple(lanes[i][k] + lanes[j][k] for k in neighbors))
+            key = (i + j, total % 2, tuple(lanes[i][k] + lanes[j][k] for k in neighbors),
+                   i % 2 + j % 2 if alternating else 0)
             groups[key].append(((i, j), (total,) * 4))
         for group in groups.values():
             for (first, s0), (second, s1) in close_pairs(group, neighborhood):
@@ -202,4 +204,8 @@ def controls():
     projected = tuple(winograd(lane) for lane in zip(*altered, strict=True))
     assert profile(tuple(zip(*projected, strict=True)), 4, True, False) == profile(
         tuple(zip(*local_planes, strict=True)), 4, True, False)
-    return 10
+    striped = [(i, 0, 0, 0) for i in range(1, 5)]
+    codes = [((1, 0, 0, 0), (1, 0, 0, 0))] * 4
+    same_parity = list(stream_swaps(striped, codes, 0, 4, alternating=True))
+    assert [m.indices for m in same_parity] == [(0, 2), (1, 3)]
+    return 11
