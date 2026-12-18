@@ -14,11 +14,12 @@ from contrast_operand_lowering import INPUT, transform
 from joint_gram_moves import (apply, controls, disjoint_plan, positional_candidates, profile, stream_positional,
                               stream_swaps, swap_candidates)
 from joint_temporal_cells import WIDTH, encode, integer_cells, native_grid, spans
+from wan_moment_deadlines import signature
 
 
 PRIOR = Path('reports/statistics/2026-12-18-wan-joint-temporal-moments')
 FAMILIES = ((256, 'swap'), (256, 'position'), (32, 'position'), (256, 'stream-swap'),
-            (256, 'stream-position'), (32, 'stream-position'))
+            (256, 'stream-position'), (32, 'stream-position'), (32, 'stream-alt-swap'), (32, 'stream-alt-position'))
 
 
 def moment_archive():
@@ -80,14 +81,15 @@ def build_pool(family, grain, lanes, planes, raw_cells, plane_cells, signatures,
     for start in range(0, len(lanes), grain):
         stop = min(start + grain, len(lanes))
         if family.endswith('swap'):
-            swaps = stream_swaps if family.startswith('stream-') else swap_candidates
-            stream = swaps(lanes, signatures, start, stop)
+            stream = (stream_swaps(lanes, signatures, start, stop, '-alt-' in family) if family.startswith('stream-') else
+                      swap_candidates(lanes, signatures, start, stop))
         else:
             # Complete among the same-sum pairs in grain 32. For grain 256
             # retain adjacent pairs of sums in two deterministic orders.
             window = None if grain == 32 else 1
-            generate = stream_positional if family.startswith('stream-') else positional_candidates
-            stream = generate(lanes, planes, raw_cells, plane_cells, native, start, stop, window)
+            args = lanes, planes, raw_cells, plane_cells, native, start, stop, window
+            stream = stream_positional(*args, alternating='-alt-' in family) if family.startswith('stream-') else (
+                positional_candidates(*args))
         for move in stream:
             attempted += 1
             if move is not None:
@@ -135,6 +137,7 @@ def explore(seed, original, encoded, weights, candidates, denominator, exponent,
         base_full = tuple(profile(x, grain, False) for x in inputs)
         base_residual = tuple(profile(x, grain, False, complete_gram) for x in start_residual)
         baseline_hist = tuple(histogram(x, grain) for x in start_residual)
+        baseline_alternating = tuple(signature(x, grain, ('alternating',)) for x in inputs)
         path = []
         for route, k, direction in routes:
             # Find a direction which can improve a currently rejected path,
@@ -150,6 +153,8 @@ def explore(seed, original, encoded, weights, candidates, denominator, exponent,
                 verify(end, original, encoded, packets, native, 'codes')
                 alternate = end, transformed
                 assert tuple(profile(x, grain, positioned, complete_gram) for x in alternate) == base
+                if '-alt-' in family:
+                    assert tuple(signature(x, grain, ('alternating',)) for x in alternate) == baseline_alternating
                 same_gram = tuple(profile(x, grain, False) for x in alternate) == base_full
                 if family.endswith('swap'):
                     error = tuple(residuals(x, pack) for x, pack in zip(alternate, encoded, strict=True))
