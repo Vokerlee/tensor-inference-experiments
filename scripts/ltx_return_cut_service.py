@@ -22,6 +22,7 @@ class Link:
     """One packed message latch at each end and one decoded-plane latch."""
 
     def __init__(self,width,name):
+        self.width = width
         self.write = self.read = self.decoded_free = 0
         self.bytes = self.count = 0
         self.payload = CODECS[name]
@@ -29,13 +30,56 @@ class Link:
         self.decode = int(name!='fp32')
         self.ticks = ceil(self.payload,width)
 
-    def transfer(self,ready):
-        copied = max(ready,self.write)+self.encode
-        self.write = max(copied,self.read-self.ticks)+self.ticks
-        self.read = max(self.write,self.decoded_free)+self.decode
-        self.bytes += self.payload
+    def transfer(self,ready,fmt=None):
+        size = CODECS[fmt] if fmt is not None else self.payload
+        encode = ENCODER[fmt] if fmt is not None else self.encode
+        decode = int(fmt!='fp32') if fmt is not None else self.decode
+        ticks = ceil(size,self.width) if fmt is not None else self.ticks
+        copied = max(ready,self.write)+encode
+        self.write = max(copied,self.read-ticks)+ticks
+        self.read = max(self.write,self.decoded_free)+decode
+        self.bytes += size
         self.count += 1
         return copied,self.read
+
+
+class Observation:
+    """Wait for a complete cut before choosing and transferring its codec."""
+
+    def __init__(self,cut,width,passes):
+        self.cut = cut
+        self.link = Link(width,'fp32')
+        self.passes = passes
+        self.h = self.v = self.probe = self.external = 0
+        self.handoff = {}
+
+    def accept(self,token,position,ready,format):
+        accepted = ready
+        prepared = ready
+        # Preserve early local horizontal and vertical work. The wait
+        # for the codec occurs at the selected boundary, not at array issue.
+        if self.cut in ('half','spatial'):
+            row,col = divmod(position,4)
+            accepted = max(ready,self.h)
+            if col==3 and self.cut=='spatial':
+                accepted = max(accepted,self.handoff.get(token,0)-1)
+            self.h = accepted+1
+            prepared = self.h
+            if col==3 and self.cut=='spatial':
+                self.v = max(self.h,self.v)+(2,2,4,2)[row]
+                self.handoff[token] = self.v
+                prepared = self.v
+        if self.cut!='direct' and position!=15:
+            return accepted,None
+        size = CUTS[self.cut]
+        self.probe = max(prepared,self.probe)+size*self.passes
+        for _ in range(size):
+            _,end = self.link.transfer(self.probe,format)
+        remaining = {'planes':26,'half':10,'direct':0,'spatial':0}[self.cut]
+        if remaining:
+            self.external = max(end,self.external)+remaining
+            end = self.external
+        return accepted,end
 
 
 class Inverse:
@@ -159,6 +203,36 @@ def service(channels,panels,cut,codec,order,issue,pitch,width,cap):
     return dict(order=order,ticks=norm,link_done=engine.link.read,stall=stalls,rhs=misses*RHS_BYTES,
                 payload=engine.link.bytes,operand=packets*256,peak_p=peak_p,peak_c=peak_c,
                 rms_staging=32*panels*VEC)
+
+
+def guarded_service(channels,panels,cut,formats,order,width,cap,passes):
+    batches,misses,_ = plan(channels,panels,cut!='direct',order,1,1)
+    needed_p = {'direct':4,'planes':16,'half':11,'spatial':9}[cut]*VEC
+    needed_c = RECORD[cut][1]*VEC
+    credits = min(cap//d for d in (needed_p,needed_c) if d)
+    if max(count for count,_ in batches)>credits:
+        return None
+    engine = Observation(cut,width,passes)
+    ready = [0]*8
+    now = 0
+    pending = []
+    for batch,(count,events) in enumerate(batches):
+        while pending and (pending[0]<=now or len(pending)+count>credits):
+            now = max(now,heappop(pending))
+        p = batch//(8//count) if order.startswith('weight-major/') else batch%panels
+        for mark,earliest,duration in events:
+            initial = max(earliest,now+duration)
+            tile,position = (mark,15) if cut=='direct' else mark
+            now,finish = engine.accept((batch,tile),position,initial,formats[tile*panels+p])
+            if finish is not None:
+                ready[tile] = max(ready[tile],finish)
+                heappush(pending,finish)
+    done = 0
+    for tick in sorted(ready):
+        done = max(done,tick)+12*panels+4
+    assert engine.link.bytes==sum(CODECS[x]*CUTS[cut] for x in formats)
+    return dict(order=order,ticks=done,rhs=misses*RHS_BYTES,payload=engine.link.bytes,
+                record_p=needed_p,record_c=needed_c)
 
 
 def controls():
