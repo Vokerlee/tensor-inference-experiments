@@ -10,12 +10,13 @@ from zipfile import ZipFile
 from audit_wan_joint_temporal_cells import DIVISORS, captured_cases, output_pair, patches_of, pullback, receive, relative, verify
 from contrast_operand_lowering import INPUT, transform
 from joint_temporal_cells import WIDTH, encode, integer_cells, native_grid, score, spans
-from joint_temporal_moments import ObservedLane, apply_pairs, controls as pair_controls, direction_pairs, pair_deltas
-from wan_moment_deadlines import controls as calendar_controls, views
+from joint_temporal_moments import (ObservedLane, apply_pairs, apply_triples, controls as pair_controls, direction_pairs,
+                                    pair_deltas, regular_triples, triple_deltas)
+from wan_moment_deadlines import controls as calendar_controls, moment, views
 
 
 PRIOR = Path('reports/statistics/2026-12-18-wan-joint-temporal-cells')
-FAMILIES = ((256, False), (32, False), (256, True))
+FAMILIES = ((256, 'sum'), (32, 'sum'), (256, 'l1'), (256, 'ramp'), (32, 'ramp'))
 
 
 def archived():
@@ -66,14 +67,16 @@ def residuals(rows, encoded):
                  for row, (code, c, _) in zip(rows, encoded, strict=True))
 
 
-def check_moments(old, new, encoded, grain, l1):
+def check_moments(old, new, encoded, grain, family):
     count = 0
     for a, b in zip(residuals(old, encoded), residuals(new, encoded), strict=True):
         for start in range(0, len(a), grain):
             aa, bb = a[start:start + grain], b[start:start + grain]
             assert sum(aa) == sum(bb)
-            if l1:
+            if family == 'l1':
                 assert sum(map(abs, aa)) == sum(map(abs, bb))
+            if family == 'ramp':
+                assert moment(aa, 'ramp') == moment(bb, 'ramp')
             count += 1
     return count
 
@@ -106,21 +109,26 @@ def compare(raw, weights, scale, shift, previous):
     accumulated = dict(old)
     witnesses = []
     verified = 0
-    for grain, l1 in FAMILIES:
-        pairs, exact = direction_pairs(grid, native, lanes, units, direction, grain, l1)
+    for grain, family in FAMILIES:
+        if family == 'ramp':
+            groups, exact = regular_triples(grid, native, lanes, grain)
+            find, apply = triple_deltas, apply_triples
+        else:
+            groups, exact = direction_pairs(grid, native, lanes, units, direction, grain, family == 'l1')
+            find, apply = pair_deltas, apply_pairs
         samples = []
         width = 0
         for sense in (-1, 1):
-            offsets = pair_deltas(pairs, direction, sense)
+            offsets = find(groups, direction, sense)
             for numerator in (1, 2, 4, 8):
-                end = apply_pairs(lanes, pairs, offsets, numerator, 8)
+                end = apply(lanes, groups, offsets, numerator, 8)
                 if numerator == 8:
                     width += sense * sum(score(d, x) for d, x in zip(direction, end, strict=True))
                 source = tuple(zip(*end, strict=True))
                 verify(source, original, messages, packets, native, 'codes')
                 transformed = transform(INPUT, source)
                 for before, after, code in zip(original, (source, transformed), messages, strict=True):
-                    verified += check_moments(before, after, code, grain, l1)
+                    verified += check_moments(before, after, code, grain, family)
                 if source not in accumulated:
                     target = receive(output_pair(weights['direct'], source, WIDTH // 2, exponent), denominator)
                     labels = {name: [relative(c, target, d) for d in DIVISORS] for name, c in candidates.items()}
@@ -128,7 +136,8 @@ def compare(raw, weights, scale, shift, previous):
                 samples.append(dict(sense=sense, numerator=numerator, menus=accumulated[source],
                                     endpoint=patches_of(raw_lanes, end)))
         assert width >= 0
-        witnesses.append(dict(grain=grain, l1=l1, pairs=len(pairs), exact_pairs=exact, directional_width=width, samples=samples))
+        witnesses.append(dict(grain=grain, family=family, groups=len(groups), exact_groups=exact,
+                              directional_width=width, samples=samples))
     baseline = views(raw, list(old.items()), DIVISORS)
     augmented = views(raw, list(accumulated.items()), DIVISORS)
     return dict(verified_moments=verified, old_sources=len(old), all_sources=len(accumulated), original=menu(previous['original']),

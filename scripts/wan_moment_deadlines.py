@@ -14,6 +14,8 @@ VIEWS = (
     ('sign32', 32, ('sign',)),
     ('alternating32', 32, ('alternating',)),
     ('sum-alternating32', 32, ('sum', 'alternating')),
+    ('sum-ramp256', 256, ('sum', 'ramp')),
+    ('sum-ramp32', 32, ('sum', 'ramp')),
     ('energy256', 256, ('energy',)),
 )
 
@@ -23,6 +25,12 @@ def moment(values, feature):
         return sum(x * x for x in values)
     if feature == 'alternating':
         return sum(values[::2]) - sum(values[1::2])
+    if feature == 'ramp':
+        running, weighted = 0, 0
+        for x in values:
+            weighted += running
+            running += x
+        return weighted
     total = sum(values)
     return (total > 0) - (total < 0) if feature == 'sign' else total
 
@@ -50,6 +58,8 @@ def calendar(rows, grain, features, order):
                 bits = 2
             elif field == 'energy':
                 bits = max(1, (grain * peak**2).bit_length())
+            elif field == 'ramp':
+                bits = 1 + (peak * grain * (grain - 1) // 2).bit_length()
             else:
                 bits = 1 + (grain * peak).bit_length()
             events.append((tick, bits))
@@ -107,4 +117,5 @@ def controls():
     assert [tick for tick, _ in packet][:4] == [1, 2, 9, 10]
     assert sum(bits for _, bits in frame) == 16 * 9
     assert moment((2, 3, 5, 7), 'alternating') == -3
-    return 6
+    assert moment((2, 3, 5, 7), 'ramp') == 17
+    return 7
