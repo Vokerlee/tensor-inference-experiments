@@ -14,7 +14,16 @@ from shared_skip_rounding import band_increment, controls, norm_floor, peak_incr
 BITS = 8
 MINIMUM = 2*GRID_BITS+EXTRA-133
 DIVISORS = (128,256,512)
-META_BYTES = {'peak':6, 'band_local':38, 'band_exact':38, 'oracle':6}
+META_BYTES = {'peak':6, 'band_local':38, 'band_exact':38, 'oracle':6,
+              'group_peak':12, 'range_peak':6, 'range_group':12}
+
+
+def range_charge(original, wide, gate, radius, peak):
+    """Bound the finite increment without reconstructing a candidate code."""
+    room = radius*abs(gate)
+    low,high = (rounded(original+d,BITS,MINIMUM) for d in (-room,room))
+    return max(peak_increment(wide,low,peak,BITS,MINIMUM),
+               peak_increment(wide,high,peak,BITS,MINIMUM))
 
 
 def prepare_panel(value, gate, skip):
@@ -22,6 +31,7 @@ def prepare_panel(value, gate, skip):
     wide_product = tuple(rounded(x,BITS,MINIMUM) for x in wide_inputs)
     skip_input = tuple(s << (GRID_BITS+EXTRA) for s in skip)
     peak = max(map(abs,skip_input))
+    group_peak = [max(map(abs,skip_input[j:j+32])) for j in range(0,len(skip_input),32)]
     top = max(3,peak.bit_length()-1)
     bands = tuple(min(3,top-(abs(s).bit_length()-1)) for s in skip_input)
     assert all(0<=code<=3 for code in bands)
@@ -32,12 +42,19 @@ def prepare_panel(value, gate, skip):
     options = [('bf16',256,dict.fromkeys(META_BYTES,0),0)]
     counts = []
     for name,payload,codebook in CODEBOOKS:
-        common,delta,_ = encoded_error(value,codebook)
+        common,delta,max_gap = encoded_error(value,codebook)
+        radius = max_gap << (EXTRA-common-1)
         low_product = tuple(rounded(u+((g*d)<<(EXTRA-common)),BITS,MINIMUM)
                             for u,g,d in zip(wide_inputs,gate,delta,strict=True))
         bounds = dict.fromkeys(META_BYTES,0)
         equal,bands_usable = 0,0
-        for a,b,s,band,w in zip(wide_product,low_product,skip_input,bands,ref,strict=True):
+        for i,(a,b,s,band,w,g,u) in enumerate(zip(wide_product,low_product,skip_input,bands,ref,gate,wide_inputs,
+                                                strict=True)):
+            grouped = group_peak[i//32]
+            rp = range_charge(u,a,g,radius,peak)
+            rg = range_charge(u,a,g,radius,grouped)
+            bounds['range_peak'] += rp*rp
+            bounds['range_group'] += rg*rg
             if a==b:
                 equal += 1
                 continue
@@ -45,9 +62,10 @@ def prepare_panel(value, gate, skip):
             loose = peak_increment(a,b,peak,BITS,MINIMUM)
             local = band_increment(a,b,peak,top-band,band==3,BITS,MINIMUM,False)
             tight = band_increment(a,b,peak,top-band,band==3,BITS,MINIMUM,True)
-            assert actual<=tight<=local<=loose
+            gp = peak_increment(a,b,grouped,BITS,MINIMUM)
+            assert actual<=tight<=local<=loose<=rp and actual<=gp<=min(loose,rg)
             bands_usable += band!=3
-            for key,err in (('peak',loose),('band_local',local),('band_exact',tight),('oracle',actual)):
+            for key,err in (('peak',loose),('band_local',local),('band_exact',tight),('oracle',actual),('group_peak',gp)):
                 bounds[key] += err*err
         counts.append((name,equal,bands_usable,bounds))
         options.append((name,payload,bounds,bounds['oracle']))
