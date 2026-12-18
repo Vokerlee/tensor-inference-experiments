@@ -1,0 +1,153 @@
+name: Conditional centered prefix audit
+
+on:
+    push:
+        branches:
+            - ci/centered-prefix-*
+
+permissions:
+    contents: read
+
+jobs:
+    centered-prefix:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/centered-prefix-audit.yml
+                      /requirements.txt
+                      /data/learned-column-observer-20261216/protocol.json
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/evidence.json
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator005-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator007-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator009-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator012-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator014-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator016-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator018-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator020-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator023-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator025-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator027-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator029-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator031-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator034-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator036-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator038-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator040-spatial-f2-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-direct-im2col-operands.npz
+                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator042-spatial-f2-operands.npz
+                      /scripts/audit_conditional_centered_prefix.py
+                      /scripts/audit_paired_activation_rounding.py
+                      /scripts/audit_reusable_int8_prefix.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/conditional_centered_prefix.py
+                      /scripts/contrast_operand_error_bound.py
+                      /scripts/contrast_operand_lowering.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_rank_geometry_inputs.py
+                      /scripts/learned_spatial_contrast_lowering.py
+                      /scripts/learned_temporal_contrast_lowering.py
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_common_mode_gate.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/normalized_coordinate_repair.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/paired_activation_metric.py
+                      /scripts/paired_activation_rounding.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/ray_aligned_source.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/receiver_spectral_information.py
+                      /scripts/resident_repair_calendar.py
+                      /scripts/reusable_int8_prefix.py
+                      /scripts/reusable_prefix_calendar.py
+                      /scripts/sana_preparation_cut.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/stable_cut_state.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Install pinned numerical dependency
+              run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/centered-prefix-requirements.txt"
+                  test -s "$RUNNER_TEMP/centered-prefix-requirements.txt"
+                  python -m pip install -r "$RUNNER_TEMP/centered-prefix-requirements.txt"
+            - name: Audit centered prefixes and constant operands
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 240
+                  /usr/bin/time -v timeout 275s python scripts/audit_conditional_centered_prefix.py --output results/centered-prefix
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/centered-prefix ]]; then
+                      python scripts/research_log_capsule.py results/centered-prefix
+                  fi
