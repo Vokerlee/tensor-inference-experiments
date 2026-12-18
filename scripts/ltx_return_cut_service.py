@@ -21,17 +21,18 @@ ORDERS = ('tile-major','weight-major/2','weight-major/4','weight-major/8')
 class Link:
     """One packed message latch at each end and one decoded-plane latch."""
 
-    def __init__(self,width,name):
+    def __init__(self,width,name,header=0):
         self.width = width
         self.write = self.read = self.decoded_free = 0
         self.bytes = self.count = 0
-        self.payload = CODECS[name]
+        self.header = header
+        self.payload = CODECS[name] + header
         self.encode = ENCODER[name]
         self.decode = int(name!='fp32')
         self.ticks = ceil(self.payload,width)
 
     def transfer(self,ready,fmt=None):
-        size = CODECS[fmt] if fmt is not None else self.payload
+        size = CODECS[fmt] + self.header if fmt is not None else self.payload
         encode = ENCODER[fmt] if fmt is not None else self.encode
         decode = int(fmt!='fp32') if fmt is not None else self.decode
         ticks = ceil(size,self.width) if fmt is not None else self.ticks
