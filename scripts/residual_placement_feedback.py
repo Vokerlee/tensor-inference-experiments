@@ -2,7 +2,7 @@
 
 from math import isqrt
 
-from gated_carrier_service import reserved
+from gated_carrier_service import ceil, reserved
 from gated_skip_sidecar import outward
 from shared_skip_rounding import ceil_root
 
@@ -14,6 +14,11 @@ def take_slot(occupied, first):
         at += 1
     occupied.add(at)
     return at+1
+
+
+def reference_credit(energy, error):
+    reported = outward(energy)[0]
+    return max(0,isqrt(reported)-ceil_root(error))**2 if error else reported
 
 
 def feedback(tiles, divisor, lag, lanes, wire, passes, strategy):
@@ -48,8 +53,7 @@ def feedback(tiles, divisor, lag, lanes, wire, passes, strategy):
         link = max(encoder,link)+ceil(size,wire)
         receiver = max(receiver,link,arrival[i]+4*lag)+(2+int(size<256))*unit
         if i<n-1 and (strategy=='all_ack' or strategy!='none' and size==256):
-            reported = outward(tile['received'][name])[0]
-            certified = max(0,isqrt(reported)-ceil_root(bound))**2 if bound else reported
+            certified = reference_credit(tile['received'][name],bound)
             assert certified<=tile['signal']
             extra = max(0,certified-tile['lower'])
             tap = max(tap,receiver)+unit
@@ -76,4 +80,8 @@ def controls():
     assert delay['received']==0 and delay['body']==plain['body']
     extended = feedback([tile]*4,2,0,128,128,3,'all_ack')
     assert extended['ack_bytes']==12 and extended['body']<=ack['body']
-    return 5
+    for wide in range(-16,17):
+        for narrow in range(-16,17):
+            bound = (wide-narrow)**2
+            assert 0<=reference_credit(narrow*narrow,bound)<=wide*wide
+    return 5+33**2
