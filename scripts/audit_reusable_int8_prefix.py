@@ -16,7 +16,7 @@ from ltx_norm2_lowering_comparison import EPSILON, compare
 from paired_activation_metric import prepare
 from ray_aligned_source import normalized_radius
 from reusable_int8_prefix import MODES, WIDTHS, controls, fields, operands
-from reusable_prefix_calendar import study
+from reusable_prefix_calendar import controls as calendar_controls, study
 
 
 DIVISORS = (16, 32, 64)
@@ -41,13 +41,25 @@ def decode_rhs(case, spans, exponent):
     return encoded, np.concatenate(decoded, axis=1)
 
 
-def source_codes(raw, spans, exponent):
+def source_codes(raw, spans, exponent, width=8):
     fragments = [raw[lo:hi] for lo, hi in spans]
-    shift = [cover(fragment, 8) for fragment in fragments]
+    shift = [cover(fragment, width) for fragment in fragments]
     codes = [np.asarray([rnd_div(x, 1 << step) for x in fragment], dtype=np.int32)
              for fragment, step in zip(fragments, shift, strict=True)]
     assert all(np.max(np.abs(q)) <= 127 for q in codes)
     return codes, [ldexp(1., step-exponent) for step in shift]
+
+
+def fixed_narrow(raw, source_power, spans, encoded, width, reference, fixed, bias, matrix, cap):
+    codes, steps = source_codes(raw, spans, source_power, width)
+    partials = [w @ q for (w, _), q in zip(encoded, codes, strict=True)]
+    scales = [w_step*step for (_, w_step), step in zip(encoded, steps, strict=True)]
+    output = accumulate(partials, scales, bias)
+    source = np.concatenate([q*step for q,step in zip(codes, steps, strict=True)])
+    original = np.ldexp(np.asarray(raw, dtype=float), -source_power)
+    bound = metrics(output, fixed, original, source, bias, matrix, cap, partials, scales)
+    signal, error, _, _ = compare(reference, output.astype(np.float64))
+    return dict(fixed=bound, broad=error/signal)
 
 
 def accumulate(parts, scales, bias):
@@ -113,6 +125,7 @@ def evaluate(case, powers, weight_exp):
     strength = [float(np.sum(matrix[:, lo:hi]**2)) for lo,hi in spans]
     outcomes = []
     for first in range(0, len(case.inputs), 2):
+        fixed_profiles = {}
         for width, mode in product(WIDTHS, MODES):
             rows = [state(case.inputs[index], spans, powers[index], encoded, mode, width)
                     for index in (first, first+1)]
@@ -143,6 +156,11 @@ def evaluate(case, powers, weight_exp):
                 # decoded weights; include the separate learned weight
                 # discrepancy in the realized broader reference score.
                 fixed = matrix @ original + bias
+                key = (index, width)
+                if key not in fixed_profiles:
+                    fixed_profiles[key] = fixed_narrow(case.inputs[index], powers[index], spans, encoded,
+                                                        width, reference, fixed, bias, matrix,
+                                                        weight.spectral_upper)
                 stages = [metrics(value, fixed, original, source, bias, matrix, weight.spectral_upper,
                                   partial, scales)
                           for value, source, partial in ((rounded_base, coarse, high),
@@ -152,7 +170,7 @@ def evaluate(case, powers, weight_exp):
                 for value in (rounded_base, repaired, rounded_wide):
                     signal, error, _, _ = compare(reference, value.astype(np.float64))
                     broad.append(error/signal)
-                cases.append(dict(stages=stages, broad=broad,
+                cases.append(dict(stages=stages, broad=broad, narrow=fixed_profiles[key],
                                   separate_differences=int(np.count_nonzero(distributed.view(np.uint32) != rounded_wide.view(np.uint32))),
                                   words=len(bias)))
             outcomes.append(dict(domain=case.domain, identity=case.identity, route=case.route,
@@ -183,7 +201,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    checked = controls()
+    checked = controls() + calendar_controls()
     rows = []
     temporal = iter(wan(outputs=256))
     for direct, winograd in zip(temporal, temporal, strict=True):
