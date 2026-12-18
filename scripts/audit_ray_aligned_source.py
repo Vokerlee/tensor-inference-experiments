@@ -11,6 +11,7 @@ import numpy as np
 from audit_paired_activation_rounding import FORMATS, encode, packets
 from learned_rank_geometry_inputs import gemm, wan
 from ltx_norm2_lowering_comparison import EPSILON, compare
+from packet_gain_reachability import controls as reachability_controls, relative_floor
 from paired_activation_metric import prepare
 from ray_aligned_source import controls, fit_words, normalized_radius, positive_ray_scale
 
@@ -56,6 +57,8 @@ def study_case(case, scales, exponent):
             unit = ldexp(1., -shift) / scale
             decoded = np.asarray(quantized, dtype=float) * unit
             baseline = squared(decoded - initial)
+            parts = [weights[:, lo:hi] @ decoded[lo:hi] for lo, hi in spans]
+            floor = relative_floor(parts, bias, reference)
             paths = {}
             for frac in GAINS:
                 words = fit_words(exact, quantized, spans, frac) if frac else [1]*len(spans)
@@ -64,14 +67,15 @@ def study_case(case, scales, exponent):
                     adjusted[left:right] *= ldexp(float(word), -frac)
                 assert squared(adjusted-initial) <= baseline + 1e-12*squared(initial)
                 assert np.allclose(weights @ adjusted,
-                                   sum((weights[:, lo:hi] @ decoded[lo:hi])*ldexp(float(gain), -frac)
-                                       for (lo, hi), gain in zip(spans, words, strict=True)),
+                                   sum(part*ldexp(float(gain), -frac)
+                                       for part, gain in zip(parts, words, strict=True)),
                                    rtol=2e-10, atol=1e-10)
                 candidate = weights @ adjusted + bias
                 source, ordinary, beta, aligned, ray = observer(initial, adjusted, candidate, bias,
                                                                 metric.spectral_upper)
                 actual = compare(reference, candidate)
                 relative = actual[1]/actual[0]
+                assert floor <= relative + 1e-10
                 fudge = 2e-10 * max(sqrt(squared(candidate)), sqrt(squared(reference)), 1.)
                 assert sqrt(squared(candidate-reference)) <= source + fudge
                 assert sqrt(squared(candidate-beta*reference)) <= aligned + fudge
@@ -83,7 +87,8 @@ def study_case(case, scales, exponent):
                                         gains=sum(word != 1 << frac for word in words),
                                         payload_gain_bits=(frac if frac else 0)*len(spans))
             result.append(dict(domain=case.domain, identity=case.identity, route=case.route,
-                               row=row, format=fmt, terms=len(raw), spans=len(spans), paths=paths))
+                               row=row, format=fmt, terms=len(raw), spans=len(spans), paths=paths,
+                               gain_floor=floor))
     return result
 
 
@@ -91,7 +96,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    checks = controls()
+    checks = controls()+reachability_controls()
     results = []
     temporal = iter(wan(outputs=256))
     for direct, transformed in zip(temporal, temporal, strict=True):
