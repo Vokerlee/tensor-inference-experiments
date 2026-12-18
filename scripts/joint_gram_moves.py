@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 
+from contrast_operand_lowering import INPUT
 from joint_temporal_cells import score, winograd
 
 
@@ -88,6 +89,48 @@ def positional_candidates(lanes, planes, raw_cells, plane_cells, native, start, 
             yield reflection(first, second, change(s0, s1, 1), lanes, raw_cells, planes, plane_cells, native)
 
 
+def interaction(frame):
+    affected = tuple(i for i, row in enumerate(INPUT) if row[frame])
+    neighbors = tuple(j for j in range(len(INPUT[0])) if j != frame and any(INPUT[i][j] for i in affected))
+    return affected, neighbors
+
+
+def along_frame(step, frame):
+    return tuple(step if i == frame else 0 for i in range(len(INPUT[0])))
+
+
+def stream_swaps(lanes, signatures, start, stop):
+    """Swap one stream while holding exactly the neighbors needed by its transform planes."""
+    for frame in range(len(INPUT[0])):
+        affected, neighbors = interaction(frame)
+        groups = defaultdict(list)
+        for i in range(start, stop):
+            raw, transformed = signatures[i]
+            key = (tuple(lanes[i][j] for j in neighbors), raw[frame], tuple(transformed[j] for j in affected))
+            groups[key].append(i)
+        for positions in groups.values():
+            for i, j in combinations(positions, 2):
+                delta = lanes[i][frame] - lanes[j][frame]
+                if delta:
+                    yield Reflection((i, j), (1, -1), along_frame(delta, frame))
+
+
+def stream_positional(lanes, planes, raw_cells, plane_cells, native, start, stop, neighborhood):
+    """Reflect one stream along a normal orthogonal to its transform neighbors."""
+    # The leaves of the temporal interaction graph have one neighbor each.
+    for frame in (0, 3):
+        _, neighbors = interaction(frame)
+        groups = defaultdict(list)
+        for i, j in combinations(range(start, stop), 2):
+            total = lanes[i][frame] + lanes[j][frame]
+            key = (i + j, total % 2, tuple(lanes[i][k] + lanes[j][k] for k in neighbors))
+            groups[key].append(((i, j), (total,) * 4))
+        for group in groups.values():
+            for (first, s0), (second, s1) in close_pairs(group, neighborhood):
+                delta = along_frame(s0[0] - s1[0], frame)
+                yield reflection(first, second, delta, lanes, raw_cells, planes, plane_cells, native)
+
+
 def weight(move, direction):
     return sum(-sign * score(direction[i], move.step) for i, sign in zip(move.indices, move.signs, strict=True))
 
@@ -114,12 +157,13 @@ def apply(lanes, plan, count):
     return tuple(zip(*output, strict=True))
 
 
-def profile(words, grain, position):
+def profile(words, grain, position, full=True):
     rows = len(words)
     answer = []
     for start in range(0, len(words[0]), grain):
         block = [row[start:start + grain] for row in words]
-        grams = tuple(score(block[i], block[j]) for i in range(rows) for j in range(i, rows))
+        grams = (tuple(score(block[i], block[j]) for i in range(rows) for j in range(i, rows)) if full else
+                 tuple(score(row, row) for row in block))
         sums = tuple(sum(row) for row in block)
         moments = tuple(sum(i * value for i, value in enumerate(row)) for row in block) if position else ()
         answer.append((sums, grams, moments))
@@ -145,4 +189,17 @@ def controls():
     swaps = list(swap_candidates(lanes, [(1,), (2,), (1,), (3,)], 0, len(lanes)))
     assert len(swaps) == 1 and profile(apply(lanes, swaps, 1), 4, False) == profile(rows, 4, False)
     assert len(list(positional_candidates(lanes, planes, intervals, plane_cells, native, 0, 4, 2))) == 1
-    return 7
+    # Reflect frame 0 while holding its operand neighbor, frame 2, constant.
+    # Varying frame 1 deliberately allows a covariance unobserved by the energy message.
+    local = [(4, 2, 0, 2), (0, 0, 0, 0), (2, 0, 0, 0), (0, 0, 0, 0)]
+    local_planes = list(map(winograd, local))
+    move, = (m for m in stream_positional(local, local_planes, intervals, plane_cells, native, 0, 4, 2)
+             if m is not None)
+    rows = tuple(zip(*local, strict=True))
+    altered = apply(local, [move], 1)
+    assert profile(altered, 4, True, False) == profile(rows, 4, True, False)
+    assert profile(altered, 4, True) != profile(rows, 4, True)
+    projected = tuple(winograd(lane) for lane in zip(*altered, strict=True))
+    assert profile(tuple(zip(*projected, strict=True)), 4, True, False) == profile(
+        tuple(zip(*local_planes, strict=True)), 4, True, False)
+    return 10
