@@ -96,19 +96,34 @@ def summary(original,narrow):
     return round_bound(lo,False),round_bound(hi,True),round_bound(upper_root(squared(other)),True),round_bound(error,True)
 
 
-def admitted(summaries,bias,divisor):
+def choose_suffix(summaries,bias,divisor,costs):
+    """Choose exact refinements for each independent horizontal column."""
     lanes = len(bias)
     _,blo,bhi,_ = features(bias)
+    bounds = []
     for position in range(4):
-        fragments = [summaries[i] for i,_ in pos_support('half',position)]
+        support = [i for i,_ in pos_support('half',position)]
+        fragments = [summaries[i] for i in support]
         norms = [(a,b) for a,b,_,_ in fragments]+[(blo,bhi)]
         orig = sum(hi for _,hi in norms)
         low = max(0,max(lo+hi-orig for lo,hi in norms)-rounding_radius(orig,lanes))
-        decoded = bhi+sum(c for _,_,c,_ in fragments)
-        err = sum(d for _,_,_,d in fragments)+rounding_radius(orig,lanes)+rounding_radius(decoded,lanes)
-        if (divisor+1)*err>low:
-            return False
-    return True
+        decoded = bhi+sum(max(hi,c) for _,hi,c,_ in fragments)
+        allowance = rounding_radius(orig,lanes)+rounding_radius(decoded,lanes)
+        bounds.append((support,low,allowance))
+
+    def safe(position,mask):
+        support,low,roundoff = bounds[position]
+        error = sum(summaries[i][3] for i in support if not mask&(1<<i))
+        return not error or (divisor+1)*(error+roundoff)<=low
+
+    accepted = all(safe(pos,0) for pos in range(4))
+    choice = 0
+    for column in range(2):
+        best = min((sum(costs[i] for i in range(column,8,2) if mask&(1<<i)),mask)
+                   for mask in (sum(((k>>r)&1)<<(2*r+column) for r in range(4)) for k in range(16))
+                   if safe(column,mask) and safe(2+column,mask))
+        choice |= best[1]
+    return accepted,choice
 
 
 def controls():
