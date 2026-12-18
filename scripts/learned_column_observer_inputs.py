@@ -28,14 +28,18 @@ def checked(path, expected):
     return data
 
 
-def captured(spec, *, return_source_exponent=False):
+def captured(spec, *, return_source_exponent=False, selected_rows=None):
     report = json.loads(gzip.decompress(checked(spec["native_report"], spec["native_report_sha256"])))
     assert report["status"] == "complete" and report["native_repeat_matches_bytes"]
     call, = report["calls"]
     assert call["arrays_sha256"] == spec["native_archive_sha256"]
     count, channels, outputs = call["matrix_shape"]
     assert (count, channels, outputs) == (9216, 768, 128)
-    if "contiguous_rows" in spec:
+    if selected_rows is not None:
+        indices = list(selected_rows)
+        if not indices or any(not 0 <= index < count for index in indices):
+            raise ValueError("Invalid selected rows")
+    elif "contiguous_rows" in spec:
         size = spec["contiguous_rows"]
         if not 0 < size <= count:
             raise ValueError("Invalid contiguous prefix size")
