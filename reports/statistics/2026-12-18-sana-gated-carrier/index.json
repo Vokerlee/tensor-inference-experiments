@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50204449078,
+  "job": 154833382433,
+  "status": "completed/success",
+  "source_tag": "snapshot/sana-gated-carrier-v4-20261218",
+  "source_commit": "c24d40f6320ad22693367b70cfb79b855420e838",
+  "source_files": [
+    {
+      "path": ".github/workflows/sana-gated-carrier.yml",
+      "bytes": 1815,
+      "sha256": "c702d8944b596b6f1b1947ff15a1067193af009e206bb08bd3efe826734d5b59"
+    },
+    {
+      "path": "scripts/audit_sana_gated_carrier.py",
+      "bytes": 12307,
+      "sha256": "639189e550a1cec65a5d878415626b8d8b9b528e699858a4b587ee8e99401ba9"
+    },
+    {
+      "path": "scripts/gated_skip_sidecar.py",
+      "bytes": 2276,
+      "sha256": "0981e8d5b9656639f52b5d91a6eeabd7a1b6bda9d4961eab7481311bc9323fa3"
+    },
+    {
+      "path": "scripts/gated_carrier_service.py",
+      "bytes": 3535,
+      "sha256": "026555ed09582dd5b7789ca0b0a00d5bc40e3523c7fb2d63df114a479d1e3bdb"
+    },
+    {
+      "path": "scripts/contrast_operand_lowering.py",
+      "bytes": 6221,
+      "sha256": "b10d91f227b46ea26493298e977e93a3919ced4f8d06267f6f82bb9c378c864d"
+    },
+    {
+      "path": "scripts/dyadic_activation_codebook.py",
+      "bytes": 4289,
+      "sha256": "573dd61781d42f406123d8ef11727de702ff8dbd80e20dc571f68ecf7976b226"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call000-block00.npz",
+      "bytes": 168530,
+      "sha256": "a6115de59acd074c740196db3a0f4155b11613f57fc3e2d735b6d27ad966dbd2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call001-block01.npz",
+      "bytes": 166953,
+      "sha256": "285b727ff7768f4025d8660efbc3f46c99f61a6389d27a24411730587eb02f6b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call002-block02.npz",
+      "bytes": 166586,
+      "sha256": "1439c87df90413d9b5512b683de12258dc7c3d5b75d994348cb0c2d341161bb8"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call003-block03.npz",
+      "bytes": 166521,
+      "sha256": "5158a10c5579f7fdd4ca4ffbae84f283596058e472957c0ced74e200249e120b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call004-block04.npz",
+      "bytes": 166256,
+      "sha256": "5bcd8a23c52e4cd576a4f756a1b110510ff3c77c74ab0fe96eca38294f68d6aa"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call005-block05.npz",
+      "bytes": 166180,
+      "sha256": "1383c72116fd85c43feed9096e84be55dea13b5e8972e5e0627938b4afae4095"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call006-block06.npz",
+      "bytes": 166076,
+      "sha256": "de893eaab4e2e29bdd7a64db9a7ac1a0542c47354078c159c2dcf90862b7a492"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call007-block07.npz",
+      "bytes": 165990,
+      "sha256": "506abb1ff03da3d2c09c0c6c9773e424eaf949afb6fc353658e324c628f97d0c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call008-block08.npz",
+      "bytes": 166132,
+      "sha256": "087f33073a607e4676b0384443d5c34d50ed50706aa9d78de16452d229618efd"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call009-block09.npz",
+      "bytes": 165871,
+      "sha256": "8f65483bd5d5be6f855c881b38539d631553fda3d2688d8dea1e35d9050b17e5"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call010-block10.npz",
+      "bytes": 165915,
+      "sha256": "dad1425cfdcd0c86df984859f334d45a34b902510bf970eef4ab96bff50a6c97"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call011-block11.npz",
+      "bytes": 165711,
+      "sha256": "ea0e826e5fbf7504eb3582757891750fc9875264124281084cba9014ceb782d0"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call012-block12.npz",
+      "bytes": 165854,
+      "sha256": "072b4a8b11eaca154fcc56e189b9d02f8b7fbcb9bef4fb4e5593eaee35ae2973"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call013-block13.npz",
+      "bytes": 165834,
+      "sha256": "f38dd94da60aaf4b1d4cb1b35fc91ca97ea4c1dbf6804e0422330b81f7f9aef6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call014-block14.npz",
+      "bytes": 165945,
+      "sha256": "f176ecb5f71ad7e3e89a725a0181082f2e23950c8ef77817f0f9c2ce8b60f62a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call015-block15.npz",
+      "bytes": 165828,
+      "sha256": "6552a4d66141623c2badb8e9b9980c19ee48e13cb6536f279347aa6e9fb1496c"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call016-block16.npz",
+      "bytes": 165690,
+      "sha256": "19f620499cdf1765b2f073b3fab20499392d3ec8a8fcf96c86ef798cd1da946b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call017-block17.npz",
+      "bytes": 165862,
+      "sha256": "9804c2e7e91e235c3bb03edd8041c7ba00c42ba3beda315ddc96ef5bb5a326e0"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call018-block18.npz",
+      "bytes": 165877,
+      "sha256": "c719a9d3f4760adf4adee4a079c7acf1c1e7de3fc39e268b73bde6d4af093909"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call019-block19.npz",
+      "bytes": 165990,
+      "sha256": "e1e5d8c97394157bb6651f24c50ebd19abdf8c206bc8aa523deb16996244e7a3"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call020-block20.npz",
+      "bytes": 165956,
+      "sha256": "a44f36834953a7ba834824ad214d1093e4bb23956f071ad7945e5a33292c3ac5"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call021-block21.npz",
+      "bytes": 166054,
+      "sha256": "af99dbdb090b0dc95ac0533c19c45471cff6dd8c316ba12d840a3a8c0639a8c7"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call022-block22.npz",
+      "bytes": 166135,
+      "sha256": "95951ad6448b51198ba84c694c383565e3699e146652a61776a98c03d7756e1f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call023-block23.npz",
+      "bytes": 166357,
+      "sha256": "fe3a95f6c3e711106e2a0c6d3af16f2c64e44ff22bcbcd6bba021be780a63137"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call024-block24.npz",
+      "bytes": 166714,
+      "sha256": "2ea24e53aaded3415fdb98881c1e3f728f9bd0c8d3deb4073e9acabafccddcc9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call025-block25.npz",
+      "bytes": 167248,
+      "sha256": "97fd983c646166b6659c50cf0d7785a5ad9c285489571680bf9b1a064d05e4f2"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call026-block26.npz",
+      "bytes": 167533,
+      "sha256": "30379b4017d2deb1c3273ca7d106d90abc8bcebb22145c56d3bd651cccccaea3"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call027-block27.npz",
+      "bytes": 167082,
+      "sha256": "25d452880193f12f70db00fe17a019b80c2fae8d59b19b17af3f7ee46233a359"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call028-block00.npz",
+      "bytes": 168168,
+      "sha256": "646b330ebe16cbc2b070624c3b718ee596d63f12c6d893c4a5c21670167b980b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call029-block01.npz",
+      "bytes": 166176,
+      "sha256": "ce8ae6b682a67705f0f4fa1b0b54cde09d8e3e037f61ddf828e9b91fa69a86f8"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call030-block02.npz",
+      "bytes": 165896,
+      "sha256": "07eca8a51876736d9256394b96d3da95ea648dcc62704a6c217d7ce31f2a10f8"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call031-block03.npz",
+      "bytes": 165906,
+      "sha256": "f7d4e7d740d1d960048f639d111c4aea17bc9b816d3d653d81f24fb8371c84f6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call032-block04.npz",
+      "bytes": 165786,
+      "sha256": "611ff7f44f8daecfaf0b5182683cf9c9b9aa80356c8835e997f2c431658db4b8"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call033-block05.npz",
+      "bytes": 165501,
+      "sha256": "63c2ab63fd7c0ba708be9aff701063e50e2941191ad431d518d04a2a58a21b8e"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call034-block06.npz",
+      "bytes": 165672,
+      "sha256": "3785f869d6e610b1d31d8420610aa943de249d8b59eb7667238bc8cb44de39f3"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call035-block07.npz",
+      "bytes": 165688,
+      "sha256": "119e002db0a6148f4c14352c255fcf352500cb5807a84e7687bacd8bf797faf7"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call036-block08.npz",
+      "bytes": 165679,
+      "sha256": "4c9a4f292c2152cd7481034e66b319d182321bb5d7cfd0c0f45bc77254ce0c0b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call037-block09.npz",
+      "bytes": 165709,
+      "sha256": "6269b55593b8ae08558febdeadcb95135dbfc15ddc806b32010fe4569c3cf365"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call038-block10.npz",
+      "bytes": 165483,
+      "sha256": "fd84c7c9f19d8790426d9b81ce63b9f8efed2dd3e9b407917dba41798a370d51"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call039-block11.npz",
+      "bytes": 165740,
+      "sha256": "96272a6761574aff971c6ced8502ef55dc33a38437fd01878ba8582c14e00479"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call040-block12.npz",
+      "bytes": 165800,
+      "sha256": "eea541e20043ec5f6067143caa30e0f9b471560655ea4c5f37d78ffe9cd48496"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call041-block13.npz",
+      "bytes": 165533,
+      "sha256": "2e1f786f78b3bc5c8796ed44a08d8f3b7f513f893b318ea835595c6a33ab022b"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call042-block14.npz",
+      "bytes": 165672,
+      "sha256": "61a6562842b48d08257c7ed97c6eb97463ad5291cfe24aae30ea2de4d742e963"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call043-block15.npz",
+      "bytes": 165708,
+      "sha256": "f7694a8f4ba6f4627e9f27cce4f2145923b53518a89daada92cbebfbcb2e2747"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call044-block16.npz",
+      "bytes": 165496,
+      "sha256": "321e5e396702446447acb9e3958471727e6a933acd740336e0c082859ca023ad"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call045-block17.npz",
+      "bytes": 165570,
+      "sha256": "71adf1eed2fe231947dff4d3bf10faf8713f265015b03c9c48cba8efdd65704e"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call046-block18.npz",
+      "bytes": 165577,
+      "sha256": "b301aedd188dcb6acd669476791856b6e68ed9239540653dbf179956a980903e"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call047-block19.npz",
+      "bytes": 165690,
+      "sha256": "7f5fc6c1c4a35a5075d639de8f87d7e5091441e6449a6ded52ddf2de8d2b6636"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call048-block20.npz",
+      "bytes": 165709,
+      "sha256": "d3247fbc7b093c4bdf2f6d8f3cb0cede6468e8014b202fc241fb0432e480ce78"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call049-block21.npz",
+      "bytes": 165887,
+      "sha256": "7f83e7a45d2b9f294ccf2964a1f766203674ed6e96c2f507c12566a9aa2d64d9"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call050-block22.npz",
+      "bytes": 165840,
+      "sha256": "721945a89ec374a24e857adb7fceecae6bd5b60bfa28dbf3148ed495dea87fee"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call051-block23.npz",
+      "bytes": 166040,
+      "sha256": "28c0826eae89dd063066b2aaf625a7ee634857112366edc731e7539f3c34406a"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call052-block24.npz",
+      "bytes": 166180,
+      "sha256": "b362c0092e7981125287bd5415c088e5adff5f89c7406ee34e54a21405cae6ed"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call053-block25.npz",
+      "bytes": 166412,
+      "sha256": "e7146d2ce02c232a2382c45f6ef873d7e00f5d8863597e63bc19e420e200f8e6"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call054-block26.npz",
+      "bytes": 166579,
+      "sha256": "df5ff3fc829e5816e03b7e7bbfa79f32e6a4be0bfb3eb79ec628c3af0a52f59d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call055-block27.npz",
+      "bytes": 166741,
+      "sha256": "866e250743c4bd3d1cf8c75c96a45a5fe0b50e7083b8f356a7b85a53b8e4b6a1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py",
+      "bytes": 25256,
+      "sha256": "a6a5f3abe9e912c79ee5ab5e2cbe0f4b6a07b31f11cffc77e95712c8a58d7188"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/latent.npz",
+      "bytes": 121582,
+      "sha256": "56c09c296a777dbf52a3785831b5a800760902664452652ba2626cd3a0ffb45d"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz",
+      "bytes": 7476,
+      "sha256": "037d6a837b85b1b37162c88d60b9e0db0d0c611a26c7eb61b51d0f6c66dbff63"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 1090681,
+      "sha256": "33572f602f6ef318ed10d304123b8dda7a10de61aba0f066280e9474f0e9dddc"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 462951,
+      "sha256": "acd3658463de5d3936468c797258e82134c6c982d41462daccac6c619ada55b1",
+      "payload_bytes": 649472,
+      "payload_sha256": "ba26afcfcf107161b4a111841392cd5ece0e710efd83ecc0dbcf8bfde1f02ac8"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 1080609,
+      "sha256": "25afc6d13ace3fd1779bab77383aff7de2e075afcb26ecc3d7b1f197a11d152a",
+      "payload_bytes": 1480356,
+      "payload_sha256": "13f3be4c2b55809c25eabeecebc9fcdf3eeff3cdb2f2e56e9ee3d21393c8911c"
+    },
+    {
+      "archive": "hosted-v3.log.gz",
+      "bytes": 1082381,
+      "sha256": "360ca2a0c67b408e550728e7af554006fe366c3ca6ae9cb9a6b4f07111b26f31",
+      "payload_bytes": 1482835,
+      "payload_sha256": "93315759ed48c2e2b20feece93e77260c9aa980a4c472aefe66edd2462308f09"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 1110969,
+      "sha256": "74d207a9f50d89e23a6d0abf82fe76c7e0a7a7e4f8b9c649d3ba184fbe0fec36",
+      "payload_bytes": 1521489,
+      "payload_sha256": "b1cfa3233600ef77c2e3b6f6d3c4a64e504c7393f58054b40aeac2973e0849c2"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50203757401,
+      "job": 154831133192,
+      "status": "completed/success",
+      "source_tag": "snapshot/sana-gated-carrier-v1-20261218",
+      "source_commit": "08a8086ed64f9f05b1fd8c7fae71840cfbe7c20a"
+    },
+    {
+      "run": 50204037413,
+      "job": 154832044552,
+      "status": "completed/success",
+      "source_tag": "snapshot/sana-gated-carrier-v2-20261218",
+      "source_commit": "4709184e6c90a1d6db489d3205a3e148926ce434"
+    },
+    {
+      "run": 50204275401,
+      "job": 154832820183,
+      "status": "completed/success",
+      "source_tag": "snapshot/sana-gated-carrier-v3-20261218",
+      "source_commit": "19690ab7cf6991f0d069bf6b19a8282c36ae936d"
+    }
+  ]
+}
