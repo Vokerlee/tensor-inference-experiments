@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50197371206,
+  "job": 154809765662,
+  "status": "completed/success",
+  "source_tag": "snapshot/wan-joint-gram-v3-20261218",
+  "source_commit": "7c8c67305b91fcdd9bf3c2fa3a0a768d1202fa5f",
+  "source_files": [
+    {
+      "path": ".github/workflows/wan-joint-gram.yml",
+      "bytes": 5528,
+      "sha256": "8e93837148f916bae1d019325e00eaa11133b8922a08ae812716d611e51ccacc"
+    },
+    {
+      "path": "scripts/audit_wan_joint_temporal_cells.py",
+      "bytes": 15123,
+      "sha256": "12a1222a4c3b162db55900b50ed110ced8bb17ae789870ca7fe8347f3481bfe7"
+    },
+    {
+      "path": "scripts/audit_wan_joint_temporal_moments.py",
+      "bytes": 8241,
+      "sha256": "a8afd5c8986d2c07cc2065c98ed28795ee5b12dad416f0ab3876b3008efc9c3c"
+    },
+    {
+      "path": "scripts/audit_wan_joint_gram.py",
+      "bytes": 11789,
+      "sha256": "4a7e163f2f36b60d63eeef53109b41983ecae3f5756351b43f8ca574a32f9a62"
+    },
+    {
+      "path": "scripts/verify_wan_joint_gram.py",
+      "bytes": 6015,
+      "sha256": "2a4579a39cae31cfec1a3777489d17a56e8282dc790299bb104dc9a10f163cd8"
+    },
+    {
+      "path": "scripts/verify_wan_joint_temporal_decisions.py",
+      "bytes": 8133,
+      "sha256": "66605a442ae3b3a1d50abecaf825f25f9181690c6f17c953745fe312fcfbab2f"
+    },
+    {
+      "path": "scripts/joint_gram_moves.py",
+      "bytes": 9263,
+      "sha256": "37891f7ded2d0244605209a03a3dd44b3dc3cb26d06cf385a8b54991110758af"
+    },
+    {
+      "path": "scripts/joint_temporal_moments.py",
+      "bytes": 9368,
+      "sha256": "c0a4b7799397de452ed9e722343de6d798b12e11b7d17a68cd0995ba8a1fcffe"
+    },
+    {
+      "path": "scripts/wan_moment_deadlines.py",
+      "bytes": 4809,
+      "sha256": "e52306e40071764df47f670aef8b5779e51d4c4dbe7c23d14cd4a4f3a00878dc"
+    },
+    {
+      "path": "scripts/banked_compact_observer.py",
+      "bytes": 21919,
+      "sha256": "e7d370b7791d40eefae0266d12c1fe3e93068ff5783a1af4dc9546669d7c4e7e"
+    },
+    {
+      "path": "scripts/bf16_common_lattice.py",
+      "bytes": 7821,
+      "sha256": "6d0d50f6b52890688084386a4b7a7806ef9e969b741234b55fa041d0b6879ee9"
+    },
+    {
+      "path": "scripts/compact_observer_feeder.py",
+      "bytes": 19711,
+      "sha256": "36dfe9c33a871fc78dd5db952c3ade43b23a27cf6e6da54a3f3d5c7108f6471c"
+    },
+    {
+      "path": "scripts/compact_variance_observer.py",
+      "bytes": 14968,
+      "sha256": "ad904e8d20d99889aa4ab99cd307841b1e18beb44ed6e3ed13e587c1041c33d1"
+    },
+    {
+      "path": "scripts/contrast_operand_lowering.py",
+      "bytes": 6221,
+      "sha256": "b10d91f227b46ea26493298e977e93a3919ced4f8d06267f6f82bb9c378c864d"
+    },
+    {
+      "path": "scripts/conv_bank_deadlines.py",
+      "bytes": 5799,
+      "sha256": "25e517ae1e7c0e07adead523a9634d47a50f0583afc223278ab6bea49e81a443"
+    },
+    {
+      "path": "scripts/conv_budgeted_issues.py",
+      "bytes": 9270,
+      "sha256": "40009414ff31df22db3d29c7d07245ddd3ace67dec221d0d4a3322ebedeaa10a"
+    },
+    {
+      "path": "scripts/conv_circular_feeder.py",
+      "bytes": 5737,
+      "sha256": "565ebd56a9188d8296e89f111d88faf08017decd49f00d387dbbeae5daaf7835"
+    },
+    {
+      "path": "scripts/conv_finite_format.py",
+      "bytes": 19071,
+      "sha256": "312055893f38cd14376e2567dc38f8da3c1d774efedd9fcce9ccb2d77e2df8bf"
+    },
+    {
+      "path": "scripts/conv_lattice_promotion.py",
+      "bytes": 8916,
+      "sha256": "35fed4d88c8f4913ae5c7a06ddb1fc13ed53e7e8136e78bb7f021f01ec9509eb"
+    },
+    {
+      "path": "scripts/conv_receiver_energy.py",
+      "bytes": 9898,
+      "sha256": "eadea7375ea7d773a427cc7725223de5354fada3c222765cb5152da3613694a5"
+    },
+    {
+      "path": "scripts/dyadic_activation_codebook.py",
+      "bytes": 4289,
+      "sha256": "573dd61781d42f406123d8ef11727de702ff8dbd80e20dc571f68ecf7976b226"
+    },
+    {
+      "path": "scripts/joint_temporal_cells.py",
+      "bytes": 9403,
+      "sha256": "9757f8d3148b912281ccec2964d8135a28a8fd580bd35fb356e234f9c7c97e43"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/learned_temporal_contrast_lowering.py",
+      "bytes": 5545,
+      "sha256": "ffd1c188e298787d8c3923d4332a007f436e9d84643dc6b13e11658255ac1a98"
+    },
+    {
+      "path": "scripts/learned_wan_receiver_admission.py",
+      "bytes": 23845,
+      "sha256": "ad34c72c68e30c053b6bae93f2fbc0c33ee4301f3af56aff4892b9da4b40a4ac"
+    },
+    {
+      "path": "scripts/lowbit_convolution_vector_contract.py",
+      "bytes": 4114,
+      "sha256": "dd594cb05623de16cccbcf68e70e7845c89b9fb0dc3d39524479cacb8beab0fd"
+    },
+    {
+      "path": "scripts/ordered_buffer_flow.py",
+      "bytes": 23046,
+      "sha256": "343d13b40af09772c4d5c159aeb51e1f830239febbad0e5b8925f16eb4ecbda7"
+    },
+    {
+      "path": "scripts/receiver_certificate_frontier.py",
+      "bytes": 24452,
+      "sha256": "0904594fa12c4236fb875a3c26227bb25fce10ce55d743b8001d72295759d5a0"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "scripts/service_duration_frontier.py",
+      "bytes": 19249,
+      "sha256": "d1f39eebe10a695f277d047f6b0cc978a37afe17ec9563b90923155496b4ecd1"
+    },
+    {
+      "path": "scripts/shift_radius_receivers.py",
+      "bytes": 12806,
+      "sha256": "b166523334e631879fc0c3ac510f3dbf9fe8248af33a392e4e8cbd0c512d0d02"
+    },
+    {
+      "path": "scripts/spatial_readout_frontier.py",
+      "bytes": 11665,
+      "sha256": "ab58698685914cc8530718e8afc6e6c75fec1cd50b6f53c9413c301fd6308d79"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "data/learned-wan-receiver-admission-20261217/protocol.json",
+      "bytes": 3789,
+      "sha256": "b96aa842ed58d2882fa790339047251fd9797fb6cacd947812ecd218988ba5eb"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz",
+      "bytes": 5268,
+      "sha256": "614955dd0d3603194cd3232889b06de160e332f3cc178a8d96783f712f4db544"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz",
+      "bytes": 201760,
+      "sha256": "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz",
+      "bytes": 214380,
+      "sha256": "f0eba8cd8470f289441024988ca1535d698833e3d609de01bebf0d0cfd2361e8"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz",
+      "bytes": 201692,
+      "sha256": "05e1ae8d33d7de37edbef9982069eaa0ceb012c9a6fdbf1e88a167d127eb237b"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz",
+      "bytes": 228918,
+      "sha256": "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz",
+      "bytes": 243509,
+      "sha256": "7c3cd271d2cbe0235ae978b1333326487168948d5baa7f97ff5313c4dfc645c3"
+    },
+    {
+      "path": "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz",
+      "bytes": 229261,
+      "sha256": "fc3cd231cf73bdb84778bf370baa8ec7de8a33d55239baf2a77c9b3e15264c65"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz",
+      "bytes": 11842,
+      "sha256": "0d77ef18d8b0ba668c311086ca1183894de58e1016f42d1d4a70089b80eec5a5"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz",
+      "bytes": 1369195,
+      "sha256": "9eb2fdf16e53fc3ce834f21c9f9bafb58061585ce2ff1ebee2520e08ccd4969f"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz",
+      "bytes": 1350448,
+      "sha256": "43894b6cc3be744ba8bafaac418da47e554833428a78dd9936ad389ce5e8e5c1"
+    },
+    {
+      "path": "reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz",
+      "bytes": 1371636,
+      "sha256": "9493a06b0fcefd5eac0100a639e781690203589cd69bd0877dcb9551fc3b8fb1"
+    },
+    {
+      "path": "reports/statistics/2026-12-18-wan-joint-temporal-cells/index.json",
+      "bytes": 9591,
+      "sha256": "c33eb4cbabf3546d53cb6398dd3d19fea3b40bd8d193604162a685f33d989c3e"
+    },
+    {
+      "path": "reports/statistics/2026-12-18-wan-joint-temporal-cells/evidence.zip",
+      "bytes": 2125536,
+      "sha256": "48fe55752d6aff053ce5e99ae9a36e4ef5c96e2720d9c7a3ca3c1f7f4ff9ca9c"
+    },
+    {
+      "path": "reports/statistics/2026-12-18-wan-joint-temporal-moments/index.json",
+      "bytes": 10692,
+      "sha256": "7e087c7ffb2dd9cfe78e579fcf64323b4b3fd20b311b9cf03d859a4fcc2bde25"
+    },
+    {
+      "path": "reports/statistics/2026-12-18-wan-joint-temporal-moments/evidence.zip",
+      "bytes": 879336,
+      "sha256": "3be615177d8fe929e743d4e3a0597fc02dbf4ca64b58af1406aeb6bc0f84fbe7"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 128918,
+      "sha256": "ce7b5ed7f85394e1f6ed1bd8ecd8707adde5c3285a4f356be9b8d2f27959ec81"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 124321,
+      "sha256": "78d6a41acb4f5bf162807249c49eb50b9ccd73c7001ca6567aa3494228f5a9d7",
+      "payload_bytes": 198324,
+      "payload_sha256": "ea4d00d7578ef37bbbb00a41b4c15557500891b5a0d73c8e0ee080134bef64fe"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 136133,
+      "sha256": "562713f6c758bf2a76f2a26a3164f73748f20a64bcfdfc7389426f9d0dff1c24",
+      "payload_bytes": 220002,
+      "payload_sha256": "c9e7696a09e26ec259f86ef463bde015f62041c63f871030d2573009e8729977"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 137114,
+      "sha256": "1e654d8e137d952c6201688fc1578c467ce1bb4dbedde8a400b699d7cb1eed7a",
+      "payload_bytes": 220100,
+      "payload_sha256": "cb42b09a54ebc7f56e64781e2eba93af66ec8a225714483324121b62bd849c71"
+    }
+  ],
+  "members": [
+    "report.json.gz",
+    "verification.json"
+  ],
+  "prior": [
+    {
+      "run": 50196512575,
+      "job": 154806810679,
+      "status": "completed/success",
+      "source_tag": "snapshot/wan-joint-gram-20261218",
+      "source_commit": "4e5bd6e5dc855bbb3edbfc5c132b183474d874bb"
+    },
+    {
+      "run": 50196886341,
+      "job": 154808093375,
+      "status": "completed/success",
+      "source_tag": "snapshot/wan-joint-gram-v2-20261218",
+      "source_commit": "8d0a4d89b3f587c00bc3580c123ecc6d4fb8b2ab"
+    }
+  ]
+}
