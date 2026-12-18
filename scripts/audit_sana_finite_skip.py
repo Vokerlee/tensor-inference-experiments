@@ -1,6 +1,7 @@
 """Verify finite residual format choices before signed skip delivery."""
 
 import argparse
+from bisect import bisect_left
 import gzip
 from itertools import product
 import json
@@ -95,14 +96,14 @@ def prepare_panel(value, gate, skip):
         assert bounds['oracle']<=coupled<=bounds['peak']
         bounds['energy_peak'] = coupled
         for mode in REPAIRS:
-            repairs[mode].extend((name,size,charge,actual,lanes) for size,charge,actual,lanes in
-                                 escape_costs(contributions[mode],contributions['oracle'],payload))
+            repairs[mode].append([(name,size,charge,actual,lanes) for size,charge,actual,lanes in
+                                  escape_costs(contributions[mode],contributions['oracle'],payload)])
         counts.append((name,equal,bands_usable,bounds))
         options.append((name,payload,bounds,bounds['oracle']))
     return dict(signal=exact_signal,lower=lower_signal,choices=options,evaluated=counts,repairs=repairs)
 
 
-def choose(panels, divisor, lag, mode, repair=False):
+def choose(panels, divisor, lag, mode, repair=False, baseline=None):
     credit = 0
     signal = 0
     exact_spent = 0
@@ -114,16 +115,24 @@ def choose(panels, divisor, lag, mode, repair=False):
         if j>=lag:
             older = panels[j-lag]
             credit += older['signal']-older['lower']
+        limit = credit//(divisor**2)
+        if baseline is not None:
+            limit = min(limit,baseline[j][3])
         options = [(name,size,bounds[mode],exact,0) for name,size,bounds,exact in panel['choices']]
         if repair:
-            options.extend(panel['repairs'][mode])
-        name,size,bound,exact,lanes = min((item for item in options if divisor**2*item[2]<=credit),
+            for frontier in panel['repairs'][mode]:
+                index = bisect_left(frontier,-limit,key=lambda entry:-entry[2])
+                if index<len(frontier):
+                    options.append(frontier[index])
+        name,size,bound,exact,lanes = min((item for item in options if item[2]<=limit),
                                         key=lambda item:(item[1],item[2],item[0],item[-1]))
         credit -= divisor**2*bound
         exact_spent += exact
         signal += panel['signal']
         assert credit>=0 and divisor**2*exact_spent<=signal
-        selected.append((size,name,lanes))
+        if baseline is not None:
+            assert size<=baseline[j][0] and bound<=baseline[j][3]
+        selected.append((size,name,lanes,bound))
     return selected
 
 
@@ -133,23 +142,26 @@ def evaluate(gate, value, skip):
         band = slice(i,i+PANEL)
         panels.append(prepare_panel(value[band],gate[band],skip[band]))
     decisions = []
+    baselines = {}
     for divisor,lag,mode in product(DIVISORS,(0,3,9),META_BYTES):
         outcome = choose(panels,divisor,lag,mode)
+        baselines[divisor,lag,mode] = outcome
         decisions.append(dict(divisor=divisor,lag=lag,mode=mode,metadata=9*META_BYTES[mode],
                               payload=[x[0] for x in outcome],formats=[x[1] for x in outcome]))
-    repaired = []
+    repaired,guarded = [],[]
     for divisor,lag,mode in product(DIVISORS,(0,3,9),REPAIRS):
-        outcome = choose(panels,divisor,lag,mode,True)
-        repaired.append(dict(divisor=divisor,lag=lag,mode=mode,metadata=9*META_BYTES[mode],
-                             payload=[x[0] for x in outcome],formats=[x[1] for x in outcome],
-                             escapes=[x[2] for x in outcome]))
+        for records,baseline in ((repaired,None),(guarded,baselines[divisor,lag,mode])):
+            outcome = choose(panels,divisor,lag,mode,True,baseline)
+            records.append(dict(divisor=divisor,lag=lag,mode=mode,metadata=9*META_BYTES[mode],
+                                payload=[x[0] for x in outcome],formats=[x[1] for x in outcome],
+                                escapes=[x[2] for x in outcome]))
     totals = []
     for offset in range(len(CODEBOOKS)):
         rows = [p['evaluated'][offset] for p in panels]
         assert len({r[0] for r in rows})==1
         totals.append(dict(format=rows[0][0],equal=sum(r[1] for r in rows),
                            comparable=sum(r[2] for r in rows),error={k:sum(r[3][k] for r in rows) for k in META_BYTES}))
-    return dict(decisions=decisions,repairs=repaired,totals=totals,
+    return dict(decisions=decisions,repairs=repaired,guarded_repairs=guarded,totals=totals,
                 early=[p['lower'] for p in panels],exact=[p['signal'] for p in panels])
 
 
