@@ -9,6 +9,7 @@ from pathlib import Path
 from struct import iter_unpack
 from zipfile import ZipFile
 
+from contrast_operand_lowering import round_binary
 from dyadic_activation_codebook import DyadicCodebook, E4M3FN
 from gated_carrier_service import controls as clock_controls, replay
 from gated_skip_sidecar import SIDECARS, controls as sidecar_controls, lower_signal
@@ -108,6 +109,25 @@ def packet_options(value, gate, skip, mode, exponents=None):
         options.append((payload,exact,bound,name))
     options.append((RAW_BYTES,0,0,'bf16'))
     return ref,options
+
+
+def finite_carrier(value, gate, skip):
+    """Compare two BF16 RNE vector operations using the same decoded inputs."""
+    unit = -2*GRID_BITS-EXTRA
+    products = [(g*x) << EXTRA for g,x in zip(gate,value,strict=True)]
+    translated = [s << (GRID_BITS+EXTRA) for s in skip]
+
+    def vector(source):
+        return [round_binary(round_binary(x,unit,8,-133)+s,unit,8,-133)
+                for x,s in zip(source,translated,strict=True)]
+
+    ref = vector(products)
+    errors = {'bf16':0}
+    for name,_,book in CODEBOOKS:
+        common,delta,_ = encoded_error(value,book)
+        candidate = vector([u+((g*d) << (EXTRA-common)) for u,g,d in zip(products,gate,delta,strict=True)])
+        errors[name] = sum((a-b)**2 for a,b in zip(ref,candidate,strict=True))
+    return sum(x*x for x in ref),errors
 
 
 def select(packets, divisor, proof, local, skip_lag=0, signal_sidecar=None):
@@ -213,11 +233,31 @@ def schedules(rows):
                               mean_first=sum(r['first'] for r in vectors)/len(vectors),
                               max_carrier=max(r['carrier_peak'] for r in vectors),
                               max_product=max(r['product_peak'] for r in vectors),
+                              max_queue=max(r['queue_peak'] for r in vectors),
+                              max_joint=max(r['joint_peak'] for r in vectors),
                               meta_lead=max(r['metadata_lead'] for r in vectors)))
         results.append(dict(lag=lag,lanes=lanes,link=link,lead=lead,raw_last=base['last'],profiles=cases,
                             paired_earlier=sum(a['last']>b['last'] for a,b in samples),
                             paired_later=sum(a['last']<b['last'] for a,b in samples)))
     return results
+
+
+def check_finite(rows):
+    audits = []
+    for ((i,j),gate,value,skip), result in zip(native_rows(),rows,strict=True):
+        assert (i,j)==(result['call'],result['row'])
+        packets = []
+        for read in range(0,CHANNELS,PANEL):
+            part = slice(read,read+PANEL)
+            packets.append(finite_carrier(value[part],gate[part],skip[part]))
+        reference = sum(signal for signal,_ in packets)
+        cases = []
+        for record in result['modes']['raw_axis']+result['sidecar']:
+            error = sum(p[fmt] for fmt,(_,p) in zip(record['formats'],packets,strict=True))
+            label = {k:v for k,v in record.items() if k not in ('formats','payload','bytes_per_panel')}
+            cases.append(dict(**label,over_limit=record['divisor']**2*error>reference))
+        audits.append(dict(call=i,row=j,checks=cases))
+    return audits
 
 
 def main():
@@ -229,7 +269,8 @@ def main():
     assert len(results)==896
     arg.output.parent.mkdir(parents=True,exist_ok=True)
     arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,sidecar_controls=sidecar_controls(),
-                                                        calendar_controls=clock_controls(),records=results,service=schedules(results)),
+                                                        calendar_controls=clock_controls(),records=results,service=schedules(results),
+                                                        finite=check_finite(results)),
                                                    allow_nan=False).encode(),mtime=0))
 
 
