@@ -94,7 +94,7 @@ def chooses(tiles, sites, policy, divisor):
         signal += tile['signal']
         spent += divisor**2*error
         assert wallet>=0 and spent<=signal
-        selection.append(dict(route=path,format=name,size=size,extra=surcharge))
+        selection.append((path,name,size,surcharge))
     return selection
 
 
@@ -145,10 +145,10 @@ def controls():
 
 
 def profile(sites, selection, lag, lanes, wire, price, dynamic):
-    routes = [(x['route'],dynamic) for x in selection]
-    choices = [x['size'] for x in selection]
+    routes = [(route,dynamic) for route,_,_,_ in selection]
+    choices = [size for _,_,size,_ in selection]
     result = service(sites,routes,choices,lag,lanes,wire,price)
-    assert result['forward']+result['reverse']==sum(x['size']+x['extra'] for x in selection)
+    assert result['forward']+result['reverse']==sum(size+extra for _,_,size,extra in selection)
     return result
 
 

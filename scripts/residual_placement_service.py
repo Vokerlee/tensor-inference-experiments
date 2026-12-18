@@ -77,8 +77,15 @@ def service(sites, path, payload, lag, lanes, wire, prices):
     # Charge source-owned skip until send or local use; charge received copies
     # on their receiving side. Skip reservation starts at execution-port readiness.
     source_writes,source_releases,sink_writes,sink_releases = [],[],[],[]
-    for i,(site,(route,_)) in enumerate(zip(sites,path,strict=True)):
-        if site=='p':
+    for i,(site,(route,dynamic)) in enumerate(zip(sites,path,strict=True)):
+        if site=='b':
+            if route=='post' or dynamic:
+                source_writes.append(ready_skip[i])
+                source_releases.append(packed[i])
+            if route!='post':
+                sink_writes.append(ready_skip[i])
+                sink_releases.append(result[i])
+        elif site=='p':
             source_writes.append(ready_skip[i])
             if route!='post':
                 source_releases.append(sent['s',i])
