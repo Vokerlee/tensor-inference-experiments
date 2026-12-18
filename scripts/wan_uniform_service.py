@@ -26,9 +26,14 @@ def code_packets(order):
 
 
 def issue_ready(order):
+    return fragments(order,0,PACKETS)
+
+
+def fragments(order, begin, end):
     branches = ((0,1,2),(1,2,3))
-    wide = [tick for branch in branches for f in branch for p in range(PACKETS) for tick in source_pair(f, p, order)]
-    return wide, *([rows[f][p] for branch in branches for f in branch for p in range(PACKETS)] for rows in code_packets(order))
+    wide = [tick for branch in branches for f in branch for p in range(begin,end) for tick in source_pair(f,p,order)]
+    return wide, *([rows[f][p] for branch in branches for f in branch for p in range(begin,end)]
+                   for rows in code_packets(order))
 
 
 def finish(ready, gate):
@@ -44,10 +49,10 @@ def latest(ready, deadline):
     return deadline-VECTOR_TICKS-len(ready)
 
 
-def descriptor_events(peaks, shift, order, compact):
+def descriptor_events(peaks, shift, order, compact, skip=0):
     """Use packet-closed descriptors and a separate FIFO of 16 bytes/tick."""
     arrivals = []
-    for f, p, g in product(range(FRAMES), range(PACKETS), range(GROUPS)):
+    for f, p, g in product(range(FRAMES), range(skip,PACKETS), range(GROUPS)):
         close = source_pair(f, p, order)[1]+1
         # Exact BF16 accumulation uses its full subnormal lattice. The 8-bit
         # variant exports one signed code and reuses the known packet peak.
@@ -56,7 +61,7 @@ def descriptor_events(peaks, shift, order, compact):
         index = (f*PACKETS+p)*GROUPS+g
         arrivals.append((close,index,size))
     time = 0
-    events = [None]*len(arrivals)
+    events = [(0,0)]*(FRAMES*PACKETS*GROUPS)
     for ready, index, size in sorted(arrivals):
         time = max(time,ready*LINK_BYTES)+size
         events[index] = ceil(time, LINK_BYTES), size
@@ -78,6 +83,31 @@ def snapshots(order, peaks, shift, deadlines=(0,8,24)):
                 ticks=ticks)
 
 
+def prefix_service(order, complete, deadlines=(0,8,24)):
+    """An optimistic control: both actions reuse one physically issued BF16 prefix."""
+    full_wide, _, _ = issue_ready(order)
+    original_deadline = finish(full_wide,0)
+    cases = []
+    for count in range(PACKETS):
+        prefix, *_ = fragments(order,0,count)
+        wide,direct,winograd = fragments(order,count,PACKETS)
+        prefix_done = finish(prefix,0)-VECTOR_TICKS
+        gate = max(prefix_done,complete)
+        wide_end = finish(wide,gate)
+        direct_end = finish(direct,gate)
+        winograd_end = finish(winograd,gate)
+        action = dict(wide=wide_end,direct=direct_end,winograd=winograd_end)
+        matched_wide = finish(wide,prefix_done)
+        cases.append(dict(packets=count, gate=gate, wide_at_gate=wide_end,
+                          narrow_at_gate={'direct':direct_end,'winograd':winograd_end},
+                          original_budget={slack:all(t<=original_deadline+slack for t in action.values()) for slack in deadlines},
+                          matched_budget={slack:all(t<=matched_wide+slack for t in action.values()) for slack in deadlines},
+                          prefix_issues=len(prefix), narrow_issues=len(prefix)+len(direct),
+                          live_suffix_bytes=(PACKETS-count)*FRAMES*256*2,
+                          matched_wide_earliest=matched_wide, original_wide_earliest=original_deadline))
+    return cases
+
+
 def controls():
     count = 0
     for ready in product(range(4), repeat=3):
@@ -93,5 +123,9 @@ def controls():
         assert len(events)==288 and sum(b for _,b in events)==288
         assert all(t > source_pair(f,p,order)[1] for f,p,g in product(range(FRAMES),range(PACKETS),range(GROUPS))
                    for t,_ in (events[(f*PACKETS+p)*GROUPS+g],))
-        count += 3
+        prefix = prefix_service(order,0)
+        assert prefix[0]['wide_at_gate']==finish(wide,0)
+        assert [p['prefix_issues'] for p in prefix] == list(range(0,108,12))
+        assert all(p['wide_at_gate']==p['matched_wide_earliest'] for p in prefix)
+        count += 6
     return count
