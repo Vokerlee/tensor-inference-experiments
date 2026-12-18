@@ -68,12 +68,18 @@ def thin(values, original, limit):
 
 def middle_choices(grid, raw, plane, captured, limit=MIDDLE_LIMIT):
     """Enumerate feasible middle pairs and exact native outer endpoints."""
+    return coordinate_choices((grid,) * 4, raw, plane, captured, limit)
+
+
+def coordinate_choices(grids, raw, plane, captured, limit=MIDDLE_LIMIT):
+    """The four raw coordinates may each have a different sorted lattice."""
+    grid_a, grid_b, grid_c, grid_d = grids
     (x0lo, x0hi), (x1lo, x1hi), (x2lo, x2hi), (x3lo, x3hi) = raw
     (p0lo, p0hi), (p1lo, p1hi), (p2lo, p2hi), (p3lo, p3hi) = plane
     # These intervals are necessary for the existence of the two outer coordinates.
-    lo1, hi1 = containing(grid, (max(x1lo, x3lo + p3lo), min(x1hi, x3hi + p3hi)))
-    lo2, hi2 = containing(grid, (max(x2lo, x0lo - p0hi), min(x2hi, x0hi - p0lo)))
-    first, second = grid[lo1:hi1], grid[lo2:hi2]
+    lo1, hi1 = containing(grid_b, (max(x1lo, x3lo + p3lo), min(x1hi, x3hi + p3hi)))
+    lo2, hi2 = containing(grid_c, (max(x2lo, x0lo - p0hi), min(x2hi, x0hi - p0lo)))
+    first, second = grid_b[lo1:hi1], grid_c[lo2:hi2]
     complete = len(first) * len(second) <= limit
     if not complete:
         side = 31
@@ -81,12 +87,12 @@ def middle_choices(grid, raw, plane, captured, limit=MIDDLE_LIMIT):
 
     choices = []
     for b in first:
-        outer_d = representable_extrema(grid, (max(x3lo, b - p3hi), min(x3hi, b - p3lo)))
+        outer_d = representable_extrema(grid_d, (max(x3lo, b - p3hi), min(x3hi, b - p3lo)))
         if outer_d is None:
             continue
         start, stop = containing(second, (max(p1lo - b, p2lo + b), min(p1hi - b, p2hi + b)))
         for c in second[start:stop]:
-            outer_a = representable_extrema(grid, (max(x0lo, c + p0lo), min(x0hi, c + p0hi)))
+            outer_a = representable_extrema(grid_a, (max(x0lo, c + p0lo), min(x0hi, c + p0hi)))
             if outer_a is not None:
                 choices.append((b, c, outer_a, outer_d))
     assert choices
@@ -120,6 +126,10 @@ def nearest_outer(grid, bounds, target, divisor):
 
 def nearest_joint(grid, choices, original, endpoint, numerator, divisor):
     """Find the retained native lane nearest to an affine target in L1."""
+    return nearest_coordinate((grid,) * 4, choices, original, endpoint, numerator, divisor)
+
+
+def nearest_coordinate(grids, choices, original, endpoint, numerator, divisor):
     target = tuple((divisor - numerator) * a + numerator * b for a, b in zip(original, endpoint, strict=True))
     tx0, tx1, tx2, tx3 = target
     best = original
@@ -127,8 +137,8 @@ def nearest_joint(grid, choices, original, endpoint, numerator, divisor):
     for b, c, bounds_a, bounds_d in choices:
         middle = abs(divisor * b - tx1) + abs(divisor * c - tx2)
         if middle < cost:
-            a = nearest_outer(grid, bounds_a, tx0, divisor)
-            d = nearest_outer(grid, bounds_d, tx3, divisor)
+            a = nearest_outer(grids[0], bounds_a, tx0, divisor)
+            d = nearest_outer(grids[3], bounds_d, tx3, divisor)
             value = middle + abs(divisor * a - tx0) + abs(divisor * d - tx3)
             if value < cost:
                 best, cost = (a, b, c, d), value
