@@ -19,6 +19,7 @@ on:
             - ci/reused-prefix-joint-*
             - ci/prefix-receiver-direction-*
             - ci/wan-protected-output-*
+            - ci/ray-aligned-source-*
             - ci/wan-conditioned-ellipsoid-*
             - ci/measured-residual-correction-*
             - ci/protected-cell-geometry-*
@@ -96,6 +97,9 @@ jobs:
                       /scripts/audit_ltx_coordinate_repair.py
                       /scripts/audit_coordinate_repair_transfer.py
                       /scripts/audit_paired_activation_rounding.py
+                      /scripts/audit_ray_aligned_source.py
+                      /scripts/ray_aligned_source.py
+                      /scripts/packet_gain_reachability.py
                       /scripts/audit_bracket_error_feedback.py
                       /scripts/bracket_error_feedback.py
                       /scripts/audit_wan_protected_output.py
@@ -268,6 +272,7 @@ jobs:
                       ci/reused-prefix-joint-*) audit=scripts/audit_reused_prefix_joint_bound.py ;;
                       ci/prefix-receiver-direction-*) audit=scripts/audit_prefix_receiver_direction.py ;;
                       ci/wan-protected-output-*) audit=scripts/audit_wan_protected_output.py ;;
+                      ci/ray-aligned-source-*) audit=scripts/audit_ray_aligned_source.py ;;
                       ci/wan-conditioned-ellipsoid-*) audit=scripts/audit_wan_conditioned_ellipsoid.py ;;
                       ci/measured-residual-correction-*) audit=scripts/audit_measured_residual_correction.py ;;
                       ci/protected-cell-geometry-*) audit=scripts/audit_protected_cell_geometry.py ;;
