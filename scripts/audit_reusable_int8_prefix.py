@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+from itertools import product
 import json
 from math import frexp, ldexp, sqrt
 from pathlib import Path
@@ -14,7 +15,7 @@ from learned_rank_geometry_inputs import gemm, wan
 from ltx_norm2_lowering_comparison import EPSILON, compare
 from paired_activation_metric import prepare
 from ray_aligned_source import normalized_radius
-from reusable_int8_prefix import MODES, controls, fields, operands
+from reusable_int8_prefix import MODES, WIDTHS, controls, fields, operands
 from reusable_prefix_calendar import study
 
 
@@ -56,9 +57,9 @@ def accumulate(parts, scales, bias):
     return output + bias.astype(np.float32)
 
 
-def state(raw, spans, source_power, rhs, mode):
+def state(raw, spans, source_power, rhs, mode, width):
     wide, steps = source_codes(raw, spans, source_power)
-    parts = [operands(*fields(code, mode), mode) for code in wide]
+    parts = [operands(*fields(code, mode, width), mode, width) for code in wide]
     original = np.ldexp(np.asarray(raw, dtype=float), -source_power)
     coarse = np.concatenate([high*step for (high, _), step in zip(parts, steps, strict=True)])
     fine = np.concatenate([q*step for q, step in zip(wide, steps, strict=True)])
@@ -112,8 +113,8 @@ def evaluate(case, powers, weight_exp):
     strength = [float(np.sum(matrix[:, lo:hi]**2)) for lo,hi in spans]
     outcomes = []
     for first in range(0, len(case.inputs), 2):
-        for mode in MODES:
-            rows = [state(case.inputs[index], spans, powers[index], encoded, mode)
+        for width, mode in product(WIDTHS, MODES):
+            rows = [state(case.inputs[index], spans, powers[index], encoded, mode, width)
                     for index in (first, first+1)]
             total = np.zeros(len(spans))
             for original, coarse, fine, *_ in rows:
@@ -155,17 +156,18 @@ def evaluate(case, powers, weight_exp):
                                   separate_differences=int(np.count_nonzero(distributed.view(np.uint32) != rounded_wide.view(np.uint32))),
                                   words=len(bias)))
             outcomes.append(dict(domain=case.domain, identity=case.identity, route=case.route,
-                                 pair=first, mode=mode, packets=len(spans), selected=selected, rows=cases))
+                                 pair=first, mode=mode, width=width, packets=len(spans),
+                                 selected=selected, rows=cases))
     return outcomes
 
 
 def service_profiles(records):
     result = {}
-    for mode in MODES:
+    for width, mode in product(WIDTHS, MODES):
         for k in DIVISORS:
             cohort = []
             for entry in records:
-                if entry['domain'] != 'gemm-fixed' or entry['mode'] != mode:
+                if entry['domain'] != 'gemm-fixed' or entry['mode'] != mode or entry['width'] != width:
                     continue
                 measured = next((stage for stage in range(3)
                                  if all(row['stages'][stage][0]*k*k <= 1 for row in entry['rows'])), 2)
@@ -173,7 +175,7 @@ def service_profiles(records):
                                   if all(row['stages'][stage][1] is not None
                                          and (row['stages'][stage][1]+1e-11)*k*k <= 1 for row in entry['rows'])), 2)
                 cohort.extend([dict(measured=measured, certified=certified)]*2)
-            result[f'{mode}/{k}'] = study(cohort, 3)
+            result[f'{width}/{mode}/{k}'] = study(cohort, 3, width)
     return result
 
 
@@ -194,7 +196,7 @@ def main():
     matrix = next(gemm())
     powers = [max(1,max(map(abs,row))).bit_length() for row in matrix.inputs]
     rows.extend(evaluate(matrix, powers, frexp(float(np.max(np.abs(matrix.weights))))[1]))
-    assert len(rows) == 90
+    assert len(rows) == 90*len(WIDTHS)
     args.output.mkdir(parents=True, exist_ok=True)
     report = dict(controls=checked, limits=DIVISORS, records=rows, profiles=service_profiles(rows))
     (args.output/'report.json.gz').write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(),mtime=0))
