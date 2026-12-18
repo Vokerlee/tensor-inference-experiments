@@ -13,7 +13,7 @@ from ltx_inverse_precision_state import read_operator
 from ltx_lowering_receiver_comparison import ARCHIVE
 from ltx_norm2_lowering_comparison import normal
 from ltx_return_codec import horizontal, spatial
-from ltx_return_refinement import admitted, controls, expand, packet, summary, word
+from ltx_return_refinement import choose_suffix, controls, expand, packet, summary, word
 from ltx_refinement_service import controls as clock_controls, timing
 from ltx_sparse_result_frontier import archive_row
 from math import fsum
@@ -26,7 +26,7 @@ def check_region(row,planes,bias,reference,quality):
     channels,regions = row['outputs'],row['samples']
     size = 32*channels
     baseline = array('f',[0])*size
-    variants = {k:array('f',[0])*size for k in DIVISORS}
+    variants = {(k,keep):array('f',[0])*size for k in DIVISORS for keep in ('whole','selective')}
     items = []
     for tile in range(8):
         offset = archive_row(MODES[1],0,regions,tile,0)
@@ -42,23 +42,28 @@ def check_region(row,planes,bias,reference,quality):
             stats = [summary(a,v) for a,v in zip(exact,high,strict=True)]
             base = spatial(exact,b)
             low = spatial(high,b)
-            accepts = {}
+            accepts,masks = {},{}
+            costs = [len(tail) for _,tail in packets]
             for pos,values in zip(positions,base,strict=True):
                 baseline[p*32+pos:(p+128)*32+pos:32] = array('f',values)
             for k in DIVISORS:
-                accepts[k] = admitted(stats,b,k)
-                output = low if accepts[k] else base
-                for pos,values in zip(positions,output,strict=True):
-                    variants[k][p*32+pos:(p+128)*32+pos:32] = array('f',values)
-            items.append(dict(tile=tile,panel=p//128,tail=[len(r) for _,r in packets],admitted=accepts))
+                accepts[k],masks[k] = choose_suffix(stats,b,k,costs)
+                partial = [x if masks[k]&(1<<i) else y for i,(x,y) in enumerate(zip(exact,high,strict=True))]
+                for keep,output in (('whole',low if accepts[k] else base),('selective',spatial(partial,b))):
+                    for pos,values in zip(positions,output,strict=True):
+                        variants[k,keep][p*32+pos:(p+128)*32+pos:32] = array('f',values)
+            items.append(dict(tile=tile,panel=p//128,tail=costs,admitted=accepts,selective=masks))
     signal = fsum(x*x for p in range(32) for x in normal(baseline[p:size:32])[0])
     errors = {}
-    for k,out in variants.items():
+    extra = {}
+    for (k,keep),out in variants.items():
         _,codec_error = score(out,baseline,channels)
         assert k*k*codec_error<=signal
         _,native = score(out,reference[:size],channels)
-        errors[k] = dict(incremental=codec_error/signal,native=native/quality['reference']['norm2'])
-    return dict(operator=row['operator'],channels=row['channels'],panels=channels//128,items=items,errors=errors)
+        scores = errors if keep=='whole' else extra
+        scores[k] = dict(incremental=codec_error/signal,native=native/quality['reference']['norm2'])
+    return dict(operator=row['operator'],channels=row['channels'],panels=channels//128,items=items,errors=errors,
+                selective_errors=extra)
 
 
 def main():
