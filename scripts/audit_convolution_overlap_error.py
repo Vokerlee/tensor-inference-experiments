@@ -82,41 +82,62 @@ def unrestricted_singular_value(coefficients):
     return float(np.sqrt(max(np.linalg.eigvalsh(mapping @ mapping.T)[-1], 0)))
 
 
-def projected_measurements(base, raw, target, weights, route, valid, cap, readout, operator):
+def metrics(candidate, target, normalized):
+    delta = normed(candidate) - normalized
+    return dict(
+        spatial_relative=float(np.linalg.norm(candidate - target) / np.linalg.norm(target)),
+        rms_relative=float(np.linalg.norm(delta) / np.linalg.norm(normalized)),
+        contrast_rms_relative=float(
+            np.linalg.norm(CONTRAST @ delta) / np.linalg.norm(CONTRAST @ normalized)
+        ),
+    )
+
+
+def projected_measurements(base, raw, target, weights, route, valid, caps, readout, operator):
     coordinates = DIRECT if route == "im2col" else TILES
     residual = base - raw[coordinates]
     shared, disagreement = project(residual, coordinates, valid)
     shared_repeated = shared[coordinates]
     shared_output = direct_output(shared[DIRECT], weights)
-    extra = operator(disagreement, weights)
+    fixed = np.where(valid[coordinates][..., None], 0, disagreement)
+    overlap = disagreement - fixed
+    fixed_output = operator(fixed, weights)
+    overlap_output = operator(overlap, weights)
+    extra = fixed_output + overlap_output
     full = operator(base, weights)
     np.testing.assert_allclose(full, target + shared_output + extra, rtol=2e-10, atol=2e-10)
     norm = np.linalg.norm
     domain_energy = np.sum(residual**2)
     disagreement_energy = np.sum(disagreement**2)
+    fixed_energy = np.sum(fixed**2)
+    overlap_energy = np.sum(overlap**2)
+    np.testing.assert_allclose(disagreement_energy, fixed_energy + overlap_energy, atol=1e-20)
     np.testing.assert_allclose(domain_energy, np.sum(shared_repeated**2) + disagreement_energy,
                                rtol=2e-10, atol=1e-20)
     linear = CONTRAST @ extra
     measured = np.einsum("bsknc,bskc->n", readout, disagreement, optimize=True)
     np.testing.assert_allclose(linear, measured, rtol=2e-10, atol=2e-10)
-    upper = np.sqrt(disagreement_energy) * cap
-    assert norm(linear) <= upper * (1 + 1e-10) + 1e-12
+    upper = np.sqrt(disagreement_energy) * caps["joint"]
+    split_upper = np.sqrt(fixed_energy)*caps["padding"] + np.sqrt(overlap_energy)*caps["overlap"]
+    assert norm(linear) <= min(upper, split_upper) * (1 + 1e-10) + 1e-12
     value = normed(target)
-    full_delta = normed(full) - value
-    shared_delta = normed(target + shared_output) - value
-    contrast_value = CONTRAST @ value
+    projected = metrics(target + shared_output, target, value)
+    fixed_only = metrics(full - fixed_output, target, value)
+    overlap_only = metrics(full - overlap_output, target, value)
     return dict(
         domain_energy=float(domain_energy),
         disagreement_energy=float(disagreement_energy),
+        padding_energy=float(fixed_energy),
+        overlap_energy=float(overlap_energy),
         effect=float(norm(extra)),
         contrast_effect=float(norm(linear)),
         contrast_upper=float(upper),
-        spatial_relative=float(norm(full - target) / norm(target)),
-        projected_spatial_relative=float(norm(shared_output) / norm(target)),
-        rms_relative=float(norm(full_delta) / norm(value)),
-        projected_rms_relative=float(norm(shared_delta) / norm(value)),
-        contrast_rms_relative=float(norm(CONTRAST @ full_delta) / norm(contrast_value)),
-        projected_contrast_rms_relative=float(norm(CONTRAST @ shared_delta) / norm(contrast_value)),
+        contrast_split_upper=float(split_upper),
+        contrast_cross_term=float(2 * ((CONTRAST @ fixed_output) @ (CONTRAST @ overlap_output))),
+        without_padding_error=fixed_only,
+        without_overlap_error=overlap_only,
+        **metrics(full, target, value),
+        **{f"projected_{name}": val for name, val in projected.items()},
     )
 
 
@@ -154,7 +175,12 @@ def compare(raw, valid, weights):
         # Repeated raw occurrences have equal coefficients in the projection.
         # The remaining adjoint rows see only disagreement, including padding.
         _, orthogonal_readout = project(readout, coordinates, valid)
-        cap = unrestricted_singular_value(orthogonal_readout)
+        mask = valid[coordinates][..., None, None]
+        caps = dict(
+            joint=unrestricted_singular_value(orthogonal_readout),
+            padding=unrestricted_singular_value(np.where(mask, 0, orthogonal_readout)),
+            overlap=unrestricted_singular_value(np.where(mask, orthogonal_readout, 0)),
+        )
         profiles = {}
         for width in BITS:
             common = quantize(raw, width)
@@ -169,13 +195,13 @@ def compare(raw, valid, weights):
                 np.testing.assert_allclose(
                     operator(base, weights), winograd_output(rounded, w_win), rtol=2e-10, atol=2e-10
                 )
-            profile = projected_measurements(base, raw, target, weights, route, valid, cap,
+            profile = projected_measurements(base, raw, target, weights, route, valid, caps,
                                              orthogonal_readout, operator)
             profile["common_source_rms_relative"] = float(
                 np.linalg.norm(normed(portable) - normed(target)) / np.linalg.norm(normed(target))
             )
             profiles[str(width)] = profile
-        results[route] = dict(cap=cap, profiles=profiles)
+        results[route] = dict(cap=caps["joint"], component_caps=caps, profiles=profiles)
     return results
 
 
@@ -200,7 +226,12 @@ def controls():
     _, orthogonal = project(pullback, coordinate, np.ones(2, dtype=bool))
     np.testing.assert_array_equal(pullback, orthogonal)
     np.testing.assert_allclose(np.sum(dissent**2) + np.sum(common[TILES]**2), np.sum(base**2))
-    return 7
+    # Pooling a fixed total energy is looser when one component is absent.
+    joint = unrestricted_singular_value(np.array([1., 1.]).reshape(1, 1, 2, 1, 1))
+    np.testing.assert_allclose(joint, np.sqrt(2))
+    left = unrestricted_singular_value(np.array([1., 0.]).reshape(1, 1, 2, 1, 1))
+    np.testing.assert_allclose(left, 1.)
+    return 9
 
 
 def study():
