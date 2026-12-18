@@ -1,0 +1,49 @@
+name: E4M3 cell reachability verification
+run-name: E4M3 cell reachability at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/e4m3-cell-reachability-*
+
+permissions:
+    contents: read
+
+jobs:
+    e4m3-cell-reachability:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/e4m3-cell-reachability.yml
+                      /scripts/audit_e4m3_cell_reachability.py
+                      /scripts/audit_residual_only_probes.py
+                      /scripts/audit_paid_residual_route.py
+                      /scripts/audit_causal_affine_exclusion.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/whole_receiver_proposals.py
+                      /scripts/research_log_capsule.py
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+            - name: Audit finite cells and conditional receiving bounds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python3 scripts/audit_e4m3_cell_reachability.py --output results/e4m3-cell-reachability/report.json.gz
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/e4m3-cell-reachability ]]; then
+                      python3 scripts/research_log_capsule.py results/e4m3-cell-reachability
+                  fi
