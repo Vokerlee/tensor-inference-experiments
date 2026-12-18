@@ -7,6 +7,9 @@ from itertools import product
 from joint_temporal_cells import containing, coordinate_choices, nearest_coordinate, score, support, winograd
 
 
+CURVATURE = (1, -2, 1)
+
+
 @dataclass(frozen=True)
 class ObservedLane:
     raw: tuple
@@ -20,6 +23,13 @@ class ObservedLane:
 class MomentPair:
     front: int
     back: int
+    grids: tuple
+    choices: list
+
+
+@dataclass(frozen=True)
+class MomentTriple:
+    indices: tuple
     grids: tuple
     choices: list
 
@@ -100,6 +110,65 @@ def apply_pairs(lanes, pairs, offsets, numerator, divisor):
     return result
 
 
+def scaled_interval(value, bounds, factor):
+    lo, hi = bounds if factor > 0 else bounds[::-1]
+    return -(-(lo - value) // factor), (hi - value) // factor
+
+
+def stencil_intervals(values, bounds):
+    result = []
+    for row, intervals in zip(zip(*values, strict=True), zip(*bounds, strict=True), strict=True):
+        parts = [scaled_interval(x, interval, k) for x, interval, k in zip(row, intervals, CURVATURE, strict=True)]
+        result.append((max(lo for lo, _ in parts), min(hi for _, hi in parts)))
+    return tuple(result)
+
+
+def exact_triple(grid, native, lanes):
+    raw = stencil_intervals([lane.raw for lane in lanes], [lane.cells for lane in lanes])
+    transformed = stencil_intervals([lane.planes for lane in lanes], [lane.plane_cells for lane in lanes])
+    grids = []
+    for (a, b, c), (lo, hi) in zip(zip(*(lane.raw for lane in lanes), strict=True), raw, strict=True):
+        first, last = containing(grid, (a + lo, a + hi))
+        options = [v - a for v in grid[first:last] if b - 2 * (v - a) in native and c + v - a in native]
+        assert 0 in options
+        grids.append(options)
+    return tuple(grids), coordinate_choices(grids, raw, transformed, (0,) * 4)
+
+
+def regular_triples(grid, native, lanes, grain):
+    result = []
+    count = 0
+    for start in range(0, len(lanes), grain):
+        spacing = min(grain, len(lanes) - start) // 3
+        for i in range(start, start + spacing):
+            locations = i, i + spacing, i + 2 * spacing
+            grids, (choices, exact) = exact_triple(grid, native, [lanes[k] for k in locations])
+            result.append(MomentTriple(locations, grids, choices))
+            count += exact
+    return result, count
+
+
+def triple_deltas(triples, direction, sense):
+    result = []
+    for triple in triples:
+        coeff = zip(*(direction[i] for i in triple.indices), strict=True)
+        gradient = tuple(sense * sum(a * b for a, b in zip(row, CURVATURE, strict=True)) for row in coeff)
+        delta = support(triple.choices, gradient)
+        assert score(gradient, delta) >= 0
+        result.append(delta)
+    return result
+
+
+def apply_triples(lanes, triples, offsets, numerator, divisor):
+    result = [lane.raw for lane in lanes]
+    for triple, delta in zip(triples, offsets, strict=True):
+        if numerator != divisor and any(delta):
+            delta = nearest_coordinate(triple.grids, triple.choices, (0,) * 4, delta, numerator, divisor)
+        for index, coefficient in zip(triple.indices, CURVATURE, strict=True):
+            result[index] = tuple(x + coefficient * d for x, d in zip(result[index], delta, strict=True))
+    return result
+
+
 def controls():
     grid = tuple(range(-4, 5))
     native = set(grid)
@@ -131,4 +200,20 @@ def controls():
                 if not l1 or all(x*y >= 0 for x, y in zip(a.residuals, b.residuals, strict=True)):
                     assert score(direction, endpoint) == max(score(direction, f) for f in feasible)
                 checked += 1
+    for mids in ((0, 0, 0, 0), (1, -1, 2, 1), (-1, 2, 0, -1)):
+        raw = ((1, 0, 0, 1), mids, (0, 1, 1, 2))
+        lanes = [ObservedLane(row, winograd(row), bounds, t_bounds, ()) for row in raw]
+        _, (selected, complete) = exact_triple(grid, native, lanes)
+        assert complete
+        expected = []
+        for d in product(grid, repeat=4):
+            after = [tuple(x + k * b for x, b in zip(row, d, strict=True))
+                     for row, k in zip(raw, CURVATURE, strict=True)]
+            if all(all(lo <= x <= hi for x, (lo, hi) in zip(row, bounds, strict=True)) and
+                   all(lo <= x <= hi for x, (lo, hi) in zip(winograd(row), t_bounds, strict=True)) for row in after):
+                expected.append(d)
+        for direction in ((1, 2, 0, 3), (-3, 4, 0, -2), (0, -1, 0, 0)):
+            endpoint = support(selected, direction)
+            assert endpoint in expected and score(direction, endpoint) == max(score(direction, f) for f in expected)
+            checked += 1
     return checked
