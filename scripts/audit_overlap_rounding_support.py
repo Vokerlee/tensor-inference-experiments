@@ -132,6 +132,43 @@ def finite_witnesses(raw, native, full, weights, quantized, residual, step, bits
                 mismatch=float(effect[channel]), contrast_relative=relative(raw), options=options)
 
 
+# Twice each overlap discrepancy. Terms are (tile, plane, coefficient).
+CHECKS = (
+    ((0, 1, 1), (0, 2, 1), (1, 0, -2), (1, 1, -1), (1, 2, -1)),
+    ((0, 1, 1), (0, 2, -1), (0, 3, -2), (1, 1, -1), (1, 2, 1)),
+)
+
+
+def integer_overlap_checks(quantized, step, bits):
+    """Check two shared spatial samples using only the ordered plane codes."""
+    integers = np.rint(quantized / step).astype(np.int64)
+    exponents = np.frexp(step[..., 0])[1]-1
+    decoded = forward(quantized, INVERSE)
+    difference = 2 * (decoded[0, 2:] - decoded[1, :2])
+    profiles = []
+    for terms, reference in zip(CHECKS, difference, strict=True):
+        packets = np.stack([integers[tile, plane] for tile, plane, _ in terms])
+        powers = np.stack([exponents[tile, plane] for tile, plane, _ in terms])
+        active = np.any(packets != 0, axis=-1)
+        smallest = np.min(np.where(active, powers, np.iinfo(powers.dtype).max), axis=0)
+        smallest = np.where(np.any(active, axis=0), smallest, 0)
+        displacement = np.where(active, powers-smallest, 0)
+        assert np.all((0 <= displacement) & (displacement <= 48))
+        coefficients = np.asarray([factor for _, _, factor in terms], dtype=np.int64)
+        total = np.sum(coefficients[:, None, None] * (packets << displacement[..., None]), axis=0)
+        np.testing.assert_allclose(np.ldexp(total.astype(float), smallest[:, None]),
+                                   reference, rtol=2e-10, atol=1e-12)
+        peak_bound = ((1 << (bits-1))-1) * np.sum(
+            (np.abs(coefficients[:, None]) * active) << displacement, axis=0
+        )
+        assert np.all(np.abs(total) <= peak_bound[:, None])
+        profiles.append(dict(nonzero=int(np.count_nonzero(total)), lanes=total.size,
+                             nonzero_packets=int(np.count_nonzero(np.any(total != 0, axis=-1))),
+                             packets=len(total), exponent_span=int(displacement.max()),
+                             signed_bits=max(int(value).bit_length()+1 for value in peak_bound)))
+    return profiles
+
+
 def compare(raw, valid, weights):
     occurrence = linear_readout(weights, "winograd")
     _, centered = project(occurrence, TILES, valid)
@@ -154,7 +191,8 @@ def compare(raw, valid, weights):
         full_error = np.einsum("bpknc,bpkc->n", full, residual, optimize=True)
         channel = int(np.argmax(np.abs(full_error)))
         witness = finite_witnesses(raw, native, full, weights, quantized, residual, step, bits, channel)
-        result[str(bits)] = dict(bounds=figures, witness=witness)
+        result[str(bits)] = dict(bounds=figures, witness=witness,
+                                 integer_overlap=integer_overlap_checks(quantized, step, bits))
     return result
 
 
@@ -180,7 +218,15 @@ def controls():
     _, perturbed = project(first + (grid+2)[TILES], TILES, np.ones((6, 1), dtype=bool))
     np.testing.assert_array_equal(mismatch, perturbed)
     assert not np.array_equal(first + second, first + (grid+2)[TILES])
-    return tested + 2
+    known = np.zeros((2, 4, 1, 1))
+    known[0, 1, 0, 0] = 2
+    step = np.ones_like(known)
+    checks = integer_overlap_checks(known, step, 4)
+    assert [row["nonzero"] for row in checks] == [1, 1]
+    still = step.copy()
+    still[1, 0, 0, 0] = 2
+    assert integer_overlap_checks(known, still, 4) == checks
+    return tested + 4
 
 
 def study():
