@@ -10,6 +10,7 @@ from struct import iter_unpack
 from zipfile import ZipFile
 
 from dyadic_activation_codebook import DyadicCodebook, E4M3FN
+from gated_carrier_service import controls as clock_controls, replay
 from gated_skip_sidecar import SIDECARS, controls as sidecar_controls, lower_signal
 from whole_receiver_data import npy
 
@@ -190,6 +191,35 @@ def evaluate(gate, value, skip):
     return dict(modes=candidates,sidecar=sidecar)
 
 
+def schedules(rows):
+    results = []
+    for lag,lanes,link,lead in product((1,3,9),(16,32,64,128),(16,32,64,128),(0,16)):
+        base = replay([256]*9,lag,0,lanes,link,lead,False)
+        samples = []
+        for row in rows:
+            delayed, = [x for x in row['modes']['raw_axis'] if x['proof']=='range' and
+                        x['divisor']==128 and not x['local'] and x['lag']==lag]
+            norm, = [x for x in row['sidecar'] if x['proof']=='range' and x['divisor']==128 and
+                     x['summary']=='norm1' and x['lag']==lag]
+            full = replay(delayed['payload'],lag,0,lanes,link,lead)
+            early = replay(norm['payload'],lag,4,lanes,link,lead)
+            samples.append((full,early))
+        cases = []
+        for name,position in (('delayed',0),('norm1',1)):
+            vectors = [pair[position] for pair in samples]
+            cases.append(dict(mode=name, less_than_raw=sum(r['last']<base['last'] for r in vectors),
+                              equal_to_raw=sum(r['last']==base['last'] for r in vectors),
+                              mean_ticks=sum(r['last'] for r in vectors)/len(vectors),
+                              mean_first=sum(r['first'] for r in vectors)/len(vectors),
+                              max_carrier=max(r['carrier_peak'] for r in vectors),
+                              max_product=max(r['product_peak'] for r in vectors),
+                              meta_lead=max(r['metadata_lead'] for r in vectors)))
+        results.append(dict(lag=lag,lanes=lanes,link=link,lead=lead,raw_last=base['last'],profiles=cases,
+                            paired_earlier=sum(a['last']>b['last'] for a,b in samples),
+                            paired_later=sum(a['last']<b['last'] for a,b in samples)))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
@@ -198,7 +228,8 @@ def main():
     results = [dict(call=i,row=j,**evaluate(g,v,s)) for (i,j),g,v,s in native_rows()]
     assert len(results)==896
     arg.output.parent.mkdir(parents=True,exist_ok=True)
-    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,sidecar_controls=sidecar_controls(),records=results),
+    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,sidecar_controls=sidecar_controls(),
+                                                        calendar_controls=clock_controls(),records=results,service=schedules(results)),
                                                    allow_nan=False).encode(),mtime=0))
 
 
