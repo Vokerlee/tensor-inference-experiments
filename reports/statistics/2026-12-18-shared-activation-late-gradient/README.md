@@ -52,3 +52,68 @@ and demotion. Shared weights, the gradient input and the readout
 accumulator are common and outside the activation pool. This
 analytical pool model does not measure overlap, bank timing,
 upstream recomputation or physical target throughput.
+
+## Results
+
+Worst relative Frobenius gradient error over the seven supports,
+with INT8 for groups that are not stored exactly:
+
+| Policy | Two exact groups, fixed incoming gradient | Four exact groups, fixed incoming gradient | Four exact groups, changed incoming gradient |
+| --- | ---: | ---: | ---: |
+| Fixed INT8, no exact groups | 1.0977% | 1.0977% | 1.1276% |
+| Static exact prefix | 1.0844% | 0.9695% | 0.9955% |
+| Residual-energy choice | 1.0021% | 1.0021% | 1.0306% |
+| Forward-weighted choice | 1.0977% | 1.0021% | 1.0306% |
+| Exact software, one placement for every query | 0.9453% | 0.8542% | 0.8800% |
+| Exact software, disclosed query | 0.6941% | 0.4483% | — |
+
+The forward-weighted rule does not improve the residual-only rule.
+At four exact groups, the fixed prefix beats both online rankings.
+The difference between query-independent and query-disclosed
+software persists even with exact search under the same retained
+representation budget. If the forward also uses the retained
+reconstruction, the actual gradient changes and the error in this
+fixture increases. The separately optimized shared software chooses
+the same subset as the fixed-incoming optimum here.
+
+At tolerance 1/128 (0.78125%), two exact groups require at least
+**three** preannounced actions, or **two bits** with a fixed-width
+hint. Four exact groups require **two** actions, or **one bit**.
+An exact two-action codebook with four allowed exact groups uses
+groups `{2,3}` for queries `{0,1,6}` and groups `{0,1,5,8}`
+for queries `{2,3,4,5,6}`. All indices start at zero. Query 6
+appears in both action safety sets and can use either message.
+The concrete bit indicating whether group 0 belongs to the late
+support also admits a suitable two-action codebook at this budget.
+At 1/64 no hint or exact group is required with INT8. At 1/256,
+some supports cannot meet the tolerance even with the support
+known; increasing only the message width cannot help. Neither
+of the tested INT6 or INT4 menus can cover every support at
+1/128, even with full disclosure.
+
+With INT8, a four-row group takes 3,096 B compact or 6,144 B
+exact. Allowing four exact groups yields at most 49,344 B
+committed payload. The common arena quota including the
+out-of-place transition allowance is 58,584 B; the analyzed
+four-group online policies peak at 55,488 B. Holding all exact
+rows through a truly late reveal would need 73,728 B before
+any transition. It must use outside backing or recomputation
+to honor this capacity. These are footprint comparisons;
+source recomputation, port overlap, and cost of obtaining
+the early hint from real execution are outside the model.
+The successful hint concerns the fixed incoming gradient and
+seven declared queries on one captured activation cohort.
+
+From the repository root with Python 3 and the versioned inputs:
+
+```sh
+PYTHONPATH=scripts python3 reports/statistics/2026-12-18-shared-activation-late-gradient/replay.py --output /tmp/shared-activation-late-gradient.json.gz
+```
+
+[Hosted CPU validation](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50319657492)
+checked the outer-product identity, cancellation, online peak controls,
+exact subset search and the minimum covering comparison. The earlier
+control runs completed; the final run preserves the shared results
+and adds hint coverage. [Evidence](evidence.zip) contains per-support
+errors, placements and hints. The [hosted log](hosted-log.json.gz)
+preserves provenance.
