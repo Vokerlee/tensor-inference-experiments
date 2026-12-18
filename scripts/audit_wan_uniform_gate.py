@@ -11,11 +11,12 @@ from zipfile import ZipFile
 from audit_wan_joint_gram import raw_from_patch
 from audit_wan_joint_temporal_cells import captured_cases, receive, relative
 from audit_wan_joint_temporal_moments import modeled_candidates
-from contrast_operand_lowering import INPUT, transform
+from contrast_operand_lowering import INPUT, round_binary, transform
 from joint_temporal_cells import WIDTH, encode, spans
 from wan_uniform_cell import (compact_sum, controls as numeric_controls, enclosing_cells, group_bounds, joint_boxes,
                               paired_receive, received_box, rounding_budget, verdict)
-from wan_uniform_service import controls as calendar_controls, finish, issue_ready, snapshots
+from wan_uniform_service import (PACKETS, controls as calendar_controls, descriptor_events, finish, issue_ready,
+                                 prefix_service, snapshots)
 
 
 GRAIN = 32
@@ -78,7 +79,7 @@ def grouped(boxes):
     return [row[i:i + GRAIN] for row in boxes for i in range(0, len(row), GRAIN)]
 
 
-def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent):
+def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent, anchor=None):
     # Each tuple describes releases for a full table of optimistic service points.
     points = []
     for order,data in scenarios.items():
@@ -91,7 +92,8 @@ def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent):
     for branch, columns in enumerate(compiled):
         for col,weights in enumerate(columns):
             updates = [[[0,0] for _ in range(length+1)] for order,mode,slots,length in points]
-            low, high, raw_low, raw_high, radius, raw_radius = 0,0,0,0,0,0
+            start = anchor[branch][col] if anchor is not None else 0
+            low, high, raw_low, raw_high, radius, raw_radius = start,start,start,start,abs(start),abs(start)
             for i,(w,ordered) in weights:
                 raw_pair, = group_bounds(w,ordered,raw[i],())
                 free, quantized, exact = group_bounds(w,ordered,joint[i],measurements[i])
@@ -130,7 +132,7 @@ def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent):
     return baseline,result
 
 
-def candidate_box(compiled, packets, exponent, denominator):
+def candidate_box(compiled, packets, exponent, denominator, anchor=None):
     common = max(x[1] for x in packets)
     summaries = []
     for row, shift, _ in packets:
@@ -143,7 +145,8 @@ def candidate_box(compiled, packets, exponent, denominator):
     for branch,stream in enumerate(compiled):
         columns = []
         for col,groups in enumerate(stream):
-            lower,upper,peak = 0,0,0
+            start = anchor[branch][col] << (common+1) if anchor is not None else 0
+            lower,upper,peak = start,start,abs(start)
             for i,(a,b) in groups:
                 s,l1 = summaries[i]
                 center, radius = (a+b)*s,(b-a)*l1
@@ -195,6 +198,75 @@ def uncertainty_widths(boxes):
     return [sum(b-a for a,b in box) for box in boxes]
 
 
+def add_fragments(weights, source, width, exponent, begin, end, anchor=None):
+    outputs = []
+    for bi, stream in enumerate(weights):
+        branch = []
+        for i, columns in enumerate(stream):
+            value = anchor[bi][i] if anchor is not None else 0
+            for row, w in zip(source, columns, strict=True):
+                if not any(w):
+                    continue
+                for j in range(begin,end,width):
+                    add = sum(x*y for x,y in zip(row[j:j+width],w[j:j+width],strict=True))
+                    value = round_binary(value+add,exponent,24,-149)
+            branch.append(value)
+        outputs.append(branch)
+    return outputs
+
+
+def scaled_anchor(values, shift):
+    a,b = values
+    rows = a,b,[y-x for x,y in zip(a,b,strict=True)]
+    return [[x << shift for x in branch] for branch in rows]
+
+
+def filter_suffix(compiled, grain, count):
+    return [[[(i,x) for i,x in group if i*grain//WIDTH % PACKETS >= count] for group in stream] for stream in compiled]
+
+
+def mixed_attempts(raw, weights, compiled, encoded, contexts):
+    raw_cells,joint,measurements,scenarios,exponent,denominator,bits,shift,peaks = contexts
+    width = len(raw[0])
+    records = []
+    for prefix in (7,8):
+        start = prefix*WIDTH
+        anchor = add_fragments(weights['direct'],raw,WIDTH//2,exponent,0,start)
+        wide = add_fragments(weights['direct'],raw,WIDTH//2,exponent,start,width,anchor)
+        target = receive(wide,denominator)
+        exact = {}
+        coarse = {}
+        for route,pack in zip(('direct','winograd'),encoded,strict=True):
+            common = max(x[1] for x in pack)
+            q = tuple(tuple(a << (common-c) for a in row) for row,c,_ in pack)
+            low = add_fragments(weights[route],q,WIDTH,exponent-common,start,width,scaled_anchor(anchor,common))
+            exact[route] = receive(low,denominator << common)
+            coarse[route] = candidate_box(filter_suffix(compiled[route],WIDTH,prefix),pack,exponent,denominator,
+                                          scaled_anchor(anchor,0))
+        trials = {}
+        for order,case in scenarios.items():
+            obs = {k:descriptor_events(peaks,shift,order,k=='int8',skip=prefix) for k in ('int8','exact')}
+            times = sorted({case['codes'], *(max(t for t,_ in events) for events in obs.values())})
+            trials[order] = dict(ticks=times,observations=obs)
+        baseline, curves = reference_boxes(filter_suffix(compiled['wide'],GRAIN,prefix),raw_cells,joint,measurements,trials,
+                                           exponent-bits,scaled_anchor(anchor,bits))
+        receivers = receiver_enclosures(baseline['joint'],denominator << bits)
+        base = choices(receivers,coarse,exact,target)
+        calendars = {}
+        for order,case in trials.items():
+            selection = {}
+            for method,events in case['observations'].items():
+                t = max(scenarios[order]['codes'],max(a for a,_ in events))
+                col = case['ticks'].index(t)
+                box = [[row[col] for row in branch] for branch in curves[order,method]]
+                projected = receiver_enclosures(box,denominator << bits)
+                selection[method] = dict(results=choices(projected,coarse,exact,target),widths=uncertainty_widths(projected),
+                                         bytes=sum(b for _,b in events),schedule=prefix_service(order,t)[prefix])
+            calendars[order] = selection
+        records.append(dict(prefix=prefix,base=base,calendars=calendars))
+    return records
+
+
 def evaluate(raw, weights, scale, shift, compiled):
     peak = max(1,max(abs(x) for row in raw for x in row))
     denominator = peak << scale
@@ -238,7 +310,11 @@ def evaluate(raw, weights, scale, shift, compiled):
                                wide_after_trial={k:finish(wide,t+1) for k,t in scenario['completed_candidate'].items()})
     raw_bytes = 2*sum(map(len,raw))
     both_code_bytes = sum(len(row) for branch in original for row in branch)
+    contexts = grouped(raw_cells),grouped(joint),measurements,scenarios,exponent,denominator,bits,shift,peaks
+    mixed = mixed_attempts(raw,weights,compiled,encoded,contexts)
+    prefix_oracle = {order:prefix_service(order,case['codes']) for order,case in scenarios.items()}
     return dict(base=base, base_widths={k:uncertainty_widths(x) for k,x in envelopes.items()}, clocks=outcomes,
+                mixed=mixed,prefix_oracle=prefix_oracle,
                 staged_raw_bytes=raw_bytes, staged_both_code_bytes=both_code_bytes)
 
 
