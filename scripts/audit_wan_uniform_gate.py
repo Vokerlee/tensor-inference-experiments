@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from audit_wan_joint_gram import raw_from_patch
-from audit_wan_joint_temporal_cells import captured_cases, relative
+from audit_wan_joint_temporal_cells import captured_cases, receive, relative
 from audit_wan_joint_temporal_moments import modeled_candidates
 from contrast_operand_lowering import INPUT, transform
 from joint_temporal_cells import WIDTH, encode, spans
@@ -202,7 +202,9 @@ def evaluate(raw, weights, scale, shift, compiled):
         outcomes[order] = dict(base=scenario['base'], codes=scenario['codes'], latest=scenario['gates'],
                                candidate_available=scenario['completed_candidate'], prefix=available,
                                wide_after_trial={k:finish(wide,t+1) for k,t in scenario['completed_candidate'].items()})
-    return dict(base=base, clocks=outcomes)
+    raw_bytes = 2*sum(map(len,raw))
+    both_code_bytes = sum(len(row) for branch in original for row in branch)
+    return dict(base=base, clocks=outcomes, staged_raw_bytes=raw_bytes, staged_both_code_bytes=both_code_bytes)
 
 
 def main():
