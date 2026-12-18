@@ -1,0 +1,51 @@
+name: Residual-only probes verification
+run-name: Residual-only probes at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/residual-only-probes-*
+
+permissions:
+    contents: read
+
+jobs:
+    residual-only-probes:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/residual-only-probes.yml
+                      /scripts/audit_residual_only_probes.py
+                      /scripts/audit_paid_residual_route.py
+                      /scripts/audit_causal_affine_exclusion.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/whole_receiver_proposals.py
+                      /scripts/research_log_capsule.py
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Check residual-only correction and bounds
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python scripts/audit_residual_only_probes.py --output results/residual-only-probes/report.json.gz
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/residual-only-probes ]]; then
+                      python scripts/research_log_capsule.py results/residual-only-probes
+                  fi
