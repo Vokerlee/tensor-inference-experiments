@@ -13,10 +13,11 @@ from audit_wan_joint_temporal_cells import captured_cases, receive, relative
 from audit_wan_joint_temporal_moments import modeled_candidates
 from contrast_operand_lowering import INPUT, round_binary, transform
 from joint_temporal_cells import WIDTH, encode, spans
+from wan_tail_energy import compile_branch, controls as energy_controls, tail_gate
 from wan_uniform_cell import (compact_sum, controls as numeric_controls, enclosing_cells, group_bounds, joint_boxes,
                               paired_receive, received_box, rounding_budget, verdict)
 from wan_uniform_service import (PACKETS, controls as calendar_controls, descriptor_events, finish, issue_ready,
-                                 prefix_service, snapshots)
+                                 fragments, prefix_service, snapshots)
 
 
 GRAIN = 32
@@ -229,6 +230,7 @@ def mixed_attempts(raw, weights, compiled, encoded, contexts):
     raw_cells,joint,measurements,scenarios,exponent,denominator,bits,shift,peaks = contexts
     width = len(raw[0])
     records = []
+    plane = transform(INPUT,raw)
     for prefix in (7,8):
         start = prefix*WIDTH
         anchor = add_fragments(weights['direct'],raw,WIDTH//2,exponent,0,start)
@@ -236,11 +238,18 @@ def mixed_attempts(raw, weights, compiled, encoded, contexts):
         target = receive(wide,denominator)
         exact = {}
         coarse = {}
-        for route,pack in zip(('direct','winograd'),encoded,strict=True):
+        energy = {}
+        for route,pack,terms in zip(('direct','winograd'),encoded,(raw,plane),strict=True):
             common = max(x[1] for x in pack)
             q = tuple(tuple(a << (common-c) for a in row) for row,c,_ in pack)
             low = add_fragments(weights[route],q,WIDTH,exponent-common,start,width,scaled_anchor(anchor,common))
             exact[route] = receive(low,denominator << common)
+            gate = tail_gate(compiled['spectral'][prefix][route],weights['direct'],weights[route],raw,terms,q,
+                             anchor,low,exact[route],common,denominator,exponent,start,BUDGETS)
+            for radius,ref,trial in zip(gate['radius'],wide,low,strict=True):
+                assert sum(((x << common)-y)**2 for x,y in zip(ref,trial,strict=True)) <= radius**2
+            assert all(not yes or relative(exact[route],target,k) for k,yes in gate['admitted'].items())
+            energy[route] = gate
             coarse[route] = candidate_box(filter_suffix(compiled[route],WIDTH,prefix),pack,exponent,denominator,
                                           scaled_anchor(anchor,0))
         trials = {}
@@ -263,7 +272,15 @@ def mixed_attempts(raw, weights, compiled, encoded, contexts):
                 selection[method] = dict(results=choices(projected,coarse,exact,target),widths=uncertainty_widths(projected),
                                          bytes=sum(b for _,b in events),schedule=prefix_service(order,t)[prefix])
             calendars[order] = selection
-        records.append(dict(prefix=prefix,base=base,calendars=calendars))
+        trials_ready = {}
+        for order,case in scenarios.items():
+            model = prefix_service(order,case['codes']+1)[prefix]
+            wide_tail,*_ = fragments(order,prefix,PACKETS)
+            trials_ready[order] = dict(ready=model['narrow_at_gate'],
+                                       fallback={route:finish(wide_tail,t+1) for route,t in model['narrow_at_gate'].items()},
+                                       matched_wide=model['matched_wide_earliest'],original_wide=model['original_wide_earliest'])
+        records.append(dict(prefix=prefix,base=base,calendars=calendars,
+                            square_terms=(PACKETS-prefix)*4*WIDTH,energy=energy,energy_schedule=trials_ready))
     return records
 
 
@@ -322,7 +339,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    controls = numeric_controls()+calendar_controls()
+    controls = numeric_controls()+calendar_controls()+energy_controls()
     expansion, seed, changed, digest = known_witness()
     records = []
     last = None
@@ -330,6 +347,8 @@ def main():
         if weights is not last:
             compiled = {k:compile_groups(v,WIDTH,False) for k,v in weights.items()}
             compiled['wide'] = compile_groups(weights['direct'],GRAIN,True)
+            compiled['spectral'] = {p:{k:[compile_branch(branch,p*WIDTH) for branch in v] for k,v in weights.items()}
+                                    for p in (7,8)}
             last = weights
         records.append(dict(**meta,kind='captured',**evaluate(raw,weights,scale,meta['shift'],compiled)))
         if (meta['call'],meta['pair'])==(63,1):
