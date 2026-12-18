@@ -9,6 +9,7 @@ from pathlib import Path
 
 from audit_sana_gated_carrier import CHANNELS, CODEBOOKS, EXTRA, GRID_BITS, PANEL, encoded_error, native_rows
 from gated_skip_sidecar import outward
+from residual_placement_feedback import controls as feedback_checks, feedback
 from residual_placement_service import RAW, controls as service_checks, service
 from shared_skip_rounding import norm_constrained_charge, norm_floor, rounded
 
@@ -20,6 +21,8 @@ SITES = {'receiver':'r'*9, 'producer':'p'*9, 'prefix':'ppprrrrrr',
          'interleave':'rprprprpr', 'both':'b'*9}
 BASELINES = ('raw_home','raw_pre','raw_product','raw_post')
 POLICIES = (*BASELINES,'pre','product','post','home')
+FEEDBACK_PROFILES = tuple(product((128,256,512),(0,3,9),(64,128),(32,64),(3,6)))
+STRATEGIES = ('none','raw_ack','seed1','seed3')
 
 
 def finite(value):
@@ -127,7 +130,7 @@ def joint(tiles, sites, divisor):
 
 
 def controls():
-    checked = service_checks()
+    checked = service_checks()+feedback_checks()
     catalogs = [[(1,-2),(3,1)],[(2,-3),(4,2)],[(1,0),(2,2)]]
     for menus in product(catalogs,repeat=4):
         valid = []
@@ -201,6 +204,7 @@ def main():
     arg = parser.parse_args()
     checks = controls()
     rows = []
+    summaries = {(p,s):Counter() for p in FEEDBACK_PROFILES for s in STRATEGIES}
     for (call,row),gate,value,skip in native_rows():
         tiles = [panel(value[i:i+PANEL],gate[i:i+PANEL],skip[i:i+PANEL]) for i in range(0,CHANNELS,PANEL)]
         placements,joints = {},{}
@@ -208,12 +212,23 @@ def main():
             placements[site] = {d:{p:chooses(tiles,owners,p,d) for p in POLICIES} for d in DIVISORS}
             if row==0:
                 joints[site] = {d:joint(tiles,owners,d) for d in DIVISORS}
+        for profile in FEEDBACK_PROFILES:
+            baseline = feedback(tiles,*profile,'none')
+            for name in STRATEGIES:
+                record = baseline if name=='none' else feedback(tiles,*profile,name)
+                total = summaries[profile,name]
+                total.update(record)
+                total['peak_max'] = max(total['peak_max'],record['peak'])
+                total['byte_savings'] += int(record['body']+record['ack_bytes']<baseline['body'])
+                total['early'] += int(record['last']<baseline['last'])
         rows.append(dict(call=call,row=row,placements=placements,oracle=joints))
     assert len(rows)==896
     cohorts = [rows[start:start+16] for start in range(0,len(rows),16)]
     tables,streaming = summarize(rows,cohorts)
     arg.output.parent.mkdir(parents=True,exist_ok=True)
-    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,records=rows,profiles=tables,streaming=streaming),
+    totals = [dict(profile=p,strategy=s,tallies=values) for (p,s),values in summaries.items()]
+    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,records=rows,profiles=tables,
+                                                        streaming=streaming,feedback=totals),
                                                    allow_nan=False).encode(),mtime=0))
 
 
