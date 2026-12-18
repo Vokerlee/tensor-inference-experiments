@@ -22,7 +22,7 @@ SITES = {'receiver':'r'*9, 'producer':'p'*9, 'prefix':'ppprrrrrr',
 BASELINES = ('raw_home','raw_pre','raw_product','raw_post')
 POLICIES = (*BASELINES,'pre','product','post','home')
 FEEDBACK_PROFILES = tuple(product((128,256,512),(0,3,9),(64,128),(32,64),(3,6)))
-STRATEGIES = ('none','raw_ack','seed1','seed3')
+STRATEGIES = ('none','raw_ack','seed1','seed3','all_ack')
 
 
 def finite(value):
@@ -46,11 +46,14 @@ def panel(value, gate, skip):
     lower = norm_floor(energy,wide_product,BITS,MINIMUM)
     assert lower<=signal
     pre,middle,post = [[('bf16',RAW,0,0)] for _ in range(3)]
+    received = {'bf16':signal}
     for name,payload,book in CODEBOOKS:
         common,delta,_ = encoded_error(value,book)
         low_product = tuple(finite(u+((g*d)<<(EXTRA-common)))
                             for u,g,d in zip(wide_inputs,gate,delta,strict=True))
-        before = sum((finite(s+b)-r)**2 for s,b,r in zip(skip_values,low_product,ref,strict=True))
+        recovered = [finite(s+b) for s,b in zip(skip_values,low_product,strict=True)]
+        before = sum((v-r)**2 for v,r in zip(recovered,ref,strict=True))
+        received[name] = sum(v*v for v in recovered)
         support = norm_constrained_charge(tuple(zip(wide_product,low_product,strict=True)),energy[1],peak,
                                           BITS,MINIMUM)
         assert before<=support
@@ -64,7 +67,7 @@ def panel(value, gate, skip):
         narrowed = decoded(ref,book)
         after = sum((a-b)**2 for a,b in zip(narrowed,ref,strict=True))
         post.append((name,payload,after,after))
-    return dict(signal=signal,lower=lower,pre=pre,product=middle,post=post)
+    return dict(signal=signal,lower=lower,pre=pre,product=middle,post=post,received=received)
 
 
 def menu(tile, site, route, divisor):
