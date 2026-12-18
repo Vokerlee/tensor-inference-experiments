@@ -9,7 +9,7 @@ from inverse_state_schedule import AXIS, evaluate, expression, f32
 from ltx_inverse_precision_state import bf16
 
 
-CODECS = {'fp32':512, 'bf16':256, 'int8':130, 'e4m3':130}
+CODECS = {'fp32':512, 'bf16':256, 'int12':194, 'int10':162, 'int8':130, 'e4m3':130}
 CUTS = {'direct':4, 'planes':16, 'half':8, 'spatial':4}
 
 
@@ -29,7 +29,8 @@ def codec(values, name):
     if not peak:
         return list(values)
     levels = E4M3FN.codes if name=='e4m3' else None
-    scale = cover(peak,levels[-1] if levels is not None else 127)
+    limit = levels[-1] if levels is not None else (1<<(int(name[3:])-1))-1
+    scale = cover(peak,limit)
     if levels is None:
         return [f32(ldexp(round(ldexp(v,-scale)),scale)) for v in values]
     result = []
@@ -92,4 +93,8 @@ def controls():
             assert codec(values,'e4m3') == [direction*scale*x for x in (0,1,1.25,448)]
             assert codec(values,'fp32')==values
             checked += 1
+    for bits in (8,10,12):
+        bound = (1 << (bits-1))-1
+        assert codec([bound,0.5,1.5,-1.5,-bound],f'int{bits}')==[bound,0,2,-2,-bound]
+        checked += 1
     return checked
