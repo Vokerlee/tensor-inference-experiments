@@ -28,10 +28,17 @@ def source_row(raw, spans, mode, scale):
     return np.asarray(codes, dtype=float) * step, residual, step
 
 
-def restored(errors, step, support):
+def restored(errors, step, support, widths):
     values = tuple(errors[j] for j in support)
-    rounded = np.asarray([value for lo in range(0, len(values), 256)
-                          for value in quantize(values[lo:lo+256], 8)], dtype=float)
+    if widths is None:
+        widths = [min(256, len(values)-lo) for lo in range(0, len(values), 256)]
+    rounded = []
+    start = 0
+    for width in widths:
+        rounded.extend(quantize(values[start:start+width], 8))
+        start += width
+    assert start == len(values)
+    rounded = np.asarray(rounded, dtype=float)
     return rounded*step, np.asarray(values, dtype=float)*step
 
 
@@ -48,12 +55,12 @@ def receiver(weights, bias, initial, candidate, reference, spectral):
                 admitted=[k for k in DIVISORS if bound is not None and (bound+1e-11)*k*k <= 1.])
 
 
-def replay_support(supports, source, weights, biases, spectral, initial, reference):
+def replay_support(supports, source, weights, biases, spectral, initial, reference, widths=None):
     rows = []
     for (codes, errors, step), x, bias, y, support in zip(
         source, initial, biases, reference, supports, strict=True,
     ):
-        repair, exact = restored(errors, step, support)
+        repair, exact = restored(errors, step, support, widths)
         candidate = codes.copy()
         candidate[support] += repair
         metric = receiver(weights, bias, x, candidate, y, spectral)
@@ -93,6 +100,7 @@ def run_case(case, scales, power):
             ranking = np.asarray([(np.asarray(errors, dtype=float)*step)**2 * column_energy
                                   / max(float(x @ x), 1e-18)
                                   for (_, errors, step), x in zip(low_rows, inputs, strict=True)])
+            blocks = np.asarray([ranking[:, left:right].sum(axis=1) for left, right in spans]).T
             choices = []
             for count in budgets:
                 aggregate = largest(ranking.sum(axis=0), count)
@@ -105,9 +113,18 @@ def run_case(case, scales, power):
                                                    ('separate', separate))}
                 lanes = ((count+255)//256)*256
                 width = weights.shape[0]
+                chosen_blocks, block_floor, block_upper, block_scans = compromise(blocks, lanes//256)
+                ranges = [spans[i] for i in chosen_blocks]
+                joined = np.concatenate([np.arange(lo, hi) for lo, hi in ranges])
+                aligned = replay_support((joined, joined), low_rows, weights, offsets, spectral,
+                                         inputs, original, [hi-lo for lo, hi in ranges])
+                repaired['resident'] = aligned
                 choices.append(dict(count=count, lanes=lanes, lower=lower, upper=upper, scanned=scanned,
                                     extra_issues_per_n128=lanes//256,
                                     dynamic_source_bytes=lanes+2*(lanes//256),
+                                    resident_source_bytes=lanes+2*(lanes//256)+(len(spans)+7)//8,
+                                    resident_values=len(joined), block_floor=block_floor,
+                                    block_upper=block_upper, block_scans=block_scans,
                                     right_bytes_packed=lanes*width,
                                     index_bytes=2*count,
                                     break_even=(repair_break_even(original_lanes, lanes, count, width, 1),
