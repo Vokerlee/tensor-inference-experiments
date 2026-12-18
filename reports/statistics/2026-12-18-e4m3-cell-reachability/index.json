@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50190649087,
+  "job": 154786801128,
+  "status": "completed/success",
+  "source_tag": "snapshot/e4m3-cell-reachability-v2-20261218",
+  "source_commit": "62ed8ae3de225347e82921723e093804a518b77b",
+  "source_files": [
+    {
+      "path": ".github/workflows/e4m3-cell-reachability.yml",
+      "bytes": 2632,
+      "sha256": "a8f6deedfde7ae73f78edcf8c8ca4557674ea5c72d08e23a337dee4a928df075"
+    },
+    {
+      "path": "scripts/audit_e4m3_cell_reachability.py",
+      "bytes": 13976,
+      "sha256": "78fa21ff90da3d21c99dc5ad32cca6b32b7f79ab158447db75d10c8dc073a2fb"
+    },
+    {
+      "path": "scripts/verify_e4m3_cell_witnesses.py",
+      "bytes": 7894,
+      "sha256": "39062269a2c3a619fc92ef36584a7f07dc6b197e5687c944630b04833247e457"
+    },
+    {
+      "path": "scripts/audit_residual_only_probes.py",
+      "bytes": 8873,
+      "sha256": "44106e3bb99ef55e5a5603ca30c7194bcfbcc5bf3792c2423196d30506754083"
+    },
+    {
+      "path": "scripts/audit_paid_residual_route.py",
+      "bytes": 12711,
+      "sha256": "4d0e346a5ce63dc6950708f8b117171b05ee81c268c1aed18543f3f7da33e629"
+    },
+    {
+      "path": "scripts/audit_causal_affine_exclusion.py",
+      "bytes": 14010,
+      "sha256": "8090a1bad58fc4b9d3f0ad3d8a1f93fc43e7fc21eb2705dacd3dd6c62a7e1940"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/whole_receiver_proposals.py",
+      "bytes": 2399,
+      "sha256": "1dcb7348dcfaba53ba51c88efe7a3e1ff4b9215a6cfd0479614f275a68cc9eba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 150682,
+      "sha256": "3b6ee5da896c64181ca102d82e68546c8c53658c634de7e08b30bc3c702aa441"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 158265,
+      "sha256": "3140d30791ad6f09c19b36e817ad1c7e29315a87e79dc68b305d32d4faaa3d00",
+      "payload_bytes": 241796,
+      "payload_sha256": "d1a5257373022dc2c9eee748cc33363ed23aed9d00327f215601b8c3708010b5"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 158795,
+      "sha256": "4fe0d3640024c9ba0fd8c64dab064ef3eeebf30b4477c0f10210c6296a0b2411",
+      "payload_bytes": 247108,
+      "payload_sha256": "4af6ac1e095013486a05cee7aa9df090011e97a10d9e20431eebeed4dc9d94ca"
+    }
+  ],
+  "members": [
+    "report.json.gz",
+    "verification.json"
+  ],
+  "prior": [
+    {
+      "run": 50190156815,
+      "job": 154785115135,
+      "status": "completed/success",
+      "source_tag": "snapshot/e4m3-cell-reachability-20261218",
+      "source_commit": "dc63493ad83056d0900c1f8c54343da1c9caf48d"
+    }
+  ]
+}
