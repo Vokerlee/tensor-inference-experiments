@@ -14,7 +14,7 @@ from ltx_return_codec import CODECS, CUTS
 VEC = 512
 # Per tile/panel records; result-link latches and RMS staging are separate.
 RECORD = {'direct':(4,0),'planes':(1,9),'half':(5,6),'spatial':(9,0)}
-ENCODER = {'fp32':0,'bf16':1,'int8':3,'e4m3':3}
+ENCODER = {'fp32':0,'bf16':1,'int12':3,'int10':3,'int8':3,'e4m3':3}
 ORDERS = ('tile-major','weight-major/2','weight-major/4','weight-major/8')
 
 
