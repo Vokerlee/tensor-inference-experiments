@@ -11,7 +11,7 @@ from audit_wan_joint_gram import raw_from_patch
 from contrast_operand_lowering import INPUT, transform
 from joint_temporal_cells import WIDTH, encode, spans
 from wan_partial_receiver import (certificate, coarse_hidden, controls, energy, exact_hidden, gram_verdict,
-                                 normalized_gram, observed_pair, reflect_hidden)
+                                 normalized_gram, observed_pair, orthogonal_state, quadratic, reflect_hidden)
 from wan_tail_energy import ceil_sqrt, finite_radius
 from wan_uniform_cell import ceil
 from wan_uniform_service import LINK_BYTES, PACKETS, code_packets, finish, fragments, issue_ready, latest, source_pair
@@ -138,6 +138,16 @@ def evaluate(raw, weights, scale, compiled):
                 verdicts = {k:gram_verdict(other,k) for k in BUDGETS}
                 assert verdicts == {k:relative(candidate,reference,k) for k in BUDGETS}
                 entry['reflected'] = verdicts
+                visible = normalized_gram((*exact_wide,*low),denominator<<common,mask)
+                hidden = normalized_gram((*exact_wide,*low),denominator<<common,set(range(len(wide[0])))-mask)
+                extrema = {k:orthogonal_state(visible,hidden,k) for k in BUDGETS}
+                for k, limits in extrema.items():
+                    if limits['minimum'][0]>0:
+                        assert actual[k] is not True and verdicts[k] is not True
+                    if limits['maximum'][1]<=0:
+                        assert actual[k] is not False and verdicts[k] is not False
+                entry['orthogonal'] = extrema
+                entry['signal_visible'] = quadratic(visible,(-1,1,0,0))[0]
                 attempts.append(entry)
             records.append(dict(prefix=prefix,route=route,actual=actual,attempts=attempts))
     return records
