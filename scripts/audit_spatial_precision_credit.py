@@ -24,6 +24,8 @@ from spatial_precision_credit import MENU, OBSERVERS, controls, decide, panel
 
 DIVISORS = (128, 256)
 METHODS = tuple(product(DIVISORS, OBSERVERS, (False, True)))
+CAPACITIES = (16*1024, 36*1024, 36*1024+127, 36*1024+128, 64*1024)
+LINK_WIDTHS = (64, 128, 160, 192)
 
 
 def source_vectors(call, region, planes, bias, direct):
@@ -47,22 +49,22 @@ def source_vectors(call, region, planes, bias, direct):
 
 def schedules(channels, panels, cut, paths):
     profiles = []
-    for cap, width in product((16, 36, 64), (64, 128)):
+    for cap, width in product(CAPACITIES, LINK_WIDTHS):
         base = {}
         for mode in MENU:
-            options = [service(channels, panels, cut, mode, order, 1, 1, width, cap * 1024)
+            options = [service(channels, panels, cut, mode, order, 1, 1, width, cap)
                        for order in ORDERS]
             base[mode] = min((item for item in options if item is not None),
                              key=lambda item: (item['ticks'], item['rhs'], item['order']))
         adaptive = {}
         for k, observer, pooled in METHODS:
             formats = paths[k, observer, pooled]
-            options = [replay(channels, panels, cut, formats, order, width, cap * 1024,
+            options = [replay(channels, panels, cut, formats, order, width, cap,
                               SCAN_PASSES[observer], pooled) for order in ORDERS]
             name = '/'.join((str(k), observer, 'shared' if pooled else 'local'))
             adaptive[name] = min((item for item in options if item is not None),
                                  key=lambda item: (item['ticks'], item['rhs'], item['order']))
-        profiles.append(dict(cap=cap, width=width, fixed=base, adaptive=adaptive))
+        profiles.append(dict(cap_bytes=cap, width=width, fixed=base, adaptive=adaptive))
     return profiles
 
 
@@ -140,7 +142,7 @@ def main():
                 profiles = schedules(call['channels'], call['outputs']//128, cut, formats)
                 for profile in profiles:
                     fixed_profiles = profile.pop('fixed')
-                    key = f"{call['channels']}/{call['outputs']}/{cut}/{profile['cap']}/{profile['width']}"
+                    key = f"{call['channels']}/{call['outputs']}/{cut}/{profile['cap_bytes']}/{profile['width']}"
                     assert profile_rows.setdefault(key, fixed_profiles) == fixed_profiles
                     profile['fixed_key'] = key
                 reported.append(dict(operator=call['operator'], region=region, cut=cut,
