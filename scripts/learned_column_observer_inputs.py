@@ -35,8 +35,14 @@ def captured(spec, *, return_source_exponent=False):
     assert call["arrays_sha256"] == spec["native_archive_sha256"]
     count, channels, outputs = call["matrix_shape"]
     assert (count, channels, outputs) == (9216, 768, 128)
-    count_sampled = spec["sample_rows"]
-    indices = [i * (count - 1) // (count_sampled - 1) for i in range(count_sampled)]
+    if "contiguous_rows" in spec:
+        size = spec["contiguous_rows"]
+        if not 0 < size <= count:
+            raise ValueError("Invalid contiguous prefix size")
+        indices = list(range(size))
+    else:
+        count_sampled = spec["sample_rows"]
+        indices = [i * (count - 1) // (count_sampled - 1) for i in range(count_sampled)]
     with ZipFile(io.BytesIO(checked(spec["native_archive"], spec["native_archive_sha256"]))) as archive:
         weight_header, weight = npy(archive.read("weight_kn.npy"))
         bias_header, bias = npy(archive.read("bias.npy"))
