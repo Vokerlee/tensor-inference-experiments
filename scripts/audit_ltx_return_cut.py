@@ -17,6 +17,7 @@ from ltx_inverse_precision_state import read_operator
 from ltx_lowering_receiver_comparison import ARCHIVE
 from ltx_norm2_lowering_comparison import CONFIG, normal
 from ltx_return_codec import CODECS, CUTS, controls, horizontal, reconstructed, spatial
+from ltx_return_cut_guard import DIVISORS as GUARD_BUDGETS, METHODS, charges, choose
 from ltx_return_cut_service import ORDERS, controls as service_checks, service
 from ltx_sparse_result_frontier import archive_row
 
@@ -49,6 +50,8 @@ def row_replay(data,products,bias,reference,direct,case,frozen):
     assert lanes%128==0
     start = size*case
     result = {key:array('f',[0])*size for key in FORMS}
+    guards = {(cut,k,method):(array('f',[0])*size,Counter()) for cut,k,method in
+              product(CUTS,GUARD_BUDGETS,METHODS)} if case==0 else {}
     for t in range(8):
         offset = archive_row(MODES[1],case,regions,t,0)
         positions = [archive_row(MODES[0],0,1,t,k) for k in range(4)]
@@ -59,10 +62,23 @@ def row_replay(data,products,bias,reference,direct,case,frozen):
             b = bias[p:p+128]
             full = spatial(half,b)
             raw = [direct[start+p*32+s:start+(p+128)*32+s:32] for s in positions]
+            local = {}
             for (cut,name),dest in result.items():
                 vectors = reconstructed(planes,half,full,raw,b,cut,name)
+                local[cut,name] = vectors
                 for pos,values in zip(positions,vectors,strict=True):
                     dest[p*32+pos:(p+128)*32+pos:32] = array('f',values)
+            if guards:
+                carriers = {'direct':raw,'planes':planes,'half':half,'spatial':full}
+                for cut,source in carriers.items():
+                    decoded = {name:local[cut,name] for name in CODECS}
+                    lower,menu = charges(cut,source,decoded['fp32'],b,decoded)
+                    for k,method in product(GUARD_BUDGETS,METHODS):
+                        name = choose(lower,menu,CUTS[cut],k,method)
+                        dest,counts = guards[cut,k,method]
+                        counts[name] += 1
+                        for pos,values in zip(positions,decoded[name],strict=True):
+                            dest[p*32+pos:(p+128)*32+pos:32] = array('f',values)
     want = reference[start:start+size]
     for cut in ('planes','half'):
         assert result[cut,'fp32'].tobytes()==result['spatial','fp32'].tobytes()
@@ -70,8 +86,19 @@ def row_replay(data,products,bias,reference,direct,case,frozen):
     for key,source in (('direct/fp32','direct'),('spatial/fp32','horizontal32')):
         assert all(isclose(a,frozen['errors'][source][b],rel_tol=1e-11,abs_tol=1e-20)
                    for a,b in zip(scores[key],('spatial','norm2'),strict=True))
-    return dict(operator=data['operator'],region=case,lanes=lanes,errors=scores,
-                signal=(frozen['reference']['spatial'],frozen['reference']['norm2']))
+    decisions = []
+    for (cut,k,method),(out,counts) in guards.items():
+        base = result[cut,'fp32']
+        _,error = score(out,base,lanes)
+        energy = fsum(x*x for p in range(32) for x in normal(base[p:lanes*32:32])[0])
+        assert k*k*error<=energy
+        native_error = score(out,want,lanes)[1]
+        decisions.append(dict(cut=cut,divisor=k,method=method,counts=counts,error=error,
+                              native_error=native_error,raw_bytes=CUTS[cut]*512*sum(counts.values()),
+                              payload=sum(CUTS[cut]*CODECS[name]*n for name,n in counts.items())))
+    row = dict(operator=data['operator'],region=case,lanes=lanes,errors=scores,
+               signal=(frozen['reference']['spatial'],frozen['reference']['norm2']))
+    return row,decisions
 
 
 def schedules(geometry, results):
@@ -124,19 +151,23 @@ def main():
     encoded,native = read_files(ARCHIVE),read_files(NATIVE)
     results = []
     geometry = {}
+    guarded = []
     for data in ledger['operators']:
         if not data['layer'].endswith('.conv1.conv'):
             continue
         p,b,r,d,_ = read_operator(data,encoded,native)
         geometry[data['operator']] = (data['channels'],data['outputs'])
         for k in range(data['samples']):
-            results.append(row_replay(data,p,b,r,d,k,original[data['operator'],k]))
+            row,decisions = row_replay(data,p,b,r,d,k,original[data['operator'],k])
+            results.append(row)
+            if decisions:
+                guarded.append(dict(operator=data['operator'],region=k,decisions=decisions))
         del p,b,r,d
     assert len(results)==105 and len({r['operator'] for r in results})==20
     traces,summary = schedules(geometry,results)
     arg.output.parent.mkdir(parents=True,exist_ok=True)
     result = dict(controls=checks,rows=results,bytes={'/'.join(pair):CUTS[pair[0]]*CODECS[pair[1]] for pair in FORMS},
-                  traces=traces,summary=summary)
+                  traces=traces,summary=summary,guarded=guarded)
     arg.output.write_bytes(gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
 
 
