@@ -48,13 +48,15 @@ class ObservedError:
         return cls(group, [x + coefficient*y for x, y in zip(signed, source_tail, strict=True)],
                    source_tail, radial_energy, max(0., remaining - consumed))
 
-    def upper_cross(self, delta):
+    def cross_interval(self, delta):
         tail = difference(delta, projected(delta, self.group))
         squared = dot(tail, tail)
         if self.radial:
             inner = dot(self.radial, tail)
             squared = max(0., squared - inner**2/self.radial_energy)
-        return dot(delta, self.known) + sqrt(self.tail * squared)
+        center = dot(delta, self.known)
+        radius = sqrt(self.tail * squared)
+        return center - radius, center + radius
 
 
 def error_bounds(original, source, candidates):
@@ -71,20 +73,22 @@ def error_bounds(original, source, candidates):
         delta = difference(candidate, source)
         added = dot(delta, delta)
         true_cross = dot(delta, incoming)
-        upper = {'norm': sqrt(energy * added)}
-        upper.update({f'radial/{group}': views[group].upper_cross(delta) for group in groups})
+        radius = sqrt(energy * added)
+        intervals = {'norm': (-radius, radius)}
+        intervals.update({f'radial/{group}': views[group].cross_interval(delta) for group in groups})
         tolerance = 2e-13 * (x_energy + y_energy + added)
-        envelope = upper['norm']
-        for key in upper:
-            # Retain the tightest of the preceding valid bounds. At finite
+        low, high = intervals['norm']
+        for key, (left, right) in intervals.items():
+            # Intersect the preceding valid bounds. At finite
             # precision a more informative decomposition can round higher.
-            envelope = min(envelope, upper[key])
-            assert true_cross <= envelope + tolerance
-            upper[key] = max(0., energy + added + 2*envelope) + tolerance
+            low, high = max(low, left), min(high, right)
+            assert low - tolerance <= true_cross <= high + tolerance
+            intervals[key] = (max(0., energy + added + 2*low - tolerance),
+                              max(0., energy + added + 2*high + tolerance))
         residual = difference(candidate, original)
         actual = dot(residual, residual)
-        assert all(actual <= bound + tolerance for bound in upper.values())
-        rows[mode] = (dot(candidate, candidate), upper, actual, true_cross)
+        assert all(left - tolerance <= actual <= right + tolerance for left, right in intervals.values())
+        rows[mode] = (dot(candidate, candidate), intervals, actual, true_cross)
     return x_energy, rows
 
 
@@ -104,7 +108,8 @@ def controls():
     results = [error_bounds(x, source, {'candidate': candidate})[1]['candidate'] for x in cases_data]
     assert results[0][1]['norm'] == results[1][1]['norm']
     assert results[0][2] == 16 and results[1][2] == 0
-    assert abs(results[0][1]['radial/2'] - 16) < 1e-9 and results[1][1]['radial/2'] < 1e-9
+    assert all(abs(bound - 16) < 1e-9 for bound in results[0][1]['radial/2'])
+    assert all(bound < 1e-9 for bound in results[1][1]['radial/2'])
     cases += 2
     for incoming in ((0., 0., 0., 0.), (3., -3., 2., -2.), (5., -4., -1., 0.)):
         for source in ((0., 0., 0., 0.), (1., 2., 3., 4.), (2., 2., -2., -2.)):

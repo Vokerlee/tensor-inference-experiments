@@ -50,20 +50,25 @@ def receiver(channels, source, reference):
     results = {}
     for policy, positions in traces.items():
         bounds = {obs: [] for obs in (*OBSERVATIONS, 'oracle')}
+        lower = {obs: [] for obs in OBSERVATIONS}
         signs = 0
         for x_energy, columns in zip(signals, positions, strict=True):
             q_energy = fsum(x[0] for x in columns)
             signs += int(fsum(x[3] for x in columns) < 0.)
             for obs in OBSERVATIONS:
-                radius = fsum(x[1][obs] for x in columns)
-                bounds[obs].append(normalized_error(x_energy, q_energy, radius, channels, EPSILON))
+                lo = fsum(x[1][obs][0] for x in columns)
+                hi = fsum(x[1][obs][1] for x in columns)
+                lower[obs].append(normalized_error(x_energy, q_energy, lo, channels, EPSILON))
+                bounds[obs].append(normalized_error(x_energy, q_energy, hi, channels, EPSILON))
             exact = fsum(x[2] for x in columns)
             bounds['oracle'].append(normalized_error(x_energy, q_energy, exact, channels, EPSILON))
         pre = score(realized[policy], reference, channels)[1]
         result = {key: fsum(values) for key, values in bounds.items()}
+        floors = {key: fsum(values) for key, values in lower.items()}
         assert isclose(result['oracle'], pre, rel_tol=1e-8, abs_tol=1e-11)
         assert all(result['oracle'] <= result[obs]+1e-11 for obs in OBSERVATIONS)
-        results[policy] = dict(bounds=result, bytes=sizes[policy], opposite=signs)
+        assert all(floor <= result['oracle']+1e-11 for floor in floors.values())
+        results[policy] = dict(bounds=result, lower=floors, bytes=sizes[policy], opposite=signs)
 
     # A separate, favorable baseline observes both exact post-receiver
     # residual norms and discards only their angle.
@@ -75,11 +80,45 @@ def receiver(channels, source, reference):
     return results
 
 
+def targeted(candidates, limit, observation, budget):
+    """Diagnostic protocol querying only ambiguous candidates cheaper than fallback."""
+    ordered = sorted(candidates, key=lambda mode: candidates[mode]['bytes'])
+    fallback = next((mode for mode in ordered if candidates[mode]['bounds'][observation] <= limit), None)
+    queries = []
+    for mode in ordered:
+        if mode == fallback:
+            break
+        choice = candidates[mode]
+        if choice['lower'][observation] > limit:
+            continue
+        if len(queries) >= budget:
+            break
+        queries.append(mode)
+        # Acquiring the candidate-aligned projection would give this
+        # verdict. Here the archived reference supplies the answer.
+        if choice['bounds']['oracle'] <= limit:
+            return dict(mode=mode, queries=queries)
+    return dict(mode=fallback, queries=queries)
+
+
+def query_controls():
+    def case(size, lower, actual, upper):
+        return dict(bytes=size, lower={'norm':lower}, bounds={'oracle':actual,'norm':upper})
+
+    candidates = {'failed':case(50, 2, 2, 3), 'ambiguous':case(65, 0, 0, 2),
+                  'fallback':case(100, 0, 0, 0)}
+    assert targeted(candidates, 1, 'norm', 0) == dict(mode='fallback', queries=[])
+    assert targeted(candidates, 1, 'norm', 1) == dict(mode='ambiguous', queries=['ambiguous'])
+    candidates['ambiguous']['bounds']['oracle'] = 1.5
+    assert targeted(candidates, 1, 'norm', 1) == dict(mode='fallback', queries=['ambiguous'])
+    return 3
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    checks = controls()
+    checks = controls() + query_controls()
     ledger = load_ledger()
     quality = frozen_quality()
     encoded, native = read_files(ARCHIVE), read_files(NATIVE)
@@ -100,8 +139,22 @@ def main():
                 outcomes = receiver(channels, values, want)
                 assert isclose(outcomes['fp32']['bounds']['oracle'], row['errors'][name]['norm2'],
                                rel_tol=1e-8, abs_tol=1e-11)
+                trials = {}
+                for k in DIVISORS:
+                    limit = signal / (k*k)
+                    for observation in ('norm', 'radial/0', 'radial/8', 'radial/2'):
+                        for budget in (0, 1, 2, len(POLICIES)):
+                            trial = targeted(outcomes, limit, observation, budget)
+                            if trial['mode'] is not None:
+                                assert outcomes[trial['mode']]['bounds']['oracle'] <= limit + 1e-11
+                            if budget == len(POLICIES):
+                                optimum = min((entry['bytes'] for entry in outcomes.values()
+                                               if entry['bounds']['oracle'] <= limit), default=None)
+                                mode = trial['mode']
+                                assert optimum == (outcomes[mode]['bytes'] if mode is not None else None)
+                            trials[f'{k}/{observation}/{budget}'] = trial
                 cases.append(dict(operator=call['operator'], region=region, cut=cut, channels=channels,
-                                  signal=signal, candidates=outcomes))
+                                  signal=signal, candidates=outcomes, trials=trials))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     report = dict(controls=checks, observations=OBSERVATIONS, candidates=POLICIES, cases=cases)
     args.output.write_bytes(gzip.compress(json.dumps(report, allow_nan=False).encode(), mtime=0))
