@@ -73,14 +73,14 @@ def code_classes(quantized):
         yield tap, groups.values()
 
 
-def finite_witnesses(raw, native, weights, quantized, residual, step, bits, channel):
+def finite_witnesses(raw, native, full, weights, quantized, residual, step, bits, channel):
     """Swap disjoint equal-code lanes across the whole physical source stencil."""
     lanes = raw.shape[-1]
     identity = np.broadcast_to(np.arange(lanes), (raw.shape[1], lanes))
     plus, minus = identity.copy(), identity.copy()
     distinct_pairs, pairs = 0, 0
     values = residual.transpose(2, 3, 0, 1)
-    receiver = native[..., channel, :].transpose(2, 3, 0, 1)
+    receiver = full[..., channel, :].transpose(2, 3, 0, 1)
     expected = [0., 0.]
     for tap, groups in code_classes(quantized):
         for group in groups:
@@ -100,7 +100,8 @@ def finite_witnesses(raw, native, weights, quantized, residual, step, bits, chan
                     minus[tap, left], minus[tap, right] = right, left
                     expected[1] += delta
     effect = np.einsum("bpknc,bpkc->n", native, residual, optimize=True)
-    baseline = effect[channel]
+    full_error = np.einsum("bpknc,bpkc->n", full, residual, optimize=True)
+    baseline = full_error[channel]
     tiled_w8 = np.einsum("pd,dknc->pknc", FILTER, weights, optimize=True)
     candidate = normed(winograd_output(quantized, tiled_w8))
     def relative(source):
@@ -120,18 +121,22 @@ def finite_witnesses(raw, native, weights, quantized, residual, step, bits, chan
         )
         np.testing.assert_allclose(signed_mass(new_residual), signed_mass(residual), atol=1e-13)
         new_effect = np.einsum("bpknc,bpkc->n", native, new_residual, optimize=True)
-        np.testing.assert_allclose(new_effect[channel], baseline+delta, rtol=2e-10, atol=1e-12)
-        options.append(dict(effect=float(new_effect[channel]), mismatch_norm=float(np.linalg.norm(new_effect)),
+        np.testing.assert_allclose(new_effect, effect, rtol=2e-10, atol=1e-12)
+        new_full = np.einsum("bpknc,bpkc->n", full, new_residual, optimize=True)
+        np.testing.assert_allclose(new_full[channel], baseline+delta, rtol=2e-10, atol=1e-12)
+        options.append(dict(full_error=float(new_full[channel]), full_norm=float(np.linalg.norm(new_full)),
+                            mismatch_norm=float(np.linalg.norm(new_effect)),
                             contrast_relative=relative(modified),
                             swaps=int(np.count_nonzero(permutation != identity)//2)))
-    return dict(channel=channel, pairs=pairs, distinct_pairs=distinct_pairs, observed=float(baseline),
-                contrast_relative=relative(raw), options=options)
+    return dict(channel=channel, pairs=pairs, distinct_pairs=distinct_pairs, full_error=float(baseline),
+                mismatch=float(effect[channel]), contrast_relative=relative(raw), options=options)
 
 
 def compare(raw, valid, weights):
     occurrence = linear_readout(weights, "winograd")
     _, centered = project(occurrence, TILES, valid)
     native = np.einsum("bsknc,sp->bpknc", centered, INVERSE, optimize=True)
+    full = np.einsum("bsknc,sp->bpknc", occurrence, INVERSE, optimize=True)
     ordered = np.sort(native, axis=-1)
     spatial_gain = unrestricted_singular_value(centered)
     source = forward(raw[TILES], TRANSFORM)
@@ -141,9 +146,14 @@ def compare(raw, valid, weights):
         quantized = quantize(source, bits)
         residual = quantized-source
         _, spatial = project(forward(residual, INVERSE), TILES, valid)
+        _, code_mismatch = project(forward(quantized, INVERSE), TILES, valid)
+        np.testing.assert_allclose(spatial, code_mismatch, rtol=2e-10, atol=1e-12)
         figures = receiver_bounds(native, ordered, spatial, spatial_gain, residual, step)
-        channel = int(np.argmax(np.abs(figures.pop("observed_channels"))))
-        witness = finite_witnesses(raw, native, weights, quantized, residual, step, bits, channel)
+        ground = np.einsum("bsknc,bskc->n", occurrence, code_mismatch, optimize=True)
+        np.testing.assert_allclose(figures.pop("observed_channels"), ground, rtol=2e-10, atol=1e-12)
+        full_error = np.einsum("bpknc,bpkc->n", full, residual, optimize=True)
+        channel = int(np.argmax(np.abs(full_error)))
+        witness = finite_witnesses(raw, native, full, weights, quantized, residual, step, bits, channel)
         result[str(bits)] = dict(bounds=figures, witness=witness)
     return result
 
@@ -163,7 +173,14 @@ def controls():
                          for value in (positive, negative, radius))
             np.testing.assert_array_equal(mass_support(rows, p, n, cap), seen)
             tested += 1
-    return tested
+    grid = np.arange(6).reshape(6, 1, 1)
+    first, second = grid[TILES].astype(float), np.zeros((2, 4, 1, 1))
+    first[0, 2, 0, 0] += 1
+    _, mismatch = project(first, TILES, np.ones((6, 1), dtype=bool))
+    _, perturbed = project(first + (grid+2)[TILES], TILES, np.ones((6, 1), dtype=bool))
+    np.testing.assert_array_equal(mismatch, perturbed)
+    assert not np.array_equal(first + second, first + (grid+2)[TILES])
+    return tested + 2
 
 
 def study():
