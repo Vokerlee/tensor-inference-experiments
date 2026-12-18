@@ -247,11 +247,8 @@ def study_case(raw, weights, weight_scale, source_shift):
                 paired_toggles=len(pairs), receiver_axis=axis, original=base, witnesses=failures, preference_paths=paths)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args()
-    checked = controls()
+def captured_cases():
+    """Restore the same source windows and prepared weight banks as the replay."""
     spec = json.loads(PROTOCOL.read_bytes())
     cache = files(spec)
     frozen = gzip.decompress(cache[spec['capture'] + '/report.json.gz'])
@@ -259,7 +256,6 @@ def main():
     coefficients = json.loads(gzip.decompress(cache[spec['weights'] + '/report.json.gz']))
     assert coefficients['capture_sha256'] == sha256(frozen).hexdigest()
     active_layer = None
-    records = []
     for index, (layer, call) in enumerate(spec['pairs']):
         sample = capture['calls'][call]
         learned = coefficients['layers'][layer]
@@ -273,8 +269,16 @@ def main():
                 assert sha256(blob).hexdigest() == learned['sha256']
                 weights, weight_scale = filter_routes(blob, spec['outputs'], len(raw[0]))
                 active_layer = layer
-            records.append(dict(call=call, pair=pair, position=location, shift=shift,
-                                **study_case(raw, weights, weight_scale, shift)))
+            yield dict(call=call, pair=pair, position=location, shift=shift), raw, weights, weight_scale
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    checked = controls()
+    records = [dict(**meta, **study_case(raw, weights, scale, meta['shift']))
+               for meta, raw, weights, scale in captured_cases()]
     assert len(records) == 12
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(gzip.compress(json.dumps(dict(controls=checked, denominators=DIVISORS, records=records),
