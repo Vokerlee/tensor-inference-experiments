@@ -27,6 +27,7 @@ jobs:
                       /scripts/audit_sana_finite_skip.py
                       /scripts/audit_sana_residual_placement.py
                       /scripts/residual_placement_service.py
+                      /scripts/residual_placement_feedback.py
                       /scripts/shared_skip_rounding.py
                       /scripts/gated_skip_sidecar.py
                       /scripts/gated_carrier_service.py
