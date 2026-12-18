@@ -10,7 +10,8 @@ from pathlib import Path
 
 from contrast_operand_lowering import INPUT, flatten, round_binary, transform
 from joint_temporal_cells import (WIDTH, controls, encode, integer_cells, middle_choices, mirror_choices,
-                                  native_grid, opposite_pairs, representable_extrema, score, spans, support)
+                                  native_grid, nearest_joint, opposite_pairs, representable_extrema, score, spans,
+                                  support)
 from learned_temporal_contrast_lowering import common_shift
 from learned_wan_receiver_admission import PROTOCOL, files, wan_sources, wan_weights
 
@@ -96,13 +97,14 @@ def disjoint(left, right, divisor):
     return divisor**2 * distance_squared(left, right)[0] > radius**2
 
 
-def pullback(weights, outputs, denominator, channel):
-    """Integer approximation of one RMS-normalized spatial contrast direction."""
+def pullback(weights, outputs, denominator, readout):
+    """Integer approximation of the RMS-normalized contrast derivative."""
     gradient = []
     for sign, branch in zip((-1, 1), outputs, strict=True):
         mass = sum(y * y for y in branch) + len(branch) * denominator**2 / EPS_DENOMINATOR
         root = sqrt(mass)
-        gradient.append([sign * ((i == channel) - branch[channel] * v / mass) / root for i, v in enumerate(branch)])
+        inner = sum(a * b for a, b in zip(readout, branch, strict=True)) / mass
+        gradient.append([sign * (value - inner * v) / root for value, v in zip(readout, branch, strict=True)])
     rescale = (1 << 36) / max(abs(v) for row in gradient for v in row)
     integer = [[round(rescale * v) for v in branch] for branch in gradient]
     lanes = len(weights[0][0][0])
@@ -146,6 +148,31 @@ def select(direction, lanes, middle, mirrors, pairs):
     return dict(codes=joint, magnitudes=reflected, paired=paired)
 
 
+def patches_of(lanes, end):
+    return [[i, *after] for i, (before, after) in enumerate(zip(lanes, end, strict=True)) if before != after]
+
+
+def preference_path(candidate, raw_case, capture, reference, denominator, exp, fallback_direction):
+    original, encoded, packets, native, grid, lanes, middles = capture
+    readout = [c + d - a - b for (a, b), (c, d) in zip(candidate['direct'], candidate['winograd'], strict=True)]
+    direction = pullback(raw_case, reference, denominator, readout) if any(readout) else fallback_direction
+    results = []
+    for sign in (-1, 1):
+        extremum = [support(options, tuple(sign * x for x in d)) for options, d in zip(middles, direction, strict=True)]
+        for numerator in (1, 2, 4, 8, 16, 32):
+            end = (extremum if numerator == 32 else
+                   [nearest_joint(grid, options, start, target, numerator, 32)
+                    for options, start, target in zip(middles, lanes, extremum, strict=True)])
+            rows = tuple(zip(*end, strict=True))
+            verify(rows, original, encoded, packets, native, 'codes')
+            point = receive(output_pair(raw_case, rows, WIDTH // 2, exp), denominator)
+            admission = {r: [relative(y, point, d) for d in DIVISORS] for r, y in candidate.items()}
+            # The original source is already in the archive. Keep exact patches for
+            # every added sampling point to allow independent receiver replays.
+            results.append(dict(sign=sign, numerator=numerator, admission=admission, endpoint=patches_of(lanes, end)))
+    return results
+
+
 def study_case(raw, weights, weight_scale, source_shift):
     source_max = max(1, max(abs(x) for x in chain.from_iterable(raw)))
     exp = -(weight_scale + source_max.bit_length())
@@ -183,7 +210,8 @@ def study_case(raw, weights, weight_scale, source_shift):
     free = [tuple(x for x in (representable_extrema(grid, rng) for rng in lane)) for lane in raw_cells]
     axis = max(enumerate(candidates), key=lambda item: sum((a - b)**2 for a, b in
                zip(chain.from_iterable(item[1][0]), chain.from_iterable(item[1][1]), strict=True)))[0]
-    gradient = pullback(weights['direct'], reference, denominator, axis)
+    readout = [int(i == axis) for i in range(len(reference[0]))]
+    gradient = pullback(weights['direct'], reference, denominator, readout)
     left, right = (branch[axis] for branch in weights['direct'])
     linear = list(zip(*(tuple(b - a for a, b in zip(x, y, strict=True)) for x, y in zip(left, right, strict=True)),
                       strict=True))
@@ -207,14 +235,16 @@ def study_case(raw, weights, weight_scale, source_shift):
                 rows = tuple(zip(*end, strict=True))
                 verify(rows, original, encoded, packets, native, mode)
                 spaces.append(receive(output_pair(weights['direct'], rows, WIDTH // 2, exp), denominator))
-                patches.append([[i, *after] for i, (before, after) in enumerate(zip(lanes, end, strict=True)) if before != after])
+                patches.append(patches_of(lanes, end))
             admission = {r: [[relative(y, z, d) for d in DIVISORS] for z in spaces] for r, y in candidate.items()}
             menus = [[sorted(r for r in admission if admission[r][part][i] is True) for i in range(len(DIVISORS))]
                      for part in (0, 1)]
             failures.append(dict(direction=name, family=mode, margins=margins, endpoints=patches, admissions=admission,
                                  menus=menus, disjoint=[disjoint(*spaces, d) for d in DIVISORS]))
+    paths = preference_path(candidate, weights['direct'], (original, encoded, packets, native, grid, lanes, middles),
+                            reference, denominator, exp, gradient)
     return dict(exact_lanes=exact, lanes=len(lanes), mirror_lanes=sum(len(v) > 1 for v in mirrors),
-                paired_toggles=len(pairs), receiver_axis=axis, original=base, witnesses=failures)
+                paired_toggles=len(pairs), receiver_axis=axis, original=base, witnesses=failures, preference_paths=paths)
 
 
 def main():

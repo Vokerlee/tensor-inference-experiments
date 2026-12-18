@@ -111,6 +111,30 @@ def support(choices, direction):
     return best
 
 
+def nearest_outer(grid, bounds, target, divisor):
+    low, high = containing(grid, bounds)
+    center = bisect_left(grid, -(-target // divisor), low, high)
+    choices = (grid[i] for i in (center - 1, center) if low <= i < high)
+    return min(choices, key=lambda x: abs(divisor * x - target))
+
+
+def nearest_joint(grid, choices, original, endpoint, numerator, divisor):
+    """Find the retained native lane nearest to an affine target in L1."""
+    target = tuple((divisor - numerator) * a + numerator * b for a, b in zip(original, endpoint, strict=True))
+    tx0, tx1, tx2, tx3 = target
+    best = original
+    cost = sum(abs(divisor * a - b) for a, b in zip(original, target, strict=True))
+    for b, c, bounds_a, bounds_d in choices:
+        middle = abs(divisor * b - tx1) + abs(divisor * c - tx2)
+        if middle < cost:
+            a = nearest_outer(grid, bounds_a, tx0, divisor)
+            d = nearest_outer(grid, bounds_d, tx3, divisor)
+            value = middle + abs(divisor * a - tx0) + abs(divisor * d - tx3)
+            if value < cost:
+                best, cost = (a, b, c, d), value
+    return best
+
+
 def mirror_choices(grid, captured, transformed, raw_cells, plane_cells, raw_codes, plane_codes, raw_units, plane_units):
     original = tuple(captured)
     reflected = []
@@ -173,7 +197,11 @@ def controls():
         for direction in product((-3, 0, 5), repeat=4):
             winner = support(choices, direction)
             assert winner in legal and score(direction, winner) == max(score(direction, lane) for lane in legal)
-            checked += 1
+            target = tuple(3 * a + b for a, b in zip(legal[0], winner, strict=True))
+            nearest = nearest_joint(grid, choices, legal[0], winner, 1, 4)
+            distance = lambda lane: sum(abs(4 * a - b) for a, b in zip(lane, target, strict=True))
+            assert nearest in legal and distance(nearest) == min(map(distance, legal))
+            checked += 2
     for lane in product((-1, 0, 2), repeat=4):
         assert winograd(lane) == tuple(score(a, lane) for a in INPUT)
         checked += 1
