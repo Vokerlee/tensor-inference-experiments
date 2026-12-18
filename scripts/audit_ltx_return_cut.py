@@ -1,0 +1,100 @@
+"""Compare spatial and partly inverted result carriers on finite LTX data."""
+
+import argparse
+from array import array
+import gzip
+from hashlib import sha256
+import json
+from math import fsum, isclose
+from pathlib import Path
+from zipfile import ZipFile
+
+from ltx_banked_lowering_schedule import load_ledger, MODES
+from ltx_common_mode_gate import NATIVE, read_files
+from ltx_inverse_precision_state import read_operator
+from ltx_lowering_receiver_comparison import ARCHIVE
+from ltx_norm2_lowering_comparison import CONFIG, normal
+from ltx_return_codec import CODECS, CUTS, controls, horizontal, reconstructed, spatial
+from ltx_sparse_result_frontier import archive_row
+
+
+BASE = Path('reports/statistics/2026-12-17-ltx-inverse-state-schedule')
+FORMS = tuple((cut,name) for cut in CUTS for name in CODECS)
+
+
+def frozen_quality():
+    archive = BASE/'evidence.zip'
+    manifest = json.loads((BASE/'index.json').read_text())
+    row, = [x for x in manifest['files'] if x['archive']==archive.name]
+    assert sha256(archive.read_bytes()).hexdigest()==row['sha256']
+    with ZipFile(archive) as source:
+        report = json.loads(gzip.decompress(source.read('schedule.json.gz')))
+    return {(r['operator'],r['region']):r for r in report['precision']['records'] if 'norm2' in r['reference']}
+
+
+def score(output, want, channels):
+    raw = fsum((x-y)**2 for x,y in zip(output,want,strict=True))
+    receiver = [normal(output[pos:channels*32:32])[0] for pos in range(32)]
+    expected = [normal(want[pos:channels*32:32])[0] for pos in range(32)]
+    norm = fsum((x-y)**2 for row,ref in zip(receiver,expected,strict=True) for x,y in zip(row,ref,strict=True))
+    return raw,norm
+
+
+def row_replay(data,products,bias,reference,direct,case,frozen):
+    regions,lanes = data['samples'],data['outputs']
+    size = lanes*32
+    assert lanes%128==0
+    start = size*case
+    result = {key:array('f',[0])*size for key in FORMS}
+    for t in range(8):
+        offset = archive_row(MODES[1],case,regions,t,0)
+        positions = [archive_row(MODES[0],0,1,t,k) for k in range(4)]
+        for p in range(0,lanes,128):
+            addresses = [(r*regions*8+offset)*lanes+p for r in range(16)]
+            planes = [products[a:a+128] for a in addresses]
+            half = horizontal(planes)
+            b = bias[p:p+128]
+            full = spatial(half,b)
+            raw = [direct[start+p*32+s:start+(p+128)*32+s:32] for s in positions]
+            for (cut,name),dest in result.items():
+                vectors = reconstructed(planes,half,full,raw,b,cut,name)
+                for pos,values in zip(positions,vectors,strict=True):
+                    dest[p*32+pos:(p+128)*32+pos:32] = array('f',values)
+    want = reference[start:start+size]
+    for cut in ('planes','half'):
+        assert result[cut,'fp32'].tobytes()==result['spatial','fp32'].tobytes()
+    scores = {'/'.join(key):score(out,want,lanes) for key,out in result.items()}
+    for key,source in (('direct/fp32','direct'),('spatial/fp32','horizontal32')):
+        assert all(isclose(a,frozen['errors'][source][b],rel_tol=1e-11,abs_tol=1e-20)
+                   for a,b in zip(scores[key],('spatial','norm2'),strict=True))
+    return dict(operator=data['operator'],region=case,lanes=lanes,errors=scores,
+                signal=(frozen['reference']['spatial'],frozen['reference']['norm2']))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    arg = parser.parse_args()
+    checks = controls()
+    original = frozen_quality()
+    ledger = load_ledger()
+    config = CONFIG.read_bytes()
+    assert sha256(config).hexdigest()==ledger['checkpoint']['config_sha256']
+    assert not any(json.loads(config)['decoder_inject_noise'])
+    encoded,native = read_files(ARCHIVE),read_files(NATIVE)
+    results = []
+    for data in ledger['operators']:
+        if not data['layer'].endswith('.conv1.conv'):
+            continue
+        p,b,r,d,_ = read_operator(data,encoded,native)
+        for k in range(data['samples']):
+            results.append(row_replay(data,p,b,r,d,k,original[data['operator'],k]))
+        del p,b,r,d
+    assert len(results)==105 and len({r['operator'] for r in results})==20
+    arg.output.parent.mkdir(parents=True,exist_ok=True)
+    result = dict(controls=checks,rows=results,bytes={'/'.join(pair):CUTS[pair[0]]*CODECS[pair[1]] for pair in FORMS})
+    arg.output.write_bytes(gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
+
+
+if __name__=='__main__':
+    main()
