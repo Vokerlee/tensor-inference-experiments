@@ -38,3 +38,70 @@ prevents the aggregate waiting cost on easy operators from masking
 an advantage on the operators with mixed admission. If even the immediate
 oracle gains nothing in a
 profile, do not develop a runtime selector for these modes there.
+
+## Results
+
+The join covers 105 regions from 20 calls. At 1/64 both modes
+pass on every region and hardware capacity and service alone
+determine the fastest encoded mode within these menus. Free
+per-region knowledge does not improve the fixed control in
+any profile at this tolerance. At 1/128 both modes pass in 85,
+only im2col in 17, and neither in three. The two shapes cannot
+be compared by the aggregate fallback price alone: tight source
+caps rule out otherwise valid hardware schedules. The coverage
+follow-up admits a feasible order of both modes for every
+geometry at 512 KiB, and agrees with 1 MiB in the reported policy costs.
+
+Representative totals at 1/128, in summed model ticks:
+
+| Source cap | Fallback factor | Best fixed by shape | Fixed by operator | Immediate oracle | Wait for complete source on all calls | Selective wait oracle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96 KiB | 2 | 5,711,265 | 5,711,265 | 5,711,089 | 5,817,578 | 5,711,265 |
+| 256 KiB | 4 | 6,325,881 | 6,317,923 | 6,310,075 | 6,321,652 | 6,312,139 |
+| 512 KiB | 2 | 1,374,901 | 1,374,901 | 1,369,515 | 1,383,422 | 1,371,579 |
+| 512 KiB | 4 | 1,390,091 | 1,382,133 | 1,374,285 | 1,388,192 | 1,376,349 |
+
+At full geometry coverage, the best immediate gain over the
+operator-specific control is 7,848 ticks (about 0.57%). Choosing
+which calls wait preserves up to 5,784 ticks (about 0.42%).
+Waiting on all calls loses to the operator-specific control
+in all tested cases. The selective gain comes entirely from
+calls 25 and 29, both with 256 input channels and two N128 output
+panels. At fallback factor four, each call has seven both-admitted
+regions and one im2col-only region. On each call the best fixed
+control takes 20,840 ticks and the selective wait oracle takes
+17,948 (13.9% lower), leaving 2,892 ticks per call before paying
+for a real decision and its physical observation path. This
+concentration justifies testing observability only on a targeted
+case rather than assuming a decoder-wide gain.
+
+For the same geometry, keeping the complete source before
+choosing the early mode retains 73,728 raw bytes. The exact
+composite pool threshold for the im2col tile-major order moves
+from 94,388 to 99,760 bytes, and for Winograd panel-major from
+111,668 to 115,716 bytes. At 96 KiB this removes early im2col
+tile-major from the translated menu. At 112 KiB it removes the
+fast Winograd order. At 256 KiB the delayed schedules fit and
+their nominal shifts are 139 and 115 ticks, respectively.
+The change concerns all live raw and prepared operands, beyond
+a patch-size check.
+
+The eligibility flags are retrospective. The fixed controls
+also receive free fallback flags. The coverage figures and
+conditional relative RMS use the archived isolated cut. The
+higher-precision route, detector, shared ingress copy ports and
+downstream task quality remain outside this benchmark. No
+population performance or exact hardware time follows.
+
+Run from the root with Python 3 and the versioned inputs:
+
+```sh
+PYTHONPATH=scripts python3 reports/statistics/2026-12-18-ltx-decision-source-cut/replay.py --output /tmp/ltx-decision-source-cut.json.gz
+```
+
+[Hosted CPU validation](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50314032043)
+checked the calendar and selective-control examples. Both initial sweeps
+completed and their shared cost totals agree with the final replay.
+[Evidence](evidence.zip) contains the timing and capacity profiles and
+every region's route costs. The [hosted log](hosted-log.json.gz) preserves
+validation provenance.
