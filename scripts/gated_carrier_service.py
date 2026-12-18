@@ -17,9 +17,9 @@ def fifo(ready, work):
     return end
 
 
-def reserved(writes, releases, bytes_per_panel):
+def reserved(writes, releases, payloads):
     changes = []
-    for a,b in zip(writes,releases,strict=True):
+    for a,b,bytes_per_panel in zip(writes,releases,payloads,strict=True):
         assert a<=b
         if a<b:
             changes.extend(((a,bytes_per_panel),(b,-bytes_per_panel)))
@@ -55,15 +55,22 @@ def replay(payload, lag, summary_bytes, lanes_per_tick, data_bytes_per_tick, lea
             needed_lead = max(0,max(h+lead-r for h,r in zip(meta,required,strict=True)))
         decisions = [max(a,b) for a,b in zip(required,meta,strict=True)]
         packed = fifo(decisions,[pass_ticks if size<256 else 0 for size in payload])
-        raw_peak = reserved(arrival,packed,256)
-        pending_peak = reserved(observed[:credited],exact,512)
+        raw_peak = reserved(arrival,packed,[256]*count)
+        pending_peak = reserved(observed[:credited],exact,[512]*credited)
     else:
         assert not summary_bytes and all(size==256 for size in payload)
         packed = arrival
     delivery = fifo(packed,[ceil(b,data_bytes_per_tick) for b in payload])
+    ready_peak = reserved(packed,delivery,payload)
+    if dynamic:
+        # The packing transition releases the raw panel and allocates its message.
+        joint_peak = reserved(arrival+packed,packed+delivery,[256]*count+payload)
+    else:
+        joint_peak = ready_peak
     final = fifo([max(t,s) for t,s in zip(delivery,skip,strict=True)],[2*pass_ticks]*count)
     return dict(first=final[0],last=final[-1],payload=sum(payload),metadata=count*summary_bytes,
-                carrier_peak=raw_peak,product_peak=pending_peak,metadata_lead=needed_lead)
+                carrier_peak=raw_peak,product_peak=pending_peak,metadata_lead=needed_lead,
+                queue_peak=ready_peak,joint_peak=joint_peak)
 
 
 def controls():
@@ -74,6 +81,6 @@ def controls():
             for i,t in enumerate(values):
                 assert t==max(ready[j]+sum(work[j:i+1]) for j in range(i+1))
             checked += 1
-    assert reserved([0,2,2],[2,4,4],256)==512
+    assert reserved([0,2,2],[2,4,4],[256]*3)==512
     assert replay([256],1,0,32,32,0,False)['last']==16
     return checked+2
