@@ -127,6 +127,54 @@ def received_box(bounds, denominator):
     return tuple((c-b, d-a) for (a,b), (c,d) in zip(*branches, strict=True))
 
 
+def times(a, b):
+    values = [x*y for x,y in product(a,b)]
+    return min(values),max(values)
+
+
+def paired_receive(bounds, delta, denominator, independent):
+    """Use a joint bound on the unnormalized temporal difference."""
+    a,b = bounds
+    unit = GRID << (5+max(abs(v).bit_length() for branch in bounds for interval in branch for v in interval))
+    ranges = []
+    roots = []
+    for branch in bounds:
+        lo,hi = norm_squared(branch)
+        r = len(branch)*denominator**2
+        low_d,high_d = EPS_DENOMINATOR*lo+r, EPS_DENOMINATOR*hi+r
+        ranges.append((isqrt(EPS_DENOMINATOR * unit**2 // high_d),
+                       isqrt(EPS_DENOMINATOR * unit**2 // low_d)+1))
+        roots.append((isqrt(low_d),isqrt(high_d)+1))
+    sa,sb = ranges
+    gamma = (sb[0]-sa[1],sb[1]-sa[0])
+    if roots[0][0] and roots[1][0]:
+        # ||a||²-||b||² = -(a+b)·(b-a). This preserves the same
+        # unnormalized contrast when bounding the norm difference.
+        lo,hi = 0,0
+        for (u,v),(x,y),d in zip(a,b,delta,strict=True):
+            low,high = times((u+x,v+y),d)
+            lo -= high
+            hi -= low
+        root_a,root_b = roots
+        q0 = root_a[0]*root_b[0]*(root_a[0]+root_b[0])
+        q1 = root_a[1]*root_b[1]*(root_a[1]+root_b[1])
+        factor = unit * EPS_DENOMINATOR * isqrt(EPS_DENOMINATOR)
+        left = factor*lo // (q0 if lo<0 else q1)
+        right = ceil(factor*hi,q0 if hi>0 else q1)
+        gamma = (max(gamma[0],left),min(gamma[1],right))
+    divisor = unit//GRID
+    result = []
+    for p,q,d,(low,high) in zip(a,b,delta,independent,strict=True):
+        for alpha,anchor in ((sb,p),(sa,q)):
+            x,y = times(alpha,d)
+            u,v = times(gamma,anchor)
+            low = max(low,(x+u)//divisor)
+            high = min(high,ceil(y+v,divisor))
+        assert low<=high
+        result.append((low,high))
+    return tuple(result)
+
+
 def verdict(reference, candidate, divisor):
     power = divisor**2
     worst_risk = sum(max(power*(x-y)**2 - x*x for x, y in product(p, q))
@@ -160,4 +208,14 @@ def controls():
     assert verdict(((8, 8),), ((9, 9),), 8) == 'admit'
     assert verdict(((8, 8),), ((10, 10),), 8) == 'reject'
     assert verdict(((8, 8),), ((8, 10),), 8) == 'unknown'
+    for a,b in product(product(range(-3,4),repeat=2),repeat=2):
+        boxes = tuple(tuple((x,x) for x in branch) for branch in (a,b))
+        contrast = tuple((y-x,y-x) for x,y in zip(a,b,strict=True))
+        independent = received_box(boxes,2)
+        paired = paired_receive(boxes,contrast,2,independent)
+        assert all(lo<=x<=y<=hi for (lo,hi),(x,y) in zip(independent,paired,strict=True))
+        # Confirm with an independent evaluation in the floating control.
+        p,q = (tuple(x/(sum(v*v for v in branch)+8/EPS_DENOMINATOR)**0.5 for x in branch) for branch in (a,b))
+        assert all(lo-0.125 <= (y-x)*GRID <= hi+0.125 for x,y,(lo,hi) in zip(p,q,paired,strict=True))
+        n += 1
     return n+3

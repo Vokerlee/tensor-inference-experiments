@@ -14,7 +14,7 @@ from audit_wan_joint_temporal_moments import modeled_candidates
 from contrast_operand_lowering import INPUT, transform
 from joint_temporal_cells import WIDTH, encode, spans
 from wan_uniform_cell import (compact_sum, controls as numeric_controls, enclosing_cells, group_bounds, joint_boxes,
-                              received_box, rounding_budget, verdict)
+                              paired_receive, received_box, rounding_budget, verdict)
 from wan_uniform_service import controls as calendar_controls, finish, issue_ready, snapshots
 
 
@@ -41,8 +41,11 @@ def known_witness():
 
 def compile_groups(weights, grain, ranked):
     length = len(weights[0][0][0])
+    a,b = weights
+    difference = [tuple(tuple(y-x for x,y in zip(u,v,strict=True)) for u,v in zip(left,right,strict=True))
+                  for left,right in zip(a,b,strict=True)]
     compiled = []
-    for branch in weights:
+    for branch in (a,b,difference):
         columns = []
         for feature in branch:
             groups = []
@@ -82,10 +85,11 @@ def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent):
         for mode,events in data['observations'].items():
             slots = [bisect_left(data['ticks'],t) for t,_ in events]
             points.append((order,mode,slots,len(data['ticks'])))
-    result = {(order,mode): [[],[]] for order,mode,*_ in points}
-    baseline = {'raw':[[],[]], 'joint':[[],[]]}
+    result = {(order,mode): [[],[],[]] for order,mode,*_ in points}
+    baseline = {'raw':[[],[],[]], 'joint':[[],[],[]]}
+    rounding = [[],[]]
     for branch, columns in enumerate(compiled):
-        for weights in columns:
+        for col,weights in enumerate(columns):
             updates = [[[0,0] for _ in range(length+1)] for order,mode,slots,length in points]
             low, high, raw_low, raw_high, radius, raw_radius = 0,0,0,0,0,0
             for i,(w,ordered) in weights:
@@ -105,8 +109,14 @@ def reference_boxes(compiled, raw, joint, measurements, scenarios, exponent):
                     target[0] += na-a
                     target[1] += nb-b
             # Each physical K128 fragment covers four of the proof groups.
-            port = rounding_budget(radius,len(weights)//4,exponent)
-            loose_port = rounding_budget(raw_radius,len(weights)//4,exponent)
+            if branch < 2:
+                port = rounding_budget(radius,len(weights)//4,exponent)
+                loose_port = rounding_budget(raw_radius,len(weights)//4,exponent)
+                rounding[branch].append((port,loose_port))
+            else:
+                a = rounding[0][col]
+                b = rounding[1][col]
+                port,loose_port = a[0]+b[0],a[1]+b[1]
             baseline['raw'][branch].append((raw_low-loose_port,raw_high+loose_port))
             baseline['joint'][branch].append((low-port,high+port))
             for changes,(order,mode,_,length) in zip(updates,points,strict=True):
@@ -129,9 +139,10 @@ def candidate_box(compiled, packets, exponent, denominator):
             chunk = q[i:i+WIDTH]
             summaries.append((sum(chunk),sum(map(abs,chunk))))
     box = []
-    for branch in compiled:
+    rounding = [[],[]]
+    for branch,stream in enumerate(compiled):
         columns = []
-        for groups in branch:
+        for col,groups in enumerate(stream):
             lower,upper,peak = 0,0,0
             for i,(a,b) in groups:
                 s,l1 = summaries[i]
@@ -139,29 +150,49 @@ def candidate_box(compiled, packets, exponent, denominator):
                 lower += center-radius
                 upper += center+radius
                 peak += abs(center)+radius
-            pad = rounding_budget(peak,len(groups),exponent-common-1)
+            if branch < 2:
+                pad = rounding_budget(peak,len(groups),exponent-common-1)
+                rounding[branch].append(pad)
+            else:
+                pad = rounding[0][col]+rounding[1][col]
             columns.append((lower-pad,upper+pad))
         box.append(columns)
-    return received_box(box,denominator << (common+1))
+    return receiver_enclosures(box,denominator << (common+1))
 
 
 def encloses(outer, inner):
     return all(a <= u <= v <= b for (a,b),(u,v) in zip(outer,inner,strict=True))
 
 
-def choices(box, candidates, exact, target):
+def receiver_enclosures(bounds, denominator):
+    plain = received_box(bounds[:2],denominator)
+    paired = paired_receive(bounds[:2],bounds[2],denominator,plain)
+    return plain,paired
+
+
+def choices(boxes, candidate_boxes, exact, target):
+    box,paired = boxes
     assert encloses(box,target)
+    assert all(max(a,u)<=min(b,v) for (a,b),(u,v) in zip(paired,target,strict=True))
     results = {}
-    for name,value in candidates.items():
+    for name,(value,partner) in candidate_boxes.items():
         assert encloses(value,exact[name])
         actual = {k:relative(exact[name],target,k) for k in BUDGETS}
         uniform = {k:verdict(box,value,k) for k in BUDGETS}
         given = {k:verdict(box,exact[name],k) for k in BUDGETS}
-        for verdicts in (uniform,given):
+        shared = {k:verdict(paired,partner,k) for k in BUDGETS}
+        shared_given = {k:verdict(paired,exact[name],k) for k in BUDGETS}
+        assert all(g=='unknown' or verdict(paired,exact[name],k)==g for k,g in given.items())
+        for verdicts in (uniform,given,shared,shared_given):
             for k,decision in verdicts.items():
                 assert decision=='unknown' or actual[k] is None or actual[k]==(decision=='admit')
-        results[name] = dict(actual=actual, preissue=uniform, with_candidate=given)
+        results[name] = dict(actual=actual, preissue=uniform, with_candidate=given,
+                             paired_preissue=shared,paired_with_candidate=shared_given)
     return results
+
+
+def uncertainty_widths(boxes):
+    return [sum(b-a for a,b in box) for box in boxes]
 
 
 def evaluate(raw, weights, scale, shift, compiled):
@@ -185,7 +216,8 @@ def evaluate(raw, weights, scale, shift, compiled):
     baseline, curves = reference_boxes(compiled['wide'],grouped(raw_cells),grouped(joint),
                                        measurements,scenarios,exponent-bits)
     widened_den = denominator << bits
-    base = {name:choices(received_box(box,widened_den),candidates,known,target) for name,box in baseline.items()}
+    envelopes = {name:receiver_enclosures(box,widened_den) for name,box in baseline.items()}
+    base = {name:choices(box,candidates,known,target) for name,box in envelopes.items()}
     outcomes = {}
     for order, scenario in scenarios.items():
         available = {}
@@ -194,9 +226,11 @@ def evaluate(raw, weights, scale, shift, compiled):
             columns = curves[order,mode]
             for i,tick in enumerate(scenario['ticks']):
                 preacts = [[row[i] for row in branch] for branch in columns]
-                result = choices(received_box(preacts,widened_den),candidates,known,target)
+                contour = receiver_enclosures(preacts,widened_den)
+                result = choices(contour,candidates,known,target)
                 desc = [size for arrival,size in scenario['observations'][mode] if arrival <= tick]
-                timed.append(dict(tick=tick, count=len(desc), bytes=sum(desc), routes=result))
+                timed.append(dict(tick=tick, count=len(desc), bytes=sum(desc), routes=result,
+                                  widths=uncertainty_widths(contour)))
             available[mode] = timed
         wide,*_ = issue_ready(order)
         outcomes[order] = dict(base=scenario['base'], codes=scenario['codes'], latest=scenario['gates'],
@@ -204,7 +238,8 @@ def evaluate(raw, weights, scale, shift, compiled):
                                wide_after_trial={k:finish(wide,t+1) for k,t in scenario['completed_candidate'].items()})
     raw_bytes = 2*sum(map(len,raw))
     both_code_bytes = sum(len(row) for branch in original for row in branch)
-    return dict(base=base, clocks=outcomes, staged_raw_bytes=raw_bytes, staged_both_code_bytes=both_code_bytes)
+    return dict(base=base, base_widths={k:uncertainty_widths(x) for k,x in envelopes.items()}, clocks=outcomes,
+                staged_raw_bytes=raw_bytes, staged_both_code_bytes=both_code_bytes)
 
 
 def main():
