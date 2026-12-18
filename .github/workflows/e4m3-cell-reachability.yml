@@ -24,6 +24,7 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/e4m3-cell-reachability.yml
                       /scripts/audit_e4m3_cell_reachability.py
+                      /scripts/verify_e4m3_cell_witnesses.py
                       /scripts/audit_residual_only_probes.py
                       /scripts/audit_paid_residual_route.py
                       /scripts/audit_causal_affine_exclusion.py
@@ -40,6 +41,11 @@ jobs:
                   ulimit -v 524288
                   ulimit -t 225
                   /usr/bin/time -v timeout 240s python3 scripts/audit_e4m3_cell_reachability.py --output results/e4m3-cell-reachability/report.json.gz
+            - name: Independently verify native witnesses and receiving separations
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python3 scripts/verify_e4m3_cell_witnesses.py results/e4m3-cell-reachability/report.json.gz --output results/e4m3-cell-reachability/verification.json
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
