@@ -25,6 +25,7 @@ jobs:
                       /.github/workflows/sana-gated-carrier.yml
                       /scripts/audit_sana_gated_carrier.py
                       /scripts/gated_skip_sidecar.py
+                      /scripts/gated_carrier_service.py
                       /scripts/dyadic_activation_codebook.py
                       /scripts/whole_receiver_data.py
                       /scripts/research_log_capsule.py
