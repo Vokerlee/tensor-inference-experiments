@@ -10,6 +10,7 @@ from struct import iter_unpack
 from zipfile import ZipFile
 
 from dyadic_activation_codebook import DyadicCodebook, E4M3FN
+from gated_skip_sidecar import SIDECARS, controls as sidecar_controls, lower_signal
 from whole_receiver_data import npy
 
 
@@ -108,14 +109,19 @@ def packet_options(value, gate, skip, mode, exponents=None):
     return ref,options
 
 
-def select(packets, divisor, proof, local, skip_lag=0):
+def select(packets, divisor, proof, local, skip_lag=0, signal_sidecar=None):
     spent, choices, actual = 0,[],0
     total_ref = 0
     for i,(signal,options) in enumerate(packets):
         # The gate is available before these returns. The reference
         # prefix is available only through the last timely skip panel.
         if i>=skip_lag:
-            total_ref += packets[i-skip_lag][0]
+            delayed = packets[i-skip_lag][0]
+            if signal_sidecar is not None:
+                delayed -= signal_sidecar[i-skip_lag]
+            total_ref += delayed
+        if signal_sidecar is not None:
+            total_ref += signal_sidecar[i]
         if local:
             budget = signal if not skip_lag else 0
         else:
@@ -151,6 +157,7 @@ def controls():
 
 def evaluate(gate, value, skip):
     candidates = {}
+    sidecar = []
     for mode in MODES:
         packets = []
         for j in range(0,CHANNELS,PANEL):
@@ -164,7 +171,23 @@ def evaluate(gate, value, skip):
                     results.append(dict(divisor=divisor,proof=proof,local=local,lag=lag,
                                         payload=[x[0] for x in chosen],formats=[x[1] for x in chosen]))
         candidates[mode] = results
-    return candidates
+        if mode!='raw_axis':
+            continue
+        for name,groups,signed in SIDECARS:
+            credits = []
+            for i,(signal,_) in enumerate(packets):
+                band = slice(i*PANEL,(i+1)*PANEL)
+                left = tuple(x << GRID_BITS for x in skip[band])
+                right = tuple(x*g for x,g in zip(value[band],gate[band],strict=True))
+                credit = lower_signal(left,right,groups,signed) << (2*EXTRA)
+                assert 0<=credit<=signal
+                credits.append(credit)
+            for divisor,proof,lag in product(DIVISORS,PROOFS,(1,3,9)):
+                chosen = select(packets,divisor,proof,False,lag,credits)
+                sidecar.append(dict(summary=name,divisor=divisor,proof=proof,lag=lag,
+                                    bytes_per_panel=4*groups*(1+signed),
+                                    payload=[x[0] for x in chosen],formats=[x[1] for x in chosen]))
+    return dict(modes=candidates,sidecar=sidecar)
 
 
 def main():
@@ -172,10 +195,11 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     arg = parser.parse_args()
     checks = controls()
-    results = [dict(call=i,row=j,modes=evaluate(g,v,s)) for (i,j),g,v,s in native_rows()]
+    results = [dict(call=i,row=j,**evaluate(g,v,s)) for (i,j),g,v,s in native_rows()]
     assert len(results)==896
     arg.output.parent.mkdir(parents=True,exist_ok=True)
-    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,records=results),allow_nan=False).encode(),mtime=0))
+    arg.output.write_bytes(gzip.compress(json.dumps(dict(controls=checks,sidecar_controls=sidecar_controls(),records=results),
+                                                   allow_nan=False).encode(),mtime=0))
 
 
 if __name__=='__main__':
