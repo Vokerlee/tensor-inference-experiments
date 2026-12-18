@@ -2,8 +2,10 @@
 
 import argparse
 from array import array
+from collections import Counter
 import gzip
 from hashlib import sha256
+from itertools import product
 import json
 from math import fsum, isclose
 from pathlib import Path
@@ -15,6 +17,7 @@ from ltx_inverse_precision_state import read_operator
 from ltx_lowering_receiver_comparison import ARCHIVE
 from ltx_norm2_lowering_comparison import CONFIG, normal
 from ltx_return_codec import CODECS, CUTS, controls, horizontal, reconstructed, spatial
+from ltx_return_cut_service import ORDERS, controls as service_checks, service
 from ltx_sparse_result_frontier import archive_row
 
 
@@ -71,11 +74,48 @@ def row_replay(data,products,bias,reference,direct,case,frozen):
                 signal=(frozen['reference']['spatial'],frozen['reference']['norm2']))
 
 
+def schedules(geometry, results):
+    profile = []
+    summary = []
+    for cap,issue,pitch,width in product((16,36,64,2048),(1,4),(1,4),(64,128,256)):
+        traces = {}
+        for channels,outputs in sorted(set(geometry.values())):
+            options = {}
+            for cut,name in FORMS:
+                traceset = [service(channels,outputs//128,cut,name,order,issue,pitch,width,cap*1024)
+                            for order in ORDERS]
+                times = [trace for trace in traceset if trace is not None]
+                if times:
+                    options['/'.join((cut,name))] = min(times,key=lambda x:(x['ticks'],x['rhs'],x['order']))
+            traces[channels,outputs] = options
+        axis = dict(cap_kib=cap,issue=issue,pitch=pitch,width=width)
+        profile.append(dict(**axis,geometry=[dict(channels=c,outputs=n,paths=v)
+                                            for (c,n),v in traces.items()]))
+        for divisor in (128,256):
+            winners, eligible, pair = Counter(), Counter(), Counter()
+            for row in results:
+                timings = traces[geometry[row['operator']]]
+                valid = [name for name,tr in timings.items()
+                         if divisor**2*row['errors'][name][1]<=row['signal'][1]]
+                eligible.update(valid)
+                if not valid:
+                    winners['none'] += 1
+                    continue
+                chosen = min(valid,key=lambda n:(timings[n]['ticks'],timings[n]['payload'],n))
+                winners[chosen] += 1
+                if 'direct/fp32' in valid:
+                    baseline = timings['direct/fp32']
+                    good = [name for name in valid if timings[name]['ticks']<=baseline['ticks']]
+                    pair.update(name for name in good if timings[name]['payload']<=baseline['payload'])
+            summary.append(dict(**axis,divisor=divisor,winners=winners,eligible=eligible,paired=pair))
+    return profile,summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     arg = parser.parse_args()
-    checks = controls()
+    checks = controls()+service_checks()
     original = frozen_quality()
     ledger = load_ledger()
     config = CONFIG.read_bytes()
@@ -83,16 +123,20 @@ def main():
     assert not any(json.loads(config)['decoder_inject_noise'])
     encoded,native = read_files(ARCHIVE),read_files(NATIVE)
     results = []
+    geometry = {}
     for data in ledger['operators']:
         if not data['layer'].endswith('.conv1.conv'):
             continue
         p,b,r,d,_ = read_operator(data,encoded,native)
+        geometry[data['operator']] = (data['channels'],data['outputs'])
         for k in range(data['samples']):
             results.append(row_replay(data,p,b,r,d,k,original[data['operator'],k]))
         del p,b,r,d
     assert len(results)==105 and len({r['operator'] for r in results})==20
+    traces,summary = schedules(geometry,results)
     arg.output.parent.mkdir(parents=True,exist_ok=True)
-    result = dict(controls=checks,rows=results,bytes={'/'.join(pair):CUTS[pair[0]]*CODECS[pair[1]] for pair in FORMS})
+    result = dict(controls=checks,rows=results,bytes={'/'.join(pair):CUTS[pair[0]]*CODECS[pair[1]] for pair in FORMS},
+                  traces=traces,summary=summary)
     arg.output.write_bytes(gzip.compress(json.dumps(result,allow_nan=False).encode(),mtime=0))
 
 
