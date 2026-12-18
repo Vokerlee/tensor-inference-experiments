@@ -8,14 +8,14 @@ from pathlib import Path
 
 from audit_sana_gated_carrier import CHANNELS, CODEBOOKS, EXTRA, GRID_BITS, PANEL, encoded_error, native_rows
 from gated_skip_sidecar import outward
-from shared_skip_rounding import band_increment, controls, norm_floor, peak_increment, rounded
+from shared_skip_rounding import band_increment, controls, norm_constrained_charge, norm_floor, peak_increment, rounded
 
 
 BITS = 8
 MINIMUM = 2*GRID_BITS+EXTRA-133
 DIVISORS = (128,256,512)
 META_BYTES = {'peak':6, 'band_local':38, 'band_exact':38, 'oracle':6,
-              'group_peak':12, 'range_peak':6, 'range_group':12}
+              'group_peak':12, 'range_peak':6, 'range_group':12, 'energy_peak':6}
 REPAIRS = ('peak','range_peak','group_peak','oracle')
 
 
@@ -55,7 +55,8 @@ def prepare_panel(value, gate, skip):
     assert all(0<=code<=3 for code in bands)
     ref = tuple(rounded(s+a,BITS,MINIMUM) for s,a in zip(skip_input,wide_product,strict=True))
     exact_signal = sum(x*x for x in ref)
-    lower_signal = norm_floor(outward(sum(x*x for x in skip_input)),wide_product,BITS,MINIMUM)
+    skip_energy = outward(sum(x*x for x in skip_input))
+    lower_signal = norm_floor(skip_energy,wide_product,BITS,MINIMUM)
     assert 0<=lower_signal<=exact_signal
     options = [('bf16',256,dict.fromkeys(META_BYTES,0),0)]
     counts = []
@@ -89,6 +90,10 @@ def prepare_panel(value, gate, skip):
             for key,err in (('peak',loose),('band_local',local),('band_exact',tight),('oracle',actual),('group_peak',gp)):
                 contributions[key].append(err*err)
         bounds = {key:sum(terms) for key,terms in contributions.items()}
+        coupled = norm_constrained_charge(tuple(zip(wide_product,low_product,strict=True)),skip_energy[1],
+                                          peak,BITS,MINIMUM)
+        assert bounds['oracle']<=coupled<=bounds['peak']
+        bounds['energy_peak'] = coupled
         for mode in REPAIRS:
             repairs[mode].extend((name,size,charge,actual,lanes) for size,charge,actual,lanes in
                                  escape_costs(contributions[mode],contributions['oracle'],payload))
