@@ -11,12 +11,14 @@ from audit_wan_joint_temporal_cells import (DIVISORS, captured_cases, disjoint, 
                                           patches_of, pullback, receive, relative, verify)
 from audit_wan_joint_temporal_moments import archived, menu, modeled_candidates, residuals
 from contrast_operand_lowering import INPUT, transform
-from joint_gram_moves import apply, controls, disjoint_plan, positional_candidates, profile, swap_candidates
+from joint_gram_moves import (apply, controls, disjoint_plan, positional_candidates, profile, stream_positional,
+                              stream_swaps, swap_candidates)
 from joint_temporal_cells import WIDTH, encode, integer_cells, native_grid, spans
 
 
 PRIOR = Path('reports/statistics/2026-12-18-wan-joint-temporal-moments')
-FAMILIES = ((256, 'swap'), (256, 'position'), (32, 'position'))
+FAMILIES = ((256, 'swap'), (256, 'position'), (32, 'position'), (256, 'stream-swap'),
+            (256, 'stream-position'), (32, 'stream-position'))
 
 
 def moment_archive():
@@ -77,18 +79,24 @@ def build_pool(family, grain, lanes, planes, raw_cells, plane_cells, signatures,
     result = []
     for start in range(0, len(lanes), grain):
         stop = min(start + grain, len(lanes))
-        if family == 'swap':
-            stream = swap_candidates(lanes, signatures, start, stop)
+        if family.endswith('swap'):
+            swaps = stream_swaps if family.startswith('stream-') else swap_candidates
+            stream = swaps(lanes, signatures, start, stop)
         else:
             # Complete among the same-sum pairs in grain 32. For grain 256
             # retain adjacent pairs of sums in two deterministic orders.
             window = None if grain == 32 else 1
-            stream = positional_candidates(lanes, planes, raw_cells, plane_cells, native, start, stop, window)
+            generate = stream_positional if family.startswith('stream-') else positional_candidates
+            stream = generate(lanes, planes, raw_cells, plane_cells, native, start, stop, window)
         for move in stream:
             attempted += 1
             if move is not None:
                 result.append(move)
     return result, attempted
+
+
+def histogram(rows, grain):
+    return tuple(tuple(sorted(x[start:start + grain])) for x in rows for start in range(0, len(x), grain))
 
 
 def directions(reference, vectors, candidates, weights, divisor):
@@ -121,9 +129,12 @@ def explore(seed, original, encoded, weights, candidates, denominator, exponent,
     outcomes = []
     for grain, family in FAMILIES:
         moves, considered = build_pool(family, grain, lanes, planes, raw_cells, plane_cells, signatures, native)
-        positioned = family == 'position'
-        base = tuple(profile(x, grain, positioned) for x in inputs)
-        base_residual = tuple(profile(x, grain, False) for x in start_residual)
+        positioned = family.endswith('position')
+        complete_gram = not family.startswith('stream-')
+        base = tuple(profile(x, grain, positioned, complete_gram) for x in inputs)
+        base_full = tuple(profile(x, grain, False) for x in inputs)
+        base_residual = tuple(profile(x, grain, False, complete_gram) for x in start_residual)
+        baseline_hist = tuple(histogram(x, grain) for x in start_residual)
         path = []
         for route, k, direction in routes:
             # Find a direction which can improve a currently rejected path,
@@ -137,16 +148,18 @@ def explore(seed, original, encoded, weights, candidates, denominator, exponent,
                 end = apply(lanes, plan, count)
                 transformed = transform(INPUT, end)
                 verify(end, original, encoded, packets, native, 'codes')
-                assert (profile(end, grain, positioned), profile(transformed, grain, positioned)) == base
-                if family == 'swap':
-                    alternate = end, transformed
-                    assert tuple(profile(residuals(x, pack), grain, False)
-                                 for x, pack in zip(alternate, encoded, strict=True)) == base_residual
+                alternate = end, transformed
+                assert tuple(profile(x, grain, positioned, complete_gram) for x in alternate) == base
+                same_gram = tuple(profile(x, grain, False) for x in alternate) == base_full
+                if family.endswith('swap'):
+                    error = tuple(residuals(x, pack) for x, pack in zip(alternate, encoded, strict=True))
+                    assert tuple(profile(x, grain, False, complete_gram) for x in error) == base_residual
+                    assert tuple(histogram(x, grain) for x in error) == baseline_hist
                 if end not in evaluated:
                     evaluated[end] = receive(output_pair(weights['direct'], end, WIDTH // 2, exponent), denominator)
                 target = evaluated[end]
                 path.append(dict(route=route, directed_budget=k, sense=sense, moves=count,
-                                 menus=report_menu(candidates, target), risk=margins(target, candidates),
+                                 menus=report_menu(candidates, target), risk=margins(target, candidates), same_gram=same_gram,
                                  disjoint=[disjoint(start_target, target, q) for q in DIVISORS],
                                  endpoint=patches_of(lanes, list(zip(*end, strict=True)))))
         outcomes.append(dict(family=family, grain=grain, considered=considered, valid=len(moves), path=path))
