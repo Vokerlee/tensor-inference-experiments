@@ -89,6 +89,31 @@ def peak_increment(a, b, peak, bits, minimum):
     return abs(a-b)+(1 << pitch_shift(largest,bits,minimum))
 
 
+def norm_constrained_charge(pairs, skip_energy, peak, bits, minimum):
+    """Price the shared skip energy in an additive per-lane pitch envelope."""
+    profiles = []
+    for a,b in pairs:
+        if a==b:
+            continue
+        top = max(abs(a),abs(b))
+        delta = abs(a-b)
+        first = pitch_shift(top,bits,minimum)
+        last = pitch_shift(peak+top,bits,minimum)
+        profile = [(0,(delta+(1<<first))**2)]
+        for shift in range(first+1,last+1):
+            minimum_amplitude = (1 << (shift+bits-1))-top
+            assert 0<minimum_amplitude<=peak
+            profile.append((minimum_amplitude**2,(delta+(1<<shift))**2))
+        profiles.append(profile)
+    if not profiles:
+        return 0
+    charge = sum(p[-1][1] for p in profiles)
+    for price_shift in (6,8,10,12,14,16):
+        dual = skip_energy + sum(max((weight<<price_shift)-energy for energy,weight in p) for p in profiles)
+        charge = min(charge,ceil(dual,1<<price_shift))
+    return charge
+
+
 def band_increment(a, b, peak, exponent, tail, bits, minimum, precise):
     if a==b:
         return 0
@@ -132,5 +157,12 @@ def controls():
         cap = band_increment(a,b,peak,exponent,False,3,0,True) if exponent>=2 else peak_increment(a,b,peak,3,0)
         cheap = band_increment(a,b,peak,exponent,False,3,0,False) if exponent>=2 else peak_increment(a,b,peak,3,0)
         assert exact<=cap<=cheap
+        checked += 1
+    for a,b,skip in product(product(range(-5,6,2),repeat=2),product(range(-5,6,2),repeat=2),
+                            product(range(-6,7,3),repeat=2)):
+        energy = sum(x*x for x in skip)
+        actual = sum((rounded(s+x,3,0)-rounded(s+y,3,0))**2 for s,x,y in zip(skip,a,b,strict=True))
+        bound = norm_constrained_charge(tuple(zip(a,b,strict=True)),energy,6,3,0)
+        assert actual<=bound<=sum(peak_increment(x,y,6,3,0)**2 for x,y in zip(a,b,strict=True))
         checked += 1
     return checked
