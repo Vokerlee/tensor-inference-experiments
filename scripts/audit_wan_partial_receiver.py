@@ -10,7 +10,8 @@ from audit_wan_uniform_gate import BUDGETS, add_fragments, known_witness, scaled
 from audit_wan_joint_gram import raw_from_patch
 from contrast_operand_lowering import INPUT, transform
 from joint_temporal_cells import WIDTH, encode, spans
-from wan_partial_receiver import certificate, coarse_hidden, controls, energy, exact_hidden, observed_pair
+from wan_partial_receiver import (certificate, coarse_hidden, controls, energy, exact_hidden, gram_verdict,
+                                 normalized_gram, observed_pair, reflect_hidden)
 from wan_tail_energy import ceil_sqrt, finite_radius
 from wan_uniform_cell import ceil
 from wan_uniform_service import LINK_BYTES, PACKETS, code_packets, finish, fragments, issue_ready, latest, source_pair
@@ -103,6 +104,9 @@ def evaluate(raw, weights, scale, compiled):
             exact_wide = [[x << common for x in row] for row in wide]
             low = add_fragments(weights[route],q,WIDTH,exponent-common,start,end,prefix_scaled)
             narrowed = receive(low,denominator << common)
+            actual = {k:relative(narrowed,target,k) for k in BUDGETS}
+            gram = normalized_gram((*exact_wide,*low),denominator<<common)
+            assert actual == {k:gram_verdict(gram,k) for k in BUDGETS}
             wide_source = tuple(tuple(x << common for x in row) for row in raw)
             source = tuple(tuple(x << common for x in row) for row in terms)
             wide_round = finite_radius(weights['direct'],wide_source,prefix_scaled,128,exponent-common,start)
@@ -112,11 +116,11 @@ def evaluate(raw, weights, scale, compiled):
                 low_energy.append(sum(energy(q[j][start:]) for j in frames))
                 residual.append(sum(energy(a-b for a,b in zip(source[j][start:],q[j][start:],strict=True)) for j in frames))
             attempts = []
-            for rank,mask,gram in compiled[prefix,route]:
+            for rank,mask,weight_bounds in compiled[prefix,route]:
                 wide_observed = observed_pair(exact_wide,mask)
                 low_observed = observed_pair(low,mask)
                 oracle = exact_hidden(exact_wide,low,mask)
-                bound = coarse_hidden(prefix_scaled,*hidden_limits(mask,gram,low_energy,residual,wide_round,low_round),mask)
+                bound = coarse_hidden(prefix_scaled,*hidden_limits(mask,weight_bounds,low_energy,residual,wide_round,low_round),mask)
                 for ((ow,ow_upper),(ol,ol_upper),od),((bw,bw_upper),(bl,bl_upper),bd) in zip(oracle,bound,strict=True):
                     assert bw<=ow==ow_upper<=bw_upper and bl<=ol==ol_upper<=bl_upper and od<=bd
                 entry = dict(rank=rank)
@@ -125,8 +129,17 @@ def evaluate(raw, weights, scale, compiled):
                     cert = {k:l>0 and k*k*u<=l for k in BUDGETS}
                     assert all(not yes or relative(narrowed,target,k) is True for k,yes in cert.items())
                     entry[name] = dict(upper=u,lower=l,admitted=cert)
+                reflected = reflect_hidden(exact_wide,low,mask)
+                rw,rl = reflected[:2],reflected[2:]
+                assert observed_pair(rw,mask)==wide_observed and observed_pair(rl,mask)==low_observed
+                assert exact_hidden(rw,rl,mask)==oracle
+                other = normalized_gram(reflected,denominator<<common)
+                reference, candidate = [receive(v,denominator<<common) for v in (rw,rl)]
+                verdicts = {k:gram_verdict(other,k) for k in BUDGETS}
+                assert verdicts == {k:relative(candidate,reference,k) for k in BUDGETS}
+                entry['reflected'] = verdicts
                 attempts.append(entry)
-            records.append(dict(prefix=prefix,route=route,actual={k:relative(narrowed,target,k) for k in BUDGETS},attempts=attempts))
+            records.append(dict(prefix=prefix,route=route,actual=actual,attempts=attempts))
     return records
 
 
