@@ -47,9 +47,6 @@ jobs:
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/evidence.zip
                       /reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/index.json
                       /reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/vae/config.json
-            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-              with:
-                  python-version: "3.12.16"
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-spatial-f2-operands.npz
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator001-outputs.npz
                       /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/operator003-spatial-f2-operands.npz
@@ -110,6 +107,9 @@ jobs:
                       /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call038.npz
                       /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call040.npz
                       /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native128-20261202/call042.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
             - name: Solve inverse schedules and verify trained convolution outputs
               run: |
                   ulimit -v 524288
