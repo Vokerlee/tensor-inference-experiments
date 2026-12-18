@@ -33,9 +33,9 @@ def service(sites, path, payload, lag, lanes, wire, prices):
     for i,(site,(route,dynamic)) in enumerate(zip(sites,path,strict=True)):
         if route=='post' and site=='r':
             reverse.append((ready_skip[i],(names[1],i),RAW))
-        elif route=='pre' and site=='p':
+        elif route!='post' and site=='p':
             forward_skip.append((ready_skip[i],(names[1],i),RAW))
-        elif route=='pre' and site=='r' and dynamic:
+        elif route!='post' and site=='r' and dynamic:
             reverse.append((arrival[i],(names[2],i),6))
     back = messages(reverse,wire)
     prepare,work = [],[]
@@ -48,7 +48,7 @@ def service(sites, path, payload, lag, lanes, wire, prices):
             ready = max(a,back.get(('h',i),s))
             passes = pre
         else:
-            ready,passes = a,0
+            ready,passes = a,int(route=='product')
         prepare.append(ready)
         work.append(passes*unit)
     # Zero-work raw pre messages bypass the producer vector unit.
@@ -62,9 +62,9 @@ def service(sites, path, payload, lag, lanes, wire, prices):
     for i,(route,_) in enumerate(path):
         delivery = sent['z',i]
         decode = int(payload[i]<RAW)
-        if route=='pre':
+        if route!='post':
             receive.append(max(delivery,sent.get(('s',i),ready_skip[i])))
-            recv_work.append((2+decode)*unit)
+            recv_work.append((1+int(route=='pre')+decode)*unit)
         else:
             receive.append(delivery)
             recv_work.append(decode*unit)
@@ -73,19 +73,20 @@ def service(sites, path, payload, lag, lanes, wire, prices):
     forward_bytes = sum(x[2] for x in forward)
     reverse_bytes = sum(x[2] for x in reverse)
     stored = reserved(arrival+packed,packed+[sent['z',i] for i in range(count)],[RAW]*count+list(payload))
+    sink_carrier = reserved([sent['z',i] for i in range(count)],result,payload)
     # Charge source-owned skip until send or local use; charge received copies
     # on their receiving side. Skip reservation starts at execution-port readiness.
     source_writes,source_releases,sink_writes,sink_releases = [],[],[],[]
     for i,(site,(route,_)) in enumerate(zip(sites,path,strict=True)):
         if site=='p':
             source_writes.append(ready_skip[i])
-            if route=='pre':
+            if route!='post':
                 source_releases.append(sent['s',i])
                 sink_writes.append(sent['s',i])
                 sink_releases.append(result[i])
             else:
                 source_releases.append(packed[i])
-        elif route=='pre':
+        elif route!='post':
             sink_writes.append(ready_skip[i])
             sink_releases.append(result[i])
         else:
@@ -94,7 +95,7 @@ def service(sites, path, payload, lag, lanes, wire, prices):
             source_writes.append(back['s',i])
             source_releases.append(packed[i])
     return dict(first=result[0],last=result[-1],forward=forward_bytes,reverse=reverse_bytes,
-                carrier_peak=stored,
+                carrier_peak=stored,sink_carrier_peak=sink_carrier,
                 skip_p_peak=reserved(source_writes,source_releases,[RAW]*len(source_writes)),
                 skip_r_peak=reserved(sink_writes,sink_releases,[RAW]*len(sink_writes)),
                 sender_ticks=sum(work),receiver_ticks=sum(recv_work))
@@ -102,14 +103,14 @@ def service(sites, path, payload, lag, lanes, wire, prices):
 
 def controls():
     checked = 0
-    for sites,choices,lag in product(product('prb',repeat=2),product(('pre','post'),repeat=2),(0,1,3)):
+    for sites,choices,lag in product(product('prb',repeat=2),product(('pre','product','post'),repeat=2),(0,1,3)):
         for dynamic in (False,True):
             path = [(x,dynamic) for x in choices]
             payload = (130,66) if dynamic else (RAW,RAW)
             trace = service(sites,path,payload,lag,64,32,'light')
-            forward = sum(payload)+RAW*sum(s=='p' and c=='pre' for s,c in zip(sites,choices,strict=True))
+            forward = sum(payload)+RAW*sum(s=='p' and c!='post' for s,c in zip(sites,choices,strict=True))
             reverse = RAW*sum(s=='r' and c=='post' for s,c in zip(sites,choices,strict=True))
-            reverse += 6*sum(dynamic and s=='r' and c=='pre' for s,c in zip(sites,choices,strict=True))
+            reverse += 6*sum(dynamic and s=='r' and c!='post' for s,c in zip(sites,choices,strict=True))
             assert trace['forward']==forward and trace['reverse']==reverse
             assert trace['last']>=trace['first'] and trace['carrier_peak']>=min(payload)
             checked += 1

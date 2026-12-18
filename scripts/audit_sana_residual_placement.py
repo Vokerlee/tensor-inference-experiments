@@ -18,11 +18,18 @@ MINIMUM = 2*GRID_BITS+EXTRA-133
 DIVISORS = (128,256,512)
 SITES = {'receiver':'r'*9, 'producer':'p'*9, 'prefix':'ppprrrrrr',
          'interleave':'rprprprpr', 'both':'b'*9}
-POLICIES = ('raw_home','pre','post','home')
+BASELINES = ('raw_home','raw_pre','raw_product','raw_post')
+POLICIES = (*BASELINES,'pre','product','post','home')
 
 
 def finite(value):
     return rounded(value,BITS,MINIMUM)
+
+
+def decoded(values, book):
+    fractional,errors,_ = encoded_error(values,book)
+    return [rounded((r<<fractional)+e,BITS,MINIMUM+fractional)>>fractional
+            for r,e in zip(values,errors,strict=True)]
 
 
 def panel(value, gate, skip):
@@ -35,7 +42,7 @@ def panel(value, gate, skip):
     peak = max(map(abs,skip_values))
     lower = norm_floor(energy,wide_product,BITS,MINIMUM)
     assert lower<=signal
-    pre,post = [('bf16',RAW,0,0)],[('bf16',RAW,0,0)]
+    pre,middle,post = [[('bf16',RAW,0,0)] for _ in range(3)]
     for name,payload,book in CODEBOOKS:
         common,delta,_ = encoded_error(value,book)
         low_product = tuple(finite(u+((g*d)<<(EXTRA-common)))
@@ -45,18 +52,23 @@ def panel(value, gate, skip):
                                           BITS,MINIMUM)
         assert before<=support
         pre.append((name,payload,before,support))
-        fractional,errors,_ = encoded_error(ref,book)
-        narrowed = [rounded((r<<fractional)+e,BITS,MINIMUM+fractional)>>fractional
-                    for r,e in zip(ref,errors,strict=True)]
+        rounded_product = decoded(wide_product,book)
+        gated_error = sum((finite(s+b)-r)**2 for s,b,r in zip(skip_values,rounded_product,ref,strict=True))
+        gated_bound = norm_constrained_charge(tuple(zip(wide_product,rounded_product,strict=True)),energy[1],peak,
+                                              BITS,MINIMUM)
+        assert gated_error<=gated_bound
+        middle.append((name,payload,gated_error,gated_bound))
+        narrowed = decoded(ref,book)
         after = sum((a-b)**2 for a,b in zip(narrowed,ref,strict=True))
         post.append((name,payload,after,after))
-    return dict(signal=signal,lower=lower,pre=pre,post=post)
+    return dict(signal=signal,lower=lower,pre=pre,product=middle,post=post)
 
 
 def menu(tile, site, route, divisor):
-    remote_pre = site=='r' and route=='pre'
+    remote_pre = site=='r' and route!='post'
     credit = tile['lower' if remote_pre else 'signal']
-    surcharge = (6 if remote_pre else RAW if (site,route) in (('p','pre'),('r','post')) else 0)
+    moving_skip = site=='p' and route!='post' or site=='r' and route=='post'
+    surcharge = 6 if remote_pre else RAW if moving_skip else 0
     return [(route,name,size,credit-divisor**2*(bound if remote_pre else actual),surcharge,actual)
             for name,size,actual,bound in tile[route]]
 
@@ -69,11 +81,11 @@ def chooses(tiles, sites, policy, divisor):
     wallet,spent,signal = 0,0,0
     selection = []
     for tile,site in zip(tiles,sites,strict=True):
-        route = locality(site) if policy in ('raw_home','home') else policy
+        route = locality(site) if policy in ('raw_home','home') else policy.removeprefix('raw_')
         proposed = menu(tile,site,route,divisor)
-        if policy=='raw_home':
-            path,name,size,_,_,error = proposed[0]
-            surcharge = 0
+        if policy in BASELINES:
+            path,name,size,_,surcharge,error = proposed[0]
+            surcharge = 0 if site=='r' and route!='post' else surcharge
             move = 0
         else:
             path,name,size,move,surcharge,error = min((x for x in proposed if wallet+x[3]>=0),
@@ -109,7 +121,7 @@ def best_bytes(menus):
 def joint(tiles, sites, divisor):
     choices = []
     for tile,site in zip(tiles,sites,strict=True):
-        both = [*menu(tile,site,'pre',divisor),*menu(tile,site,'post',divisor)]
+        both = [option for route in ('pre','product','post') for option in menu(tile,site,route,divisor)]
         choices.append([(o[2]+o[4],o[3]) for o in both])
     return best_bytes(choices)
 
@@ -149,15 +161,15 @@ def summarize(rows, cohorts):
         all_row = []
         for row in rows:
             paths = row['placements'][site][divisor]
-            all_row.append({name:profile(SITES[site],path,lag,lanes,wire,price,name!='raw_home')
+            all_row.append({name:profile(SITES[site],path,lag,lanes,wire,price,name not in BASELINES)
                             for name,path in paths.items()})
         score = {}
         for mode in POLICIES:
             fields = ('last','first','forward','reverse','sender_ticks','receiver_ticks')
             score[mode] = dict(mean={k:sum(r[mode][k] for r in all_row)/len(rows) for k in fields},
                                peak={k:max(r[mode][k] for r in all_row) for k in
-                                     ('carrier_peak','skip_p_peak','skip_r_peak')},
-                               faster=sum(r[mode]['last']<r['raw_home']['last'] for r in all_row))
+                                     ('carrier_peak','sink_carrier_peak','skip_p_peak','skip_r_peak')},
+                               faster=sum(r[mode]['last']<min(r[k]['last'] for k in BASELINES) for r in all_row))
         ties = Counter()
         for row in all_row:
             low = min(r['last'] for r in row.values())
@@ -175,7 +187,7 @@ def summarize(rows, cohorts):
             paths = [item['placements'][site][256] for item in cohort]
             for mode in POLICIES:
                 selected = [item for p in paths for item in p[mode]]
-                score[mode].append(profile(SITES[site]*factor,selected,lag,lanes,wire,price,mode!='raw_home'))
+                score[mode].append(profile(SITES[site]*factor,selected,lag,lanes,wire,price,mode not in BASELINES))
         streaming.append(dict(site=site,lag=lag,lanes=lanes,wire=wire,price=price,
                               paths={mode:dict(last=sum(x['last'] for x in trace)/len(cohorts),
                                                buffer=max(x['carrier_peak'] for x in trace))
