@@ -5,7 +5,7 @@ from math import isqrt
 
 from audit_wan_joint_temporal_cells import EPS_DENOMINATOR, GRID, norm_squared
 from wan_tail_energy import ceil_sqrt
-from wan_uniform_cell import ceil
+from wan_uniform_cell import ceil, times
 
 
 def energy(row):
@@ -90,13 +90,16 @@ def observed_pair(vectors, mask):
     return [[x for i,x in enumerate(row) if i in mask] for row in vectors]
 
 
-def normalized_gram(rows, denominator):
-    """Outward inner products of the four normalized output vectors."""
+def normalized_gram(rows, denominator, columns=None):
+    """Outward inner products, optionally on a subspace with the full norms."""
     reg = len(rows[0])*denominator**2
     mass = [EPS_DENOMINATOR*energy(row)+reg for row in rows]
     gram = {}
     for i,j in combinations_with_replacement(range(len(rows)),2):
-        dot = sum(a*b for a,b in zip(rows[i],rows[j],strict=True))
+        if columns is None:
+            dot = sum(a*b for a,b in zip(rows[i],rows[j],strict=True))
+        else:
+            dot = sum(rows[i][column]*rows[j][column] for column in columns)
         numerator = EPS_DENOMINATOR*GRID*dot
         v = isqrt(numerator**2//(mass[i]*mass[j]))
         gram[i,j] = (v,v+1) if dot >= 0 else (-v-1,-v)
@@ -120,6 +123,52 @@ def gram_verdict(gram, divisor):
     if low>0 and divisor*divisor*hi<=low:
         return True
     return None
+
+
+def add(*boxes):
+    return sum(a for a,_ in boxes),sum(b for _,b in boxes)
+
+
+def scaled(box, factor):
+    a,b = box
+    return (a*factor,b*factor) if factor>=0 else (b*factor,a*factor)
+
+
+def square(box):
+    a,b = box
+    return max(0,a,-b)**2, max(abs(a),abs(b))**2
+
+
+def branch_gram(gram, i):
+    w, l = i,i+2
+    ww,wl,ll = gram[w,w],gram[w,l],gram[l,l]
+    return ww,add(wl,scaled(ww,-1)),add(ww,ll,scaled(wl,-2))
+
+
+def determinant(gram):
+    a,b,c = gram
+    low, high = add(times(a,c),scaled(square(b),-1))
+    return max(0,low),max(0,high)
+
+
+def root(box):
+    return isqrt(max(0,box[0])),ceil_sqrt(max(0,box[1]))
+
+
+def orthogonal_state(visible, hidden, divisor):
+    """Optimize the signed budget margin over independent hidden rotations."""
+    square_divisor = divisor**2
+    first,second = (branch_gram(hidden,i) for i in (0,1))
+    a,b,c = first
+    d,e,f = second
+    error = add(quadratic(visible,(1,-1,-1,1)),c,f)
+    signal = add(quadratic(visible,(-1,1,0,0)),a,d)
+    constant = add(scaled(error,square_divisor),scaled(signal,-1))
+    frobenius = add(times(a,d),scaled(times(b,e),-2*square_divisor),
+                    scaled(times(c,f),square_divisor**2))
+    rank_two = scaled(root(times(determinant(first),determinant(second))),2*square_divisor)
+    norm = scaled(root(add(frobenius,rank_two)),2)
+    return dict(minimum=add(constant,scaled(norm,-1)),maximum=add(constant,norm))
 
 
 def reflect_hidden(wide, low, observed):
@@ -153,5 +202,22 @@ def controls():
             assert observed_error <= u
             x,y,z,t = reflect_hidden(ref,low,mask)
             assert exact_hidden((x,y),(z,t),mask)==bounds
+            visible = normalized_gram((a,b,c,d),100,mask)
+            hidden = normalized_gram((a,b,c,d),100,set(range(2))-mask)
+            reflected = normalized_gram((x,y,z,t),100)
+            extrema = orthogonal_state(visible,hidden,2)
+            for record in (oracle,reflected):
+                margin = add(scaled(quadratic(record,(1,-1,-1,1)),4),
+                             scaled(quadratic(record,(-1,1,0,0)),-1))
+                assert extrema['minimum'][0]<=margin[1] and margin[0]<=extrema['maximum'][1]
+                if len(mask)==1:
+                    # In a one-dimensional hidden space the two orientations are exhaustive.
+                    other = reflected if record is oracle else oracle
+                    second = add(scaled(quadratic(other,(1,-1,-1,1)),4),
+                                 scaled(quadratic(other,(-1,1,0,0)),-1))
+                    smallest = min(margin[0],second[0]),min(margin[1],second[1])
+                    largest = max(margin[0],second[0]),max(margin[1],second[1])
+                    assert largest[0]<=extrema['maximum'][1] and extrema['maximum'][0]<=largest[1]
+                    assert smallest[0]<=extrema['minimum'][1] and extrema['minimum'][0]<=smallest[1]
             count += 1
     return count
