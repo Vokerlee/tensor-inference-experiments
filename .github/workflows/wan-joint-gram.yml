@@ -26,6 +26,8 @@ jobs:
                       /scripts/audit_wan_joint_temporal_cells.py
                       /scripts/audit_wan_joint_temporal_moments.py
                       /scripts/audit_wan_joint_gram.py
+                      /scripts/verify_wan_joint_gram.py
+                      /scripts/verify_wan_joint_temporal_decisions.py
                       /scripts/joint_gram_moves.py
                       /scripts/joint_temporal_moments.py
                       /scripts/wan_moment_deadlines.py
@@ -75,6 +77,11 @@ jobs:
                   ulimit -v 524288
                   ulimit -t 225
                   /usr/bin/time -v timeout 240s python3 scripts/audit_wan_joint_gram.py --output results/wan-joint-gram/report.json.gz
+            - name: Independently re-encode endpoints and check packet energy and decisions
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python3 scripts/verify_wan_joint_gram.py results/wan-joint-gram/report.json.gz --output results/wan-joint-gram/verification.json
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
