@@ -36,6 +36,11 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
     head_bytes, tail_bytes = width*32, (8-width)*32
     aliases = int(np.count_nonzero(descriptor > 1))
     tags = 2*count+width*aliases if mode in ('endpoint','alias') else 0
+    conditional_tags = tags
+    if mode == 'alias':
+        conditional_tags = (int(np.count_nonzero(descriptor == 0))
+                            + 2*int(np.count_nonzero(descriptor < 0))
+                            + (width+2)*int(np.count_nonzero(descriptor > 0)))
     both_active = (~zero_head & ~zero_tail)
     extra_zero_issue = (zero & ~zero_head, zero & ~zero_tail)
     assert not np.any(~zero & zero_head & zero_tail)
@@ -58,7 +63,8 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         head_nonzero_for_zero=int(np.count_nonzero(extra_zero_issue[0])),
         head_constant=int(np.count_nonzero(flat_head)),
         tail_constant=int(np.count_nonzero(flat_tail)),
-        descriptor_bits=tags, fallbacks=int(np.count_nonzero(descriptor < 0)),
+        descriptor_bits=tags, conditional_descriptor_bits=conditional_tags,
+        fallbacks=int(np.count_nonzero(descriptor < 0)),
         aliases=aliases, encoded_high_bytes=count*head_bytes,
         live_products=int(np.sum(active, dtype=np.int64)),
         wide_zero_issues=weighted(~zero), full_zero_issues=split,
@@ -68,6 +74,7 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         wide_constants_needing_vector=weighted(flat & ~zero),
         full_constants_needing_vector=weighted(flat_head & ~zero_head)+weighted(flat_tail & ~zero_tail),
         wide_uniform_stream=wide_uniform_stream, split_uniform_stream=split_uniform_stream,
+        conditional_uniform_stream=split_uniform_stream-ceil(tags/8)+ceil(conditional_tags/8),
         both_variable=weighted(~flat_head & ~flat_tail),
         wide_nonconstant_packets=wide_variable,
         head_only_variable_packets=int(np.count_nonzero(~flat_head & flat_tail)),
@@ -121,6 +128,7 @@ def audit_map(case, source_powers, weight_exp):
     rhs, matrix = decode_rhs(case, spans, weight_exp)
     upper = prepare(matrix, ()).spectral_upper
     support = [weights.sum(axis=1, dtype=np.int32) for weights, _ in rhs]
+    strength = [float(np.sum(matrix[:,lo:hi]**2)) for lo,hi in spans]
     assert all(np.max(np.abs(value)) <= 256*127 for value in support)
     records = []
     for index, (raw, power) in enumerate(zip(case.inputs, source_powers, strict=True)):
@@ -130,6 +138,7 @@ def audit_map(case, source_powers, weight_exp):
         full = [weights @ q for (weights, _), q in zip(rhs,codes,strict=True)]
         scales = [w_step*step for (_, w_step), step in zip(rhs,steps,strict=True)]
         wide = accumulate(full, scales, bias)
+        wide_source = np.concatenate([q*step for q,step in zip(codes,steps,strict=True)])
         fixed = matrix @ original + bias
         for width in WIDTHS:
             for mode in MODES:
@@ -154,10 +163,23 @@ def audit_map(case, source_powers, weight_exp):
                 assert all(np.array_equal(a,b) for a,b in zip(combined,full,strict=True))
                 assert np.array_equal(accumulate(combined,scales,bias).view(np.uint32),wide.view(np.uint32))
                 candidate = accumulate(base,scales,bias)
-                relative,bound,_ = metrics(candidate, fixed, original, np.asarray(narrow), bias, matrix,
+                narrow = np.asarray(narrow)
+                relative,bound,_ = metrics(candidate, fixed, original, narrow, bias, matrix,
                                             upper, base, scales)
+                savings = (original-narrow)**2 - (original-wide_source)**2
+                chosen = max(range(len(spans)),
+                             key=lambda i: strength[i]*float(np.sum(savings[spans[i][0]:spans[i][1]])))
+                lo, hi = spans[chosen]
+                repaired = narrow.copy()
+                repaired[lo:hi] = wide_source[lo:hi]
+                one = base.copy()
+                one[chosen] = combined[chosen]
+                observed = accumulate(one,scales,bias)
+                one_relative, one_bound, _ = metrics(observed, fixed, original, repaired, bias, matrix,
+                                                    upper, one, scales)
                 records.append(dict(domain=case.domain, route=case.route, row=index, width=width, mode=mode,
                                     words=len(wide), relative=relative, bound=bound,
+                                    one_relative=one_relative, one_bound=one_bound,
                                     head_constant=constant_head, tail_constant=constant_tail,
                                     offset_only=offset_only, descriptors=dict(tags)))
     return records
