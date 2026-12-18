@@ -1,6 +1,6 @@
 """Outward bounds from common signed channel observations and hidden tail norms."""
 
-from itertools import product
+from itertools import combinations_with_replacement, product
 from math import isqrt
 
 from audit_wan_joint_temporal_cells import EPS_DENOMINATOR, GRID, norm_squared
@@ -90,8 +90,48 @@ def observed_pair(vectors, mask):
     return [[x for i,x in enumerate(row) if i in mask] for row in vectors]
 
 
+def normalized_gram(rows, denominator):
+    """Outward inner products of the four normalized output vectors."""
+    reg = len(rows[0])*denominator**2
+    mass = [EPS_DENOMINATOR*energy(row)+reg for row in rows]
+    gram = {}
+    for i,j in combinations_with_replacement(range(len(rows)),2):
+        dot = sum(a*b for a,b in zip(rows[i],rows[j],strict=True))
+        numerator = EPS_DENOMINATOR*GRID*dot
+        v = isqrt(numerator**2//(mass[i]*mass[j]))
+        gram[i,j] = (v,v+1) if dot >= 0 else (-v-1,-v)
+    return gram
+
+
+def quadratic(gram, weights):
+    lower, upper = 0, 0
+    for (i,j),(a,b) in gram.items():
+        scale = weights[i]*weights[j]*(1 if i==j else 2)
+        lower += min(scale*a,scale*b)
+        upper += max(scale*a,scale*b)
+    return max(0,lower), upper
+
+
+def gram_verdict(gram, divisor):
+    lo, hi = quadratic(gram,(1,-1,-1,1))
+    low, high = quadratic(gram,(-1,1,0,0))
+    if high>0 and divisor*divisor*lo>high:
+        return False
+    if low>0 and divisor*divisor*hi<=low:
+        return True
+    return None
+
+
+def reflect_hidden(wide, low, observed):
+    """A common orthogonal reflection on the second branch's hidden space."""
+    first_wide, second_wide = wide
+    first_low, second_low = low
+    return (first_wide, [v if i in observed else -v for i,v in enumerate(second_wide)],
+            first_low, [v if i in observed else -v for i,v in enumerate(second_low)])
+
+
 def controls():
-    from audit_wan_joint_temporal_cells import distance_squared, receive
+    from audit_wan_joint_temporal_cells import distance_squared, receive, relative
 
     count = 0
     for a,b,c,d in product(product(range(-1,2),repeat=2),repeat=4):
@@ -101,10 +141,17 @@ def controls():
         candidate = receive(low,100)
         lower, _ = norm_squared(receiver)
         observed_error, _ = distance_squared(receiver,candidate)
+        oracle = normalized_gram((a,b,c,d),100)
+        for k in (2,4,16):
+            decision = relative(candidate,receiver,k)
+            predicted = gram_verdict(oracle,k)
+            assert decision is None or predicted is None or decision==predicted
         for mask in (set(),{0},{1},{0,1}):
             bounds = exact_hidden(ref,low,mask)
             u,l = certificate(observed_pair(ref,mask),observed_pair(low,mask),bounds,100,2)
             assert l <= lower
             assert observed_error <= u
+            x,y,z,t = reflect_hidden(ref,low,mask)
+            assert exact_hidden((x,y),(z,t),mask)==bounds
             count += 1
     return count
