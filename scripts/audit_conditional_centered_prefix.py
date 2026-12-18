@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 import gzip
 import json
-from math import frexp
+from math import ceil, frexp
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +43,14 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
     split = weighted(~zero_head) + weighted(~zero_tail)
     canonical = weighted(~zero_head & ~zero) + weighted(~zero_tail & ~zero)
     assert split >= canonical >= weighted(~zero)
+    wide_constants = int(np.count_nonzero(flat & ~zero))
+    digit_constants = int(np.count_nonzero(flat_head & ~zero_head)+np.count_nonzero(flat_tail & ~zero_tail))
+    wide_variable = int(np.count_nonzero(~flat))
+    digit_payload = (head_bytes*int(np.count_nonzero(~flat_head))
+                     + tail_bytes*int(np.count_nonzero(~flat_tail)))
+    assert digit_payload <= 256*wide_variable
+    wide_uniform_stream = 2*count + ceil(count/4) + wide_constants + 256*wide_variable
+    split_uniform_stream = 2*count + ceil(count/2) + ceil(tags/8) + digit_constants + digit_payload
     return Counter(
         packets=count, all_zero=int(np.count_nonzero(zero)),
         logical_head_zero=int(np.count_nonzero(zero_head)),
@@ -59,6 +67,11 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         full_constant_issues=weighted(~flat_head)+weighted(~flat_tail),
         wide_constants_needing_vector=weighted(flat & ~zero),
         full_constants_needing_vector=weighted(flat_head & ~zero_head)+weighted(flat_tail & ~zero_tail),
+        wide_uniform_stream=wide_uniform_stream, split_uniform_stream=split_uniform_stream,
+        both_variable=weighted(~flat_head & ~flat_tail),
+        wide_nonconstant_packets=wide_variable,
+        head_only_variable_packets=int(np.count_nonzero(~flat_head & flat_tail)),
+        tail_only_variable_packets=int(np.count_nonzero(flat_head & ~flat_tail)),
         wide_values_byte=256*int(np.count_nonzero(~zero)),
         split_values_byte=head_bytes*int(np.count_nonzero(~zero_head))
                          +tail_bytes*int(np.count_nonzero(~zero_tail)),
