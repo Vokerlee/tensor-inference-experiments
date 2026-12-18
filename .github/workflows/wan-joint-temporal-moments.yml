@@ -25,6 +25,8 @@ jobs:
                       /.github/workflows/wan-joint-temporal-moments.yml
                       /scripts/audit_wan_joint_temporal_cells.py
                       /scripts/audit_wan_joint_temporal_moments.py
+                      /scripts/verify_wan_joint_temporal_decisions.py
+                      /scripts/verify_wan_joint_temporal_moments.py
                       /scripts/joint_temporal_moments.py
                       /scripts/wan_moment_deadlines.py
                       /scripts/banked_compact_observer.py
@@ -71,6 +73,11 @@ jobs:
                   ulimit -v 524288
                   ulimit -t 225
                   /usr/bin/time -v timeout 240s python3 scripts/audit_wan_joint_temporal_moments.py --output results/wan-joint-temporal-moments/report.json.gz
+            - name: Independently check joint moment invariance and receiving decisions
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python3 scripts/verify_wan_joint_temporal_moments.py results/wan-joint-temporal-moments/report.json.gz --output results/wan-joint-temporal-moments/verification.json
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
