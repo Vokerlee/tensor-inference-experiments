@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "repository": "Vokerlee/tensor-inference-experiments",
+  "run": 50188515689,
+  "job": 154779459413,
+  "source_tag": "snapshot/residual-only-probes-v3-20261218",
+  "source_commit": "8999a2404b1e9c2145f05a53f257b5cc8138c24b",
+  "status": "completed/success",
+  "source_files": [
+    {
+      "path": ".github/workflows/residual-only-probes.yml",
+      "bytes": 2259,
+      "sha256": "6e12c2ba709aa0b1e94ffa6217023672e2471e09e0208ee1b2cb7e7fb8259d54"
+    },
+    {
+      "path": "scripts/audit_residual_only_probes.py",
+      "bytes": 8873,
+      "sha256": "44106e3bb99ef55e5a5603ca30c7194bcfbcc5bf3792c2423196d30506754083"
+    },
+    {
+      "path": "scripts/audit_paid_residual_route.py",
+      "bytes": 12711,
+      "sha256": "4d0e346a5ce63dc6950708f8b117171b05ee81c268c1aed18543f3f7da33e629"
+    },
+    {
+      "path": "scripts/audit_causal_affine_exclusion.py",
+      "bytes": 14010,
+      "sha256": "8090a1bad58fc4b9d3f0ad3d8a1f93fc43e7fc21eb2705dacd3dd6c62a7e1940"
+    },
+    {
+      "path": "scripts/learned_column_observer_inputs.py",
+      "bytes": 3068,
+      "sha256": "562865677168ba2dbb1e2e692f5eff7c8760038085095df77586df998741651b"
+    },
+    {
+      "path": "scripts/whole_receiver_bounds.py",
+      "bytes": 3147,
+      "sha256": "3f89b79d9f7844c2a1aeefab49852fcbd02629eff9acfe8f4ef50d3797910980"
+    },
+    {
+      "path": "scripts/whole_receiver_data.py",
+      "bytes": 3811,
+      "sha256": "b891de2dcec93274170e3d226a7b619058b3517cf61a7f72bacc628b520e6bba"
+    },
+    {
+      "path": "scripts/whole_receiver_proposals.py",
+      "bytes": 2399,
+      "sha256": "1dcb7348dcfaba53ba51c88efe7a3e1ff4b9215a6cfd0479614f275a68cc9eba"
+    },
+    {
+      "path": "scripts/research_log_capsule.py",
+      "bytes": 1850,
+      "sha256": "b3d16f8c3170b0e0f31e1c763be91b3000942a4c256e842183f31c4ccb8fac8a"
+    },
+    {
+      "path": "data/learned-column-observer-20261216/protocol.json",
+      "bytes": 891,
+      "sha256": "17feeba56236bf08aa806580c3d7220855483a2d3680be3065a890ab71a4fc54"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz",
+      "bytes": 30845083,
+      "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+    },
+    {
+      "path": "reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz",
+      "bytes": 11810,
+      "sha256": "e987465f3856c5e5c3faee0bce9b53efcf3781eb6b807011ccad5ed5e44080f9"
+    }
+  ],
+  "files": [
+    {
+      "archive": "evidence.zip",
+      "bytes": 15511,
+      "sha256": "633f6bf4e7e82de430933fe7a1ff281ef3f126245b1a8250c427ff7def2a553b"
+    },
+    {
+      "archive": "hosted-v1.log.gz",
+      "bytes": 15907,
+      "sha256": "48e172d84818bb0e564233da0613863b837854d8d368fdfc145c7062a56a5889",
+      "payload_bytes": 55002,
+      "payload_sha256": "93d99ddd494875898ad1e56e64fd9ca7309756844e8b65200f3e8a2e083c1604"
+    },
+    {
+      "archive": "hosted-v2.log.gz",
+      "bytes": 20784,
+      "sha256": "dc3bc82ffa76c03b5867b522943ec212879b1b76864f5f12243b6204239fc116",
+      "payload_bytes": 59650,
+      "payload_sha256": "ed587d5afecdb6a066686378c2866aa166ed542697b710a144fddaa1618dc05e"
+    },
+    {
+      "archive": "hosted.log.gz",
+      "bytes": 21850,
+      "sha256": "cd2346c5460721e91426ab42b921aa645bca6b1d506e0b468d97e99dc21a4d86",
+      "payload_bytes": 60979,
+      "payload_sha256": "c9affbe8f60434050694f862761925a39265a0a94b2ab877330711bdce8682c5"
+    }
+  ],
+  "members": [
+    "report.json.gz"
+  ],
+  "prior": [
+    {
+      "run": 50188019412,
+      "job": 154777763757,
+      "source_tag": "snapshot/residual-only-probes-20261218",
+      "source_commit": "f01903f1de51292cdae5a0456a01e8eadd9d7c1d",
+      "status": "completed/success"
+    },
+    {
+      "run": 50188305149,
+      "job": 154778745041,
+      "source_tag": "snapshot/residual-only-probes-v2-20261218",
+      "source_commit": "664669b8350bf503be2e2ef6a499498302494dd5",
+      "status": "completed/success"
+    }
+  ]
+}
