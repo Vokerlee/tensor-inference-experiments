@@ -11,7 +11,7 @@ import numpy as np
 
 from audit_paired_activation_rounding import packets
 from audit_reusable_int8_prefix import accumulate, decode_rhs, metrics, source_codes
-from conditional_centered_prefix import MODES, controls, digits
+from conditional_centered_prefix import MODES, controls, digits, grouped_descriptor_bits
 from learned_rank_geometry_inputs import gemm, wan
 from ltx_banked_lowering_schedule import load_ledger
 from ltx_common_mode_gate import checked_file, read_files
@@ -41,6 +41,7 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         conditional_tags = (int(np.count_nonzero(descriptor == 0))
                             + 2*int(np.count_nonzero(descriptor < 0))
                             + (width+2)*int(np.count_nonzero(descriptor > 0)))
+    grouped_tags = grouped_descriptor_bits(descriptor,width) if mode=='alias' else tags
     both_active = (~zero_head & ~zero_tail)
     extra_zero_issue = (zero & ~zero_head, zero & ~zero_tail)
     assert not np.any(~zero & zero_head & zero_tail)
@@ -64,6 +65,7 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         head_constant=int(np.count_nonzero(flat_head)),
         tail_constant=int(np.count_nonzero(flat_tail)),
         descriptor_bits=tags, conditional_descriptor_bits=conditional_tags,
+        grouped_descriptor_bits=grouped_tags,
         fallbacks=int(np.count_nonzero(descriptor < 0)),
         aliases=aliases, encoded_high_bytes=count*head_bytes,
         live_products=int(np.sum(active, dtype=np.int64)),
@@ -75,6 +77,7 @@ def shape_counts(q, high, low, active, width, mode, descriptor):
         full_constants_needing_vector=weighted(flat_head & ~zero_head)+weighted(flat_tail & ~zero_tail),
         wide_uniform_stream=wide_uniform_stream, split_uniform_stream=split_uniform_stream,
         conditional_uniform_stream=split_uniform_stream-ceil(tags/8)+ceil(conditional_tags/8),
+        grouped_uniform_stream=split_uniform_stream-ceil(tags/8)+ceil(grouped_tags/8),
         both_variable=weighted(~flat_head & ~flat_tail),
         wide_nonconstant_packets=wide_variable,
         head_only_variable_packets=int(np.count_nonzero(~flat_head & flat_tail)),
