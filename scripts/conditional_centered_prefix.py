@@ -62,6 +62,22 @@ def digits(codes, mode, width):
     return high, low, np.zeros(np.asarray(codes).shape[:-1], dtype=np.int16)
 
 
+def grouped_descriptor_bits(descriptor, width, group=32):
+    """Use a group bit to favor either endpoint; escape other descriptors."""
+    stream = np.asarray(descriptor).reshape(-1)
+    bits = 0
+    for offset in range(0, len(stream), group):
+        batch = stream[offset:offset+group]
+        negative = int(np.count_nonzero(batch == 0))
+        positive = int(np.count_nonzero(batch == 1))
+        fallback = int(np.count_nonzero(batch < 0))
+        alias = int(np.count_nonzero(batch > 1))
+        # Header gives the meaning of 0; 10 is the other
+        # endpoint, 110 is fallback and 111 carries the alias.
+        bits += 1 + negative + positive + min(negative,positive) + 3*fallback + (3+width)*alias
+    return bits
+
+
 def controls():
     cases = 0
     corpus = np.arange(-127,128,dtype=np.int16)
@@ -81,4 +97,7 @@ def controls():
                 if mode == 'alias' and len(samples)==3:
                     assert descriptor > 1
                 cases += 1
-    return cases
+    assert grouped_descriptor_bits(np.zeros(32,dtype=int), 4) == 33
+    assert grouped_descriptor_bits(np.ones(32,dtype=int), 4) == 33
+    assert grouped_descriptor_bits([0,1,-1,2], 4) == 14
+    return cases+3
