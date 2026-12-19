@@ -30,3 +30,14 @@ and the same FP32 rounding for this exact dyadic family. Charge the same
 vector service to both paths. Record ideal per-input selection as an
 oracle, giving it the same legal schedules and resources. No runtime
 selector or device performance is claimed from a positive oracle gap.
+
+The five original domains match the joint certificate exactly. They
+all give the same format recommendation throughout each domain.
+Run one boundary intervention separately after this first observation.
+With the held positive join's shape and operand bounds unchanged,
+raise its bias from 162 to 222 above the constant term. This moves the
+wide pre-activation range from 282–350 to 222–290 in units of 1/128.
+Its integer range straddles the tolerance of 256. Predict a nonzero
+per-input oracle opportunity and no unconditional approval of two
+FP8 branches. This engineered example is a sensitivity check beyond
+the original held domains.

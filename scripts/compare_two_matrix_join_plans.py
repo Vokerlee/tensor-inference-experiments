@@ -27,6 +27,7 @@ CASES = (
     Case("held-add", 1, 2 * BASE + 162, ((224, 256), (220, 256))),
     Case("held-difference", -1, -256, ((224, 256), (0, 256))),
     Case("held-saturation", 1, 2 * BASE + 384, ((160, 256), (199, 256))),
+    Case("boundary-intervention", 1, 2 * BASE + 222, ((224, 256), (220, 256))),
 )
 
 
@@ -130,6 +131,8 @@ def main():
     assert ("fp8", "fp8") not in results[0]["joint"]
     assert all(("fp8", "fp8") in results[i]["joint"] for i in (1, 3, 4))
     assert ("fp8", "fp8") not in results[2]["joint"]
+    boundary = results[-1]["decisions"][0]
+    assert boundary["oracle_sum"] < boundary["joint"][0] * boundary["rows"]
     print(json.dumps(results, indent=2))
 
 
