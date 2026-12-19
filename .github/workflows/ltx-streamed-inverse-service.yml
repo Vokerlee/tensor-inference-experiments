@@ -1,10 +1,10 @@
-name: LTX streamed inverse service
-run-name: LTX streamed inverse service
+name: Protected attention packet path
+run-name: Protected attention packet path
 
 on:
     push:
         branches:
-            - ci/ltx-streamed-inverse-service-*
+            - ci/attention-prefetch-lead-*
 
 permissions:
     contents: read
@@ -23,32 +23,28 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/ltx-streamed-inverse-service.yml
-                      /scripts/audit_ltx_streamed_inverse_service.py
-                      /scripts/receiver_service_admission.py
-                      /scripts/inverse_state_schedule.py
-                      /scripts/ltx_banked_lowering_schedule.py
-                      /scripts/ltx_norm2_lowering_comparison.py
-                      /scripts/ltx_lowering_receiver_comparison.py
-                      /scripts/conv_bank_deadlines.py
+                      /scripts/compare_attention_protected_path.py
+                      /scripts/compare_attention_joint_decision.py
+                      /scripts/compare_attention_prefetch_lead.py
+                      /scripts/audit_attention_shared_staging.py
                       /scripts/research_log_capsule.py
-                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip
-                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json
-                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
-                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
-                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
-                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /reports/statistics/2026-12-16-attention-common-path-guard/evidence.zip
+                      /reports/statistics/2026-12-16-attention-common-path-guard/index.json
+                      /reports/statistics/2026-12-16-attention-joint-packets/evidence.zip
+                      /reports/statistics/2026-12-16-attention-joint-packets/index.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
             - name: Replay completed plane arrivals and finite consumer service
               run: |
                   ulimit -v 524288
+                  mkdir -p results/attention-protected-path
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python scripts/audit_ltx_streamed_inverse_service.py --output results/ltx-streamed-inverse-service/report.json.gz
+                  /usr/bin/time -v timeout 240s python scripts/compare_attention_prefetch_lead.py > results/attention-protected-path/result.json
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
                   git rev-parse HEAD
-                  if [[ -d results/ltx-streamed-inverse-service ]]; then
-                      python scripts/research_log_capsule.py results/ltx-streamed-inverse-service
+                  if [[ -d results/attention-protected-path ]]; then
+                      python scripts/research_log_capsule.py results/attention-protected-path
                   fi
