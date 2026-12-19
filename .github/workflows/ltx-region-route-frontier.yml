@@ -1,0 +1,55 @@
+name: LTX archived receiver route frontier
+run-name: LTX archived receiver route frontier
+
+on:
+    push:
+        branches:
+            - ci/ltx-region-route-frontier-*
+
+permissions:
+    contents: read
+
+jobs:
+    ltx-region-route-frontier:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-region-route-frontier.yml
+                      /scripts/audit_ltx_streamed_inverse_service.py
+                      /scripts/ltx_region_route_frontier.py
+                      /reports/statistics/2026-12-18-ltx-streamed-inverse-service/evidence.zip
+                      /reports/statistics/2026-12-18-ltx-streamed-inverse-service/index.json
+                      /scripts/receiver_service_admission.py
+                      /scripts/inverse_state_schedule.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
+                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Join receiver error to frozen service records
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python scripts/ltx_region_route_frontier.py --output results/ltx-region-route-frontier/result.json.gz
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/ltx-region-route-frontier ]]; then
+                      python scripts/research_log_capsule.py results/ltx-region-route-frontier
+                  fi
