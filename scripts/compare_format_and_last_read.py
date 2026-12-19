@@ -5,7 +5,7 @@ from itertools import product
 from struct import unpack
 
 from compare_last_read_static import separate_queue_peak
-from native_cohort_arithmetic import execute, fp8_source
+from native_cohort_arithmetic import execute, f32, fp8_source
 from replay_inverse_pair_reuse import ROW_SERVICE, TILES, VECTOR_BYTES
 
 
@@ -47,8 +47,9 @@ def receiver_values():
         outputs = {}
         for label, inputs, chunk in (("bf16", wide_input, 128), ("fp8", narrow_input, 256)):
             words = execute(inputs, chunk)["outputs"]
-            a, b = [unpack("<f", word.to_bytes(4, "little"))[0] for word in words[:2]]
-            outputs[label] = dict(contrast=a - b, relu=max(0.0, a - 257), projection=a)
+            pair = [unpack("<f", word.to_bytes(4, "little"))[0] for word in words[:2]]
+            a, b = [f32(f32(value + value) + value) for value in pair]
+            outputs[label] = dict(contrast=a - b, relu=max(0.0, a - 771), projection=a)
         results[name] = outputs
     return results
 
@@ -79,9 +80,9 @@ def main():
     assert timings["fp8", True, 0]["stalls"] == 2
     assert timings["fp8", True, 2]["stalls"] == 0
     observed = receiver_values()
-    assert observed["shifted"]["bf16"]["projection"] == 258
-    assert observed["shifted"]["fp8"]["projection"] == 256
-    assert observed["shifted"]["bf16"]["relu"] == 1
+    assert observed["shifted"]["bf16"]["projection"] == 774
+    assert observed["shifted"]["fp8"]["projection"] == 768
+    assert observed["shifted"]["bf16"]["relu"] == 3
     assert observed["shifted"]["fp8"]["relu"] == 0
     assert observed["shifted"]["fp8"]["contrast"] == 0
     assert observed["exact"]["fp8"] == observed["exact"]["bf16"]

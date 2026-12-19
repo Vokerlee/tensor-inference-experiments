@@ -16,12 +16,14 @@ waits two ticks after the third row's closing sweep.
 
 For the orthogonal numeric test, use two identical output columns and
 the frozen source family in the E4M3 reference simulator. All-one
-weights and 256 copies of 129/128 give a common output shift after
+weights and 768 copies of 129/128 give a common output shift after
 rounding to E4M3. A contrast should cancel it and a thresholded ReLU
 should expose it. The prescribed absolute output tolerance is 1/4 for
 both receiving graphs. With prepared operands and sufficient storage,
 the narrow schedule should be preferable for the contrast and
 inadmissible for the ReLU. These are constructed arithmetic and timing
-controls. The reduction lengths deliberately differ. They isolate an
+controls. Three equal 256-value blocks form the numeric projection. The products
+and every intermediate sum are exactly representable in FP32, so the
+order of their merge is immaterial for this test. The tests isolate an
 error mechanism and a service mechanism, then combine the restrictions
 in a finite choice table. They supply no measured end-to-end speedup.
