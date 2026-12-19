@@ -1,6 +1,7 @@
 """Audit SANA residual aliasing and exact static calendars on single-port banks."""
 
 import argparse
+from bisect import bisect_right
 from collections import Counter
 import gzip
 import json
@@ -19,7 +20,16 @@ WORD = 2 * LANES
 ROWS = 2
 
 
-def calendars(banks, striping, alias, interval, drains, staging):
+def bank_map(banks, striping):
+    count = PANELS * ROWS
+    if striping == "stream":
+        return tuple(i % banks for i in range(count))
+    if striping == "panel":
+        return tuple((i % PANELS) % banks for i in range(count))
+    return (0,) * count
+
+
+def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -29,13 +39,13 @@ def calendars(banks, striping, alias, interval, drains, staging):
     or task tolerance is involved.
     """
     count = PANELS * ROWS
-    if striping == "stream":
-        bank = tuple(i % banks for i in range(count))
-    elif striping == "panel":
-        bank = tuple((i % PANELS) % banks for i in range(count))
-    else:
-        bank = (0,) * count
-    output = bank if alias else tuple((b + 1) % banks for b in bank)
+    incoming, outgoing, output_phase = stripe_pair
+    bank = bank_map(banks, incoming)
+    output = bank if alias else tuple((b + output_phase) % banks
+                                      for b in bank_map(banks, outgoing))
+    configuration = dict(banks=banks, input_striping=incoming, output_striping=outgoing,
+                         output_phase=output_phase, alias=alias, interval=interval,
+                         drains=drains, stages=staging, queue_limit=queue_limit)
     arrivals = tuple(i * interval for i in range(count))
     start = (0, 0, (0,) * ROWS)
     end = (count, count, (PANELS if drains else 0,) * ROWS)
@@ -50,10 +60,15 @@ def calendars(banks, striping, alias, interval, drains, staging):
                 events.append(events_at_tick)
             events.reverse()
             break
+        if not layer:
+            return dict(**configuration, feasible=False)
+        arrived = bisect_right(arrivals, tick)
         next_layer = {}
         for state in layer:
             read, write, drain = state
-            ready_read = read < count and tick >= arrivals[read]
+            if arrived - read > queue_limit:
+                continue
+            ready_read = arrived > read
             # Writes retire from the old queue before this tick's read enters.
             options = []
             for do_write in range(1 + (write < read)):
@@ -70,7 +85,7 @@ def calendars(banks, striping, alias, interval, drains, staging):
                         actions.append(("read", read))
                     if len(set(used)) != len(used):
                         continue
-                    options.append((do_read, do_write, drain, used, actions))
+                    options.append((do_read, do_write, drain, actions))
                     if not drains:
                         continue
                     for row, retired in enumerate(drain):
@@ -81,9 +96,9 @@ def calendars(banks, striping, alias, interval, drains, staging):
                             continue
                         after = list(drain)
                         after[row] += 1
-                        options.append((do_read, do_write, tuple(after), used,
+                        options.append((do_read, do_write, tuple(after),
                                         actions + [("drain", index)]))
-            for do_read, do_write, after, _, actions in options:
+            for do_read, do_write, after, actions in options:
                 target = (read + do_read, write + do_write, after)
                 next_layer.setdefault(target, (state, actions))
         layers.append(next_layer)
@@ -105,8 +120,10 @@ def calendars(banks, striping, alias, interval, drains, staging):
                 completed_at[index // PANELS] = tick + 1
     if outstanding:
         raise ValueError("unconsumed projection")
-    return dict(banks=banks, striping=striping, alias=alias, interval=interval, drains=drains,
-                stages=staging, ticks=len(events), peak_projection_words=peak_projection,
+    if peak_projection > queue_limit:
+        raise ValueError("projection buffering exceeds the cap")
+    return dict(**configuration, feasible=True, ticks=len(events),
+                peak_projection_words=peak_projection,
                 per_bank_bytes=[sizes[i] * WORD for i in range(banks)],
                 pending_vector_bytes=staging * WORD, row_ready_ticks=completed_at,
                 events=events)
@@ -177,15 +194,23 @@ def main():
         raise ValueError("captured residual dependencies changed")
     with gzip.open(archive_report, "rt") as file:
         report = json.load(file)
-    configurations = [(1, "same"), (2, "same"), (2, "panel"), (2, "stream")]
     plans = []
-    for banks, mapping in configurations:
-        for shared in (False, True):
+    for banks in (1, 2):
+        stripes = ("same",) if banks == 1 else ("same", "panel", "stream")
+        layouts = [(True, (name, name, 0)) for name in stripes]
+        layouts.extend((False, (incoming, outgoing, phase))
+                       for incoming in stripes for outgoing in stripes
+                       for phase in range(banks))
+        for alias, stripes_pair in layouts:
             for interval in (1, 2):
                 for drain in (False, True):
                     for staging in (1, 2):
-                        plans.append(calendars(banks, mapping, shared, interval, drain, staging))
-    sample = [p for p in plans if p["drains"] and p["striping"] == "stream"
+                        for queue_limit in (2, ROWS * PANELS):
+                            plans.append(calendars(banks, stripes_pair, alias, interval,
+                                                   drain, staging, queue_limit))
+    sample = [p for p in plans if p["feasible"] and p["drains"]
+              and p["input_striping"] == p["output_striping"] == "stream"
+              and p["output_phase"] == 0 and p["queue_limit"] == ROWS * PANELS
               and p["interval"] == p["stages"] == 1]
     verification = [audit_values(args.archive, report, p) for p in sample]
     if len(verification) != 2 or verification[0] != verification[1]:
