@@ -1,10 +1,10 @@
-name: Learned Wan receiver admission verification
-run-name: Learned Wan receiver admission at ${{ github.sha }}
+name: Wan history preparation verification
+run-name: Wan history preparation at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/learned-wan-receiver-admission-*
+            - ci/wan-history-preparation-*
 
 permissions:
     contents: read
@@ -25,6 +25,11 @@ jobs:
                       /.github/workflows/learned-wan-receiver-admission.yml
                       /data/learned-wan-receiver-admission-20261217/protocol.json
                       /scripts/learned_wan_receiver_admission.py
+                      /scripts/wan_history_preparation_deadline.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
+                      /reports/statistics/2026-12-19-wan-reversible-packets/evidence.zip
                       /scripts/compact_observer_feeder.py
                       /scripts/conv_budgeted_issues.py
                       /scripts/conv_finite_format.py
@@ -59,16 +64,14 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Audit matched learned receiver and local admission
+            - name: Evaluate achievable packing lead and both late readers
               run: |
                   ulimit -v 524288
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/learned_wan_receiver_admission.py --output results/learned-wan-receiver-admission
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  timeout 180s python scripts/wan_history_preparation_deadline.py \
+                    --archive reports/statistics/2026-12-19-wan-reversible-packets/evidence.zip \
+                    --output results/wan-history-preparation
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  sha256sum .github/workflows/learned-wan-receiver-admission.yml data/learned-wan-receiver-admission-20261217/protocol.json scripts/{learned_wan_receiver_admission,research_log_capsule}.py
-                  if [[ -d results/learned-wan-receiver-admission ]]; then
-                      python scripts/research_log_capsule.py results/learned-wan-receiver-admission
-                  fi
+                  python scripts/research_log_capsule.py results/wan-history-preparation
