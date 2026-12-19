@@ -70,6 +70,12 @@ join. The static two-bank placements reach the same 32-tick boundary
 with downstream reads, while aliasing cuts the modeled storage subtotal
 from 10,240 to 5,632 bytes. At one bank, neither layout keeps up with
 the faster arrivals under the two-word projection quota.
+[Whole-layer residual placement](statistics/2026-12-20-residual-layer-placement/README.md)
+adds backing assembly, weight residency and the FP32 partial footprint.
+At 2 MiB in SANA, both resident skip layouts tie in backing traffic.
+On-demand skip and K streaming save about 10.5% in this byte ledger,
+pending a price for partial-state feedback. The smaller ConvNeXt
+weight inventory permits the compulsory traffic count in all layouts.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
