@@ -119,3 +119,49 @@ recomputed both cohorts from the archived capsule.
 [Hosted CPU run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50420426718),
 [result capsule](evidence.zip) and [hosted log](hosted-log.json.gz).
 Capsule SHA-256 `43c7d19ef518317927bc6ac41db33ee725e28133737d75c9d093ac9cea17603a`.
+
+## When the oracle learns the admissible mode
+
+The replay below fixes the early information to the shared shape and
+service profile. A single layout is prepared across all rows within
+each cohort. The fixed control also chooses one mode across the cohort.
+The observed benchmark may choose the mode from the four-coordinate
+certificate bit. It optimizes this mapping retrospectively, with any
+action that fails on a member of its observation class ruled out.
+The late oracle learns exact admissibility after choosing the layout.
+The early oracle may also choose the layout using the row outcome.
+All four benchmarks use the reported preparation cost and 3 KiB limit.
+The two information benchmarks grant their respective observations for
+free. The script separately reports the cost of the issued certificate.
+
+| Profile and tolerance on held rows | Fixed | Observed | Late oracle | Early oracle |
+| --- | ---: | ---: | ---: | ---: |
+| 32 B/tick, gap 1, lead 0, separate ports, 1/128 | 2,256 | 2,256 | 2,256 | 2,256 |
+| 128 B/tick, gap 1, lead 64, shared port, 1/32 | 423 | 423 | 423 | 423 |
+| 256 B/tick, gap 1, lead 64, shared port, 1/128 | 282 | 282 | 282 | 282 |
+| 256 B/tick, gap 8, lead 64, shared port, 1/128 | 1,927 | 1,927 | 896 | 892 |
+
+The last profile leaves 1,031 ticks of potential from improved late
+admission with one early layout. Selecting the layout with advance
+knowledge saves four additional ticks. In the prior cohort the same
+split is 1,004 and eight ticks. Both cohorts select the E4M3 prefix
+layout for perfect late admission. The issued certificate admits no rows
+at this tolerance and its two packed layouts are slower than fixed raw
+BF16. The reported split applies to the whole-row menu in the archive.
+The gap-eight profile still needs a hardware dependency that imposes
+this issue interval. At gap one with inline scales, the same archive
+gives zero opportunity even with perfect information.
+
+The fixed mode and observation-cell minima are empirical cohort
+comparators. They provide no guarantee for a new row. The additional
+irreversible fixed E4M3 comparator is reported only if the held cohort
+passes the same tolerance and the exact operand may be dropped early.
+Per-packet mixtures and prediction from early compressed lengths are
+outside this replay.
+
+```sh
+python3 reports/statistics/2026-12-19-convnext-late-admission/information_value.py \
+    reports/statistics/2026-12-19-convnext-late-admission/evidence.zip
+```
+
+[Hosted information replay](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50472756068).
