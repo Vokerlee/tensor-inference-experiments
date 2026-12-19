@@ -1,0 +1,370 @@
+[
+  {
+    "layout": "frame",
+    "prefix": 7,
+    "route": "direct",
+    "original_wide": 113,
+    "matched_wide": 121,
+    "best_fixed_wide": 113,
+    "narrow_if_known": 109,
+    "reused_serial": 133,
+    "reused_ideal_parallel": 121,
+    "tail_wide_issues": 24,
+    "tail_narrow_issues": 12,
+    "fallback_source_bytes": 4096,
+    "native": {
+      "rows": 12,
+      "exact": 9,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 9
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 0,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 0
+      }
+    },
+    "early_oracle_saved_ticks": 36,
+    "fixed_narrow_legal_on_native": false
+  },
+  {
+    "layout": "packet",
+    "prefix": 7,
+    "route": "direct",
+    "original_wide": 161,
+    "matched_wide": 149,
+    "best_fixed_wide": 149,
+    "narrow_if_known": 137,
+    "reused_serial": 161,
+    "reused_ideal_parallel": 149,
+    "tail_wide_issues": 24,
+    "tail_narrow_issues": 12,
+    "fallback_source_bytes": 4096,
+    "native": {
+      "rows": 12,
+      "exact": 9,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 9
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 0,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 0
+      }
+    },
+    "early_oracle_saved_ticks": 108,
+    "fixed_narrow_legal_on_native": false
+  },
+  {
+    "layout": "frame",
+    "prefix": 7,
+    "route": "winograd",
+    "original_wide": 113,
+    "matched_wide": 121,
+    "best_fixed_wide": 113,
+    "narrow_if_known": 109,
+    "reused_serial": 133,
+    "reused_ideal_parallel": 121,
+    "tail_wide_issues": 24,
+    "tail_narrow_issues": 12,
+    "fallback_source_bytes": 4096,
+    "native": {
+      "rows": 12,
+      "exact": 11,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 11
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 44,
+    "fixed_narrow_legal_on_native": false
+  },
+  {
+    "layout": "packet",
+    "prefix": 7,
+    "route": "winograd",
+    "original_wide": 161,
+    "matched_wide": 149,
+    "best_fixed_wide": 149,
+    "narrow_if_known": 137,
+    "reused_serial": 161,
+    "reused_ideal_parallel": 149,
+    "tail_wide_issues": 24,
+    "tail_narrow_issues": 12,
+    "fallback_source_bytes": 4096,
+    "native": {
+      "rows": 12,
+      "exact": 11,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 11
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 132,
+    "fixed_narrow_legal_on_native": false
+  },
+  {
+    "layout": "frame",
+    "prefix": 8,
+    "route": "direct",
+    "original_wide": 113,
+    "matched_wide": 117,
+    "best_fixed_wide": 113,
+    "narrow_if_known": 111,
+    "reused_serial": 123,
+    "reused_ideal_parallel": 117,
+    "tail_wide_issues": 12,
+    "tail_narrow_issues": 6,
+    "fallback_source_bytes": 2048,
+    "native": {
+      "rows": 12,
+      "exact": 12,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 12
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 24,
+    "fixed_narrow_legal_on_native": true
+  },
+  {
+    "layout": "packet",
+    "prefix": 8,
+    "route": "direct",
+    "original_wide": 161,
+    "matched_wide": 155,
+    "best_fixed_wide": 155,
+    "narrow_if_known": 149,
+    "reused_serial": 161,
+    "reused_ideal_parallel": 155,
+    "tail_wide_issues": 12,
+    "tail_narrow_issues": 6,
+    "fallback_source_bytes": 2048,
+    "native": {
+      "rows": 12,
+      "exact": 12,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 12
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 72,
+    "fixed_narrow_legal_on_native": true
+  },
+  {
+    "layout": "frame",
+    "prefix": 8,
+    "route": "winograd",
+    "original_wide": 113,
+    "matched_wide": 117,
+    "best_fixed_wide": 113,
+    "narrow_if_known": 111,
+    "reused_serial": 123,
+    "reused_ideal_parallel": 117,
+    "tail_wide_issues": 12,
+    "tail_narrow_issues": 6,
+    "fallback_source_bytes": 2048,
+    "native": {
+      "rows": 12,
+      "exact": 11,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 11
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 22,
+    "fixed_narrow_legal_on_native": false
+  },
+  {
+    "layout": "packet",
+    "prefix": 8,
+    "route": "winograd",
+    "original_wide": 161,
+    "matched_wide": 155,
+    "best_fixed_wide": 155,
+    "narrow_if_known": 149,
+    "reused_serial": 161,
+    "reused_ideal_parallel": 155,
+    "tail_wide_issues": 12,
+    "tail_narrow_issues": 6,
+    "fallback_source_bytes": 2048,
+    "native": {
+      "rows": 12,
+      "exact": 11,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 11
+      }
+    },
+    "constructed": {
+      "rows": 2,
+      "exact": 2,
+      "admitted": {
+        "0": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        "48": 0,
+        "64": 0,
+        "96": 0,
+        "128": 2
+      }
+    },
+    "early_oracle_saved_ticks": 66,
+    "fixed_narrow_legal_on_native": false
+  }
+]

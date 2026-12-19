@@ -58,6 +58,10 @@ The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
 real per-input opportunity.
+The [Wan reuse control](statistics/2026-12-19-wan-reused-tail-check/README.md)
+checks whether full projection forwarding realizes such an opportunity.
+Even a free gate and independently scheduled tails tie or lose to the
+best fixed plan on this receiver and schedule.
 
 ## Does panel order change how long data must stay live?
 
