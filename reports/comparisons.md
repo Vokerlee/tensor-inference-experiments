@@ -64,6 +64,12 @@ The [common GRN/FC2 arena](statistics/2026-12-19-grn-common-arena/README.md)
 transfers the lifetime accounting to a reciprocal-dependent graph.
 At 48 KiB the best tested static calendar ties event-by-event memory
 admission, while the former 40 KiB record quota misses transient state.
+The [SANA residual bank replay](statistics/2026-12-20-sana-residual-bank-last-read/README.md)
+transfers last-read placement to a skip reused after a rounded vector
+join. The static two-bank placements reach the same 32-tick boundary
+with downstream reads, while aliasing cuts the modeled storage subtotal
+from 10,240 to 5,632 bytes. At one bank, neither layout keeps up with
+the faster arrivals under the two-word projection quota.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a

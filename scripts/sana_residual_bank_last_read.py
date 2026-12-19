@@ -1,0 +1,226 @@
+"""Audit SANA residual aliasing and exact static calendars on single-port banks."""
+
+import argparse
+from bisect import bisect_right
+from collections import Counter
+import gzip
+import json
+from pathlib import Path
+
+import numpy as np
+
+from array_evidence_audit import digest, round_bf16
+from experiment_evidence import save_report, source_provenance
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PANELS = 9
+LANES = 128
+WORD = 2 * LANES
+ROWS = 2
+
+
+def bank_map(banks, striping):
+    count = PANELS * ROWS
+    if striping == "stream":
+        return tuple(i % banks for i in range(count))
+    if striping == "panel":
+        return tuple((i % PANELS) % banks for i in range(count))
+    return (0,) * count
+
+
+def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit):
+    """Enumerate every ordered read/write and unordered row-drain choice.
+
+    A read consumes a ready projection and one original skip word. An ordered
+    write from the staging queue becomes eligible the next tick. A complete
+    row may drain one panel per tick, using the same banks as join traffic.
+    The fixed projection stream is charged separately; no compressed code
+    or task tolerance is involved.
+    """
+    count = PANELS * ROWS
+    incoming, outgoing, output_phase = stripe_pair
+    bank = bank_map(banks, incoming)
+    output = bank if alias else tuple((b + output_phase) % banks
+                                      for b in bank_map(banks, outgoing))
+    configuration = dict(banks=banks, input_striping=incoming, output_striping=outgoing,
+                         output_phase=output_phase, alias=alias, interval=interval,
+                         drains=drains, stages=staging, queue_limit=queue_limit)
+    arrivals = tuple(i * interval for i in range(count))
+    start = (0, 0, (0,) * ROWS)
+    end = (count, count, (PANELS if drains else 0,) * ROWS)
+    layers = [{start: None}]
+    for tick in range(count * 4 * interval + 1):
+        layer = layers[-1]
+        if end in layer:
+            events = []
+            state = end
+            for previous in reversed(layers[1:]):
+                state, events_at_tick = previous[state]
+                events.append(events_at_tick)
+            events.reverse()
+            break
+        if not layer:
+            return dict(**configuration, feasible=False)
+        arrived = bisect_right(arrivals, tick)
+        next_layer = {}
+        for state in layer:
+            read, write, drain = state
+            if arrived - read > queue_limit:
+                continue
+            ready_read = arrived > read
+            # Writes retire from the old queue before this tick's read enters.
+            options = []
+            for do_write in range(1 + (write < read)):
+                for do_read in range(1 + ready_read):
+                    if read + do_read - write - do_write > staging:
+                        continue
+                    used = []
+                    actions = []
+                    if do_write:
+                        used.append(output[write])
+                        actions.append(("write", write))
+                    if do_read:
+                        used.append(bank[read])
+                        actions.append(("read", read))
+                    if len(set(used)) != len(used):
+                        continue
+                    options.append((do_read, do_write, drain, actions))
+                    if not drains:
+                        continue
+                    for row, retired in enumerate(drain):
+                        if retired == PANELS or write < (row + 1) * PANELS:
+                            continue
+                        index = row * PANELS + retired
+                        if output[index] in used:
+                            continue
+                        after = list(drain)
+                        after[row] += 1
+                        options.append((do_read, do_write, tuple(after),
+                                        actions + [("drain", index)]))
+            for do_read, do_write, after, actions in options:
+                target = (read + do_read, write + do_write, after)
+                next_layer.setdefault(target, (state, actions))
+        layers.append(next_layer)
+    else:
+        raise ValueError("modeled cohort failed to finish within the bound")
+    sizes = Counter(output)
+    if not alias:
+        sizes.update(bank)
+    outstanding = 0
+    peak_projection = 0
+    completed_at = {}
+    for tick, actions in enumerate(events):
+        outstanding += arrivals.count(tick)
+        peak_projection = max(peak_projection, outstanding)
+        for action, index in actions:
+            if action == "read":
+                outstanding -= 1
+            if action == "write" and index % PANELS == PANELS - 1:
+                completed_at[index // PANELS] = tick + 1
+    if outstanding:
+        raise ValueError("unconsumed projection")
+    if peak_projection > queue_limit:
+        raise ValueError("projection buffering exceeds the cap")
+    return dict(**configuration, feasible=True, ticks=len(events),
+                peak_projection_words=peak_projection,
+                per_bank_bytes=[sizes[i] * WORD for i in range(banks)],
+                pending_vector_bytes=staging * WORD, row_ready_ticks=completed_at,
+                events=events)
+
+
+def panel_arrays(archive, source):
+    """Use the verified native BF16 operands and declared rounded receiver."""
+    sha = digest(archive / source["arrays"])
+    if sha != source["arrays_sha256"]:
+        raise ValueError("capture checksum mismatch")
+    with np.load(archive / source["arrays"], allow_pickle=False) as arrays:
+        skip = arrays["skip_rows"]
+        projection = arrays["native_projection_rows"]
+        gate = arrays["gate"].reshape(-1, PANELS * LANES)
+    if gate.shape[0] != 1 or skip.shape != projection.shape:
+        raise ValueError("expected one image and matched skip/projection rows")
+    shape = (-1, PANELS, LANES)
+    return skip.reshape(shape), projection.reshape(shape), gate.reshape(PANELS, LANES)
+
+
+def audit_values(archive, report, plan):
+    """Replay the last-read placement for all paired captured rows."""
+    checksum = Counter()
+    for source in report["calls"]:
+        skip, projection, gate = panel_arrays(archive, source)
+        receiver = round_bf16(skip + round_bf16(projection * gate))
+        if len(skip) % ROWS:
+            raise ValueError("cohorts must cover complete captured pairs")
+        for start in range(0, len(skip), ROWS):
+            stop = start + ROWS
+            original = skip[start:stop].reshape(-1, LANES)
+            projection_view = projection[start:stop].reshape(-1, LANES)
+            target = original.copy() if plan["alias"] else np.empty_like(original)
+            pending = {}
+            retired = {}
+            for actions in plan["events"]:
+                for action, index in actions:
+                    if action == "read":
+                        operand = target[index] if plan["alias"] else original[index]
+                        product = round_bf16(projection_view[index] * gate[index % PANELS])
+                        pending[index] = round_bf16(operand + product)
+                    elif action == "write":
+                        target[index] = pending.pop(index)
+                    else:
+                        retired[index] = target[index].copy()
+            expected = receiver[start:stop].reshape(-1, LANES)
+            if set(retired) != set(range(len(expected))):
+                raise ValueError("incomplete downstream row reads")
+            actual = np.stack([retired[i] for i in range(len(expected))])
+            if pending or actual.tobytes() != expected.tobytes():
+                raise ValueError("changed BF16 value or unpublished residual")
+            checksum["rows"] += ROWS
+            checksum["checked_values"] += actual.size
+    return dict(checksum)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    archive_report = args.archive / "report.json.gz"
+    archived_source = args.archive / "installed_sana_transformer.py"
+    source = archived_source.read_text()
+    if not (source.index("norm_hidden_states = self.norm2(hidden_states)")
+            < source.index("ff_output = self.ff(norm_hidden_states)")
+            < source.index("hidden_states = hidden_states + gate_mlp * ff_output")):
+        raise ValueError("captured residual dependencies changed")
+    with gzip.open(archive_report, "rt") as file:
+        report = json.load(file)
+    plans = []
+    for banks in (1, 2):
+        stripes = ("same",) if banks == 1 else ("same", "panel", "stream")
+        layouts = [(True, (name, name, 0)) for name in stripes]
+        layouts.extend((False, (incoming, outgoing, phase))
+                       for incoming in stripes for outgoing in stripes
+                       for phase in range(banks))
+        for alias, stripes_pair in layouts:
+            for interval in (1, 2):
+                for drain in (False, True):
+                    for staging in (1, 2):
+                        for queue_limit in (2, ROWS * PANELS):
+                            plans.append(calendars(banks, stripes_pair, alias, interval,
+                                                   drain, staging, queue_limit))
+    sample = [p for p in plans if p["feasible"] and p["drains"]
+              and p["input_striping"] == p["output_striping"] == "stream"
+              and p["output_phase"] == 0 and p["queue_limit"] == ROWS * PANELS
+              and p["interval"] == p["stages"] == 1]
+    verification = [audit_values(args.archive, report, p) for p in sample]
+    if len(verification) != 2 or verification[0] != verification[1]:
+        raise ValueError("alias and separate placement coverage must match")
+    provenance = source_provenance(ROOT, (Path(__file__).name, "array_evidence_audit.py"))
+    args.output.mkdir(parents=True, exist_ok=False)
+    save_report(args.output / "result.json", dict(status="complete", **provenance,
+                archive_sha256=digest(archive_report), graph_source_sha256=digest(archived_source),
+                arithmetic_checks_by_layout=verification, plans=plans))
+
+
+if __name__ == "__main__":
+    main()
