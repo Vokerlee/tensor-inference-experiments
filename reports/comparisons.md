@@ -74,6 +74,10 @@ add explicit source arrivals and look for a common interleaving of the
 two frozen partitions. The shared-prefix case survives at the larger
 whole-source budget. The other pair cannot recover a protected prefix
 by reordering alone.
+[Value-panel prefetch](statistics/2026-12-19-attention-prefetch-lead/README.md)
+restores feasibility at 4 KiB with sufficient lead. Both the fixed
+and robust schedules get the existing prefetch path. Only the pair
+with a shared first preparation keeps its deadline on refusal.
 
 ## Does panel order change how long data must stay live?
 
