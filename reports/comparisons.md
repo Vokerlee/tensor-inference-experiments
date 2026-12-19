@@ -46,6 +46,13 @@ separate result arena admits early partials with a substantial RHS
 lead lower bound. Keeping the input, using backing and grouping the
 late panel readers provide distinct static controls at the same cut.
 
+[Temporal window readers](statistics/2026-12-20-wan-window-reader-calendar/README.md)
+transfer the early-release criterion to four direct outputs and two
+overlapping Winograd tiles. One first-frame reader is enough for early
+release only when its other operands are ready. The static exact
+calendar compares lifetime placement, packet compression and backing
+at the same fixed intake deadlines.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
