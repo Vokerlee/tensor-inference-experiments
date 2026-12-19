@@ -86,6 +86,10 @@ rescaling or a subsequent nonlinear receiver.
 checks the same budget idea against exact products and finite outward
 interval storage. It separates the contribution of the shared budget
 from carrying the signs of earlier errors.
+[Optimal mass controls](statistics/2026-12-20-attention-mass-oracles/README.md)
+separate the gain of knowing the full mass from greedy selection.
+The half-mass promise preserves much of the offline gain, but its
+availability is unproven for an online implementation.
 
 ## Does panel order change how long data must stay live?
 
