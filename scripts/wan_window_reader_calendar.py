@@ -20,7 +20,8 @@ FRAMES = 6
 SCRATCH = 2 * RAW_BYTES
 CAPS = (12 * 1024, 16 * 1024, 20 * 1024)
 PITCHES = (384, 640)
-MODEL = ("atomic", "lifetime", "backing", "packed")
+MODEL = ("atomic", "lifetime", "backing", "packed", "mixed")
+READ_PORTS = (32, 128)
 
 
 @dataclass(frozen=True)
@@ -76,12 +77,15 @@ def mask(indices):
 
 
 class Model:
-    def __init__(self, jobs, pitch, capacity, packed, policy):
+    def __init__(self, jobs, pitch, capacity, packed, policy, read_port):
         self.jobs = jobs
         self.pitch = pitch
         self.capacity = capacity
         self.packed_sizes = packed
         self.policy = policy
+        self.read_port = read_port
+        self.can_pack = policy in ("packed", "mixed")
+        self.can_back = policy in ("backing", "mixed")
         self.parents = [mask(job.parents) for job in jobs]
         self.readers = [mask(i for i, job in enumerate(jobs) if frame in job.frames)
                         for frame in range(FRAMES)]
@@ -109,7 +113,7 @@ class Model:
             end = deadline + RAW_FRAME // PORT
             if live + RAW_FRAME <= self.capacity:
                 yield (admitted + 1, done, packed, backed), end, "arrive", live + RAW_FRAME, 0
-            if self.policy == "backing":
+            if self.can_back:
                 yield (admitted + 1, done, packed, backed | bit), end, "arrive-backed", live, RAW_FRAME
 
         for i, job in enumerate(self.jobs):
@@ -128,33 +132,33 @@ class Model:
             backing_bytes = 0
             for src in job.frames:
                 if backed & (1 << src):
-                    read_ticks += 2 * (RAW_FRAME // PORT)
+                    read_ticks += RAW_FRAME // PORT + RAW_FRAME // self.read_port
                     backing_bytes += RAW_FRAME
                 elif packed & (1 << src):
-                    read_ticks += self.packed_sizes[src] // PORT + 9
+                    read_ticks += (self.packed_sizes[src] + self.read_port - 1) // self.read_port + 9
                 else:
-                    read_ticks += RAW_FRAME // PORT
+                    read_ticks += RAW_FRAME // self.read_port
             duration = read_ticks + job.math_ticks
             if time + duration <= deadline:
                 # A dead source has no further layout obligations.
                 remaining = mask(src for src in range(admitted) if self.readers[src] & ~future)
                 yield (admitted, future, packed & remaining, backed & remaining), time + duration, job.name, peak, backing_bytes
-        if self.policy not in ("packed", "backing"):
+        if not (self.can_pack or self.can_back):
             return
         for src in range(admitted):
             bit = 1 << src
             if not self.readers[src] & ~done or (packed | backed) & bit:
                 continue
-            if self.policy == "packed":
+            if self.can_pack:
                 size = self.packed_sizes[src]
                 # Frame packing reserves the destination before releasing
                 # raw, with the shared two-packet scratch already charged.
                 peak = live + size
-                duration = (RAW_FRAME + size) // PORT + 9
+                duration = RAW_FRAME // self.read_port + size // PORT + 9
                 if size < RAW_FRAME and peak <= self.capacity and time + duration <= deadline:
                     yield (admitted, done, packed | bit, backed), time + duration, "pack", peak, 0
-            else:
-                duration = 2 * (RAW_FRAME // PORT)
+            if self.can_back:
+                duration = RAW_FRAME // self.read_port + RAW_FRAME // PORT
                 if time + duration <= deadline:
                     yield (admitted, done, packed, backed | bit), time + duration, "spill", live, RAW_FRAME
 
@@ -224,14 +228,14 @@ def run():
     if len(frames) != FRAMES:
         raise ValueError("expected six independent captured source spans")
     results = []
-    for route, pitch, cap, policy in product(("direct", "winograd"), PITCHES, CAPS, MODEL):
+    for route, pitch, cap, policy, read_port in product(("direct", "winograd"), PITCHES, CAPS, MODEL, READ_PORTS):
         jobs = graph(route, atomic=policy == "atomic")
-        contents = frames if policy == "packed" else [(None, (RAW_FRAME,) * FRAMES)]
+        contents = frames if policy in ("packed", "mixed") else [(None, (RAW_FRAME,) * FRAMES)]
         for source, sizes in contents:
-            replay = Model(jobs, pitch, cap, sizes, policy)
+            replay = Model(jobs, pitch, cap, sizes, policy, read_port)
             outcome = replay.solve()
             results.append(dict(route=route, pitch=pitch, capacity=cap, policy=policy,
-                                source=source, packed_frame_bytes=sizes, **outcome))
+                                source=source, packed_frame_bytes=sizes, read_port=read_port, **outcome))
     readers = {route: [tuple(j.name for j in graph(route, False) if frame in j.frames)
                       for frame in range(FRAMES)] for route in ("direct", "winograd")}
     return dict(status="complete", source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
