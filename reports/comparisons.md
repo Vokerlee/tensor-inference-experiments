@@ -169,6 +169,12 @@ Eleven BF16 packets replace twelve triples in the split layout,
 but the narrower issue count loses on wider backing. A
 quotient-centered bound admits some controlled FP8 head queries that
 unsigned error summaries cannot certify.
+[Centered scores](statistics/2026-12-20-sana-centered-score/README.md)
+move centering from a quotient bound into the representation.
+A held controlled family benefits from this change. The independent
+captured P/V control does not improve, and even a forwarded
+six-byte guard with fused restoration loses to the best shared
+BF16 calendar across the declared ports.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a

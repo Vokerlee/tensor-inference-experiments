@@ -64,7 +64,7 @@ def fdot(left, right):
     return total
 
 
-def score_fixture(kind, seed):
+def score_fixture(kind, seed, return_operands=False):
     rng = Random(seed)
     tokens = 48
     columns = []
@@ -98,6 +98,8 @@ def score_fixture(kind, seed):
         elif kind == "outlier" and i % 2 == 0:
             row = [value if j == i else 0.0 for j, value in enumerate(row)]
         queries.append(row)
+    if return_operands:
+        return a, b, radius, queries, columns, values
     return a, b, radius, queries
 
 
