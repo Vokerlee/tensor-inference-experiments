@@ -54,6 +54,10 @@ The [common GRN/FC2 arena](statistics/2026-12-19-grn-common-arena/README.md)
 transfers the lifetime accounting to a reciprocal-dependent graph.
 At 48 KiB the best tested static calendar ties event-by-event memory
 admission, while the former 40 KiB record quota misses transient state.
+The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
+then tests signed error composition and storage under an exact finite
+oracle. It distinguishes a graph-dependent static choice from a
+real per-input opportunity.
 
 ## Does panel order change how long data must stay live?
 

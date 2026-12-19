@@ -1,0 +1,776 @@
+[
+  {
+    "case": "calibration-add",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "2.0",
+      "fp8+bf16": "2.0",
+      "fp8+fp8": "3.9765625"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 175,
+        "rows": 25
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 150,
+        "rows": 25
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 150,
+        "rows": 25
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 125,
+        "rows": 25
+      }
+    ]
+  },
+  {
+    "case": "calibration-difference",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "2.0",
+      "fp8+bf16": "2.0",
+      "fp8+fp8": "0.03125"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ],
+      [
+        "fp8",
+        "fp8"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 125,
+        "rows": 25
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 100,
+        "rows": 25
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 125,
+        "rows": 25
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 100,
+        "rows": 25
+      }
+    ]
+  },
+  {
+    "case": "held-add",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "2.0",
+      "fp8+bf16": "2.0",
+      "fp8+fp8": "2.734375"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 8547,
+        "rows": 1221
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 7326,
+        "rows": 1221
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 7326,
+        "rows": 1221
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 6105,
+        "rows": 1221
+      }
+    ]
+  },
+  {
+    "case": "held-difference",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "2.0",
+      "fp8+bf16": "2.0",
+      "fp8+fp8": "2.0"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ],
+      [
+        "fp8",
+        "fp8"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 42405,
+        "rows": 8481
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 33924,
+        "rows": 8481
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 42405,
+        "rows": 8481
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 33924,
+        "rows": 8481
+      }
+    ]
+  },
+  {
+    "case": "held-saturation",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "1.0",
+      "fp8+bf16": "1.0",
+      "fp8+fp8": "1.0"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ],
+      [
+        "fp8",
+        "fp8"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 28130,
+        "rows": 5626
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 22504,
+        "rows": 5626
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          5,
+          1,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 28130,
+        "rows": 5626
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          4,
+          2,
+          [
+            "fp8",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 22504,
+        "rows": 5626
+      }
+    ]
+  },
+  {
+    "case": "boundary-intervention",
+    "maximum_error": {
+      "bf16+bf16": "0.0",
+      "bf16+fp8": "2.0",
+      "fp8+bf16": "2.0",
+      "fp8+fp8": "2.265625"
+    },
+    "joint": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "independent": [
+      [
+        "bf16",
+        "bf16"
+      ],
+      [
+        "bf16",
+        "fp8"
+      ],
+      [
+        "fp8",
+        "bf16"
+      ]
+    ],
+    "decisions": [
+      {
+        "separate_ports": false,
+        "cap_slots": 1,
+        "joint": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          7,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 7293,
+        "rows": 1221
+      },
+      {
+        "separate_ports": false,
+        "cap_slots": 2,
+        "joint": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 6072,
+        "rows": 1221
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 1,
+        "joint": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          6,
+          1,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 6699,
+        "rows": 1221
+      },
+      {
+        "separate_ports": true,
+        "cap_slots": 2,
+        "joint": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "independent": [
+          5,
+          2,
+          [
+            "bf16",
+            "fp8"
+          ]
+        ],
+        "oracle_sum": 5478,
+        "rows": 1221
+      }
+    ]
+  }
+]
