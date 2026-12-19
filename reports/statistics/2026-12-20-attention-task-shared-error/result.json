@@ -1,0 +1,4031 @@
+{
+  "results": [
+    {
+      "image": 0,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1990,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 0,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 877,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 0,
+      "policy": "q4-k8-v8",
+      "required": 1,
+      "excluded": 1924,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 0,
+      "policy": "q8-k4-v8",
+      "required": 1,
+      "excluded": 1817,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 1,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1976,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 1,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 925,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 1,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1379,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 1,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1693,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 2,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 2,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1209,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 2,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1882,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 2,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1896,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 3,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1991,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 3,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 203,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 3,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1911,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 3,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1848,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 4,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 4,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1174,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 4,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1871,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 4,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1831,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 5,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1989,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 5,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 61,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 5,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 168,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 5,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 251,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 6,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1983,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 6,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 6,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1480,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 6,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 398,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 7,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 7,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 602,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 7,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1380,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 7,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1797,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 8,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 8,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1554,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 8,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1937,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 8,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1946,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 9,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1993,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 9,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1846,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 9,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1874,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 9,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1950,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 10,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 10,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1824,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 10,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1953,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 10,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1935,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 11,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 11,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 365,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 11,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1647,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 11,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1888,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 12,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 12,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 12,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 623,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 12,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 998,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 13,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 13,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 13,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1573,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 13,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 7,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 14,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 14,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 53,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 14,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1952,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 14,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1890,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 15,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 15,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 15,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1575,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 15,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1489,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 16,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 16,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 124,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 16,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1554,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 16,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1528,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 17,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 17,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1019,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 17,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1684,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 17,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1851,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 18,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1992,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 18,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 702,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 18,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1644,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 18,
+      "policy": "q8-k4-v8",
+      "required": 2,
+      "excluded": 1955,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 19,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 19,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 19,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 915,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 19,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1831,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 20,
+      "policy": "uniform8",
+      "required": 5,
+      "excluded": 1995,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 20,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 56,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 20,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1891,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 20,
+      "policy": "q8-k4-v8",
+      "required": 1,
+      "excluded": 1969,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 21,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1990,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 21,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 13,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 21,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1204,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 21,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1891,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 22,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 22,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1554,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 22,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1971,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 22,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1963,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 23,
+      "policy": "uniform8",
+      "required": 0,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 23,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 23,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 242,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 23,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1437,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 24,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1982,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 24,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 645,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 24,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1839,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 24,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1903,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 25,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 25,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 10,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 25,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1093,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 25,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1687,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 26,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 26,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 26,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1563,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 26,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1892,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 27,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 27,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 101,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 27,
+      "policy": "q4-k8-v8",
+      "required": 1,
+      "excluded": 1808,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 27,
+      "policy": "q8-k4-v8",
+      "required": 1,
+      "excluded": 1662,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 28,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 28,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 2,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 28,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 237,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 28,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 499,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 29,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 29,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1777,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 29,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1924,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 29,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1967,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 30,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1989,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 30,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 30,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1373,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 30,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1345,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 31,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 31,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1631,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 31,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1858,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 31,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1921,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 32,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 32,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 458,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 32,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1736,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 32,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1945,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 33,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 33,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1474,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 33,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1836,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 33,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1966,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 34,
+      "policy": "uniform8",
+      "required": 5,
+      "excluded": 1995,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 34,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1742,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 34,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1900,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 34,
+      "policy": "q8-k4-v8",
+      "required": 2,
+      "excluded": 1985,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 35,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 35,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1459,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 35,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1956,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 35,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1977,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 36,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1979,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 36,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 36,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 274,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 36,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 705,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 37,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1993,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 37,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 265,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 37,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1898,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 37,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1949,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 38,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1982,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 38,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 273,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 38,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1560,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 38,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1520,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 39,
+      "policy": "uniform8",
+      "required": 0,
+      "excluded": 1978,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 39,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 39,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 39,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 32,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 40,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1984,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 40,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 29,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 40,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1021,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 40,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 910,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 41,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1987,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 41,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1180,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 41,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1703,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 41,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1788,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 42,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 42,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 554,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 42,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1588,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 42,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1897,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 43,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 43,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 224,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 43,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1160,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 43,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 79,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 44,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 44,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1651,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 44,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1826,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 44,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1827,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 45,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 45,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 588,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 45,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 660,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 45,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1010,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 46,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1979,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 46,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 661,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 46,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1476,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 46,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 865,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 47,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1989,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 47,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 47,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1620,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 47,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1460,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 48,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 48,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1229,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 48,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1949,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 48,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1954,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 49,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 49,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 49,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1682,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 49,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1871,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 50,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 50,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1687,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 50,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1830,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 50,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1975,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 51,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 51,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 51,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1741,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 51,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1613,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 52,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1989,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 52,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1028,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 52,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1399,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 52,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1789,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 53,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 53,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 89,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 53,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1515,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 53,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1854,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 54,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1984,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 54,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 226,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 54,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1102,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 54,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1870,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 55,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 55,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 48,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 55,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 539,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 55,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 603,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 56,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 56,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 6,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 56,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1284,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 56,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1780,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 57,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 57,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 538,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 57,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1651,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 57,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1818,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 58,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 58,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1363,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 58,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1947,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 58,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1958,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 59,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 59,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 190,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 59,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 193,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 59,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 607,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 60,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 60,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 29,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 60,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1987,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 60,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1984,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 61,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 61,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 813,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 61,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1513,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 61,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1111,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 62,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1984,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 62,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 62,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 405,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 62,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1105,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 63,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1986,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 63,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 513,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 63,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1073,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 63,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1549,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 64,
+      "policy": "uniform8",
+      "required": 0,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 64,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 64,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 472,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 64,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1243,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 65,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1985,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 65,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 65,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 552,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 65,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1723,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 66,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 66,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 345,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 66,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1487,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 66,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1523,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 67,
+      "policy": "uniform8",
+      "required": 5,
+      "excluded": 1995,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 67,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 58,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 67,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1590,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 67,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1766,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 68,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1988,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 68,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 68,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1006,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 68,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1418,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 69,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 69,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1935,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 69,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1965,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 69,
+      "policy": "q8-k4-v8",
+      "required": 3,
+      "excluded": 1988,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 70,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 70,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1789,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 70,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1898,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 70,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1948,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 71,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 71,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1243,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 71,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1778,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 71,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1887,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 72,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 72,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 747,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 72,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1887,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 72,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1978,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 73,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1993,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 73,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 595,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 73,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1957,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 73,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1652,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 74,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 74,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 2,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 74,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1826,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 74,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1971,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 75,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1992,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 75,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 32,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 75,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1877,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 75,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1963,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 76,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 76,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1121,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 76,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1697,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 76,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1731,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 77,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1974,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 77,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 18,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 77,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1193,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 77,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1499,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 78,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 78,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 78,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 889,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 78,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 929,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 79,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 79,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 116,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 79,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1759,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 79,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1804,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 80,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 80,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1527,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 80,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1873,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 80,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1965,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 81,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 81,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 944,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 81,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1562,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 81,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1809,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 82,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 82,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 575,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 82,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1695,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 82,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1711,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 83,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 83,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1136,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 83,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1950,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 83,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1976,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 84,
+      "policy": "uniform8",
+      "required": 0,
+      "excluded": 1985,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 84,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 84,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 22,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 84,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 194,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 85,
+      "policy": "uniform8",
+      "required": 5,
+      "excluded": 1995,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 85,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 251,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 85,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1774,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 85,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1782,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 86,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 86,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1551,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 86,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1791,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 86,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1876,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 87,
+      "policy": "uniform8",
+      "required": 1,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 87,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 158,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 87,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1203,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 87,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1941,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 88,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 88,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1398,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 88,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1943,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 88,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1972,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 89,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1990,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 89,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 829,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 89,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1306,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 89,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1841,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 90,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1994,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 90,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1883,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 90,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1983,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 90,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1989,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 91,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1989,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 91,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 5,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 91,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 335,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 91,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1363,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 92,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1993,
+      "box": true,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 92,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 67,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 92,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1465,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 92,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1295,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 93,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1990,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 93,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 112,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 93,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1372,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 93,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 94,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1993,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 94,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 8,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 94,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1732,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 94,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1386,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 95,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1992,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 95,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 95,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 95,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 825,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 96,
+      "policy": "uniform8",
+      "required": 3,
+      "excluded": 1991,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 96,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 217,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 96,
+      "policy": "q4-k8-v8",
+      "required": 1,
+      "excluded": 1227,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 96,
+      "policy": "q8-k4-v8",
+      "required": 1,
+      "excluded": 1778,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 97,
+      "policy": "uniform8",
+      "required": 4,
+      "excluded": 1992,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 97,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 97,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 229,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 97,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1705,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 98,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1990,
+      "box": false,
+      "cap": true,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 98,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 0,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 98,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 526,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 98,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 955,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 99,
+      "policy": "uniform8",
+      "required": 2,
+      "excluded": 1993,
+      "box": false,
+      "cap": false,
+      "pairs": true,
+      "direction": true
+    },
+    {
+      "image": 99,
+      "policy": "qkv4-balanced-r4",
+      "required": 0,
+      "excluded": 1,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 99,
+      "policy": "q4-k8-v8",
+      "required": 0,
+      "excluded": 1857,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    },
+    {
+      "image": 99,
+      "policy": "q8-k4-v8",
+      "required": 0,
+      "excluded": 1723,
+      "box": false,
+      "cap": false,
+      "pairs": false,
+      "direction": false
+    }
+  ],
+  "totals": {
+    "uniform8": {
+      "box": 25,
+      "cap": 34,
+      "pairs": 48,
+      "direction": 48
+    },
+    "q4-k8-v8": {
+      "box": 0,
+      "cap": 0,
+      "pairs": 1,
+      "direction": 1
+    },
+    "q8-k4-v8": {
+      "box": 0,
+      "cap": 1,
+      "pairs": 3,
+      "direction": 3
+    },
+    "qkv4-balanced-r4": {
+      "box": 0,
+      "cap": 0,
+      "pairs": 0,
+      "direction": 0
+    }
+  },
+  "anchors": 32
+}
