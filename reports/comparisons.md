@@ -46,6 +46,10 @@ shared receiver schedules on a branch-and-join graph.
 then crosses issue rate and placement and tests eligibility at two receivers.
 The dense K256 model stalls twice with aliasing but still beats K128 when
 its quantized output meets the receiver's tolerance.
+[Format decision deadlines](statistics/2026-12-19-format-decision-deadline/README.md)
+use the same fragment geometry and vary what the observer knows before
+placement. Compare the late oracle, reversible layouts and actual paid
+admission with the fixed wide route.
 
 ## Does panel order change how long data must stay live?
 
