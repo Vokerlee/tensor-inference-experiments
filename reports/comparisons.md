@@ -116,6 +116,12 @@ DMA contention. It exactly reproduces the tested tail-only finishes
 from the serial normalization scratch and remaining root interval.
 All tested nonzero-attempt prefix calendars lose even if their suffix
 is retimed while keeping the observed denominator time and admissions.
+[GRN checkpoint recomputation](statistics/2026-12-20-grn-checkpoint-recompute/README.md)
+prices replay of the actual 192-to-768 FC1 that produces the separate
+late-gradient fixture's saved operand. Saving the normalized norm
+avoids a full-spatial reduction, and the dense gradient still needs
+shared array programming and compatible strip assembly. The fixed
+retention control finishes earlier in all five timed scenarios.
 The [SANA residual bank replay](statistics/2026-12-20-sana-residual-bank-last-read/README.md)
 transfers last-read placement to a skip reused after a rounded vector
 join. The static two-bank placements reach the same 32-tick boundary
