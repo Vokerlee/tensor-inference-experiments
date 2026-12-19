@@ -1,0 +1,23 @@
+{
+  "witnesses": {
+    "shared_prefix": [
+      "1/18",
+      "1/81"
+    ],
+    "hidden_relu_error": "1/49"
+  },
+  "suite": {
+    "rows": 512,
+    "blocks_per_row": 3,
+    "tolerance": "1/32",
+    "unsafe_fixed_narrow": 98,
+    "accepted_blocks": {
+      "fixed-wide": 0,
+      "fixed-narrow": 1242,
+      "local": 768,
+      "signed": 984,
+      "exact-causal": 1100,
+      "offline": 1433
+    }
+  }
+}
