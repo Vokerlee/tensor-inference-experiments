@@ -42,7 +42,7 @@ def receiver(values, mode):
 
 
 def observation(values):
-    field = int.from_bytes(bytes([0]) * (LANES // 8), "little")
+    field = 0
     elevated = 0
     for index, value in enumerate(values):
         assert value in (1.0, HIGH)
@@ -84,6 +84,7 @@ def cost_model(rows, capacity, rate):
         "wide-recode": (2 * LANES, {"bf16", "fp8"}),
         "dual": (3 * LANES, {"bf16", "fp8"}),
         "bitset": (LANES + LANES // 8, {"bf16", "fp8"}),
+        "implicit-code": (LANES // 8, {"bf16", "fp8"}),
     }
     raw_read = ceil(2 * LANES / BYTES_PER_TICK)
     lane_pass = ceil(LANES / rate)
@@ -102,10 +103,11 @@ def cost_model(rows, capacity, rate):
             "wide-recode": lane_pass * int(certify) + lane_pass * int(mode == "fp8"),
             "dual": lane_pass,
             "bitset": lane_pass * (1 + int(mode == "bf16")),
+            "implicit-code": 2 * lane_pass,
         }[layout]
         if layout == "wide-recode" and mode == "fp8":
             read = ceil(2 * LANES / BYTES_PER_TICK)
-        if layout == "bitset" and mode == "bf16":
+        if (layout == "bitset" and mode == "bf16") or layout == "implicit-code":
             read = ceil(size / BYTES_PER_TICK)
         return raw_read + record_write + read + transform + compute[mode]
 
@@ -119,14 +121,15 @@ def cost_model(rows, capacity, rate):
                     yield time
 
     fixed = totals(lambda row: cost("wide", "bf16"))
-    late_options = {layout: totals(lambda row: min(choices(row, layout), default=10**9))
-                    for layout in ("wide", "wide-recode", "dual", "bitset")
+    late_options = {layout: totals(lambda row: min(choices(row, layout)))
+                    for layout in ("wide", "wide-recode", "dual", "bitset", "implicit-code")
                     if layouts[layout][0] <= capacity}
     early = totals(lambda row: min(choices(row)))
-    observers = {}
-    for layout in ("wide-recode", "dual", "bitset"):
+    observers, fallback = {}, {}
+    for layout in ("wide-recode", "dual", "bitset", "implicit-code"):
         if layouts[layout][0] > capacity:
             continue
+        fallback[layout] = cost(layout, "bf16", certify=True)
         observers[layout] = {
             observer: totals(lambda row: cost(
                 layout, "fp8" if row[key] else "bf16", certify=True,
@@ -138,7 +141,7 @@ def cost_model(rows, capacity, rate):
         assert all(not row["early_allows"] or row["safe"] for row in rows)
     return dict(capacity=capacity, lanes_per_tick=rate, fixed_bf16=fixed,
                 fixed_fp8_valid=all(row["safe"] for row in rows),
-                early_oracle=early, late_oracle_by_layout=late_options, observers=observers)
+                early_oracle=early, late_oracle_by_layout=late_options, observers=observers, fallback=fallback)
 
 
 def main():
