@@ -1,0 +1,305 @@
+{
+    "queue": {
+        "queue_pairs": 7,
+        "independently_addressed_bytes": 35840,
+        "norm": 29356
+    },
+    "graphs": [
+        {
+            "separate": false,
+            "early": false,
+            "branch": false,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": false,
+            "early": false,
+            "branch": false,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "update": 0,
+                "normalize": 2,
+                "gemm": 2,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": false,
+            "early": false,
+            "branch": true,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "branch": 3,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": false,
+            "early": false,
+            "branch": true,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "update": 0,
+                "normalize": 2,
+                "gemm": 2,
+                "branch": 3,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": false,
+            "early": false,
+            "branch": true,
+            "allocation": "snapshot",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "snapshot": 0,
+                "update": 5,
+                "gemm": 7,
+                "branch": 3,
+                "join": 12
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": false,
+            "early": true,
+            "branch": false,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": false,
+            "early": true,
+            "branch": false,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "update": 0,
+                "normalize": 2,
+                "gemm": 2,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": false,
+            "early": true,
+            "branch": true,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "branch": 3,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": false,
+            "early": true,
+            "branch": true,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "update": 0,
+                "normalize": 2,
+                "gemm": 2,
+                "branch": 3,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": false,
+            "early": true,
+            "branch": true,
+            "allocation": "snapshot",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "snapshot": 0,
+                "update": 5,
+                "gemm": 7,
+                "branch": 3,
+                "join": 12
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": false,
+            "branch": false,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": true,
+            "early": false,
+            "branch": false,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "normalize": 0,
+                "update": 0,
+                "gemm": 2,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": false,
+            "branch": true,
+            "allocation": "alias",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "branch": 3,
+                "update": 5,
+                "gemm": 7,
+                "join": 12
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": true,
+            "early": false,
+            "branch": true,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "normalize": 0,
+                "update": 0,
+                "gemm": 2,
+                "branch": 3,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": false,
+            "branch": true,
+            "allocation": "snapshot",
+            "finish": 13,
+            "starts": {
+                "normalize": 0,
+                "snapshot": 0,
+                "update": 5,
+                "gemm": 7,
+                "branch": 3,
+                "join": 12
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": true,
+            "branch": false,
+            "allocation": "alias",
+            "finish": 9,
+            "starts": {
+                "normalize": 0,
+                "update": 1,
+                "gemm": 3,
+                "join": 8
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": true,
+            "early": true,
+            "branch": false,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "normalize": 0,
+                "update": 0,
+                "gemm": 2,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": true,
+            "branch": true,
+            "allocation": "alias",
+            "finish": 12,
+            "starts": {
+                "normalize": 0,
+                "branch": 3,
+                "update": 4,
+                "gemm": 6,
+                "join": 11
+            },
+            "extra_vectors": 0
+        },
+        {
+            "separate": true,
+            "early": true,
+            "branch": true,
+            "allocation": "extra-slot",
+            "finish": 8,
+            "starts": {
+                "normalize": 0,
+                "update": 0,
+                "gemm": 2,
+                "branch": 3,
+                "join": 7
+            },
+            "extra_vectors": 1
+        },
+        {
+            "separate": true,
+            "early": true,
+            "branch": true,
+            "allocation": "snapshot",
+            "finish": 9,
+            "starts": {
+                "normalize": 0,
+                "snapshot": 0,
+                "update": 1,
+                "gemm": 3,
+                "branch": 3,
+                "join": 8
+            },
+            "extra_vectors": 1
+        }
+    ]
+}
