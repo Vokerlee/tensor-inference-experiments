@@ -1,10 +1,10 @@
-name: GRN retention service verification
-run-name: GRN retention service at ${{ github.sha }}
+name: GRN shared producer verification
+run-name: GRN shared producer at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/grn-retention-service-*
+            - ci/grn-shared-producer-*
 
 permissions:
     contents: read
@@ -43,18 +43,17 @@ jobs:
                       /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz
                       /scripts/audit_grn_reciprocal_retention.py
                       /scripts/audit_grn_retention_service.py
+                      /scripts/grn_shared_producer_service.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Audit finite retention lifetimes with paid work
+            - name: Replay charged FC1 and GRN to FC2 readiness
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python scripts/audit_grn_retention_service.py --output results/grn-retention-service/report.json.gz
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  timeout 240s python scripts/grn_shared_producer_service.py \
+                    --output results/grn-shared-producer
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  if [[ -d results/grn-retention-service ]]; then
-                      python scripts/research_log_capsule.py results/grn-retention-service
-                  fi
+                  python scripts/research_log_capsule.py results/grn-shared-producer

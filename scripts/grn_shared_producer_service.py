@@ -1,0 +1,213 @@
+"""Charge the archived GRN/FC2 prefix route for producing its inputs on FC1."""
+
+import argparse
+from itertools import permutations, product
+import json
+from math import ceil
+from pathlib import Path
+
+from audit_grn_retention_service import (
+    HEAD, HEAD_BYTES, K, MAX_COMPACT, RETURN, TAIL_BYTES, WIDE_PAIR, Service, choices,
+)
+
+
+ARENA = 56 * 1024
+ISSUE = 8
+LANES = 128
+ROOTS = 2
+SOURCE_SCRATCH = 6 * HEAD
+RESERVED = WIDE_PAIR + HEAD_BYTES + TAIL_BYTES + 2 * RETURN + SOURCE_SCRATCH + MAX_COMPACT
+LIMITS = (0, 1, 2, 4, 8, 16, 63)
+
+
+class ProducerReplay(Service):
+    """Replace exogenous ingress with FC1, activation and norm-update service."""
+
+    def __init__(self, packets, shared, switch, priorities, limit):
+        super().__init__(packets, "project-prefix", ARENA - RESERVED,
+                         0, ISSUE, LANES, ROOTS, "reuse")
+        self.shared = shared
+        self.switch = switch
+        self.priorities = priorities
+        self.limit = limit
+        self.source = None
+        self.source_end = None
+        self.last_matrix = None
+        self.arena_peak = 0
+        self.first_full = None
+
+    def source_width(self):
+        return HEAD if self.seen < self.rows else K - HEAD
+
+    def change_context(self, kind):
+        if not self.shared:
+            return 0
+        cost = self.switch if self.last_matrix and self.last_matrix != kind else 0
+        self.stats["context_switch_ticks"] += cost
+        self.last_matrix = kind
+        return cost
+
+    def start_source(self, tick):
+        if self.source or self.seen == 2 * self.rows or (self.shared and self.matrix):
+            return
+        width = self.source_width()
+        tiles = width // 128
+        if tiles not in (1, 2):
+            raise ValueError("the archived FC1 split no longer has the assumed geometry")
+        self.source = "matrix"
+        self.source_end = tick + tiles * self.issue + self.change_context("producer")
+        self.stats["producer_issues"] += tiles
+        if self.shared:
+            self.matrix = self.source_end, "producer", self.seen
+
+    def source_gelu(self, tick):
+        if self.source == "activation-ready" and self.vector is None:
+            self.source = "activation"
+            # One lane service unit is abstract. The charge covers activation
+            # and a represented norm update for each of the produced channels.
+            self.vector_start(tick, "producer-activation", self.seen, 4 * self.source_width())
+
+    def finish_source(self, tick):
+        phase, row = divmod(self.seen, self.rows)
+        self.source = None
+        self.source_end = None
+        size = HEAD_BYTES if phase == 0 else TAIL_BYTES
+        self.observe_arena()
+        (self.head if phase == 0 else self.tail)[row] = size
+        self.used += size
+        self.stats["ingress_write_bytes"] += size
+        self.seen += 1
+        if self.seen == self.rows:
+            self.head_ready = tick + ceil(HEAD / self.roots)
+        if self.seen == 2 * self.rows:
+            self.group_ready = max(tick, self.head_ready) + ceil(16 / self.roots)
+            self.scalar_ready = self.group_ready + ceil((K - HEAD) / self.roots) + 1
+
+    def start_receiver(self, tick):
+        if self.pre is None and self.prepared >= self.limit:
+            self.route = "raw"
+        else:
+            self.route = "project-prefix"
+        was_idle = self.matrix is None
+        super().start(tick)
+        if was_idle and self.matrix:
+            stop, action, row = self.matrix
+            self.matrix = stop + self.change_context("receiver"), action, row
+
+    def observe_arena(self):
+        pending = RETURN if self.matrix and self.matrix[1].startswith("final-") else 0
+        live = self.used + self.normalize_bytes + self.pair_bytes + self.output_bytes + pending
+        if self.source:
+            live += 6 * self.source_width()
+        self.arena_peak = max(live, self.arena_peak)
+        if live > ARENA:
+            raise ValueError("producer and receiver exceed the shared arena")
+
+    def execute(self):
+        for tick in range(1 + 128 * self.rows):
+            if self.output_bytes and self.merge is None and tick == self.link_end:
+                self.output_bytes = 0
+                self.done += 1
+                self.stats["return_bytes"] += RETURN
+                if self.first_full is None:
+                    self.first_full = tick
+                if self.done == self.rows:
+                    break
+            if self.matrix and self.matrix[0] == tick:
+                if self.matrix[1] == "producer":
+                    self.matrix = None
+                else:
+                    self.finish_matrix(tick)
+            if self.source == "matrix" and self.source_end == tick:
+                self.source = "activation-ready"
+            if self.vector and self.vector[0] == tick:
+                if self.vector[1] == "producer-activation":
+                    self.finish_source(tick)
+                    self.vector = None
+                else:
+                    self.finish_vector(tick)
+            self.observe_arena()
+            if self.priorities == "producer":
+                self.start_source(tick)
+                self.source_gelu(tick)
+                self.start_receiver(tick)
+            else:
+                self.start_receiver(tick)
+                self.start_source(tick)
+                self.source_gelu(tick)
+            self.observe_arena()
+        else:
+            raise ValueError("sampled cohort failed to drain")
+        if self.seen != 2 * self.rows or self.used or self.source or self.feedback_count_error():
+            raise ValueError("unfinished or imbalanced source and receiver")
+        return dict(finish=tick, first_full=self.first_full, scalar_ready=self.scalar_ready,
+                    head_ready=self.head_ready, peak=self.arena_peak, **self.stats)
+
+    def feedback_count_error(self):
+        return (self.stats["producer_issues"] != 3 * self.rows
+                or self.stats["return_bytes"] != RETURN * self.rows
+                or self.stats["final_issues"] != 3 * self.rows - 2 * self.stats["encoded_rows"])
+
+
+def exact_control(shared, root_ticks):
+    """Enumerate two certifiable rows over the suffix, root and matrix cut."""
+    outcomes = set()
+    for chosen in product((False, True), repeat=2):
+        tasks = [("final", row) for row in range(2)]
+        tasks.extend(("early", row) for row in range(2) if chosen[row])
+        if shared:
+            tasks.extend(("suffix", row) for row in range(2))
+        for order in permutations(tasks):
+            suffix = {} if shared else {0: 1, 1: 2}
+            early = set()
+            returns = []
+            tick = 0
+            for action, row in order:
+                if action == "suffix":
+                    if row and 0 not in suffix:
+                        break
+                    tick += 1
+                    suffix[row] = tick
+                elif action == "early":
+                    tick += 4
+                    early.add(row)
+                else:
+                    if len(suffix) != 2 or (chosen[row] and row not in early):
+                        break
+                    tick = max(tick, max(suffix.values()) + root_ticks)
+                    tick += 1 if chosen[row] else 3
+                    returns.append(tick)
+            else:
+                outcomes.add((min(returns), max(returns), sum(chosen)))
+    return sorted(outcomes)
+
+
+def run():
+    output = []
+    numerical = []
+    for block in range(3):
+        packets, hashes, _ = choices(block)
+        chosen = packets["project-prefix"]
+        numerical.append(dict(block=block, hashes=hashes, rows=len(chosen)))
+        for shared, priorities, limit in product((False, True), ("producer", "receiver"), LIMITS):
+            for switch in (0, ISSUE) if shared else (0,):
+                result = ProducerReplay(chosen, shared, switch, priorities, limit).execute()
+                output.append(dict(block=block, shared_matrix=shared, switch_ticks=switch,
+                                   priority=priorities, attempt_budget=limit, **result))
+    controls = [dict(shared_matrix=shared, root_ticks=root, outcomes=exact_control(shared, root))
+                for shared, root in product((False, True), (0, 4, 8))]
+    return dict(status="complete", arena=ARENA, issue_ticks=ISSUE,
+                vector_lane_terms_per_tick=LANES, roots_per_tick=ROOTS,
+                numerical=numerical, cases=output, controls=controls)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "result.json").write_text(json.dumps(run(), indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
