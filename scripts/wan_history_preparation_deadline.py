@@ -202,6 +202,31 @@ def online(packets, raw, requirement, request, incoming, budget, choice, port, l
     return dict(result, inspected=seen)
 
 
+def reduce_prefix(raw_peak, history, budget, request, port):
+    """Continue ascending K for one N128 output, with explicit partial returns."""
+    choices = ("wide", "narrow") if request == "both" else (request,)
+    state_bytes = len(choices) * RAW_BYTES
+    # After the earlier output's last read, every processed packet can be
+    # released on this two-output cut. The alternate partials stay live.
+    consumed = ceil_div(max(0, raw_peak + state_bytes - budget), RAW_BYTES)
+    if consumed > history:
+        return None
+    read_ticks = ceil_div(RAW_BYTES, port)
+    wide_issues = 2 if "wide" in choices else 0
+    narrow_issues = 1 if "narrow" in choices else 0
+    cast = narrow_issues
+    writes = len(choices) * read_ticks
+    pack_peak = history * RAW_BYTES + SLOTS + METADATA + state_bytes
+    settling_peak = raw_peak - consumed * RAW_BYTES + state_bytes
+    if max(pack_peak, settling_peak) > budget:
+        return None
+    return dict(preparation=consumed * (read_ticks + wide_issues + narrow_issues + cast) + writes,
+                port_only=consumed * read_ticks + writes, peak=max(pack_peak, settling_peak),
+                processed=consumed, fp32_state_bytes=state_bytes,
+                selected_late_state_read_ticks=read_ticks,
+                wide_issues=consumed * wide_issues, narrow_issues=consumed * narrow_issues)
+
+
 def run(archive):
     windows = []
     for case, packets, incoming in archived_packets(archive):
@@ -219,8 +244,11 @@ def window(case, packets, incoming, port, late):
     frontiers = {rule: dp(available, raw, frozenset(FORMATS if rule == "either"
                  else ("raw", rule))) for rule in SETUP}
     policies = []
+    partial_controls = []
     for budget in BUDGETS:
         for request in REQUESTS:
+            control = reduce_prefix(raw_peak, len(packets), budget, request, port)
+            partial_controls.append(dict(budget=budget, request=request, state=control))
             need = max(0, raw_peak - budget)
             for rule in SETUP:
                 best = optimal(frontiers[rule], raw, need, request, incoming, budget, late)
@@ -233,7 +261,7 @@ def window(case, packets, incoming, port, late):
                 raw_wide=(len(packets) + incoming) * raw.wide,
                 raw_narrow=(len(packets) + incoming) * raw.narrow + (late == "two_slot"),
                 frontier_sizes={k: len(v) for k, v in frontiers.items()},
-                policies=policies)
+                policies=policies, prefix_reduction=partial_controls)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
