@@ -163,6 +163,12 @@ allow every layout to exchange backing traffic for result-port service
 during the same timed QKV mapping. Complete K moves several passes'
 worth of bytes off DMA. At 32 B/tick its best remaining inventory bound
 still exceeds a feasible K-window calendar after both get the option.
+[SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
+separates K/N packet occupancy from quotient service and accuracy.
+Eleven BF16 packets replace twelve triples in the split layout,
+but the narrower issue count loses on wider backing. A
+quotient-centered bound admits some controlled FP8 head queries that
+unsigned error summaries cannot certify.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
