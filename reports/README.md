@@ -1,3 +1,26 @@
+# Experiment reports
+
+[Catalogue by date and incoming or outgoing links](catalogue/README.md) ·
+[Limitations and negative results](limitations-and-negative-results.md)
+
+## Adding a report
+
+Give each study a dated report or a dated directory with its own README
+under `statistics/`. Link to the exact earlier report and identify what you
+reuse, what changes and which control stays fixed. If the study starts a
+new comparison, state its baseline. Separate runs on the same capture
+from independent tests. Record the question, inputs, tolerances, resource
+model, replay command, artifacts, outcome, scope and conditions for revisiting
+a failure. Keep the report and its evidence reachable when a claim changes.
+
+Stage the new records first. Run `python3 scripts/report_catalogue.py` from
+the repository root and include the changed pages in the same commit.
+`python3 scripts/report_catalogue.py --check` verifies the generated pages.
+Only explicit relative Markdown links between dated records contribute
+to the link columns. Explain the scientific relationship in the report.
+
+## Earlier report summaries
+
 - [FP8 squared-budget triage](2026-12-14-fp8-squared-budget-triage.md):
   complete finite-codebook errors, explicit refinement and source-work ledgers,
   native-size padded boundaries and independently rejected corruptions.
