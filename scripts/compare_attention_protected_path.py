@@ -90,7 +90,7 @@ def plans(record, fallback):
     ticks = record["ticks"]
     catalog = fallback["catalog"]
     exact = [
-        (mode, row, tuple(catalog[packet[0]]), tuple(catalog[packet[1]])) if mode == "P" else (mode, row)
+        (mode, row, tuple(catalog[packet[0]]), tuple(catalog[packet[1]]) if packet[1] >= 0 else None) if mode == "P" else (mode, row)
         for mode, row, *packet in fallback["actions"]
     ]
     reference_graph = graph_for(exact, ticks)
