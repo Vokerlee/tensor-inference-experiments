@@ -32,9 +32,10 @@ def graph_for(actions, ticks):
     resident = None
     for action, row, *rest in actions:
         if action == "P":
-            (packet,) = rest
+            packet, keep = rest
+            assert keep in (packet, resident)
             trace.append((row, packet != resident))
-            resident = packet
+            resident = keep
     arcs, costs, issues, returns = prepare_graph(trace, 2, ticks, TIMING)
     p = r = 0
     prev = None
@@ -89,18 +90,18 @@ def plans(record, fallback):
     ticks = record["ticks"]
     catalog = fallback["catalog"]
     exact = [
-        (mode, row, tuple(catalog[packet[0]])) if mode == "P" else (mode, row)
+        (mode, row, tuple(catalog[packet[0]]), tuple(catalog[packet[1]])) if mode == "P" else (mode, row)
         for mode, row, *packet in fallback["actions"]
     ]
     reference_graph = graph_for(exact, ticks)
     reference, reference_starts = simulate(reference_graph, None, 0)
-    assert reference == fallback["done"] == record["baselines"][1]
+    assert reference == fallback["done"] == record["baselines"][1], (reference, fallback["done"], record["baselines"][1])
     result = []
     for path, bounds in record["paths"]:
         if not all(row[-1] <= limit for row, limit in zip(bounds, record["limits"], strict=True)):
             continue
         path = list(map(tuple, path))
-        chosen = [("P", row, packet) for packet in path for row in (0, 1)] + [("R", 0), ("R", 1)]
+        chosen = [("P", row, packet, packet) for packet in path for row in (0, 1)] + [("R", 0), ("R", 1)]
         if chosen == exact:
             continue
         common = longest_common(exact, chosen)
@@ -118,8 +119,8 @@ def plans(record, fallback):
         fastest, _ = simulate(candidate_graph, None, 0)
         if fastest >= reference:
             continue
-        observed = {(row, packet) for action, row, packet in chosen[:-2] if packet[2] == "direct"}
-        selected = {(row, packet) for action, row, packet in chosen[:common] if action == "P"}
+        observed = {(row, packet) for action, row, packet, _ in chosen[:-2] if packet[2] == "direct"}
+        selected = {(a[1], a[2]) for a in chosen[:common] if a[0] == "P"}
         # Every previously selected common packet is identical by
         # construction. Only the unresolved narrow spans need scanning
         # for selection of this predeclared candidate.
