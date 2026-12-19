@@ -1,0 +1,92 @@
+{
+    "baseline": {
+        "end": 28612,
+        "norm": 29356,
+        "min_slack": 178
+    },
+    "alias": {
+        "end": 28612,
+        "norm": 29356,
+        "min_slack": 178
+    },
+    "rhs_loads": 1536,
+    "negative": {
+        "releases": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33
+        ],
+        "conflicts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+        ]
+    },
+    "dense": {
+        "releases": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33
+        ],
+        "conflicts": [
+            7
+        ]
+    },
+    "slack": {
+        "releases": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33
+        ],
+        "conflicts": []
+    },
+    "branch": {
+        "releases": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            34
+        ],
+        "conflicts": [
+            7
+        ]
+    },
+    "contention": {
+        "releases": [
+            6,
+            10,
+            14,
+            18,
+            22,
+            26,
+            30,
+            34
+        ],
+        "conflicts": [
+            7
+        ]
+    },
+    "fp32_scalar_vectors": 64
+}

@@ -32,6 +32,14 @@ reading prepared data. It leaves the cost of preparing the representation open.
 | [LTX decision timing](statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](statistics/2026-12-18-ltx-before-gemm-observers/README.md) | Start with known eligibility for im2col and Winograd. Then fit decisions on four operators and hold out the fifth in rotation. Every tested score family accepts at least one invalid region. The operators come from one capture. |
 | [Wan overlap](statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](statistics/2026-12-18-overlap-rounding-support/README.md) → [address deadlines](statistics/2026-12-18-overlap-address-deadline/README.md) | Separate disagreement between uses of a shared value from the lost original value. Hold codes fixed and vary which addresses can still be inspected. This is a separate ambiguity test. It supplies no accuracy estimate for LTX. |
 
+## Can a vector stage read the working storage in place?
+
+The [in-place pair replay](statistics/2026-12-19-inverse-pair-reuse/README.md)
+reuses the streamed inverse's two working vectors after their last read.
+On the original call 1 issue stream it retains 29,356 modeled ticks while
+reducing the named reservation from 36 to 28 KiB. Shorter issue intervals,
+an extra reader or shared consumer service can invalidate the reuse.
+
 ## Does panel order change how long data must stay live?
 
 [Finite SANA intervals](statistics/2026-12-18-sana-finite-gate-intervals/README.md)
