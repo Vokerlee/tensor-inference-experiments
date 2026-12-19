@@ -25,6 +25,13 @@ removes that temporary and adds LTX inputs. Both original BF16 words and
 requested narrow symbols must agree. Any remaining tick difference concerns
 reading prepared data. It leaves the cost of preparing the representation open.
 
+[Pooled accumulator tails](statistics/2026-12-20-pooled-accumulator-tail/README.md)
+isolate whether sharing RAW tails saves capacity beyond known panel placement.
+On 24 original LTX samples, both replay orders require the same number of
+slots as the static per-panel assignment. The raw stress needs a slot per
+panel. A smaller pool preserves the FP32 result by paying for backing reads
+and writes.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
