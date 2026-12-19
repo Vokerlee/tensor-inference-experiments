@@ -6,7 +6,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from retained_bf16_packet import RAW_BYTES, encode_exponent, encode_prefix
+from retained_bf16_packet import (
+    PREFIX, PREFIX_BYTES, RAW_BYTES, decode, e4m3_prefix, encode_exponent, encode_prefix,
+)
 from wan_history_preparation_deadline import (
     METADATA, SLOTS, ceil_div, dp, online, optimal, options,
 )
@@ -50,7 +52,12 @@ def extract_rows(directory):
         packets = []
         for source in prefixes:
             lanes = tuple(int(word) for word in source)
-            packets.append((encode_exponent(lanes), encode_prefix(lanes)))
+            exponent, prefix = encode_exponent(lanes), encode_prefix(lanes)
+            if decode(exponent) != lanes or decode(prefix) != lanes:
+                raise ValueError("the reversible packet changed captured BF16 words")
+            if prefix[0] == PREFIX and prefix[:PREFIX_BYTES] != e4m3_prefix(lanes):
+                raise ValueError("direct prefix differs from canonical E4M3 codes")
+            packets.append((exponent, prefix))
         yield call, packets, n // 128
 
 
@@ -96,7 +103,7 @@ def backing_control(deficit):
                 subsequent_reload_serial=local + backing, backing_bytes=count * RAW_BYTES)
 
 
-def grouped_receiver(panels, packets, read_ticks):
+def grouped_receiver(panels, packets, read_ticks, reload_ticks=0):
     """Minimize serialized operand reads and FP32 feedback in a static menu."""
     # A singleton panel can complete the K loop in the sole core context.
     # A larger group reads each operand packet once and saves its partial
@@ -109,11 +116,13 @@ def grouped_receiver(panels, packets, read_ticks):
         for width in range(1, count + 1):
             feedback = feedback_per_panel * width if width > 1 else 0
             before, groups = best[count - width]
-            choices.append((before + read_ticks + feedback, groups + (width,)))
+            choices.append((before + read_ticks + reload_ticks + feedback, groups + (width,)))
         best.append(min(choices, key=lambda row: (row[0], len(row[1]))))
     service, groups = best[-1]
     direct = len(groups) * read_ticks
-    return dict(service=service, groups=groups, operand_ticks=direct, feedback_ticks=service-direct)
+    reload_total = len(groups) * reload_ticks
+    return dict(service=service - reload_total, groups=groups, operand_ticks=direct,
+                feedback_ticks=service - direct - reload_total, late_reload=reload_total)
 
 
 def delayed_plans(raw, packed, panels, packets):
@@ -121,17 +130,17 @@ def delayed_plans(raw, packed, panels, packets):
     spill = backing_control(DEFICIT)
     for mode in ("wide", "narrow"):
         ordinary_read = packets * getattr(raw, mode) + int(mode == "narrow")
-        # Reload a backed operand before its ordered read. Count it once if
-        # cached in the original history slots, with all downstream orders
-        # granted the same backing access. Ignore contention with RHS DMA.
+        # Give each group the same staged reload opportunity. In the
+        # winning one-group control, a spilled packet is reloaded once.
+        schedule = grouped_receiver(panels, packets, ordinary_read,
+                                    reload_ticks=spill["subsequent_reload_serial"])
         result.append(dict(mode=mode, placement="spill", preparation=spill["preparation_serial"],
-                           late_reload=spill["subsequent_reload_serial"],
-                           **grouped_receiver(panels, packets, ordinary_read)))
+                           **schedule))
         for kind, selection in packed.items():
             ready = selection["source_order"]
             if ready:
                 result.append(dict(mode=mode, placement=kind, preparation=ready["preparation"],
-                                   late_reload=0, **grouped_receiver(
+                                   **grouped_receiver(
                                        panels, packets, ready["late_" + mode])))
     return result
 
