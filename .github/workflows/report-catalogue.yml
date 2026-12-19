@@ -14,4 +14,8 @@ jobs:
             - uses: actions/checkout@v4
               with:
                   persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/report_catalogue.py
+                      /reports/**/*.md
             - run: python3 scripts/report_catalogue.py --check
