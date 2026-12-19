@@ -23,14 +23,22 @@ def totals(rows, profile, cap):
     name = f"{bandwidth}:{gap}:{lead}:{duplex}:"
     divisor = str(denominator)
     out = dict(fixed_wide=0, oracle=0, packed_serial=0, prefix_serial=0, packed_overlap=0, prefix_overlap=0)
+    out["fixed_narrow"] = 0
     for row in rows:
         packed, prefix = (row["profiles"][name + layout] for layout in LAYOUTS)
         assert all(candidate["capacity"] <= cap for candidate in (packed, prefix))
-        exact = "narrow" if row["exact"][divisor] else "wide"
+        admissible = row["exact"][divisor]
+        if not admissible or packed["static_narrow_capacity"] > cap:
+            out["fixed_narrow"] = None
+        elif out["fixed_narrow"] is not None:
+            out["fixed_narrow"] += packed["static_narrow"]
         checked = "narrow" if row["pilot"][divisor] else "wide"
         fixed_wide = packed["static"]
         out["fixed_wide"] += fixed_wide
-        out["oracle"] += min(fixed_wide, packed[exact], prefix[exact])
+        choices = [fixed_wide, packed["wide"], prefix["wide"]]
+        if admissible:
+            choices.extend((packed["narrow"], prefix["narrow"]))
+        out["oracle"] += min(choices)
         for layout, measured in (("packed", packed), ("prefix", prefix)):
             out[layout + "_serial"] += measured["pilot_" + checked]
             out[layout + "_overlap"] += measured["overlap_" + checked]

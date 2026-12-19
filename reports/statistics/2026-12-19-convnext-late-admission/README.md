@@ -30,8 +30,11 @@ The reversible software control keeps the exact BF16 fields in a
 streaming, lane-interleaved packet and carries the E4M3 scale. It can
 reconstruct wide lanes or produce E4M3 in a single fused decode/round step.
 Test an irreversible fixed E4M3 layout as a retrospective control only
-if every evaluated row meets the same tolerance. One of the 47 held
-rows fails even at 1/32.
+if every evaluated row meets the same tolerance. All 47 held rows pass at 1/32 and 1/64.
+Two fail at 1/128. This control assumes the right to discard the original
+early and checks eligibility retrospectively on the cohort. It gives no
+guarantee on unseen rows. If an exact future request remains possible,
+only the reversible layouts and unmodified BF16 satisfy that contract.
 
 One 256-lane packet requires one K256 narrow issue or two K128 wide issues.
 Count ticks to the last issue using a single read port, modeled vector
@@ -61,19 +64,22 @@ no added difference for the array drain or downstream path.
 | Disjoint held rows | 47 | 47, 47, 45 | 20, 0, 0 |
 
 The table sums ticks across the independent held rows. The perfect
-admission oracle picks the best legal route for each row in the
-declared menu, including raw BF16. Preparation work remains charged.
+admission oracle picks the fastest admissible wide or narrow route
+from the two reversible layouts and raw BF16 for each row, including
+the choice of layout before preparation. This gives it advance
+information about both admission and storage. Fixed E4M3 is reported
+separately. A dash indicates a violation on the held cohort. Preparation work remains charged.
 The pilot columns give ideal overlap with preparation. Serial pilot
 timings and the full profile sweep are in the capsule.
 
-| B/tick, gap, lead | Packing ports | Tolerance | Fixed BF16 | Perfect admission | Pilot, packed BF16 | Pilot, E4M3 prefix |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| 32, 1, 0 | Separate | 1/128 | 2,256 | 2,256 | 4,136 | 4,278 |
-| 32, 1, 64 | Separate | 1/32 | 2,256 | 1,269 | 1,880 | 1,701 |
-| 128, 1, 64 | Shared | 1/32 | 564 | 423 | 611 | 531 |
-| 256, 1, 64 | Shared | 1/128 | 282 | 282 | 341 | 423 |
-| 256, 8, 64 | Shared | 1/32 | 1,927 | 846 | 1,515 | 1,521 |
-| 256, 8, 64 | Shared | 1/128 | 1,927 | 892 | 1,979 | 2,021 |
+| B/tick, gap, lead | Packing ports | Tolerance | Fixed BF16 | Fixed E4M3 | Perfect admission | Pilot, packed BF16 | Pilot, E4M3 prefix |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 32, 1, 0 | Separate | 1/128 | 2,256 | — | 2,256 | 4,136 | 4,278 |
+| 32, 1, 64 | Separate | 1/32 | 2,256 | 1,269 | 1,269 | 1,880 | 1,701 |
+| 128, 1, 64 | Shared | 1/32 | 564 | 423 | 423 | 611 | 531 |
+| 256, 1, 64 | Shared | 1/128 | 282 | — | 282 | 341 | 423 |
+| 256, 8, 64 | Shared | 1/32 | 1,927 | 846 | 846 | 1,515 | 1,521 |
+| 256, 8, 64 | Shared | 1/128 | 1,927 | — | 892 | 1,979 | 2,021 |
 
 Without lookahead, no legal row in the declared menu improves on raw
 BF16 for the first profile even with free perfect admission. At
@@ -83,9 +89,11 @@ gap restores a strong ideal opportunity, yet at 1/128 the tested
 certificate never permits it. Increasing the precision of the
 observation can only help in the latter kind of case.
 
-At 128 B/tick and 1/32, early preparation and ideal observation overlap
-produce a modeled **33-tick** advantage over fixed BF16 across all 47
-rows. The same prefix policy costs **860 ticks** with serial
+At 1/32 the fixed E4M3 control matches the oracle on all three
+reported profiles. At 128 B/tick it takes 423 ticks, compared with
+531 for the prefix policy with ideal overlap and 564 for fixed BF16.
+The observed savings against BF16 alone therefore give no evidence
+that adaptive precision improves on the best eligible fixed mode. The same prefix policy costs **860 ticks** with serial
 preparation and pilot work. At 256 B/tick and gap eight, the packed
 software control beats the prefix policy under the same successful
 admissions despite the prefix's better narrow read. The extra wide
@@ -104,6 +112,9 @@ inference quality remain outside the experiment.
 python3 scripts/audit_late_convnext_admission.py --output /tmp/convnext-admission.json.gz
 python3 reports/statistics/2026-12-19-convnext-late-admission/summarize.py /tmp/convnext-admission.json.gz
 ```
+
+[Fixed-control audit](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50471758416)
+recomputed both cohorts from the archived capsule.
 
 [Hosted CPU run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50420426718),
 [result capsule](evidence.zip) and [hosted log](hosted-log.json.gz).
