@@ -1,13 +1,17 @@
 """Charge the archived GRN/FC2 prefix route for producing its inputs on FC1."""
 
 import argparse
+from fractions import Fraction
 from itertools import permutations, product
 import json
 from math import ceil
 from pathlib import Path
 
 from audit_grn_retention_service import (
-    COMPONENTS, HEAD, HEAD_BYTES, K, MAX_COMPACT, RETURN, TAIL_BYTES, WIDE_PAIR, Service, choices,
+    COMPONENTS, GRID, HEAD, HEAD_BYTES, K, MAX_COMPACT, PICKS, PIVOTS, RETURN,
+    TAIL_BYTES, WIDE_PAIR, Service, choices, difference, dot, gram, partials,
+    reciprocal_bounds, represented_norms, round_binary, rounded_word, source_data,
+    square_limit, units,
 )
 
 
@@ -15,6 +19,7 @@ ARENA = 56 * 1024
 ISSUE = 8
 LANES = 128
 ROOTS = 2
+WIDE_MODE = "fp32+fp32"
 SOURCE_SCRATCH = 6 * HEAD
 RESERVED = WIDE_PAIR + HEAD_BYTES + TAIL_BYTES + 2 * RETURN + SOURCE_SCRATCH + MAX_COMPACT
 LIMITS = (0, 1, 2, 4, 8, 16, 63)
@@ -23,7 +28,7 @@ LIMITS = (0, 1, 2, 4, 8, 16, 63)
 class ProducerReplay(Service):
     """Replace exogenous ingress with FC1, activation and norm-update service."""
 
-    def __init__(self, packets, shared, switch, priorities, limit, window, roots):
+    def __init__(self, packets, shared, switch, priorities, limit, window, roots, wide):
         super().__init__(packets, "project-prefix", ARENA - RESERVED,
                          0, ISSUE, LANES, roots, "reuse")
         self.shared = shared
@@ -31,6 +36,7 @@ class ProducerReplay(Service):
         self.priorities = priorities
         self.limit = limit
         self.window = window
+        self.wide = wide
         self.last_source_tick = None
         self.first_attempt = None
         self.source = None
@@ -93,8 +99,8 @@ class ProducerReplay(Service):
             # At this boundary FC1 has no further issues. The available
             # interval and all three service lengths are already known.
             switch = self.switch if self.shared and self.last_matrix == "producer" else 0
-            attempt_ticks = (ceil(HEAD / self.lanes) + 4 * self.issue + switch
-                             + ceil((128 + len(COMPONENTS) * 5 * 128) / self.lanes))
+            encode = 0 if self.wide else ceil((128 + len(COMPONENTS) * 5 * 128) / self.lanes)
+            attempt_ticks = ceil(HEAD / self.lanes) + 4 * self.issue + switch + encode
             available = (available and self.scalar_ready is not None
                          and tick + attempt_ticks <= self.scalar_ready
                          and self.vector is None and self.matrix is None)
@@ -106,6 +112,22 @@ class ProducerReplay(Service):
         if was_idle and self.matrix:
             stop, action, row = self.matrix
             self.matrix = stop + self.change_context("receiver"), action, row
+
+    def finish_matrix(self, tick):
+        _, action, row = self.matrix
+        if not self.wide or action != "projection":
+            super().finish_matrix(tick)
+            return
+        size, label = self.packets[row]
+        if label == WIDE_MODE:
+            self.used += size - self.head[row]
+            self.head[row] = size
+            self.mode[row] = label
+            self.stats["encoded_rows"] += 1
+        self.matrix = None
+        self.prepared += 1
+        self.pre = None
+        self.pair_bytes = 0
 
     def observe_arena(self):
         pending = RETURN if self.matrix and self.matrix[1].startswith("final-") else 0
@@ -196,22 +218,51 @@ def exact_control(shared, root_ticks):
     return sorted(outcomes)
 
 
+def certified_wide(block):
+    """Offline certificate for the unencoded FP32 pair on the same interval."""
+    values, unit, weights, _, gamma, _, _ = source_data(block)
+    norms, energy = represented_norms(values, unit)
+    coeff = [units(rounded_word(gain * norm)) for gain, norm in zip(gamma, norms, strict=True)]
+    bounds, _ = reciprocal_bounds(HEAD, unit, norms, energy)
+    matrix_unit = unit / (GRID**2 * PIVOTS)
+    results = []
+    for i in PICKS:
+        full = values[i*K:(i+1)*K]
+        base, slope = partials(weights, coeff, full, range(HEAD))
+        budget = Fraction(dot(base, base), 128**2)
+        base = [v * GRID * PIVOTS for v in base]
+        slope = [v * PIVOTS for v in slope]
+        delta_base = difference([round_binary(v, matrix_unit, 24) for v in base], base)
+        delta_slope = difference([round_binary(v, matrix_unit, 24) for v in slope], slope)
+        passed = square_limit(gram(delta_base, delta_slope), bounds["prefix"], 0) <= budget
+        results.append((WIDE_PAIR, WIDE_MODE) if passed else (HEAD_BYTES, "raw-bf16"))
+    return results
+
+
 def run():
     output = []
     numerical = []
     for block in range(3):
         packets, hashes, _ = choices(block)
         chosen = packets["project-prefix"]
-        numerical.append(dict(block=block, hashes=hashes, rows=len(chosen)))
+        wide_choices = certified_wide(block)
+        numerical.append(dict(block=block, hashes=hashes, rows=len(chosen),
+                              wide_certified=sum(label == WIDE_MODE for _, label in wide_choices)))
         for shared, priorities, limit in product((False, True), ("producer", "receiver"), LIMITS):
             for switch in (0, ISSUE) if shared else (0,):
                 for window in ("prefix", "tail"):
                     for roots in (ROOTS, 8) if window == "tail" else (ROOTS,):
                         result = ProducerReplay(chosen, shared, switch, priorities, limit,
-                                                window, roots).execute()
+                                                window, roots, False).execute()
                         output.append(dict(block=block, shared_matrix=shared, switch_ticks=switch,
                                            priority=priorities, attempt_budget=limit, window=window,
-                                           roots_per_tick=roots, **result))
+                                           roots_per_tick=roots, representation="compact", **result))
+                        if window == "tail" and limit in (1, 2):
+                            wide_result = ProducerReplay(wide_choices, shared, switch, priorities,
+                                                         limit, window, roots, True).execute()
+                            output.append(dict(block=block, shared_matrix=shared, switch_ticks=switch,
+                                               priority=priorities, attempt_budget=limit, window=window,
+                                               roots_per_tick=roots, representation="wide", **wide_result))
     controls = [dict(shared_matrix=shared, root_ticks=root, outcomes=exact_control(shared, root))
                 for shared, root in product((False, True), (0, 4, 8))]
     return dict(status="complete", arena=ARENA, issue_ticks=ISSUE,
