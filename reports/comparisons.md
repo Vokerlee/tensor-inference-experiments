@@ -42,6 +42,10 @@ an extra reader or shared consumer service can invalidate the reuse.
 The [static controls](statistics/2026-12-19-last-read-static-controls/README.md)
 size a seven-pair queue on the fixed calendar and enumerate independent and
 shared receiver schedules on a branch-and-join graph.
+[Format and last read](statistics/2026-12-19-format-and-last-read/README.md)
+then crosses issue rate and placement and tests eligibility at two receivers.
+The dense K256 model stalls twice with aliasing but still beats K128 when
+its quantized output meets the receiver's tolerance.
 
 ## Does panel order change how long data must stay live?
 

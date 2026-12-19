@@ -1,0 +1,224 @@
+{
+    "timing": [
+        {
+            "mode": "bf16",
+            "alias": false,
+            "gap": 0,
+            "finish": 778,
+            "stalls": 0,
+            "result_bytes": 36864,
+            "conflicts": []
+        },
+        {
+            "mode": "bf16",
+            "alias": false,
+            "gap": 2,
+            "finish": 780,
+            "stalls": 0,
+            "result_bytes": 36864,
+            "conflicts": []
+        },
+        {
+            "mode": "bf16",
+            "alias": true,
+            "gap": 0,
+            "finish": 778,
+            "stalls": 0,
+            "result_bytes": 28672,
+            "conflicts": []
+        },
+        {
+            "mode": "bf16",
+            "alias": true,
+            "gap": 2,
+            "finish": 780,
+            "stalls": 0,
+            "result_bytes": 28672,
+            "conflicts": []
+        },
+        {
+            "mode": "fp8",
+            "alias": false,
+            "gap": 0,
+            "finish": 394,
+            "stalls": 0,
+            "result_bytes": 36864,
+            "conflicts": []
+        },
+        {
+            "mode": "fp8",
+            "alias": false,
+            "gap": 2,
+            "finish": 396,
+            "stalls": 0,
+            "result_bytes": 36864,
+            "conflicts": []
+        },
+        {
+            "mode": "fp8",
+            "alias": true,
+            "gap": 0,
+            "finish": 396,
+            "stalls": 2,
+            "result_bytes": 28672,
+            "conflicts": [
+                {
+                    "row": 3,
+                    "tile": 7,
+                    "tick": 312,
+                    "until": 314
+                }
+            ]
+        },
+        {
+            "mode": "fp8",
+            "alias": true,
+            "gap": 2,
+            "finish": 396,
+            "stalls": 0,
+            "result_bytes": 28672,
+            "conflicts": []
+        }
+    ],
+    "receivers": {
+        "shifted": {
+            "bf16": {
+                "contrast": 0.0,
+                "relu": 3.0,
+                "projection": 774.0
+            },
+            "fp8": {
+                "contrast": 0.0,
+                "relu": 0.0,
+                "projection": 768.0
+            }
+        },
+        "exact": {
+            "bf16": {
+                "contrast": 0.0,
+                "relu": 0.0,
+                "projection": 768.0
+            },
+            "fp8": {
+                "contrast": 0.0,
+                "relu": 0.0,
+                "projection": 768.0
+            }
+        }
+    },
+    "menu": [
+        {
+            "receiver": "contrast",
+            "limit_kib": 28,
+            "conversion": 0,
+            "finish": 396,
+            "result_bytes": 28672,
+            "mode": "fp8",
+            "alias": true
+        },
+        {
+            "receiver": "contrast",
+            "limit_kib": 28,
+            "conversion": 192,
+            "finish": 588,
+            "result_bytes": 28672,
+            "mode": "fp8",
+            "alias": true
+        },
+        {
+            "receiver": "contrast",
+            "limit_kib": 28,
+            "conversion": 400,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "contrast",
+            "limit_kib": 36,
+            "conversion": 0,
+            "finish": 394,
+            "result_bytes": 36864,
+            "mode": "fp8",
+            "alias": false
+        },
+        {
+            "receiver": "contrast",
+            "limit_kib": 36,
+            "conversion": 192,
+            "finish": 586,
+            "result_bytes": 36864,
+            "mode": "fp8",
+            "alias": false
+        },
+        {
+            "receiver": "contrast",
+            "limit_kib": 36,
+            "conversion": 400,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 28,
+            "conversion": 0,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 28,
+            "conversion": 192,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 28,
+            "conversion": 400,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 36,
+            "conversion": 0,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 36,
+            "conversion": 192,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        },
+        {
+            "receiver": "relu",
+            "limit_kib": 36,
+            "conversion": 400,
+            "finish": 778,
+            "result_bytes": 28672,
+            "mode": "bf16",
+            "alias": true
+        }
+    ],
+    "archive_queue_control": {
+        "queue_pairs": 7,
+        "independently_addressed_bytes": 35840,
+        "norm": 29356
+    }
+}
