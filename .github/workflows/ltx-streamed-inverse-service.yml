@@ -1,10 +1,10 @@
-name: LTX streamed inverse service
-run-name: LTX streamed inverse service
+name: LTX pair bank service
+run-name: LTX pair bank service
 
 on:
     push:
         branches:
-            - ci/ltx-streamed-inverse-service-*
+            - ci/ltx-pair-banks-*
 
 permissions:
     contents: read
@@ -24,6 +24,8 @@ jobs:
                   sparse-checkout: |
                       /.github/workflows/ltx-streamed-inverse-service.yml
                       /scripts/audit_ltx_streamed_inverse_service.py
+                      /scripts/replay_inverse_pair_reuse.py
+                      /scripts/compare_inverse_pair_banks.py
                       /scripts/receiver_service_admission.py
                       /scripts/inverse_state_schedule.py
                       /scripts/ltx_banked_lowering_schedule.py
@@ -44,7 +46,7 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python scripts/audit_ltx_streamed_inverse_service.py --output results/ltx-streamed-inverse-service/report.json.gz
+                  /usr/bin/time -v timeout 240s python scripts/compare_inverse_pair_banks.py
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
