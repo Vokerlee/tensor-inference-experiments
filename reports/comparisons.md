@@ -60,6 +60,12 @@ while equal early codes can leave the ordinary adaptive plane ambiguous.
 Reuse lowers backing service in one profile and still loses to direct
 under the matched static calendar.
 
+[Endpoint action sets](statistics/2026-12-20-wan-endpoint-actions/README.md)
+hold early codes fixed and compare feasible plans after RMSNorm or temporal
+contrast. Matched residual sums can hide a change in minimum matrix issues.
+With the raw source retained, the tested calendars give no corresponding
+deadline gap. Releasing it removes the common action in some regions.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
