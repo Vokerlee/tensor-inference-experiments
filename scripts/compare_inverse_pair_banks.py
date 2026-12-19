@@ -32,23 +32,28 @@ class Calendar:
 
     def allocate(self, earliest, reads, writes):
         ports = self.ports
-        demand = Counter()
-        for role, vectors in (("read", reads), ("write", writes)):
+        reads_by_bank, writes_by_bank = Counter(), Counter()
+        for totals, vectors in ((reads_by_bank, reads), (writes_by_bank, writes)):
             for pair, word in vectors:
-                for bank, size in self.vector(pair, word).items():
-                    demand[bank, role if ports.split else "shared"] += size
-        duration = max((ceil(amount / ports.width) for amount in demand.values()), default=1)
-        # Shared read-modify-write needs its reads before the final writes;
-        # reserve a contiguous service envelope and preserve the original
-        # vector-level dependencies across envelopes.
+                totals.update(self.vector(pair, word))
+        read_beats = max((ceil(amount / ports.width) for amount in reads_by_bank.values()), default=0)
+        write_beats = max((ceil(amount / ports.width) for amount in writes_by_bank.values()), default=0)
+        # One-beat split ports can read at the beginning and write at
+        # the end of one tick. Multibeat updates use read and write phases.
+        write_offset = 0 if ports.split and read_beats <= 1 and write_beats <= 1 else read_beats
+        duration = max(1, read_beats, write_offset + write_beats)
+        beats = []
+        for phase, totals, offset in (("read", reads_by_bank, 0), ("write", writes_by_bank, write_offset)):
+            role = phase if ports.split else "shared"
+            for bank, amount in totals.items():
+                beats.extend((offset + beat, bank, role, min(ports.width, amount - beat * ports.width))
+                             for beat in range(ceil(amount / ports.width)))
         tick = earliest
-        while any(self.used[cycle, bank, role] + min(ports.width, amount - beat * ports.width) > ports.width
-                  for (bank, role), amount in demand.items()
-                  for beat, cycle in enumerate(range(tick, tick + ceil(amount / ports.width)))):
+        while any(self.used[tick + beat, bank, role] + size > ports.width
+                  for beat, bank, role, size in beats):
             tick += 1
-        for (bank, role), amount in demand.items():
-            for beat in range(ceil(amount / ports.width)):
-                self.used[tick + beat, bank, role] += min(ports.width, amount - beat * ports.width)
+        for beat, bank, role, size in beats:
+            self.used[tick + beat, bank, role] += size
         return tick, duration
 
 
