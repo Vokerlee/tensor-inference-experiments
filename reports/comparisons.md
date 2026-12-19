@@ -42,6 +42,9 @@ an extra reader or shared consumer service can invalidate the reuse.
 The [static controls](statistics/2026-12-19-last-read-static-controls/README.md)
 size a seven-pair queue on the fixed calendar and enumerate independent and
 shared receiver schedules on a branch-and-join graph.
+[Finite bank service](statistics/2026-12-19-ltx-pair-bank-service/README.md)
+allows a four-pair queue to change the calendar. It fits in 32 KiB and
+recovers most of the aliased plan's observed throughput.
 [Format and last read](statistics/2026-12-19-format-and-last-read/README.md)
 then crosses issue rate and placement and tests eligibility at two receivers.
 The dense K256 model stalls twice with aliasing but still beats K128 when
