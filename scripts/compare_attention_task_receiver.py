@@ -86,7 +86,7 @@ def exact_prefix(lower, upper, selected):
     inside[selected] = True
     fixed_set = lower[selected].min() > upper[~inside].max()
     fixed_order = fixed_set and bool(np.all(lower[selected[:-1]] > upper[selected[1:]]))
-    return bool(fixed_set), fixed_order
+    return bool(fixed_set), bool(fixed_order)
 
 
 def fixed_vote(lower, upper, selected, labels, target):
