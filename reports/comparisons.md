@@ -65,6 +65,10 @@ The [Wan reuse control](statistics/2026-12-19-wan-reused-tail-check/README.md)
 checks whether full projection forwarding realizes such an opportunity.
 Even a free gate and independently scheduled tails tie or lose to the
 best fixed plan on this receiver and schedule.
+[Protected attention packet paths](statistics/2026-12-19-attention-protected-path/README.md)
+extend the deadline comparison to a shared preparation prefix. A raw
+retention cap can rule out a switch even when the observation can be
+hidden behind that prefix.
 
 ## Does panel order change how long data must stay live?
 
