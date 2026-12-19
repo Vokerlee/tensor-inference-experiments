@@ -17,8 +17,9 @@ Both rows arrive in alternating BF16 lanes through an independent
 in ingress order at 16 lanes/tick. The decision gates the first
 operation that differs across outcomes. Every source value needed by
 either continuation is stored in exact BF16 until consumed by the
-last relevant preparation. Compare a 4 KiB usable backing budget with
-2 KiB. Include the same arrivals and capacity in the fixed comparison
+last relevant preparation. The ingress is eager and cannot be throttled.
+Release at the end of preparation. Compare 2 and 4 KiB with
+4,352 B, which can retain both complete 1,029-key BF16 rows. Include the same arrivals and capacity in the fixed comparison
 and in the joint search. The value summaries remain supplied at the
 start and scale selection runs at the observer service rate. Local
 storage is separate from cached value panels and results.
@@ -26,7 +27,7 @@ storage is separate from cached value panels and results.
 First compute the best fixed fallback at the same cap. Search common
 states and both suffix schedules subject to that deadline. Record the
 earliest accepted finish and both witnesses. Expect the case with a
-shared initial packet to retain some observation slack at 4 KiB.
+shared initial packet to retain some observation slack when both complete inputs fit.
 The harder case may need a different route partition rather than
 a different order. Quantify exact failure if all interleavings in
 this finite pair miss the proper fallback deadline. This protocol

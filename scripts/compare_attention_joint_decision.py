@@ -30,7 +30,7 @@ def arrival(key, row):
 
 
 def counts_at(tick, limit):
-    return tuple(min(limit, max(0, (RATE * tick + 1 - 2 * row) // 4))
+    return tuple(min(limit, max(0, (RATE * tick + 3 - 2 * row) // 4))
                  for row in (0, 1))
 
 
@@ -62,9 +62,8 @@ def successors(family, state, ticks, cap, gate, limit):
         if used > cap:
             continue
         issued = tuple(value + int(i == row) for i, value in enumerate(state.issued))
-        issue = max(end, state.matrix)
-        matrix = issue + ticks
-        returns = (*state.returns, (row, matrix)) if index + 1 == len(path) else state.returns
+        matrix = max(end, state.matrix + ticks)
+        returns = (*state.returns, (row, matrix + ticks)) if index + 1 == len(path) else state.returns
         recycled = tuple(packet[1] if i == row else offset for i, offset in enumerate(state.recycled))
         options = (packet,) if not miss or state.resident == packet else (packet, state.resident)
         for kept in options:
@@ -100,8 +99,9 @@ def solve(fast, slow, ticks, cap):
                     best = candidate
         return best
 
-    fixed = finish(slow, State())
-    ideal = finish(fast, State())
+    initial = State(matrix=-ticks)
+    fixed = finish(slow, initial)
+    ideal = finish(fast, initial)
     if fixed is None or ideal is None:
         return dict(ready=ready, fallback=fixed, candidate=ideal, protected=None)
 
@@ -126,7 +126,7 @@ def solve(fast, slow, ticks, cap):
                 best = trial
         return best
 
-    protected = shared(State(), State())
+    protected = shared(initial, initial)
     count = shared.cache_info().currsize
     finish.cache_clear()
     shared.cache_clear()
@@ -141,7 +141,7 @@ def main():
     key = lambda row: (tuple(row["head"]), tuple(row["pair"]), row["k"], row["ticks"])
     source = {key(row): row for row in originals}
     results = []
-    for case_number, cap in product((12, 21), (2048, 4096)):
+    for case_number, cap in product((12, 21), (2048, 4096, 4352)):
         case = grouped[case_number]
         origin = source[key(case)]
         restricted = origin["restricted"]
