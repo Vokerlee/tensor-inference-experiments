@@ -78,6 +78,10 @@ by reordering alone.
 restores feasibility at 4 KiB with sufficient lead. Both the fixed
 and robust schedules get the existing prefetch path. Only the pair
 with a shared first preparation keeps its deadline on refusal.
+The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
+changes the problem to selection before the denominator is final.
+It checks which causal precision decisions remain safe after
+rescaling or a subsequent nonlinear receiver.
 
 ## Does panel order change how long data must stay live?
 
