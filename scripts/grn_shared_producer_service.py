@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 
 from audit_grn_retention_service import (
-    HEAD, HEAD_BYTES, K, MAX_COMPACT, RETURN, TAIL_BYTES, WIDE_PAIR, Service, choices,
+    COMPONENTS, HEAD, HEAD_BYTES, K, MAX_COMPACT, RETURN, TAIL_BYTES, WIDE_PAIR, Service, choices,
 )
 
 
@@ -23,13 +23,16 @@ LIMITS = (0, 1, 2, 4, 8, 16, 63)
 class ProducerReplay(Service):
     """Replace exogenous ingress with FC1, activation and norm-update service."""
 
-    def __init__(self, packets, shared, switch, priorities, limit):
+    def __init__(self, packets, shared, switch, priorities, limit, window, roots):
         super().__init__(packets, "project-prefix", ARENA - RESERVED,
-                         0, ISSUE, LANES, ROOTS, "reuse")
+                         0, ISSUE, LANES, roots, "reuse")
         self.shared = shared
         self.switch = switch
         self.priorities = priorities
         self.limit = limit
+        self.window = window
+        self.last_source_tick = None
+        self.first_attempt = None
         self.source = None
         self.source_end = None
         self.last_matrix = None
@@ -80,16 +83,26 @@ class ProducerReplay(Service):
         if self.seen == self.rows:
             self.head_ready = tick + ceil(HEAD / self.roots)
         if self.seen == 2 * self.rows:
+            self.last_source_tick = tick
             self.group_ready = max(tick, self.head_ready) + ceil(16 / self.roots)
             self.scalar_ready = self.group_ready + ceil((K - HEAD) / self.roots) + 1
 
     def start_receiver(self, tick):
-        if self.pre is None and self.prepared >= self.limit:
-            self.route = "raw"
-        else:
-            self.route = "project-prefix"
+        available = self.prepared < self.limit
+        if self.window == "tail" and self.pre is None:
+            # At this boundary FC1 has no further issues. The available
+            # interval and all three service lengths are already known.
+            switch = self.switch if self.shared and self.last_matrix == "producer" else 0
+            attempt_ticks = (ceil(HEAD / self.lanes) + 4 * self.issue + switch
+                             + ceil((128 + len(COMPONENTS) * 5 * 128) / self.lanes))
+            available = (available and self.scalar_ready is not None
+                         and tick + attempt_ticks <= self.scalar_ready
+                         and self.vector is None and self.matrix is None)
+        self.route = "project-prefix" if available or self.pre is not None else "raw"
         was_idle = self.matrix is None
         super().start(tick)
+        if self.vector and self.vector[1] == "prepare" and self.first_attempt is None:
+            self.first_attempt = tick
         if was_idle and self.matrix:
             stop, action, row = self.matrix
             self.matrix = stop + self.change_context("receiver"), action, row
@@ -141,7 +154,8 @@ class ProducerReplay(Service):
         if self.seen != 2 * self.rows or self.used or self.source or self.feedback_count_error():
             raise ValueError("unfinished or imbalanced source and receiver")
         return dict(finish=tick, first_full=self.first_full, scalar_ready=self.scalar_ready,
-                    head_ready=self.head_ready, peak=self.arena_peak, **self.stats)
+                    head_ready=self.head_ready, last_source_tick=self.last_source_tick,
+                    first_attempt=self.first_attempt, peak=self.arena_peak, **self.stats)
 
     def feedback_count_error(self):
         return (self.stats["producer_issues"] != 3 * self.rows
@@ -191,13 +205,17 @@ def run():
         numerical.append(dict(block=block, hashes=hashes, rows=len(chosen)))
         for shared, priorities, limit in product((False, True), ("producer", "receiver"), LIMITS):
             for switch in (0, ISSUE) if shared else (0,):
-                result = ProducerReplay(chosen, shared, switch, priorities, limit).execute()
-                output.append(dict(block=block, shared_matrix=shared, switch_ticks=switch,
-                                   priority=priorities, attempt_budget=limit, **result))
+                for window in ("prefix", "tail"):
+                    for roots in (ROOTS, 8) if window == "tail" else (ROOTS,):
+                        result = ProducerReplay(chosen, shared, switch, priorities, limit,
+                                                window, roots).execute()
+                        output.append(dict(block=block, shared_matrix=shared, switch_ticks=switch,
+                                           priority=priorities, attempt_budget=limit, window=window,
+                                           roots_per_tick=roots, **result))
     controls = [dict(shared_matrix=shared, root_ticks=root, outcomes=exact_control(shared, root))
                 for shared, root in product((False, True), (0, 4, 8))]
     return dict(status="complete", arena=ARENA, issue_ticks=ISSUE,
-                vector_lane_terms_per_tick=LANES, roots_per_tick=ROOTS,
+                vector_lane_terms_per_tick=LANES,
                 numerical=numerical, cases=output, controls=controls)
 
 
