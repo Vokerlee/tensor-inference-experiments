@@ -1,0 +1,7350 @@
+{
+  "totals": {
+    "local": {
+      "positions": 10557,
+      "blocks": 188,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    },
+    "unsigned": {
+      "positions": 21872,
+      "blocks": 386,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    },
+    "signed": {
+      "positions": 22064,
+      "blocks": 389,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    },
+    "known": {
+      "positions": 22369,
+      "blocks": 391,
+      "unsafe_final": 0
+    },
+    "outward16": {
+      "positions": 22128,
+      "blocks": 390,
+      "escaped_prefixes": 0,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    },
+    "outward8": {
+      "positions": 19484,
+      "blocks": 345,
+      "escaped_prefixes": 0,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    },
+    "nearest8": {
+      "positions": 21936,
+      "blocks": 387,
+      "escaped_prefixes": 32,
+      "unsafe_prefixes": 0,
+      "unsafe_final": 0
+    }
+  },
+  "rows": [
+    {
+      "head": [
+        256,
+        0,
+        0
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        0
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        0
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        0
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        4
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        4
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        4
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        0,
+        4
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 261,
+          "blocks": 5,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        0
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        0
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        0
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        0
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        4
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        4
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        4
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        5,
+        4
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        0
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        0
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        0
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        0
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 1,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        4
+      ],
+      "query": 0,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        4
+      ],
+      "query": 1,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        4
+      ],
+      "query": 2,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 133,
+          "blocks": 3,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 1,
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        256,
+        11,
+        4
+      ],
+      "query": 3,
+      "positions": 261,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 197,
+          "blocks": 4,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 1029,
+          "blocks": 17,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "positions": 1029,
+          "blocks": 17,
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 517,
+          "blocks": 9,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 325,
+          "blocks": 6,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 1,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 640,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 1,
+          "unsafe_prefixes": 0,
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 128,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 512,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 704,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 512,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 517,
+          "blocks": 9,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 512,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 581,
+          "blocks": 10,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 517,
+          "blocks": 9,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 1,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 768,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 261,
+          "blocks": 5,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 8,
+          "unsafe_prefixes": 0,
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "query": 0,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 389,
+          "blocks": 7,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "query": 1,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 384,
+          "blocks": 6,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "query": 2,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 837,
+          "blocks": 14,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 645,
+          "blocks": 11,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 453,
+          "blocks": 8,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 4,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "query": 3,
+      "positions": 1029,
+      "modes": {
+        "local": {
+          "unsafe_prefixes": 0,
+          "positions": 5,
+          "blocks": 1,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "unsigned": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "signed": {
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "known": {
+          "positions": 965,
+          "blocks": 16,
+          "unsafe_final": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "state_bytes": null
+        },
+        "outward16": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 709,
+          "blocks": 12,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 256
+        },
+        "outward8": {
+          "escaped_prefixes": 0,
+          "unsafe_prefixes": 0,
+          "positions": 69,
+          "blocks": 2,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        },
+        "nearest8": {
+          "escaped_prefixes": 15,
+          "unsafe_prefixes": 0,
+          "positions": 773,
+          "blocks": 13,
+          "unsafe_final": 0,
+          "mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "state_bytes": 128
+        }
+      }
+    }
+  ]
+}

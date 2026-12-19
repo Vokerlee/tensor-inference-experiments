@@ -82,6 +82,10 @@ The [online numerator test](statistics/2026-12-20-online-softmax-numerator/READM
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
 rescaling or a subsequent nonlinear receiver.
+[Seen mass on captured attention rows](statistics/2026-12-20-attention-prefix-mass/README.md)
+checks the same budget idea against exact products and finite outward
+interval storage. It separates the contribution of the shared budget
+from carrying the signs of earlier errors.
 
 ## Does panel order change how long data must stay live?
 
