@@ -1,16 +1,16 @@
-name: Archived GRN periodic service verification
-run-name: Archived GRN periodic service at ${{ github.sha }}
+name: SANA residual bank last-read verification
+run-name: SANA residual bank last-read at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/archived-grn-periodic-service-*
+            - ci/sana-residual-bank-last-read-*
 
 permissions:
     contents: read
 
 jobs:
-    archived-grn-periodic-service:
+    sana-residual-bank-last-read:
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         env:
@@ -23,37 +23,24 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/archived-grn-periodic-service.yml
-                      /data/archived-grn-periodic-service-20261216/protocol.json
-                      /data/archived-grn-fc2-credit-20261216/protocol.json
-                      /scripts/archived_grn_periodic_service.py
-                      /data/archived-grn-observer-service-20261216/protocol.json
-                      /scripts/archived_grn_observer_service.py
-                      /scripts/audit_archived_grn_observer_service.py
-                      /scripts/archived_grn_selective_directions.py
-                      /reports/statistics/2026-12-16-archived-grn-selective-directions/evidence.zip
-                      /scripts/audit_archived_grn_periodic_service.py
+                      /requirements.txt
+                      /scripts/sana_residual_bank_last_read.py
+                      /scripts/array_evidence_audit.py
+                      /scripts/experiment_evidence.py
                       /scripts/research_log_capsule.py
-                      /reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip
-                      /reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip
-                      /reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Prove the repeated-cohort rate and finite drained work
+            - name: Check static bank calendars and exact residual values
+              env:
+                  OPENBLAS_NUM_THREADS: "1"
               run: |
-                  ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/archived_grn_periodic_service.py --output results/archived-grn-periodic-service
-            - name: Audit periodic feasibility and critical dependency cycles
-              run: |
-                  ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/audit_archived_grn_periodic_service.py --directory results/archived-grn-periodic-service
-            - name: Preserve complete evidence in the job log
-              if: always()
-              run: |
-                  git rev-parse HEAD
-                  sha256sum .github/workflows/archived-grn-periodic-service.yml data/archived-grn-periodic-service-20261216/protocol.json scripts/{archived_grn_periodic_service,audit_archived_grn_periodic_service,research_log_capsule}.py
-                  if [[ -d results/archived-grn-periodic-service ]]; then
-                      python scripts/research_log_capsule.py results/archived-grn-periodic-service
-                  fi
+                  python -m pip install "$(awk '/^numpy==/{print $1; exit}' requirements.txt)"
+                  ulimit -v 786432
+                  ulimit -t 180
+                  /usr/bin/time -v timeout 210s python scripts/sana_residual_bank_last_read.py \
+                      --archive reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202 \
+                      --output results/sana-residual-bank-last-read
+            - name: Preserve result in job log
+              run: python scripts/research_log_capsule.py results/sana-residual-bank-last-read
