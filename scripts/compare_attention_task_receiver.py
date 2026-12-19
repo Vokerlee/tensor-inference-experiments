@@ -24,7 +24,7 @@ def vote(labels):
 
 def shifts(lower, upper, labels, target, k):
     """Return each competing class's maximum count advantage on the score box."""
-    classes = int(labels.max()) + 1
+    classes = max(int(labels.max()), target) + 1
     max_advantage = np.full(classes, -k, dtype=np.int64)
     # The maximum score lower bound outside any k-set must be one
     # of the highest k+1 lower endpoints. At its value t, all
@@ -68,7 +68,12 @@ def finite_checks():
             shifts(lower, upper, labels, target, 3),
         ) if target <= int(labels.max()) else scores
         checked += 1
-    return checked
+    scores = np.array([10, 9, 8, 7.05, 7, 6.95, 6.9])
+    labels = np.array([0, 0, 0, 1, 2, 1, 2])
+    lower, upper = scores - 0.1, scores + 0.1
+    assert exact_prefix(lower, upper, np.arange(K)) == (False, False)
+    assert np.all(shifts(lower, upper, labels, 0, K) < 0)
+    return checked + 1
 
 
 def normalized(values):
