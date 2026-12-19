@@ -90,6 +90,10 @@ from carrying the signs of earlier errors.
 separate the gain of knowing the full mass from greedy selection.
 The half-mass promise preserves much of the offline gain, but its
 availability is unproven for an online implementation.
+[Candidate key-mean signals](statistics/2026-12-20-attention-key-mean-mass/README.md)
+supply conservative promises with fixed grouping. They improve the
+offline capacity while failing to improve the greedy choice unless
+the bound is deliberately weakened.
 
 ## Does panel order change how long data must stay live?
 
