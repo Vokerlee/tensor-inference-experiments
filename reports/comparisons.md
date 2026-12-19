@@ -32,6 +32,13 @@ slots as the static per-panel assignment. The raw stress needs a slot per
 panel. A smaller pool preserves the FP32 result by paying for backing reads
 and writes.
 
+[History preparation deadlines](statistics/2026-12-20-wan-history-preparation/README.md)
+charge the early shared port and live arena before the next Wan frame.
+Overlapping decode removes an apparent need for early command knowledge
+at 13 KiB. When early matrix work is available for the one-panel cut,
+retained FP32 partials can fit the arena with less preparation lead than
+reversible operand packing.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
