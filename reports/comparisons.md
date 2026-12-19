@@ -39,6 +39,13 @@ at 13 KiB. When early matrix work is available for the one-panel cut,
 retained FP32 partials can fit the arena with less preparation lead than
 reversible operand packing.
 
+[LTX panel fanout](statistics/2026-12-20-ltx-panel-retention-cut/README.md)
+transfers the Wan cut to two native projections with 32 N128 readers.
+Shared FP32 partial state exceeds the available prefix savings. A
+separate result arena admits early partials with a substantial RHS
+lead lower bound. Keeping the input, using backing and grouping the
+late panel readers provide distinct static controls at the same cut.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
