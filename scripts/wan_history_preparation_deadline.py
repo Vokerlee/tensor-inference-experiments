@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 from replay_wan_retained_packets import align, cases
 from retained_bf16_packet import (
-    LANES, PREFIX, PREFIX_BYTES, RAW_BYTES, encode_exponent, encode_prefix,
+    PREFIX, PREFIX_BYTES, RAW_BYTES, encode_exponent, encode_prefix,
 )
 
 
@@ -22,6 +22,7 @@ METADATA = 64
 FORMATS = ("raw", "exponent", "prefix")
 REQUESTS = ("wide", "narrow", "both")
 SETUP = ("exponent", "prefix", "either")
+LATE = ("serial", "two_slot")
 
 
 def ceil_div(value, divisor):
@@ -36,6 +37,7 @@ class Option:
     prepare_port: int
     wide: int
     narrow: int
+    narrow_decode: int
 
 
 def archived_packets(spec):
@@ -58,9 +60,10 @@ def archived_packets(spec):
         raise ValueError("missing archived windows")
 
 
-def options(packets, port):
+def options(packets, port, late):
     raw_read = ceil_div(RAW_BYTES, port)
-    raw = Option("raw", RAW_BYTES, 0, 0, raw_read + 1, raw_read + 2)
+    serial = late == "serial"
+    raw = Option("raw", RAW_BYTES, 0, 0, raw_read + serial, raw_read + 2 * serial, 1)
     result = []
     for records in packets:
         available = [raw]
@@ -72,11 +75,11 @@ def options(packets, port):
             prepare_port = raw_read + read
             # One lane pass for an unencoded record at optimistic 256 lanes/tick.
             # All late requests use at least one issue tick after the packet.
-            narrow = ceil_div(align(PREFIX_BYTES, BEAT), port) + 1 if (
-                name == "prefix" and record[0] == PREFIX
-            ) else read + 2
+            decode = int(not (name == "prefix" and record[0] == PREFIX))
+            narrow_read = read if decode else ceil_div(align(PREFIX_BYTES, BEAT), port)
+            narrow = narrow_read + (1 + decode) * serial
             available.append(Option(name, resident, prepare_port + 1, prepare_port,
-                                    read + 2, narrow))
+                                    read + 2 * serial, narrow, decode))
         result.append(tuple(available))
     return raw, result
 
@@ -111,7 +114,24 @@ def dp(packets, raw, allowed):
     return frontier
 
 
-def certificate(path, pack_ticks, raw, incoming):
+def two_slot_readout(path, raw, incoming, mode):
+    """Check the additive read bound against an actual two-slot calendar."""
+    issued = []
+    port_end = vector_end = 0
+    for index, option in enumerate((*path, *((raw,) * incoming))):
+        read = getattr(option, mode)
+        decode = option.narrow_decode if mode == "narrow" else int(option.name != "raw")
+        start = max(port_end, issued[index - 2] + 1 if index >= 2 else 0)
+        port_end = start + read
+        ready = port_end
+        if decode:
+            vector_end = max(port_end, vector_end) + 1
+            ready = vector_end
+        issued.append(max(ready, issued[-1] + 1 if issued else 0))
+    return issued[-1]
+
+
+def certificate(path, pack_ticks, raw, incoming, late):
     live = len(path) * RAW_BYTES + METADATA
     peak = live
     wide = narrow = 0
@@ -126,12 +146,20 @@ def certificate(path, pack_ticks, raw, incoming):
     # Reserve two 512-byte slots in both modes. Keep the newly arrived
     # BF16 frame live while history is read, and charge its own issues.
     peak = max(peak, live + incoming * RAW_BYTES + SLOTS)
+    wide += incoming * raw.wide
+    narrow += incoming * raw.narrow
+    if late == "two_slot":
+        # At these rates every packet read spans at least two ticks. The
+        # only exposed decode is the last incoming packet, common to all paths.
+        narrow += 1
+        if (wide, narrow) != tuple(two_slot_readout(path, raw, incoming, key)
+                                  for key in ("wide", "narrow")):
+            raise ValueError("the additive late-read certificate changed")
     return dict(preparation=pack_ticks, peak=peak, settled_history=live,
-                late_wide=wide + incoming * raw.wide,
-                late_narrow=narrow + incoming * raw.narrow, layout=packed)
+                late_wide=wide, late_narrow=narrow, layout=packed)
 
 
-def optimal(frontier, raw, requirement, request, incoming, budget):
+def optimal(frontier, raw, requirement, request, incoming, budget, late):
     candidates = [(s, w, n, cost, path, bound)
                   for (s, w, n), (cost, path, bound) in frontier.items()
                   if s >= requirement and meets(w, n, request)]
@@ -140,14 +168,14 @@ def optimal(frontier, raw, requirement, request, incoming, budget):
     s, w, n, cost, path, _ = min(candidates, key=lambda row: (row[3], -row[0], row[1], row[2]))
     if cost != sum(opt.prepare for opt in path):
         raise ValueError("mismatched assignment/witness")
-    result = certificate(path, cost, raw, incoming)
+    result = certificate(path, cost, raw, incoming, late)
     if result["peak"] > budget:
         raise ValueError("preparation scratch exceeds the declared arena")
     result["port_only_lower"] = min(row[-1] for row in candidates)
     return result
 
 
-def online(packets, raw, requirement, request, incoming, budget, choice, port):
+def online(packets, raw, requirement, request, incoming, budget, choice, port, late):
     """Use only the current packet; scans of rejected packets still consume service."""
     path = [raw] * len(packets)
     seen = 0
@@ -168,7 +196,7 @@ def online(packets, raw, requirement, request, incoming, budget, choice, port):
         pack_ticks += ceil_div(selected.resident, port)
     if saved < requirement:
         return None
-    result = certificate(path, pack_ticks, raw, incoming)
+    result = certificate(path, pack_ticks, raw, incoming, late)
     if result["peak"] > budget:
         raise ValueError("causal policy overflowed the arena")
     return dict(result, inspected=seen)
@@ -178,30 +206,34 @@ def run(archive):
     windows = []
     for case, packets, incoming in archived_packets(archive):
         for port in PORTS:
-            raw, available = options(packets, port)
-            raw_peak = (len(packets) + incoming) * RAW_BYTES + SLOTS + METADATA
-            if len(packets) * RAW_BYTES + METADATA + 2 * RAW_BYTES > min(BUDGETS):
-                raise ValueError("proof of packing-phase peak no longer covers these budgets")
-            frontiers = {rule: dp(available, raw, frozenset(FORMATS if rule == "either"
-                         else ("raw", rule))) for rule in SETUP}
-            policies = []
-            for budget in BUDGETS:
-                for request in REQUESTS:
-                    need = max(0, raw_peak - budget)
-                    for rule in SETUP:
-                        best = optimal(frontiers[rule], raw, need, request, incoming, budget)
-                        causal = online(available, raw, need, request, incoming, budget, rule, port)
-                        if causal and (not best or causal["preparation"] < best["preparation"]):
-                            raise ValueError("causal policy beat its offline relaxation")
-                        policies.append(dict(budget=budget, request=request, rule=rule,
-                                             oracle=best, causal=causal))
-            windows.append(dict(case=case, port=port, raw_peak=raw_peak,
-                                raw_wide=(len(packets) + incoming) * raw.wide,
-                                raw_narrow=(len(packets) + incoming) * raw.narrow,
-                                frontier_sizes={k: len(v) for k, v in frontiers.items()},
-                                policies=policies))
+            for late in LATE:
+                windows.append(window(case, packets, incoming, port, late))
     return windows
 
+
+def window(case, packets, incoming, port, late):
+    raw, available = options(packets, port, late)
+    raw_peak = (len(packets) + incoming) * RAW_BYTES + SLOTS + METADATA
+    if len(packets) * RAW_BYTES + METADATA + 2 * RAW_BYTES > min(BUDGETS):
+        raise ValueError("proof of packing-phase peak no longer covers these budgets")
+    frontiers = {rule: dp(available, raw, frozenset(FORMATS if rule == "either"
+                 else ("raw", rule))) for rule in SETUP}
+    policies = []
+    for budget in BUDGETS:
+        for request in REQUESTS:
+            need = max(0, raw_peak - budget)
+            for rule in SETUP:
+                best = optimal(frontiers[rule], raw, need, request, incoming, budget, late)
+                causal = online(available, raw, need, request, incoming, budget, rule, port, late)
+                if causal and (not best or causal["preparation"] < best["preparation"]):
+                    raise ValueError("causal policy beat its offline relaxation")
+                policies.append(dict(budget=budget, request=request, rule=rule,
+                                     oracle=best, causal=causal))
+    return dict(case=case, port=port, late=late, raw_peak=raw_peak,
+                raw_wide=(len(packets) + incoming) * raw.wide,
+                raw_narrow=(len(packets) + incoming) * raw.narrow + (late == "two_slot"),
+                frontier_sizes={k: len(v) for k, v in frontiers.items()},
+                policies=policies)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
