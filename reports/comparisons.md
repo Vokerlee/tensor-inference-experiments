@@ -64,6 +64,13 @@ the late residual changes the number of distinguishable states again.
 The comparison concerns storage of decisions under specified inputs.
 It gives no trained-model timing estimate.
 
+The [activation-dependent follow-up](statistics/2026-12-19-activation-tie-routing/README.md)
+keeps the matrix but computes the selector from the inputs. A common shift
+removed by LayerNorm can decide a tie. Its effect disappears if subsequent
+increments cannot separate the tied channels. The split control charges
+the producer of the comparison bit separately and checks whether a smaller
+state count survives rounding to whole bits.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
