@@ -148,6 +148,7 @@ def rank(plan, backing, setup):
 
 def search(shape, context, profile):
     best = {}
+    overlap = {}
     counts = {}
     for plan in chain(panel_control(shape, context, profile),
                       cohort_plans(shape, context, profile)):
@@ -158,11 +159,16 @@ def search(shape, context, profile):
                 score = rank(plan, backing, setup)
                 if key not in best or score < best[key][0]:
                     best[key] = score, plan
-    for plan in {item[1] for item in best.values()}:
+                ideal = (score[1], score[0], *score[2:])
+                if key not in overlap or ideal < overlap[key][0]:
+                    overlap[key] = ideal, plan
+    for plan in {item[1] for item in chain(best.values(), overlap.values())}:
         audit_feedback(shape, context, plan)
     results = [dict(backing_cost=backing, rhs_setup_cost=setup,
-                    serial_service=score[0], ideal_overlap_lower_bound=score[1], **asdict(plan))
-               for (backing, setup, _), (score, plan) in sorted(best.items())]
+                    serial_service=score[0], ideal_overlap_lower_bound=score[1],
+                    order_minimum_ideal_overlap=overlap[backing, setup, order][0][0],
+                    **asdict(plan))
+               for (backing, setup, order), (score, plan) in sorted(best.items())]
     return dict(shape=asdict(shape), core_vectors=context, dma_profile=profile,
                 plans_examined=counts, best=results)
 
