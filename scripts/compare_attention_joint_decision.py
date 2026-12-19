@@ -25,22 +25,22 @@ class State:
     peak: int = 0
 
 
-def arrival(key, row):
-    return 1 + (4 * key + 2 * row) // RATE
+def arrival(key, row, ingress=RATE):
+    return 1 + (4 * key + 2 * row) // ingress
 
 
-def counts_at(tick, limit):
-    return tuple(min(limit, max(0, (RATE * tick + 3 - 2 * row) // 4))
+def counts_at(tick, limit, ingress=RATE):
+    return tuple(min(limit, max(0, (ingress * tick + 3 - 2 * row) // 4))
                  for row in (0, 1))
 
 
-def residency(state, tick, limit):
-    admitted = counts_at(tick, limit)
+def residency(state, tick, limit, ingress):
+    admitted = counts_at(tick, limit, ingress)
     return 2 * sum(max(0, seen - consumed) for seen, consumed in zip(admitted, state.recycled, strict=True))
 
 
-def observer(path):
-    ready_times = sorted(arrival(key, row) for row in (0, 1)
+def observer(path, ingress=RATE):
+    ready_times = sorted(arrival(key, row, ingress) for row in (0, 1)
                          for start, end, mode in path if mode == "direct"
                          for key in range(start, end))
     service = 0
@@ -49,16 +49,16 @@ def observer(path):
     return ceil(service / SCAN)
 
 
-def successors(family, state, ticks, cap, gate, limit):
+def successors(family, state, ticks, cap, gate, limit, ingress):
     for row, path in enumerate(family):
         index = state.issued[row]
         if index == len(path):
             continue
         packet = path[index]
         miss = packet != state.resident
-        start = max(state.prepared, state.matrix, arrival(packet[1] - 1, row), gate)
+        start = max(state.prepared, state.matrix, arrival(packet[1] - 1, row, ingress), gate)
         end = start + TIMING["lhs_ticks"] + miss * TIMING["panel_ticks"]
-        used = residency(state, end, limit)
+        used = residency(state, end, limit, ingress)
         if used > cap:
             continue
         issued = tuple(value + int(i == row) for i, value in enumerate(state.issued))
@@ -73,7 +73,7 @@ def successors(family, state, ticks, cap, gate, limit):
     if state.returns:
         (row, release), *rest = state.returns
         end = max(state.prepared, release, gate) + TIMING["return_ticks"]
-        used = residency(state, end, limit)
+        used = residency(state, end, limit, ingress)
         if used <= cap:
             yield ("R", row), replace(
                 state, prepared=end, returns=tuple(rest), retired=state.retired + 1,
@@ -81,16 +81,17 @@ def successors(family, state, ticks, cap, gate, limit):
             )
 
 
-def solve(fast, slow, ticks, cap):
+def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
+          fallback_deadline=None):
     limit = fast[0][-1][1]
-    ready = observer(fast[0])
+    ready = observer(fast[0], ingress)
 
     @lru_cache(maxsize=None)
     def finish(family, state, gate=0):
         if state.retired == 2:
             return state.prepared, state.peak, ()
         best = None
-        for action, after in successors(family, state, ticks, cap, gate, limit):
+        for action, after in successors(family, state, ticks, cap, gate, limit, ingress):
             continuation = finish(family, after)
             if continuation is not None:
                 end, peak, suffix = continuation
@@ -99,20 +100,22 @@ def solve(fast, slow, ticks, cap):
                     best = candidate
         return best
 
-    initial = State(matrix=-ticks)
+    initial = State(matrix=-ticks, resident=resident, prepared=prepared)
     fixed = finish(slow, initial)
     ideal = finish(fast, initial)
     if fixed is None or ideal is None:
         return dict(ready=ready, fallback=fixed, candidate=ideal, protected=None)
 
+    deadline = fixed[0] if fallback_deadline is None else fallback_deadline
+
     @lru_cache(maxsize=None)
     def shared(left, right):
         accepted, rejected = finish(fast, left, ready), finish(slow, right, ready)
         best = None
-        if accepted is not None and rejected is not None and rejected[0] == fixed[0]:
+        if accepted is not None and rejected is not None and rejected[0] <= deadline:
             best = accepted, rejected, ()
-        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit))
-        for action, next_left in successors(fast, left, ticks, cap, 0, limit):
+        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit, ingress))
+        for action, next_left in successors(fast, left, ticks, cap, 0, limit, ingress):
             if action not in rejected_next:
                 continue
             next_right = rejected_next[action]
@@ -131,7 +134,7 @@ def solve(fast, slow, ticks, cap):
     finish.cache_clear()
     shared.cache_clear()
     if protected is not None:
-        assert protected[0][0] >= ideal[0] and protected[1][0] == fixed[0]
+        assert protected[0][0] >= ideal[0] and protected[1][0] <= deadline
     return dict(ready=ready, fallback=fixed, candidate=ideal, protected=protected, common_states=count)
 
 
