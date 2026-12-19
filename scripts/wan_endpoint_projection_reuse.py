@@ -127,6 +127,50 @@ def receiver(outputs, replacement, target):
     return dict(**result, changed_plane_outputs=int(np.count_nonzero(replacement != outputs[:, 0])))
 
 
+def equal_code_witness(raw, weight):
+    """Check if early endpoint codes determine ordinary late plane codes."""
+    first, future = raw[0], raw[2]
+    endpoint_scale, _ = scale_for(first[None], 127)
+    plane_scale, _ = scale_for((first - future)[None], 127)
+    endpoint_scale = endpoint_scale[:, None]
+    plane_scale = plane_scale[:, None]
+    early = np.rint(first / endpoint_scale)
+    given = np.rint((first - future) / plane_scale)
+    endpoint_peak = np.max(np.abs(first), axis=-1, keepdims=True)
+    plane_peak = np.max(np.abs(first - future), axis=-1, keepdims=True)
+    codes = first.astype(np.float32).view(np.uint32) >> 16
+    count = 0
+    chosen = None
+    for direction in (-1, 1):
+        next_codes = (codes.astype(np.int64) + direction) & 0xFFFF
+        neighbor = (next_codes.astype(np.uint32) << 16).view(np.float32).astype(np.float64)
+        candidate = (np.isfinite(neighbor)
+                     & (np.abs(first) < endpoint_peak)
+                     & (np.abs(neighbor) < endpoint_peak)
+                     & (np.abs(first - future) < plane_peak)
+                     & (np.abs(neighbor - future) < plane_peak)
+                     & (np.rint(neighbor / endpoint_scale) == early)
+                     & (np.rint((neighbor - future) / plane_scale) != given))
+        count += int(np.count_nonzero(candidate))
+        if chosen is None and np.any(candidate):
+            tap, lane = (int(i) for i in np.argwhere(candidate)[0])
+            changed = first.copy()
+            changed[tap, lane] = neighbor[tap, lane]
+            np.testing.assert_array_equal(scale_for(changed[None], 127)[0],
+                                          endpoint_scale[:, 0])
+            np.testing.assert_array_equal(scale_for((changed-future)[None], 127)[0],
+                                          plane_scale[:, 0])
+            np.testing.assert_array_equal(quantize(changed[None], 8), quantize(first[None], 8))
+            delta = quantize((changed-future)[None], 8) - quantize((first-future)[None], 8)
+            if np.count_nonzero(delta) != 1:
+                raise ValueError("the witness must change one late operand code")
+            effect = np.einsum("tkc,knc->tn", delta, weight, optimize=True)
+            chosen = dict(tap=tap, lane=lane, raw=float(first[tap, lane]),
+                          alternative=float(changed[tap, lane]),
+                          late_product_difference=float(np.linalg.norm(effect)))
+    return dict(local_alternatives=count, witness=chosen)
+
+
 def numerics(raw, packed, width):
     weights = get_weights(packed, width)
     integers, unit = wan_weights(packed, width)
@@ -161,7 +205,7 @@ def numerics(raw, packed, width):
             shared_grid=dict(**common, receiver=measure(split), whole_receiver=measure(whole)),
             first_frame_grid=dict(**causal, receiver=measure(guarded)),
         )
-    return results
+    return dict(widths=results, equal_code_witness=equal_code_witness(raw, weights[0]))
 
 
 def split_graph(state_bytes, issue_ticks=9):
@@ -201,7 +245,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     records = [dict(call=call, position=position, outputs=width,
-                    widths=numerics(raw, weights, width))
+                    **numerics(raw, weights, width))
                for call, position, raw, weights in window_inputs() for width in WIDTHS]
     if len(records) != 24:
         raise ValueError("unexpected archive coverage")
