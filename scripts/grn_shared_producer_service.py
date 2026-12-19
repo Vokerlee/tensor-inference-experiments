@@ -229,9 +229,9 @@ def certified_wide(block):
     for i in PICKS:
         full = values[i*K:(i+1)*K]
         base, slope = partials(weights, coeff, full, range(HEAD))
-        budget = Fraction(dot(base, base), 128**2)
         base = [v * GRID * PIVOTS for v in base]
         slope = [v * PIVOTS for v in slope]
+        budget = Fraction(dot(base, base), 128**2)
         delta_base = difference([round_binary(v, matrix_unit, 24) for v in base], base)
         delta_slope = difference([round_binary(v, matrix_unit, 24) for v in slope], slope)
         passed = square_limit(gram(delta_base, delta_slope), bounds["prefix"], 0) <= budget
