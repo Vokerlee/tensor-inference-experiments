@@ -1,16 +1,16 @@
-name: Archived GRN periodic service verification
-run-name: Archived GRN periodic service at ${{ github.sha }}
+name: Residual K span feedback verification
+run-name: Residual K span feedback at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/archived-grn-periodic-service-*
+            - ci/residual-k-span-feedback-*
 
 permissions:
     contents: read
 
 jobs:
-    archived-grn-periodic-service:
+    residual-k-span-feedback:
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         env:
@@ -23,37 +23,21 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/archived-grn-periodic-service.yml
-                      /data/archived-grn-periodic-service-20261216/protocol.json
-                      /data/archived-grn-fc2-credit-20261216/protocol.json
-                      /scripts/archived_grn_periodic_service.py
-                      /data/archived-grn-observer-service-20261216/protocol.json
-                      /scripts/archived_grn_observer_service.py
-                      /scripts/audit_archived_grn_observer_service.py
-                      /scripts/archived_grn_selective_directions.py
-                      /reports/statistics/2026-12-16-archived-grn-selective-directions/evidence.zip
-                      /scripts/audit_archived_grn_periodic_service.py
+                      /scripts/residual_k_span_feedback.py
+                      /scripts/residual_layer_placement.py
                       /scripts/research_log_capsule.py
-                      /reports/statistics/2026-12-16-archived-grn-fc2-credit/evidence.zip
-                      /reports/statistics/2026-12-16-archived-grn-spectral-credit/evidence.zip
-                      /reports/statistics/2026-12-16-archived-grn-directional-credit/evidence.zip
+                      /reports/statistics/2026-12-20-residual-layer-placement/result.json
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Prove the repeated-cohort rate and finite drained work
+            - name: Price K-context changes and static feedback alternatives
               run: |
                   ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/archived_grn_periodic_service.py --output results/archived-grn-periodic-service
-            - name: Audit periodic feasibility and critical dependency cycles
-              run: |
-                  ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/audit_archived_grn_periodic_service.py --directory results/archived-grn-periodic-service
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  ulimit -t 160
+                  timeout 190s python scripts/residual_k_span_feedback.py \
+                    --parent reports/statistics/2026-12-20-residual-layer-placement/result.json \
+                    --output results/residual-k-span-feedback
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  sha256sum .github/workflows/archived-grn-periodic-service.yml data/archived-grn-periodic-service-20261216/protocol.json scripts/{archived_grn_periodic_service,audit_archived_grn_periodic_service,research_log_capsule}.py
-                  if [[ -d results/archived-grn-periodic-service ]]; then
-                      python scripts/research_log_capsule.py results/archived-grn-periodic-service
-                  fi
+                  python scripts/research_log_capsule.py results/residual-k-span-feedback
