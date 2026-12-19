@@ -1,0 +1,46 @@
+name: SANA ordered consumer
+run-name: SANA ordered consumer
+
+on:
+    push:
+        branches:
+            - ci/sana-ordered-consumer-*
+
+permissions:
+    contents: read
+
+jobs:
+    sana-ordered-consumer:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/sana-ordered-consumer.yml
+                      /scripts/sana_ordered_consumer.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_layer_placement.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Replay frozen calendars and price a new receiver
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python scripts/sana_ordered_consumer.py --output results/sana-ordered-consumer/result.json.gz
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/sana-ordered-consumer ]]; then
+                      python scripts/research_log_capsule.py results/sana-ordered-consumer
+                  fi
