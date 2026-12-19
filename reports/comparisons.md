@@ -1,0 +1,66 @@
+# How the experiments connect
+
+[All records by date](catalogue/README.md) · [Earlier negative results](limitations-and-negative-results.md)
+
+Start with the question the comparison answers. Each row says what the next
+test keeps or changes. A shared capture can isolate a change but contributes
+only one source of inputs. Use the linked report for commands, data identity
+and the exact baseline.
+
+## Can better information save matrix issues or waiting time?
+
+| Comparison | What it isolates |
+|---|---|
+| [Weight-aligned observations](statistics/2026-12-18-weight-aligned-pilot-cut/README.md) · [conditional bound](statistics/2026-12-18-rms-conditional-pilot-cut/README.md) · [angular test](statistics/2026-12-18-rms-angular-pilot-cut/README.md) | Compare what projections can establish about a row after normalization. Check which tests use reference information before treating their decisions as available at issue time. |
+| [ConvNeXt late admission](statistics/2026-12-19-convnext-late-admission/README.md) | Add disjoint rows from the same capture. At 1/128, 45 of 47 rows pass the exact test and the four-coordinate rule certifies zero. Compare perfect knowledge before and after layout selection under the same capacity. |
+| [Same experiment, different issue gaps](statistics/2026-12-19-convnext-late-admission/README.md#when-the-oracle-learns-the-admissible-mode) | At the reported 256-byte port and 64-tick lead, perfect knowledge saves no ticks at gap one. At gap eight, most of its value survives layout selection. A physical reason for that gap remains open. |
+
+## Does the layout alone help?
+
+[Wan history](statistics/2026-12-18-wan-late-temporal-operands/README.md)
+supplies the windows for [reversible packets](statistics/2026-12-19-wan-reversible-packets/README.md).
+The first packed control pays for a full temporary. The
+[fused comparison](statistics/2026-12-19-fused-retained-narrow-access/README.md)
+removes that temporary and adds LTX inputs. Both original BF16 words and
+requested narrow symbols must agree. Any remaining tick difference concerns
+reading prepared data. It leaves the cost of preparing the representation open.
+
+## Can convolution wait for a decision?
+
+| Comparison | What it isolates |
+|---|---|
+| [LTX decision timing](statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](statistics/2026-12-18-ltx-before-gemm-observers/README.md) | Start with known eligibility for im2col and Winograd. Then fit decisions on four operators and hold out the fifth in rotation. Every tested score family accepts at least one invalid region. The operators come from one capture. |
+| [Wan overlap](statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](statistics/2026-12-18-overlap-rounding-support/README.md) → [address deadlines](statistics/2026-12-18-overlap-address-deadline/README.md) | Separate disagreement between uses of a shared value from the lost original value. Hold codes fixed and vary which addresses can still be inspected. This is a separate ambiguity test. It supplies no accuracy estimate for LTX. |
+
+## Does panel order change how long data must stay live?
+
+[Finite SANA intervals](statistics/2026-12-18-sana-finite-gate-intervals/README.md)
+define the gate-and-add test. [Coordinated order](statistics/2026-12-18-sana-finite-order/README.md)
+changes when panels contribute. [Early contributions](statistics/2026-12-18-sana-early-credit-sources/README.md)
+test whether partial information is available before a whole panel retires.
+The [single-panel control](statistics/2026-12-18-sana-single-panel-and-centered-receiver/README.md)
+finds that a fixed panel matches gate-first priority on every captured row.
+This removes the evidence for requiring a dynamic first choice here.
+The centered receiver is an imposed sensitivity test.
+
+## Does a hint transfer to a different workload?
+
+The [late gradient](statistics/2026-12-18-shared-activation-late-gradient/README.md)
+uses captured activations with a specified loss. The
+[release experiment](statistics/2026-12-18-shared-activation-hint-release/README.md)
+changes when one bit becomes available and counts peak memory.
+The [transfer test](statistics/2026-12-18-shared-activation-hint-transfer/README.md)
+freezes both policies. Each passes all queries in only one of eight held
+cohorts per loss. Reoptimizing each cohort measures a different opportunity.
+These are within-capture tests with constructed gradients.
+
+## Which failures require a different comparison?
+
+These are parallel diagnostics with different objectives. Their measurements
+cannot be pooled.
+
+| Question | Finding and boundary |
+|---|---|
+| Does infrequent switching protect a trajectory? | [Paired precision](2026-11-23-paired-precision.md) finds drift even with rare switches. [Controller replay](2026-11-24-controller-replay.md) separates backend changes from recorded decisions. Eight decoder inputs leave the quality ranking unresolved. |
+| Does exact agreement save time? | [Selective reference](2026-11-24-selective-reference.md) reproduces the audited outputs but loses to complete software execution. A different implementation needs a new timing control. |
+| Can extra low-bit copies replace higher precision? | [Rounding copies](2026-12-12-rounding-copy-oracle.md) improve the single-copy result. Two A4 copies still miss A8 product fidelity on the twelve operators. A new code generator or a different receiving tolerance changes the question. |

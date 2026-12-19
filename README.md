@@ -7,6 +7,10 @@ The [model knowledge base](models/README.md) indexes short model cards,
 checkpoint identities, complete condition-specific profiles and numerical
 experiment reports. Shape statistics and quality measurements remain separate.
 
+[Experiment comparisons](reports/comparisons.md) connect each test to its controls,
+follow-ups and limits. Use the [report catalogue](reports/catalogue/README.md)
+to trace an individual archive in either direction.
+
 ## Engine dependency
 
 The execution engine is included as a submodule at `deps/tensor-inference-engine`.
