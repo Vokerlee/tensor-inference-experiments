@@ -66,6 +66,13 @@ contrast. Matched residual sums can hide a change in minimum matrix issues.
 With the raw source retained, the tested calendars give no corresponding
 deadline gap. Releasing it removes the common action in some regions.
 
+[LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
+joins errors and the fastest tested streamed, barrier, and direct service at
+the same RMSNorm cut. Whole-source waiting preserves some summed-tick gains
+on two calls under the named 36 KiB profile. The ideal choice never improves
+the worst observed region per call. A fixed route with a free reject flag and
+a fallback priced at direct INT8 catches the ideal choice.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
