@@ -139,6 +139,11 @@ def numerics(raw, packed, width):
     endpoint = np.einsum("tkc,knc->tn", even, weights[0], optimize=True)
     exact_reference = np.einsum("tkc,knc->tn", raw_planes[:, 0], weights[0], optimize=True)
     np.testing.assert_allclose(endpoint[:-1] - endpoint[1:], exact_reference, rtol=2e-10, atol=2e-10)
+    # Literal BF16 activations remove the future-scale dependency. Price the
+    # two K128 issues per endpoint packet separately in the calendar.
+    bf16_projection = np.einsum("tkc,knc->tn", even.astype(np.float32),
+                                weights[0].astype(np.float32), optimize=True)
+    literal_endpoint = (bf16_projection[:-1] - bf16_projection[1:]).astype(np.float64)
     results = {}
     for bits in BITS:
         planes = quantize(raw_planes, bits)
@@ -152,6 +157,7 @@ def numerics(raw, packed, width):
 
         results[bits] = dict(
             standard=measure(baseline[:, 0]), independent=measure(independent),
+            literal_bf16_endpoint=measure(literal_endpoint),
             shared_grid=dict(**common, receiver=measure(split), whole_receiver=measure(whole)),
             first_frame_grid=dict(**causal, receiver=measure(guarded)),
         )
@@ -181,7 +187,8 @@ def timing():
     for capacity, pitch, read_port in WINDOW_PROFILES:
         for route, jobs in (("direct", graph("direct", False)),
                             ("stock", graph("winograd", False)),
-                            ("split32", split_graph(512)), ("split64", split_graph(1024))):
+                            ("split32", split_graph(512)), ("split64", split_graph(1024)),
+                            ("literal_bf16", split_graph(512, 18))):
             for policy in ("lifetime", "backing"):
                 replay = Model(jobs, pitch, capacity, (4608,) * 6, policy, read_port).solve()
                 rows.append(dict(cap=capacity, pitch=pitch, read_port=read_port,
