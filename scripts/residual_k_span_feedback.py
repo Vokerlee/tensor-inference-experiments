@@ -17,6 +17,12 @@ RESULT_CAPACITY = 2 * 1024**2
 CORES = (32, 128, 342, 512)
 BACKING_COSTS = (1, 4, 8, 16, 32, 64)
 RHS_SETUP_COSTS = (0, 1)
+DMA_PROFILES = ("single", "rhs_double", "rolling_lhs", "double")
+
+
+def staging_width(span, profile):
+    lhs_extra = {"single": 0, "rhs_double": 0, "rolling_lhs": 1, "double": span}
+    return span + lhs_extra[profile], 1 if profile == "single" else 2
 
 
 @dataclass(frozen=True)
@@ -38,7 +44,7 @@ def subtiles(total, width, context):
     return full * ceil_div(width, context) + ceil_div(tail, context)
 
 
-def cohort_plans(shape, context, buffers):
+def cohort_plans(shape, context, profile):
     """Row-cohort plans cover full K and the intermediate K-span choices."""
     span_count = shape.k_blocks
     panels = shape.panels
@@ -46,6 +52,7 @@ def cohort_plans(shape, context, buffers):
     common = shape.lhs + shape.output
     max_pinned = min(panels, ARGUMENT_CAPACITY // rhs_panel)
     for span in range(1, span_count + 1):
+        lhs_width, rhs_buffers = staging_width(span, profile)
         complete = span == span_count
         spill_bytes = 0 if complete else (
             2 * (ceil_div(span_count, span) - 1) * shape.rows * panels * FP32_WORD
@@ -58,8 +65,8 @@ def cohort_plans(shape, context, buffers):
             )
             for stage in rhs_stages:
                 stage_blocks = {"resident": 0, "block": 1, "span": span}[stage]
-                fixed_args = pin * rhs_panel + buffers * stage_blocks * RHS_BLOCK
-                lhs_per_row = buffers * span * BANK_WORD
+                fixed_args = pin * rhs_panel + rhs_buffers * stage_blocks * RHS_BLOCK
+                lhs_per_row = lhs_width * BANK_WORD
                 rows_cap = min(shape.rows, (ARGUMENT_CAPACITY - fixed_args) // lhs_per_row)
                 for rows in range(1, rows_cap + 1):
                     if complete:
@@ -87,12 +94,13 @@ def cohort_plans(shape, context, buffers):
                     )
 
 
-def panel_control(shape, context, buffers):
+def panel_control(shape, context, profile):
     """Whole-K weight stationarity with full rows assembled from backing."""
     rhs_panel = shape.k_blocks * RHS_BLOCK
+    lhs_width, _ = staging_width(shape.k_blocks, profile)
     for panel_group in range(1, shape.panels + 1):
         fixed_args = panel_group * rhs_panel
-        lhs_per_row = buffers * shape.k_blocks * BANK_WORD
+        lhs_per_row = lhs_width * BANK_WORD
         max_rows = min(context, shape.rows, (ARGUMENT_CAPACITY - fixed_args) // lhs_per_row)
         if max_rows <= 0:
             break
@@ -138,11 +146,11 @@ def rank(plan, backing, setup):
             plan.rhs_program_bytes, plan.rows)
 
 
-def search(shape, context, buffers):
+def search(shape, context, profile):
     best = {}
     counts = {}
-    for plan in chain(panel_control(shape, context, buffers),
-                      cohort_plans(shape, context, buffers)):
+    for plan in chain(panel_control(shape, context, profile),
+                      cohort_plans(shape, context, profile)):
         counts[plan.order] = counts.get(plan.order, 0) + 1
         for backing in BACKING_COSTS:
             for setup in RHS_SETUP_COSTS:
@@ -155,7 +163,7 @@ def search(shape, context, buffers):
     results = [dict(backing_cost=backing, rhs_setup_cost=setup,
                     serial_service=score[0], ideal_overlap_lower_bound=score[1], **asdict(plan))
                for (backing, setup, _), (score, plan) in sorted(best.items())]
-    return dict(shape=asdict(shape), core_vectors=context, dma_buffers=buffers,
+    return dict(shape=asdict(shape), core_vectors=context, dma_profile=profile,
                 plans_examined=counts, best=results)
 
 
@@ -167,8 +175,8 @@ def main():
     payload = args.parent.read_bytes()
     source = json.loads(payload)
     results = {
-        label: [search(Shape(**raw["shape"]), core, buffers)
-                for core in CORES for buffers in (1, 2)]
+        label: [search(Shape(**raw["shape"]), core, profile)
+                for core in CORES for profile in DMA_PROFILES]
         for label, raw in source["results"].items()
     }
     args.output.mkdir(parents=True, exist_ok=False)
