@@ -36,6 +36,9 @@ jobs:
                       /scripts/compare_attention_window_packets.py
                       /scripts/attention_native_coalescing.py
                       /scripts/conv_packet_coalescing.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/lowbit_convolution_vector_contract.py
                       /scripts/learned_column_observer_inputs.py
                       /reports/statistics/2026-12-16-attention-selective-precision/evidence.zip
                       /reports/statistics/2026-12-16-attention-selective-precision/index.json
