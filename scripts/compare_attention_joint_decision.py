@@ -1,0 +1,163 @@
+"""Exact common-prefix search on two prescribed pairs of attention routes."""
+
+from dataclasses import dataclass, replace
+from functools import lru_cache
+from itertools import product
+import json
+from math import ceil
+
+from compare_attention_protected_path import TIMING, archive, plans
+
+
+RATE = 128
+SCAN = 16
+
+
+@dataclass(frozen=True)
+class State:
+    issued: tuple = (0, 0)
+    resident: object = None
+    prepared: int = 0
+    matrix: int = 0
+    returns: tuple = ()
+    retired: int = 0
+    recycled: tuple = (0, 0)
+    peak: int = 0
+
+
+def arrival(key, row):
+    return 1 + (4 * key + 2 * row) // RATE
+
+
+def counts_at(tick, limit):
+    return tuple(min(limit, max(0, (RATE * tick + 1 - 2 * row) // 4))
+                 for row in (0, 1))
+
+
+def residency(state, tick, limit):
+    admitted = counts_at(tick, limit)
+    return 2 * sum(max(0, seen - consumed) for seen, consumed in zip(admitted, state.recycled, strict=True))
+
+
+def observer(path):
+    ready_times = sorted(arrival(key, row) for row in (0, 1)
+                         for start, end, mode in path if mode == "direct"
+                         for key in range(start, end))
+    service = 0
+    for ready in ready_times:
+        service = max(service, ready * SCAN) + 1
+    return ceil(service / SCAN)
+
+
+def successors(family, state, ticks, cap, gate, limit):
+    for row, path in enumerate(family):
+        index = state.issued[row]
+        if index == len(path):
+            continue
+        packet = path[index]
+        miss = packet != state.resident
+        start = max(state.prepared, state.matrix, arrival(packet[1] - 1, row), gate)
+        end = start + TIMING["lhs_ticks"] + miss * TIMING["panel_ticks"]
+        used = residency(state, end, limit)
+        if used > cap:
+            continue
+        issued = tuple(value + int(i == row) for i, value in enumerate(state.issued))
+        issue = max(end, state.matrix)
+        matrix = issue + ticks
+        returns = (*state.returns, (row, matrix)) if index + 1 == len(path) else state.returns
+        recycled = tuple(packet[1] if i == row else offset for i, offset in enumerate(state.recycled))
+        options = (packet,) if not miss or state.resident == packet else (packet, state.resident)
+        for kept in options:
+            yield ("P", row, packet, kept), State(
+                issued, kept, end, matrix, returns, state.retired, recycled, max(state.peak, used)
+            )
+    if state.returns:
+        (row, release), *rest = state.returns
+        end = max(state.prepared, release, gate) + TIMING["return_ticks"]
+        used = residency(state, end, limit)
+        if used <= cap:
+            yield ("R", row), replace(
+                state, prepared=end, returns=tuple(rest), retired=state.retired + 1,
+                peak=max(state.peak, used)
+            )
+
+
+def solve(fast, slow, ticks, cap):
+    limit = fast[0][-1][1]
+    ready = observer(fast[0])
+
+    @lru_cache(maxsize=None)
+    def finish(family, state, gate=0):
+        if state.retired == 2:
+            return state.prepared, state.peak, ()
+        best = None
+        for action, after in successors(family, state, ticks, cap, gate, limit):
+            continuation = finish(family, after)
+            if continuation is not None:
+                end, peak, suffix = continuation
+                candidate = (end, peak, (action, *suffix))
+                if best is None or candidate[:2] < best[:2]:
+                    best = candidate
+        return best
+
+    fixed = finish(slow, State())
+    ideal = finish(fast, State())
+    if fixed is None or ideal is None:
+        return dict(ready=ready, fallback=fixed, candidate=ideal, protected=None)
+
+    @lru_cache(maxsize=None)
+    def shared(left, right):
+        accepted, rejected = finish(fast, left, ready), finish(slow, right, ready)
+        best = None
+        if accepted is not None and rejected is not None and rejected[0] == fixed[0]:
+            best = accepted, rejected, ()
+        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit))
+        for action, next_left in successors(fast, left, ticks, cap, 0, limit):
+            if action not in rejected_next:
+                continue
+            next_right = rejected_next[action]
+            assert next_left.prepared == next_right.prepared and next_left.recycled == next_right.recycled
+            result = shared(next_left, next_right)
+            if result is None:
+                continue
+            a, b, prefix = result
+            trial = a, b, (action, *prefix)
+            if best is None or (a[0], a[1], b[1]) < (best[0][0], best[0][1], best[1][1]):
+                best = trial
+        return best
+
+    protected = shared(State(), State())
+    count = shared.cache_info().currsize
+    finish.cache_clear()
+    shared.cache_clear()
+    if protected is not None:
+        assert protected[0][0] >= ideal[0] and protected[1][0] == fixed[0]
+    return dict(ready=ready, fallback=fixed, candidate=ideal, protected=protected, common_states=count)
+
+
+def main():
+    grouped = archive("attention-common-path-guard")["cases"]
+    originals = archive("attention-joint-packets")["high_resolution"]
+    key = lambda row: (tuple(row["head"]), tuple(row["pair"]), row["k"], row["ticks"])
+    source = {key(row): row for row in originals}
+    results = []
+    for case_number, cap in product((12, 21), (2048, 4096)):
+        case = grouped[case_number]
+        origin = source[key(case)]
+        restricted = origin["restricted"]
+        paths = [[], []]
+        for kind, row, *ids in restricted["actions"]:
+            if kind == "P":
+                paths[row].append(tuple(restricted["catalog"][ids[0]]))
+        candidates = plans(case, restricted)
+        narrow = min((entry for entry in candidates if entry["rate"] == 16), key=lambda x: x["nominal"])
+        path = tuple(map(tuple, narrow["path"]))
+        assert narrow["nominal"] == 804
+        response = solve((path, path), tuple(map(tuple, paths)), case["ticks"], cap)
+        results.append(dict(case=case_number, head=case["head"], cap=cap,
+                            prior=narrow, **response))
+    print(json.dumps(results, indent=2))
+
+
+if __name__ == "__main__":
+    main()
