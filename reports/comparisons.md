@@ -134,6 +134,13 @@ then freezes the SANA layouts and charges shared DMA, programming,
 FP32 return and the row consumer on the same timeline. The windowed
 plan finishes the whole cut sooner at 32 B/tick and gives the first
 full row later. Complete K leads on both measures at 256 B/tick.
+The [ordered SANA consumer](statistics/2026-12-20-sana-ordered-consumer/README.md)
+replays all row arrivals from the shared-port calendar. At 32 B/tick a
+sufficiently slow independent downstream stage favors the earlier rows
+of complete K. With a 1,696-tick consumer and the shared staging port,
+K windows still win with 64 slots, while complete K wins with 96.
+Counting both the original result state and staging exposes a
+time-capacity trade-off that first or last row alone cannot resolve.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a

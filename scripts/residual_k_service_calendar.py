@@ -34,7 +34,7 @@ class Calendar:
     def join(self, *dependencies):
         return self.add("vector", 0, "barrier", *dependencies, ticks=0)
 
-    def simulate(self, policy):
+    def simulate(self, policy, capture_rows=False):
         size = len(self.tasks)
         dependents = [[] for _ in self.tasks]
         remaining = []
@@ -99,9 +99,12 @@ class Calendar:
                 raise ValueError("unresolved schedule")
         self.audit(started, finished, work)
         row_end = [finished[i] for i, task in enumerate(self.tasks) if task[2] == "row_ready"]
-        return dict(policy=policy, finish=now, first_full_row=min(row_end),
-                    critical_path=max(critical), service_by_resource=dict(work),
-                    completions_sha256=sha256(json.dumps(finished, separators=(",", ":")).encode()).hexdigest())
+        summary = dict(policy=policy, finish=now, first_full_row=min(row_end),
+                       critical_path=max(critical), service_by_resource=dict(work),
+                       completions_sha256=sha256(json.dumps(finished, separators=(",", ":")).encode()).hexdigest())
+        if capture_rows:
+            summary["row_ticks"] = row_end
+        return summary
 
     def audit(self, started, finished, work):
         intervals = {resource: [] for resource in work}
@@ -196,6 +199,7 @@ class Projection:
         final = self.cal.add("dma" if backing else "result",
                              self.shape.panels * BANK_WORD, "row_read", complete)
         self.retired_rows[row] = self.cal.add("vector", 0, "row_ready", final, ticks=0)
+        return final
 
     def build(self):
         plan = self.plan
