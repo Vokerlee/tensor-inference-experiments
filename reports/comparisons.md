@@ -64,6 +64,11 @@ The [common GRN/FC2 arena](statistics/2026-12-19-grn-common-arena/README.md)
 transfers the lifetime accounting to a reciprocal-dependent graph.
 At 48 KiB the best tested static calendar ties event-by-event memory
 admission, while the former 40 KiB record quota misses transient state.
+[Producer service in GRN/FC2](statistics/2026-12-20-grn-shared-producer/README.md)
+also charges FC1 and the shared activation path. Head projection as soon
+as its data is visible delays reciprocal readiness. A bounded attempt
+after the last producer activation can fit the remaining root interval.
+The unencoded FP32 pair supplies the strongest tested timing control.
 The [SANA residual bank replay](statistics/2026-12-20-sana-residual-bank-last-read/README.md)
 transfers last-read placement to a skip reused after a rounded vector
 join. The static two-bank placements reach the same 32-tick boundary
