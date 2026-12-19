@@ -1,0 +1,284 @@
+{
+    "prefix_errors": [
+        "1/4",
+        "33/128"
+    ],
+    "rows": [
+        {
+            "order": "ascending",
+            "count": 0,
+            "error": "0",
+            "safe": true,
+            "range_allows": true,
+            "early_allows": true
+        },
+        {
+            "order": "ascending",
+            "count": 384,
+            "error": "0",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "ascending",
+            "count": 416,
+            "error": "1/4",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "ascending",
+            "count": 417,
+            "error": "33/128",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "ascending",
+            "count": 768,
+            "error": "3",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "reverse",
+            "count": 0,
+            "error": "0",
+            "safe": true,
+            "range_allows": true,
+            "early_allows": true
+        },
+        {
+            "order": "reverse",
+            "count": 384,
+            "error": "0",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": true
+        },
+        {
+            "order": "reverse",
+            "count": 416,
+            "error": "1/4",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": true
+        },
+        {
+            "order": "reverse",
+            "count": 417,
+            "error": "33/128",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "reverse",
+            "count": 768,
+            "error": "3",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "stride",
+            "count": 0,
+            "error": "0",
+            "safe": true,
+            "range_allows": true,
+            "early_allows": true
+        },
+        {
+            "order": "stride",
+            "count": 384,
+            "error": "0",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "stride",
+            "count": 416,
+            "error": "1/4",
+            "safe": true,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "stride",
+            "count": 417,
+            "error": "33/128",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        },
+        {
+            "order": "stride",
+            "count": 768,
+            "error": "3",
+            "safe": false,
+            "range_allows": false,
+            "early_allows": false
+        }
+    ],
+    "models": [
+        {
+            "capacity": 1536,
+            "lanes_per_tick": 32,
+            "fixed_bf16": 3980,
+            "fixed_fp8_valid": false,
+            "early_oracle": 2888,
+            "late_oracle_by_layout": {
+                "wide": 3980,
+                "wide-recode": 2906,
+                "bitset": 2979,
+                "implicit-code": 3024
+            },
+            "observers": {
+                "wide-recode": {
+                    "count": 3026,
+                    "range": 3742,
+                    "prefix": 3742
+                },
+                "bitset": {
+                    "count": 2979,
+                    "range": 3793,
+                    "prefix": 3793
+                },
+                "implicit-code": {
+                    "count": 3024,
+                    "range": 3788,
+                    "prefix": 3788
+                }
+            },
+            "fallback": {
+                "wide-recode": 820,
+                "bitset": 840,
+                "implicit-code": 834
+            }
+        },
+        {
+            "capacity": 1536,
+            "lanes_per_tick": 4,
+            "fixed_bf16": 3980,
+            "fixed_fp8_valid": false,
+            "early_oracle": 3392,
+            "late_oracle_by_layout": {
+                "wide": 3980,
+                "wide-recode": 3410,
+                "bitset": 4155,
+                "implicit-code": 4704
+            },
+            "observers": {
+                "wide-recode": {
+                    "count": 4370,
+                    "range": 4750,
+                    "prefix": 4750
+                },
+                "bitset": {
+                    "count": 4155,
+                    "range": 5305,
+                    "prefix": 5305
+                },
+                "implicit-code": {
+                    "count": 4704,
+                    "range": 5468,
+                    "prefix": 5468
+                }
+            },
+            "fallback": {
+                "wide-recode": 988,
+                "bitset": 1176,
+                "implicit-code": 1170
+            }
+        },
+        {
+            "capacity": 2304,
+            "lanes_per_tick": 32,
+            "fixed_bf16": 3980,
+            "fixed_fp8_valid": false,
+            "early_oracle": 2888,
+            "late_oracle_by_layout": {
+                "wide": 3980,
+                "wide-recode": 2906,
+                "dual": 2960,
+                "bitset": 2979,
+                "implicit-code": 3024
+            },
+            "observers": {
+                "wide-recode": {
+                    "count": 3026,
+                    "range": 3742,
+                    "prefix": 3742
+                },
+                "dual": {
+                    "count": 2960,
+                    "range": 3730,
+                    "prefix": 3730
+                },
+                "bitset": {
+                    "count": 2979,
+                    "range": 3793,
+                    "prefix": 3793
+                },
+                "implicit-code": {
+                    "count": 3024,
+                    "range": 3788,
+                    "prefix": 3788
+                }
+            },
+            "fallback": {
+                "wide-recode": 820,
+                "dual": 823,
+                "bitset": 840,
+                "implicit-code": 834
+            }
+        },
+        {
+            "capacity": 2304,
+            "lanes_per_tick": 4,
+            "fixed_bf16": 3980,
+            "fixed_fp8_valid": false,
+            "early_oracle": 3392,
+            "late_oracle_by_layout": {
+                "wide": 3980,
+                "wide-recode": 3410,
+                "dual": 3800,
+                "bitset": 4155,
+                "implicit-code": 4704
+            },
+            "observers": {
+                "wide-recode": {
+                    "count": 4370,
+                    "range": 4750,
+                    "prefix": 4750
+                },
+                "dual": {
+                    "count": 3800,
+                    "range": 4570,
+                    "prefix": 4570
+                },
+                "bitset": {
+                    "count": 4155,
+                    "range": 5305,
+                    "prefix": 5305
+                },
+                "implicit-code": {
+                    "count": 4704,
+                    "range": 5468,
+                    "prefix": 5468
+                }
+            },
+            "fallback": {
+                "wide-recode": 988,
+                "dual": 991,
+                "bitset": 1176,
+                "implicit-code": 1170
+            }
+        }
+    ]
+}
