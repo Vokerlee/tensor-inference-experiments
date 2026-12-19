@@ -123,7 +123,7 @@ def main():
             item["best"]["signed"][0] for item in row["budgets"] if item["denominator"] == DENOMINATOR)
         for row in old["cases"] if row["method"] == "nearest" and row["width"] == WIDTH
     }
-    replay = archived("20-attention-prefix-mass", "result.json")
+    replay = json.loads((REPORTS / "2026-12-20-attention-prefix-mass" / "result.json").read_text())
     greedy = {(tuple(row["head"]), row["query"]): row["modes"] for row in replay["rows"]}
     totals = Counter()
     rows = []
