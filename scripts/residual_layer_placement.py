@@ -56,6 +56,16 @@ def groups(total, width):
 
 def result_peak(shape, row_tile, n_tile, order, boundary, placement):
     """Retained address-range inventory, including full-K FP32 reduction state."""
+    if order == "row_k":
+        # Revisit every N panel on each K step. Full-width FP32 state stays
+        # until the last K step, then the row cohort can go to the receiver.
+        partial = row_tile * shape.panels * FP32_WORD
+        plane = row_tile * shape.panels * BANK_WORD
+        reserved = {"resident_separate": 2 * plane, "resident_alias": plane,
+                    "stream_skip": 0}
+        if placement == "resident_separate" and boundary == "global":
+            reserved[placement] = plane + row_tile * n_tile * BANK_WORD
+        return partial + reserved[placement] + VECTOR_STAGING
     # The critical rectangular tile is either the final row tile or the full
     # tile directly preceding it. The earliest full tile covers the final N
     # group, where prior retained rows are reset by the row consumer.
@@ -102,6 +112,22 @@ def audit_stream_peak(shape, plan):
     max_live = 0
     row_tiles = groups(shape.rows, plan["row_tile"])
     panel_tiles = groups(shape.panels, plan["n_tile"])
+    if plan["order"] == "row_k":
+        # Explicitly retain all panel accumulators across ascending K steps.
+        peak = 0
+        for row_start, row_end in row_tiles:
+            rows = row_end - row_start
+            live_panels = set()
+            for group in range(shape.k_blocks):
+                for first, last in panel_tiles:
+                    for panel in range(first, last):
+                        live_panels.add(panel)
+                        peak = max(peak, len(live_panels) * rows * FP32_WORD)
+                        if group + 1 == shape.k_blocks:
+                            live_panels.remove(panel)
+            assert not live_panels
+        assert peak + VECTOR_STAGING == plan["result_bytes"]
+        return
     if plan["order"] == "row":
         visits = ((m, n) for m in range(before) for n in range(after))
     else:
@@ -127,11 +153,12 @@ def evaluate(shape, rows, panels, order, pinned, boundary, placement, result_byt
     n_groups = ceil_div(shape.panels, panels)
     m_groups = ceil_div(shape.rows, rows)
     panel_weight = shape.k_blocks * RHS_BLOCK
-    if order == "row":
+    if order in ("row", "row_k"):
         # Load the complete LHS row tile once. Persistent whole-K RHS panels
         # are full-range records. The remaining RHS uses a one-K-block stage.
         rhs_stage = min(panels, shape.panels - pinned) * RHS_BLOCK
-        arguments = rows * shape.k_blocks * BANK_WORD + pinned * panel_weight + rhs_stage
+        lhs_steps = 1 if order == "row_k" else shape.k_blocks
+        arguments = rows * lhs_steps * BANK_WORD + pinned * panel_weight + rhs_stage
         lhs = shape.lhs
         rhs = (pinned + (shape.panels - pinned) * m_groups) * panel_weight
     else:
@@ -155,14 +182,14 @@ def search(shape):
     counts = {}
     for rows in range(1, shape.rows + 1):
         for panels in range(1, shape.panels + 1):
-            for order in ("row", "panel"):
+            for order in ("row", "row_k", "panel"):
                 max_pinned = min(shape.panels, ARGUMENT_CAPACITY // (shape.k_blocks * RHS_BLOCK))
                 for boundary in ("local", "global"):
                     for placement in PLACEMENTS:
                         result_bytes = result_peak(shape, rows, panels, order, boundary, placement)
                         if result_bytes > RESULT_CAPACITIES[-1]:
                             continue
-                        for pinned in range(max_pinned + 1) if order == "row" else (0,):
+                        for pinned in range(max_pinned + 1) if order != "panel" else (0,):
                             plan = evaluate(shape, rows, panels, order, pinned, boundary,
                                             placement, result_bytes)
                             if plan["argument_bytes"] > ARGUMENT_CAPACITY:
