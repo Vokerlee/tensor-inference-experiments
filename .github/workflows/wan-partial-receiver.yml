@@ -1,10 +1,10 @@
-name: Wan signed partial-receiver verification
+name: Wan reused tail comparison
 run-name: Wan signed partial-receiver at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/wan-partial-receiver-*
+            - ci/wan-reused-tail-*
 
 permissions:
     contents: read
@@ -28,6 +28,9 @@ jobs:
                       /scripts/audit_wan_joint_gram.py
                       /scripts/audit_wan_uniform_gate.py
                       /scripts/audit_wan_partial_receiver.py
+                      /scripts/compare_wan_reused_tail.py
+                      /reports/statistics/2026-12-18-wan-partial-receiver/index.json
+                      /reports/statistics/2026-12-18-wan-partial-receiver/evidence.zip
                       /scripts/wan_partial_receiver.py
                       /scripts/wan_uniform_cell.py
                       /scripts/wan_uniform_service.py
@@ -61,17 +64,6 @@ jobs:
                       /scripts/whole_receiver_bounds.py
                       /scripts/whole_receiver_data.py
                       /data/learned-wan-receiver-admission-20261217/protocol.json
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
                       /reports/statistics/2026-12-18-wan-joint-temporal-cells/index.json
                       /reports/statistics/2026-12-18-wan-joint-temporal-cells/evidence.zip
                       /reports/statistics/2026-12-18-wan-joint-temporal-moments/index.json
@@ -82,7 +74,7 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python3 scripts/audit_wan_partial_receiver.py --output results/wan-partial-receiver/report.json.gz
+                  /usr/bin/time -v timeout 240s python3 scripts/compare_wan_reused_tail.py
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
