@@ -1,4 +1,4 @@
-name: Convolution overlap error audit
+name: Wan endpoint projection error audit
 
 on:
     push:
@@ -38,6 +38,11 @@ jobs:
                       /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
                       /requirements.txt
                       /scripts/audit_convolution_overlap_error.py
+                      /scripts/wan_endpoint_projection_reuse.py
+                      /scripts/wan_window_reader_calendar.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
                       /scripts/banked_compact_observer.py
                       /scripts/bf16_common_lattice.py
                       /scripts/compact_observer_feeder.py
@@ -65,20 +70,16 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Install pinned numerical dependency
+            - name: Audit finite endpoint reuse and its fixed arrival calendars
+              env:
+                  OPENBLAS_NUM_THREADS: "1"
               run: |
-                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/convolution-overlap-requirements.txt"
-                  test -s "$RUNNER_TEMP/convolution-overlap-requirements.txt"
-                  python -m pip install -r "$RUNNER_TEMP/convolution-overlap-requirements.txt"
-            - name: Audit overlap errors on captured convolution operands
-              run: |
-                  ulimit -v 524288
-                  ulimit -t 240
-                  /usr/bin/time -v timeout 275s python scripts/audit_convolution_overlap_error.py --output results/convolution-overlap
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  python -m pip install "$(awk '/^numpy==/{print $1; exit}' requirements.txt)"
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 250s python scripts/wan_endpoint_projection_reuse.py \
+                    --output results/wan-endpoint-projection
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  if [[ -d results/convolution-overlap ]]; then
-                      python scripts/research_log_capsule.py results/convolution-overlap
-                  fi
+                  python scripts/research_log_capsule.py results/wan-endpoint-projection
