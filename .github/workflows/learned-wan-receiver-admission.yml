@@ -1,10 +1,10 @@
-name: Learned Wan receiver admission verification
-run-name: Learned Wan receiver admission at ${{ github.sha }}
+name: LTX panel retention cut verification
+run-name: LTX panel retention cut at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/learned-wan-receiver-admission-*
+            - ci/ltx-panel-retention-cut-*
 
 permissions:
     contents: read
@@ -22,9 +22,14 @@ jobs:
                   fetch-depth: 1
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
+                      /requirements.txt
                       /.github/workflows/learned-wan-receiver-admission.yml
-                      /data/learned-wan-receiver-admission-20261217/protocol.json
                       /scripts/learned_wan_receiver_admission.py
+                      /scripts/wan_history_preparation_deadline.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/ltx_panel_retention_cut.py
                       /scripts/compact_observer_feeder.py
                       /scripts/conv_budgeted_issues.py
                       /scripts/conv_finite_format.py
@@ -45,30 +50,31 @@ jobs:
                       /scripts/learned_column_observer_inputs.py
                       /scripts/whole_receiver_bounds.py
                       /scripts/research_log_capsule.py
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
-                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
-                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0000-step00-block00-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0001-step00-block00-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0096-step24-block00-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0097-step24-block00-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0192-step49-block00-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0193-step49-block00-ffn_last.npz
+                      /reports/statistics/2026-12-04-integer-partial-codec/ltx-integer-partial-arithmetic-20261203/report.json.gz
+                      /reports/statistics/2026-12-04-integer-partial-codec/ltx-integer-partial-arithmetic-20261203/call000.npz
+                      /reports/statistics/2026-12-04-integer-partial-codec/ltx-integer-partial-arithmetic-20261203/call003.npz
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Audit matched learned receiver and local admission
+            - name: Validate operand and partial retention on native shapes
+              env:
+                  OPENBLAS_NUM_THREADS: "1"
               run: |
-                  ulimit -v 524288
+                  python -m pip install "$(awk '/^numpy==/{print $1; exit}' requirements.txt)"
+                  ulimit -v 786432
                   ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/learned_wan_receiver_admission.py --output results/learned-wan-receiver-admission
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  timeout 180s python scripts/ltx_panel_retention_cut.py \
+                    --capture reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202 \
+                    --arithmetic reports/statistics/2026-12-04-integer-partial-codec/ltx-integer-partial-arithmetic-20261203 \
+                    --output results/ltx-panel-retention-cut
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  sha256sum .github/workflows/learned-wan-receiver-admission.yml data/learned-wan-receiver-admission-20261217/protocol.json scripts/{learned_wan_receiver_admission,research_log_capsule}.py
-                  if [[ -d results/learned-wan-receiver-admission ]]; then
-                      python scripts/research_log_capsule.py results/learned-wan-receiver-admission
-                  fi
+                  python scripts/research_log_capsule.py results/ltx-panel-retention-cut
