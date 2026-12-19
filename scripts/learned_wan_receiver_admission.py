@@ -60,7 +60,7 @@ def wan_weights(blob, outputs):
     return kernels, SOURCE_UNIT + basis
 
 
-def wan_sources(blob, positions):
+def wan_source_words(blob, positions):
     source_header, payload = read_npz(blob, "source")
     position_header, raw_positions = read_npz(blob, "positions")
     assert source_header["descr"] == "<f4" and source_header["shape"] == (2, 4, 8, 2304)
@@ -72,9 +72,17 @@ def wan_sources(blob, positions):
             offset = (((pair * FRAMES + f) * 8 + pos) * 2304) * 4
             values = struct.unpack_from("<2304I", payload, offset)
             assert all((value & 65535) == 0 for value in values)
-            frames.append(tuple(tuple(raw_integer(values[9 * ch + tap] >> 16) for ch in range(LANES))
+            frames.append(tuple(tuple(values[9 * ch + tap] >> 16 for ch in range(LANES))
                                 for tap in range(TAPS)))
         yield pair, loc[pos], tuple(frames)
+
+
+def wan_sources(blob, positions):
+    for pair, location, frames in wan_source_words(blob, positions):
+        yield pair, location, tuple(
+            tuple(tuple(map(raw_integer, packet)) for packet in frame)
+            for frame in frames
+        )
 
 
 def ceil_sqrt(value):
