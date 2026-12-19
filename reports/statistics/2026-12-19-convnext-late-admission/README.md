@@ -1,0 +1,110 @@
+# ConvNeXt FC2 links late precision admission to reversible service
+
+The [Wan and LTX access experiment](../2026-12-19-fused-retained-narrow-access/README.md)
+held the narrow request fixed. This replay measures the cost of deciding
+whether the same E4M3 path is admissible and retaining an exact BF16
+fallback across that decision. Each row is an archived K768/N128 FC2
+input of ConvNeXt V2, with its learned weight matrix and bias. The
+comparison uses exact dyadic products, the same weights in all routes,
+and a reference RMS consumer with epsilon 2^-20. RMS is imposed on the
+learned FC2. The scope is a matched numerical cut of the graph.
+
+Use the 48 previously examined row indices plus the 47 midpoints
+between adjacent indices. Both groups come from the same capture. Fix
+the tolerances 1/32, 1/64 and 1/128 before inspecting these E4M3 results.
+One E4M3 covering exponent per K256 block defines the narrow operation.
+The oracle evaluates the exact relative distance after RMS. The
+four-coordinate observer from the [pilot study](../2026-12-18-weight-aligned-pilot-cut/README.md)
+uses weight-only coordinate selection and a sufficient upper bound
+on the omitted residual. The replay verifies every positive certificate
+against the exact receiver. Both reversible layouts preserve the input
+exactly and emit the same E4M3 operand upon admission.
+
+## Resource contract
+
+A common 3 KiB local capacity limit covers source/destination coexistence,
+two 256-byte issue slots and one 128-scalar FP32 accumulator. The literal
+wide reference needs 2,560 B; the packed BF16 variant needs 2,944–2,976 B
+and the E4M3 prefix variant 3,008 B. The fixed wide path avoids conversion.
+The reversible software control keeps the exact BF16 fields in a
+streaming, lane-interleaved packet and carries the E4M3 scale. It can
+reconstruct wide lanes or produce E4M3 in a single fused decode/round step.
+Test an irreversible fixed E4M3 layout as a retrospective control only
+if every evaluated row meets the same tolerance. One of the 47 held
+rows fails even at 1/32.
+
+One 256-lane packet requires one K256 narrow issue or two K128 wide issues.
+Count ticks to the last issue using a single read port, modeled vector
+throughput of 256 lanes/tick, and bounded issue staging. The model
+varies the minimum inter-issue gap and the common time between raw
+source availability and the late request. Before that request, the
+packing service needs a source read, a packed write and a linear
+vector pass. The model prices a shared port or separate read and write
+ports and assumes favorable within-phase overlap. It grants the
+packing widths and scale to the service model. Extra passes for
+computing them are excluded.
+
+The paired pilot uses 6,144 scalar MAC terms, or at least 48 ticks at
+128 terms/tick. It is priced after packing or in ideal independent
+overlap with packing. The latter requires that the pilot can still
+access the exact source and that its resources and the packing resources
+can run concurrently. No weight traffic or pilot reduction latency
+is added. All lookahead ticks are shared with fixed wide. Completion
+at the common read point is represented by the last-issue tick with
+no added difference for the array drain or downstream path.
+
+## Results
+
+| Cohort | Rows | Exact at 1/32, 1/64, 1/128 | Certified at the same tolerances |
+| --- | ---: | --- | --- |
+| Prior sample | 48 | 48, 48, 44 | 25, 0, 0 |
+| Disjoint held rows | 47 | 47, 47, 45 | 20, 0, 0 |
+
+The table sums ticks across the independent held rows. The perfect
+admission oracle picks the best legal route for each row in the
+declared menu, including raw BF16. Preparation work remains charged.
+The pilot columns give ideal overlap with preparation. Serial pilot
+timings and the full profile sweep are in the capsule.
+
+| B/tick, gap, lead | Packing ports | Tolerance | Fixed BF16 | Perfect admission | Pilot, packed BF16 | Pilot, E4M3 prefix |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 32, 1, 0 | Separate | 1/128 | 2,256 | 2,256 | 4,136 | 4,278 |
+| 32, 1, 64 | Separate | 1/32 | 2,256 | 1,269 | 1,880 | 1,701 |
+| 128, 1, 64 | Shared | 1/32 | 564 | 423 | 611 | 531 |
+| 256, 1, 64 | Shared | 1/128 | 282 | 282 | 341 | 423 |
+| 256, 8, 64 | Shared | 1/32 | 1,927 | 846 | 1,515 | 1,521 |
+| 256, 8, 64 | Shared | 1/128 | 1,927 | 892 | 1,979 | 2,021 |
+
+Without lookahead, no legal row in the declared menu improves on raw
+BF16 for the first profile even with free perfect admission. At
+256 B/tick with gap one and sufficient lookahead, the wide stream
+catches up with ready E4M3 through two half-packet issues. The larger
+gap restores a strong ideal opportunity, yet at 1/128 the tested
+certificate never permits it. Increasing the precision of the
+observation can only help in the latter kind of case.
+
+At 128 B/tick and 1/32, early preparation and ideal observation overlap
+produce a modeled **33-tick** advantage over fixed BF16 across all 47
+rows. The same prefix policy costs **860 ticks** with serial
+preparation and pilot work. At 256 B/tick and gap eight, the packed
+software control beats the prefix policy under the same successful
+admissions despite the prefix's better narrow read. The extra wide
+fallback cost accounts for the reversal. Lowering the common cap to
+3,000 B would also rule out the prefix while retaining the packed route.
+
+This establishes conditional timing limits and an observed certificate
+failure on a new learned matrix and its specified receiver. The
+captured inputs are from one trajectory. Weight bandwidth, physical
+bank costs, differential accumulation or drain, and end-to-end
+inference quality remain outside the experiment.
+
+## Reproduction
+
+```sh
+python3 scripts/audit_late_convnext_admission.py --output /tmp/convnext-admission.json.gz
+python3 reports/statistics/2026-12-19-convnext-late-admission/summarize.py /tmp/convnext-admission.json.gz
+```
+
+[Hosted CPU run](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/50420426718),
+[result capsule](evidence.zip) and [hosted log](hosted-log.json.gz).
+Capsule SHA-256 `43c7d19ef518317927bc6ac41db33ee725e28133737d75c9d093ac9cea17603a`.
