@@ -110,6 +110,12 @@ also charges FC1 and the shared activation path. Head projection as soon
 as its data is visible delays reciprocal readiness. A bounded attempt
 after the last producer activation can fit the remaining root interval.
 The unencoded FP32 pair supplies the strongest tested timing control.
+The [GRN root service bound](statistics/2026-12-20-grn-root-service-bound/README.md)
+tests an analogous exclusion using a dependency interval in place of
+DMA contention. It exactly reproduces the tested tail-only finishes
+from the serial normalization scratch and remaining root interval.
+All tested nonzero-attempt prefix calendars lose even if their suffix
+is retimed while keeping the observed denominator time and admissions.
 The [SANA residual bank replay](statistics/2026-12-20-sana-residual-bank-last-read/README.md)
 transfers last-read placement to a skip reused after a rounded vector
 join. The static two-bank placements reach the same 32-tick boundary
