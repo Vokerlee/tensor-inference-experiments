@@ -19,7 +19,9 @@ Keep the report and its evidence reachable when a claim changes.
 
 Stage the new records first. Run `python3 scripts/report_catalogue.py` from
 the repository root and include the changed pages in the same commit.
-`python3 scripts/report_catalogue.py --check` verifies the generated pages.
+`python3 scripts/report_catalogue.py --check` verifies the generated pages
+and checks relative links to dated records against the Git index. Use a
+`YYYY-MM-DD-name` prefix for each statistics archive.
 Only explicit relative Markdown links between dated records contribute
 to the link columns. Explain the scientific relationship in the report.
 

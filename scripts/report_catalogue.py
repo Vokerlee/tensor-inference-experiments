@@ -23,20 +23,29 @@ def records():
         match = RECORD.match(name)
         if match:
             files[match.group()].append(name)
+        elif name.startswith("reports/statistics/"):
+            raise SystemExit(f"Use a dated statistics archive for {name}")
     return files
 
 
 def relations(files):
+    tracked = {name for members in files.values() for name in members}
+    directories = {str(parent) for name in tracked for parent in Path(name).parents}
     outgoing = defaultdict(set)
     incoming = defaultdict(set)
-    for source, members in files.items():
+    guides = ["reports/comparisons.md", "reports/README.md", "reports/limitations-and-negative-results.md"]
+    for source, members in [*files.items(), (None, guides)]:
         for path in members:
             if not path.endswith(".md"):
                 continue
             for link in LINK.findall((ROOT / path).read_text(encoding="utf-8")):
+                if ":" in link:
+                    continue
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(link)))
                 match = RECORD.match(resolved)
-                if match and match.group() in files and match.group() != source:
+                if match and resolved not in tracked and resolved not in directories:
+                    raise SystemExit(f"Broken record link in {path}: {link}")
+                if source and match and match.group() != source:
                     target = match.group()
                     outgoing[source].add(target)
                     incoming[target].add(source)
