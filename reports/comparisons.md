@@ -50,6 +50,10 @@ its quantized output meets the receiver's tolerance.
 use the same fragment geometry and vary what the observer knows before
 placement. Compare the late oracle, reversible layouts and actual paid
 admission with the fixed wide route.
+The [common GRN/FC2 arena](statistics/2026-12-19-grn-common-arena/README.md)
+transfers the lifetime accounting to a reciprocal-dependent graph.
+At 48 KiB the best tested static calendar ties event-by-event memory
+admission, while the former 40 KiB record quota misses transient state.
 
 ## Does panel order change how long data must stay live?
 
