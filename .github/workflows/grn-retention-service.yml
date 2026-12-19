@@ -50,17 +50,18 @@ jobs:
             - name: Audit finite retention lifetimes with paid work
               run: |
                   ulimit -v 524288
+                  mkdir -p results/grn-common-arena
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python scripts/compare_grn_common_arena.py > results.json
+                  /usr/bin/time -v timeout 240s python scripts/compare_grn_common_arena.py > results/grn-common-arena/results.json
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
                   git rev-parse HEAD
-                  if [[ -s results.json ]]; then
-                      python scripts/research_log_capsule.py results.json
+                  if [[ -s results/grn-common-arena/results.json ]]; then
+                      python scripts/research_log_capsule.py results/grn-common-arena
                   fi
             - uses: actions/upload-artifact@v4
               with:
                   name: common-arena-results
-                  path: results.json
+                  path: results/grn-common-arena/results.json
                   retention-days: 7
