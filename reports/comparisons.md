@@ -54,6 +54,16 @@ freezes both policies. Each passes all queries in only one of eight held
 cohorts per loss. Reoptimizing each cohort measures a different opportunity.
 These are within-capture tests with constructed gradients.
 
+## Which bit should the controller request?
+
+The [finite panel comparison](statistics/2026-12-19-panel-hint-receiver/README.md)
+replaces the fixed activation placements above with unrestricted state
+encoding on a shared matrix stream. Switching from ReLU to centered
+normalization reverses the best of seven binary partitions. Restricting
+the late residual changes the number of distinguishable states again.
+The comparison concerns storage of decisions under specified inputs.
+It gives no trained-model timing estimate.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
