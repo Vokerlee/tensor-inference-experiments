@@ -1,0 +1,416 @@
+{
+  "status": "complete",
+  "parent_sha256": "3caf64131486403d94db49ba031b15ea2c6675f854831f99e81387d1f640dd6b",
+  "source_sha256": "032e110edf74a907cb12dcd18a9272c74f9012aaf58b841104632c5a29dac69a",
+  "plans": [
+    {
+      "backing_cost": 8,
+      "rhs_setup_cost": 1,
+      "serial_service": 293601280,
+      "ideal_overlap_lower_bound": 229900288,
+      "order_minimum_ideal_overlap": 205783040,
+      "order": "cohort",
+      "rows": 384,
+      "span": 12,
+      "pinned_panels": 0,
+      "rhs_stage": "span",
+      "argument_bytes": 2064384,
+      "result_bytes": 1770496,
+      "backing_bytes": 28737536,
+      "feedback_bytes": 9437184,
+      "rhs_program_bytes": 54263808
+    },
+    {
+      "backing_cost": 8,
+      "rhs_setup_cost": 1,
+      "serial_service": 513277952,
+      "ideal_overlap_lower_bound": 459014144,
+      "order_minimum_ideal_overlap": 459014144,
+      "order": "complete",
+      "rows": 128,
+      "span": 23,
+      "pinned_panels": 1,
+      "rhs_stage": "block",
+      "argument_bytes": 1605632,
+      "result_bytes": 328704,
+      "backing_bytes": 57376768,
+      "feedback_bytes": 0,
+      "rhs_program_bytes": 54263808
+    },
+    {
+      "backing_cost": 8,
+      "rhs_setup_cost": 1,
+      "serial_service": 426672128,
+      "ideal_overlap_lower_bound": 352059392,
+      "order_minimum_ideal_overlap": 352059392,
+      "order": "panel_backing",
+      "rows": 96,
+      "span": 23,
+      "pinned_panels": 2,
+      "rhs_stage": "resident",
+      "argument_bytes": 2097152,
+      "result_bytes": 50176,
+      "backing_bytes": 44007424,
+      "feedback_bytes": 0,
+      "rhs_program_bytes": 74612736
+    }
+  ],
+  "results": [
+    {
+      "ports": "narrow",
+      "dma_B_per_tick": 32,
+      "result_B_per_tick": 256,
+      "rhs_B_per_tick": 256,
+      "comparison": [
+        {
+          "order": "cohort",
+          "tasks": 34317,
+          "bytes": {
+            "lhs": 6029312,
+            "rhs": 20348928,
+            "rhs_program": 54263808,
+            "issue": 54263808,
+            "fp32_write": 4718592,
+            "fp32_read": 4718592,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 1119270,
+              "first_full_row": 392091,
+              "critical_path": 727680,
+              "service_by_resource": {
+                "dma": 898048,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "9a29b411767f207ee24daaae5393548b2ea142e85d4a84a5b3038dfaf789a77e"
+            },
+            {
+              "policy": "critical",
+              "finish": 1117890,
+              "first_full_row": 392068,
+              "critical_path": 727680,
+              "service_by_resource": {
+                "dma": 898048,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "aeae2317eb36e2d6c2e472ada428a3d72b5a7cdf4e172c8c4bc3bbd0d6d8c1d0"
+            },
+            {
+              "policy": "drain",
+              "finish": 1118948,
+              "first_full_row": 392091,
+              "critical_path": 727680,
+              "service_by_resource": {
+                "dma": 898048,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "7b99b83ab5b923cce743a0be36a356e069fcc81853ce81177088a630f6a043c3"
+            }
+          ]
+        },
+        {
+          "order": "complete",
+          "tasks": 35601,
+          "bytes": {
+            "rhs": 48988160,
+            "lhs": 6029312,
+            "rhs_program": 54263808,
+            "issue": 54263808,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 1839651,
+              "first_full_row": 248329,
+              "critical_path": 1098241,
+              "service_by_resource": {
+                "dma": 1793024,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "890f17c16fff1b6173025d5e8b83efa974ee6ee4aeef72b611974915ff1f8cd5"
+            },
+            {
+              "policy": "critical",
+              "finish": 1845818,
+              "first_full_row": 271767,
+              "critical_path": 1098241,
+              "service_by_resource": {
+                "dma": 1793024,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "0ee9d006d3d5aaf06c474e5cbe53fd5f0b8ca26fe75d58fe5ab87c6a38c71ca4"
+            },
+            {
+              "policy": "drain",
+              "finish": 1845818,
+              "first_full_row": 271767,
+              "critical_path": 1098241,
+              "service_by_resource": {
+                "dma": 1793024,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "0ee9d006d3d5aaf06c474e5cbe53fd5f0b8ca26fe75d58fe5ab87c6a38c71ca4"
+            }
+          ]
+        },
+        {
+          "order": "panel_backing",
+          "tasks": 35488,
+          "bytes": {
+            "rhs": 6782976,
+            "lhs": 30146560,
+            "rhs_program": 74612736,
+            "issue": 54263808,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 1832262,
+              "first_full_row": 1546768,
+              "critical_path": 1551136,
+              "service_by_resource": {
+                "dma": 1375232,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "82eb44131acb24002a93ea3eaa9c86852c45842b235a690ff7527cf03e2f62ca"
+            },
+            {
+              "policy": "critical",
+              "finish": 1791224,
+              "first_full_row": 1550400,
+              "critical_path": 1551136,
+              "service_by_resource": {
+                "dma": 1375232,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "439517be7b098f1e2fe352e093a34b0100fe6b7f9e1840a5ec217e4ba208c94f"
+            },
+            {
+              "policy": "drain",
+              "finish": 1833614,
+              "first_full_row": 1548128,
+              "critical_path": 1551136,
+              "service_by_resource": {
+                "dma": 1375232,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "e1827ccc72fb8402111ddcd0be636c23a5dafac5da029f738cbe152f8f7da13d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ports": "wide",
+      "dma_B_per_tick": 256,
+      "result_B_per_tick": 256,
+      "rhs_B_per_tick": 256,
+      "comparison": [
+        {
+          "order": "cohort",
+          "tasks": 34317,
+          "bytes": {
+            "lhs": 6029312,
+            "rhs": 20348928,
+            "rhs_program": 54263808,
+            "issue": 54263808,
+            "fp32_write": 4718592,
+            "fp32_read": 4718592,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 545051,
+              "first_full_row": 193564,
+              "critical_path": 496638,
+              "service_by_resource": {
+                "dma": 112256,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "75cb9494935e2dd6f47178e3f84f411920188d4d860fd3fe07f1621d0e7b7abc"
+            },
+            {
+              "policy": "critical",
+              "finish": 541058,
+              "first_full_row": 193540,
+              "critical_path": 496638,
+              "service_by_resource": {
+                "dma": 112256,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "cb4c535d2c6500c46ed9082bdc791a611daef743399242468cb8348b31035b14"
+            },
+            {
+              "policy": "drain",
+              "finish": 544007,
+              "first_full_row": 193564,
+              "critical_path": 496638,
+              "service_by_resource": {
+                "dma": 112256,
+                "matrix": 423936,
+                "result": 55296,
+                "vector": 18432
+              },
+              "completions_sha256": "68665ad24993d9dca508a20da607de70a78fd4d18caeaa05b829e1b9cfbd08ef"
+            }
+          ]
+        },
+        {
+          "order": "complete",
+          "tasks": 35601,
+          "bytes": {
+            "rhs": 48988160,
+            "lhs": 6029312,
+            "rhs_program": 54263808,
+            "issue": 54263808,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 476151,
+              "first_full_row": 60556,
+              "critical_path": 460424,
+              "service_by_resource": {
+                "dma": 224128,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "cd5882bdbfa33040a69b6f420a50b04110fc6ea0cafa3ced34e7d0a7b5e3fbe5"
+            },
+            {
+              "policy": "critical",
+              "finish": 472362,
+              "first_full_row": 60556,
+              "critical_path": 460424,
+              "service_by_resource": {
+                "dma": 224128,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "2da22d60057a5fadb32089d25da17fd0a1363a8929e0d1739f38d13eb39a4a1a"
+            },
+            {
+              "policy": "drain",
+              "finish": 472362,
+              "first_full_row": 60556,
+              "critical_path": 460424,
+              "service_by_resource": {
+                "dma": 224128,
+                "matrix": 423936,
+                "vector": 18432,
+                "result": 18432
+              },
+              "completions_sha256": "2da22d60057a5fadb32089d25da17fd0a1363a8929e0d1739f38d13eb39a4a1a"
+            }
+          ]
+        },
+        {
+          "order": "panel_backing",
+          "tasks": 35488,
+          "bytes": {
+            "rhs": 6782976,
+            "lhs": 30146560,
+            "rhs_program": 74612736,
+            "issue": 54263808,
+            "skip": 2359296,
+            "rounded_join": 4718592,
+            "output_store": 2359296,
+            "barrier": 0,
+            "row_read": 2359296,
+            "row_ready": 0
+          },
+          "schedules": [
+            {
+              "policy": "fifo",
+              "finish": 674880,
+              "first_full_row": 593414,
+              "critical_path": 622544,
+              "service_by_resource": {
+                "dma": 171904,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "0510aff0a871db2fbadaea945fb6620c228592e7cfb61a8429d92b885930030c"
+            },
+            {
+              "policy": "critical",
+              "finish": 669997,
+              "first_full_row": 593517,
+              "critical_path": 622544,
+              "service_by_resource": {
+                "dma": 171904,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "bda45b9ff58fd8df69aa375ecb2724d2f69524e036823c7cef8a75f83bcb900b"
+            },
+            {
+              "policy": "drain",
+              "finish": 674880,
+              "first_full_row": 593415,
+              "critical_path": 622544,
+              "service_by_resource": {
+                "dma": 171904,
+                "matrix": 503424,
+                "vector": 18432
+              },
+              "completions_sha256": "fca9a3a872b61a6eceedfc29bf77ed5d599139b9a595a383d3432dc61feda9c9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

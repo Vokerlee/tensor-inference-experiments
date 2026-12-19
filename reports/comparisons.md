@@ -83,6 +83,11 @@ At 128 vectors, a shorter K window can retain its advantage even against
 ideal transfer overlap in the tested complete-K alternatives. ConvNeXt
 with 32 vectors may instead benefit through fewer RHS programs while its
 backing traffic stays fixed.
+The [shared-port calendar](statistics/2026-12-20-residual-k-service-calendar/README.md)
+then freezes the SANA layouts and charges shared DMA, programming,
+FP32 return and the row consumer on the same timeline. The windowed
+plan finishes the whole cut sooner at 32 B/tick and gives the first
+full row later. Complete K leads on both measures at 256 B/tick.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
