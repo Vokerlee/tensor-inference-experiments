@@ -1,0 +1,755 @@
+{
+  "status": "complete",
+  "config_sha256": "9a2d4ea76558c35f8749775dc3eb02820c9af682f1cfbe95c6670702735156cc",
+  "calendar_sha256": "55f6585e967b8de4ab599f3a90434e1aceacd50ad98c7cd936af4e291b93475f",
+  "geometry": {
+    "rows": 1024,
+    "width": 1152,
+    "panels": 9,
+    "heads": 36,
+    "head_dim": 32
+  },
+  "score_shape": [
+    36,
+    33,
+    32
+  ],
+  "profiles": [
+    {
+      "ports": "narrow",
+      "lower": {
+        "cohort": 1146880,
+        "complete": 2041856,
+        "panel_backing": 1624064
+      },
+      "tail": {
+        "phases": {
+          "qkv_dma": 838656,
+          "qkv_matrix": 248832,
+          "qkv_program": 248832,
+          "qkv_return_cast": 82944,
+          "qk_dma": 442368,
+          "qk_vector": 81920
+        },
+        "ticks": 1943552,
+        "resident_args": 2064384,
+        "panel_group": 6,
+        "live_backing_conservative": 44367872
+      },
+      "bridges": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 1775104,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1362516,
+          "first_full_row": 392068,
+          "critical_path": 931211,
+          "service_by_resource": {
+            "dma": 1119232,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "62051546a277e85a5711f7f95b89c9848fe85529d708ced5cf321218f0767d55",
+          "peak_slots": 2
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 2065408,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1343995,
+          "first_full_row": 392068,
+          "critical_path": 925384,
+          "service_by_resource": {
+            "dma": 1119232,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "3246e4cb77fc3d36da2dc736668b9bf189316ee3b5e5e5e67f946396860c4c8b",
+          "peak_slots": 128
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 1775104,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1237861,
+          "first_full_row": 392068,
+          "critical_path": 754911,
+          "service_by_resource": {
+            "dma": 1045504,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "2e79a1648c8a2edc7f4481d3bb47e888df300def9509d703a33296ae1f7bbb78",
+          "peak_slots": 2
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 1807360,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1233738,
+          "first_full_row": 392068,
+          "critical_path": 728671,
+          "service_by_resource": {
+            "dma": 1045504,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "25e9b4731e000901191b4a3cd97be321f0497251f2989ea7535c33769c54affe",
+          "peak_slots": 16
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 2065408,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1208328,
+          "first_full_row": 392068,
+          "critical_path": 727873,
+          "service_by_resource": {
+            "dma": 1045504,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "fdaeac7b79b72301afb01ff498485c0d7938841d2ec6d810586545e4bc6b1e47",
+          "peak_slots": 128
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 333312,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 2073677,
+          "first_full_row": 271767,
+          "critical_path": 1300355,
+          "service_by_resource": {
+            "dma": 2014208,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "fdda2f23e403b7fe9942b98fbb5276922b8f9fecb6bb1b324cf9dbf7ad63a77e",
+          "peak_slots": 2
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 623616,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 2067843,
+          "first_full_row": 271767,
+          "critical_path": 1295945,
+          "service_by_resource": {
+            "dma": 2014208,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "0db2c49df75477add506ed545914277d606601b00a7aa37c96724c66faaabc4b",
+          "peak_slots": 128
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 333312,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1948863,
+          "first_full_row": 271767,
+          "critical_path": 1110467,
+          "service_by_resource": {
+            "dma": 1940480,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "6e21a09a2facff483e4ed67bc23ae4dd36301578b952c0ba151e97a7a5b9ebd2",
+          "peak_slots": 2
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 365568,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1943939,
+          "first_full_row": 271767,
+          "critical_path": 1099232,
+          "service_by_resource": {
+            "dma": 1940480,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "f88a105577c19698f241bc5672f65ce4a1509b46b097c2e66fafb872f83fd268",
+          "peak_slots": 16
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 623616,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1943939,
+          "first_full_row": 271767,
+          "critical_path": 1098434,
+          "service_by_resource": {
+            "dma": 1940480,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "2afdb7d7b4aca95979c69fb3efedfaafeb12d03a9b68bcd3a7b9a09d391e0d96",
+          "peak_slots": 128
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 54784,
+          "ports_bytes": {
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1988856,
+          "first_full_row": 1550400,
+          "critical_path": 1750442,
+          "service_by_resource": {
+            "dma": 1522688,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "452caa6801904f1f3ebe2238dbe389e4133ba9f2fa44f71882a246612f87bfc8",
+          "peak_slots": 1
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 345088,
+          "ports_bytes": {
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1988856,
+          "first_full_row": 1550400,
+          "critical_path": 1748768,
+          "service_by_resource": {
+            "dma": 1522688,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "e749b8a69765028956708e61750e7b9c841f719adeb5c6bf140f9f3fdff7a0a5",
+          "peak_slots": 1
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 54784,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1864952,
+          "first_full_row": 1550400,
+          "critical_path": 1556682,
+          "service_by_resource": {
+            "dma": 1448960,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "02405c79af28f01723fb00665ab5269f0b0a3f2f3031597e3e83f8fe88270dea",
+          "peak_slots": 2
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 87040,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1864952,
+          "first_full_row": 1550400,
+          "critical_path": 1551404,
+          "service_by_resource": {
+            "dma": 1448960,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "dfaf37286f7e96a89379a55490b7bf5c5bd76b1d8b221cef1e0530c1e5fb469f",
+          "peak_slots": 16
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 345088,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 1864952,
+          "first_full_row": 1550400,
+          "critical_path": 1551257,
+          "service_by_resource": {
+            "dma": 1448960,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "1dfb4077e892118cd2079469872911d60e472169928cc23deec61f8bc4adebe2",
+          "peak_slots": 128
+        }
+      ],
+      "witness_ticks": 3151880,
+      "fixed_transport_floor": {
+        "cohort": {
+          "dma_ticks": 2326528,
+          "lower_ticks": 2326528,
+          "dma_bytes_to_match_witness": 0
+        },
+        "complete": {
+          "dma_ticks": 3221504,
+          "lower_ticks": 3221504,
+          "dma_bytes_to_match_witness": 2227968
+        },
+        "panel_backing": {
+          "dma_ticks": 2729984,
+          "lower_ticks": 2729984,
+          "dma_bytes_to_match_witness": 0
+        }
+      }
+    },
+    {
+      "ports": "wide",
+      "lower": {
+        "cohort": 672768,
+        "complete": 672768,
+        "panel_backing": 752256
+      },
+      "tail": {
+        "phases": {
+          "qkv_dma": 104832,
+          "qkv_matrix": 248832,
+          "qkv_program": 248832,
+          "qkv_return_cast": 82944,
+          "qk_dma": 55296,
+          "qk_vector": 81920
+        },
+        "ticks": 822656,
+        "resident_args": 2064384,
+        "panel_group": 6,
+        "live_backing_conservative": 44367872
+      },
+      "bridges": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 1775104,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 611886,
+          "first_full_row": 193540,
+          "critical_path": 566137,
+          "service_by_resource": {
+            "dma": 139904,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "9fe1b047aa8c469470ecfa3ee59d0679ab11782e9a4a4c42cb5629fa7f42c190",
+          "peak_slots": 2
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 2065408,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 612884,
+          "first_full_row": 193540,
+          "critical_path": 565255,
+          "service_by_resource": {
+            "dma": 139904,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "346d9addd618a8903fbe54a6ff71759de8cfb0bda31dfdf98ab0c03994a45a32",
+          "peak_slots": 5
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 1775104,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 571994,
+          "first_full_row": 193540,
+          "critical_path": 506115,
+          "service_by_resource": {
+            "dma": 130688,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "ddfce63101fd86e41ee2c44935d5f16c2ff7e55b75c1d3aa329e4139ffed19d3",
+          "peak_slots": 2
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 1807360,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 564572,
+          "first_full_row": 193540,
+          "critical_path": 497013,
+          "service_by_resource": {
+            "dma": 130688,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "da8e01187275bbde0bf68c1363d74b05139d8854a253c3a360e36849cd933231",
+          "peak_slots": 16
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 2065408,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 564457,
+          "first_full_row": 193540,
+          "critical_path": 496705,
+          "service_by_resource": {
+            "dma": 130688,
+            "matrix": 423936,
+            "result": 55296,
+            "vector": 68608
+          },
+          "completions_sha256": "8d9194631e464eda50181c9ffab77141234522423c077c52c93e4f698974d425",
+          "peak_slots": 72
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 333312,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 540258,
+          "first_full_row": 60556,
+          "critical_path": 529923,
+          "service_by_resource": {
+            "dma": 251776,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "4cd4e2be998a0ec67e87f02642c0e6a92f49ed771c4c2ed5702894751948b324",
+          "peak_slots": 2
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 623616,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 542288,
+          "first_full_row": 60556,
+          "critical_path": 529041,
+          "service_by_resource": {
+            "dma": 251776,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "7657a5c81c9415fe032fce2d44192bff6173247103823d71f28818f49f19d1d9",
+          "peak_slots": 5
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 333312,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 495406,
+          "first_full_row": 60556,
+          "critical_path": 465027,
+          "service_by_resource": {
+            "dma": 242560,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "911c8654bd9b46e2edd10abc3bd441bfa8ee63b825e88bb6e9e12497866417a3",
+          "peak_slots": 2
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 365568,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 495874,
+          "first_full_row": 60556,
+          "critical_path": 460799,
+          "service_by_resource": {
+            "dma": 242560,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "e65db4a53fbe099958138f6f8cf6c16d7cdcacd8011d36f97074883dce7f55ab",
+          "peak_slots": 16
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 623616,
+          "ports_bytes": {
+            "bridge_raw_store": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 495643,
+          "first_full_row": 60556,
+          "critical_path": 460491,
+          "service_by_resource": {
+            "dma": 242560,
+            "matrix": 423936,
+            "vector": 68608,
+            "result": 18432
+          },
+          "completions_sha256": "c97cde3e3c6d93422c09d9497f12b5ae8980e17d2cfcbed2290d1cc01db0cd84",
+          "peak_slots": 67
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "eager": false,
+          "result_bytes": 54784,
+          "ports_bytes": {
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 738636,
+          "first_full_row": 593517,
+          "critical_path": 691307,
+          "service_by_resource": {
+            "dma": 190336,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "b9ef3393ec22ecf4e802556fc37c20990f5d4b86b07ef5734964c007bf09d98f",
+          "peak_slots": 1
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "eager": false,
+          "result_bytes": 345088,
+          "ports_bytes": {
+            "bridge_raw_reload": 2359296,
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 738605,
+          "first_full_row": 593517,
+          "critical_path": 691152,
+          "service_by_resource": {
+            "dma": 190336,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "8b115ff88d88e521cd7057fee9facfa04d6c4f72d4911474f5218c0722f588b5",
+          "peak_slots": 1
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "eager": true,
+          "result_bytes": 54784,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 691155,
+          "first_full_row": 593517,
+          "critical_path": 624555,
+          "service_by_resource": {
+            "dma": 181120,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "cdb4db1374d4004540f4a99530b5224b020eb9097e923765fb0143f5144f52e2",
+          "peak_slots": 2
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "eager": true,
+          "result_bytes": 87040,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 690716,
+          "first_full_row": 593517,
+          "critical_path": 622707,
+          "service_by_resource": {
+            "dma": 181120,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "0c59fafa600c8c51c8e4f48d8e04d82d06d2cea65749ec6bb8631e7f828780e3",
+          "peak_slots": 16
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "eager": true,
+          "result_bytes": 345088,
+          "ports_bytes": {
+            "bridge_norm_store": 2359296
+          },
+          "policy": "critical",
+          "finish": 690674,
+          "first_full_row": 593517,
+          "critical_path": 622602,
+          "service_by_resource": {
+            "dma": 181120,
+            "matrix": 503424,
+            "vector": 68608
+          },
+          "completions_sha256": "b7b157aca35ad4eb9a6fddde3eb6151afdeda8f624ec1d30d2e0aa0a8606bd77",
+          "peak_slots": 64
+        }
+      ],
+      "witness_ticks": 1318062,
+      "fixed_transport_floor": {
+        "cohort": {
+          "dma_ticks": 290816,
+          "lower_ticks": 921600,
+          "dma_bytes_to_match_witness": 0
+        },
+        "complete": {
+          "dma_ticks": 402688,
+          "lower_ticks": 921600,
+          "dma_bytes_to_match_witness": 0
+        },
+        "panel_backing": {
+          "dma_ticks": 341248,
+          "lower_ticks": 1001088,
+          "dma_bytes_to_match_witness": 0
+        }
+      }
+    }
+  ]
+}
