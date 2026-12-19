@@ -1,5 +1,6 @@
 # Experiment reports
 
+[Follow a scientific question](comparisons.md) ·
 [Catalogue by date and incoming or outgoing links](catalogue/README.md) ·
 [Limitations and negative results](limitations-and-negative-results.md)
 
@@ -10,8 +11,11 @@ under `statistics/`. Link to the exact earlier report and identify what you
 reuse, what changes and which control stays fixed. If the study starts a
 new comparison, state its baseline. Separate runs on the same capture
 from independent tests. Record the question, inputs, tolerances, resource
-model, replay command, artifacts, outcome, scope and conditions for revisiting
-a failure. Keep the report and its evidence reachable when a claim changes.
+model, replay command, artifacts, outcome, scope and conditions for revisiting a failure.
+Update [the comparison guide](comparisons.md) if a result changes the answer
+to a question or introduces an independent line of evidence. Record a negative
+result with its scope in the report and link material reversals in the register.
+Keep the report and its evidence reachable when a claim changes.
 
 Stage the new records first. Run `python3 scripts/report_catalogue.py` from
 the repository root and include the changed pages in the same commit.
