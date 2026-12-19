@@ -69,6 +69,11 @@ best fixed plan on this receiver and schedule.
 extend the deadline comparison to a shared preparation prefix. A raw
 retention cap can rule out a switch even when the observation can be
 hidden behind that prefix.
+[Joint decision schedules](statistics/2026-12-19-attention-joint-decision/README.md)
+add explicit source arrivals and look for a common interleaving of the
+two frozen partitions. The shared-prefix case survives at the larger
+whole-source budget. The other pair cannot recover a protected prefix
+by reordering alone.
 
 ## Does panel order change how long data must stay live?
 
