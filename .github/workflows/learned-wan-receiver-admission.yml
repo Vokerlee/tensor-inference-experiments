@@ -1,10 +1,10 @@
-name: Learned Wan receiver admission verification
-run-name: Learned Wan receiver admission at ${{ github.sha }}
+name: Wan window reader calendar verification
+run-name: Wan window reader calendar at ${{ github.sha }}
 
 on:
     push:
         branches:
-            - ci/learned-wan-receiver-admission-*
+            - ci/wan-window-reader-calendar-*
 
 permissions:
     contents: read
@@ -25,6 +25,13 @@ jobs:
                       /.github/workflows/learned-wan-receiver-admission.yml
                       /data/learned-wan-receiver-admission-20261217/protocol.json
                       /scripts/learned_wan_receiver_admission.py
+                      /scripts/wan_window_reader_calendar.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
                       /scripts/compact_observer_feeder.py
                       /scripts/conv_budgeted_issues.py
                       /scripts/conv_finite_format.py
@@ -59,16 +66,13 @@ jobs:
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
-            - name: Audit matched learned receiver and local admission
+            - name: Solve the bounded last-reader calendars
               run: |
-                  ulimit -v 524288
-                  ulimit -t 150
-                  /usr/bin/time -v timeout 180s python scripts/learned_wan_receiver_admission.py --output results/learned-wan-receiver-admission
-            - name: Preserve complete evidence in the job log
-              if: always()
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 250s python scripts/wan_window_reader_calendar.py \
+                    --output results/wan-window-reader-calendar
+            - name: Preserve result in job log
               run: |
                   git rev-parse HEAD
-                  sha256sum .github/workflows/learned-wan-receiver-admission.yml data/learned-wan-receiver-admission-20261217/protocol.json scripts/{learned_wan_receiver_admission,research_log_capsule}.py
-                  if [[ -d results/learned-wan-receiver-admission ]]; then
-                      python scripts/research_log_capsule.py results/learned-wan-receiver-admission
-                  fi
+                  python scripts/research_log_capsule.py results/wan-window-reader-calendar
