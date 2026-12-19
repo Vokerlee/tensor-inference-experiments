@@ -71,6 +71,11 @@ increments cannot separate the tied channels. The split control charges
 the producer of the comparison bit separately and checks whether a smaller
 state count survives rounding to whole bits.
 
+The [grouping test](statistics/2026-12-19-routing-components/README.md)
+extends that selector to four branches. Direct decoding confirms when
+within-group differences suffice and shows how restricting the prefixes
+can eliminate a comparison predicted from the tails alone.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
