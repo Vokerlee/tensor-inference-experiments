@@ -1,10 +1,10 @@
-name: LTX streamed inverse service
-run-name: LTX streamed inverse service
+name: Online softmax numerator check
+run-name: Online softmax numerator check
 
 on:
     push:
         branches:
-            - ci/ltx-streamed-inverse-service-*
+            - ci/softmax-numerator-*
 
 permissions:
     contents: read
@@ -23,20 +23,7 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /.github/workflows/ltx-streamed-inverse-service.yml
-                      /scripts/audit_ltx_streamed_inverse_service.py
-                      /scripts/receiver_service_admission.py
-                      /scripts/inverse_state_schedule.py
-                      /scripts/ltx_banked_lowering_schedule.py
-                      /scripts/ltx_norm2_lowering_comparison.py
-                      /scripts/ltx_lowering_receiver_comparison.py
-                      /scripts/conv_bank_deadlines.py
-                      /scripts/research_log_capsule.py
-                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/evidence.zip
-                      /reports/statistics/2026-12-17-ltx-banked-lowering-schedule/index.json
-                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/evidence.zip
-                      /reports/statistics/2026-12-17-ltx-inverse-state-schedule/index.json
-                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/index.json
-                      /reports/statistics/2026-12-02-ltx-encoded-convolution-controls/ltx-encoded-controls-compact-20261202/report.json.gz
+                      /scripts/compare_online_softmax_numerator.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
@@ -44,7 +31,7 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  /usr/bin/time -v timeout 240s python scripts/audit_ltx_streamed_inverse_service.py --output results/ltx-streamed-inverse-service/report.json.gz
+                  /usr/bin/time -v timeout 240s python scripts/compare_online_softmax_numerator.py
             - name: Preserve complete evidence in the job log
               if: always()
               run: |
