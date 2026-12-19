@@ -102,6 +102,9 @@ and gives an explicit cost margin for the extra mass signal.
 test whether captured model outputs preserve a class vote. The
 class certificate can survive neighbor replacement, but often
 needs more than a scalar bound on descriptor error.
+[Shared descriptor geometry](statistics/2026-12-20-attention-task-shared-error/README.md)
+checks pairwise score dependence within the same unit-vector cap.
+It certifies more INT8 votes without changing the perturbation radius.
 
 ## Does panel order change how long data must stay live?
 
