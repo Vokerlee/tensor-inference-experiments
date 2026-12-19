@@ -53,6 +53,13 @@ release only when its other operands are ready. The static exact
 calendar compares lifetime placement, packet compression and backing
 at the same fixed intake deadlines.
 
+[Temporal endpoint reuse](statistics/2026-12-20-wan-endpoint-projection/README.md)
+checks whether one early frame projection can serve neighboring Winograd
+planes. Shared-grid split products match exactly on the captured arithmetic,
+while equal early codes can leave the ordinary adaptive plane ambiguous.
+Reuse lowers backing service in one profile and still loses to direct
+under the matched static calendar.
+
 ## Can convolution wait for a decision?
 
 | Comparison | What it isolates |
