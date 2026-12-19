@@ -1,0 +1,5056 @@
+{
+  "cases": [
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        0,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        1,
+        3
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1110,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1054,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 16,
+          "ready": 96,
+          "nominal": 804,
+          "accept": 900,
+          "reject": 1142,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 128,
+          "ready": 12,
+          "nominal": 804,
+          "accept": 816,
+          "reject": 1058,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1110,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1054,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1110,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1054,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1110,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1054,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 778,
+          "retained_bytes": 1556,
+          "rate": 16,
+          "ready": 49,
+          "nominal": 937,
+          "accept": 986,
+          "reject": 1095,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 778,
+          "retained_bytes": 1556,
+          "rate": 128,
+          "ready": 7,
+          "nominal": 937,
+          "accept": 944,
+          "reject": 1053,
+          "fallback": 1046,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        1,
+        3
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 16,
+          "ready": 96,
+          "nominal": 1224,
+          "accept": 1320,
+          "reject": 1322,
+          "fallback": 1226,
+          "stronger_offline": 1224,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 128,
+          "ready": 12,
+          "nominal": 1224,
+          "accept": 1236,
+          "reject": 1238,
+          "fallback": 1226,
+          "stronger_offline": 1224,
+          "first_fallback_action": 0
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        1,
+        3
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        2,
+        3
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              256,
+              "direct"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1211,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              256,
+              "direct"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1183,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 16,
+          "ready": 16,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 128,
+          "ready": 2,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 2,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 133
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 2,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 133
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 2,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 133
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 2,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 133
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        2,
+        3
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        0
+      ],
+      "pair": [
+        2,
+        3
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 16,
+          "ready": 96,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 128,
+          "ready": 12,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1546,
+          "retained_bytes": 3092,
+          "rate": 16,
+          "ready": 97,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1546,
+          "retained_bytes": 3092,
+          "rate": 128,
+          "ready": 13,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 16,
+          "ready": 81,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 128,
+          "ready": 11,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 16,
+          "ready": 96,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1536,
+          "retained_bytes": 3072,
+          "rate": 128,
+          "ready": 12,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1546,
+          "retained_bytes": 3092,
+          "rate": 16,
+          "ready": 97,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1546,
+          "retained_bytes": 3092,
+          "rate": 128,
+          "ready": 13,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 16,
+          "ready": 81,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 128,
+          "ready": 11,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        5,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        1
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1235,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1179,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1235,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1179,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 1001,
+          "reject": 1235,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 945,
+          "reject": 1179,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1102,
+          "reject": 1203,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1074,
+          "reject": 1175,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 522,
+          "retained_bytes": 1044,
+          "rate": 16,
+          "ready": 33,
+          "nominal": 1070,
+          "accept": 1103,
+          "reject": 1204,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              1024,
+              "direct"
+            ],
+            [
+              1024,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 522,
+          "retained_bytes": 1044,
+          "rate": 128,
+          "ready": 5,
+          "nominal": 1070,
+          "accept": 1075,
+          "reject": 1176,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 266,
+          "retained_bytes": 532,
+          "rate": 16,
+          "ready": 17,
+          "nominal": 1070,
+          "accept": 1087,
+          "reject": 1188,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 0,
+          "observation_lanes": 266,
+          "retained_bytes": 532,
+          "rate": 128,
+          "ready": 3,
+          "nominal": 1070,
+          "accept": 1073,
+          "reject": 1174,
+          "fallback": 1171,
+          "stronger_offline": 804,
+          "first_fallback_action": 0
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        0
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 64,
+      "ticks": 4,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 64,
+      "ticks": 64,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        2
+      ],
+      "k": 64,
+      "ticks": 256,
+      "candidates": []
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 4,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 64,
+      "candidates": [
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        },
+        {
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "head": [
+        512,
+        11,
+        4
+      ],
+      "pair": [
+        0,
+        3
+      ],
+      "k": 128,
+      "ticks": 256,
+      "candidates": []
+    }
+  ],
+  "table": [
+    {
+      "cap": 1024,
+      "lanes_per_tick": 16,
+      "witnesses": [
+        {
+          "case": 15,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 16,
+          "ready": 16,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "case": 33,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 16,
+          "ready": 32,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "cap": 1024,
+      "lanes_per_tick": 128,
+      "witnesses": [
+        {
+          "case": 15,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 128,
+          "ready": 2,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "case": 33,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 512,
+          "retained_bytes": 1024,
+          "rate": 128,
+          "ready": 4,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "cap": 4096,
+      "lanes_per_tick": 16,
+      "witnesses": [
+        {
+          "case": 15,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 16,
+          "ready": 16,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "case": 21,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 16,
+          "ready": 81,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 22,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 16,
+          "ready": 81,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 33,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 34,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 16,
+          "ready": 64,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        }
+      ]
+    },
+    {
+      "cap": 4096,
+      "lanes_per_tick": 128,
+      "witnesses": [
+        {
+          "case": 15,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              384,
+              "direct"
+            ],
+            [
+              384,
+              512,
+              "bf16"
+            ],
+            [
+              512,
+              640,
+              "bf16"
+            ],
+            [
+              640,
+              768,
+              "bf16"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 3,
+          "observation_lanes": 256,
+          "retained_bytes": 512,
+          "rate": 128,
+          "ready": 2,
+          "nominal": 1070,
+          "accept": 1070,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 262
+        },
+        {
+          "case": 21,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 128,
+          "ready": 11,
+          "nominal": 804,
+          "accept": 804,
+          "reject": 925,
+          "fallback": 925,
+          "stronger_offline": 804,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 22,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              384,
+              "bf16"
+            ],
+            [
+              384,
+              640,
+              "direct"
+            ],
+            [
+              640,
+              896,
+              "direct"
+            ],
+            [
+              896,
+              1029,
+              "direct"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1290,
+          "retained_bytes": 2580,
+          "rate": 128,
+          "ready": 11,
+          "nominal": 1224,
+          "accept": 1224,
+          "reject": 1225,
+          "fallback": 1225,
+          "stronger_offline": 1224,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 33,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 937,
+          "accept": 937,
+          "reject": 1179,
+          "fallback": 1179,
+          "stronger_offline": 937,
+          "first_fallback_action": 129
+        },
+        {
+          "case": 34,
+          "path": [
+            [
+              0,
+              128,
+              "bf16"
+            ],
+            [
+              128,
+              256,
+              "bf16"
+            ],
+            [
+              256,
+              512,
+              "direct"
+            ],
+            [
+              512,
+              768,
+              "direct"
+            ],
+            [
+              768,
+              896,
+              "bf16"
+            ],
+            [
+              896,
+              1024,
+              "bf16"
+            ],
+            [
+              1024,
+              1029,
+              "bf16"
+            ]
+          ],
+          "common_actions": 1,
+          "observation_lanes": 1024,
+          "retained_bytes": 2048,
+          "rate": 128,
+          "ready": 8,
+          "nominal": 1417,
+          "accept": 1417,
+          "reject": 1419,
+          "fallback": 1419,
+          "stronger_offline": 1417,
+          "first_fallback_action": 129
+        }
+      ]
+    }
+  ]
+}
