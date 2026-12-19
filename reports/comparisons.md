@@ -98,6 +98,10 @@ the bound is deliberately weakened.
 then holds one K256 window in both controls and selects a certified
 mask by compatible physical packets. It finds a small potential saving
 and gives an explicit cost margin for the extra mass signal.
+[Full-task receiver contracts](statistics/2026-12-20-attention-task-receiver/README.md)
+test whether captured model outputs preserve a class vote. The
+class certificate can survive neighbor replacement, but often
+needs more than a scalar bound on descriptor error.
 
 ## Does panel order change how long data must stay live?
 
