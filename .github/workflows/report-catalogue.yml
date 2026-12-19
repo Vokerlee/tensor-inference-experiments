@@ -1,0 +1,17 @@
+name: Report catalogue
+on:
+    pull_request:
+        paths:
+            - "reports/**"
+            - "scripts/report_catalogue.py"
+            - ".github/workflows/report-catalogue.yml"
+permissions:
+    contents: read
+jobs:
+    catalogue:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - run: python3 scripts/report_catalogue.py --check
