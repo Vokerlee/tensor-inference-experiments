@@ -17,7 +17,7 @@ PANELS = 8
 VECTOR_BYTES = 512
 
 
-def timeline(batches, *, reuse):
+def timeline(batches, *, reuse, include_commits=False):
     """Emit the actual first-stage writes and second-stage reservations."""
     matrix = horizontal = vertical = link = receiver = 0
     release = {}
@@ -55,6 +55,8 @@ def timeline(batches, *, reuse):
             vertical_start = max(horizontal, vertical)
             vertical = vertical_start + ROW_SERVICE[row]
             release[key] = vertical
+            if include_commits:
+                events.append((key, row, "commit", horizontal))
             events.append((key, row, "release", vertical))
             if row >= 2:
                 link = max(link, vertical) + 8

@@ -39,6 +39,9 @@ reuses the streamed inverse's two working vectors after their last read.
 On the original call 1 issue stream it retains 29,356 modeled ticks while
 reducing the named reservation from 36 to 28 KiB. Shorter issue intervals,
 an extra reader or shared consumer service can invalidate the reuse.
+The [static controls](statistics/2026-12-19-last-read-static-controls/README.md)
+size a seven-pair queue on the fixed calendar and enumerate independent and
+shared receiver schedules on a branch-and-join graph.
 
 ## Does panel order change how long data must stay live?
 
