@@ -56,7 +56,7 @@ def split_heads(ordered, number, owners):
     return inputs
 
 
-def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=False):
+def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=False, restore=None, summaries=False):
     name, ordered_groups, physical_k, separate = layout
     element_bytes = 1 if physical_k == 256 else 2
     physical_rhs = physical_k * PHYSICAL_N * element_bytes
@@ -73,7 +73,8 @@ def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=Fals
             elements = CHANNELS * (CHANNELS + 1)
             raw = cal.add("dma", 4 * elements, "whole_head_for_scale")
             scale_ready[head] = cal.add("vector", 0, "score_head_scale", raw,
-                                        ticks=ceil_div(elements, LANES))
+                                        ticks=ceil_div(elements * (3 if restore else 1), LANES)
+                                        + (ceil_div(CHANNELS, 32) if restore else 0))
     last_matrix = None
     last_result = [None, None]
     last_query = [None, None]
@@ -86,10 +87,12 @@ def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=Fals
             score_elements * element_bytes + (2 * present if element_bytes == 1 else 0)
             if preformatted else 4 * score_elements
         )
-        weights = cal.add("dma", logical_score_bytes, "logical_scores", last_matrix)
+        center_bytes = 4 * sum(j != 0 for _, j in cols) + 2 * present if restore else 0
+        weights = cal.add("dma", logical_score_bytes + (center_bytes if preformatted else 0),
+                          "logical_scores", last_matrix)
         scales = [scale_ready[h] for h in active_heads] if scale_ready else []
         coded = cal.add("vector", 0, "score_pack", weights, *scales,
-                        ticks=ceil_div(score_elements * (5 if observer else 1), LANES)
+                        ticks=ceil_div(score_elements * (5 if observer else 2 if restore and not preformatted else 1), LANES)
                         + (ceil_div(len(cols), 32) if observer else 0))
         block = cal.add("argument", physical_rhs, "dense_score_packet", coded)
         last_matrix = cal.add("matrix", physical_rhs, "score_program", block, last_matrix)
@@ -100,7 +103,10 @@ def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=Fals
             logical_q_bytes = present * CHANNELS * 2
             if preformatted and element_bytes == 1:
                 logical_q_bytes = present * (CHANNELS + 2)
-            q_bytes = count * logical_q_bytes
+            evidence_bytes = 0
+            if restore and observer and preformatted:
+                evidence_bytes = present * (6 if summaries else CHANNELS * 2)
+            q_bytes = count * (logical_q_bytes + evidence_bytes)
             q_raw = cal.add("dma", q_bytes, "logical_query", last_query[slot], last_result[slot])
             q_pack = cal.add("vector", 0, "query_pack", q_raw,
                              ticks=count * ceil_div(present * CHANNELS, LANES) * (
@@ -129,7 +135,8 @@ def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=Fals
                 stored_denoms.update({(h, start): store for h in outgoing})
             numerator = sum(j != 0 for _, j in cols)
             divided = cal.add("vector", 0, "quotient", returned, *denominators,
-                              ticks=count * (ceil_div(numerator, 32) + (element_bytes == 1)))
+                              ticks=count * (ceil_div(numerator, 32) + (element_bytes == 1)
+                                             + (2 * ceil_div(numerator, LANES) if restore == "explicit" else 0)))
             output = cal.add("result", 2 * count * numerator, "output", divided)
             last_result[slot] = cal.join(output, store)
             cal.add("vector", 0, "row_ready", output, ticks=0)
@@ -141,11 +148,11 @@ def calendar(layout, tokens, rates, dedicated, preformatted=False, observer=Fals
     # per head that actually splits. Original scores already exist at the cut.
     denominator_bytes = len({head for group in cross for head in group}) * tokens * 4
     argument_bytes = physical_rhs + 2 * QUERY_TILE * (physical_k * element_bytes + physical_k * 2)
-    result_bytes = 2 * QUERY_TILE * PHYSICAL_N * 6 + denominator_bytes
+    result_bytes = 2 * QUERY_TILE * PHYSICAL_N * 6 + denominator_bytes + (PHYSICAL_N * 4 if restore else 0)
     assert argument_bytes <= OPERANDS and result_bytes <= RESULTS
     best = min((cal.simulate(p) for p in PRIORITIES), key=lambda row: (row["finish"], row["policy"]))
-    return dict(name=name, dedicated_denominator=dedicated, preformatted=preformatted, observer=observer,
-                groups=len(ordered_groups), k=physical_k,
+    return dict(name=name, dedicated_denominator=dedicated, preformatted=preformatted, observer=observer, restore=restore,
+                summaries=summaries, groups=len(ordered_groups), k=physical_k,
                 argument_bytes=argument_bytes, result_bytes=result_bytes,
                 bytes=dict(cal.bytes), **best)
 
