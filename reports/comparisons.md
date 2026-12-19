@@ -76,6 +76,13 @@ At 2 MiB in SANA, both resident skip layouts tie in backing traffic.
 On-demand skip and K streaming save about 10.5% in this byte ledger,
 pending a price for partial-state feedback. The smaller ConvNeXt
 weight inventory permits the compulsory traffic count in all layouts.
+[K-window feedback](statistics/2026-12-20-residual-k-span-feedback/README.md)
+prices context changes, DMA reservations and RHS programming separately.
+Complete K wins at equal transfer prices with 342 SANA context vectors.
+At 128 vectors, a shorter K window can retain its advantage even against
+ideal transfer overlap in the tested complete-K alternatives. ConvNeXt
+with 32 vectors may instead benefit through fewer RHS programs while its
+backing traffic stays fixed.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
