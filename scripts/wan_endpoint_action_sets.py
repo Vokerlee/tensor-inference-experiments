@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from wan_endpoint_projection_reuse import (
-    DIRECT, FILTER, RETURN, TILES, TRANSFORM, direct_output, forward, get_weights,
+    DIRECT, FILTER, PROTOCOL, RETURN, TILES, TRANSFORM, direct_output, forward, get_weights,
     normed, quantize, scale_for, window_inputs,
 )
 
