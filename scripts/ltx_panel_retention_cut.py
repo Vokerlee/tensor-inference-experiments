@@ -96,6 +96,46 @@ def backing_control(deficit):
                 subsequent_reload_serial=local + backing, backing_bytes=count * RAW_BYTES)
 
 
+def grouped_receiver(panels, packets, read_ticks):
+    """Minimize serialized operand reads and FP32 feedback in a static menu."""
+    # A singleton panel can complete the K loop in the sole core context.
+    # A larger group reads each operand packet once and saves its partial
+    # state between packets. The constant RHS programming and arithmetic
+    # are identical across partitions and left outside this comparison.
+    feedback_per_panel = ceil_div(2 * (packets - 1) * RAW_PARTIAL, RESULT_PORT)
+    best = [(0, ())]
+    for count in range(1, panels + 1):
+        choices = []
+        for width in range(1, count + 1):
+            feedback = feedback_per_panel * width if width > 1 else 0
+            before, groups = best[count - width]
+            choices.append((before + read_ticks + feedback, groups + (width,)))
+        best.append(min(choices, key=lambda row: (row[0], len(row[1]))))
+    service, groups = best[-1]
+    direct = len(groups) * read_ticks
+    return dict(service=service, groups=groups, operand_ticks=direct, feedback_ticks=service-direct)
+
+
+def delayed_plans(raw, packed, panels, packets):
+    result = []
+    spill = backing_control(DEFICIT)
+    for mode in ("wide", "narrow"):
+        ordinary_read = packets * getattr(raw, mode) + int(mode == "narrow")
+        # Reload a backed operand before its ordered read. Count it once if
+        # cached in the original history slots, with all downstream orders
+        # granted the same backing access. Ignore contention with RHS DMA.
+        result.append(dict(mode=mode, placement="spill", preparation=spill["preparation_serial"],
+                           late_reload=spill["subsequent_reload_serial"],
+                           **grouped_receiver(panels, packets, ordinary_read)))
+        for kind, selection in packed.items():
+            ready = selection["source_order"]
+            if ready:
+                result.append(dict(mode=mode, placement=kind, preparation=ready["preparation"],
+                                   late_reload=0, **grouped_receiver(
+                                       panels, packets, ready["late_" + mode])))
+    return result
+
+
 def evaluate(call, packets, panels):
     raw, available = options(packets, HISTORY_PORT, "two_slot")
     budget = 2 * len(packets) * RAW_BYTES + SLOTS + METADATA - DEFICIT
@@ -112,6 +152,7 @@ def evaluate(call, packets, panels):
                 output_shape=call["output_shape"], prefix_packets=len(packets), output_panels=panels,
                 history_cut_budget=budget, source_sha256=call["arrays_sha256"],
                 packed=packed, spilling=backing_control(DEFICIT),
+                delayed=delayed_plans(raw, packed, panels, 2 * len(packets)),
                 partials=[dict(request=request, layout=layout, **partial_budget(
                     len(packets), panels, DEFICIT, request, layout))
                           for request in ORDERS for layout in LAYOUTS])
