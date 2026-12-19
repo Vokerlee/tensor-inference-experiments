@@ -118,18 +118,62 @@ def directional_combinations(indices, single, original, plane):
     return sorted(selected)
 
 
-def audit_witness(raw, weight, base, indices, values, computed, selection):
+def balanced_combinations(indices, single, original, first, alternatives):
+    """Preserve both signed residual sum and residual L1 in each tap."""
+    errors = (first - quantize(first[None], 8)[0]).ravel()
+    departures = alternatives - first.ravel()[indices]
+    buckets = {}
+    for i, index in enumerate(indices):
+        before = errors[index]
+        after = before + departures[i]
+        if before * after <= 0:
+            continue
+        key = (int(index // 256), abs(float(departures[i])), before > 0)
+        pair = buckets.setdefault(key, ([], []))
+        pair[int(departures[i] < 0)].append(i)
+    output = set()
+    for metric in range(single.shape[1]):
+        for action in (1, 2, 3):
+            values = single[:, metric, action] - original[metric, action]
+            for sign in (-1, 1):
+                selected = []
+                used = set()
+                for positive, negative in buckets.values():
+                    left = sorted(positive, key=lambda i: sign * values[i])
+                    right = sorted(negative, key=lambda i: sign * values[i])
+                    for j in left:
+                        if int(indices[j]) in used:
+                            continue
+                        k = next((i for i in right
+                                  if int(indices[i]) not in used and indices[i] != indices[j]), None)
+                        if k is None or sign * (values[j] + values[k]) >= 0:
+                            continue
+                        selected.extend((j, k))
+                        used.update((int(indices[j]), int(indices[k])))
+                if selected:
+                    output.add(tuple(sorted(selected)))
+    return sorted(output)
+
+
+def audit_witness(raw, weight, base, indices, values, computed, selection, balanced=False):
     early, late, early_scale, late_scale = base
     alternative = raw.copy()
     updated = alternative[0].reshape(-1)
     updated[indices[list(selection)]] = values[list(selection)]
     np.testing.assert_array_equal(scale_for(alternative[0:1], 127)[0], early_scale[:, 0])
     np.testing.assert_array_equal(scale_for((alternative[0]-late)[None], 127)[0], late_scale[:, 0])
-    np.testing.assert_array_equal(quantize(alternative[0:1], 8), quantize(early[None], 8))
+    encoded = quantize(early[None], 8)[0]
+    np.testing.assert_array_equal(quantize(alternative[0:1], 8)[0], encoded)
+    if balanced:
+        old_error = early - encoded
+        new_error = alternative[0] - encoded
+        np.testing.assert_allclose(old_error.sum(axis=-1), new_error.sum(axis=-1), atol=1e-13)
+        np.testing.assert_allclose(np.abs(old_error).sum(axis=-1),
+                                   np.abs(new_error).sum(axis=-1), atol=1e-13)
     ref, actions = reference_and_candidates(alternative, weight)
     independent = relative_scores(ref[None], actions[None])[0]
     np.testing.assert_allclose(computed, independent, rtol=2e-8, atol=2e-11)
-    return dict(changed=len(selection), alternative_sha256=sha256(alternative[0].tobytes()).hexdigest(),
+    return dict(changed=len(selection), balanced=balanced, alternative_sha256=sha256(alternative[0].tobytes()).hexdigest(),
                 scores=independent.tolist())
 
 
@@ -155,15 +199,28 @@ def evaluate(raw, weight):
         if np.any(decision != observed) and key not in audited_masks:
             combos.add((i,))
             audited_masks.add(key)
+    balanced = balanced_combinations(indices, single, originals, raw[0], values)
     combination_scores = []
+    balanced_scores = []
     witnesses = []
-    for selection in sorted(combos):
+    for selection in sorted(combos | set(balanced)):
         chosen = list(selection)
         score = updated_scores(reference, candidates, raw_delta[chosen].sum(axis=0, keepdims=True),
                                plane_delta[chosen].sum(axis=0, keepdims=True))[0]
-        witnesses.append(audit_witness(raw, weight, base, indices, values, score, selection))
+        is_balanced = selection in balanced
+        witnesses.append(audit_witness(raw, weight, base, indices, values, score,
+                                       selection, balanced=is_balanced))
         combination_scores.append(score)
+        if is_balanced:
+            balanced_scores.append(score)
     all_scores = np.concatenate((originals[None], single, np.asarray(combination_scores).reshape(-1, 2, 4)))
+    restricted = np.concatenate((originals[None], np.asarray(balanced_scores).reshape(-1, 2, 4)))
+    return dict(single_changes=len(single), late_plane_changes=int(np.count_nonzero(plane)),
+                witness_sets=witnesses, native_scores=originals.tolist(),
+                summaries=summarize(all_scores), balanced_summaries=summarize(restricted))
+
+
+def summarize(all_scores):
     summaries = []
     for index, (metric, threshold) in enumerate(LIMITS.items()):
         passes = all_scores[:, index] <= threshold
@@ -184,8 +241,7 @@ def evaluate(raw, weight):
                 maximum=all_scores[:, index].max(axis=0).tolist(),
                 distinct_sets=int(np.unique(decisions, axis=0).shape[0]), **frontier,
             ))
-    return dict(single_changes=len(single), late_plane_changes=int(np.count_nonzero(plane)),
-                witness_sets=witnesses, native_scores=originals.tolist(), summaries=summaries)
+    return summaries
 
 
 def cheapest(allowed, common, costs):
@@ -198,11 +254,11 @@ def cheapest(allowed, common, costs):
                 oracle_strictly_better=int(np.count_nonzero(row_costs < best)) if best is not None else None)
 
 
-def whole_archive(rows):
+def whole_archive(rows, family):
     summaries = []
     for metric in LIMITS:
         for contract in AVAILABILITY:
-            cases = [next(s for s in row["summaries"] if (s["metric"],s["contract"]) == (metric,contract))
+            cases = [next(s for s in row[family] if (s["metric"],s["contract"]) == (metric,contract))
                      for row in rows]
             common = set(ACTIONS).intersection(*(set(c["always"]) for c in cases))
             summaries.append(dict(
@@ -227,7 +283,8 @@ def main():
     report = dict(status="complete", source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                   protocol_sha256=sha256(PROTOCOL.read_bytes()).hexdigest(),
                   actions=ACTIONS, issue_counts=ISSUES.tolist(), modeled_ticks=READY_TICKS.tolist(),
-                  limits=LIMITS, cases=rows, aggregate=whole_archive(rows))
+                  limits=LIMITS, cases=rows, aggregate=whole_archive(rows, "summaries"),
+                  balanced_aggregate=whole_archive(rows, "balanced_summaries"))
     (args.output / "result.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
