@@ -94,6 +94,10 @@ availability is unproven for an online implementation.
 supply conservative promises with fixed grouping. They improve the
 offline capacity while failing to improve the greedy choice unless
 the bound is deliberately weakened.
+[Window packet selection](statistics/2026-12-20-attention-window-packets/README.md)
+then holds one K256 window in both controls and selects a certified
+mask by compatible physical packets. It finds a small potential saving
+and gives an explicit cost margin for the extra mass signal.
 
 ## Does panel order change how long data must stay live?
 
