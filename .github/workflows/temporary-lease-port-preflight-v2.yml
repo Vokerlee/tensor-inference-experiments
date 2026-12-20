@@ -1,0 +1,39 @@
+name: Locked address and port preflight
+on:
+    push:
+        branches: [verify/lease-port-preflight-v2-20261220]
+permissions:
+    contents: read
+jobs:
+    screen:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                case: [ltx, calibration, held]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-ltx-ingress-result-cut/frontier.json
+                      /reports/statistics/2026-12-20-ltx-physical-result-layout/*.json.gz
+                      /reports/statistics/2026-12-20-sdxl-checkpoint-slice-reuse/*.json.gz
+                      /reports/statistics/2026-12-20-sdxl-late-tail-binding/result.json.gz
+                      /reports/statistics/2026-12-20-sdxl-result-slot-credit/result.json.gz
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_lease_port_preflight.py --case "${{ matrix.case }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: preflight-${{ matrix.case }}
+                  path: /tmp/result.json
