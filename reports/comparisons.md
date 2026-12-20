@@ -482,6 +482,12 @@ heaps. A capacity check and exact fallback preserve the ordering even
 when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
+[Global top-five cutoff](statistics/2026-12-20-topk-global-cutoff/README.md)
+removes the artificial parity requests. Comparing only the boundary
+bin preserves exact winners and keeps the declared producer pace on
+299/300 classifier rows after scan charges. Giving the true final
+cutoff early changes just two of 400 timings in the free control.
+The existing bounded selector keeps pace for all 300 classifier rows.
 
 [Format granularity at the SDXL fence](statistics/2026-12-20-sdxl-format-granularity/README.md)
 checks BF16 K128, FP8 K256 and an aligned or padded seam at equal
