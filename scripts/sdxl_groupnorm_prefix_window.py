@@ -74,7 +74,8 @@ def queue_arrival(cal, dependency, traffic):
 
 
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
-           compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None):
+           compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None,
+           prepare_panel=None):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
@@ -87,10 +88,14 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     first_root = cal.add("vector", 0, "first_stats", ticks=0)
     if probe and probe["arrival"] == "entry":
         queue_arrival(cal, first_root, probe["bytes"])
+    prep = prepare_panel(cal) if prepare_panel is not None else None
     first = []
     for tile in range(prepared):
-        staged = layout(cal, PANEL, True, None, f"first_input_{tile}")
-        first.append(activate(cal, PANEL, staged, first_root, f"first_ready_{tile}"))
+        if prep is None:
+            staged = layout(cal, PANEL, True, None, f"first_input_{tile}")
+            first.append(activate(cal, PANEL, staged, first_root, f"first_ready_{tile}"))
+        else:
+            first.append(prep(None, first_root, f"first_input_{tile}", late=False))
     producer_free = result_free = None
     results = []
     checkpoints = []
@@ -127,7 +132,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             source = cal.join(first[tile], guard) if guard is not None else first[tile]
             if credit and tile == 1 and not any(spilled):
                 source = cal.add("vector", 0, "second_result_credit", source, neighbor_release, ticks=0)
-            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile])
+            gather = prep.gather_cost(0) if prep is not None else None
+            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile], lhs_extra=gather)
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -142,10 +148,17 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     out_slot = producer_free
 
     for tile in range(OUTPUTS):
-        low = first[tile] if tile < prepared else activate(
-            cal, PANEL, layout(cal, PANEL, True, out_slot, f"low_input_{tile}"), stats_root, f"low_ready_{tile}")
-        high_load = layout(cal, PANEL, True, cal.join(out_slot, late_backed), f"high_input_{tile}")
-        high = activate(cal, PANEL, high_load, stats_root, f"high_ready_{tile}")
+        if prep is None:
+            low = first[tile] if tile < prepared else activate(
+                cal, PANEL, layout(cal, PANEL, True, out_slot, f"low_input_{tile}"), stats_root, f"low_ready_{tile}")
+            # Preserve the archived insertion order for the two layouts.
+            high_release = cal.join(out_slot, late_backed)
+            high_load = layout(cal, PANEL, True, high_release, f"high_input_{tile}")
+            high = activate(cal, PANEL, high_load, stats_root, f"high_ready_{tile}")
+        else:
+            low = first[tile] if tile < prepared else prep(out_slot, first_root, f"low_input_{tile}", late=False)
+            high_release = cal.join(out_slot, late_backed)
+            high = prep(high_release, stats_root, f"high_input_{tile}", late=True)
         ready = tuple(cal.join(*(low if panel == 0 else high for panel in p["producer_panels"]))
                       for p in contract["panels"])
         gate = cal.join(stats_root, out_slot)
@@ -158,11 +171,14 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         if existing is not None and spilled[tile]:
             existing = restore(cal, existing, gate)
         used = prefix if existing is not None else 0
+        gather0 = prep.gather_cost(used) if prep is not None else None
+        gather1 = prep.gather_cost(0) if prep is not None else None
         output0 = array.contract((len(ready) - used) * PANEL, PANEL, TILE, gate,
                                  block_ready=ready[used:], resume=existing, prepare_after=out_slot,
-                                 compact_output=compact)
+                                 compact_output=compact, lhs_extra=gather0)
         output1 = array.contract(len(ready) * PANEL, PANEL, TILE, gate,
-                                 block_ready=ready, prepare_after=out_slot, compact_output=compact)
+                                 block_ready=ready, prepare_after=out_slot, compact_output=compact,
+                                 lhs_extra=gather1)
         if shortcut is None:
             shortcut = array.contract(SOURCE_CHANNELS, CONV_CHANNELS, TILE, skip, shortcut=True,
                                       compact_output=compact)
@@ -183,6 +199,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     argument_peak = max(during_producer, during_output)
     if credit:
         argument_peak += getattr(credit, "argument_scratch", 0)
+    if prep is not None:
+        argument_peak += prep.extra_argument_bytes
     if argument_peak > ARGUMENT_CAPACITY:
         return None
     parked = sum(not move for move in spilled) * PARTIAL_BYTES
