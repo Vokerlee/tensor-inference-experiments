@@ -376,6 +376,12 @@ checks whether the existing route choice can be certified before a new
 schedule. The rule separates the wide result-port ConvNeXt winners.
 Transferring it to the SANA LayerNorm-to-QKV cut leaves an overlap in
 all six intervals, even with tighter compulsory service windows.
+[Result SRAM transport](statistics/2026-12-20-gradient-spill-transport/README.md)
+prices explicit global and local routes for the same exact operands.
+A bidirectional local route can share the result port and still beat
+packing under narrow global DMA and wide result service. The global
+bounce and single-direction controls do not reproduce that gain.
+
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the
