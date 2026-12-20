@@ -125,7 +125,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
-                  lhs_slots=None, handoff="issued", policies=PRIORITIES):
+                  lhs_slots=None, handoff="issued", policies=PRIORITIES,
+                  second_gradient=None, second_gradient_order=None):
     assert handoff in ("issued", "captured", "relayed-issued", "relayed", "fanned", "fanned-pipeline")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
@@ -272,6 +273,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         late_ready = cal.add("local", layout["descriptor"], "directory_write", late_ready)
     index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
     gradient_weights = stage_rhs("gradient_rhs_stage", index_ready)
+    if second_gradient is not None and second_gradient_order == "input_first":
+        prog = second_gradient(cal, gradient_weights, prog)
     prog = cal.add("matrix", RHS_BYTES, "gradient_program", gradient_weights, prog)
     stage_free = decode_free = None
     for pane in range(last_panel + 1):
@@ -303,6 +306,12 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         returned = cal.add("result", PANEL * PARTIAL_WORD, "gradient_return", prog)
         stage_free = prog
         cal.add("vector", 0, "row_ready", returned, ticks=0)
+        if second_gradient is not None and second_gradient_order == "first_weight_then_input" and pane == 0:
+            previous = second_gradient(cal, gradient_weights, prog)
+            prog = cal.add("matrix", RHS_BYTES, "gradient_reprogram", gradient_weights, previous)
+
+    if second_gradient is not None and second_gradient_order == "weight_first":
+        second_gradient(cal, gradient_weights, prog)
 
     scores = [cal.simulate(p) for p in policies]
     best = min(scores, key=lambda score: (score["finish"], score["policy"]), default={})
