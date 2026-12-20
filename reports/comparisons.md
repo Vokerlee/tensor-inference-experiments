@@ -571,6 +571,13 @@ receiver. The 256 holdout has no static mask at 1,536 B under the
 relative convolution limit. The complete mask menu recovers
 feasible fixed plans at 1,600 and 1,632 B.
 
+[Position-dependent LTX masks](statistics/2026-12-20-ltx-spatial-precision-masks/README.md)
+test one mask per coordinate half with shared sources across
+overlapping convolution windows. Temporal halves recover a
+1,536 B plan only on the held convolution cut. Offline per-site
+choices fit the residual cut as well with a priced mask line.
+An enlarged 1,664 B uniform plan remains faster.
+
 [SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
 preserve producer and consumer order and pay for a finite DMA staging queue.
 The queue recovers a benefit over exact for distributed exceptions, while
