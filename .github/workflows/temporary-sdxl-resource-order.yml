@@ -1,0 +1,30 @@
+name: Temporary SDXL group-ready resource order
+on:
+    push:
+        branches: [verify/sdxl-groupnorm-resource-order-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-stream/result.json.gz
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+            - name: Replay fixed resource orders and route changes
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3  scripts/sdxl_groupnorm_resource_order.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sdxl-resource-order
+                  path: /tmp/result.json
