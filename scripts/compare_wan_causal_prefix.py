@@ -28,14 +28,19 @@ def feasible(metrics, readers, divisor, truth=False):
     return all(metrics[name][error] * divisor <= metrics[name][anchor] for name in readers)
 
 
-def sites(learned, directional):
+def sites(learned, directional, call_layers):
     counterpart = {(c["call"], c["temporal_pair"], c["position"]): c for c in directional["cases"]}
     by_site = defaultdict(list)
+    named_layers = defaultdict(set)
     for case in learned["cases"]:
         key = case["call"], case["temporal_pair"], case["position"]
         other = counterpart.pop(key)
-        assert case["layer"] == other["layer"]
-        by_site[case["layer"], *key[1:]].append((case, other))
+        layer = call_layers[case["call"]]
+        assert layer == other["layer"]
+        named_layers[layer].add(case["layer"])
+        by_site[layer, *key[1:]].append((case, other))
+    assert all(len(names) == 1 for names in named_layers.values())
+    assert len(set.union(*named_layers.values())) == len(named_layers)
     assert not counterpart and len(by_site) == 12
     assert all(len(group) == 2 for group in by_site.values())
     return by_site
@@ -99,6 +104,7 @@ def run():
     with ZipFile(ARCHIVE) as archive:
         learned = json.loads(decompress(archive.read("cases.json.gz")))
     assert learned["protocol_sha256"] == sha256(PROTOCOL.read_bytes()).hexdigest()
+    call_layers = {call: layer for layer, call in json.loads(PROTOCOL.read_bytes())["pairs"]}
     directional = input_records()
     order = view_order()
     baseline = issue_immediately(range(1, len(order) + 1), [2] * len(order))
@@ -107,7 +113,7 @@ def run():
                 for prefix in PREFIXES for export in (EXPORTS if prefix else EXPORTS[:1])]
     calendars = {profile: learned["prefix_calendars"][profile] for profile in profiles}
     details = []
-    for site, group in sorted(sites(learned, directional).items()):
+    for site, group in sorted(sites(learned, directional, call_layers).items()):
         result = compare(group, calendars, order, baseline)
         details.append(dict(site=site, calls=[case["call"] for case, _ in group], result=result))
     summary = {}
