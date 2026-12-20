@@ -36,12 +36,15 @@ class PortCalendar(Model):
             return None
         return end
 
-    def dispatches(self, done, time):
+    def dispatch_starts(self, time):
         first = bisect_right(self.completions, time)
+        return (time, *self.completions[first:])
+
+    def dispatches(self, done, time):
         # Admission or a source conflict can only change at a write completion.
         # Earlier completion of the same dispatch dominates any later one.
         emitted = set()
-        for start in (time, *self.completions[first:]):
+        for start in self.dispatch_starts(time):
             admitted = bisect_right(self.completions, start)
             reserved = bisect_right(self.arrivals, start)
             if self.live(reserved, done) > self.scenario.capacity:
