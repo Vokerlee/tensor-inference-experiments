@@ -78,6 +78,12 @@ endpoint-only ambiguity survives for one region, but with raw retained
 wide direct beats the narrow choices in both paid profiles. A backed
 exact fallback misses the required shared prefix at the faster ingress.
 
+[Wan pre-issue E4M3 frontier](statistics/2026-12-20-wan-fp8-precision-frontier/README.md)
+checks sampled normalized outputs and their difference at one
+common weight reference. Paying partial rescale removes the warm
+oracle advantage. Matching compact RHS delivery removes the cold
+advantage, and the original W8 check restricts numerical transfer.
+
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
 the same RMSNorm cut. Whole-source waiting preserves some summed-tick gains
