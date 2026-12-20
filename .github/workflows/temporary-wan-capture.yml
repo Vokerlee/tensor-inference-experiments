@@ -1,0 +1,29 @@
+name: Wan last capture release
+on:
+    push:
+        branches: [verify/wan-last-capture-release-20261220]
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        strategy:
+            fail-fast: false
+            matrix:
+                route: [direct, winograd]
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  filter: blob:none
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-port-readiness/result.json.gz
+                      /reports/statistics/2026-12-20-wan-striped-ingress/result.json.gz
+            - run: |
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/wan_last_capture_release.py --route ${{ matrix.route }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: wan-capture-${{ matrix.route }}
+                  path: /tmp/result.json
