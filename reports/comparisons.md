@@ -578,6 +578,13 @@ overlapping convolution windows. Temporal halves recover a
 choices fit the residual cut as well with a priced mask line.
 An enlarged 1,664 B uniform plan remains faster.
 
+[Panel-local LTX precision observation](statistics/2026-12-20-ltx-causal-mask-observer/README.md)
+prices a format decision using only the currently arriving panel.
+Weighting by the outgoing convolution coefficients leaves held
+violations. An offline control with the same seven masks fits
+one cut at the same footprint and time, separating the score
+limitation from the available formats there.
+
 [SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
 preserve producer and consumer order and pay for a finite DMA staging queue.
 The queue recovers a benefit over exact for distributed exceptions, while
