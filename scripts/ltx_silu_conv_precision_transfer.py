@@ -190,6 +190,8 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
         summary[name + "_at_budget"] = int(np.count_nonzero(valid & (peak <= budget)))
         summary[name + "_choice"] = best(valid, budget)
         summary[name + "_min_capacity"] = best(valid)
+        summary[name + "_fitting_masks"] = [
+            [int(i), int(peak[i]), int(ticks[i])] for i in np.flatnonzero(valid & (peak <= budget))]
     return summary
 
 
@@ -280,9 +282,22 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *,
                 native_reference_relative_max=float(np.max(native_error / native_scale)),
                 native_reference_fail=int(np.count_nonzero(native_error > ROW_LIMIT)),
                 consistency=consistency, outcomes=outcomes,
-                calibration=(exhaustive_calibration(menus, source, inverses, gain, shift, native,
-                                                    kernel, weight["bias"], wide, profile)
-                             if resolution == 128 else None))
+                calibration=exhaustive_calibration(menus, source, inverses, gain, shift, native,
+                                                   kernel, weight["bias"], wide, profile))
+
+
+def common_fixed(studies):
+    variants = [dict((i, (peak, ticks)) for i, peak, ticks in s["calibration"]["relative_fitting_masks"])
+                for s in studies]
+    common = set.intersection(*(set(table) for table in variants))
+    if not common:
+        return dict(count=0, mask=None)
+
+    def cost(index):
+        return max(table[index][1] for table in variants), max(table[index][0] for table in variants), index
+
+    ticks, peak, index = min(map(cost, common))
+    return dict(count=len(common), mask=MASKS[index].tolist(), ticks=ticks, peak=peak)
 
 
 def main():
@@ -314,10 +329,12 @@ def main():
         calibration = low["calibration"]
         frozen = {key + "_128": value["mask"] for key, value in calibration.items() if isinstance(value, dict)}
         holdout = study(256, *common, held_masks=frozen)
-        studies.append(dict(training=low, holdout=holdout))
+        studies.append(dict(training=low, holdout=holdout, common_relative=common_fixed((low, holdout))))
     assert len(manifest["ranges"]) == n + 4
+    all_sites = [study[key] for study in studies for key in ("training", "holdout")]
     args.output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT,
-                                          relative_tolerance=RELATIVE_LIMIT, checkpoint=manifest, studies=studies), separators=(",", ":")) + "\n")
+                                          relative_tolerance=RELATIVE_LIMIT, checkpoint=manifest,
+                                          common_relative=common_fixed(all_sites), studies=studies), separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
