@@ -807,6 +807,11 @@ release. Hoisting common producer preparation protects the common
 prefix's useful work. The legal late choice saves at most 240 ticks
 at 128 B/tick against per-fixture static plans under the strict
 neighbor deadline and loses when it must use backing.
+[SDXL checkpoint slice reuse](statistics/2026-12-20-sdxl-checkpoint-slice-reuse/README.md)
+gives the two 64 KiB returns separate exact last-read dependencies. The
+first can be written before the second range is ready. This removes one
+return from the critical path against the coarse gate in the late cases,
+while the established exact migration plans still finish earlier.
 
 [SANA FP16/INT8 panel menu](statistics/2026-12-20-sana-feedback-format-menu/README.md)
 exhausts the static K8/K16 panel assignments and tests the chosen
