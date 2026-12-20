@@ -272,6 +272,11 @@ uses the first required K256 operand and the overwrite deadlines to
 select a shorter static pause. One operand alone fits in 72 slots.
 The next overwrite raises the compulsory load to 73 before another
 slot opens. A 144-tick pause matches the best full-pair finish.
+[Nonstallable LTX bank windows](statistics/2026-12-20-ltx-nonstallable-source/README.md)
+keep the same arrival burst and optional read hardware. Choosing reads
+for the first complete K256 operand advances it by 280 ticks. The
+minimum 352 concurrent reads match the pair times with 431. The
+standalone gain over the best stallable plan stays under 0.16%.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
