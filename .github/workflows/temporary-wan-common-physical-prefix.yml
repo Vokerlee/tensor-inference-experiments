@@ -21,6 +21,7 @@ jobs:
                       /scripts/
                       /reports/statistics/2026-12-20-wan-joint-frame-window/result.json.gz
                       /reports/statistics/2026-12-20-wan-prefix-work-bound/result.json.gz
+                      /reports/statistics/2026-12-20-wan-frame-observation-deadline/deadlines.json.gz
             - name: Replay shared identities and compare fixed modes
               run: |
                   ulimit -v 786432

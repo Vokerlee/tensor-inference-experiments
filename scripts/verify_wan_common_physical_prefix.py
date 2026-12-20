@@ -8,12 +8,13 @@ from heapq import heappop, heappush
 from pathlib import Path
 import json
 
-from wan_frame_observation_deadline import INITIAL, PARENT, decode, latest_arrival, make_model, placements
-from wan_joint_frame_window import Lifetime, action_subject, physical_trace, place_intervals
+from wan_frame_observation_deadline import INITIAL, PARENT, decode, latest_arrival, make_model
+from wan_joint_frame_window import MODES, Lifetime, action_subject, physical_trace, place_intervals
 from wan_window_reader_calendar import FRAMES, RAW_FRAME, SCRATCH
 
 
 BOUND = PARENT.parent.parent / "2026-12-20-wan-prefix-work-bound/result.json.gz"
+STATIC = PARENT.parent.parent / "2026-12-20-wan-frame-observation-deadline/deadlines.json.gz"
 
 
 def event(model, before, after, start, finish, name, peak, backing):
@@ -116,35 +117,69 @@ def first_fit(trace, capacity, *, opposed=False):
 @lru_cache(maxsize=24)
 def mode_table(pitch, capacity, port, sizes, deadline):
     profile = dict(pitch=pitch, capacity=capacity, read_port=port)
-    return placements(make_model(profile, sizes=sizes), deadline)[0]
+    model = make_model(profile, sizes=sizes)
+    latest = latest_arrival(model, deadline)
+    best = {(INITIAL, 0): 0}
+    queue = [(0, INITIAL, 0)]
+    modes = {}
+    while queue:
+        tick, state, signature = heappop(queue)
+        if tick != best[state, signature]:
+            continue
+        if state[:2] == (FRAMES, model.complete):
+            modes.setdefault(signature, tick)
+            continue
+        for after, finish, name, _, _ in model.transitions(state, tick):
+            if finish > deadline or latest(after) < finish:
+                continue
+            code = signature
+            if name in MODES[1:]:
+                code |= MODES.index(name) << (2 * action_subject(state, after, name))
+            key = after, code
+            if finish < best.get(key, deadline + 1):
+                best[key] = finish
+                heappush(queue, (finish, after, code))
+                if len(best) >= 150_000:
+                    latest.cache_clear()
+                    return None
+    latest.cache_clear()
+    return modes
 
 
-def fixed_modes(case, archive):
+def fixed_modes(case, archive, saved_modes):
     worlds = [archive["original"], archive["replaced"]]
     target = archive["optimum"]
-    controls = [make_model(case, sizes=sizes, placement=("arrive-backed",) * FRAMES).solve() for sizes in worlds]
-    assert all(row["feasible"] for row in controls)
-    upper = max(row["finish"] - tick for row, tick in zip(controls, target, strict=True))
-    excess = 0
-    while True:
-        signatures = [mode_table(case["pitch"], case["capacity"], case["read_port"], tuple(sizes), tick + excess)
+    controls = []
+    for mode in (tuple(saved_modes), ("arrive-backed",) * FRAMES):
+        results = [make_model(case, sizes=sizes, placement=mode).solve() for sizes in worlds]
+        if all(row["feasible"] for row in results):
+            times = [row["finish"] for row in results]
+            regret = max(tick - base for tick, base in zip(times, target, strict=True))
+            controls.append(dict(modes=mode, times=times, maximum_regret=regret))
+    best_known = min(controls, key=lambda row: (row["maximum_regret"], sum(row["times"])))
+    upper = best_known["maximum_regret"]
+    exact_lower = 0
+    for extra in sorted({min(x, upper) for x in (0, 1, 2, 4, 8, 16, 32, 64, upper)}):
+        signatures = [mode_table(case["pitch"], case["capacity"], case["read_port"], tuple(sizes), tick + extra)
                       for sizes, tick in zip(worlds, target, strict=True)]
-        common = set(signatures[0]) & set(signatures[1])
-        if common:
+        if any(rows is None for rows in signatures):
             break
-        assert excess < upper
-        excess = min(upper, max(1, 2 * excess))
-    assert all(min(rows.values()) == tick for rows, tick in zip(signatures, target, strict=True))
-    def score(code):
-        ticks = [rows[code] for rows in signatures]
-        excess = [tick - base for tick, base in zip(ticks, target, strict=True)]
-        return max(excess), sum(excess), code
-    best = min(common, key=score)
-    ticks = [rows[best] for rows in signatures]
-    return dict(modes=decode(best), times=ticks, common_signatures=len(common), maximum_regret=score(best)[0])
+        assert all(min(rows.values()) == tick for rows, tick in zip(signatures, target, strict=True))
+        common = set(signatures[0]) & set(signatures[1])
+        if not common:
+            exact_lower = extra + 1
+            continue
+        def score(code):
+            pieces = [rows[code] - base for rows, base in zip(signatures, target, strict=True)]
+            return max(pieces), sum(pieces), code
+        best = min(common, key=score)
+        times = [rows[best] for rows in signatures]
+        result = dict(modes=decode(best), times=times, maximum_regret=score(best)[0])
+        return dict(lower=score(best)[0], upper=result, exact=True, common_signatures=len(common))
+    return dict(lower=exact_lower, upper=best_known, exact=False)
 
 
-def compare(case, parent):
+def compare(case, parent, saved_modes):
     preserved, reveal, deadlines = (parent[k] for k in ("preserved", "reveal", "deadlines"))
     archive = parent["archive"]
     models = [make_model(case, sizes=archive[k]) for k in ("original", "replaced")]
@@ -182,7 +217,7 @@ def compare(case, parent):
                            together=together, first_fit=standard, common_objects=sorted(common)))
     assert len(output) == parent["summaries"]["exact"]["both"]
     print("checked physical states", case["read_port"], preserved, len(output), flush=True)
-    modes = fixed_modes(case, archive)
+    modes = fixed_modes(case, archive, saved_modes)
     return dict(preserved=preserved, reveal=reveal, deadlines=deadlines, capacity=case["capacity"],
                 logical_prefixes=len(frontier), tested=output, fixed_modes=modes)
 
@@ -193,13 +228,15 @@ def run(port):
     inputs = json.loads(decompress(source))["cases"]
     case = next(row for row in inputs if row["read_port"] == port and row["triple_changed"])
     parent = json.loads(decompress(archived))["profiles"][str(port)]
+    saved = STATIC.read_bytes()
+    saved_modes = json.loads(decompress(saved))[str(port)]["static"]["placement"]
     outcomes = []
     for row in parent:
-        outcomes.append(compare(case, row))
+        outcomes.append(compare(case, row, saved_modes))
         result = outcomes[-1]
-        print(port, result["preserved"], len(result["tested"]), result["fixed_modes"]["maximum_regret"], flush=True)
+        print(port, result["preserved"], len(result["tested"]), result["fixed_modes"]["upper"]["maximum_regret"], flush=True)
     return dict(input_sha256=sha256(source).hexdigest(), bound_sha256=sha256(archived).hexdigest(),
-                port=port, outcomes=outcomes)
+                static_sha256=sha256(saved).hexdigest(), port=port, outcomes=outcomes)
 
 
 def main():
