@@ -585,6 +585,11 @@ same placements lose to backing.
 freezes tile selection from the visit counts. The fast move link keeps
 both deadlines at every tested phase. At the slower link eight requests
 can still win on final export while missing the first QKV deadline.
+[Exact SANA post-fence packets](statistics/2026-12-20-sana-post-fence-codec/README.md)
+price staged coding, both SRAM endpoints and space for raw fallback.
+The paid pipeline restores the first QKV deadline at the slow move
+rate in the sampled packed and periodic fallback cases. All-raw
+fallback still misses a deadline even though it fits.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
