@@ -30,15 +30,16 @@ class RetainingBridge(NativeBridge):
         return super().normalize(ready)
 
 
-def projection_reservation(tile, panel_group, panels):
-    argument = tile * panels * BANK_WORD + panel_group * panels * RHS_BLOCK
+def projection_reservation(tile, panel_group, panels, lhs_tiles=1):
+    argument = lhs_tiles * tile * panels * BANK_WORD + panel_group * panels * RHS_BLOCK
     result = OUTPUT_SLOTS * tile * (FP32_WORD + BANK_WORD)
     return argument, result
 
 
 def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader=None,
                  row_start=0, row_stop=None, track_tiles=False,
-                 rhs_chunk=0, progressive=False, lhs_first=False, protect_first=False):
+                 rhs_chunk=0, progressive=False, lhs_first=False, protect_first=False,
+                 turn_tiles=False, lhs_reuse=0):
     """Reuse the normalized tile for each weight panel resident in its group."""
     panels = shape.panels
     rhs_panels = 3 * panels
@@ -50,12 +51,17 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
     turn = 0
     row_stop = shape.rows if row_stop is None else row_stop
     tile_writes = {}
+    observe_tiles = track_tiles or hasattr(cal, "qkv_tile_writes")
+    leases = {}
+    assert lhs_reuse in (0, 1, 2)
+    if lhs_reuse:
+        cal.qkv_lhs_hits = []
 
     assert not progressive or rhs_chunk
     assert not protect_first or progressive and lhs_first
     assert not rhs_chunk or RHS_BLOCK % rhs_chunk == 0
 
-    def load(first, last):
+    def fetch(first, last):
         if input_loader is not None:
             return input_loader(first, last, argument_release)
         cached = max(0, min(last, retained) - first)
@@ -63,11 +69,31 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
         external = cal.add("dma", (last - first - cached) * row_bytes, "qkv_lhs", argument_release) if last - first > cached else None
         return local, external
 
-    for pfirst, plast in groups(rhs_panels, panel_group):
+    def load(first, last):
+        if not lhs_reuse:
+            return fetch(first, last)
+        if first in leases:
+            cal.qkv_lhs_hits.append((first, last))
+            return leases[first]
+        ready = fetch(first, last)
+        if lhs_reuse == 1 or first != row_start:
+            for resident in tuple(leases):
+                if lhs_reuse == 1 or resident != row_start:
+                    del leases[resident]
+        leases[first] = ready
+        assert len(leases) <= lhs_reuse
+        return ready
+
+    tiles = [(first + row_start, last + row_start) for first, last in groups(row_stop - row_start, tile)]
+    for epoch, (pfirst, plast) in enumerate(groups(rhs_panels, panel_group)):
         group_start = len(cal.tasks)
-        first_end = min(row_start + tile, row_stop)
+        ordered = tiles[::-1] if turn_tiles and epoch % 2 else tiles
+        if lhs_reuse == 2 and turn_tiles:
+            # One permanent first-tile reservation. Alternate the remaining
+            # tiles so the working slot crosses the group boundary too.
+            ordered = [tiles[0], *(entry for entry in ordered if entry != tiles[0])]
         predecessor = last_matrix
-        first_input = load(row_start, first_end) if lhs_first else None
+        first_input = load(*ordered[0]) if lhs_first else None
         issued = []
         first_program = None
         before_weights = [predecessor]
@@ -91,10 +117,9 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
         else:
             weights = cal.add("dma", (plast - pfirst) * panels * RHS_BLOCK, "qkv_rhs", *before_weights)
 
-        for lo, hi in groups(row_stop - row_start, tile):
-            first, last = lo + row_start, hi + row_start
+        for index_tile, (first, last) in enumerate(ordered):
             rows = last - first
-            local, external = first_input if lo == 0 and lhs_first else load(first, last)
+            local, external = first_input if index_tile == 0 and lhs_first else load(first, last)
             for panel in range(pfirst, plast):
                 slot = turn % OUTPUT_SLOTS
                 for k in range(panels):
@@ -116,12 +141,15 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
                 last_pull = cal.add("result", rows * FP32_WORD, "qkv_return", last_matrix)
                 cast = cal.add("vector", rows * BANK_WORD, "qkv_cast", last_pull, ticks=rows)
                 output_release[slot] = cal.add("dma", rows * BANK_WORD, "qkv_store", cast)
-                if track_tiles:
+                if observe_tiles:
                     tile_writes.setdefault(first, []).append(output_release[slot])
                 turn += 1
             argument_release = last_matrix
-    if track_tiles:
+    if hasattr(cal, "qkv_tile_writes"):
+        cal.qkv_tile_writes.update(tile_writes)
+    if observe_tiles:
         assert all(len(tasks) == rhs_panels for tasks in tile_writes.values())
+    if track_tiles:
         return {first: cal.join(*tasks) for first, tasks in tile_writes.items()}
     return {}
 
@@ -134,8 +162,13 @@ def inventory_check(cal, shape, comparison, retained, group_width):
     row_bytes = panels * BANK_WORD
     assert cal.bytes["retained_norm_store"] == retained * row_bytes
     assert cal.bytes["bridge_norm_store"] == (shape.rows - retained) * row_bytes
-    assert cal.bytes["qkv_lhs"] == groups_count * (shape.rows - retained) * row_bytes
-    assert cal.bytes["retained_norm_load"] == groups_count * retained * row_bytes
+    retained_hits = backing_hits = 0
+    for first, last in getattr(cal, "qkv_lhs_hits", ()):
+        local = max(0, min(last, retained) - first)
+        retained_hits += local
+        backing_hits += last - first - local
+    assert cal.bytes["qkv_lhs"] == (groups_count * (shape.rows - retained) - backing_hits) * row_bytes
+    assert cal.bytes["retained_norm_load"] == (groups_count * retained - retained_hits) * row_bytes
     assert cal.bytes["qkv_rhs"] == 3 * panels**2 * RHS_BLOCK
     matrix_tiles = len(groups(shape.rows, TILE))
     assert cal.bytes["qkv_program"] == matrix_tiles * 3 * panels**2 * RHS_BLOCK
@@ -144,14 +177,16 @@ def inventory_check(cal, shape, comparison, retained, group_width):
 
 
 def build_calendar(shape, plan, comparison, profile, tail, quota, keep,
-                   calendar_type=ConsumerCalendar):
+                   calendar_type=ConsumerCalendar, *, qkv_route=None, group_limit=None):
     cal = calendar_type(
         profile["dma_B_per_tick"], profile["result_B_per_tick"], profile["rhs_B_per_tick"], quota,
     )
     row_bytes = shape.panels * BANK_WORD
     consumed_result = plan["result_bytes"] + quota * row_bytes
-    group_width = tail["panel_group"]
-    argument, downstream_result = projection_reservation(TILE, group_width, shape.panels)
+    route = qkv_route or {}
+    group_width = tail["panel_group"] if group_limit is None else min(tail["panel_group"], group_limit)
+    lhs_tiles = max(1, route.get("lhs_reuse", 0))
+    argument, downstream_result = projection_reservation(TILE, group_width, shape.panels, lhs_tiles)
     assert argument <= ARGUMENT_CAPACITY
     available = CAPACITY - max(consumed_result, downstream_result)
     assert available >= 0
@@ -159,7 +194,7 @@ def build_calendar(shape, plan, comparison, profile, tail, quota, keep,
     projection = RetainingBridge(shape, plan, cal, retained)
     projection.build()
     phase = cal.join(*range(len(cal.tasks)))
-    qkv_calendar(cal, shape, retained, phase, TILE, group_width)
+    qkv_calendar(cal, shape, retained, phase, TILE, group_width, **route)
     inventory_check(cal, shape, comparison, retained, group_width)
     suffix_ticks = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
     return cal, phase, suffix_ticks, retained, max(consumed_result, downstream_result), argument
