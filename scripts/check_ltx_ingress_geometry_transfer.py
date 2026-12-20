@@ -32,7 +32,8 @@ def padding_mask(y, x, height, width, channels):
     )
 
 
-def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencies, result_relocation=0, fixed_geometry=False):
+def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencies,
+            result_relocation=0, fixed_geometry=False, address_plan=None):
     _, channels, frames, height, width = call["output_shape"]
     assert call["input_shape"] == [1, channels, frames + 2, height, width]
     assert call["module_padding"] == [0, 1, 1] and call["tile"] == [2, 4, 4]
@@ -53,7 +54,8 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
     assert 0 <= result_relocation <= residual and result_relocation % WIDTH == 0
     retained = residual - result_relocation + (WIDTH if result_relocation else 0)
     result_per_patch = (planes + 16) * channels * FP32_BYTES
-    limit = min(count, (ARENA - retained) // result_per_patch)
+    smallest_result = planes * channels * FP32_BYTES if address_plan else result_per_patch
+    limit = min(count, (ARENA - retained) // smallest_result)
 
     @lru_cache(maxsize=None)
     def calendar(size):
@@ -61,18 +63,21 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
         capture = direct_capture(size, groups, transform_ticks, planes, depth=stripes // 3,
                                  arrival_period=1, writes=writes, stripes_per_patch=stripes)
         available, holding, ring, _, details = capture
-        fixed = holding + ring + size * len(groups) * planes * LHS + WIDTH
-        return available, tuple(writes), fixed, details["bank_schedule_sha256"]
+        encoded = size * len(groups) * planes * LHS
+        fixed = holding + ring + encoded + WIDTH
+        components = (("raw_ring", ring), ("captured_group", holding),
+                      ("encoded_arguments", encoded), ("input_staging", WIDTH))
+        return available, tuple(writes), fixed, details["bank_schedule_sha256"], components
 
     @lru_cache(maxsize=None)
     def packed(pattern, delay):
-        _, writes, _, _ = calendar(len(pattern))
+        _, writes, _, _, _ = calendar(len(pattern))
         sizes = tuple(stripe for tile in pattern for stripe in tile)
         return transfer(sizes, writes, (delay, delay), aligned=True, fixed_geometry=fixed_geometry)
 
     @lru_cache(maxsize=None)
     def route(size, credit):
-        available, _, _, _ = calendar(size)
+        available, _, _, _, _ = calendar(size)
         choices = [
             issue(available, planes, order, credit, True, WIDTH, rhs_rate=256,
                   channels_out=channels, parts=len(groups))
@@ -94,20 +99,26 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
                 prev = best[end - size]
                 if prev is None:
                     continue
-                _, writes, fixed, digest = calendar(size)
+                _, writes, fixed, digest, components = calendar(size)
                 raw = fifo_peak(writes, 1) * WIDTH
                 pattern = masks[end - size:end]
                 packing = None if delay is None else packed(pattern, delay)
                 fifo = raw if packing is None else packing["circular"]["allocated"]
-                credit = (capacity - fixed - fifo) // RHS
-                if credit < 2:
-                    continue
-                finish = route(size, credit)
-                trace = dict(width=size, credit=credit, raw_fifo=raw, fifo=fifo,
-                             minimum_argument=fixed + fifo + 2 * RHS,
-                             reserved_argument=fixed + fifo + credit * RHS,
-                             result_reserved=retained + size * result_per_patch,
-                             finish=finish, trace_sha256=digest)
+                if address_plan:
+                    layout = address_plan(components, fifo, packing, size, planes, channels,
+                                          residual, result_relocation, capacity)
+                    if layout is None:
+                        continue
+                else:
+                    credit = (capacity - fixed - fifo) // RHS
+                    if credit < 2:
+                        continue
+                    layout = dict(credit=credit, minimum_argument=fixed + fifo + 2 * RHS,
+                                  reserved_argument=fixed + fifo + credit * RHS,
+                                  result_reserved=retained + size * result_per_patch)
+                finish = route(size, layout["credit"])
+                finish += layout.get("address_ticks", 0)
+                trace = dict(width=size, raw_fifo=raw, fifo=fifo, finish=finish, trace_sha256=digest, **layout)
                 if packing is not None:
                     trace["packing"] = packing
                 options.append((prev[0] + finish, prev[1] + 1, prev[2] + [trace]))
