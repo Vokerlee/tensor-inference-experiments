@@ -14,7 +14,7 @@ from gradient_streamed_landing import ARENA, RAW_BYTES, ROOT, exact_source, inde
 REPORTS = ROOT / "reports/statistics"
 PRIOR = REPORTS / "2026-12-20-gradient-result-port/result.json"
 STREAMED = REPORTS / "2026-12-20-gradient-streamed-landing/result.json"
-HANDOFFS = ("issued", "captured", "relayed")
+HANDOFFS = ("issued", "captured", "relayed-issued", "relayed")
 MODES = ("packed", "dma", "result")
 
 
@@ -78,7 +78,8 @@ def profile(source, prepared, cases, rate, dma, lhs_limit, mode, handoff):
     rows = []
     for old in cases:
         target = "dma" if old["packed"] else old["spill_port"]
-        if mode == "packed" and not old["packed"] or mode != "packed" and (old["packed"] or mode != target):
+        candidate_mode = "packed" if old["packed"] else target
+        if mode != candidate_mode:
             continue
 
         def calendar(backing, result, rhs):
@@ -97,7 +98,7 @@ def profile(source, prepared, cases, rate, dma, lhs_limit, mode, handoff):
         for key in ("fc2_argument", "fc2_issue", "fc2_program", "partial_read", "partial_write",
                     "fc2_result", "gradient_operand_stage", "gradient_issue", "gradient_return"):
             assert case["bytes"].get(key, 0) == old["bytes"].get(key, 0)
-        if handoff == "relayed":
+        if handoff.startswith("relayed"):
             pairs = len(prepared[0]) if mode == "packed" else old["spill_count"]
             assert pairs == case["relay_pairs"]
             assert case["bytes"].get("retention_capture_read", 0) == pairs * RAW_BYTES

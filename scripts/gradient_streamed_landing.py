@@ -126,7 +126,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
                   lhs_slots=None, handoff="issued"):
-    assert handoff in ("issued", "captured", "relayed")
+    assert handoff in ("issued", "captured", "relayed-issued", "relayed")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
     raw, slabs, lengths, committed, final = prepared
@@ -205,12 +205,12 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         fc2_state[row] = partial
         previous_retirement = retired_prefix[-1] if retired_prefix else None
         earlier_commit = previous_retirement if lhs_slots is not None else None
-        source_reader = prog if handoff == "issued" else argument
+        source_reader = prog if handoff in ("issued", "relayed-issued") else argument
         argument_reader = None
         relay = None
-        if handoff == "relayed" and (packed or (pane, row) in spilled):
+        if handoff.startswith("relayed") and (packed or (pane, row) in spilled):
             argument_reader = cal.add("argument", RAW_BYTES, "retention_capture_read",
-                                      argument, capture_free, earlier_commit)
+                                      argument, source_reader, capture_free, earlier_commit)
             relay = cal.add("argument", RAW_BYTES, "retention_capture_store", argument_reader)
         if packed:
             size = lengths[pane, row]
@@ -301,7 +301,10 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         assert cal.bytes["partial_read"] == (expected - 1) * ROWS * PARTIAL_WORD
         assert cal.bytes["partial_write"] == cal.bytes["partial_read"]
     capture_bytes = RAW_BYTES if early_reuse else 0
-    assert RHS_BYTES * (expected + 1) + RHS_BYTES + RAW_BYTES + capture_bytes <= 2 * 1024**2
+    lhs_bytes = RAW_BYTES * (lhs_slots or 1)
+    if handoff.startswith("relayed"):
+        lhs_bytes += RAW_BYTES
+    assert RHS_BYTES * (expected + 1) + RHS_BYTES + lhs_bytes + capture_bytes <= 2 * 1024**2
     assert ROWS * PARTIAL_WORD + expected * PANEL * PARTIAL_WORD <= 2 * 1024**2
     extra = dict(early_reuse=early_reuse, capture_bytes=capture_bytes) if early_reuse else {}
     return dict(traversal=traversal, packed=packed, backing_rate=backing_rate,
