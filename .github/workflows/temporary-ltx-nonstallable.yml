@@ -1,0 +1,55 @@
+name: LTX nonstallable ingress
+on:
+    push:
+        branches: [verify/ltx-nonstallable-fair-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                resolution: [128, 256]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/ltx_spatial_pair_service.py
+                      /scripts/ltx_direct_ring_capture.py
+                      /scripts/ltx_nonstallable_source.py
+                      /scripts/ltx_nonstallable_ingress.py
+                      /reports/statistics/2026-12-20-ltx-direct-ring-capture/threshold-128.json
+                      /reports/statistics/2026-12-20-ltx-direct-ring-capture/threshold-256.json
+                      /scripts/ltx_bank_window_choice.py
+                      /scripts/graph_route_decision.py
+                      /scripts/ltx_decoder_bank_transfer.py
+                      /scripts/ltx_banked_lowering_schedule.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/ltx_norm2_lowering_comparison.py
+                      /scripts/ltx_lowering_receiver_comparison.py
+                      /scripts/symbolic_fourier_46.py
+                      /scripts/bilinear_filter_forms.py
+                      /scripts/symbolic_fourier.py
+                      /scripts/rational_winograd.py
+                      /reports/statistics/2026-12-20-ltx-decoder-bank-transfer/result.json.gz
+                      /reports/statistics/2026-12-20-ltx-spatial-pair-service/result.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay the fixed pair and audit storage credits
+              run: |
+                  python -m pip install numpy==2.5.4
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/ltx_nonstallable_ingress.py --resolution ${{ matrix.resolution }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: ltx-nonstallable-ingress-${{ matrix.resolution }}
+                  path: /tmp/result.json
