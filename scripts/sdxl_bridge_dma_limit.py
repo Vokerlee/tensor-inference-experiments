@@ -10,16 +10,19 @@ from sdxl_shared_bridge_window import ARCHIVE, FRONTIER, PERSISTENT, BridgeCalen
 from sdxl_shortcut_layer_calendar import RESULT_CAPACITY, replay
 
 
-class FreeLocalTransfer(PhaseCalendar):
+class FreeLocalTransfer(BridgeCalendar):
     """Grant zero cost to the retained reads, writes and late argument stage."""
 
     def add(self, resource, amount, kind, *dependencies, ticks=None):
         if kind in PERSISTENT | {"late_raw_stage"}:
-            ticks = 0
+            return PhaseCalendar.add(self, resource, amount, kind, *dependencies, ticks=0)
         return super().add(resource, amount, kind, *dependencies, ticks=ticks)
 
+    def audit(self, started, finished, work):
+        PhaseCalendar.audit(self, started, finished, work)
+
     def simulate(self, policy, capture_rows=False):
-        result = super().simulate(policy, capture_rows)
+        result = PhaseCalendar.simulate(self, policy, capture_rows)
         bound = 0
         service = Counter()
         paths = []
@@ -54,8 +57,15 @@ def evaluate(cut, archive):
         _, frontier = allocation_frontier(menu, archive["cohorts"], RESULT_CAPACITY)
         return serialize(min(frontier, key=lambda p: (p.ticks, p.bytes)), menu)
 
-    optimistic = [run_layout(cut, layout, 32, FreeLocalTransfer) for layout in layouts]
-    assert all(row and row["bytes"] == prior["bytes"] for row, prior in zip(optimistic, layouts, strict=True))
+    optimistic = []
+    for subdivide in (False, True):
+        def ideal(dma, result, rhs):
+            return FreeLocalTransfer(dma, result, rhs, subdivide=subdivide)
+
+        for layout in layouts:
+            row = run_layout(cut, layout, 32, ideal)
+            assert row and row["bytes"] == layout["bytes"]
+            optimistic.append(dict(row, subdivide=subdivide))
     backing = {}
     for rate in (32, 48):
         cases = []
@@ -67,7 +77,8 @@ def evaluate(cut, archive):
             cases.append(outcome)
         backing[rate] = optimum(cases)
     return dict(cut=cut["name"], layouts=len(layouts), tiles=archive["cohorts"], backing=backing,
-                optimistic_replay=optimum(optimistic), certified_floor=optimum(optimistic, floor=True))
+                optimistic_replay=optimum(optimistic), certified_floor=optimum(optimistic, floor=True),
+                local_layouts=len(optimistic), first_burst_case=len(layouts))
 
 
 def main():
