@@ -7,12 +7,15 @@ import numpy as np
 
 from array_evidence_audit import round_bf16
 from ltx_native_silu_order import CHANNELS, MASKS, PANEL, bf16_receiver, fixed_lifetimes
-from ltx_silu_conv_precision_transfer import RELATIVE_LIMIT, ROW_LIMIT, row_error, run_studies, windows
+from ltx_silu_conv_precision_transfer import RELATIVE_LIMIT, ROW_LIMIT, padded, row_error, run_studies, windows
 
 
 BUDGET = 1536
 ENLARGED = 1664
 BATCH = 32
+TAG_BYTES = 32
+TAG_TICKS = 3
+ORACLE_SWEEPS = 12
 
 
 class Field:
@@ -77,6 +80,79 @@ class Field:
                     local_fail=int(np.count_nonzero(local > ROW_LIMIT)),
                     receiver_fail=int(np.count_nonzero(failures)),
                     relative_max=float(max(relative / np.sqrt(self.limit_squared) * RELATIVE_LIMIT)))
+
+    def paid_oracle(self, fixed):
+        """Search for a per-site witness with foreknowledge of all readers."""
+        n = len(self.wide)
+        shape = self.native.shape[:-1]
+        sites = np.arange(1, n + 1).reshape(*shape, 1)
+        padded_sites = padded(sites)[..., 0]
+        consumers = np.lib.stride_tricks.sliding_window_view(padded_sites, (3, 3, 3)).reshape(n, 27) - 1
+        kernel = self.kernel.reshape(CHANNELS, 27, PANEL)
+        options = []
+        deposits = []
+        for source in range(n):
+            ids = np.flatnonzero((self.peak[source] + TAG_BYTES <= BUDGET)
+                                 & (self.ticks[source] + TAG_TICKS <= 397)
+                                 & (self.square[source] <= CHANNELS * ROW_LIMIT**2))
+            if not len(ids):
+                return dict(no_local_candidate=source, best=None)
+            mapping = consumers == source
+            outputs = np.flatnonzero(mapping.any(axis=1))
+            arrival = np.zeros((len(ids), len(outputs), PANEL), dtype=np.float64)
+            for i, delta in enumerate(self.deltas):
+                weights = kernel[i * PANEL:(i + 1) * PANEL].reshape(PANEL, -1)
+                for mode in (2, 3):
+                    active = MASKS[ids, i] == mode
+                    if active.any():
+                        change = (delta[mode].reshape(n, PANEL)[source] @ weights).reshape(27, PANEL)
+                        arrival[active] += mapping[outputs] @ change
+            options.append(ids)
+            deposits.append((outputs, arrival))
+
+        def errors(value, outputs):
+            difference = round_bf16(value).astype(np.float64) - self.target[outputs]
+            return np.mean(difference**2, axis=-1) / self.limit_squared[outputs]
+
+        def scores(value):
+            misses = np.count_nonzero(value > 1, axis=-1)
+            excess = np.sum(np.maximum(0, value - 1)**2, axis=-1)
+            return misses, excess
+
+        candidates = []
+        seed = int(np.flatnonzero(np.all(MASKS == [0, 2, 2, 2, 2, 2, 2], axis=1))[0])
+        for initial in (seed, fixed):
+            choice = np.array([np.argmin(np.count_nonzero(MASKS[ids] != MASKS[initial], axis=1))
+                               for ids in options])
+            output = self.wide.copy()
+            for source, (sites, change) in enumerate(deposits):
+                output[sites] += change[choice[source]]
+            for sweep in range(ORACLE_SWEEPS):
+                modified = False
+                order = range(n) if sweep % 2 == 0 else range(n - 1, -1, -1)
+                for source in order:
+                    sites, change = deposits[source]
+                    values = output[sites] - change[choice[source]]
+                    misses, excess = scores(errors(values + change, sites))
+                    current = choice[source]
+                    selected = int(np.lexsort((np.arange(len(misses)), excess, misses))[0])
+                    if (misses[selected], excess[selected]) < (misses[current], excess[current]):
+                        output[sites] = values + change[selected]
+                        choice[source] = selected
+                        modified = True
+                if not modified or not np.any(errors(output, slice(None)) > 1):
+                    break
+            ids = [int(options[i][a]) for i, a in enumerate(choice)]
+            regions = (np.arange(n).reshape(shape) == i for i in range(n))
+            outcome = self.direct(regions, ids)
+            outcome["peak"] += TAG_BYTES
+            outcome["ticks"] += TAG_TICKS
+            assert outcome["peak"] <= BUDGET and outcome["ticks"] <= 397 and outcome["local_fail"] == 0
+            candidates.append(outcome)
+        best = min(candidates, key=lambda row: (row["receiver_fail"], row["relative_max"]))
+        return dict(best=best, min_options=min(map(len, options)), max_options=max(map(len, options)),
+                    tag_bytes=TAG_BYTES, tag_ticks=TAG_TICKS, sweeps=ORACLE_SWEEPS)
+
 
     def search(self, regions, cap):
         choices = [self.eligible(region, cap) for region in regions]
@@ -150,7 +226,8 @@ def experiment():
                 result["frozen_128"] = field.direct(regions, frozen[key]["ids"])
             outcomes[name] = result
         print(resolution, cut["name"], {k: v["legal"] for k, v in outcomes.items()}, flush=True)
-        return dict(regions=outcomes, fixed_1664=fixed)
+        oracle = field.paid_oracle(fixed["best"]["ids"][0]) if resolution == 256 else None
+        return dict(regions=outcomes, fixed_1664=fixed, oracle=oracle)
 
     return compare
 
