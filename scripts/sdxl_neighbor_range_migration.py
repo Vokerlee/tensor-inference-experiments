@@ -62,6 +62,7 @@ class FragmentCredit:
     # scratch. A shared stage reuses that scratch and gates its reader.
     separate: bool = True
     observe_entry: bool = False
+    protect_first: bool = False
     inspect: int = 0
     hold: int = 0
 
@@ -80,21 +81,7 @@ class FragmentCredit:
             resource = f"neighbor_clock_{half}"
             cal.rates[resource] = 1
             ready.append(cal.add(resource, 0, "neighbor_operand_published", ticks=tick))
-        wait = cal.add("vector", 0, "fragment_entry_check", ticks=INSPECT) if self.observe_entry else None
-        jobs = []
-        for i in range(0, HALF, FRAGMENT):
-            read = cal.add("result", FRAGMENT, "fragment_result_read", wait)
-            written = cal.add("argument", FRAGMENT, "fragment_arg_write", read)
-            accessed = cal.add("argument", FRAGMENT, "fragment_arg_read", written)
-            wait = cal.add("dma", FRAGMENT, "fragment_global_store", accessed)
-            jobs.append((i, read, wait))
-        # The final source range is free at completion of its last read.
-        # Its saved value is still protected inside the migration scratch.
-        release = cal.add("vector", 0, "conflict_retired", jobs[-1][1], ticks=0)
-
-        scratch_free = None if self.separate else wait
-        retired = {}
-        for half in (self.first, 1 - self.first):
+        def serve(half, scratch_free, jobs=()):
             events = []
             for offset in range(0, HALF, BYTES):
                 load = cal.add("dma", BYTES, "neighbor_main_load", ready[half], scratch_free)
@@ -114,8 +101,30 @@ class FragmentCredit:
                 staged = cal.add("argument", BYTES, "neighbor_arg_io", joined)
                 egress = cal.add("argument", BYTES, "neighbor_arg_io", staged)
                 scratch_free = cal.add("dma", BYTES, "neighbor_vector_store", egress)
-                retired[half] = read
             cal.neighbor[f"neighbor_half_{half}"] = (events[0], scratch_free)
+            return read, scratch_free
+
+        wait = cal.add("vector", 0, "fragment_entry_check", ticks=INSPECT) if self.observe_entry else None
+        retired = {}
+        if self.protect_first:
+            assert self.first == 1 and self.ready_at[1] == 0
+            retired[1], wait = serve(1, wait)
+
+        jobs = []
+        for i in range(0, HALF, FRAGMENT):
+            read = cal.add("result", FRAGMENT, "fragment_result_read", wait)
+            written = cal.add("argument", FRAGMENT, "fragment_arg_write", read)
+            accessed = cal.add("argument", FRAGMENT, "fragment_arg_read", written)
+            wait = cal.add("dma", FRAGMENT, "fragment_global_store", accessed)
+            jobs.append((i, read, wait))
+        # The final source range is free at completion of its last read.
+        # Its saved value is still protected inside the migration scratch.
+        release = cal.add("vector", 0, "conflict_retired", jobs[-1][1], ticks=0)
+
+        scratch_free = None if self.separate else wait
+        for half in (self.first, 1 - self.first):
+            if half not in retired:
+                retired[half], scratch_free = serve(half, scratch_free, jobs)
         cal.add("vector", 0, "neighbor_retired", *retired.values(), ticks=0)
         assert cal.bytes["neighbor_shortcut_read"] == HALF
         assert all(cal.bytes[key] == HALF for key in ("fragment_result_read", "fragment_global_store",
@@ -181,7 +190,7 @@ def evaluate(ports, tails):
         # Freeze the placement, scratch mode and queue priority on the
         # simultaneous fixture. Only the absent entry descriptor triggers
         # relocation on the held late fixture; its time is never predicted.
-        guarded = ready_first = None
+        guarded = protected = ready_first = None
         if fixture[0] > 0:
             baseline = archive["optimum"]
             partial = baseline["spilled"] == [False, False] and baseline["finish"] == archive["partial"]["finish"]
@@ -189,6 +198,10 @@ def evaluate(ports, tails):
                               credit=ObservedRange(fixture, 1, partial))
             guarded = run(contract, ports, tails, signature(calibration), priorities=(calibration["policy"],),
                           credit=FragmentCredit(fixture, 1, calibration["separate"], observe_entry=True))
+            protected = run(contract, ports, tails, signature(calibration), priorities=(calibration["policy"],),
+                            credit=FragmentCredit(fixture, 1, calibration["separate"],
+                                                  observe_entry=True, protect_first=True))
+            assert protected["events"]["neighbor_half_1"][1] <= protected["events"]["conflict_retired"]
         print(ports, tails, key, archive["full"]["finish"], archive["partial"]["finish"],
               choices[False]["finish"], choices[True]["finish"],
               None if guarded is None else guarded["finish"], flush=True)
@@ -196,7 +209,7 @@ def evaluate(ports, tails):
                            whole=archive["full"], range=archive["partial"], full_spill=full_spill,
                            original_best=archive["optimum"],
                            migrations=rows, shared_scratch=choices[False], extra_scratch=choices[True],
-                           best=best, guarded=guarded, ready_first=ready_first))
+                           best=best, guarded=guarded, protected=protected, ready_first=ready_first))
     return dict(dma=ports, tails=tails, addresses=address, overlap=overlap,
                 report_sha256=sha256(report).hexdigest(), records=output)
 
