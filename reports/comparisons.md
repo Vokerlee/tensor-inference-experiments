@@ -763,6 +763,13 @@ schedule meets the common deadline. A signal at the competing
 job's start suffices for individual phase deadlines, with no
 advantage from the tested earlier announcements at this budget.
 
+[Wan overwrite after the final raw read](statistics/2026-12-20-wan-launch-overwrite/README.md)
+binds the missing 512 B to an actual source address after its
+final read. It removes the launch-time capacity difference in
+three cases at matched port rates. The four compulsory intake
+failures remain. Narrow feedback delays both the aliased and
+larger launch-time plans by the same amount.
+
 [Compulsory graph-cut screening](statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
