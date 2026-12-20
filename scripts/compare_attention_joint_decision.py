@@ -98,11 +98,8 @@ def successors(family, state, ticks, cap, gate, limit, ingress, source):
             )
 
 
-def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
-          fallback_deadline=None, source=SourceLayout(), observation_ready=None):
-    limit = fast[0][-1][1]
-    ready = observer(fast[0], ingress) if observation_ready is None else observation_ready
-
+def continuation_search(ticks, cap, limit, ingress, source):
+    """Return a cache-scoped completion search for fixed or protected plans."""
     @lru_cache(maxsize=None)
     def finish(family, state, gate=0):
         if state.retired == 2:
@@ -116,7 +113,15 @@ def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
                 if best is None or candidate[:2] < best[:2]:
                     best = candidate
         return best
+    return finish
 
+
+def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
+          fallback_deadline=None, source=SourceLayout(), observation_ready=None):
+    limit = fast[0][-1][1]
+    ready = observer(fast[0], ingress) if observation_ready is None else observation_ready
+
+    finish = continuation_search(ticks, cap, limit, ingress, source)
     initial = State(matrix=-ticks, resident=resident, prepared=prepared)
     fixed = finish(slow, initial)
     ideal = finish(fast, initial)
