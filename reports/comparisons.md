@@ -409,6 +409,13 @@ when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
 
+[Halo at the result port](statistics/2026-12-20-glu-halo-ports/README.md)
+checks direct placement on the ARG and RES banks. It removes the
+intermediate RES copy and preserves useful early delivery on three
+of four modeled bank profiles. With one ARG bank and two RES banks
+it still delays the first consumer relative to recompute, although
+it finishes the complete stripe schedule earlier.
+
 [Exact stripe halo carry](statistics/2026-12-20-glu-halo-layout/README.md)
 preserves FP32 expansion words between adjacent GLUMBConv stripes.
 Full carry removes the recomputation but loads more RHS data than the
