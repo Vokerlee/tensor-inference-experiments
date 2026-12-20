@@ -1,0 +1,38 @@
+name: Temporary coupled SANA transfer
+on:
+    push:
+        branches: [verify/sana-qkv-coupled-transfer-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                ports: [narrow, wide]
+                bridge: [64, 256]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-sana-qkv-lease-reuse/result.json.gz
+                      /reports/statistics/2026-12-20-result-sram-mandatory-work/result.json.gz
+            - name: Replay DMA and retained operands under matched address and port rules
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/sana_qkv_coupled_transfer.py --ports ${{ matrix.ports }} --bridge ${{ matrix.bridge }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: coupled-${{ matrix.ports }}-${{ matrix.bridge }}
+                  path: /tmp/result.json
