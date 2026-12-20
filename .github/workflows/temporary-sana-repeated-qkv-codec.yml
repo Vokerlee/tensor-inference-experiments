@@ -1,0 +1,45 @@
+name: Bounded SANA repeated QKV codec
+on:
+    push:
+        branches: [verify/sana-repeated-qkv-codec-v4-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                ports: [narrow, wide]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /reports/statistics/2026-12-20-sana-qkv-lease-reuse/result.json.gz
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/transformer-config.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call000-block00.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call019-block19.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call037-block09.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call055-block27.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay encoder, retained rows, and decoder service
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sana_repeated_qkv_codec.py --ports "${{ matrix.ports }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: qkv-${{ matrix.ports }}
+                  path: /tmp/result.json
