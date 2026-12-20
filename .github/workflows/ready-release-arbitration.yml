@@ -1,0 +1,44 @@
+name: Ready release arbitration
+run-name: Ready release arbitration
+
+on:
+    push:
+        branches:
+            - ci/ready-release-arbitration-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ready-release-arbitration.yml
+                      /scripts/ready_release_arbitration.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-19-last-read-static-controls/result.json
+                      /reports/statistics/2026-12-20-wan-window-reader-calendar/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Compare new-ready dispatch and fixed priorities
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/ready_release_arbitration.py --output results/ready-release-arbitration/result.json
+            - name: Preserve choices and witnesses
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/ready-release-arbitration ]]; then
+                      python scripts/research_log_capsule.py results/ready-release-arbitration
+                  fi
