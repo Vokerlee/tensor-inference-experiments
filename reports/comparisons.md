@@ -217,6 +217,12 @@ address lifetimes. An ingress maximum permits both
 in-place and disjoint placement at 1,536 B at the tested
 24- and 32-tick gaps. A late exact reader distinguishes
 raw rows with identical codes and exact RMS statistic.
+[Reversible LTX format layers](statistics/2026-12-20-ltx-reversible-format-layers/README.md)
+keep the same early E4M3 prefix and restore exact BF16
+from a residual. One late exact panel can justify using
+the slow port for only the residual at tight SRAM. A
+mixed local/backed exact control changes the outcome when
+all panels need the later read.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
