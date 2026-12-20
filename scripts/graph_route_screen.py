@@ -212,18 +212,18 @@ def holdout_wan():
             solution = greedy(model)
             model.live.cache_clear()
             candidates[shared, split] = dict(lower=lower, refined=refined, witness=solution.get("finish"))
+        initial = prefer_alternative(candidates, scenario.capacity, "lower")
+        status = prefer_alternative(candidates, scenario.capacity, "refined") if initial == "abstain" else initial
         # Archive access for the exact labels follows the frozen forecasts.
-        reference = { (r["shared"], r["split"]): oracle_wan(r, scenario) for r in group }
+        reference = {(r["shared"], r["split"]): oracle_wan(r, scenario) for r in group}
         for key, candidate in candidates.items():
             time = reference[key]
             if time is not None:
-                for key in ("lower", "refined"):
-                    assert candidate[key]["capacity"] <= scenario.capacity
-                    assert candidate[key]["finish"] <= time
+                for estimate in ("lower", "refined"):
+                    assert candidate[estimate]["capacity"] <= scenario.capacity
+                    assert candidate[estimate]["finish"] <= time
             if candidate["witness"] is not None:
                 assert time is not None and time <= candidate["witness"]
-        initial = prefer_alternative(candidates, scenario.capacity, "lower")
-        status = prefer_alternative(candidates, scenario.capacity, "refined") if initial == "abstain" else initial
         exact_base = min((v for (shared, _), v in reference.items() if shared and v is not None), default=None)
         exact_alt = min((v for (shared, _), v in reference.items() if not shared and v is not None), default=None)
         improves = exact_alt is not None and (exact_base is None or exact_alt < exact_base)
