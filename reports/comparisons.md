@@ -733,6 +733,12 @@ nonpreemptive requests. The ConvNeXt resident route loses its worst-case
 lead at 10 B/tick, retains a certified lead at 16 B/tick, and does not
 transfer the win to wide-DMA SANA.
 
+[Result and argument SRAM grants](statistics/2026-12-20-dual-sram-grants/README.md)
+adds matched recurring requests at the other endpoint. At 16 B/tick
+the ConvNeXt choice survives. Aligning the grants minimizes total
+two-port blockage in the tested staggered case but loses to fixed
+independent windows on completion time.
+
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the
