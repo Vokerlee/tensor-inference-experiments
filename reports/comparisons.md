@@ -605,6 +605,11 @@ adds the output GEMM and residual in a single-context model.
 At narrow DMA the QKV placement gain survives the fenced
 projection. The early K128 route trades more weight and FP32
 traffic for a quicker first projected tile.
+[SANA output feedback leases](statistics/2026-12-20-sana-output-feedback-lease/README.md)
+checks exact reuse after the last reload and gives the exact schedule
+smaller early panel groups. At wide DMA and a 192 KiB early workspace cap,
+only the ideal half-width replay meets all frozen deadlines within the
+tested menu. Pricing conversion on the shared vector path misses them.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
