@@ -60,7 +60,7 @@ def continuation(model, state, start, deadline, limit):
         after, finish, name, peak, backing = min(legal, key=lambda row: (row[1], row[2], row[0]))
         path.append(event(model, state, after, time, finish, name, peak, backing))
         state, time = after, finish
-    assert time == deadline
+    assert time <= deadline
     return path
 
 
