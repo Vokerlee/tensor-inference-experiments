@@ -78,7 +78,7 @@ class FeederBridge(StatBridge):
         return self.cal.add("dma", self.row_bytes, "bridge_norm_store", norm)
 
 
-def input_chunks(cal, shape, retained, rematerialize):
+def input_chunks(cal, shape, retained, rematerialize, shared_rebuild):
     slot_free = [None] * SLOTS
     row_bytes = shape.panels * BANK_WORD
     counts = []
@@ -99,7 +99,11 @@ def input_chunks(cal, shape, retained, rematerialize):
                 if rematerialize:
                     raw = cal.add("dma", external * row_bytes, "raw_skip_reload_for_qkv", *free)
                     state = cal.add("result", external * STATS_BYTES, "normalization_state_load", *free)
-                    norm = cal.pointwise("feeder_rematerialize", external * shape.n, raw, state)
+                    if shared_rebuild:
+                        duration = div_up(external * shape.n, cal.rates["feeder"]) + PIPELINE - 1
+                        norm = cal.add("vector", 0, "shared_rematerialize", raw, state, ticks=duration)
+                    else:
+                        norm = cal.pointwise("feeder_rematerialize", external * shape.n, raw, state)
                 else:
                     norm = cal.add("dma", external * row_bytes, "qkv_lhs", *free)
             written = cal.add("argument", rows * row_bytes, "qkv_feeder_write", local, norm)
@@ -132,7 +136,8 @@ def audit(cal, shape, comparison, counts, retained, rematerialize):
     assert cal.bytes["qkv_store"] == 3 * shape.output
 
 
-def measure(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rematerialize, offload):
+def measure(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rematerialize, offload,
+            *, restore_writes=False, shared_rebuild=False):
     cal = FeederCalendar(profile, quota, lanes, offload)
     row_bytes = shape.panels * BANK_WORD
     scratch = SLOTS * CHUNK * (row_bytes + STATS_BYTES)
@@ -147,8 +152,12 @@ def measure(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rem
     bridge = FeederBridge(shape, plan, cal, retained, rematerialize)
     bridge.build()
     cal.exports = bridge.exports
+    if restore_writes:
+        for state in bridge.prepared[retained:]:
+            cal.add("dma", row_bytes, "restored_normalized_write", state)
+        assert cal.bytes["restored_normalized_write"] == (shape.rows - retained) * row_bytes
     upstream = cal.join(*range(len(cal.tasks)))
-    loader, counts = input_chunks(cal, shape, retained, rematerialize)
+    loader, counts = input_chunks(cal, shape, retained, rematerialize, shared_rebuild)
     qkv_calendar(cal, shape, retained, upstream, TILE, width, input_loader=loader,
                  **MODES["one_tile_turn_reuse"])
     audit(cal, shape, comparison, counts, retained, rematerialize)
@@ -180,7 +189,7 @@ def score(row):
     return row["export"], row["tile_zero"], row.get("raw_export", 0)
 
 
-def evaluate(ports, lanes):
+def evaluate(ports, lanes, ablation=False):
     evidence = {p: p.read_bytes() for p in (REMAT, LEASE, EXCHANGE, NATIVE, TIMED, INPUT)}
     remat, native, timed, source = (json.loads(evidence[p]) for p in (REMAT, NATIVE, TIMED, INPUT))
     lease, exchange = (select_prior(json.loads(gzip.decompress(evidence[p])), ports) for p in (LEASE, EXCHANGE))
@@ -228,8 +237,22 @@ def evaluate(ports, lanes):
         print(ports, lanes, cap, "archived", score(best_archived), "static", score(best_static),
               "remat", score(best_remat) if best_remat else None,
               "protected", score(best_protected) if best_protected else None, flush=True)
-        results.append(dict(cap=cap, layouts=sorted(root_keys), prior=best_archived, static=best_static,
-                            remat=best_remat, protected=best_protected, trials=trials))
+        row = dict(cap=cap, layouts=sorted(root_keys), prior=best_archived, static=best_static,
+                   remat=best_remat, protected=best_protected, trials=trials)
+        if ablation and best_remat:
+            chosen = best_protected or best_remat
+            order = chosen["order"]
+            row["ablation"] = {}
+            for label, kwargs in (("restore_writes", {"restore_writes": True}),
+                                  ("shared_rebuild", {"shared_rebuild": True})):
+                alternative = measure(shape, plans[order], matches[order], profile, tail,
+                                      chosen["quota"], chosen["kept"], cap, lanes, True,
+                                      chosen["offload"], **kwargs)
+                same_priority = next(r for r in alternative["schedules"] if r["policy"] == chosen["policy"])
+                row["ablation"][label] = dict(chosen=score(chosen), same_priority=same_priority,
+                                               best=min(alternative["schedules"], key=score),
+                                               bytes=alternative["bytes"])
+        results.append(row)
     return dict(ports=ports, lanes=lanes, inputs={p.parent.name: sha256(v).hexdigest() for p, v in evidence.items()},
                 results=results)
 
@@ -238,9 +261,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ports", choices=("narrow", "wide"), required=True)
     parser.add_argument("--lanes", type=int, choices=RATES, required=True)
+    parser.add_argument("--ablation", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(evaluate(args.ports, args.lanes), separators=(",", ":")) + "\n")
+    args.output.write_text(json.dumps(evaluate(args.ports, args.lanes, args.ablation), separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
