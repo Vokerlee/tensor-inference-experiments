@@ -136,9 +136,10 @@ def audit(cal, shape, comparison, counts, retained, rematerialize):
     assert cal.bytes["qkv_store"] == 3 * shape.output
 
 
-def measure(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rematerialize, offload,
-            *, restore_writes=False, shared_rebuild=False):
-    cal = FeederCalendar(profile, quota, lanes, offload)
+def build_feeder(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rematerialize, offload,
+                 *, restore_writes=False, shared_rebuild=False, calendar_type=FeederCalendar,
+                 loader_type=input_chunks):
+    cal = calendar_type(profile, quota, lanes, offload)
     row_bytes = shape.panels * BANK_WORD
     scratch = SLOTS * CHUNK * (row_bytes + STATS_BYTES)
     width = tail["panel_group"]
@@ -157,18 +158,27 @@ def measure(shape, plan, comparison, profile, tail, quota, kept, cap, lanes, rem
             cal.add("dma", row_bytes, "restored_normalized_write", state)
         assert cal.bytes["restored_normalized_write"] == (shape.rows - retained) * row_bytes
     upstream = cal.join(*range(len(cal.tasks)))
-    loader, counts = input_chunks(cal, shape, retained, rematerialize, shared_rebuild)
+    loader, counts = loader_type(cal, shape, retained, rematerialize, shared_rebuild)
     qkv_calendar(cal, shape, retained, upstream, TILE, width, input_loader=loader,
                  **MODES["one_tile_turn_reuse"])
     audit(cal, shape, comparison, counts, retained, rematerialize)
     tail_ticks = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
+    record = dict(order=plan["order"], quota=quota, kept=kept, retained=retained, rematerialize=rematerialize,
+                  offload=offload, result_bytes=base + retained * row_bytes + (shape.rows - retained) * fields,
+                  argument_bytes=argument + scratch, bytes=dict(cal.bytes))
+    return cal, tail_ticks, record
+
+
+def measure(*args, **kwargs):
+    built = build_feeder(*args, **kwargs)
+    if built is None:
+        return None
+    cal, tail_ticks, record = built
     cases = []
     for policy in PRIORITIES:
         row = cal.simulate(policy)
         cases.append(dict(**row, export=row["finish"] + tail_ticks, raw_export=cal.raw_export, tile_zero=cal.tile_zero))
-    return dict(order=plan["order"], quota=quota, kept=kept, retained=retained, rematerialize=rematerialize,
-                offload=offload, result_bytes=base + retained * row_bytes + (shape.rows - retained) * fields,
-                argument_bytes=argument + scratch, bytes=dict(cal.bytes), schedules=cases)
+    return dict(**record, schedules=cases)
 
 
 def select_prior(payload, ports):
