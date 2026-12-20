@@ -288,6 +288,11 @@ prices one certificate against the six-format search in the paid GRN
 producer calendar. The cheaper check frees 25 ticks inside the window,
 and a common recipe matches the mixed oracle on the sampled blocks.
 An equally fast narrower recipe on block 0 falls back on held blocks.
+[Aligned GRN records on a shared port](statistics/2026-12-20-grn-aligned-tail/README.md)
+show that the second FP32 pair needs a longer service window. The
+compact stored prefix saves 512 B when it reuses its own slot,
+with the same timing as the separate destination. The mixed menu
+still ties the strongest fixed plan.
 
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to
