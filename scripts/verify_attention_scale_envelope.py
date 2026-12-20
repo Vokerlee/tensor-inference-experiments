@@ -116,7 +116,8 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
                         assert lower <= sum(native) <= high and sum(e * e for e in native) <= squares
                         result[field + "_bound"] = bound(result[field], item, len(values))
                 caps[bits].append(result)
-        limit = (sum((x * 255) // 256 for x in p[index] if x >= minimum_normal) * head_max) // 128
+        mass_floor = sum((x * 255) // 256 for x in p[index] if x >= minimum_normal)
+        limit = mass_floor * head_max // 128
         assert limit <= sum(raw_p[index]) * head_max // 128
         original = error_bounds(route, stats, metadata, scale)[1]
         assert original == case["paths"][recipe[pos]][1][pos][1]
@@ -128,7 +129,7 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
             assert refused or numbers["cheap"] >= original and numbers["all_scales"] >= original
             outcomes[bits] = dict(packets=packets, refused=refused, bounds=numbers,
                                   cheap_accepts=not refused and numbers["cheap"] <= limit)
-        rows.append(dict(limit=limit, original=original, caps=outcomes))
+        rows.append(dict(limit=limit, mass_floor_bits=mass_floor.bit_length(), original=original, caps=outcomes))
     return dict(rows=rows, caps_passing=[bits for bits in CAP_BITS if all(
         row["caps"][bits]["cheap_accepts"] for row in rows
     )])
@@ -149,6 +150,26 @@ def load_head(head):
     return p, raw_p, raw_v, metadata, ep, scale
 
 
+def price_state(cases, cap, deadline, ingress_finish, source_slack):
+    """Size the explicit integer accumulators of this realization on the replay."""
+    rows = []
+    for pos in range(2):
+        evidence = [case["rows"][pos] for case in cases]
+        values = [row["caps"][cap] for row in evidence]
+        assert all(not row["refused"] for row in values)
+        widths = [p["widths"] for row in values for p in row["packets"]]
+        signed = max(width[0] for width in widths)
+        squares = max(width[1] for width in widths)
+        probability_mass = max(row["mass_floor_bits"] for row in evidence)
+        result_bound = max(row["bounds"]["cheap"].bit_length() for row in values)
+        rows.append(dict(signed_lower=signed, signed_upper=signed, squares=squares,
+                         probability_mass=probability_mass, accumulated_bound=result_bound))
+    bits = sum(sum(fields.values()) for fields in rows)
+    return dict(rows=rows, bits=bits, dense_bytes=ceil(bits / 8),
+                available_source_bytes=source_slack, deadline=deadline, lane_ready=ingress_finish,
+                final_stage_profiles={n: ingress_finish + n <= deadline for n in (1, 2, 3)})
+
+
 def run():
     content = PARENT.read_bytes()
     schedule = json.loads(content)
@@ -161,11 +182,18 @@ def run():
     selection = min(positive) if positive else None
     other = next((i, case) for i, case in enumerate(records)
                  if case["head"] != train_head and case["head"][0] == train_head[0]
-                 and case["k"] == 128 and len(case["paths"]) == len(records[CASES[0]]["paths"]))
+                 and case["k"] == 128 and all(case["limits"])
+                 and all(any(x) for x in case["paths"][recipe[0]][1])
+                 and len(case["paths"]) == len(records[CASES[0]]["paths"]))
     check_id, case = other
     holdout = evaluate(case, *load_head(case["head"]), recipe)
+    candidate = schedule["results"][0]["candidates"][0]
+    checked = [*train.values(), holdout]
+    assert selection is not None
+    state = price_state(checked, selection, candidate["cutoff"], candidate["timing"]["all"]["64"],
+                        4160 - max(value[1] for value in candidate["boundary"][:2]))
     return dict(parent_sha256=sha256(content).hexdigest(), recipe=recipe, train=train,
-                cap_selection=selection, holdout=dict(case=check_id, head=case["head"], **holdout))
+                cap_selection=selection, state=state, holdout=dict(case=check_id, head=case["head"], **holdout))
 
 
 def main():
