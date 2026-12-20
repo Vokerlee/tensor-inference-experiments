@@ -1,0 +1,33 @@
+name: Graph deadline screen verification
+on:
+    push:
+        branches:
+            - ci/graph-deadline-screen-*
+permissions:
+    contents: read
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/graph-deadline-screen.yml
+                      /scripts/graph_deadline_screen.py
+                      /scripts/compare_graph_deadline_screen.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-20-attention-late-reader/result.json
+                      /reports/statistics/2026-12-20-gradient-result-port/result.json
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+            - name: Test compiler exclusions against the exact search
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/compare_graph_deadline_screen.py --output results/graph-deadline-screen/result.json
+                  python3 scripts/research_log_capsule.py results/graph-deadline-screen
