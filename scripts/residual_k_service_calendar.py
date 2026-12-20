@@ -153,12 +153,8 @@ class Projection:
         self.rhs_epoch += 1
         return load, slot
 
-    def chunk(self, panel, first, last, start_k, stop_k, lhs, backing, rhs_load, *, reuse_weights=False):
-        rows = last - first
+    def issue_chunk(self, rows, start_k, stop_k, lhs, rhs_load, *, reuse_weights=False):
         head, body, _ = lhs
-        if start_k:
-            earlier = self.feedback.pop((panel, first))
-            self.core = self.cal.add("result", rows * FP32_WORD, "fp32_read", earlier, self.core)
         final_predecessor = self.core
         for k in range(start_k, stop_k):
             local_rhs = rhs_load
@@ -174,7 +170,16 @@ class Projection:
             final_predecessor = setup
             self.core = self.cal.add("matrix", rows * BANK_WORD, "issue", setup,
                                      head if k == start_k else body, ticks=rows)
-        matrix_end = self.core
+        return self.core, final_predecessor
+
+    def chunk(self, panel, first, last, start_k, stop_k, lhs, backing, rhs_load, *, reuse_weights=False):
+        rows = last - first
+        if start_k:
+            earlier = self.feedback.pop((panel, first))
+            self.core = self.cal.add("result", rows * FP32_WORD, "fp32_read", earlier, self.core)
+        matrix_end, final_predecessor = self.issue_chunk(
+            rows, start_k, stop_k, lhs, rhs_load, reuse_weights=reuse_weights,
+        )
         if stop_k < self.shape.k_blocks:
             self.core = self.cal.add("result", rows * FP32_WORD, "fp32_write",
                                      self.core, self.last_drain)

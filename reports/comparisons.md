@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Early SANA FC2 residual state](statistics/2026-12-20-sana-fc2-early-residual/README.md)
+moves the skip's last read ahead of the final projection return. Fixed FP16
+has the better quality and schedule, and the original skip address can
+already hold the next raw residual without a new row reservation.
+
 [One retained state for the late Wan inverse](statistics/2026-12-20-wan-inverse-shared-state/README.md)
 fits Winograd in 12 KiB by changing the retained recurrence or storing
 two FP16 halves. Direct convolution stays faster on the matched
