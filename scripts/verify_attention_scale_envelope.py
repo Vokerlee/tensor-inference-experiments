@@ -39,7 +39,7 @@ def fixed_round(value, shift):
     return decoded
 
 
-def envelope(values, upper):
+def envelope(values, upper, grid=None):
     """Observe at a fixed cap, counting only contributions safe at every finer scale."""
     cap_shift = shift_for(upper)
     peak = 0
@@ -48,6 +48,7 @@ def envelope(values, upper):
     enclosed = exact_groups = hypotheses = 0
     hypothesis_samples = 0
     observed_mass_bits = observed_square_bits = 0
+    rounded_low = rounded_high = rounded_square = 0
     for value in values:
         peak = max(peak, value)
         if peak > upper:
@@ -73,9 +74,15 @@ def envelope(values, upper):
         low += current_low
         high += current_high
         upper_q += max(current_low * current_low, current_high * current_high)
+        if grid is not None:
+            word, square = grid
+            rounded_low += current_low // word
+            rounded_high += ceil_div(current_high, word)
+            rounded_square += ceil_div(max(current_low * current_low, current_high * current_high), square)
         observed_mass_bits = max(observed_mass_bits, max(abs(low), abs(high)).bit_length() + 1)
         observed_square_bits = max(observed_square_bits, upper_q.bit_length())
     return dict(refuse=False, cheap=(low, high, upper_q),
+                rounded=(rounded_low, rounded_high, rounded_square),
                 all_scales=(lower_exact, upper_exact, upper_q_exact),
                 enclosed=enclosed, exact_groups=exact_groups, hypotheses=hypotheses,
                 hypothesis_samples=hypothesis_samples, widths=(observed_mass_bits, observed_square_bits),
@@ -90,6 +97,29 @@ def bound(summary, item, count):
     return radius + max_abs * item.mean
 
 
+def bounded24(row, packet_bounds, ep, head_max):
+    """Fixed outward grids in dyadic units, with refusal on counter overflow."""
+    word = 1 << max(0, -ep - 24)
+    square = 1 << max(0, -2 * ep - 44)
+    amount = max(1, ceil_div(head_max * word, 16))
+    minimum_normal = 1 << max(0, -126 - ep)
+    probability_mass = sum(((x * 255) // 256) // word for x in row if x >= minimum_normal)
+    error = 0
+    peak_signed = peak_square = 0
+    for intervals, metadata, length in packet_bounds:
+        lower, upper, squares = intervals
+        peak_signed = max(peak_signed, abs(lower), abs(upper))
+        peak_square = max(peak_square, squares)
+        safe = bound((lower * word, upper * word, squares * square), metadata, length)
+        error += ceil_div(safe, amount)
+    overflow = (peak_signed >= 1 << 23 or max(peak_square, probability_mass, error) >= 1 << 24)
+    upper_bound = error * amount
+    limit = probability_mass * word * head_max // 128
+    return dict(overflow=overflow, bound=upper_bound, limit=limit,
+                accepts=not overflow and upper_bound <= limit, state_bytes=15,
+                grids=dict(word=word, square=square, bound=amount))
+
+
 def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
     head_max = max(abs(x) for row in raw_v for x in row)
     minimum_normal = 1 << max(0, -126 - ep)
@@ -98,6 +128,7 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
         route = tuple(tuple(packet) for packet in case["paths"][recipe[pos]][0])
         stats = {}
         caps = {bits: [] for bits in CAP_BITS}
+        compact = []
         for packet in route:
             start, end, kind = packet
             if kind != "direct":
@@ -108,7 +139,11 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
             stats[packet] = [reduce_error(native, item)]
             for bits in CAP_BITS:
                 upper = 1 << max(0, -ep - bits)
-                result = envelope(values, upper)
+                grid = (1 << max(0, -ep - 24), 1 << max(0, -2 * ep - 44)) if bits == 0 else None
+                result = envelope(values, upper, grid)
+                if bits == 0:
+                    assert not result["refuse"]
+                    compact.append((result["rounded"], item, len(values)))
                 result.update(span=(start, end), upper=upper, max_probability=max(values))
                 if not result["refuse"]:
                     for field in ("cheap", "all_scales"):
@@ -129,8 +164,11 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
             assert refused or numbers["cheap"] >= original and numbers["all_scales"] >= original
             outcomes[bits] = dict(packets=packets, refused=refused, bounds=numbers,
                                   cheap_accepts=not refused and numbers["cheap"] <= limit)
-        rows.append(dict(limit=limit, mass_floor_bits=mass_floor.bit_length(), original=original, caps=outcomes))
-    return dict(rows=rows, caps_passing=[bits for bits in CAP_BITS if all(
+        quantized = bounded24(p[index], compact, ep, head_max)
+        assert quantized["bound"] >= outcomes[0]["bounds"]["cheap"] and quantized["limit"] <= limit
+        rows.append(dict(limit=limit, mass_floor_bits=mass_floor.bit_length(), original=original,
+                         caps=outcomes, compact=quantized))
+    return dict(rows=rows, compact_accepts=all(row["compact"]["accepts"] for row in rows), caps_passing=[bits for bits in CAP_BITS if all(
         row["caps"][bits]["cheap_accepts"] for row in rows
     )])
 
