@@ -787,6 +787,14 @@ ConvNeXt placement can switch near its crossover, but a reserved
 grant leaves no useful early arrival-bit gain. Backing stays
 strongest on SANA at every tested phase.
 
+The [matched service comparison](statistics/2026-12-20-bridge-dma-tradeoff/README.md)
+gives the existing DMA the 16 B/tick increment instead. Against the
+tested ConvNeXt bridge, it reduces worst loaded completion from 8,683
+to 7,473 ticks and advances the first gradient in every phase. Wide-DMA
+SANA still refuses the narrow bridge. Across the SDXL spatial fence,
+a 2 MiB relaxation of local storage remains slower than the wider
+backing witness in the sampled serial tile schedules.
+
 [Repeated result SRAM grants](statistics/2026-12-20-result-port-burst-contract/README.md)
 tests the same exact routes with a fixed arbitration policy and multiple
 nonpreemptive requests. The ConvNeXt resident route loses its worst-case
