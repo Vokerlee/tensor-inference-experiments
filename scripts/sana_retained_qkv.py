@@ -36,7 +36,7 @@ def projection_reservation(tile, panel_group, panels):
     return argument, result
 
 
-def qkv_calendar(cal, shape, retained, start, tile, panel_group):
+def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader=None):
     """Reuse the normalized tile for each weight panel resident in its group."""
     panels = shape.panels
     rhs_panels = 3 * panels
@@ -50,10 +50,13 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group):
     for pfirst, plast in groups(rhs_panels, panel_group):
         weights = cal.add("dma", (plast - pfirst) * panels * RHS_BLOCK, "qkv_rhs", last_matrix)
         for first, last in groups(shape.rows, tile):
-            cached = max(0, min(last, retained) - first)
             rows = last - first
-            local = cal.add("result", cached * row_bytes, "retained_norm_load", argument_release) if cached else None
-            external = cal.add("dma", (rows - cached) * row_bytes, "qkv_lhs", argument_release) if rows > cached else None
+            if input_loader is None:
+                cached = max(0, min(last, retained) - first)
+                local = cal.add("result", cached * row_bytes, "retained_norm_load", argument_release) if cached else None
+                external = cal.add("dma", (rows - cached) * row_bytes, "qkv_lhs", argument_release) if rows > cached else None
+            else:
+                local, external = input_loader(first, last, argument_release)
             for _ in range(pfirst, plast):
                 slot = turn % OUTPUT_SLOTS
                 for k in range(panels):
