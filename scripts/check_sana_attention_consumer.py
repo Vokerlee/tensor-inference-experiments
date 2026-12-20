@@ -159,7 +159,9 @@ def add_attention(cal, shape, geometry, mode, post_order):
     assert cal.bytes["publish_attention_heads"] == shape.rows * shape.n * BF16
     return dict(qkv_end=qkv_end, first_qkv=was_qkv[0], subset=outputs[0, 0],
                 first=[outputs[group, 0] for group in range(len(layout[1]))],
-                full=list(outputs.values()), score_boundaries=score_boundaries, score_ready=score_ready,
+                full=list(outputs.values()), head_outputs=outputs, score_boundaries=score_boundaries,
+                score_ready=score_ready, argument_live=(arg_first, arg_first + arg_scratch),
+                result_live=(min(norm_bank, result_first), max(norm_bank + norm_scratch, result_stop)),
                 result_peak=max(norm_bank + norm_scratch, result_stop), argument_peak=arg_first + arg_scratch)
 
 
