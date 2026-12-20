@@ -206,6 +206,9 @@ class Projection:
         self.retired_rows[row] = self.cal.add("vector", 0, "row_ready", final, ticks=0)
         return final
 
+    def retire_cohort(self, first, last):
+        return self.cal.join(*(self.retired_rows[row] for row in range(first, last)))
+
     def build(self):
         plan = self.plan
         shape = self.shape
@@ -239,7 +242,7 @@ class Projection:
                         if slot is not None:
                             self.rhs_stage[slot] = last_setup
                     self.lhs_head[lhs[2]] = self.lhs_body = end
-                self.last_drain = self.cal.join(*(self.retired_rows[row] for row in range(first, last)))
+                self.last_drain = self.retire_cohort(first, last)
         if self.done or self.feedback or len(self.retired_rows) != shape.rows:
             raise ValueError("unconsumed state or rows")
 

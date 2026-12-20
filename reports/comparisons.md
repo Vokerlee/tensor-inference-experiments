@@ -334,6 +334,12 @@ the service saving. At one quota, exact FP32 overflow crosses
 the 341-to-342-row boundary with only nine backed contexts per
 full cohort.
 
+[SANA cohort and QKV release](statistics/2026-12-20-sana-cohort-qkv-release/README.md)
+schedules the exact cohort boundary and its narrow alternative
+through their downstream QKV receiver. An early tile and a
+reusable normalized-row buffer expose a crossover between
+first-tile and final-export deadlines.
+
 [SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first matrix-path reader exact and tests narrowing for the
 remaining rounded skip-add. The unconstrained finite continuation
