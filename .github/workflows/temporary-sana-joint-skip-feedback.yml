@@ -1,5 +1,5 @@
-name: Bounded SANA FC2 feedback precision
-run-name: Bounded SANA FC2 feedback precision at ${{ github.sha }}
+name: SANA joint skip and feedback service
+run-name: SANA joint skip and feedback service at ${{ github.sha }}
 
 on:
     push:
@@ -24,13 +24,11 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/
+                      /reports/statistics/2026-12-20-sana-joint-skip-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-cohort-qkv-release/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-format-menu/service.json.gz
                       /reports/statistics/2026-12-20-sana-feedback-format-menu/formats.json.gz
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call000-block00.npz
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call014-block14.npz
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call028-block00.npz
-                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call042-block14.npz
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
               with:
                   python-version: "3.12.16"
@@ -40,8 +38,8 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  timeout 240s python scripts/sana_joint_skip_feedback.py --output /tmp/result.json
+                  timeout 240s python scripts/sana_joint_skip_service.py --formats reports/statistics/2026-12-20-sana-joint-skip-feedback/result.json --output /tmp/result.json
             - uses: actions/upload-artifact@v4
               with:
-                  name: sana-joint-skip-feedback
+                  name: sana-joint-skip-service
                   path: /tmp/result.json
