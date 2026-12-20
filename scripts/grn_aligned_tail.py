@@ -115,6 +115,9 @@ class AlignedTail(FixedFormatReplay):
                 self.line_padding -= rounded(head) - head
                 self.retained_records[row] = rounded(head)
 
+    def additional_ranges(self):
+        return {}
+
     def observe_arena(self):
         super().observe_arena()
         pending_return = rounded(RETURN) if self.matrix and self.matrix[1].startswith("final-") else 0
@@ -128,6 +131,7 @@ class AlignedTail(FixedFormatReplay):
                       projected_pair=rounded(self.pair_bytes), output=rounded(self.output_bytes),
                       pending_return=pending_return, source_scratch=scratch, pending_copy=copy,
                       pending_merge=held)
+        fields.update(self.additional_ranges())
         total = sum(fields.values())
         if total > self.physical_peak:
             self.physical_peak = total
