@@ -98,34 +98,55 @@ def source_schedule(mode, groups):
     return dict(write_finish=max(write) + 1, copy_finish=time, read=read, ring_bytes=depth * WIDTH)
 
 
-def prepare(patches, schedule, groups, transform_ticks, planes):
-    """Account for raw copies until their own group enters the transform."""
-    reservation = Counter()
-    read, copy_finish = schedule["read"], schedule["copy_finish"]
-    available = []
-    time = 0
-    packet_bytes = planes * LHS
-    for patch in range(patches):
-        start = patch * copy_finish
-        times = []
-        for group in groups:
-            arrivals = [start + read[row] + 1 for row in group]
-            reservation.update(arrivals)
-            first = max(time, *arrivals)
-            # Charge a separate local read of the prepared patch group.
-            # The transform input can be captured when this paid read ends.
-            captured = first + div_up(len(group) * WIDTH, WIDTH)
-            reservation[captured] -= len(group)
-            time = captured + transform_ticks + div_up(packet_bytes, WIDTH)
-            times.append(time)
-        available.append(times)
+def raw_peak(events):
     live = peak = 0
-    for when in sorted(reservation):
-        live += reservation[when]
+    for when in sorted(events):
+        live += events[when]
         assert live >= 0
         peak = max(peak, live)
     assert not live
-    return available, peak * WIDTH
+    return peak * WIDTH
+
+
+def prepare(patches, schedule, groups, transform_ticks, planes, budget):
+    """Use the earliest finite-credit patch admission in the fixed group order."""
+    reservation = Counter()
+    read, copy_finish = schedule["read"], schedule["copy_finish"]
+    available = []
+    time = released = 0
+    packet_bytes = planes * LHS
+    for _ in range(patches):
+        def candidate(start):
+            pending = reservation.copy()
+            finish = time
+            times = []
+            for group in groups:
+                arrivals = [start + read[row] + 1 for row in group]
+                pending.update(arrivals)
+                first = max(finish, *arrivals)
+                captured = first + div_up(len(group) * WIDTH, WIDTH)
+                pending[captured] -= len(group)
+                finish = captured + transform_ticks + div_up(packet_bytes, WIDTH)
+                times.append(finish)
+            return pending, times
+
+        # No earlier patch adds raw bytes after the current admission.
+        # Delaying the new patch can only free old bytes earlier relative
+        # to its new writes and reduce vector backlog in its own groups.
+        low, high = released, max(released, time)
+        while low < high:
+            middle = (low + high) // 2
+            pending, _ = candidate(middle)
+            if raw_peak(pending) <= budget:
+                high = middle
+            else:
+                low = middle + 1
+        reservation, times = candidate(low)
+        assert raw_peak(reservation) <= budget
+        released = low + copy_finish
+        available.append(times)
+        time = times[-1]
+    return available, raw_peak(reservation)
 
 
 def issue(available, blocks, order, credit, cold, result_rate):
@@ -168,11 +189,12 @@ def issue(available, blocks, order, credit, cold, result_rate):
 
 def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
     schedule = source_schedule(mode, k_groups())
-    available, copies = prepare(patches, schedule, k_groups(), transform_ticks, planes)
     # Reserve both raw bank capacity and the complete encoded patch batch.
     # Its maximum can precede the last bank read, so this is provisioned
     # storage rather than an alleged exact peak of a sharing allocation.
     encoded = patches * PARTS * planes * LHS
+    budget = ARENA - schedule["ring_bytes"] - encoded - WIDTH - 2 * RHS
+    available, copies = prepare(patches, schedule, k_groups(), transform_ticks, planes, budget)
     input_space = schedule["ring_bytes"] + copies + encoded + WIDTH
     credit = (ARENA - input_space) // RHS
     assert credit >= 2
@@ -196,7 +218,7 @@ def run():
     data = PRIOR.read_bytes()
     archived = json.loads(gzip.decompress(data))
     forms = sfc4_46()
-    source_terms = int(np.count_nonzero(forms.input))
+    source_terms = int(np.count_nonzero(forms.source))
     inverse_terms = int(np.count_nonzero(forms.output))
     planes = forms.products
     # Explicit, conservative, unfused linear transform with no coefficient
