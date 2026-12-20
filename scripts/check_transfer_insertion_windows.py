@@ -93,7 +93,7 @@ def build_graph(tasks, lanes, *, free=(), not_before=None):
     tail = ticks.copy()
     for i in reversed(order):
         tail[i] += max((tail[j] for j in kids[i]), default=0)
-    return dict(parents=parents, kids=kids, end=end, tail=tail, ticks=ticks, finish=max(end))
+    return dict(parents=parents, kids=kids, end=end, tail=tail, ticks=ticks, finish=max(end), order=order)
 
 
 def reachable(children, node):

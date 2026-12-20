@@ -623,7 +623,13 @@ The narrow-DMA exact fenced control remains best.
 [Cross-attention Q weight prefetch](statistics/2026-12-20-sana-cross-q-prefetch/README.md)
 fits five K128 requests in the same DMA and argument gaps on both wide-DMA
 routes, with unchanged original completion times. A single nonpreemptive
-request with the same bytes does not fit either frozen order.
+request with the same bytes does not fit either recorded timeline.
+[Joint port window under retiming](statistics/2026-12-20-sana-joint-prefetch-window/README.md)
+rules out inserting the indivisible request while keeping either verified
+port order, even when foreground starts can move. A free-order list
+scheduler misses the protected deadlines and the necessary service
+bound leaves arbitrary reordering open. The five-request exact plan
+remains the verified choice for a compiler that preserves those orders.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
