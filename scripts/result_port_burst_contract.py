@@ -128,6 +128,18 @@ def isolated_blocking(plan, control):
     return {"already_late_by": {}, "transfers": transfers}
 
 
+def prospective_screen(resident, incumbent, period, duration):
+    """Charge every possible burst released strictly before each target."""
+    rows = {}
+    for name, end in incumbent.items():
+        deadline = end - (name == "final")
+        releases = min(BURSTS, (deadline + period - 1) // period)
+        blocking = releases * duration
+        rows[name] = dict(deadline=deadline, native_tick=resident[name], max_released_work=blocking,
+                          passes=resident[name] + blocking <= deadline)
+    return rows
+
+
 def evaluate(plans, fallback):
     native = {mode: plan.base for mode, plan in plans.items()}
     isolated = isolated_blocking(plans["result"], native[fallback])
@@ -144,6 +156,7 @@ def evaluate(plans, fallback):
     for share in SHARES:
         duration = period * share // SHARE_DIVISOR
         assert duration + waiting < period
+        screen = prospective_screen(native["result"], native[fallback], period, duration)
         histories = []
         for phase in phases if duration else phases[:1]:
             releases = [phase * period // PHASE_DIVISOR + i * period for i in range(BURSTS)] if duration else []
@@ -161,6 +174,11 @@ def evaluate(plans, fallback):
                                             max_wait=wait, grants=grants)
                 results[mode] = profiles
             histories.append(dict(phase=phase, releases=releases, routes=results))
+
+        for name, bound in screen.items():
+            if bound["passes"]:
+                assert all(h["routes"]["result"]["request_priority"]["metrics"][name] <= bound["deadline"]
+                           for h in histories)
 
         # Build a fixed comparator without choosing different policies
         # after seeing the phase. The request-priority incumbent protects
@@ -184,7 +202,7 @@ def evaluate(plans, fallback):
         winner = min(eligible, key=ranking)
         best_fixed_other = min((row for row in eligible if row["route"] != "result"), key=ranking)
         best_resident = min((row for row in eligible if row["route"] == "result"), key=ranking, default=None)
-        cases.append(dict(share=share, duration=duration, histories=histories, candidates=candidates,
+        cases.append(dict(share=share, duration=duration, screen=screen, histories=histories, candidates=candidates,
                           winner=winner, best_fixed_other=best_fixed_other, best_resident=best_resident))
     return dict(native=native, isolated=isolated, period=period, waiting=waiting, phases=phases,
                 share_divisor=SHARE_DIVISOR,
