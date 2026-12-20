@@ -139,6 +139,11 @@ schedules both 3×3 convolutions and the 1×1 shortcut on a shared matrix
 array. The dedicated reader reduces argument service while both narrow-DMA
 completion times tie the best static shared-port schedules. The spatial
 normalization barrier caps how many cohorts can retain their result at once.
+[SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
+shares one persistent budget across the map-sized set of replicated
+interior calendars. A fixed heterogeneous assignment can outperform
+equal per-tile quotas. The extra shortcut reader still ties, and
+an additional serialized global bridge can erase the storage benefit.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
