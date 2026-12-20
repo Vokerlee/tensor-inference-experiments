@@ -401,7 +401,12 @@ argument and result arena sizes.
 uses each retired transform-domain patch as the output location for the
 next inverse patch. With coarse alignment and a reserved result queue, the
 exact plan preserves four cold passes without moving the residual.
-Using raw ingress still requires five passes.
+Using raw ingress with separate arenas still requires five passes.
+[Raw LTX FIFO lease](statistics/2026-12-20-ltx-result-fifo-lease/README.md)
+lends the unused first spatial result range to the real ingress FIFO
+until inverse starts. Both 2 MiB caps are preserved and plane-major
+recovers four raw passes. K-major has a result-port collision under
+the tested FIFO assignment. The geometric control stays faster.
 
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven
