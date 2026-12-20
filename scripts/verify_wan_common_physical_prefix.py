@@ -110,14 +110,16 @@ def first_fit(trace, capacity):
 
 
 def fixed_modes(case, archive):
+    worlds = [archive["original"], archive["replaced"]]
+    target = archive["optimum"]
+    controls = [make_model(case, sizes=sizes, placement=("arrive-backed",) * FRAMES).solve() for sizes in worlds]
+    assert all(row["feasible"] for row in controls)
+    upper = max(row["finish"] - tick for row, tick in zip(controls, target, strict=True))
     signatures = []
-    for sizes in (archive["original"], archive["replaced"]):
-        control = make_model(case, sizes=sizes, placement=("arrive-backed",) * FRAMES).solve()
-        assert control["feasible"]
-        rows, _ = placements(make_model(case, sizes=sizes), control["finish"])
+    for sizes, tick in zip(worlds, target, strict=True):
+        rows, _ = placements(make_model(case, sizes=sizes), tick + upper)
         signatures.append(rows)
     common = set(signatures[0]) & set(signatures[1])
-    target = archive["optimum"]
     assert all(min(rows.values()) == tick for rows, tick in zip(signatures, target, strict=True))
     def score(code):
         ticks = [rows[code] for rows in signatures]
