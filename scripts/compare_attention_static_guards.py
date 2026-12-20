@@ -86,25 +86,31 @@ def observation_ready(paths, all_words):
     return ceil(service / SCAN)
 
 
-def protected_search(paths, accepted, fallback, ticks, cap, lead, source, full_scan):
-    wide_paths = {row["ids"] for row in fallback["ties"]}
+def protected_search(paths, accepted, fallback, ticks, cap, lead, source, scan):
+    robust_paths = {row["ids"] for row in fallback["ties"]}
     deadline = fallback["best"]["outcome"][0]
     best = None
     tested = 0
     for accept_ids in sorted(set(accepted)):
         fast = tuple(paths[i] for i in accept_ids)
-        gate = observation_ready(fast, full_scan)
-        for reject_ids in sorted(wide_paths):
+        gate = 0 if scan == "free" else observation_ready(fast, scan == "full")
+        for reject_ids in sorted(robust_paths):
             slow = tuple(paths[i] for i in reject_ids)
             for panel in residents((*fast, *slow), lead):
-                attempt = solve(fast, slow, ticks, cap, ingress=INGRESS, resident=panel,
-                                prepared=preparation(lead, panel), fallback_deadline=deadline,
-                                source=source, observation_ready=gate)
+                parameters = dict(ingress=INGRESS, resident=panel, prepared=preparation(lead, panel),
+                                  source=source, observation_ready=gate)
+                # Optimize the rejected branch first, while requiring a
+                # strict improvement on acceptance over the common static
+                # deadline. Then find the fastest acceptance at that refusal.
+                inverse = solve(slow, fast, ticks, cap, fallback_deadline=deadline - 1, **parameters)
                 tested += 1
-                pair = attempt["protected"]
-                if pair is None:
+                if inverse["protected"] is None:
                     continue
-                rank = (pair[0][0], pair[0][1], pair[1][0], pair[1][1])
+                new_deadline = inverse["protected"][0][0]
+                forward = solve(fast, slow, ticks, cap, fallback_deadline=new_deadline, **parameters)
+                pair = forward["protected"]
+                assert pair is not None and pair[0][0] < deadline and pair[1][0] == new_deadline
+                rank = (new_deadline - deadline, pair[0][0], pair[0][1], pair[1][1])
                 if best is None or rank < best["rank"]:
                     best = dict(rank=rank, accept=accept_ids, reject=reject_ids, panel=panel,
                                 observation=gate, protected=pair)
@@ -139,18 +145,22 @@ def evaluate(name, lead, cap, source):
         pool.update((i, i) for i in options[0] & options[1])
         refused = allowed[1 - index]
         contested = [(a, b) for a, b in pool if a not in refused[0] or b not in refused[1]]
-        bounds = [protected_search(paths, contested, shared, ticks, cap, lead, source, whole)
-                  for whole in (False, True)]
+        scans = ("free", "partial", "full")
+        if specialized[index]["best"]["outcome"][0] >= shared["best"]["outcome"][0]:
+            bounds = [dict(best=None, tested=0) for _ in scans]
+        else:
+            bounds = [protected_search(paths, contested, shared, ticks, cap, lead, source, scan)
+                      for scan in scans]
         for result in bounds:
             if result["best"]:
-                assert result["best"]["rank"][0] >= specialized[index]["best"]["outcome"][0]
+                assert result["best"]["rank"][1] >= specialized[index]["best"]["outcome"][0]
         adaptive.append(dict(case=(TARGET, OTHER)[index], recipes=len(contested),
-                             partial_scan=bounds[0], full_scan=bounds[1]))
+                             **{f"{scan}_scan": test for scan, test in zip(scans, bounds, strict=True)}))
     print(name, "old", old["fixed_wide"], old["fixed_narrow_if_certified"],
           "specialized", [r["best"]["outcome"][0] for r in specialized],
           "common", shared["best"]["outcome"][0],
           "guard", [(r["case"], r["recipes"], *(r[k]["best"]["rank"] if r[k]["best"] else None
-                        for k in ("partial_scan", "full_scan"))) for r in adaptive], flush=True)
+                        for k in ("free_scan", "partial_scan", "full_scan"))) for r in adaptive], flush=True)
     return dict(name=name, allowed=[list(map(sorted, x)) for x in allowed], paths=paths,
                 specialized=specialized, common=shared, adaptive=adaptive)
 
