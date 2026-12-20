@@ -12,7 +12,7 @@ from sdxl_groupnorm_prefix_calendar import (
 )
 from sdxl_shortcut_layer_calendar import (
     ARGUMENT_CAPACITY, CHUNK, HALO, PACKED_WORD, PARTIAL_WORD, RESULT_CAPACITY,
-    SIDE, Projection, configure, layout,
+    SIDE, Projection, configure, layout, steps,
 )
 from sdxl_shortcut_retention_frontier import MIB, PANEL, ROOT, TILE, WEIGHT_BLOCK
 
@@ -75,7 +75,7 @@ def queue_arrival(cal, dependency, traffic):
 
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
            compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None,
-           prepare_panel=None):
+           prepare_panel=None, checkpoint_tail_rows=0):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
@@ -99,6 +99,21 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     producer_free = result_free = None
     results = []
     checkpoints = []
+    buffered_batches = {}
+    if checkpoint_tail_rows:
+        assert credit and spilled == (False, False) and compact and not early_shortcut
+        assert checkpoint_tail_rows % CHUNK == 0 and 0 < checkpoint_tail_rows < TILE
+    first_backed_batch = (TILE - checkpoint_tail_rows) // CHUNK
+
+    def checkpoint_sink(index, batch, returned):
+        if index < first_backed_batch:
+            return returned
+        amount = batch * PARTIAL_WORD
+        read = cal.add("result", amount, "split_checkpoint_read", returned)
+        stored = cal.add("dma", amount, "split_checkpoint_spill", read)
+        buffered_batches[index] = amount, stored
+        return stored
+
     cached_shortcut = None
     for i in range(tails):
         last_producer = i == tails - 1
@@ -130,10 +145,12 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         if i in admissions:
             tile = admissions.index(i)
             source = cal.join(first[tile], guard) if guard is not None else first[tile]
-            if credit and tile == 1 and not any(spilled):
+            if credit and tile == 1 and not any(spilled) and not checkpoint_tail_rows:
                 source = cal.add("vector", 0, "second_result_credit", source, neighbor_release, ticks=0)
             gather = prep.gather_cost(0) if prep is not None else None
-            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile], lhs_extra=gather)
+            sink = checkpoint_sink if tile == 1 and checkpoint_tail_rows else None
+            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile],
+                                          lhs_extra=gather, return_sink=sink)
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -170,6 +187,12 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         existing = checkpoints[tile] if tile < len(checkpoints) else None
         if existing is not None and spilled[tile]:
             existing = restore(cal, existing, gate)
+        if tile == 1 and checkpoint_tail_rows:
+            live = [existing] * len(steps(TILE))
+            for index, (amount, stored) in buffered_batches.items():
+                fetched = cal.add("dma", amount, "split_checkpoint_reload", gate, array.retired, stored)
+                live[index] = cal.add("result", amount, "split_checkpoint_restore", fetched)
+            existing = tuple(live)
         used = prefix if existing is not None else 0
         gather0 = prep.gather_cost(used) if prep is not None else None
         gather1 = prep.gather_cost(0) if prep is not None else None
@@ -203,7 +226,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         argument_peak += prep.extra_argument_bytes
     if argument_peak > ARGUMENT_CAPACITY:
         return None
-    parked = sum(not move for move in spilled) * PARTIAL_BYTES
+    split_backing = checkpoint_tail_rows * PARTIAL_WORD
+    parked = sum(not move for move in spilled) * PARTIAL_BYTES - split_backing
     restore_pad = PARTIAL_BYTES if any(spilled) else 0
     shortcut_bytes = TILE * CONV_CHANNELS * 2 if early_shortcut else 0
     producer_peak = TILE * PACKED_WORD + PARTIAL_BYTES + 2 * CHUNK * PARTIAL_WORD + parked + shortcut_bytes
@@ -213,11 +237,13 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     # panel during this output. Compacting the final BF16 rows by
     # ascending batch reuses their retired FP32 addresses.
     if parked > PARTIAL_BYTES:
-        assert compact and not early_shortcut and parked == 2 * PARTIAL_BYTES
+        assert compact and not early_shortcut and parked == 2 * PARTIAL_BYTES - split_backing
         output_peak += parked - PARTIAL_BYTES - TILE * PACKED_WORD
     assert not (spilled and len(spilled) == 2 and spilled == (True, False))
     result_peak = max(producer_peak, output_peak, TILE * CONV_CHANNELS * 2 + restore_pad)
     assert result_peak <= RESULT_CAPACITY
+    if checkpoint_tail_rows and result_peak > credit.base_capacity:
+        return None
     if credit:
         peak_while_leased = output_peak if parked <= PARTIAL_BYTES else output_peak - PARTIAL_BYTES + TILE * PACKED_WORD
         producer_while_leased = producer_peak - PARTIAL_BYTES if parked > PARTIAL_BYTES else producer_peak
@@ -225,6 +251,10 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             return None
 
     assert cal.bytes["checkpoint_spill"] == cal.bytes["checkpoint_reload"] == sum(spilled) * PARTIAL_BYTES
+    if checkpoint_tail_rows:
+        assert sum(amount for amount, _ in buffered_batches.values()) == split_backing
+        assert all(cal.bytes[key] == split_backing for key in
+                   ("split_checkpoint_read", "split_checkpoint_spill", "split_checkpoint_reload", "split_checkpoint_restore"))
     expected = tails * (9 * SOURCE_CHANNELS // PANEL) + OUTPUTS * (len(contract["panels"]) * 2
                                                                    + SOURCE_CHANNELS // PANEL * 2)
     assert cal.bytes["main_issue"] + cal.bytes["shortcut_issue"] == expected * TILE * PACKED_WORD
