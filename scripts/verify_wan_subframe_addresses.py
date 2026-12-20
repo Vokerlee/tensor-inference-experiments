@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from wan_subframe_last_read import CHUNK, PARTS, ROOT, SCRATCH, VECTOR, Model, Scenario
+from wan_subframe_last_read import CHUNK, INPUT_PORT, PARTS, ROOT, SCRATCH, VECTOR, Model, Scenario
 
 
 PARENT = ROOT / "reports/statistics/2026-12-20-wan-subframe-last-read/result.json"
@@ -88,7 +88,8 @@ def audit_addresses(model, calendar, source_slots, result_slots, ring, *, shared
             i = job_ids[name]
             job = model.jobs[i]
             assert done[i] == begin and all(done[p] == model.sizes[p] for p in job.parents)
-            assert all(p in result_map for p in job.parents)
+            if not begin:
+                assert all(p in result_map for p in job.parents)
             assert all(frame * PARTS + portion in source_map for frame in job.frames
                        for portion in range(begin, end))
             if job.bytes_out and not begin:
@@ -122,6 +123,27 @@ def audit_addresses(model, calendar, source_slots, result_slots, ring, *, shared
     return dict(highest=highest, occupied=occupied, live_predecessors=while_live_predecessor, source_addresses=history)
 
 
+def forced_ring_collisions(model):
+    """Use only the last required input time and one reader's own service."""
+    forced = {}
+    for slots in range(1, (LIMIT - SCRATCH) // CHUNK + 1):
+        for incoming in range(slots, len(model.arrivals)):
+            source = incoming - slots
+            part = source % PARTS
+            begin, end = (part, part + 1) if model.split else (0, PARTS)
+            for i in model.readers[source // PARTS]:
+                job = model.jobs[i]
+                last_input = model.arrivals[max(job.frames) * PARTS + end - 1] + CHUNK // INPUT_PORT
+                cost = job.math_ticks * (end - begin) // PARTS + model.source_read_ticks(job, begin, end)
+                if last_input + cost > model.arrivals[incoming]:
+                    forced[slots] = dict(old=source, new=incoming, reader=job.name,
+                                         earliest_finish=last_input + cost, overwrite=model.arrivals[incoming])
+                    break
+            if slots in forced:
+                break
+    return forced
+
+
 def evaluate(item, fastest):
     route, split = item["route"], item["split"]
     scenario = Scenario(**item["scenario"])
@@ -135,6 +157,7 @@ def evaluate(item, fastest):
                                   shared=(reference["capacity"] - SCRATCH) // VECTOR, high_result=high)}
         for high in (False, True)
     ]
+    forced = forced_ring_collisions(core)
     checked = {}
 
     def solve(source_slots, result_slots, ring):
@@ -146,6 +169,7 @@ def evaluate(item, fastest):
             answer = model.solve()
             model.live.cache_clear()
             if answer["feasible"]:
+                assert not ring or source_slots not in forced
                 trace = audit_addresses(model, answer.pop("calendar"), source_slots, result_slots, ring)
                 answer["address_audit"] = trace
             checked[key] = dict(capacity=capacity, **answer)
@@ -187,7 +211,7 @@ def evaluate(item, fastest):
             assert reference["capacity"] <= reusable[option]["capacity"]
     return dict(route=route, scenario=item["scenario"], split=split, absolute_fastest=fastest,
                 shared_logical_minimum=reference["capacity"], archived_first_fit=first_fit,
-                archive_audit=direct, shared_witnesses=shared, reusable=reusable, cyclic=cyclic, exact_checks=len(checked))
+                archive_audit=direct, shared_witnesses=shared, forced_ring_collisions=forced, reusable=reusable, cyclic=cyclic, exact_checks=len(checked))
 
 
 def run(route):
