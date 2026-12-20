@@ -76,7 +76,7 @@ def queue_arrival(cal, dependency, traffic):
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
            compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None,
            prepare_panel=None, checkpoint_tail_rows=0, bind_tail=None, hoist_producer=False,
-           tail_addresses=None):
+           tail_addresses=None, before_schedule=None):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
@@ -297,6 +297,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     expected = tails * (9 * SOURCE_CHANNELS // PANEL) + OUTPUTS * (len(contract["panels"]) * 2
                                                                    + SOURCE_CHANNELS // PANEL * 2)
     assert cal.bytes["main_issue"] + cal.bytes["shortcut_issue"] == expected * TILE * PACKED_WORD
+    if before_schedule is not None:
+        before_schedule(cal, argument_peak, result_peak)
     best = min((cal.simulate(p) for p in priorities), key=lambda r: (r["finish"], r["policy"]))
     return dict(prepared=prepared, admissions=admissions, spilled=spilled, shortcut_before=shortcut_before,
                 early_shortcut=early_shortcut, compact=compact, parked=parked, argument_peak=argument_peak, result_peak=result_peak, **best)
