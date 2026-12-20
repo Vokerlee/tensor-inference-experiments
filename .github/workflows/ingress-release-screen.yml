@@ -1,0 +1,70 @@
+name: Ingress release screen
+run-name: Ingress release screen at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ingress-release-screen-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ingress-release-screen.yml
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/wan_window_reader_calendar.py
+                      /scripts/wan_subframe_last_read.py
+                      /scripts/ingress_release_screen.py
+                      /scripts/compare_ingress_release_screen.py
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/research_log_capsule.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Solve the bounded last-reader calendars
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/compare_ingress_release_screen.py \
+                    --output results/ingress-release-screen/result.json
+            - name: Preserve result in job log
+              run: |
+                  git rev-parse HEAD
+                  python scripts/research_log_capsule.py results/ingress-release-screen
