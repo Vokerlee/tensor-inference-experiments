@@ -181,7 +181,10 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     during_producer = 2 * per_half + HALO * HALO * SOURCE_CHANNELS * 2 + SIDE * SOURCE_CHANNELS * 2 + slots
     during_output = 3 * per_half + TILE * SOURCE_CHANNELS * 2 + slots
     argument_peak = max(during_producer, during_output)
-    assert argument_peak <= ARGUMENT_CAPACITY
+    if credit:
+        argument_peak += getattr(credit, "argument_scratch", 0)
+    if argument_peak > ARGUMENT_CAPACITY:
+        return None
     parked = sum(not move for move in spilled) * PARTIAL_BYTES
     restore_pad = PARTIAL_BYTES if any(spilled) else 0
     shortcut_bytes = TILE * CONV_CHANNELS * 2 if early_shortcut else 0
