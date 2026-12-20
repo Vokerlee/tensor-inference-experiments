@@ -1,0 +1,30 @@
+name: Graph admission transfer
+on:
+    push:
+        branches: [verify/graph-admission-transfer-final-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-grn-fixed-format-tail/result.json.gz
+                      /reports/statistics/2026-12-20-attention-runtime-certificate/result.json
+                      /reports/statistics/2026-12-20-sdxl-reader-credit-delivery/result.json
+            - name: Screen graph decisions and independently replay GRN
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_graph_admission_transfer.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: graph-admission-transfer
+                  path: /tmp/result.json
