@@ -188,11 +188,12 @@ def minimum_live_separator(outputs, children, forced, missing):
         flow += increment
 
 
-def separator_floor(model):
+def separator_floor(model, *, blocked=None):
     jobs, readers, progress = wan_jobs(model)
     outputs = [j.bytes_out for j in model.jobs]
     parent = {node: i for i, segments in progress.items() for node in segments}
-    blocked = tuple((start, start + CHUNK // INPUT_PORT) for start in model.arrivals)
+    if blocked is None:
+        blocked = tuple((start, start + CHUNK // INPUT_PORT) for start in model.arrivals)
     earliest = releases(jobs, blocked)
     completed = [tick + job.duration for tick, job in zip(earliest, jobs, strict=True)]
     floor = []
