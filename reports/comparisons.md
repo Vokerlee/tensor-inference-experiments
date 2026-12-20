@@ -385,6 +385,11 @@ rows makes the 4 KiB layout infeasible under both fixed routes and a
 free observer. A 64 B addition restores the protected shared-prefix
 case. The extra bytes can be unified or placed in a slower separate
 region, with different complete-calendar costs.
+[Certified static P/V fallback](statistics/2026-12-20-attention-static-guards/README.md)
+matches the previous protected acceptance on case 21 with a fixed
+certified recipe. In the other same-head pair, a full paid scan
+saves 39 ticks on acceptance and needs a 94-tick refusal relaxation
+relative to the fastest shared static plan.
 [Exact sibling contracts](statistics/2026-12-20-attention-receiver-contract/README.md)
 connect the same signed P/V allowance to late shared-link traffic.
 An exact mass or early fixed support preserves some packet savings.
