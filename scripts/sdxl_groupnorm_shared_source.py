@@ -50,7 +50,7 @@ class SourceCalendar(Calendar):
                         if kind in {"shared_source_release", "main1_completed", "norm2_root", "shortcut_commit"}}
 
 
-def candidate(cut, dma, reader, quota, groups, mode):
+def candidate(cut, dma, reader, quota, groups, mode, *, gather=None, gather_bytes=0):
     k, n = cut["k"], cut["n"]
     raw, out = 2 * k, 2 * n
     summary_bytes = 8 * groups
@@ -60,11 +60,11 @@ def candidate(cut, dma, reader, quota, groups, mode):
     common_result = 2 * TILE * out + TILE * PARTIAL_WORD + 2 * CHUNK * PARTIAL_WORD
     stats_local = 0 if mode == "shortcut-first" else summary_bytes
     norm_scratch = SIDE * raw if mode == "shortcut-first" else summary_bytes
-    peak = max(raw_halo + arg_staging + norm_scratch + stats_local, HALO**2 * out + arg_staging)
+    peak = max(raw_halo + arg_staging + norm_scratch + stats_local, HALO**2 * out + arg_staging) + gather_bytes
     if peak > ARGUMENT_CAPACITY or common_result > RESULT_CAPACITY:
         return None
     cal = configure(dma, reader, SourceCalendar)
-    proj = Projection(cal, reader)
+    proj = Projection(cal, reader, gather=gather)
     base = layout(cal, k, True, None, "norm1")
     root = cal.add("argument", stats_local, "norm1_stats_commit", ticks=None)
     summaries = {}

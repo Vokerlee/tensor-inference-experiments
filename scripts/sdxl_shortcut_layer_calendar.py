@@ -46,9 +46,10 @@ def layout(cal, channels, halo, dependency, name):
 class Projection:
     """Square interior tile, fixed K reduction, bounded matrix and return scratch."""
 
-    def __init__(self, cal, reader):
+    def __init__(self, cal, reader, *, gather=None):
         self.cal = cal
         self.reader = reader
+        self.gather = gather
         self.core = None
         self.weight_slot = None
         self.lhs_slot = [None, None]
@@ -57,7 +58,7 @@ class Projection:
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
                  resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
-                 return_sink=None, lhs_transform=None):
+                 return_sink=None, lhs_transform=None, input_start=0):
         if not rows:
             return available
         assert block_ready is None or len(block_ready) == k // PANEL
@@ -85,6 +86,9 @@ class Projection:
                     self.lhs_epoch += 1
                     ready = None if block_ready is None else block_ready[block]
                     load_ticks = None if lhs_extra is None else batch + lhs_extra(block, index, batch)
+                    if self.gather is not None:
+                        assert lhs_extra is None
+                        load_ticks = batch + self.gather(shortcut, block, index, batch, input_start)
                     lhs = self.cal.add(lhs_path, batch * PACKED_WORD, op + "_lhs",
                                        preparation, ready, self.lhs_slot[slot], ticks=load_ticks)
                     if lhs_transform is not None:
@@ -114,7 +118,7 @@ class Projection:
 
 
 def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type=Calendar,
-           defer_projected_read=False, policies=PRIORITIES):
+           defer_projected_read=False, policies=PRIORITIES, gather=None, gather_bytes=0):
     k, n = cut["k"], cut["n"]
     early, pre_kept, raw_kept = (placement[x] for x in ("early", "projected_resident", "raw_resident"))
     late = TILE - early
@@ -123,7 +127,7 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
     reserved = pre_kept * projected + raw_kept * raw
     assert reserved <= cap
     cal = configure(dma, reader, calendar_type)
-    proj = Projection(cal, reader)
+    proj = Projection(cal, reader, gather=gather)
 
     # This predecessor stands for the global first normalization statistics.
     # Both sides consume the same already-computed statistics and the same
@@ -133,7 +137,7 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
     # In-place normalization uses a row slab, after its raw shortcut
     # readers have either completed or obtained their explicitly priced copy.
     norm_scratch = SIDE * k * 2
-    argument_peak = norm1_bytes + norm_scratch + 2 * CHUNK * PACKED_WORD + 2 * WEIGHT_BLOCK
+    argument_peak = norm1_bytes + norm_scratch + 2 * CHUNK * PACKED_WORD + 2 * WEIGHT_BLOCK + gather_bytes
     assert argument_peak <= ARGUMENT_CAPACITY
     result_peak = 2 * TILE * projected + TILE * PARTIAL_WORD + 2 * CHUNK * PARTIAL_WORD
     duplicate = early * raw if order == "main_first" else 0
@@ -183,11 +187,11 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
     if late_first:
         # Keep the main-path order and put late projection before its
         # conv2 matrix wave, once both feeds may start staging.
-        shortcut_end = proj.contract(k, n, late, late_source, shortcut=True)
+        shortcut_end = proj.contract(k, n, late, late_source, shortcut=True, input_start=early)
         main2 = proj.contract(9 * n, n, TILE, normalized2)
     else:
         main2 = proj.contract(9 * n, n, TILE, normalized2)
-        shortcut_end = proj.contract(k, n, late, late_source, shortcut=True)
+        shortcut_end = proj.contract(k, n, late, late_source, shortcut=True, input_start=early)
 
     shortcut_local = cal.add("result", pre_kept * projected, "retained_projected_read", fence,
                              main2 if defer_projected_read else None)
@@ -207,7 +211,7 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
     issue_bytes = (sum(cal.bytes[key] for key in ("shortcut_issue", "main_issue")))
     assert issue_bytes == matrix_issues * PACKED_WORD
     right_window = 2 * WEIGHT_BLOCK + 2 * CHUNK * PACKED_WORD
-    late_argument_peak = HALO * HALO * projected + late * raw + right_window
+    late_argument_peak = HALO * HALO * projected + late * raw + right_window + gather_bytes
     assert late_argument_peak <= ARGUMENT_CAPACITY
     return dict(order=order, late_runs_first=late_first, cap=cap, reserved=reserved,
                 static_counts=[early, pre_kept, raw_kept],

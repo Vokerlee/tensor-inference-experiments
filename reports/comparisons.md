@@ -170,6 +170,12 @@ GroupNorm1 at the matrix input. Against the underlying in-place
 shortcut control, the paid gain depends on simultaneous vector
 and argument service, and coupling the ports reverses the choice
 at the smaller persistent quota.
+[Banked SDXL reconstruction](statistics/2026-12-20-sdxl-banked-reconstruction/README.md)
+charges the same addressed gather to raw and normalized operands.
+The fused route preserves the narrow-DMA fence and final deadline.
+At faster DMA it reaches the final output earlier while missing
+the fence. Serial map allocation at 32 MiB preserves both early
+outputs at a 0.71% lower final time.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform
