@@ -389,6 +389,12 @@ changes the receiving error even at equal write counts.
 FP16 is the strongest tested narrow representation under the
 declared contracts.
 
+[Feedback with exact lanes](statistics/2026-12-20-feedback-exact-lanes/README.md)
+fits a ConvNeXt INT8 record with four FP32 escapes and metadata
+in 127 B. Recentering after choosing the escapes passes all held
+rows at the looser threshold. The two early guards authorize no
+narrow feedback. The full-width Wan replay does not inherit the
+half-slot result.
 [Feedback lane metadata frontier](statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
 enumerates mixed formats at both GRN/FC2 feedback boundaries.
 The strongest static pairs differ by block at the stricter contract
