@@ -314,6 +314,14 @@ compact stored prefix saves 512 B when it reuses its own slot,
 with the same timing as the separate destination. The mixed menu
 still ties the strongest fixed plan.
 
+[GRN admission with an occupied result port](statistics/2026-12-20-grn-guarded-port-window/README.md)
+checks decisions at the actual first and final output deadlines.
+A 23-tick carried burst still permits a fixed compact attempt:
+success saves 14 model ticks, and rejection preserves both raw
+deadlines. At 24 ticks an observed rejection would miss both by a
+tick. The stronger admission uses one fixed recipe and an
+already known port reservation.
+
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to
 compare one-beat formats. The placement of feedback writes
