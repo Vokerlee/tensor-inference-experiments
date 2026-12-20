@@ -1,0 +1,4218 @@
+{
+  "status": "complete",
+  "capture_sha256": "037d6a837b85b1b37162c88d60b9e0db0d0c611a26c7eb61b51d0f6c66dbff63",
+  "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+  "full_file_sha_from_lfs_metadata": "9069dd697395b96a59d1f74837461f7aeb3d95e55b67fa85c9f31c9106b65e87",
+  "header_sha256": "35e99d51b40ba0baeadbb364be9e32ad6627b23a622988ea865140f6f0588401",
+  "downloaded_weights": 13271040,
+  "weights": [
+    {
+      "tensor": "transformer_blocks.0.ff.conv_point.weight",
+      "slice": [
+        65288632,
+        71924151
+      ],
+      "bytes": 6635520,
+      "sha256": "a80e39483540193d973dfb645a85780a62f8b86702398d0244dd6bdd3fc0def6",
+      "identity": {
+        "dtype": "<f4",
+        "shape": [
+          1152,
+          2880
+        ],
+        "sha256": "148e349ddc25a2df5cc64b833a3cfc03aee863b930129fb13ab19dc317e10d7e"
+      }
+    },
+    {
+      "tensor": "transformer_blocks.14.ff.conv_point.weight",
+      "slice": [
+        313097656,
+        319733175
+      ],
+      "bytes": 6635520,
+      "sha256": "62524dc78fd35cd63a780acde13e292e574d984eb9164d6a016b3265fbf4350a",
+      "identity": {
+        "dtype": "<f4",
+        "shape": [
+          1152,
+          2880
+        ],
+        "sha256": "a699be81e7cdfc9f492348e93c2f6bdfbb9c122250a1e843956975c9bd9f9831"
+      }
+    }
+  ],
+  "divs": [
+    128,
+    256
+  ],
+  "results": [
+    {
+      "block": 0,
+      "arrays_sha256": "a6115de59acd074c740196db3a0f4155b11613f57fc3e2d735b6d27ad966dbd2",
+      "outcomes": {
+        "once_8": {
+          "blocks": [
+            8
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.00040562737395270196,
+                "normalized": 0.000405291363998438,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005102887861154176,
+                "normalized": 0.0005098216077573802,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00045542097533573725,
+                "normalized": 0.00045419831598300187,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00044661627096872445,
+                "normalized": 0.0004462897751794016,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008162400395083811,
+                "normalized": 0.0008159301362311931,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007500760763532378,
+                "normalized": 0.0007482245143295603,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00040354075945942853,
+                "normalized": 0.0004030393484066888,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00037526229839704347,
+                "normalized": 0.00037515581264156603,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008452861444357523,
+                "normalized": 0.0008442263303872709,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006508276265825806,
+                "normalized": 0.0006506797772843849,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005410346340119695,
+                "normalized": 0.0005391481178814079,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004625867302931548,
+                "normalized": 0.0004625365421204577,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005098159052926467,
+                "normalized": 0.0005095032133989473,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004833131008355197,
+                "normalized": 0.0004823941167308028,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008028891729305559,
+                "normalized": 0.00080068917088038,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000520986686825438,
+                "normalized": 0.0005209542868600638,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00012154574375827933,
+                "normalized": 0.0001215461357557131,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003957757957858804,
+                "normalized": 0.0003957454443327177,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.4411868025911394e-05,
+                "normalized": 5.4403185100069326e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001261476793147043,
+                "normalized": 0.00012610700384531968,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001919771443147512,
+                "normalized": 0.00019181994083003153,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.510014297311858e-05,
+                "normalized": 9.509546936450062e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00012689564911392973,
+                "normalized": 0.00012686597842318472,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.446376076684422e-05,
+                "normalized": 7.446672258482616e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006915840422625978,
+                "normalized": 0.0006895133761765862,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010671751453204558,
+                "normalized": 0.00010664537568780435,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00034827937211138755,
+                "normalized": 0.00034756011870717155,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.201031571913347e-05,
+                "normalized": 5.1965806940618466e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 2.8584103780126612e-05,
+                "normalized": 2.8573750971988597e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010949818036864782,
+                "normalized": 0.00010948539024616087,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.551510885337518e-05,
+                "normalized": 8.552024199674143e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013217579687571095,
+                "normalized": 0.00013209954308330592,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0035655493844203973,
+                "normalized": 0.003252832150432737,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002188097720166545,
+                "normalized": 0.00218696485005675,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011647754430993281,
+                "normalized": 0.001163019932001294,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021144800717459882,
+                "normalized": 0.00211374465651608,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011454135537443903,
+                "normalized": 0.0011434858240663172,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015409395826468586,
+                "normalized": 0.0015409477481339035,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001256017163233553,
+                "normalized": 0.0012554799709613644,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019729326733177854,
+                "normalized": 0.0019725949100609557,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018166915287831844,
+                "normalized": 0.0018165223830129838,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0033622264539431234,
+                "normalized": 0.0029911860938281994,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013785997707429346,
+                "normalized": 0.0013644606365603607,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010913880504275445,
+                "normalized": 0.0010914936513190313,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012363916217011045,
+                "normalized": 0.0012359691153635854,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001829144886589085,
+                "normalized": 0.001827831109184041,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0014695900370250133,
+                "normalized": 0.0014691320000693822,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019076092966546995,
+                "normalized": 0.001903307166120533,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_8_16": {
+          "blocks": [
+            8,
+            16
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0005080604987151315,
+                "normalized": 0.0005077519541973806,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007306274865250898,
+                "normalized": 0.0007300930254197368,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008856255281047431,
+                "normalized": 0.0008843169509385647,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005911046890292554,
+                "normalized": 0.0005909035722842566,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007850063433233491,
+                "normalized": 0.000784705334622825,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005531744249734882,
+                "normalized": 0.0005521127286534895,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009060074244789524,
+                "normalized": 0.0009039993164978422,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000802506748524678,
+                "normalized": 0.0008025286684117846,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002893172051908506,
+                "normalized": 0.0028382834146815595,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007690067761263467,
+                "normalized": 0.0007688223986360311,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006162587853400366,
+                "normalized": 0.0006142320070121588,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006452722485274002,
+                "normalized": 0.0006449426009882577,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005882979213297201,
+                "normalized": 0.0005883234726944101,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006121251383152815,
+                "normalized": 0.0006120183729751759,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006286781235306733,
+                "normalized": 0.0006284211870550153,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018342416693722479,
+                "normalized": 0.0017026562680958954,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00034893065472378334,
+                "normalized": 0.00034870899802839054,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020420932642374153,
+                "normalized": 0.00020414275978805193,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.007677530919943e-05,
+                "normalized": 9.007927258404887e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013511158214500672,
+                "normalized": 0.00013510291485703237,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020153933072607807,
+                "normalized": 0.00020145807813466354,
+                "fallbacks": 0
+              },
+              {
+                "residual": 6.52718485652384e-05,
+                "normalized": 6.518179681127031e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002560907237155194,
+                "normalized": 0.0002560997595663852,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.76290791309914e-05,
+                "normalized": 7.760434185337026e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006945847346528795,
+                "normalized": 0.0006926313828551677,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010113330432779848,
+                "normalized": 0.00010110603010183416,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005034814847638164,
+                "normalized": 0.00050253265535185,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.651637878003743e-05,
+                "normalized": 8.648924002618391e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.37019077949994e-05,
+                "normalized": 7.37090193807461e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024093952853881514,
+                "normalized": 0.00024088143105840165,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017256965491344506,
+                "normalized": 0.00017259721237081722,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003450182279701621,
+                "normalized": 0.00034485554396210445,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.004090567126338414,
+                "normalized": 0.003875861249615012,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004969605368442734,
+                "normalized": 0.004695065390162546,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018050574467041963,
+                "normalized": 0.0018040981100864556,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004588340203261805,
+                "normalized": 0.004458851289549046,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0033935074220503804,
+                "normalized": 0.0027731299990798176,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002943771879393769,
+                "normalized": 0.0029416016926521625,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0035768230219553982,
+                "normalized": 0.0032411097563177366,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003465644761918825,
+                "normalized": 0.0034619031667192978,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004286053620016135,
+                "normalized": 0.003857492184229573,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004258658232623955,
+                "normalized": 0.0039154860973148395,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002137166258524695,
+                "normalized": 0.002136720921196051,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017181304150906014,
+                "normalized": 0.0017172529223420468,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002438147489823251,
+                "normalized": 0.002437684525366837,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0027983825786712124,
+                "normalized": 0.0027968195799994602,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0023359925698662075,
+                "normalized": 0.002335937912295296,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002559168547404609,
+                "normalized": 0.002550603649103908,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_12_20": {
+          "blocks": [
+            12,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0007060658942384259,
+                "normalized": 0.000706056560254427,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006625873842807679,
+                "normalized": 0.0006622292058786229,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000986866566256629,
+                "normalized": 0.0009831670558781542,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008967504424930528,
+                "normalized": 0.0008925849185888375,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009631906367369943,
+                "normalized": 0.0009609941430953168,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008096530551129476,
+                "normalized": 0.0008092767281992654,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008380375447123213,
+                "normalized": 0.0008378800844442776,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006916381567753978,
+                "normalized": 0.0006914488596537016,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011723943276014598,
+                "normalized": 0.0011722282593982429,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009203168268111174,
+                "normalized": 0.0009204428294350535,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007095368979081342,
+                "normalized": 0.000707869269662922,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006633000045807639,
+                "normalized": 0.0006626702996656697,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000701263966148243,
+                "normalized": 0.000699853194159267,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006123388105198618,
+                "normalized": 0.0006114606460299989,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001097190952906067,
+                "normalized": 0.0010947888856016248,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008940831904600286,
+                "normalized": 0.0008930642391109601,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00027192805570584077,
+                "normalized": 0.0002718573025414646,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000344055120411104,
+                "normalized": 0.00034402218199541557,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003568651773287968,
+                "normalized": 0.00035618281135517307,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.300806224273068e-05,
+                "normalized": 9.288255307490191e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020299804658216973,
+                "normalized": 0.00020289368496568264,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001755264132407303,
+                "normalized": 0.00017515427033144493,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003008835674801491,
+                "normalized": 0.00030084750094194485,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021466833446331972,
+                "normalized": 0.00021468179321139675,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0028342543976692227,
+                "normalized": 0.002778787567319419,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00016163146941013365,
+                "normalized": 0.00016148807076281623,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00061649542979646,
+                "normalized": 0.0006163618574547687,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00012744295519181778,
+                "normalized": 0.00012735912489373824,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017005453134131559,
+                "normalized": 0.0001698826157734266,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001620802245280475,
+                "normalized": 0.00016206449046375667,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002713705549365566,
+                "normalized": 0.0002713545246035007,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024977317253965483,
+                "normalized": 0.0002493827838237187,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.004484864485829668,
+                "normalized": 0.004246157115795492,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004435153688282587,
+                "normalized": 0.0044274061262674766,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001990415833350421,
+                "normalized": 0.001990091247400116,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004424841597020272,
+                "normalized": 0.00442092266133862,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003997749785038502,
+                "normalized": 0.003667717441542004,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0032534434079250227,
+                "normalized": 0.003251795137432318,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0027762191606514478,
+                "normalized": 0.0027761578531895915,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003973325219787112,
+                "normalized": 0.003959111993542779,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004626068274007373,
+                "normalized": 0.004625313553108918,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004457039872187318,
+                "normalized": 0.004168993681317711,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0028148065818068297,
+                "normalized": 0.0028084838679602246,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0035893871693054623,
+                "normalized": 0.0032253966357991192,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003941986987435444,
+                "normalized": 0.003509973256111532,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004310992816241444,
+                "normalized": 0.004068129969017674,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004397345157526678,
+                "normalized": 0.004120829594656311,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003483329910042879,
+                "normalized": 0.0034236744027713074,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "periodic_4": {
+          "blocks": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0011461131583025469,
+                "normalized": 0.001139972500228744,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00102523503696263,
+                "normalized": 0.0010212899175816178,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000927726047576177,
+                "normalized": 0.0009266800567612405,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001299530442443373,
+                "normalized": 0.0012872765441282214,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011017290441788878,
+                "normalized": 0.001101098152808105,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009356866544948066,
+                "normalized": 0.0009357412188733454,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010704507747698678,
+                "normalized": 0.0010695015125309938,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011920130631902445,
+                "normalized": 0.0011920074274485654,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011862058764363765,
+                "normalized": 0.0011850226556796135,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000915101718113729,
+                "normalized": 0.0009147165526891222,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006709680950018785,
+                "normalized": 0.0006695257602947692,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007675930059745587,
+                "normalized": 0.0007675331435997857,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009890949265088762,
+                "normalized": 0.0009886498039478743,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006875477802206621,
+                "normalized": 0.0006870240878623042,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010409166053477097,
+                "normalized": 0.0010395033291481543,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019045535118596781,
+                "normalized": 0.00176608647199799,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00035253403734320806,
+                "normalized": 0.0003525249568521871,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003197078401388035,
+                "normalized": 0.0003196606488956991,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000410221536877304,
+                "normalized": 0.00040946177980813925,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002074825844137269,
+                "normalized": 0.00020739828552837088,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00027341204865986716,
+                "normalized": 0.0002731482329763201,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021278654245990712,
+                "normalized": 0.00021219212515165764,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004491780153076717,
+                "normalized": 0.00044884696766957997,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004100039185847894,
+                "normalized": 0.0004095711378410624,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007570852644968323,
+                "normalized": 0.0007561277140877924,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021865835152352873,
+                "normalized": 0.00021822795321050663,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006365788395723012,
+                "normalized": 0.0006347856674656664,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013296768621295089,
+                "normalized": 0.00013296518333985052,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013598568066681507,
+                "normalized": 0.00013588310700902157,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003904230810147954,
+                "normalized": 0.00038996242521610006,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017745726628705876,
+                "normalized": 0.0001774754959620884,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00044415868386612004,
+                "normalized": 0.00044412987178723043,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.00399085916204497,
+                "normalized": 0.003986855072065668,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.006054626250870263,
+                "normalized": 0.0060487045910006575,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025677821811922502,
+                "normalized": 0.0025672942032409253,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00583233226185459,
+                "normalized": 0.00582112174646501,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0032248861786152677,
+                "normalized": 0.003221167149206173,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0041710939364231,
+                "normalized": 0.0041630202540797745,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0037045327590662265,
+                "normalized": 0.0037040191989852426,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0052382249985732186,
+                "normalized": 0.005233689991501947,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005743062977432218,
+                "normalized": 0.005740161754849936,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00536953098237067,
+                "normalized": 0.005148155981248875,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004422244341937755,
+                "normalized": 0.004113197219007884,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003976433061170495,
+                "normalized": 0.003693418488963208,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004695477585667063,
+                "normalized": 0.0043237658051756235,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005114963971691485,
+                "normalized": 0.004893316824968955,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0050611276146045854,
+                "normalized": 0.004793377516204102,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004190557742404226,
+                "normalized": 0.004129382288325394,
+                "fallbacks": 0
+              }
+            ]
+          }
+        }
+      },
+      "reference_to_native": [
+        0.0,
+        1.0643987967112293e-05,
+        1.0923413456773366e-05,
+        0.0,
+        0.0,
+        1.0935747562921549e-05,
+        1.0729320333145787e-05,
+        0.0,
+        0.0,
+        1.1092211932855739e-05,
+        0.0,
+        6.202056640030382e-05,
+        3.0422182646824688e-05,
+        1.0663735357897953e-05,
+        4.464110094802003e-05,
+        1.3087103006914476e-05
+      ]
+    },
+    {
+      "block": 0,
+      "arrays_sha256": "646b330ebe16cbc2b070624c3b718ee596d63f12c6d893c4a5c21670167b980b",
+      "outcomes": {
+        "once_8": {
+          "blocks": [
+            8
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.00030709369530519816,
+                "normalized": 0.0003071105318329519,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003848892208050156,
+                "normalized": 0.0003846740293976326,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003349306724831636,
+                "normalized": 0.0003347032237182318,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024176596593120507,
+                "normalized": 0.00024177482394356474,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021699397227621073,
+                "normalized": 0.00021700668325424369,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00012988115657180962,
+                "normalized": 0.00012979789307392887,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000467425229390179,
+                "normalized": 0.00046737076743437385,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001713028907373144,
+                "normalized": 0.00017127037798773812,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00031881284688627614,
+                "normalized": 0.0003186690515423783,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00015122606173726194,
+                "normalized": 0.00015108183481669612,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003402734701605072,
+                "normalized": 0.0003394155237285033,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003353055140081239,
+                "normalized": 0.00033479435834592506,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002358783363692869,
+                "normalized": 0.0002356996942850951,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00032302224915238504,
+                "normalized": 0.0003229385794247029,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00031081322457084007,
+                "normalized": 0.00031078268536854144,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003267776762394959,
+                "normalized": 0.0003266165695235669,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 6.508248461165399e-05,
+                "normalized": 6.507209979049901e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 4.6167195343455184e-05,
+                "normalized": 4.616447947322044e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 3.6625081526408714e-05,
+                "normalized": 3.653427255577132e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 2.9609669421535705e-05,
+                "normalized": 2.9610796602367836e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 4.3677234445111676e-05,
+                "normalized": 4.3647506532292893e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 2.7617298717785235e-05,
+                "normalized": 2.7616813348735813e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005277263134406755,
+                "normalized": 0.0005260870821102842,
+                "fallbacks": 0
+              },
+              {
+                "residual": 4.422900661586921e-05,
+                "normalized": 4.422002470411265e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.484854864291087e-05,
+                "normalized": 7.479081874199442e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 4.628693261229878e-05,
+                "normalized": 4.627839718381758e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014676554737232328,
+                "normalized": 0.0001467063543665255,
+                "fallbacks": 0
+              },
+              {
+                "residual": 6.893479589179969e-05,
+                "normalized": 6.884658559919518e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.036982229791309e-05,
+                "normalized": 5.036404820560949e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001039392764176151,
+                "normalized": 0.00010392791702901679,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.320443484893965e-05,
+                "normalized": 9.319008823724895e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010669333516544118,
+                "normalized": 0.000106429419546475,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.001022746223599187,
+                "normalized": 0.001018828026652287,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012373250034578382,
+                "normalized": 0.0012371868012230473,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008932994154464377,
+                "normalized": 0.0008901251596852908,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008302408012264481,
+                "normalized": 0.0008297853780063147,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007841113732104675,
+                "normalized": 0.0007838410868143277,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0043539294181709235,
+                "normalized": 0.0036117745689131526,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012581532238323272,
+                "normalized": 0.0012560210029051771,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007999921521489177,
+                "normalized": 0.000799871043348574,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00071107718757131,
+                "normalized": 0.0007107501735677339,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006699225053488704,
+                "normalized": 0.0006699499053111585,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001169205769939525,
+                "normalized": 0.0011667034926700363,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004346050714408981,
+                "normalized": 0.0035559539891560476,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010053024976764751,
+                "normalized": 0.0010039750820063338,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010097845110527068,
+                "normalized": 0.0010092419406510075,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008353285214077041,
+                "normalized": 0.0008353366900792788,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009458194118155541,
+                "normalized": 0.0009456021566908563,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_8_16": {
+          "blocks": [
+            8,
+            16
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0007007492411610707,
+                "normalized": 0.000696848580092965,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000385046467553511,
+                "normalized": 0.00038490495761634715,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003681764043272355,
+                "normalized": 0.00036809394591434533,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003643049159360136,
+                "normalized": 0.00036422851960583527,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000302722765169455,
+                "normalized": 0.0003026684431865991,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00029726979352470814,
+                "normalized": 0.0002971348546324267,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006707363009071871,
+                "normalized": 0.0006691207417996881,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000300513505306154,
+                "normalized": 0.00030024581294400116,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004890156792065144,
+                "normalized": 0.0004890125730546251,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023900335277620742,
+                "normalized": 0.0002390174363252899,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00040851680233110443,
+                "normalized": 0.00040815116188867677,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003619180738104379,
+                "normalized": 0.0003615372357952541,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003925818981351295,
+                "normalized": 0.0003922988827059032,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007860892545753812,
+                "normalized": 0.0007843312736798805,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00046161620497866916,
+                "normalized": 0.00046135356170100446,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004650048561613264,
+                "normalized": 0.0004642917185198152,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00020056630685379837,
+                "normalized": 0.00020046483074964868,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010883690611888596,
+                "normalized": 0.00010880778860069331,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010681502591389764,
+                "normalized": 0.00010674871697004781,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00016217221353658317,
+                "normalized": 0.0001620843917445082,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.737851692065557e-05,
+                "normalized": 8.734410609954413e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.148226725767156e-05,
+                "normalized": 8.147870126539418e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001355297072578658,
+                "normalized": 0.00013552380139871328,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.458125387522011e-05,
+                "normalized": 5.457156401800269e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.113073723173961e-05,
+                "normalized": 9.110748937272888e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.800255260572852e-05,
+                "normalized": 5.8005060115053416e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005593692622861374,
+                "normalized": 0.0005578989152764327,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001561885228158391,
+                "normalized": 0.0001560523485528742,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.81370866863026e-05,
+                "normalized": 7.805144165090214e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010495994856880403,
+                "normalized": 0.0001049608478560148,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.818892691704591e-05,
+                "normalized": 9.806206252686378e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001620576084148022,
+                "normalized": 0.00016201320175597856,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0016941844314759566,
+                "normalized": 0.0016915662164212874,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002527534271872777,
+                "normalized": 0.002527492700344536,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013326663781320002,
+                "normalized": 0.0013320222846326451,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015718319310013978,
+                "normalized": 0.0015716094854378313,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0014594264954462368,
+                "normalized": 0.0014593072219692834,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004534019557385578,
+                "normalized": 0.003821195472169486,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002529017001390216,
+                "normalized": 0.002520316953399455,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015208427397334719,
+                "normalized": 0.0015204653384458902,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012721577758158882,
+                "normalized": 0.0012719836891376636,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001297063367954022,
+                "normalized": 0.0012958409072695563,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025121473557377563,
+                "normalized": 0.0025055466921244203,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00460807475269241,
+                "normalized": 0.003820530469193944,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00186778436973878,
+                "normalized": 0.0018678216677375497,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0048866436036616116,
+                "normalized": 0.004177873801334981,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0046533067702387515,
+                "normalized": 0.003901950516471837,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00150271286702963,
+                "normalized": 0.0015021350006482002,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_12_20": {
+          "blocks": [
+            12,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0007605046760405145,
+                "normalized": 0.0007561113237948183,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005889422923255418,
+                "normalized": 0.0005885160371930257,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005958654943733607,
+                "normalized": 0.0005950240929367764,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00035970350159518326,
+                "normalized": 0.0003595149286592001,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004212058129321604,
+                "normalized": 0.00042118876971443663,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00037573941993221773,
+                "normalized": 0.0003755157383436202,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005871183275360896,
+                "normalized": 0.0005868838908383751,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00032965887424345154,
+                "normalized": 0.00032937989837615345,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004907570544754501,
+                "normalized": 0.0004900091629528364,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00041394778309452565,
+                "normalized": 0.00041372271429252665,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001163887546522924,
+                "normalized": 0.0011556558066088255,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00027545870145579673,
+                "normalized": 0.00027539228635268674,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000382423828616193,
+                "normalized": 0.00038166128518516687,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007329335537355583,
+                "normalized": 0.0007306122614571575,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00046097154157101797,
+                "normalized": 0.0004607325779536931,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00045093981009897073,
+                "normalized": 0.0004509415437587561,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00016107744511788876,
+                "normalized": 0.00016102297063756208,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017312826733454424,
+                "normalized": 0.00017300093232267734,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010456765222154538,
+                "normalized": 0.00010451393418492482,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00011003019901868493,
+                "normalized": 0.00010996215796629476,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.62581824961244e-05,
+                "normalized": 9.607432989226878e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.032897259890149e-05,
+                "normalized": 8.032670208420854e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005554051918816318,
+                "normalized": 0.0005541696513765483,
+                "fallbacks": 0
+              },
+              {
+                "residual": 6.467288418336958e-05,
+                "normalized": 6.467557976407797e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002796097953130594,
+                "normalized": 0.0002794269546859843,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.329141310791036e-05,
+                "normalized": 9.303209071069354e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024398010918429605,
+                "normalized": 0.00024386497509759725,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.500858821383716e-05,
+                "normalized": 9.501115894835939e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.666491701861745e-05,
+                "normalized": 7.665919616976557e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021549266930220414,
+                "normalized": 0.0002154658950404435,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001101336095913611,
+                "normalized": 0.00011011685765202443,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013618694480386356,
+                "normalized": 0.0001360478308095105,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.003234148928147824,
+                "normalized": 0.002965289670649865,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0037959347192583234,
+                "normalized": 0.0037855998114793995,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018326426291208225,
+                "normalized": 0.0018299178466513468,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0047407675895493,
+                "normalized": 0.0039950145612813815,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018497960149945329,
+                "normalized": 0.0018489692419156026,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016730019933672271,
+                "normalized": 0.0016718425077198145,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005100774521592759,
+                "normalized": 0.004406127523898098,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001938808469971471,
+                "normalized": 0.0019379848561296158,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001472089949483728,
+                "normalized": 0.0014721175325443708,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013717937897596603,
+                "normalized": 0.0013716417025525615,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0030234832553283886,
+                "normalized": 0.0030229646294492817,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017815589256809194,
+                "normalized": 0.0017802284833082472,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002112181004124796,
+                "normalized": 0.0021087309021579786,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005170223488372563,
+                "normalized": 0.004520777951323997,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017286581543574187,
+                "normalized": 0.001728420713346121,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003070623003858062,
+                "normalized": 0.002747618994499203,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "periodic_4": {
+          "blocks": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0005898392732428375,
+                "normalized": 0.0005893893609812335,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005605530431174438,
+                "normalized": 0.000560309976696771,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006291168794742243,
+                "normalized": 0.0006289412160177067,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00035000806001749354,
+                "normalized": 0.0003500159765050466,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00048392771331834004,
+                "normalized": 0.0004839275957684678,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003029197570390295,
+                "normalized": 0.0003028777480762462,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005428834878552194,
+                "normalized": 0.0005423555696801987,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004836598661111438,
+                "normalized": 0.00048340032742216256,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006229583198362972,
+                "normalized": 0.0006228515194784323,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00032789198092879514,
+                "normalized": 0.0003277640139527281,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012376139142329585,
+                "normalized": 0.001231326534380818,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003292419970572234,
+                "normalized": 0.0003285602132493937,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004337729007292422,
+                "normalized": 0.0004336681353359164,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005463159181568631,
+                "normalized": 0.0005461347746648161,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00046459439727048954,
+                "normalized": 0.00046404434212446,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00047587332489915893,
+                "normalized": 0.0004758201231883748,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00017501230356017087,
+                "normalized": 0.00017500990652765628,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024565889992988473,
+                "normalized": 0.0002456651826480562,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014382025903629628,
+                "normalized": 0.0001437440742101009,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001728981941271331,
+                "normalized": 0.0001728743812478645,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010162007034996237,
+                "normalized": 0.00010162393078020455,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.169472902001499e-05,
+                "normalized": 8.168666632701265e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005658058454413303,
+                "normalized": 0.0005647389631484412,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014726431459258208,
+                "normalized": 0.00014717034599830226,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003234819649096966,
+                "normalized": 0.0003232111779617914,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.387181432853811e-05,
+                "normalized": 9.367102827414174e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002502137119012437,
+                "normalized": 0.0002500194662213873,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002965076772857057,
+                "normalized": 0.00029611291262770026,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.018315384466131e-05,
+                "normalized": 8.01468072363733e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020492746269162382,
+                "normalized": 0.00020491982644117203,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00011057229070565796,
+                "normalized": 0.00011056277927830913,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018220934297108783,
+                "normalized": 0.00018193604889938183,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0035904105309068823,
+                "normalized": 0.0032987005674716004,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004619642417262159,
+                "normalized": 0.004614621588129413,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021950814439403647,
+                "normalized": 0.002194461628060068,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0050130198480076394,
+                "normalized": 0.004356177908592285,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002298605324671787,
+                "normalized": 0.002297708562098858,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002208718327295176,
+                "normalized": 0.002203638565723677,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005625747719682745,
+                "normalized": 0.0051037339467396815,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025350425081669316,
+                "normalized": 0.002533052573709313,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002063008348937959,
+                "normalized": 0.002062079952914948,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018253416595210212,
+                "normalized": 0.001823556581064132,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0057131936118537405,
+                "normalized": 0.005243267490051623,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.004941312826461205,
+                "normalized": 0.004237082854747499,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002693333822750694,
+                "normalized": 0.002693202652525017,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.005621420501594569,
+                "normalized": 0.005029356864027829,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0023263863123025477,
+                "normalized": 0.00232554797904772,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0033479491960081214,
+                "normalized": 0.003063678421930379,
+                "fallbacks": 0
+              }
+            ]
+          }
+        }
+      },
+      "reference_to_native": [
+        0.0,
+        0.0,
+        0.0,
+        1.8542293334308022e-05,
+        4.099748349474493e-06,
+        0.0,
+        8.145661098734335e-06,
+        0.0,
+        4.1497312383399044e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.820463111242503e-05,
+        1.1908598674931554e-06
+      ]
+    },
+    {
+      "block": 14,
+      "arrays_sha256": "f176ecb5f71ad7e3e89a725a0181082f2e23950c8ef77817f0f9c2ce8b60f62a",
+      "outcomes": {
+        "once_8": {
+          "blocks": [
+            8
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.00038045361110282085,
+                "normalized": 0.00038048701135020283,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00038377402380891223,
+                "normalized": 0.00038261713375291713,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003695718745172564,
+                "normalized": 0.0003694548885596877,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00046147762712668306,
+                "normalized": 0.00046150755642555065,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00041531099701314805,
+                "normalized": 0.00041508062860229984,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00037018190545127144,
+                "normalized": 0.00036949990128729926,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000370320855101598,
+                "normalized": 0.00037039420269833757,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002743673994679278,
+                "normalized": 0.00027450175979002605,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00034564655728946936,
+                "normalized": 0.0003456218429963441,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00036096672864857165,
+                "normalized": 0.0003609769971519984,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00048185141349115033,
+                "normalized": 0.000481805025558734,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005420633185083867,
+                "normalized": 0.0005421116987201507,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004157340934521121,
+                "normalized": 0.000415553902454996,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005750790510374218,
+                "normalized": 0.0005750595654259549,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00040185734963864284,
+                "normalized": 0.00040189864497519075,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004485535051131816,
+                "normalized": 0.000448488129342507,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00010112625226022793,
+                "normalized": 0.0001011336424324775,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010196238111438962,
+                "normalized": 0.0001019747844112554,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013089003889152833,
+                "normalized": 0.00013090593891639681,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.908200227973379e-05,
+                "normalized": 8.9019315795513e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00012353890775837535,
+                "normalized": 0.000123533379686607,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013357861697050954,
+                "normalized": 0.00013358573102122348,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019229392774921576,
+                "normalized": 0.00019228127372479108,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001124100853166656,
+                "normalized": 0.00011235057055955023,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.491918339515284e-05,
+                "normalized": 7.487375746423737e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00015730420798381464,
+                "normalized": 0.00015705847399565516,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00013364850239436563,
+                "normalized": 0.00013361850419799255,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014534967590123593,
+                "normalized": 0.00014537279321787943,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010634485700004207,
+                "normalized": 0.00010626003436383798,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014552407120366472,
+                "normalized": 0.00014554593981214642,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.236566044239834e-05,
+                "normalized": 9.242092565085978e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00011902814982269951,
+                "normalized": 0.00011895402668623162,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0011154435655505598,
+                "normalized": 0.0011151999614491754,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009362439637111779,
+                "normalized": 0.0009362018510025674,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011100928389440644,
+                "normalized": 0.001110130124824409,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002066723928560044,
+                "normalized": 0.0019805052117973948,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001312622437843196,
+                "normalized": 0.0013125258845758008,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009482182144866835,
+                "normalized": 0.0009482551447742543,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011531564316015202,
+                "normalized": 0.0011532622511709121,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.006176768692261375,
+                "normalized": 0.0028933416434803556,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0011436926402288623,
+                "normalized": 0.0011435370066015522,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009611541863419294,
+                "normalized": 0.0009606250165141224,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016640278418771958,
+                "normalized": 0.0016639315104513724,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001353505250972084,
+                "normalized": 0.0013538614734116001,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013651948238843463,
+                "normalized": 0.0013651690938765852,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0020849726825339183,
+                "normalized": 0.0020189940582279447,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0012057397137015327,
+                "normalized": 0.0012063527951255103,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001172874563604401,
+                "normalized": 0.001173124085618346,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_8_16": {
+          "blocks": [
+            8,
+            16
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0005966855241114307,
+                "normalized": 0.0005966156389119186,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004996075037704482,
+                "normalized": 0.0004984256220455124,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006097083472699088,
+                "normalized": 0.0006092675785551514,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00063958313889023,
+                "normalized": 0.0006395528486702126,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006030472388442454,
+                "normalized": 0.0006015533051549344,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004370602518213257,
+                "normalized": 0.00043700971824151854,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005403077033512743,
+                "normalized": 0.000540415935341694,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005086772906366688,
+                "normalized": 0.0005087831653795643,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004850111922387797,
+                "normalized": 0.0004845531463500759,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005135718926660365,
+                "normalized": 0.0005136691195611013,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007906236614746282,
+                "normalized": 0.0007906647369574997,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007080740200719741,
+                "normalized": 0.0007079893304990351,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000573296537567002,
+                "normalized": 0.0005732154688842251,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006905196885810915,
+                "normalized": 0.0006903158839486616,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005973879261094939,
+                "normalized": 0.0005973933785702771,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005913343851157074,
+                "normalized": 0.0005911930348294185,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00025406403296993724,
+                "normalized": 0.00025387160698825336,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019372061993986177,
+                "normalized": 0.00019359388660962262,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019308171535236255,
+                "normalized": 0.00019306472003285293,
+                "fallbacks": 0
+              },
+              {
+                "residual": 8.533109646507735e-05,
+                "normalized": 8.532925760131892e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002100658837546069,
+                "normalized": 0.00020996050142756747,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018602137978980768,
+                "normalized": 0.000186043509482025,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023536860754393689,
+                "normalized": 0.00023539282234152223,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014197032061836465,
+                "normalized": 0.00014201245958198137,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002386740141426898,
+                "normalized": 0.0002380465995326427,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017679397902714764,
+                "normalized": 0.00017643388433275382,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00027163501211103326,
+                "normalized": 0.00027136674654109293,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002200224693941374,
+                "normalized": 0.0002199932491670034,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001857113837646754,
+                "normalized": 0.00018557538058622212,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020188804159250174,
+                "normalized": 0.00020189957446735732,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017496733944660943,
+                "normalized": 0.00017493688611778364,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002366155375354667,
+                "normalized": 0.0002363564657576506,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.001871131860579092,
+                "normalized": 0.001872115643820897,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015785605794448288,
+                "normalized": 0.0015787888731148246,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016771244050592191,
+                "normalized": 0.0016728641468394159,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019249481110719165,
+                "normalized": 0.0019243969470856426,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019224192715203454,
+                "normalized": 0.0019224294993928854,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0014893824058531254,
+                "normalized": 0.0014892332622695977,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017214646336668267,
+                "normalized": 0.0017218114159549775,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.006518150104906074,
+                "normalized": 0.002783904895072004,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017679465658004656,
+                "normalized": 0.0017680890890870433,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001717241120880622,
+                "normalized": 0.0017173041371500567,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002634315906817556,
+                "normalized": 0.002592189867647258,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019841668362162368,
+                "normalized": 0.0019821104575363695,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019558612364756513,
+                "normalized": 0.001954818876433351,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0026140648837696097,
+                "normalized": 0.0025583697305481866,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002090994951883484,
+                "normalized": 0.0020916879510738005,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017608641065044051,
+                "normalized": 0.0017610974232282113,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_12_20": {
+          "blocks": [
+            12,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0007174586686519601,
+                "normalized": 0.0007178065741968371,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005407793635279081,
+                "normalized": 0.0005392639479419275,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005451710413413679,
+                "normalized": 0.0005451739080026563,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006700778505426103,
+                "normalized": 0.0006699283063397795,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006429370916855784,
+                "normalized": 0.0006429941174166284,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005098113463303653,
+                "normalized": 0.0005087324278826133,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006015959926023486,
+                "normalized": 0.0006015487518694518,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005053894026241721,
+                "normalized": 0.0005048823314273819,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006367053261174666,
+                "normalized": 0.0006367483870304435,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005966989885410578,
+                "normalized": 0.0005968396490818013,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008898901060565797,
+                "normalized": 0.0008897230075462323,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008002332063137618,
+                "normalized": 0.0008002604316704534,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006824283287293348,
+                "normalized": 0.0006824488521403246,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007191026203773595,
+                "normalized": 0.0007189786859211498,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006841371785931453,
+                "normalized": 0.0006844548899265999,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006826241009111013,
+                "normalized": 0.0006825071733882853,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00023784159904794957,
+                "normalized": 0.0002379727207423672,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00022605676538324529,
+                "normalized": 0.0002254227981927084,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020360149873719242,
+                "normalized": 0.00020350834996737458,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002510170983862609,
+                "normalized": 0.00025100467030350117,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00022346119516058663,
+                "normalized": 0.0002233235398332286,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002220830915316552,
+                "normalized": 0.00022205618934478862,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021801632072507464,
+                "normalized": 0.00021798455647283892,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017548913645902393,
+                "normalized": 0.00017528003143162254,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002629900210114938,
+                "normalized": 0.00026288890439278995,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018398892952113224,
+                "normalized": 0.00018369448515439602,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002552541804364361,
+                "normalized": 0.0002550148318936299,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00025768376342320685,
+                "normalized": 0.00025774246905271284,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002458532908885824,
+                "normalized": 0.0002456538124755181,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002522055814944341,
+                "normalized": 0.00025219268611847165,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002637112446735144,
+                "normalized": 0.00026386602859842747,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003140094328471607,
+                "normalized": 0.0003131088598088747,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0022120316175558703,
+                "normalized": 0.0022122832150815847,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001752770726999949,
+                "normalized": 0.0017505056984594117,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0020758939869770527,
+                "normalized": 0.0020761579639846433,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0020449564586079833,
+                "normalized": 0.002044731024995671,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019633530796832836,
+                "normalized": 0.0019631664405070806,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001800616344114592,
+                "normalized": 0.0018007463390222514,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019243305564970914,
+                "normalized": 0.001923831217158818,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.006374680762842095,
+                "normalized": 0.0033221406265980438,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0034814716146967612,
+                "normalized": 0.003216306701722243,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017692637115183302,
+                "normalized": 0.0017691146976720154,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0023674813718458343,
+                "normalized": 0.0023660441176211033,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002286254584818961,
+                "normalized": 0.0022868910101572614,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021663941089451076,
+                "normalized": 0.0021664291968885294,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0022286681354651045,
+                "normalized": 0.0022271381235341053,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002402448323167929,
+                "normalized": 0.0024038406405707488,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001996920590665095,
+                "normalized": 0.0019936125230969903,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "periodic_4": {
+          "blocks": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0008117186857522185,
+                "normalized": 0.0008118335426461438,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006080283253905416,
+                "normalized": 0.0006070899749340534,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006983408160226075,
+                "normalized": 0.0006979831236487047,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007565377544202281,
+                "normalized": 0.0007565038656550884,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006649469961729598,
+                "normalized": 0.0006649159589988991,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006250405198023164,
+                "normalized": 0.0006250284991440947,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007674772865891869,
+                "normalized": 0.0007672192717735746,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006173673833593658,
+                "normalized": 0.0006172583085447343,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006824616754383927,
+                "normalized": 0.0006819833778084827,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006788471639943843,
+                "normalized": 0.0006788944866971366,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009556563861326486,
+                "normalized": 0.0009553293203916942,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000848941191632104,
+                "normalized": 0.000848917729839492,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007946052362007751,
+                "normalized": 0.0007944323517333899,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009208339975987367,
+                "normalized": 0.000920543182587645,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008138247539441468,
+                "normalized": 0.000814098107085155,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007758609549326895,
+                "normalized": 0.0007759496077650199,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.0003235310630809758,
+                "normalized": 0.00032340627748130056,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00025669176503003837,
+                "normalized": 0.0002564743262871059,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00022208505725688523,
+                "normalized": 0.00022205846479272747,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002876750356304529,
+                "normalized": 0.00028756175054206495,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002872866035343638,
+                "normalized": 0.00028713490930727935,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002397052662396204,
+                "normalized": 0.00023967999159492476,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00027628462583361384,
+                "normalized": 0.0002762536061044165,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020388799108154887,
+                "normalized": 0.00020395071438043737,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00026830787774191915,
+                "normalized": 0.0002678738350900012,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023419990942417102,
+                "normalized": 0.00023407031724804374,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00036790241126392605,
+                "normalized": 0.00036742039112244246,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00029081713657562116,
+                "normalized": 0.00029089786249662,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00026843198649656046,
+                "normalized": 0.0002683294262731977,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002970330794096461,
+                "normalized": 0.0002966427922281332,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021822386927332135,
+                "normalized": 0.00021833759262249498,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003137717509517031,
+                "normalized": 0.00031340547656879744,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0028673415672255047,
+                "normalized": 0.00286887850102896,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0022492031772791484,
+                "normalized": 0.002249506231589429,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0026240921379621003,
+                "normalized": 0.00262440509358865,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0031874097055652716,
+                "normalized": 0.003138430405156115,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0027665018594647227,
+                "normalized": 0.002766157287284771,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00228308909880114,
+                "normalized": 0.0022827950991031413,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025571829897461863,
+                "normalized": 0.002557702461963276,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00656851617886935,
+                "normalized": 0.0036453738204003283,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003930701617178585,
+                "normalized": 0.003701946899694481,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002419807857283295,
+                "normalized": 0.002419572812756604,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003129674655950737,
+                "normalized": 0.0031296403596572974,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0030293508082808113,
+                "normalized": 0.003029719249121173,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002705687925168237,
+                "normalized": 0.0027056541818277994,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0033716127004952538,
+                "normalized": 0.0033344091310710893,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0032197904663907187,
+                "normalized": 0.0032204418247129152,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0026098437604612857,
+                "normalized": 0.002604994333053395,
+                "fallbacks": 0
+              }
+            ]
+          }
+        }
+      },
+      "reference_to_native": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.912382636069746e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.996105666575678e-05,
+        5.517398210679015e-06,
+        1.0867936923026151e-05,
+        0.0,
+        6.698618057146831e-07,
+        0.0
+      ]
+    },
+    {
+      "block": 14,
+      "arrays_sha256": "61a6562842b48d08257c7ed97c6eb97463ad5291cfe24aae30ea2de4d742e963",
+      "outcomes": {
+        "once_8": {
+          "blocks": [
+            8
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.00032961394224138846,
+                "normalized": 0.00032903507227270636,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00032791439052539236,
+                "normalized": 0.0003277680012615677,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003115348244603342,
+                "normalized": 0.0003112415887882826,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00045515231729227926,
+                "normalized": 0.00045517851184996637,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004399481798520302,
+                "normalized": 0.00044013747403798064,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004952481182732927,
+                "normalized": 0.0004952909519638108,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000614043064152251,
+                "normalized": 0.0006141379076822249,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00037355287023614983,
+                "normalized": 0.000373714411885273,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003194908692229219,
+                "normalized": 0.00031914596908317336,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003951129187633896,
+                "normalized": 0.00039513732705071235,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005149367039624031,
+                "normalized": 0.000514768546304735,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005390975279628956,
+                "normalized": 0.0005388362356995206,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004822947382128241,
+                "normalized": 0.0004822747439597875,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003241542250884214,
+                "normalized": 0.0003240200963572903,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0003270103312960292,
+                "normalized": 0.0003268005932309644,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000370314546740343,
+                "normalized": 0.0003703934151577189,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00013507516098590502,
+                "normalized": 0.00013507976145106965,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00010219716492444647,
+                "normalized": 0.00010210334122024085,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.586648407743757e-05,
+                "normalized": 9.587023895270403e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017420981103379387,
+                "normalized": 0.00017420461110574003,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00015567729122153477,
+                "normalized": 0.00015571421112000306,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00016815499168159573,
+                "normalized": 0.0001681954180484775,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002953811912537004,
+                "normalized": 0.000295174358000378,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000137198676337382,
+                "normalized": 0.0001372868869713722,
+                "fallbacks": 0
+              },
+              {
+                "residual": 7.426235855312271e-05,
+                "normalized": 7.42792826254534e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001886210448320687,
+                "normalized": 0.0001884235766604624,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021691262881096796,
+                "normalized": 0.00021683997696554338,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023652423081336926,
+                "normalized": 0.00023659069245349747,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00011660392761751285,
+                "normalized": 0.00011661495882415315,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00015070899050291484,
+                "normalized": 0.00015072690157314183,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014011063648767193,
+                "normalized": 0.0001401061347784692,
+                "fallbacks": 0
+              },
+              {
+                "residual": 5.400399581807153e-05,
+                "normalized": 5.4016643095432185e-05,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0009145412803021852,
+                "normalized": 0.0009146826654514458,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009810279880777385,
+                "normalized": 0.0009811386424363351,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009108248628132577,
+                "normalized": 0.000909326851196426,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015414244472676138,
+                "normalized": 0.0015417193919172322,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001253811387765361,
+                "normalized": 0.001252806735105315,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015122053417522799,
+                "normalized": 0.0015125022443309153,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016271586180854737,
+                "normalized": 0.0016273691894408875,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010722341709636463,
+                "normalized": 0.0010723160611962638,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009381418825202208,
+                "normalized": 0.0009384796067683003,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0010172663893139896,
+                "normalized": 0.0010170249822631994,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0014838592354427505,
+                "normalized": 0.0014838714100561168,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016360621428580244,
+                "normalized": 0.0016347855249585644,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013944415003667482,
+                "normalized": 0.001394475487172573,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008893486234669866,
+                "normalized": 0.0008894519721152291,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009073043603847073,
+                "normalized": 0.0009074038782529118,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008915183159400375,
+                "normalized": 0.0008915110015400297,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_8_16": {
+          "blocks": [
+            8,
+            16
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0004326806105082781,
+                "normalized": 0.00043281202134493854,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00047837033842029395,
+                "normalized": 0.0004778193346873886,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00042574051678328617,
+                "normalized": 0.00042568766532102316,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006249043281796527,
+                "normalized": 0.0006248725718005979,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015749650831664,
+                "normalized": 0.001510228443614653,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006487604482974687,
+                "normalized": 0.0006488930433054838,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000771334986585821,
+                "normalized": 0.0007707139999729866,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015942191950624816,
+                "normalized": 0.0015264146265329558,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00042801815344988237,
+                "normalized": 0.00042793328108685607,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004977061378537371,
+                "normalized": 0.0004977213271829062,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007479403895801819,
+                "normalized": 0.0007479026904168872,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006656192711743323,
+                "normalized": 0.0006654460497474787,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005722975555695333,
+                "normalized": 0.0005723552819136665,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00045271556604641,
+                "normalized": 0.0004527515293555612,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005371195498864787,
+                "normalized": 0.0005370158398559562,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00047865514191528137,
+                "normalized": 0.00047869249963029305,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.0001320361844298783,
+                "normalized": 0.00013205677293341622,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014667546900867288,
+                "normalized": 0.00014668888433658732,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001842127034351896,
+                "normalized": 0.00018421433924752402,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019636710968187353,
+                "normalized": 0.0001964206477036337,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019852346494313056,
+                "normalized": 0.0001986103876308946,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014841179837885108,
+                "normalized": 0.00014797188745171256,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00035719986273297815,
+                "normalized": 0.00035705267033030543,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018617323645832266,
+                "normalized": 0.0001862683166004568,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00014564905956136002,
+                "normalized": 0.00014565314133948486,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017957181523439898,
+                "normalized": 0.0001794966360286934,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021926892488669132,
+                "normalized": 0.00021909348531263512,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00028642393095235986,
+                "normalized": 0.00028650819821400385,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018427654222982865,
+                "normalized": 0.0001843081920850201,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023279202808332386,
+                "normalized": 0.00023274835750649098,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017041618073452696,
+                "normalized": 0.00017042675617481861,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00011658127991982269,
+                "normalized": 0.00011649536414974758,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.00129764014277138,
+                "normalized": 0.0012971627060975675,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0015046022414098347,
+                "normalized": 0.0015045511107278124,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00136614763942707,
+                "normalized": 0.0013658005126280777,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021662236474041478,
+                "normalized": 0.002165675313214088,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002498951988193109,
+                "normalized": 0.0024552395624652915,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021567007985435365,
+                "normalized": 0.0021570768584930236,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0023046673165877767,
+                "normalized": 0.002304514027514537,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016200866978566388,
+                "normalized": 0.0016181558767708753,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017787875723864973,
+                "normalized": 0.0017795211244233187,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016533651239580757,
+                "normalized": 0.0016533310461252176,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025702383858187228,
+                "normalized": 0.002566524431888714,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003610888027337626,
+                "normalized": 0.003437223944630808,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019644933653542537,
+                "normalized": 0.0019647934508163966,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013073324598788254,
+                "normalized": 0.001306071226652772,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017023664519779094,
+                "normalized": 0.0017025077229326374,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0013304984734604066,
+                "normalized": 0.0013299263513435766,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "twice_12_20": {
+          "blocks": [
+            12,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0004588610921209391,
+                "normalized": 0.0004588993134871977,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005037339935717399,
+                "normalized": 0.0005036561055385549,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0004822164947031024,
+                "normalized": 0.00048232066753267947,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007598103111522205,
+                "normalized": 0.0007598963989254193,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016407131775591035,
+                "normalized": 0.0015744313091606416,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006182559799800261,
+                "normalized": 0.0006183672838152828,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007656892720865482,
+                "normalized": 0.0007641251303917224,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005944197445453719,
+                "normalized": 0.0005947564744846466,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005069596334580736,
+                "normalized": 0.0005069451327655505,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000573939058253412,
+                "normalized": 0.0005739182343384541,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008541963234706506,
+                "normalized": 0.0008541561816621973,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0007678716770112814,
+                "normalized": 0.0007677999185412436,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006912300049255775,
+                "normalized": 0.0006912087376743031,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000458192596582379,
+                "normalized": 0.000458068480652979,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005659471502369087,
+                "normalized": 0.0005657406586307552,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005294139833838865,
+                "normalized": 0.0005293962816477723,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.00012729898220212492,
+                "normalized": 0.00012733741869328563,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018002793015808635,
+                "normalized": 0.00018004300083372654,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00017060326762109528,
+                "normalized": 0.0001705883053276907,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00030095425598336236,
+                "normalized": 0.0003010165221264597,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018070681141638836,
+                "normalized": 0.00018077024373719768,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00025815655017847076,
+                "normalized": 0.00025784470572234246,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002578885948715929,
+                "normalized": 0.00025786934923880084,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021687011026267632,
+                "normalized": 0.0002168445812229571,
+                "fallbacks": 0
+              },
+              {
+                "residual": 9.965789811544387e-05,
+                "normalized": 9.961728231112892e-05,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021826607335666392,
+                "normalized": 0.0002182176984611674,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00030666549195167196,
+                "normalized": 0.00030659792340150796,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00024058502930364794,
+                "normalized": 0.00024066402229140746,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001752346807602408,
+                "normalized": 0.00017496089142628578,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002277719939772897,
+                "normalized": 0.00022781100087755334,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020848594413523642,
+                "normalized": 0.0002084641878591019,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00019438710122174338,
+                "normalized": 0.00019442651550556018,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0016454762099211784,
+                "normalized": 0.0016454899756732494,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0017893558120278324,
+                "normalized": 0.0017891081863937012,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0033030629945962767,
+                "normalized": 0.003068600893780687,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025767928999282127,
+                "normalized": 0.002529400796808364,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002038714596250803,
+                "normalized": 0.00203798949707182,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0022606867030099845,
+                "normalized": 0.002259475701290957,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0024381303123566776,
+                "normalized": 0.0024381585828595607,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002514802516279577,
+                "normalized": 0.0024657748201034157,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001798984783585116,
+                "normalized": 0.001796785769607962,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0018088057391788238,
+                "normalized": 0.0018080377889431191,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0026053102838134506,
+                "normalized": 0.002604545558439993,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0027336815933258376,
+                "normalized": 0.002734359060938593,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002307625441872261,
+                "normalized": 0.002307522106587331,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.001712699409501427,
+                "normalized": 0.0017124141505447167,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019677852710320836,
+                "normalized": 0.001964871783980622,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016247455357637657,
+                "normalized": 0.0016244889240901693,
+                "fallbacks": 0
+              }
+            ]
+          }
+        },
+        "periodic_4": {
+          "blocks": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "modes": {
+            "bf16": [
+              {
+                "residual": 0.0005647094997558852,
+                "normalized": 0.0005647953587970618,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005617713063053356,
+                "normalized": 0.0005617816561799187,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006047118909199617,
+                "normalized": 0.0006043680397048573,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000844575398392682,
+                "normalized": 0.0008440011510610167,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0016641837645453596,
+                "normalized": 0.0016035061158657352,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000806469236113845,
+                "normalized": 0.000806358497997867,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009055214991285179,
+                "normalized": 0.0009053547101207917,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006803750231543675,
+                "normalized": 0.000679919202583002,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006699870094534305,
+                "normalized": 0.0006700390453605537,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0006069255292195929,
+                "normalized": 0.0006066258294790285,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0009297044680901648,
+                "normalized": 0.0009294688834538378,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008957295677191751,
+                "normalized": 0.0008957491316924937,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0008358511672742377,
+                "normalized": 0.0008358864795604712,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005541756555833161,
+                "normalized": 0.0005535981478566351,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005992353567533267,
+                "normalized": 0.0005986793713891337,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0005523629424529732,
+                "normalized": 0.0005512582281622369,
+                "fallbacks": 0
+              }
+            ],
+            "fp16": [
+              {
+                "residual": 0.0001348520746665934,
+                "normalized": 0.00013489217295488106,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018713223060720324,
+                "normalized": 0.00018715616831083712,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0001709680972654832,
+                "normalized": 0.00017081955810249253,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000357821291196102,
+                "normalized": 0.0003577627405625159,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002560589828103249,
+                "normalized": 0.0002561398260363531,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002846487454006855,
+                "normalized": 0.0002846634058226215,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002936534674188732,
+                "normalized": 0.0002934859418653596,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00021902195534710404,
+                "normalized": 0.0002191538440870218,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020804176073638392,
+                "normalized": 0.00020809626262741649,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023877140568174518,
+                "normalized": 0.00023878983748597626,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00023971251633426134,
+                "normalized": 0.00023966245485181192,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00029944508042331906,
+                "normalized": 0.0002991927044243599,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0002773763894425678,
+                "normalized": 0.00027742258436168224,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00018592872323451394,
+                "normalized": 0.00018592585006736476,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.000246839077808111,
+                "normalized": 0.00024687371839930683,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00020912723426948462,
+                "normalized": 0.0002091943391746612,
+                "fallbacks": 0
+              }
+            ],
+            "int8": [
+              {
+                "residual": 0.0019772638061647664,
+                "normalized": 0.0019772165944092167,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0021995063499620883,
+                "normalized": 0.002199737137322475,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0020865562532776587,
+                "normalized": 0.002085736674693343,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0030556278926644155,
+                "normalized": 0.0030537404432276574,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0028428472829626957,
+                "normalized": 0.0028441688043109935,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00306667234955776,
+                "normalized": 0.003066548139187805,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.003187323396692242,
+                "normalized": 0.003187507969066251,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002544853054833777,
+                "normalized": 0.0025465707635227573,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0024128879155425175,
+                "normalized": 0.0024139572539469507,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0025103880671803313,
+                "normalized": 0.002510138225214719,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.00359193111143171,
+                "normalized": 0.0035899453365532104,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0034530903193941815,
+                "normalized": 0.003454398857724996,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0028675357205348376,
+                "normalized": 0.002867481048086206,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.002095389167175716,
+                "normalized": 0.0020957221884174582,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0024744036515312803,
+                "normalized": 0.0024710274695025026,
+                "fallbacks": 0
+              },
+              {
+                "residual": 0.0019572684439234083,
+                "normalized": 0.001957789026040505,
+                "fallbacks": 0
+              }
+            ]
+          }
+        }
+      },
+      "reference_to_native": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.092965019583562e-05,
+        0.0,
+        0.0,
+        2.3572751451665437e-05,
+        0.0,
+        0.0,
+        9.247084346792512e-06,
+        0.0,
+        0.0,
+        0.0,
+        4.0006092645104515e-05,
+        4.541393229020718e-05
+      ]
+    }
+  ]
+}

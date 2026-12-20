@@ -24,13 +24,13 @@ TENSOR = "decoder.conv_in.weight"
 DESCRIPTOR = dict(dtype="F32", shape=[1024, 32, 3, 3], data_offsets=[4096, 1183744])
 
 
-def read_range(url, start, end, *, maximum, opener=urlopen):
+def read_range(url, start, end, *, maximum, opener=urlopen, total_bytes=TOTAL_BYTES):
     length = end - start + 1
-    if start < 0 or length < 1 or length > maximum or end >= TOTAL_BYTES:
+    if start < 0 or length < 1 or length > maximum or end >= total_bytes:
         raise ValueError("range exceeds its fixed acquisition budget")
     request = Request(url, headers={"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"})
     with opener(request, timeout=20) as response:
-        expected = f"bytes {start}-{end}/{TOTAL_BYTES}"
+        expected = f"bytes {start}-{end}/{total_bytes}"
         if response.status != 206 or response.headers.get("Content-Range") != expected:
             raise ValueError("server did not honor the exact bounded range")
         if int(response.headers.get("Content-Length", -1)) != length:

@@ -347,6 +347,12 @@ through their downstream QKV receiver. An early tile and a
 reusable normalized-row buffer expose a crossover between
 first-tile and final-export deadlines.
 
+[SANA FC2 feedback precision](statistics/2026-12-20-sana-fc2-feedback-precision/README.md)
+authenticates two bounded native weight slices and checks the same
+two-write layout used in the SANA cohort study. FP16 and BF16 pass the
+stricter 1/256 local residual and centered-normalization controls
+on the sampled rows.
+
 [SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first matrix-path reader exact and tests narrowing for the
 remaining rounded skip-add. The unconstrained finite continuation
