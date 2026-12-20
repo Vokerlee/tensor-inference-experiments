@@ -1,0 +1,99 @@
+name: Temporary contract address windows
+on:
+    push:
+        branches: [verify/contract-address-windows-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                case: [sana, sdxl, attention]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/statistics/2026-12-16-attention-common-path-guard/
+                      /reports/statistics/2026-12-16-attention-joint-packets/
+                      /reports/statistics/2026-12-19-attention-prefetch-lead/result.json
+                      /reports/statistics/2026-12-20-attention-late-reader/result.json
+                      /reports/statistics/2026-12-20-gradient-result-port/result.json
+                      /reports/statistics/2026-12-20-range-ownership-handoff/sdxl.json.gz
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-sana-qkv-boundary-exchange/result.json.gz
+                      /reports/statistics/2026-12-20-sana-qkv-lease-reuse/result.json.gz
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+                      /reports/statistics/2026-12-20-sdxl-neighbor-range-migration/result.json.gz
+                      /reports/statistics/2026-12-20-sdxl-result-slot-credit/result.json.gz
+                      /scripts/audit_attention_shared_staging.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/compare_attention_joint_decision.py
+                      /scripts/compare_attention_late_reader.py
+                      /scripts/compare_attention_prefetch_lead.py
+                      /scripts/compare_attention_protected_path.py
+                      /scripts/compare_compulsory_graph_cuts.py
+                      /scripts/compare_contract_address_windows.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_k_span_feedback.py
+                      /scripts/residual_layer_placement.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/sana_cohort_qkv_release.py
+                      /scripts/sana_feedback_resource_sensitivity.py
+                      /scripts/sana_native_receiver.py
+                      /scripts/sana_ordered_consumer.py
+                      /scripts/sana_qkv_boundary_exchange.py
+                      /scripts/sana_qkv_lease_reuse.py
+                      /scripts/sana_retained_qkv.py
+                      /scripts/sdxl_groupnorm_prefix_calendar.py
+                      /scripts/sdxl_groupnorm_prefix_window.py
+                      /scripts/sdxl_neighbor_range_migration.py
+                      /scripts/sdxl_partial_result_release.py
+                      /scripts/sdxl_prefix_queue_observation.py
+                      /scripts/sdxl_result_slot_credit.py
+                      /scripts/sdxl_shortcut_layer_calendar.py
+                      /scripts/sdxl_shortcut_retention_frontier.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/wan_subframe_last_read.py
+                      /scripts/wan_window_reader_calendar.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+            - name: Compare rejection proofs and exact archived witnesses
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/compare_contract_address_windows.py --case ${{ matrix.case }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: contract-address-windows-${{ matrix.case }}
+                  path: /tmp/result.json
