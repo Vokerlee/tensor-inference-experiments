@@ -453,6 +453,13 @@ does not preserve the accepted certificate.
 freezes the full selector across five additional heads. No independent
 head needs the protected menu. All held refusals occur in the original
 numerical certificate, even though measured replacement error fits.
+The [LTX panel certificate](statistics/2026-12-20-ltx-panel-error-certificate/README.md)
+checks the same loss of admissibility on connected SiLU and Conv3D
+with weights-only bounds. At 1,664 B the two held cuts have 38 and
+16 exact feasible fixed masks. Even all panel overlaps certify
+zero before rounding, while the independent sum of the actual
+panel response norms passes before rounding for every local
+candidate. The BF16 cast then removes 358 and 363 passes.
 
 [Certified static P/V fallback](statistics/2026-12-20-attention-static-guards/README.md)
 matches the previous protected acceptance on case 21 with a fixed
