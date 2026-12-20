@@ -1,0 +1,39 @@
+name: Wan retained inverse state
+on:
+    push:
+        branches:
+            - ci/wan-inverse-shared-state-*
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-inverse-shared-state.yml
+                      /scripts/
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-00[69][03478].npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer01[478]-weights.npz
+            - run: python3 -m pip install numpy==2.5.4
+            - name: Replay numerical receivers and physical calendars
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  python3 scripts/wan_inverse_shared_state.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: wan-inverse-shared-state
+                  path: result.json
+                  retention-days: 7
