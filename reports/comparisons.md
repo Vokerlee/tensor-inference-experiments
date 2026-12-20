@@ -797,6 +797,12 @@ tested loss templates. The template certificate retains the previous
 stripe layout. Arbitrary unknown support and values force all bands
 exact in the tested format menu. Timely disclosure of a sparse-only
 support permits discarding the groups without a late reader.
+[Gradient row projection](statistics/2026-12-20-gradient-projection-retention/README.md)
+checks whether two scalar-mixed gradient templates imply an affordable
+common row basis. Both templates span all 48 rows. The rank-16
+projected state fails all held rounded queries, while the static
+stripe layout meets the same threshold at a smaller activation peak.
+The fixed late GEMM still occupies one K128 group.
 [Reversible gradient retention](statistics/2026-12-20-gradient-reversible-retention/README.md)
 keeps the original BF16 operands available to the arbitrary late
 receiver. Slabs recover the packet alignment overhead, but the
