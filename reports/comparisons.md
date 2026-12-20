@@ -291,6 +291,11 @@ keeps the original BF16 operands available to the arbitrary late
 receiver. Slabs recover the packet alignment overhead, but the
 next raw group's coexistence with its packed destination exceeds
 the arena even with the fused gather assumption.
+[Streamed producer landing](statistics/2026-12-20-gradient-streamed-landing/README.md)
+reuses the reversible packet format and changes the early FC2 traversal.
+Two-row ingress and separate FP32 feedback make the exact no-backing
+variant feasible. A finite calendar charges array reprogramming and
+two-slot overlap in the same static raw-with-backing comparison.
 The [finite panel comparison](statistics/2026-12-19-panel-hint-receiver/README.md)
 replaces the fixed activation placements above with unrestricted state
 encoding on a shared matrix stream. Switching from ReLU to centered
