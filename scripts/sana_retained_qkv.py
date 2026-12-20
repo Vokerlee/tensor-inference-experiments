@@ -167,7 +167,8 @@ def inventory_check(cal, shape, comparison, retained, group_width):
         local = max(0, min(last, retained) - first)
         retained_hits += local
         backing_hits += last - first - local
-    assert cal.bytes["qkv_lhs"] == (groups_count * (shape.rows - retained) - backing_hits) * row_bytes
+    rehomed = cal.bytes["qkv_reclaimed_load"]
+    assert cal.bytes["qkv_lhs"] + rehomed == (groups_count * (shape.rows - retained) - backing_hits) * row_bytes
     assert cal.bytes["retained_norm_load"] == (groups_count * retained - retained_hits) * row_bytes
     assert cal.bytes["qkv_rhs"] == 3 * panels**2 * RHS_BLOCK
     matrix_tiles = len(groups(shape.rows, TILE))
