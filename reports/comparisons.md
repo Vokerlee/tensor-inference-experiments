@@ -80,6 +80,13 @@ a fallback priced at direct INT8 catches the ideal choice.
 | [LTX decision timing](statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](statistics/2026-12-18-ltx-before-gemm-observers/README.md) | Start with known eligibility for im2col and Winograd. Then fit decisions on four operators and hold out the fifth in rotation. Every tested score family accepts at least one invalid region. The operators come from one capture. |
 | [Wan overlap](statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](statistics/2026-12-18-overlap-rounding-support/README.md) → [address deadlines](statistics/2026-12-18-overlap-address-deadline/README.md) | Separate disagreement between uses of a shared value from the lost original value. Hold codes fixed and vary which addresses can still be inspected. This is a separate ambiguity test. It supplies no accuracy estimate for LTX. |
 
+[Physical format admission before SiLU](statistics/2026-12-20-ltx-silu-order-format/README.md)
+prices exact exponent packets and conservative narrow choices under
+the same landing budget. A suffix-aware choice makes space for
+253 of 320 archived rows at the tighter slow-ingress profile.
+Shorter arrival gaps exclude the gain before the numerical test,
+and 256-byte alignment removes the narrow transport benefit.
+
 ## Can a vector stage read the working storage in place?
 
 The [in-place pair replay](statistics/2026-12-19-inverse-pair-reuse/README.md)
