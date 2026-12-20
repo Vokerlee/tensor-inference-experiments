@@ -37,7 +37,7 @@ def spectral_upper(matrix):
     return max(sum(abs(dot(row, other)) for other in matrix) for row in matrix)
 
 
-def projection_choice(base, slope, unit, interval, budget):
+def projection_choice(base, slope, unit, interval, budget, components=COMPONENTS):
     pivot = nearest_integer(sum(interval)*PIVOTS / 2)
     center = F(pivot, PIVOTS)
     rounded_base = [round_binary(value, unit, 24) for value in base]
@@ -47,7 +47,7 @@ def projection_choice(base, slope, unit, interval, budget):
     reference = [u + v*pivot//PIVOTS for u, v in zip(base, slope, strict=True)]
     candidate = [u + nearest_integer(F(v*pivot, PIVOTS)) for u, v in zip(rounded_base, rounded_slope, strict=True)]
     output = HEAD_BYTES, "raw-bf16"
-    for intercept, gradient in COMPONENTS:
+    for intercept, gradient in components:
         width = storage(intercept, 128) + storage(gradient, 128)
         if width >= output[0]:
             continue
@@ -249,6 +249,9 @@ class Service:
         self.vector = tick + duration, action, row
         self.stats["vector_ticks"] += duration
 
+    def encoding_work(self, row):
+        return 128 + len(COMPONENTS) * 5 * 128
+
     def start(self, tick):
         scalar = self.scalar_ready is not None and tick >= self.scalar_ready
         if self.matrix is None:
@@ -285,7 +288,7 @@ class Service:
             if self.used + extra <= self.cap:
                 # Enumerating each format requires two residual energies
                 # and the cross product, plus intercept formation.
-                self.vector_start(tick, "encode", row, 128 + len(COMPONENTS)*5*128)
+                self.vector_start(tick, "encode", row, self.encoding_work(row))
                 self.stats["wide_pair_read_bytes"] += WIDE_PAIR
                 self.stats["state_write_bytes"] += extra or (size if size < HEAD_BYTES else 0)
                 return

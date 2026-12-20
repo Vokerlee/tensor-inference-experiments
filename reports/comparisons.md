@@ -268,6 +268,12 @@ feedback. Covered suffix bounds never authorize it. The oracle
 can save at most one tick in the fixed calendar and leaves the peak
 reservation unchanged.
 
+[Fixed GRN tail formats](statistics/2026-12-20-grn-fixed-format-tail/README.md)
+prices one certificate against the six-format search in the paid GRN
+producer calendar. The cheaper check frees 25 ticks inside the window,
+and a common recipe matches the mixed oracle on the sampled blocks.
+An equally fast narrower recipe on block 0 falls back on held blocks.
+
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to
 compare one-beat formats. The placement of feedback writes
