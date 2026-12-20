@@ -71,6 +71,12 @@ hold early codes fixed and compare feasible plans after RMSNorm or temporal
 contrast. Matched residual sums can hide a change in minimum matrix issues.
 With the raw source retained, the tested calendars give no corresponding
 deadline gap. Releasing it removes the common action in some regions.
+[Paid Wan endpoint paths](statistics/2026-12-20-wan-endpoint-paid-paths/README.md)
+replace the direct INT8 timing proxy with K256 issue, format work,
+source reads and an explicit contrast reader. At both prices the
+endpoint-only ambiguity survives for one region, but with raw retained
+wide direct beats the narrow choices in both paid profiles. A backed
+exact fallback misses the required shared prefix at the faster ingress.
 
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
