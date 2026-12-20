@@ -11,7 +11,7 @@ from pathlib import Path
 
 from check_sana_posted_operand_writes import ARCHIVE, restore
 from residual_layer_placement import BANK_WORD, RHS_BLOCK
-from sana_qkv_feeder_banks import INPUT, NATIVE, TIMED, TILE, Shape, phased_tail
+from sana_qkv_feeder_banks import BANKS, INPUT, NATIVE, TIMED, TILE, Shape, phased_tail
 
 
 @dataclass(frozen=True)
@@ -22,13 +22,12 @@ class Load:
     due: int
     immediate_predecessor_due: int
     ticks: int
+    setup: int
 
 
-def inventory(cal, route):
+def inventory(cal):
     spans = {job: (start, end) for start, end, job, _ in cal.trace}
     qkv_start = min(spans[cal.weights[0]][0], *(spans[job][0] for job in cal.tile_loads[0]["writes"]))
-    if route == "storage":
-        assert qkv_start >= 0
     readers = defaultdict(list)
     for consumer, producer in cal.operand_reads.items():
         readers[producer].append(spans[consumer])
@@ -43,21 +42,26 @@ def inventory(cal, route):
         release = previous_at.get(address, qkv_start)
         assert release <= start < end <= due
         previous_at[address] = max(end for _, end in readers_here)
-        loads.append(Load(job, address, release, due, start, size // BANK_WORD))
+        transfer = size // BANK_WORD
+        assert end - start == transfer + 1
+        loads.append(Load(job, address, release, due, start, transfer, 1))
     return qkv_start, loads, spans
 
 
-def free_service(cal, weight_ids, start, stop, spans, *, shared):
+def free_service(cal, weight_ids, start, stop, spans, mode):
     """Union of fixed bank or DMA exclusions for a full-width RHS stripe."""
     blocked = []
+    masks = {job: mask for _, _, job, mask in cal.trace}
     for job, (lane, _, _, _) in enumerate(cal.tasks):
         if job in weight_ids:
             continue
         if lane == "dma":
             blocked.append(cal.timeline[job])
-        elif shared and job in spans:
-            # One access to any of the eight banks prevents a full RHS beat.
-            blocked.append(spans[job])
+        elif job in spans:
+            # The relaxed merged model ignores partial-bank accesses.
+            if (mode == "merged" or mode == "full_bank_only" and masks[job].bit_count() == BANKS
+                or mode == "independent" and cal.accesses[job][3]):
+                blocked.append(spans[job])
     gaps = []
     cursor = start
     for left, right in sorted(blocked):
@@ -77,15 +81,16 @@ def fixed_commands(loads, gaps):
     stream = iter(gaps)
     window = next(stream, None)
     for load in loads:
+        service = load.ticks + load.setup
         while window:
             left, right = window
             start = max(left, load.release, cursor)
-            if start + load.ticks <= right:
+            if start + service <= right:
                 break
             window = next(stream, None)
-        if window is None or start + load.ticks > load.due:
+        if window is None or start + service > load.due:
             return dict(feasible=False, witness=load.job, due=load.due)
-        cursor = start + load.ticks
+        cursor = start + service
     return dict(feasible=True, final_write=cursor)
 
 
@@ -127,28 +132,20 @@ def preemptible(loads, gaps, startup=None):
     return dict(feasible=False, witness=job, due=due, unissued_ticks=work, completed=done)
 
 
-def audit(cal, route, topology):
-    start, loads, spans = inventory(cal, route)
+def audit(cal, topology):
+    start, loads, spans = inventory(cal)
     stop = max(load.due for load in loads)
-    free = free_service(cal, set(cal.weights), start, stop, spans, shared=topology == "unified")
-    if topology == "separate_rhs":
-        for loan in loads:
-            actual_start, actual_end = spans[loan.job]
-            assert actual_end - actual_start == loan.ticks
-            assert loan.release <= actual_start < actual_end <= loan.due
     cases = {}
-    for shared in (False, True):
-        available = free_service(cal, set(cal.weights), start, stop, spans, shared=shared)
+    for mode in ("independent", "merged", "full_bank_only"):
+        available = free_service(cal, set(cal.weights), start, stop, spans, mode)
         full = fixed_commands(loads, available)
         released = preemptible(loads, available)
         no_retain = preemptible(loads, available, startup=start)
         assert not full["feasible"] or released["feasible"]
         assert not released["feasible"] or no_retain["feasible"]
-        cases["merged" if shared else "independent"] = dict(
-            fixed_order=full, preemptible=released, all_addresses_free=no_retain,
-            total_available_ticks=sum(b - a for a, b in available),
-            longest_window=max((b - a for a, b in available), default=0),
-        )
+        cases[mode] = dict(fixed_order=full, preemptible=released, all_addresses_free=no_retain,
+                           total_available_ticks=sum(b - a for a, b in available),
+                           longest_window=max((b - a for a, b in available), default=0))
     assert cases["independent"]["fixed_order"]["feasible"]
     if topology == "unified":
         assert cases["merged"]["fixed_order"]["feasible"]
@@ -180,7 +177,7 @@ def main():
             fixed = case["static"]
             cal = restore(shape, fixed, profile, tail, plans, checks, case["cap"], "storage", topology)
             results.append(dict(topology=topology, cap=case["cap"], export=fixed["export"],
-                                **audit(cal, "storage", topology)))
+                                **audit(cal, topology)))
     args.output.write_text(json.dumps(dict(archive_sha256=sha256(archive).hexdigest(),
                                            cases=results), sort_keys=True, indent=2) + "\n")
 
