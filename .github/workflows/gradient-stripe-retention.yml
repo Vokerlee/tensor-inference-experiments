@@ -1,0 +1,56 @@
+name: Gradient stripe retention
+run-name: Gradient stripe retention
+
+on:
+    push:
+        branches:
+            - ci/gradient-stripe-retention-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            PYTHONPATH: scripts
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/gradient-stripe-retention.yml
+                      /scripts/gradient_stripe_retention.py
+                      /scripts/research_log_capsule.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-18-weight-aligned-pilot-cut/replay.py
+                      /reports/statistics/2026-12-18-shared-activation-late-gradient/replay.py
+                      /reports/statistics/2026-12-18-shared-activation-late-gradient/evidence.zip
+                      /reports/statistics/2026-12-18-shared-activation-hint-release/replay.py
+                      /reports/statistics/2026-12-18-shared-activation-hint-release/evidence.zip
+                      /reports/statistics/2026-12-18-shared-activation-hint-transfer/replay.py
+                      /reports/statistics/2026-12-18-shared-activation-hint-transfer/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Price retention for the exact and approximate receivers
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/gradient_stripe_retention.py --output results/gradient-stripe-retention/result.json
+            - name: Preserve choices and witnesses
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/gradient-stripe-retention ]]; then
+                      python scripts/research_log_capsule.py results/gradient-stripe-retention
+                  fi
