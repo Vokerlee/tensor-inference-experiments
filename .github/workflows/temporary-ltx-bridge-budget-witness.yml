@@ -1,0 +1,42 @@
+name: LTX normalization bridge RHS prefetch
+on:
+    push:
+        branches: [verify/ltx-bridge-budget-witness-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                resolution: [256]
+                rhs: [256]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-ltx-decoder-bank-transfer/result.json.gz
+                      /reports/statistics/2026-12-20-ltx-spatial-pair-service/result.json.gz
+                      /reports/statistics/2026-12-20-ltx-nonstallable-ingress/result-128.json
+                      /reports/statistics/2026-12-20-ltx-nonstallable-ingress/result-256.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay the fixed pair and audit storage credits
+              run: |
+                  python -m pip install numpy==2.5.4
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_ltx_bridge_rhs_prefetch.py --budget-witness --resolution ${{ matrix.resolution }} --rhs-rate "${{ matrix.rhs }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: ltx-${{ matrix.resolution }}-${{ matrix.rhs }}
+                  path: /tmp/result.json

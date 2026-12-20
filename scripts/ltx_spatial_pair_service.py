@@ -154,7 +154,7 @@ def prepare(patches, schedule, groups, transform_ticks, planes, budget, *, admis
     return available, raw_peak(reservation)
 
 
-def issue(available, blocks, order, credit, cold, result_rate):
+def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_PORT, prefill_ticks=0):
     """Compare two static traversals with a finite prefetch ring."""
     panels, planes, patches = CHANNELS // N, blocks, len(available)
     if order == "plane-major":
@@ -163,14 +163,16 @@ def issue(available, blocks, order, credit, cold, result_rate):
     else:
         requests = [(plane, panel, group) for group in range(PARTS) for plane in range(planes)
                     for panel in range(panels)]
+    rhs_ticks = div_up(RHS, rhs_rate)
+    prefilled = min(credit, prefill_ticks // rhs_ticks) if cold else 0
     rhs_free = array_free = returns = 0
     released = []
     feedback_ticks = div_up(RETURN, result_rate)
     spilled = 0
     accounts = Counter()
     for i, (plane, panel, group) in enumerate(requests):
-        if cold:
-            rhs_free = max(rhs_free, released[i - credit] if i >= credit else 0) + div_up(RHS, RHS_PORT)
+        if cold and i >= prefilled:
+            rhs_free = max(rhs_free, released[i - credit] if i >= credit else 0) + rhs_ticks
         assert accounts[plane, panel] == group
         accounts[plane, panel] += 1
         first = max(array_free, rhs_free)
@@ -189,11 +191,13 @@ def issue(available, blocks, order, credit, cold, result_rate):
         released.append(first)
     assert all(group == PARTS for group in accounts.values())
     return dict(finish=max(array_free, returns), issue_count=len(requests) * patches,
-                metadata_feedback_bytes=spilled, rhs_blocks=len(requests))
+                metadata_feedback_bytes=spilled, rhs_blocks=len(requests),
+                **({"prefilled_rhs": prefilled} if prefill_ticks else {}))
 
 
 def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
-          *, schedule=None, argument_limit=ARENA, direct_capture=None):
+          *, schedule=None, argument_limit=ARENA, direct_capture=None,
+          rhs_rate=RHS_PORT, prefill_ticks=0):
     if schedule is None and direct_capture is None:
         schedule = source_schedule(mode, k_groups())
     encoded = patches * PARTS * planes * LHS
@@ -220,7 +224,7 @@ def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inv
         return None
     result_space = planes * patches * CHANNELS * FP32_BYTES + patches * 16 * CHANNELS * FP32_BYTES + residual_bytes
     assert result_space <= ARENA
-    menus = {order: issue(available, planes, order, credit, cold, WIDTH)
+    menus = {order: issue(available, planes, order, credit, cold, WIDTH, rhs_rate=rhs_rate, prefill_ticks=prefill_ticks)
              for order in ("plane-major", "K-major")}
     assert all(r["issue_count"] * total_patches == call["dense_issue_ticks"] * patches for r in menus.values())
     assert all(r["rhs_blocks"] * RHS == call["cold_rhs_bytes"] for r in menus.values())
@@ -235,7 +239,8 @@ def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inv
 
 
 def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
-          *, schedule=None, argument_limit=ARENA, direct_capture=None):
+          *, schedule=None, argument_limit=ARENA, direct_capture=None,
+          rhs_rate=RHS_PORT, prefill_ticks=0):
     result_per_patch = (planes + 16) * CHANNELS * FP32_BYTES
     limit = min(patches, (ARENA - residual_bytes) // result_per_patch)
     candidates = []
@@ -243,12 +248,14 @@ def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, res
     for size in range(1, limit + 1):
         widths = [min(size, patches - i) for i in range(0, patches, size)]
         plan = []
-        for width in widths:
-            if width not in cache:
-                cache[width] = batch(call, width, patches, mode, cold, planes, transform_ticks, inverse_ticks,
-                                     residual_bytes, schedule=schedule, argument_limit=argument_limit,
-                                     direct_capture=direct_capture)
-            plan.append(cache[width])
+        for i, width in enumerate(widths):
+            lead = prefill_ticks if i == 0 else 0
+            key = width, lead
+            if key not in cache:
+                cache[key] = batch(call, width, patches, mode, cold, planes, transform_ticks, inverse_ticks,
+                                   residual_bytes, schedule=schedule, argument_limit=argument_limit,
+                                   direct_capture=direct_capture, rhs_rate=rhs_rate, prefill_ticks=lead)
+            plan.append(cache[key])
         if any(row is None for row in plan):
             continue
         candidates.append(dict(finish=sum(row["finish"] for row in plan),
