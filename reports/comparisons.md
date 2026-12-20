@@ -789,6 +789,13 @@ than 12 sender blocks or less than eight ticks of lead exclude a
 strict transport win. Reoptimized masks find a one-tick gain at
 that threshold; prior masks do not. Frozen winning masks certify
 six of twelve eligible held rows.
+[Natural exact V readers](statistics/2026-12-20-attention-rank-reader-retention/README.md)
+checks all 144 DINOv3 head cases. Dense zero support occurs only in
+the first sampled block. It can reduce a delayed value reservation,
+while ideal eager dense consumption uses less capacity at 512.
+A separately ranked operator gets genuine dynamic support but
+generally changes the dense output.
+
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
