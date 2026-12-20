@@ -158,12 +158,12 @@ def addresses(model, mode, witness):
     return place_intervals(physical, model.capacity)
 
 
-def evaluate(case, archive):
+def evaluate(case, archive, modes):
     models = [make_model(case, sizes=archive[k]) for k in ("original", "replaced")]
     deadlines = archive["optimum"]
     assert [row.solve()["finish"] for row in models] == deadlines
     result = {}
-    for mode in MODES_INTAKE:
+    for mode in modes:
         ceiling = max(deadlines) + models[0].pitch
         tables, states = zip(*(solve(model, mode, ceiling) for model in models), strict=True)
         shared = set(tables[0]) & set(tables[1])
@@ -195,14 +195,17 @@ def evaluate(case, archive):
                             tried=tested)
         print(case["read_port"], mode, "optimum", optimal, "static", result[mode]["logical"],
               "addresses", tested[-1], flush=True)
-    assert result["burst"]["optimum"] == deadlines
-    assert result["staged"]["objective"] <= result["reserved"]["objective"]
+    if "burst" in result:
+        assert result["burst"]["optimum"] == deadlines
+    if "staged" in result and "reserved" in result:
+        assert result["staged"]["objective"] <= result["reserved"]["objective"]
     return dict(deadlines=deadlines, modes=result)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--read-port", type=int, required=True, choices=(32, 128))
+    parser.add_argument("--mode", choices=MODES_INTAKE)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     source, control = PARENT.read_bytes(), DEADLINES.read_bytes()
@@ -210,7 +213,8 @@ def main():
     case = next(row for row in cases if row["read_port"] == args.read_port and row["triple_changed"])
     comparison = json.loads(gzip.decompress(control))[str(args.read_port)]["synthetic_prefix"]
     archive = next(row for row in comparison if row["equal_frames"] == FRAME)
-    evidence = evaluate(case, archive)
+    modes = (args.mode,) if args.mode else MODES_INTAKE
+    evidence = evaluate(case, archive, modes)
     args.output.write_text(json.dumps(dict(parent=sha256(source).hexdigest(),
                                            control=sha256(control).hexdigest(),
                                            read_port=args.read_port, **evidence)) + "\n")
