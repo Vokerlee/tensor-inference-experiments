@@ -1,0 +1,33 @@
+name: Wan causal prefix verification
+
+on:
+    push:
+        branches: [verify/wan-causal-prefix-*]
+
+permissions:
+    contents: read
+
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /data/directional-wan-observer-20261217/protocol.json
+                      /reports/statistics/2026-12-17-learned-wan-receiver-admission/evidence.zip
+                      /reports/statistics/2026-12-17-directional-wan-observer/evidence.zip
+            - name: Price observed wide prefixes
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 125
+                  timeout 150s python3 scripts/compare_wan_causal_prefix.py --output /tmp/wan-causal-prefix.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: wan-causal-prefix
+                  path: /tmp/wan-causal-prefix.json
