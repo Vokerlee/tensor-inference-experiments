@@ -35,10 +35,15 @@ def frame_work(model, state, frame, reads, may_pack_earlier):
     return min(reads * raw_read, setup + reads * packed_read)
 
 
-def work_completion(model, state, windows):
+def work_completion(model, state, windows, *, forced_backing=False):
     """Lower bound by work still compulsory at one or more intake cuts."""
     admitted, done, _, _ = state
     all_releases = graph_releases(model)
+    if forced_backing:
+        assert admitted < FRAMES
+        if model.live(state) + RAW_FRAME > model.capacity:
+            landed, done, packed, backed = state
+            state = (landed, done, packed, backed | (1 << landed))
     best = None
     for anchor in range(admitted, FRAMES + 1 if windows else admitted + 1):
         if anchor == admitted:
@@ -81,11 +86,13 @@ def evaluate(case, archive):
     for state in frontier:
         aggregate = [work_completion(model, state, False) for model in models]
         windows = [work_completion(model, state, True) for model in models]
-        assert all(w["bound"] >= a["bound"] for a, w in zip(aggregate, windows, strict=True))
+        arrival = [work_completion(model, state, True, forced_backing=True) for model in models]
+        assert all(a["bound"] <= w["bound"] <= b["bound"]
+                   for a, w, b in zip(aggregate, windows, arrival, strict=True))
         viable = [check(state) >= reveal for check in exact]
         assert all(not yes or w["bound"] <= end
-                   for yes, w, end in zip(viable, windows, deadlines, strict=True))
-        rows.append(dict(state=state, aggregate=aggregate, windows=windows, exact=viable))
+                   for yes, w, end in zip(viable, arrival, deadlines, strict=True))
+        rows.append(dict(state=state, aggregate=aggregate, windows=windows, arrival=arrival, exact=viable))
 
     def counts(name):
         memberships = [[p["bound"] <= end for p, end in zip(row[name], deadlines, strict=True)]
@@ -93,7 +100,7 @@ def evaluate(case, archive):
         return dict(each=[sum(row[i] for row in memberships) for i in range(len(models))],
                     both=sum(all(row) for row in memberships))
 
-    summaries = {name: counts(name) for name in ("aggregate", "windows", "exact")}
+    summaries = {name: counts(name) for name in ("aggregate", "windows", "arrival", "exact")}
     assert summaries["exact"]["both"] == archive["both_optimum"]
     print(case["read_port"], preserved, deadlines, len(frontier), summaries, flush=True)
     return dict(preserved=preserved, reveal=reveal, deadlines=deadlines, archive=archive,
