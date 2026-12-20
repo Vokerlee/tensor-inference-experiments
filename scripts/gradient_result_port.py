@@ -35,11 +35,13 @@ class TracedCalendar(Calendar):
         by_resource = defaultdict(list)
         for i, (resource, duration, _, _) in enumerate(self.tasks):
             if duration:
-                by_resource[resource].append(i)
-        previous = {}
+                for port in dict.fromkeys((resource, *self.exclusive_accesses.get(i, ()))):
+                    by_resource[port].append(i)
+        previous = defaultdict(list)
         for jobs in by_resource.values():
             jobs.sort(key=started.__getitem__)
-            previous.update(zip(jobs[1:], jobs))
+            for earlier, later in zip(jobs, jobs[1:]):
+                previous[later].append(earlier)
         endpoint = max(range(len(self.tasks)), key=finished.__getitem__)
         chain_ticks = Counter()
         while True:
@@ -48,7 +50,7 @@ class TracedCalendar(Calendar):
                 chain_ticks[kind] += duration
             if started[endpoint] == 0:
                 break
-            ancestors = [*deps, previous.get(endpoint)]
+            ancestors = [*deps, *previous[endpoint]]
             ancestor = next((p for p in ancestors if p is not None and finished[p] == started[endpoint]), None)
             assert ancestor is not None, (kind, started[endpoint])
             endpoint = ancestor

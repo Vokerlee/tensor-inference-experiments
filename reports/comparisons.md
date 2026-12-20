@@ -1165,6 +1165,11 @@ packet addresses. The tested route first beats the strongest packing
 witness at 10 B/tick with wide result service. First and final gradient
 deadlines disagree at 8 B/tick, and narrow result service rules out a
 final-time win on its own.
+[ConvNeXt weight and input gradients](statistics/2026-12-20-convnext-dual-backward/README.md)
+share one late upstream gradient and one matrix context. The
+addressed bridge keeps its advantage at the wide result port.
+Changing backward order moves the first-input-gradient deadline
+and pays a repeated weight-gradient program when it switches back.
 [Result-port request phases](statistics/2026-12-20-result-port-arrival-phase/README.md)
 shift one equal-size request against fixed native orders. The
 ConvNeXt placement can switch near its crossover, but a reserved
