@@ -328,6 +328,12 @@ blocks narrowing in the tested menu. Early range contracts can
 help conditionally, and reversible storage trades extra traffic
 for a smaller live representation.
 
+[LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
+transfers the early-addend contract to fixed-W8 residual projections.
+A row norm or K-group norms give almost none of the capacity savings
+available with a measured late peak. No plan reduces the ideal
+store-plus-read traffic.
+
 ## Does panel order change how long data must stay live?
 
 [Finite SANA intervals](statistics/2026-12-18-sana-finite-gate-intervals/README.md)
