@@ -57,7 +57,7 @@ def select_tiles(shape, rhs_width, profile, bridge, serial_fill):
                                              savings=savings, costs=dict(backed=backed, local=local, fill=fill))
 
 
-def run(bridge):
+def run(bridge, packed_factory=None, burst_evaluator=evaluate):
     serial_fill = bridge == 64
     archived_path = PLACEMENT / ("serial64.json.gz" if serial_fill else "narrow.json.gz")
     paths = (BASELINE, TIMED, INPUT, PARENT, archived_path, BURST_ARCHIVE)
@@ -81,8 +81,10 @@ def run(bridge):
         if old is not None and old not in controls.values():
             controls[name] = old
 
+    if packed_factory is not None:
+        controls["packed"] = None
     for route, reference in controls.items():
-        old = archive["best_dma"] if route == "result" else reference
+        old = archive["best_dma"] if route in ("result", "packed") else reference
         order, quota, kept = (old[k] for k in ("order", "quota", "retained"))
         plan = next(r for r in timed["plans"] if r["order"] == order)
         comparison = next(r for r in profile["comparison"] if r["order"] == order)
@@ -90,6 +92,8 @@ def run(bridge):
         def calendar(dma, result, rhs, slots):
             if route == "result":
                 return CapturedReclaim(dma, result, rhs, slots, bridge, shape, width, selected, serial_fill)
+            if route == "packed":
+                return packed_factory(dma, result, rhs, slots, bridge, shape, width, selected, serial_fill)
             return SanaBridge(dma, result, rhs, slots, bridge, shape, width)
 
         cal, phase, suffix, retained, base, argument = build_calendar(
@@ -102,18 +106,19 @@ def run(bridge):
         cal.raw_exports = [i for i, (_, _, name, _) in enumerate(cal.tasks)
                            if name == ("row_ready" if order == "panel_backing" else "bridge_raw_store")]
         assert len(cal.raw_exports) == shape.rows
-        if route == "result":
+        if route in ("result", "packed"):
             assert selected == tuple(sorted(cal.fills))
             assert Counter(cal.reads.values()) == {tile: selection["visits"][tile] for tile in selected}
-        stats = cal.simulate(reference["policy"])
-        assert (stats["finish"] + suffix, stats["tile_zero"], stats["raw_export"], stats["completions_sha256"]) == (
-            reference["export"], reference["tile_zero"], reference["raw_export"], reference["completions_sha256"])
+        stats = cal.simulate(old["policy"] if reference is None else reference["policy"])
+        if reference is not None:
+            assert (stats["finish"] + suffix, stats["tile_zero"], stats["raw_export"], stats["completions_sha256"]) == (
+                reference["export"], reference["tile_zero"], reference["raw_export"], reference["completions_sha256"])
         endpoints = dict(final=list(range(len(cal.tasks))), first=cal.qkv_tile_writes[0], skip=cal.raw_exports)
         plans[route] = FrozenService(cal, endpoints, suffix, {"qkv_rhs"})
-        assert plans[route].base == dict(final=reference["export"], first=reference["tile_zero"],
-                                        skip=reference["raw_export"])
+        assert plans[route].base == dict(final=stats["finish"] + suffix, first=stats["tile_zero"],
+                                        skip=stats["raw_export"])
 
-    fixed = evaluate(plans, "dma")
+    fixed = burst_evaluator(plans, "dma")
     # The normalized caches are constructed only after the common
     # producer prefix. Verify identical skip under each matched policy
     # over all sampled phases rather than charging the same delay twice.
