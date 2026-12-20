@@ -1,0 +1,149 @@
+"""Price static bank domains for already scheduled Wan source lifetimes."""
+
+import argparse
+from bisect import bisect_right
+from collections import defaultdict
+import gzip
+from itertools import product
+import json
+from pathlib import Path
+
+from wan_port_separated_readiness import PortCalendar
+from wan_subframe_last_read import CHUNK, PARTS, ROOT, Scenario
+
+
+ARCHIVE = ROOT / "reports/statistics/2026-12-20-wan-port-readiness/result.json.gz"
+
+
+def inventory(model, calendar):
+    count = len(model.arrivals)
+    last = [None] * count
+    edges = set()
+    done = [0] * len(model.jobs)
+    workspace = 0
+    for start, read_end, finish, (idx, first, stop), peak, _ in calendar:
+        job = model.jobs[idx]
+        assert done[idx] == first
+        raw = model.source_live(bisect_right(model.arrivals, finish), tuple(done))
+        assert 0 <= raw <= peak
+        workspace = max(workspace, peak - raw)
+        for frame, part in product(job.frames, range(first, stop)):
+            source = frame * PARTS + part
+            assert model.completions[source] <= start
+            last[source] = finish
+            for sink, (arrive, end) in enumerate(zip(model.arrivals, model.completions)):
+                if start < end and arrive < read_end:
+                    assert source != sink
+                    edges.add(tuple(sorted((source, sink))))
+        done[idx] = stop
+    assert tuple(done) == model.sizes and all(end is not None for end in last)
+    live = []
+    for tick in model.arrivals:
+        mask = sum(1 << i for i, (start, end) in enumerate(zip(model.arrivals, last))
+                   if start <= tick <= end)
+        live.append(mask)
+    # A peak can increase only at a write reservation. Remove subsets
+    # because each domain's slot count is monotone in the live set.
+    maximal = tuple(sorted({mask for mask in live if not any(mask != larger and mask & larger == mask
+                                                             for larger in live)}))
+    return last, sorted(edges), maximal, workspace
+
+
+def components(count, edges):
+    graph = defaultdict(list)
+    for a, b in edges:
+        graph[a].append(b)
+        graph[b].append(a)
+    label = {}
+    groups = []
+    for root in range(count):
+        if root in label:
+            continue
+        label[root] = 0
+        pending = [root]
+        sides = [0, 0]
+        while pending:
+            current = pending.pop()
+            side = label[current]
+            sides[side] |= 1 << current
+            for other in graph[current]:
+                if other not in label:
+                    label[other] = 1 - side
+                    pending.append(other)
+                elif side == label[other]:
+                    return None
+        groups.append(sides)
+    return groups
+
+
+def physical_slots(arrivals, last, mask):
+    slot_ends = []
+    assignment = {}
+    for i, (start, end) in enumerate(zip(arrivals, last)):
+        if not (mask & (1 << i)):
+            continue
+        slot = next((idx for idx, released in enumerate(slot_ends) if released < start), len(slot_ends))
+        if slot == len(slot_ends):
+            slot_ends.append(end)
+        else:
+            slot_ends[slot] = end
+        assignment[i] = slot
+    return len(slot_ends), assignment
+
+
+def place(model, calendar):
+    last, edges, live, workspace = inventory(model, calendar)
+    common = dict(workspace=workspace, conflicting_pairs=edges,
+                  one_domain_source_slots=max(x.bit_count() for x in live))
+    groups = components(len(last), edges)
+    if groups is None:
+        return dict(**common, two_domain_status="odd_cycle")
+    lowest = None
+    tested = 0
+    for orientations in product((0, 1), repeat=len(groups) - 1):
+        chosen = sum(sides[side] for sides, side in zip(groups, (0, *orientations)))
+        other = ((1 << len(last)) - 1) ^ chosen
+        peaks = (max((window & chosen).bit_count() for window in live),
+                 max((window & other).bit_count() for window in live))
+        tested += 1
+        score = (sum(peaks), max(peaks), chosen)
+        if lowest is None or score < lowest[0]:
+            lowest = score, chosen, other, peaks
+    _, bank_a, bank_b, peaks = lowest
+    assert all(bool(bank_a & (1 << a)) != bool(bank_a & (1 << b)) for a, b in edges)
+    masks = (bank_a, bank_b)
+    allocated = [physical_slots(model.arrivals, last, mask) for mask in masks]
+    assert tuple(n for n, _ in allocated) == peaks
+    return dict(**common, two_domain_status="placed", colorings=tested, bank_source_slots=peaks,
+                total_bytes=workspace + sum(peaks) * CHUNK,
+                address_witness=[positions for _, positions in allocated])
+
+
+def run():
+    archive = json.loads(gzip.decompress(ARCHIVE.read_bytes()))
+    results = []
+    for route, separation in (("winograd", 48), ("winograd", 128), ("direct", 48)):
+        variants = [row for row in archive["cases"] if row["route"] == route
+                    and row["scenario"]["separation"] == separation and row["split"]]
+        separate = next(row for row in variants if not row["shared"])
+        shared = next(row for row in variants if row["shared"])
+        model = PortCalendar(route, Scenario(**separate["scenario"]), True, False)
+        kinds = ["capacity_floor", "result"] if (route, separation) == ("winograd", 48) else ["result"]
+        for name in kinds:
+            reference = separate[name]
+            placed = place(model, reference["calendar"])
+            results.append(dict(route=route, separation=separation, calendar=name, independent=reference["finish"],
+                                pooled_peak=reference["peak"], shared_best_16k=shared["result"]["finish"],
+                                shared_min_capacity=shared["capacity_floor"]["peak"], **placed))
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(run(), indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()
