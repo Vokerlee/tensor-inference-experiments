@@ -1,7 +1,7 @@
 """Insert one external port request into frozen exact-operation calendars."""
 
 import argparse
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict, deque
 import gzip
 from hashlib import sha256
@@ -57,6 +57,7 @@ class FrozenService:
             for earlier, later in zip(ids, ids[1:]):
                 self.parents[later].add(earlier)
         self.result = domains["result"]
+        self.result_starts = [start[i] for i in self.result]
         self.result_ends = [self.finish[i] for i in self.result]
         self.commit = min(start[i] for i, task in enumerate(cal.tasks) if task[2] in commit_kinds)
         self.children = [[] for _ in self.parents]
@@ -124,10 +125,13 @@ class FrozenService:
             assert chosen["background_end"] <= retimed[successor] - self.duration[successor]
 
     def positions(self, release, duration, max_wait):
-        first = bisect_right(self.result_ends, release)
+        # A request already in flight at release is nonpreemptive.
+        # At a simultaneous arrival, background service may win the tie.
+        first = bisect_left(self.result_starts, release)
         last = bisect_right(self.result_ends, release + max_wait)
         available = [self.projection(i, release, duration) for i in range(first, last + 1)]
         assert available and all(row["background_end"] <= release + max_wait + duration for row in available)
+        assert all(r[k] - v <= duration for r in available for k, v in self.base.items())
         return available
 
     def choose(self, available, deadlines=None):
