@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Attention mass-reader calendar](statistics/2026-12-20-attention-mass-calendar/README.md)
+prices QK, normalization, lifetime, transport and PV for the archived
+two-reader task. The result eliminates most apparent online savings by
+including a common mask fitted on the realized product error.
+
 [Value of observation at a Wan graph site](statistics/2026-12-20-wan-observer-value/README.md)
 compares the best shared suffix with per-input decisions on two calls at
 each known site. The paid oracle retains most of the modeled margin,
