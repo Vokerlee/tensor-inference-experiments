@@ -22,6 +22,7 @@ BUNDLES = (1, 2, 4, 8)
 class TracedCalendar(BankCalendar):
     def audit_banks(self, started, finished, resources, shape):
         super().audit_banks(started, finished, resources, shape)
+        self.timeline = tuple(zip(started, finished, strict=True))
         self.trace = [
             (started[j], finished[j], j, sum(1 << bank for bank in {b for _, b in lanes}))
             for j, lanes in resources.items()
