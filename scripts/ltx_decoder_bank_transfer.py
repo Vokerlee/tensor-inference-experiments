@@ -33,6 +33,29 @@ def read_report(path, traffic):
     return json.loads(gzip.decompress(data))
 
 
+def concurrent_read_budget(arrivals, forced):
+    if not forced:
+        return dict(lower=0, feasible=0)
+
+    # Bank b's row i is ready at i+1 and must be captured before tick i+DEPTH.
+    # This greedy candidate only has one reader per bank and grants at most
+    # the specified number of banks an independent read in a write tick.
+    def admitted(read_groups):
+        front = [0] * BANKS
+        for tick in range(1, arrivals):
+            if any(row < forced and row + DEPTH <= tick for row in front):
+                return False
+            available = sorted((row, bank) for bank, row in enumerate(front)
+                               if row < forced and row < tick)
+            for _, bank in available[:read_groups]:
+                front[bank] += 1
+        return all(row == forced for row in front)
+
+    lower = div_up(forced * BANKS, arrivals - 1)
+    feasible = next(width for width in range(lower, BANKS + 1) if admitted(width))
+    return dict(lower=lower, feasible=feasible)
+
+
 def burst(channels, frames, layout):
     """Reuse the archived bank mapping on the actual one- or two-frame source."""
     assert channels % (BANKS * WORD_VALUES) == 0
@@ -48,7 +71,7 @@ def burst(channels, frames, layout):
     per_tick = Counter(t for t, _, _ in words)
     assert len(per_tick) == words_per_bank and set(per_tick.values()) == {BANKS}
     early = [(ready, overwritten[word], bank) for ready, word, bank in words
-             if word in overwritten and overwritten[word] < words_per_bank]
+             if overwritten[word] is not None and overwritten[word] < words_per_bank]
     assert len(early) == BANKS * max(0, words_per_bank - DEPTH)
     # Both single-port schedules transfer one complete striped group in a tick.
     # Just before a write would reuse a filled row, a paused writer grants its
@@ -60,7 +83,9 @@ def burst(channels, frames, layout):
         served[bank] += 1
     assert len(set(served)) == 1
     return dict(words_per_bank=words_per_bank, full_burst_bytes=words_per_bank * WIDTH,
-                earliest_overwrite_tick=DEPTH if early else None, mandatory_copy_bytes=len(early) * WORD_BYTES,
+                earliest_overwrite_tick=DEPTH if early else None,
+                coincident_read_groups=concurrent_read_budget(words_per_bank, served[0]),
+                mandatory_copy_bytes=len(early) * WORD_BYTES,
                 extra_depth_bytes=len(early) * WORD_BYTES, minimum_write_gaps=served[0],
                 single_port_ticks=2 * words_per_bank, independent_ticks=words_per_bank + 1,
                 full_bank_write_ticks=words_per_bank)
