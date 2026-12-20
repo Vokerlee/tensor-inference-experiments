@@ -375,6 +375,12 @@ prices whole weight blocks across a paid normalization bridge.
 Neither earlier launch reduces the pair time. At 256 pixels with
 slow RHS, the declared 1,543,040-byte argument threshold permits
 two batches and saves an entire cold-weight pass per layer.
+[Exact LTX ingress storage](statistics/2026-12-20-ltx-exact-ingress-fifo/README.md)
+recovers the two-batch calendar at 1.25 MiB by omitting geometrically
+known padding from the FIFO. Bit-exact exponent packets leave more
+capacity and save only 1,040 additional modeled ticks. Circular
+allocation, simultaneous read and write service, and codec latency
+determine whether the earlier readiness calendar remains feasible.
 
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven
