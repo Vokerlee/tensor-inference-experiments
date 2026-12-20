@@ -63,9 +63,10 @@ def slab_records(slabs, lengths, line_bytes):
     return frame
 
 
-def backing_layout(order, slots, placement):
+def backing_layout(order, slots, placement, capacity=ARENA, max_resident=None):
     count = len(order)
-    for retained in range(min(count, ARENA // RAW_BYTES), -1, -1):
+    limit = count if max_resident is None else max_resident
+    for retained in range(min(count, limit, capacity // RAW_BYTES), -1, -1):
         spills = count - retained
         if placement == "prefix":
             selected = range(spills)
@@ -79,16 +80,17 @@ def backing_layout(order, slots, placement):
         for index, identity in enumerate(order):
             peak = max(peak, (before + min(slots, count - index)) * RAW_BYTES)
             before += identity not in spilled
-        if peak <= ARENA:
+        if peak <= capacity:
             return dict(peak=peak, settled=retained * RAW_BYTES, spill_count=spills,
                         spilled=spilled, descriptor=0)
     raise ValueError("the activation arena cannot even hold the ingress slots")
 
 
 def storage(order, lengths, committed, final, packed, slots, placement, *,
-            frames, line_bytes=ALIGNMENT, ordered_lines=False, directory=True):
+            frames, line_bytes=ALIGNMENT, ordered_lines=False, directory=True, retention_capacity=ARENA,
+            packed_spills=(), max_resident=None):
     if not packed:
-        return backing_layout(order, slots, placement)
+        return backing_layout(order, slots, placement, retention_capacity, max_resident)
     descriptor = align(4 * len(final), line_bytes) if directory else 0
     directory_scratch = descriptor if ordered_lines else 0
     closed = 0
@@ -105,7 +107,8 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
         appending = committed[pane, row]
         peak = max(peak, descriptor + directory_scratch + closed + tails * line_bytes
                    + slots * RAW_BYTES + appending)
-        closed += appending
+        if key not in packed_spills:
+            closed += appending
         size = prior + lengths[pane, row] + 2
         if last:
             assert final[key] == align(size, line_bytes)
@@ -113,7 +116,7 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
             tails -= 1
         else:
             active[key] = size
-    assert not active and tails == 0 and closed == sum(final.values())
+    assert not active and tails == 0 and closed == sum(size for key, size in final.items() if key not in packed_spills)
     settled = descriptor + closed
     read_ahead = line_bytes if ordered_lines else 0
     return dict(peak=max(peak, settled + 2 * RAW_BYTES + read_ahead,
@@ -126,7 +129,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
                   lhs_slots=None, handoff="issued", policies=PRIORITIES,
-                  second_gradient=None, second_gradient_order=None):
+                  second_gradient=None, second_gradient_order=None, retention_capacity=ARENA,
+                  packed_spills=(), max_resident=None):
     assert handoff in ("issued", "captured", "relayed-issued", "relayed", "fanned", "fanned-pipeline")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
@@ -142,7 +146,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     assert not carry_byte or ordered_lines and not directory and line_bytes == RAW_BYTES
     frames = slab_records(slabs, lengths, line_bytes)
     layout = storage(order, lengths, committed, final, packed, slots, placement,
-                     frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory)
+                     frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory,
+                     retention_capacity=retention_capacity, packed_spills=packed_spills, max_resident=max_resident)
     spilled = layout.pop("spilled")
     cal = calendar_type(backing_rate, result_rate, ARGUMENT_RATE)
     cal.rates["local"] = PORT
@@ -246,7 +251,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                               ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE)
                               + control_ticks)
             capture_free = handled
-            release = cal.add("local", committed[pane, row], "slab_append", handled, descriptors)
+            port = "dma" if key in packed_spills else "local"
+            release = cal.add(port, committed[pane, row], "slab_append", handled, descriptors)
             if carry_byte and live_assembly > 2 * line_bytes:
                 assert live_assembly == 2 * line_bytes + 1
                 release = cal.add("vector", 0, "tail_carry_byte", release, ticks=1)
@@ -269,6 +275,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     # A possible future gradient is not available before the exact
     # forward cut. The horizon between phases is excluded for all paths.
     late_ready = cal.join(retired_prefix[-1], *fc2_state.values())
+    cal.gradient_fence = late_ready
     if packed and ordered_lines:
         late_ready = cal.add("local", layout["descriptor"], "directory_write", late_ready)
     index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
@@ -285,7 +292,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             for row in range(0, ROWS, ROWS_PER_PACKET):
                 key, physical, _, _ = frames[pane, row]
                 size = lengths[pane, row]
-                ready = cal.add("local", physical, "slab_read", stage_free, index_ready,
+                port = "dma" if key in packed_spills else "local"
+                ready = cal.add(port, physical, "slab_read", stage_free, index_ready,
                                 forward_slabs[key], decode_free)
                 if size < RAW_BYTES:
                     ready = cal.add("vector", 0, "decode_packet", ready,
