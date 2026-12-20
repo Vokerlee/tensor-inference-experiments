@@ -697,6 +697,12 @@ two-frame prefix that still hides a consequential suffix.
 tests the same compiler decision before two possible frame continuations.
 Separate intake windows add no exclusions. Mandatory backing on the next
 intake rules out additional shared prefix states at both tested capacities.
+[Wan common physical prefix](statistics/2026-12-20-wan-common-physical-prefix/README.md)
+binds the addresses of retained objects across both represented
+continuations. It finds physical witnesses in every splice pair.
+First-fit can fail despite a compiled witness, and the fixed-mode
+penalty still depends strongly on the read rate and intake decision.
+
 [Wan fourth-frame staged admission](statistics/2026-12-20-wan-staged-admission/README.md)
 prices progressive allocation and full reservation with the same paced
 producer. It reduces early occupancy, but the best shared layout retains
