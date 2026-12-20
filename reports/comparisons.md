@@ -409,6 +409,14 @@ when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
 
+[Format granularity at the SDXL fence](statistics/2026-12-20-sdxl-format-granularity/README.md)
+checks BF16 K128, FP8 K256 and an aligned or padded seam at equal
+ordered arithmetic on a common operand alphabet. Wider packets can
+make the first ready half unusable. The extra seam packet does
+not beat the tested uniform control at the first and final deadline
+anchors. Intermediate mixed-format wins in one priced case wait
+until the common fence and disappear in the inline-pack control.
+
 [Bounded SDXL row cohorts](statistics/2026-12-20-sdxl-row-cohort/README.md)
 matches early Conv2 against a waiting schedule with the same early output
 release. On narrow DMA half a panel can preserve the producer fence and
