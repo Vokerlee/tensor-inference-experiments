@@ -95,7 +95,7 @@ def payload_peak(sizes, writes):
     return peak_event(events)
 
 
-def transfer(sizes, writes, latency, *, aligned):
+def transfer(sizes, writes, latency, *, aligned, fixed_geometry=False):
     """Charge exact data and a descriptor lane on a fixed append/pop schedule."""
     encode, decode_ticks = latency
     queue = Counter()
@@ -122,9 +122,10 @@ def transfer(sizes, writes, latency, *, aligned):
         stored = div_up(size, WORD) * WORD if aligned else size
         writes_at[issued] += stored
         reads_at[unpack] += stored
-        metadata[arrival] += META
-        metadata[retire] -= META
-        metadata_records.append((arrival, retire, META))
+        if not fixed_geometry:
+            metadata[arrival] += META
+            metadata[retire] -= META
+            metadata_records.append((arrival, retire, META))
         if stored:
             data_records.append((issued, unpack + 1, stored))
         temporary[arrival] += WIDTH
@@ -155,7 +156,8 @@ def transfer(sizes, writes, latency, *, aligned):
                 temporary_peak=peak_event(temporary)[0], metadata_peak=peak_event(metadata)[0],
                 circular=verified,
                 maximum_append=peak_store, maximum_pop=peak_load, maximum_shared=one_port,
-                max_descriptor_bytes_per_port=META, raw_short_path=short, total_encoded=total_encoded)
+                max_descriptor_bytes_per_port=0 if fixed_geometry else META,
+                raw_short_path=short, total_encoded=total_encoded)
 
 
 def verify_circular(records, capacity, word, banks):
