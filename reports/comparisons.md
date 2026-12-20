@@ -640,6 +640,14 @@ on one archived P/V case. SANA and SDXL retain the same exclusions.
 prices QK, normalization, lifetime, transport and PV for the archived
 two-reader task. The result eliminates most apparent online savings by
 including a common mask fitted on the realized product error.
+[Exact state for late attention queries](statistics/2026-12-20-attention-late-summary-state/README.md)
+fits an unknown parity mass in 32 B, but an independent literal-even
+reader raises the joint reserve to 800 or 2,336 B. Direct destination
+placement meets both modeled deadlines on all heads. The priced
+copy to persistent memory misses at least one deadline on every
+head. Certified code-and-mass collisions distinguish the retained
+functions from exact element access.
+
 
 [Value of observation at a Wan graph site](statistics/2026-12-20-wan-observer-value/README.md)
 compares the best shared suffix with per-input decisions on two calls at
