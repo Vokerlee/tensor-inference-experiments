@@ -144,6 +144,11 @@ shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform
 equal per-tile quotas. The extra shortcut reader still ties, and
 an additional serialized global bridge can erase the storage benefit.
+[GroupNorm-to-K dependencies](statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
+connect the archived SDXL normalization groups to two fixed im2col orders.
+After the first producer panel, the larger cut admits either nine K128
+panels or one. Map-wide early FP32 state cannot remain entirely resident,
+while the optimistic DMA floor leaves the timing comparison open.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
