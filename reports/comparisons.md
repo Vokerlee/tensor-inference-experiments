@@ -134,6 +134,11 @@ and rereading the half-width result consumes the same traffic as a late
 raw read when neither can stay resident. Equal persistent budgets and a
 static split isolate cases where an added operand reader changes the
 service floor. The full projected maps exceed the target memory.
+[The shared SDXL shortcut calendar](statistics/2026-12-20-sdxl-shortcut-layer-calendar/README.md)
+schedules both 3×3 convolutions and the 1×1 shortcut on a shared matrix
+array. The dedicated reader reduces argument service while both narrow-DMA
+completion times tie the best static shared-port schedules. The spatial
+normalization barrier caps how many cohorts can retain their result at once.
 [Whole-layer residual placement](statistics/2026-12-20-residual-layer-placement/README.md)
 adds backing assembly, weight residency and the FP32 partial footprint.
 At 2 MiB in SANA, both resident skip layouts tie in backing traffic.
