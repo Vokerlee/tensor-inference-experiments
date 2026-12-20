@@ -359,6 +359,12 @@ layout on later archived rows. One fixed eight-panel INT8 layout
 passes both receivers and reduces modeled Q/K export time.
 A row oracle saves more feedback bytes but loses that timing
 comparison with paid selection.
+[SANA under a smaller result arena](statistics/2026-12-20-sana-feedback-capacity-choice/README.md)
+allows static retiling, packed backing and a shared scale line.
+At 640 KiB the row oracle avoids feedback backing but saves
+278 ticks over the compact static schedule at the same first-QKV
+deadline. Without that deadline, static finishes earlier at every
+tested capacity.
 [SANA feedback exception budget](statistics/2026-12-20-sana-feedback-exception-budget/README.md)
 charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
