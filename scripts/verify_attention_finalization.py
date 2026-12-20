@@ -40,8 +40,15 @@ def row_packets(case, row, index, recipe, p, metadata, ep, head_max):
         mean = max_abs * word * constants.mean
         exact = ceil_div(ceil_div(ceil_root(radicand), length) + mean, amount)
         overflow = stats["peak_rounded"] >= 1 << 23 or moment >= 1 << 24
+        # A downward budget grid is chosen from the representation
+        # limit, before the row arrives. Use an upward static weight
+        # for the tail Q term, with no min-absolute-mean subtraction.
+        budget_cap = ((1 << 24) - 1) * word * head_max // 128
+        shift = max(0, (budget_cap * length).bit_length() - 24)
+        coefficient = ceil_div(length * square * constants.spread, 1 << (2 * shift))
         output.append(dict(row=row, start=lo, stop=hi, mean=mean, radicand=radicand, length=length,
                            exact=exact, dispersion=constants.spread, overflow=overflow,
+                           compare_shift=shift, upward_weight=coefficient, variance_counter=moment,
                            close=arrival(hi - 1, row) + 1))
     base_overflow = probability_mass >= 1 << 24 or any(x["overflow"] for x in output)
     return dict(packets=output, budget=budget, amount=amount, base_overflow=base_overflow,
@@ -71,7 +78,17 @@ def finish_row(row):
     replaced = (not row["base_overflow"] and early < 1 << 24
                 and remaining >= 0 and tail["radicand"] <= squared)
     assert previous == replaced
-    return dict(original=previous, square_tail=replaced, tail_budget=remaining,
+    left = tail["variance_counter"] * tail["upward_weight"]
+    right_input = (max(0, remaining) * tail["length"]) >> tail["compare_shift"]
+    right = right_input**2
+    assert right_input < 1 << 24
+    compact = (not row["base_overflow"] and early < 1 << 24 and remaining >= 0 and left <= right)
+    assert not compact or replaced
+    return dict(original=previous, square_tail=replaced, normalized_square=compact,
+                normalized_width=dict(weight=tail["upward_weight"].bit_length(),
+                                      variance=tail["variance_counter"].bit_length(),
+                                      left=left.bit_length(), right=right.bit_length(), right_input=right_input.bit_length()),
+                tail_budget=remaining,
                 width=dict(radicand=tail["radicand"].bit_length(),
                            squared_budget=squared.bit_length(),
                            sum_early=early.bit_length()))
