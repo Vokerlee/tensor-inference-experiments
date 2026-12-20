@@ -696,6 +696,11 @@ packet addresses. The tested route first beats the strongest packing
 witness at 10 B/tick with wide result service. First and final gradient
 deadlines disagree at 8 B/tick, and narrow result service rules out a
 final-time win on its own.
+[Result-port request phases](statistics/2026-12-20-result-port-arrival-phase/README.md)
+shift one equal-size request against fixed native orders. The
+ConvNeXt placement can switch near its crossover, but a reserved
+grant leaves no useful early arrival-bit gain. Backing stays
+strongest on SANA at every tested phase.
 
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
