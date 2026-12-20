@@ -48,7 +48,7 @@ def envelope(values, upper, grid=None):
     enclosed = exact_groups = hypotheses = 0
     hypothesis_samples = 0
     observed_mass_bits = observed_square_bits = 0
-    rounded_low = rounded_high = rounded_square = 0
+    rounded_low = rounded_high = rounded_square = peak_rounded = 0
     for value in values:
         peak = max(peak, value)
         if peak > upper:
@@ -79,10 +79,11 @@ def envelope(values, upper, grid=None):
             rounded_low += current_low // word
             rounded_high += ceil_div(current_high, word)
             rounded_square += ceil_div(max(current_low * current_low, current_high * current_high), square)
+            peak_rounded = max(peak_rounded, abs(rounded_low), abs(rounded_high))
         observed_mass_bits = max(observed_mass_bits, max(abs(low), abs(high)).bit_length() + 1)
         observed_square_bits = max(observed_square_bits, upper_q.bit_length())
     return dict(refuse=False, cheap=(low, high, upper_q),
-                rounded=(rounded_low, rounded_high, rounded_square),
+                rounded=(rounded_low, rounded_high, rounded_square), peak_rounded=peak_rounded,
                 all_scales=(lower_exact, upper_exact, upper_q_exact),
                 enclosed=enclosed, exact_groups=exact_groups, hypotheses=hypotheses,
                 hypothesis_samples=hypothesis_samples, widths=(observed_mass_bits, observed_square_bits),
@@ -106,9 +107,9 @@ def bounded24(row, packet_bounds, ep, head_max):
     probability_mass = sum(((x * 255) // 256) // word for x in row if x >= minimum_normal)
     error = 0
     peak_signed = peak_square = 0
-    for intervals, metadata, length in packet_bounds:
+    for intervals, intermediate, metadata, length in packet_bounds:
         lower, upper, squares = intervals
-        peak_signed = max(peak_signed, abs(lower), abs(upper))
+        peak_signed = max(peak_signed, intermediate)
         peak_square = max(peak_square, squares)
         safe = bound((lower * word, upper * word, squares * square), metadata, length)
         error += ceil_div(safe, amount)
@@ -143,7 +144,7 @@ def evaluate(case, p, raw_p, raw_v, metadata, ep, scale, recipe):
                 result = envelope(values, upper, grid)
                 if bits == 0:
                     assert not result["refuse"]
-                    compact.append((result["rounded"], item, len(values)))
+                    compact.append((result["rounded"], result["peak_rounded"], item, len(values)))
                 result.update(span=(start, end), upper=upper, max_probability=max(values))
                 if not result["refuse"]:
                     for field in ("cheap", "all_scales"):
