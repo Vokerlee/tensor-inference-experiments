@@ -30,6 +30,12 @@ class PortCalendar(Model):
             for write_start, write_end in zip(self.arrivals, self.completions)
         )
 
+    def read_end(self, start, ticks):
+        end = start + ticks
+        if self.shared and self.collision(start, end):
+            return None
+        return end
+
     def dispatches(self, done, time):
         first = bisect_right(self.completions, time)
         # Admission or a source conflict can only change at a write completion.
@@ -46,9 +52,11 @@ class PortCalendar(Model):
                 if action in emitted:
                     continue
                 i, begin, end = action
-                read_end = start + self.source_read_ticks(self.jobs[i], begin, end)
-                if self.shared and self.collision(start, read_end):
+                nominal = self.source_read_ticks(self.jobs[i], begin, end)
+                read_end = self.read_end(start, nominal)
+                if read_end is None:
                     continue
+                finish += read_end - start - nominal
                 # Charge any intake that starts while operands remain live.
                 # At an exact tie allocate the arriving portion before release.
                 last = bisect_right(self.arrivals, finish)
@@ -91,7 +99,7 @@ class PortCalendar(Model):
             assert all(done[parent] == self.sizes[parent] for parent in job.parents)
             assert all(self.completions[frame * PARTS + end - 1] <= start for frame in job.frames)
             assert self.split or end == self.sizes[i]
-            assert not self.shared or not self.collision(start, read_end)
+            assert self.read_end(start, self.source_read_ticks(job, begin, end)) == read_end
             assert self.live(bisect_right(self.arrivals, finish), tuple(done)) <= peak <= self.scenario.capacity
             done[i] = end
             previous = finish
