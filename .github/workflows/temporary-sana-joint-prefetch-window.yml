@@ -1,0 +1,53 @@
+name: SANA output projection and residual
+on:
+    push:
+        branches: [verify/sana-joint-prefetch-window-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                ports: [wide]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-qkv-coupled-transfer/result.json.gz
+                      /reports/statistics/2026-12-20-sana-post-fence-placement/narrow.json.gz
+                      /reports/statistics/2026-12-20-sana-post-fence-placement/wide.json.gz
+                      /reports/statistics/2026-12-20-sana-attention-consumer/narrow.json.gz
+                      /reports/statistics/2026-12-20-sana-attention-consumer/wide.json.gz
+                      /reports/statistics/2026-12-20-sana-attention-output/narrow.json.gz
+                      /reports/statistics/2026-12-20-sana-attention-output/wide.json.gz
+                      /reports/statistics/2026-12-20-sana-output-port-codec/wide.json.gz
+                      /reports/statistics/2026-12-20-sana-cross-q-prefetch/result.json
+                      /models/sana-sprint-06b/geometry-2026-11-23.json
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py
+                      /reports/statistics/2026-12-20-sana-native-receiver/transformer-config.json
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Audit attention output feedback lifetimes
+              run: |
+                  python -m pip install numpy==2.5.4
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sana_joint_prefetch_window.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: attention-${{ matrix.ports }}
+                  path: /tmp/result.json
