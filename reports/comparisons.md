@@ -748,6 +748,14 @@ isolates a single infeasible intake even with free feedback and no
 transient capacity limits. It matches the exact split-Winograd threshold
 and tightens capacity bounds on several independent graph families.
 
+[Wan intake with a competing reservation](statistics/2026-12-20-wan-intake-competitor/README.md)
+keeps the fixed incoming portions and moves a 48-tick job.
+A reservation before intake raises the minimum capacity at
+unchanged deadlines. The same reservation in the final tail
+makes the old completion impossible at the retained-data
+floor. Frozen replay and necessary tests resolve the broad
+static choice, with seven tight queries requiring exact search.
+
 [Compulsory graph-cut screening](statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
