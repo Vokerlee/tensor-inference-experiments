@@ -795,6 +795,14 @@ SANA still refuses the narrow bridge. Across the SDXL spatial fence,
 a 2 MiB relaxation of local storage remains slower than the wider
 backing witness in the sampled serial tile schedules.
 
+The [shared DMA follow-up](statistics/2026-12-20-bridge-dma-contention/README.md)
+prices equal background bytes and deadlines at both DMA widths.
+Backing still completes the full cut earlier in each tested phase
+at the original first-gradient contract. A tighter 5,774-tick
+first-gradient deadline and 4,096-byte competing packets reverse
+the worst-final ranking by 21 ticks. Reselecting the backing layout
+meets that early deadline with the suffix allocation.
+
 [Repeated result SRAM grants](statistics/2026-12-20-result-port-burst-contract/README.md)
 tests the same exact routes with a fixed arbitration policy and multiple
 nonpreemptive requests. The ConvNeXt resident route loses its worst-case
