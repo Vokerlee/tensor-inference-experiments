@@ -195,7 +195,7 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
     return summary
 
 
-def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *, held_masks=None):
+def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *, held_masks=None, experiment=None):
     directory = CAPTURE / f"ltx-bitchecked-native{resolution}-20261202"
     manifest = directory / "report.json.gz"
     report = json.loads(gzip.decompress(manifest.read_bytes()))
@@ -282,6 +282,9 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *,
                 native_reference_relative_max=float(np.max(native_error / native_scale)),
                 native_reference_fail=int(np.count_nonzero(native_error > ROW_LIMIT)),
                 consistency=consistency, outcomes=outcomes,
+                experiment=(experiment(resolution, cut, menus, source, inverses, gain, shift,
+                                       native, kernel, weight["bias"], wide, profile)
+                            if experiment else None),
                 calibration=exhaustive_calibration(menus, source, inverses, gain, shift, native,
                                                    kernel, weight["bias"], wide, profile))
 
@@ -300,10 +303,7 @@ def common_fixed(studies):
     return dict(count=len(common), mask=MASKS[index].tolist(), ticks=ticks, peak=peak)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+def run_studies(output, experiment=None):
     protocol = json.loads(PROTOCOL.read_bytes())
     archived = json.loads(PARENT.read_bytes())
     parent = json.loads((CAPTURE / "owned-parent/report.json").read_bytes())
@@ -325,17 +325,19 @@ def main():
         bias = load(name + ".bias", (CHANNELS,), rows=PANEL, first_row=start)
         weight = dict(layer=layer, start=start, kernel=kernel, bias=bias)
         common = (cut, archived, *modulation[block], weight, grid_bits, protocol["profiles"][0])
-        low = study(128, *common)
+        low = study(128, *common, experiment=experiment)
         calibration = low["calibration"]
         frozen = {key + "_128": value["mask"] for key, value in calibration.items() if isinstance(value, dict)}
-        holdout = study(256, *common, held_masks=frozen)
+        holdout = study(256, *common, held_masks=frozen, experiment=experiment)
         studies.append(dict(training=low, holdout=holdout, common_relative=common_fixed((low, holdout))))
     assert len(manifest["ranges"]) == n + 4
     all_sites = [study[key] for study in studies for key in ("training", "holdout")]
-    args.output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT,
+    output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT,
                                           relative_tolerance=RELATIVE_LIMIT, checkpoint=manifest,
                                           common_relative=common_fixed(all_sites), studies=studies), separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    run_studies(parser.parse_args().output)
