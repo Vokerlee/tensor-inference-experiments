@@ -387,6 +387,14 @@ bundles fail on the shared argument banks. Per-bank posting with
 At 256 B/tick, 202 RHS transfers per tested calendar miss their
 original publication even with unlimited staging.
 
+[SANA early RHS prefetch](statistics/2026-12-21-sana-rhs-early-prefetch/README.md)
+relaxes the original fixed write windows at wide DMA. The faster
+separate-bank reader calendar still misses its first RHS prefix
+deadline with merged banks and free scheduling. Giving all 54
+first-address blocks before QKV reveals a second service deficit
+after address reuse. A feasible optimistic relocation uses
+5,308,416 B for RHS alone.
+
 [LTX decoder bank transfer](statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
 checks the gather premise on all layers of the fixed encoded decoder.
 Full-width ingress leaves no idle single-port groups. The actual

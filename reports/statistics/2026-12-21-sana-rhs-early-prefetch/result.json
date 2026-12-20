@@ -1,0 +1,377 @@
+{
+  "archive_sha256": "3d052e1d65d2f3c6ed6f458320377e2eae3a102da3795f3b5f3523a2080b1a44",
+  "cases": [
+    {
+      "cap": 631808,
+      "export": 1220963,
+      "final_weight_due": 1022947,
+      "full_bank_only": {
+        "all_addresses_free": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "first_window_shortfall": {
+          "deficit_ticks": 126,
+          "demand_ticks": 256,
+          "due": 496944,
+          "service_ticks": 130
+        },
+        "fixed_order": {
+          "due": 496944,
+          "feasible": false,
+          "witness": 38710
+        },
+        "longest_window": 259,
+        "preemptible": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "total_available_ticks": 45109,
+        "upstream_seed_control": {
+          "feasible": false,
+          "first_reuse_shortfall": {
+            "deficit_ticks": 114,
+            "demand_ticks": 2048,
+            "end": 630629,
+            "service_ticks": 1934,
+            "start": 611159
+          },
+          "relocated_after_seeds": {
+            "completed": 189,
+            "feasible": true,
+            "final_write": 775342,
+            "reserved_rhs_bytes": 5308416
+          },
+          "tested_max": 54
+        }
+      },
+      "independent": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 562722
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1019227
+        },
+        "longest_window": 387,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1007695
+        },
+        "total_available_ticks": 248939
+      },
+      "loads": 243,
+      "merged": {
+        "all_addresses_free": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "first_window_shortfall": {
+          "deficit_ticks": 126,
+          "demand_ticks": 256,
+          "due": 496944,
+          "service_ticks": 130
+        },
+        "fixed_order": {
+          "due": 496944,
+          "feasible": false,
+          "witness": 38710
+        },
+        "longest_window": 259,
+        "preemptible": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "total_available_ticks": 45109,
+        "upstream_seed_control": {
+          "feasible": false,
+          "first_reuse_shortfall": {
+            "deficit_ticks": 114,
+            "demand_ticks": 2048,
+            "end": 630629,
+            "service_ticks": 1934,
+            "start": 611159
+          },
+          "relocated_after_seeds": {
+            "completed": 189,
+            "feasible": true,
+            "final_write": 775342,
+            "reserved_rhs_bytes": 5308416
+          },
+          "tested_max": 54
+        }
+      },
+      "moved_release": 243,
+      "qkv_start": 495406,
+      "reused_slots": 189,
+      "topology": "separate_rhs",
+      "weight_ticks": 31104
+    },
+    {
+      "cap": 2097152,
+      "export": 1220963,
+      "final_weight_due": 1022947,
+      "full_bank_only": {
+        "all_addresses_free": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "first_window_shortfall": {
+          "deficit_ticks": 126,
+          "demand_ticks": 256,
+          "due": 496944,
+          "service_ticks": 130
+        },
+        "fixed_order": {
+          "due": 496944,
+          "feasible": false,
+          "witness": 38710
+        },
+        "longest_window": 259,
+        "preemptible": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "total_available_ticks": 45109,
+        "upstream_seed_control": {
+          "feasible": false,
+          "first_reuse_shortfall": {
+            "deficit_ticks": 114,
+            "demand_ticks": 2048,
+            "end": 630629,
+            "service_ticks": 1934,
+            "start": 611159
+          },
+          "relocated_after_seeds": {
+            "completed": 189,
+            "feasible": true,
+            "final_write": 775342,
+            "reserved_rhs_bytes": 5308416
+          },
+          "tested_max": 54
+        }
+      },
+      "independent": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 562722
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1019227
+        },
+        "longest_window": 387,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1007695
+        },
+        "total_available_ticks": 248939
+      },
+      "loads": 243,
+      "merged": {
+        "all_addresses_free": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "first_window_shortfall": {
+          "deficit_ticks": 126,
+          "demand_ticks": 256,
+          "due": 496944,
+          "service_ticks": 130
+        },
+        "fixed_order": {
+          "due": 496944,
+          "feasible": false,
+          "witness": 38710
+        },
+        "longest_window": 259,
+        "preemptible": {
+          "completed": 1,
+          "due": 496944,
+          "feasible": false,
+          "unissued_ticks": 126,
+          "witness": 38710
+        },
+        "total_available_ticks": 45109,
+        "upstream_seed_control": {
+          "feasible": false,
+          "first_reuse_shortfall": {
+            "deficit_ticks": 114,
+            "demand_ticks": 2048,
+            "end": 630629,
+            "service_ticks": 1934,
+            "start": 611159
+          },
+          "relocated_after_seeds": {
+            "completed": 189,
+            "feasible": true,
+            "final_write": 775342,
+            "reserved_rhs_bytes": 5308416
+          },
+          "tested_max": 54
+        }
+      },
+      "moved_release": 243,
+      "qkv_start": 495406,
+      "reused_slots": 189,
+      "topology": "separate_rhs",
+      "weight_ticks": 31104
+    },
+    {
+      "cap": 631808,
+      "export": 1243549,
+      "final_weight_due": 1045533,
+      "full_bank_only": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 755758
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1043480
+        },
+        "longest_window": 258,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1041155
+        },
+        "total_available_ticks": 67695
+      },
+      "independent": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 556580
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1041170
+        },
+        "longest_window": 386,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1027715
+        },
+        "total_available_ticks": 271003
+      },
+      "loads": 243,
+      "merged": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 755758
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1043480
+        },
+        "longest_window": 258,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1041155
+        },
+        "total_available_ticks": 67695
+      },
+      "moved_release": 243,
+      "qkv_start": 495406,
+      "reused_slots": 189,
+      "topology": "unified",
+      "weight_ticks": 31104
+    },
+    {
+      "cap": 2097152,
+      "export": 1243549,
+      "final_weight_due": 1045533,
+      "full_bank_only": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 755758
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1043480
+        },
+        "longest_window": 258,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1041155
+        },
+        "total_available_ticks": 67695
+      },
+      "independent": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 556580
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1041170
+        },
+        "longest_window": 386,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1027715
+        },
+        "total_available_ticks": 271003
+      },
+      "loads": 243,
+      "merged": {
+        "all_addresses_free": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 755758
+        },
+        "fixed_order": {
+          "feasible": true,
+          "final_write": 1043480
+        },
+        "longest_window": 258,
+        "preemptible": {
+          "completed": 243,
+          "feasible": true,
+          "final_write": 1041155
+        },
+        "total_available_ticks": 67695
+      },
+      "moved_release": 243,
+      "qkv_start": 495406,
+      "reused_slots": 189,
+      "topology": "unified",
+      "weight_ticks": 31104
+    }
+  ]
+}
