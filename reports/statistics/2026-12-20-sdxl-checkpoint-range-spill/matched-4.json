@@ -1,0 +1,281 @@
+[
+  {
+    "fixture": "conflict_last",
+    "deadline": 52513,
+    "best_control": {
+      "mode": "migrate",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 61873,
+      "finish": 1126096,
+      "backing": 262144,
+      "parked": 1048576,
+      "result_peak": 1966080,
+      "argument_peak": 2092032,
+      "staged": null
+    },
+    "protected_control": {
+      "mode": "migrate_reserved",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 6160,
+      "finish": 1131744,
+      "backing": 262144,
+      "parked": 1048576,
+      "result_peak": 1966080,
+      "argument_peak": 2092032,
+      "staged": null
+    },
+    "best_split": {
+      "mode": "split",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 661777,
+      "finish": 1126992,
+      "backing": 262144,
+      "parked": 917504,
+      "result_peak": 1835008,
+      "argument_peak": 2092032,
+      "staged": {
+        "split_checkpoint_read": [
+          [
+            640064,
+            640320
+          ],
+          [
+            641216,
+            641472
+          ]
+        ],
+        "split_checkpoint_spill": [
+          [
+            640320,
+            640832
+          ],
+          [
+            641472,
+            641984
+          ]
+        ],
+        "split_checkpoint_reload": [
+          [
+            973008,
+            973520
+          ],
+          [
+            973520,
+            974032
+          ]
+        ],
+        "split_checkpoint_restore": [
+          [
+            973520,
+            973776
+          ],
+          [
+            974032,
+            974288
+          ]
+        ]
+      }
+    },
+    "protected_split": {
+      "mode": "reserved_split",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 6160,
+      "finish": 1132608,
+      "backing": 262144,
+      "parked": 917504,
+      "result_peak": 1835008,
+      "argument_peak": 2092032,
+      "staged": {
+        "split_checkpoint_read": [
+          [
+            646256,
+            646512
+          ],
+          [
+            647408,
+            647664
+          ]
+        ],
+        "split_checkpoint_spill": [
+          [
+            646512,
+            647024
+          ],
+          [
+            647664,
+            648176
+          ]
+        ],
+        "split_checkpoint_reload": [
+          [
+            978624,
+            979136
+          ],
+          [
+            979136,
+            979648
+          ]
+        ],
+        "split_checkpoint_restore": [
+          [
+            979136,
+            979392
+          ],
+          [
+            979648,
+            979904
+          ]
+        ]
+      }
+    },
+    "tried": 18,
+    "archive_deadline": 60497,
+    "archive_control": {
+      "mode": "migrate_reserved",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 6160,
+      "finish": 1131744,
+      "backing": 262144,
+      "parked": 1048576,
+      "result_peak": 1966080,
+      "argument_peak": 2092032,
+      "staged": null
+    },
+    "archive_split": {
+      "mode": "split",
+      "template": [
+        2,
+        [
+          0,
+          3
+        ],
+        [
+          false,
+          false
+        ],
+        false,
+        false,
+        true
+      ],
+      "policy": "fifo",
+      "early": 60497,
+      "finish": 1127216,
+      "backing": 262144,
+      "parked": 917504,
+      "result_peak": 1835008,
+      "argument_peak": 2092032,
+      "staged": {
+        "split_checkpoint_read": [
+          [
+            640800,
+            641056
+          ],
+          [
+            641952,
+            642208
+          ]
+        ],
+        "split_checkpoint_spill": [
+          [
+            641056,
+            641568
+          ],
+          [
+            642208,
+            642720
+          ]
+        ],
+        "split_checkpoint_reload": [
+          [
+            973232,
+            973744
+          ],
+          [
+            973744,
+            974256
+          ]
+        ],
+        "split_checkpoint_restore": [
+          [
+            973744,
+            974000
+          ],
+          [
+            974256,
+            974512
+          ]
+        ]
+      }
+    }
+  }
+]

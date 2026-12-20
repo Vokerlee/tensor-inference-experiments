@@ -56,7 +56,8 @@ class Projection:
         self.retired = None
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
-                 resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None):
+                 resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
+                 return_sink=None):
         if not rows:
             return available
         assert block_ready is None or len(block_ready) == k // PANEL
@@ -71,8 +72,9 @@ class Projection:
             compacted = None
             parts = [completion] * len(batches)
             if resume is not None:
-                parts = [self.cal.add("result", batch * PARTIAL_WORD, op + "_partial_read", completion, resume)
-                         for batch in batches]
+                sources = resume if isinstance(resume, tuple) else (resume,) * len(batches)
+                parts = [self.cal.add("result", batch * PARTIAL_WORD, op + "_partial_read", completion, source)
+                         for batch, source in zip(batches, sources, strict=True)]
             for block in range(k // PANEL):
                 weights = self.cal.add("dma", WEIGHT_BLOCK, op + "_rhs_fetch", rhs_stage, preparation)
                 staged = self.cal.add("argument", WEIGHT_BLOCK, op + "_rhs_stage", weights)
@@ -94,7 +96,9 @@ class Projection:
                         parts[index] = self.cal.add("result", batch * PARTIAL_WORD,
                                                     op + "_partial_read", result)
                     elif open_result:
-                        parts[index] = result
+                        parts[index] = result if return_sink is None else return_sink(index, batch, result)
+                        if parts[index] != result:
+                            self.core = self.cal.join(self.core, parts[index])
                     else:
                         cast = self.cal.add("vector", batch * PACKED_WORD, op + "_bf16", result)
                         parts[index] = self.cal.add("result", batch * PACKED_WORD, op + "_output_local",
