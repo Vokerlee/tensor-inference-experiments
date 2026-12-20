@@ -703,6 +703,13 @@ continuations. It finds physical witnesses in every splice pair.
 First-fit can fail despite a compiled witness, and the fixed-mode
 penalty still depends strongly on the read rate and intake decision.
 
+[Wan after-intake observation](statistics/2026-12-20-wan-after-intake/README.md)
+requires one concrete landing before disclosure. In the 16 KiB
+case with two shared frames, the mandatory raw and backed
+actions conflict even with zero observer cost. With three
+shared frames, a confirmed address witness absorbs 18 paid
+ticks and preserves both optimal deadlines.
+
 [Wan fourth-frame staged admission](statistics/2026-12-20-wan-staged-admission/README.md)
 prices progressive allocation and full reservation with the same paced
 producer. It reduces early occupancy, but the best shared layout retains
