@@ -101,6 +101,22 @@ def recycled_addresses(plan, events):
     return dict(addressed_bytes=(COUNT + len(prior)) * WORD, assignment=assignment)
 
 
+def smallest_same_deadline_budget(plan, deadline):
+    lower, upper = COUNT, 2 * COUNT
+    while lower + 1 < upper:
+        middle = (lower + upper) // 2
+        trial = search(plan, middle)
+        if trial["feasible"] and trial["ticks"] <= deadline:
+            upper = middle
+        else:
+            lower = middle
+    accepted = search(plan, upper)
+    rejected = search(plan, lower)
+    assert accepted["ticks"] == deadline
+    assert not rejected["feasible"] or rejected["ticks"] > deadline
+    return upper
+
+
 def compare(plan):
     old = search(plan)
     assert old["feasible"] == plan["feasible"]
@@ -132,6 +148,7 @@ def compare(plan):
         forecasts.append(dict(deadline=deadline, absolute=check["peak"], veto=check["reject"]))
     return dict(plan={key: plan[key] for key in FIELDS},
                 original_ticks=old.get("ticks"), exact=evidence,
+                own_deadline_live_words=smallest_same_deadline_budget(plan, old["ticks"]) if old["feasible"] else None,
                 relative=relative, first_drains=first_drains, forecasts=forecasts,
                 recycled=recycled_addresses(plan, old["events"]) if old["feasible"] else None,
                 addressed_bytes=sum(old["per_bank_bytes"]) if old["feasible"] else None,
