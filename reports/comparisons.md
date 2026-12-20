@@ -802,6 +802,12 @@ Early exact-zero support saves value capacity when paced landing blocks
 reads. Elastic landing or a support signal after the peak removes the
 capacity advantage, even when skipping zero products still saves time.
 
+[Paid attention value projection](statistics/2026-12-20-attention-paid-value-source/README.md)
+replaces external pacing with packed or split projection and a fixed
+time/capacity frontier. A zero flag cannot shrink the packed V peak.
+Late projection can omit whole panels at the same local limit, while
+an exact sibling restores both the projection and retention obligation.
+
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
