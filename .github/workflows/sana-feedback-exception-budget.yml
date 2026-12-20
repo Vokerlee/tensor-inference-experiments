@@ -1,0 +1,50 @@
+name: SANA feedback exception budget
+run-name: SANA feedback exception budget at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/sana-feedback-exception-budget-*
+
+permissions:
+    contents: read
+
+jobs:
+    audit:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/sana_feedback_exception_budget.py
+                      /scripts/sana_cohort_qkv_release.py
+                      /scripts/sana_feedback_resource_sensitivity.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_k_span_feedback.py
+                      /scripts/residual_layer_placement.py
+                      /scripts/sana_native_receiver.py
+                      /scripts/sana_ordered_consumer.py
+                      /scripts/sana_retained_qkv.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-sana-cohort-qkv-release/result.json
+                      /reports/statistics/2026-12-20-grn-fc2-feedback-precision/result.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Audit matched feedback and QKV schedules
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/sana_feedback_exception_budget.py --output results/sana-feedback-exception-budget/result.json
+            - name: Preserve result in job log
+              run: |
+                  git rev-parse HEAD
+                  python scripts/research_log_capsule.py results/sana-feedback-exception-budget
