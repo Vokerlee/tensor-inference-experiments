@@ -1,0 +1,4324 @@
+{
+  "status": "complete",
+  "inputs": {
+    "2026-12-20-gradient-result-port": "86ea8c614cc55bb60ee4edde7e8d25249a797866ab0f4fa4913aa341734c3b38",
+    "2026-12-20-sana-retained-qkv": "d919574d83e9ab2f58531c0fc0bf0d78d72a40e0d2808222228bbc7aa4d6182f",
+    "2026-12-20-residual-k-service-calendar": "55f6585e967b8de4ab599f3a90434e1aceacd50ad98c7cd936af4e291b93475f",
+    "2026-12-20-residual-k-span-feedback": "3caf64131486403d94db49ba031b15ea2c6675f854831f99e81387d1f640dd6b",
+    "2026-12-20-sana-native-receiver": "5c2d5e2aef319663d4e5a15089296cbe1cc19d14bb6efb23b62ee135876632d1"
+  },
+  "calibration": [
+    {
+      "cohort": "primary",
+      "rate": 256,
+      "interval": {
+        "packed": [
+          8146,
+          10860
+        ],
+        "dma_raw": [
+          7680,
+          12268
+        ],
+        "result_raw": [
+          4608,
+          6872
+        ]
+      },
+      "predicted": "result_raw",
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "primary",
+      "rate": 128,
+      "interval": {
+        "packed": [
+          8146,
+          11116
+        ],
+        "dma_raw": [
+          7680,
+          12528
+        ],
+        "result_raw": [
+          5424,
+          7430
+        ]
+      },
+      "predicted": "result_raw",
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "primary",
+      "rate": 64,
+      "interval": {
+        "packed": [
+          10368,
+          13833
+        ],
+        "dma_raw": [
+          10368,
+          14318
+        ],
+        "result_raw": [
+          10848,
+          11348
+        ]
+      },
+      "predicted": null,
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "primary",
+      "rate": 32,
+      "interval": {
+        "packed": [
+          19616,
+          21632
+        ],
+        "dma_raw": [
+          19616,
+          21804
+        ],
+        "result_raw": [
+          19616,
+          22084
+        ]
+      },
+      "predicted": null,
+      "scheduled": "packed"
+    },
+    {
+      "cohort": "primary",
+      "rate": 16,
+      "interval": {
+        "packed": [
+          26112,
+          42366
+        ],
+        "dma_raw": [
+          26112,
+          42244
+        ],
+        "result_raw": [
+          28032,
+          43780
+        ]
+      },
+      "predicted": null,
+      "scheduled": "dma_raw"
+    },
+    {
+      "cohort": "independent",
+      "rate": 256,
+      "interval": {
+        "packed": [
+          8146,
+          10860
+        ],
+        "dma_raw": [
+          7680,
+          12268
+        ],
+        "result_raw": [
+          4608,
+          6872
+        ]
+      },
+      "predicted": "result_raw",
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "independent",
+      "rate": 128,
+      "interval": {
+        "packed": [
+          8146,
+          11116
+        ],
+        "dma_raw": [
+          7680,
+          12528
+        ],
+        "result_raw": [
+          5424,
+          7430
+        ]
+      },
+      "predicted": "result_raw",
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "independent",
+      "rate": 64,
+      "interval": {
+        "packed": [
+          10368,
+          13833
+        ],
+        "dma_raw": [
+          10368,
+          14318
+        ],
+        "result_raw": [
+          10848,
+          11348
+        ]
+      },
+      "predicted": null,
+      "scheduled": "result_raw"
+    },
+    {
+      "cohort": "independent",
+      "rate": 32,
+      "interval": {
+        "packed": [
+          19616,
+          21632
+        ],
+        "dma_raw": [
+          19616,
+          21804
+        ],
+        "result_raw": [
+          19616,
+          22084
+        ]
+      },
+      "predicted": null,
+      "scheduled": "packed"
+    },
+    {
+      "cohort": "independent",
+      "rate": 16,
+      "interval": {
+        "packed": [
+          26112,
+          42366
+        ],
+        "dma_raw": [
+          26112,
+          42244
+        ],
+        "result_raw": [
+          28032,
+          43780
+        ]
+      },
+      "predicted": null,
+      "scheduled": "dma_raw"
+    }
+  ],
+  "transfer": [
+    {
+      "profile": "narrow",
+      "bridge_rate": 256,
+      "intervals": {
+        "dma": [
+          2694528,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2871357
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          2685312,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2871357
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 2894216,
+        "result": 2863937
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 2923749,
+          "bytes": 1775104,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2923749,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 754960,
+              "result": 754920,
+              "matrix": 754911
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2923749,
+          "witness": 2923749,
+          "policy": "critical",
+          "digest": "126d93dde5c78611c9fd6d1670d3fa7582e8d013516b7caf920503f3dee62e78"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 2863851,
+          "bytes": 2095360,
+          "global_lower": 2348400,
+          "phase_lower": 2671344,
+          "window_lower": 2671344,
+          "serial_upper": 2871357,
+          "added_ticks": {
+            "retained_norm_store": 1251,
+            "retained_norm_load": 6255
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1035496,
+              "vector": 754960,
+              "result": 754920,
+              "matrix": 754911
+            },
+            {
+              "dma": 1111560,
+              "vector": 1111560,
+              "result": 1111560,
+              "matrix": 1111560
+            }
+          ],
+          "heuristic": 2863937,
+          "witness": 2863937,
+          "policy": "critical",
+          "digest": "36b8656fdb9bfcd933a857154f34fd92cfaf0c2f47643fa266e2af5bbfaf0c0a"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 2919626,
+          "bytes": 1807360,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2919626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2919626,
+          "witness": 2919626,
+          "policy": "critical",
+          "digest": "cb01be906a4211ef20df4ceebb696f8058599346059cf43a3f8ee016a83bdec2"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 2865626,
+          "bytes": 2095360,
+          "global_lower": 2354448,
+          "phase_lower": 2676312,
+          "window_lower": 2676528,
+          "serial_upper": 2872376,
+          "added_ticks": {
+            "retained_norm_store": 1125,
+            "retained_norm_load": 5625
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1036504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1115736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2865626,
+          "witness": 2865626,
+          "policy": "critical",
+          "digest": "d5d67e90870fa2445c73ab72688ddddfdc4360a09352b169ae6c9d631b88b702"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 2894216,
+          "bytes": 2065408,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2894216,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2894216,
+          "witness": 2894216,
+          "policy": "critical",
+          "digest": "a5128ef43cc72dec8c3d34c3d6fa691fd296300854035063fbdd1d7c04b53828"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 2888600,
+          "bytes": 2095360,
+          "global_lower": 2402832,
+          "phase_lower": 2684376,
+          "window_lower": 2692656,
+          "serial_upper": 2889302,
+          "added_ticks": {
+            "retained_norm_store": 117,
+            "retained_norm_load": 585
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1044568,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1123800,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2888600,
+          "witness": 2888600,
+          "policy": "critical",
+          "digest": "ce25ba6539a02bf2a1511ea3c1ff900984c44cd4dd3c7ff6c9c16a2c8c64d0df"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 3634751,
+          "bytes": 333312,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3634751,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3634751,
+          "witness": 3634751,
+          "policy": "critical",
+          "digest": "3e7731fe8f302b121744d7c165a5cba8d7d8b67baf12f15801a9d03201de10d8"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 3357061,
+          "bytes": 2095872,
+          "global_lower": 2972944,
+          "phase_lower": 3352138,
+          "window_lower": 3352394,
+          "serial_upper": 3398371,
+          "added_ticks": {
+            "retained_norm_store": 6885,
+            "retained_norm_load": 34425
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1885400,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 942450,
+              "vector": 942450,
+              "result": 942706,
+              "matrix": 942450
+            }
+          ],
+          "heuristic": 3387582,
+          "witness": 3387582,
+          "policy": "critical",
+          "digest": "28cb859f0601f8c1b5c3b83be693f8de4170ed6e913a8b3bdc0be512a3f6d01c"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 365568,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "98f8c38521d2fd5aa14fc569615d8a5dcfd9eea7dbb7675f871db974d2525577"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 3339183,
+          "bytes": 2095872,
+          "global_lower": 2978992,
+          "phase_lower": 3351886,
+          "window_lower": 3352142,
+          "serial_upper": 3379737,
+          "added_ticks": {
+            "retained_norm_store": 6759,
+            "retained_norm_load": 33795
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1886408,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 941190,
+              "vector": 941190,
+              "result": 941446,
+              "matrix": 941190
+            }
+          ],
+          "heuristic": 3367263,
+          "witness": 3367263,
+          "policy": "critical",
+          "digest": "bd50250b74329beef0da83813663aaa97a728f8b33acd2c637cd7fbab64166ba"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 623616,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "f8f6c60bbceabbe941d3136a0c85c2761087309ce2341b6a2080f96a2dfe03c9"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 3390692,
+          "bytes": 2095872,
+          "global_lower": 3027376,
+          "phase_lower": 3395950,
+          "window_lower": 3396206,
+          "serial_upper": 3425198,
+          "added_ticks": {
+            "retained_norm_store": 5751,
+            "retained_norm_load": 28755
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1894472,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 977190,
+              "vector": 977190,
+              "result": 977446,
+              "matrix": 977190
+            }
+          ],
+          "heuristic": 3413687,
+          "witness": 3413687,
+          "policy": "critical",
+          "digest": "0c03d332560fee7252206f7eb599e60572caba8d9569a08533549d17fa1990b1"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3196490,
+          "window_lower": 3302557,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1653533,
+              "vector": 1556731,
+              "matrix": 1556682
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "82e445a5b244aa0255700658c212e5f64be913b947a29b7e5f161c1e6383ae5d"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 3003530,
+          "window_lower": 3057232,
+          "serial_upper": 3274568,
+          "added_ticks": {
+            "retained_norm_store": 7416,
+            "retained_norm_load": 37080
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1610128,
+              "vector": 1556731,
+              "matrix": 1556682,
+              "result": 1536660
+            },
+            {
+              "dma": 922560,
+              "vector": 922560,
+              "result": 922816,
+              "matrix": 922560
+            }
+          ],
+          "heuristic": 3258872,
+          "witness": 3258872,
+          "policy": "critical",
+          "digest": "a7184c2889a2151007cd94914039ecfd524ec78124bed660cc6824342ef98a70"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3191212,
+          "window_lower": 3332284,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1683260,
+              "vector": 1551453,
+              "matrix": 1551404
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "ec467b4de48b0f4b48e9dd9897675c19989accce8d16c8fd7cc0b88c7ad76b11"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 2998252,
+          "window_lower": 3061376,
+          "serial_upper": 3274568,
+          "added_ticks": {
+            "retained_norm_store": 7416,
+            "retained_norm_load": 37080
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1614272,
+              "vector": 1551453,
+              "matrix": 1551404,
+              "result": 1516877
+            },
+            {
+              "dma": 922560,
+              "vector": 922560,
+              "result": 922816,
+              "matrix": 922560
+            }
+          ],
+          "heuristic": 3258872,
+          "witness": 3258872,
+          "policy": "critical",
+          "digest": "843d06ba6aba6c777ce5b6ac3f4269fda07518b68951ace0e75edcaa48ba645a"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 345088,
+          "global_lower": 2811904,
+          "phase_lower": 3191065,
+          "window_lower": 3325818,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1676794,
+              "vector": 1551306,
+              "matrix": 1551257
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "d5245373f440f635ec4a8e11908fd03e118edf859983ec5f2bc95341392dd8f3"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 3254480,
+          "bytes": 2096128,
+          "global_lower": 2483584,
+          "phase_lower": 3017545,
+          "window_lower": 3061382,
+          "serial_upper": 3295520,
+          "added_ticks": {
+            "retained_norm_store": 6840,
+            "retained_norm_load": 34200
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1594838,
+              "vector": 1551306,
+              "matrix": 1551257,
+              "result": 1493503
+            },
+            {
+              "dma": 942000,
+              "vector": 942000,
+              "result": 942256,
+              "matrix": 942000
+            }
+          ],
+          "heuristic": 3282920,
+          "witness": 3282920,
+          "policy": "critical",
+          "digest": "0a21ca18688747cd58ea6f4020e588a46ada9bd33467fb3344761f0a075d954a"
+        }
+      ]
+    },
+    {
+      "profile": "narrow",
+      "bridge_rate": 64,
+      "intervals": {
+        "dma": [
+          2694528,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2891408
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          2685312,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2891408
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 2894216,
+        "result": 2864766
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 2923749,
+          "bytes": 1775104,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2923749,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 754960,
+              "result": 754920,
+              "matrix": 754911
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2923749,
+          "witness": 2923749,
+          "policy": "critical",
+          "digest": "126d93dde5c78611c9fd6d1670d3fa7582e8d013516b7caf920503f3dee62e78"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 2863851,
+          "bytes": 2095360,
+          "global_lower": 2348400,
+          "phase_lower": 2671344,
+          "window_lower": 2671344,
+          "serial_upper": 2893875,
+          "added_ticks": {
+            "retained_norm_store": 5004,
+            "retained_norm_load": 25020
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1035496,
+              "vector": 754960,
+              "result": 754920,
+              "matrix": 754911
+            },
+            {
+              "dma": 1111560,
+              "vector": 1111560,
+              "result": 1111560,
+              "matrix": 1111560
+            }
+          ],
+          "heuristic": 2864766,
+          "witness": 2864766,
+          "policy": "critical",
+          "digest": "f12e935fcfacbe85167f00176bd4b5000b8a12e02d4609fb522d0d6cfb7ef53b"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 2919626,
+          "bytes": 1807360,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2919626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2919626,
+          "witness": 2919626,
+          "policy": "critical",
+          "digest": "cb01be906a4211ef20df4ceebb696f8058599346059cf43a3f8ee016a83bdec2"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 2865626,
+          "bytes": 2095360,
+          "global_lower": 2354448,
+          "phase_lower": 2676312,
+          "window_lower": 2676528,
+          "serial_upper": 2892626,
+          "added_ticks": {
+            "retained_norm_store": 4500,
+            "retained_norm_load": 22500
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1036504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1115736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2868340,
+          "witness": 2868340,
+          "policy": "critical",
+          "digest": "f425ebc8f335c0bce342cea615ce77e52ef27fdef5d39cc2fe43cf24fad25845"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 2894216,
+          "bytes": 2065408,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2894216,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2894216,
+          "witness": 2894216,
+          "policy": "critical",
+          "digest": "a5128ef43cc72dec8c3d34c3d6fa691fd296300854035063fbdd1d7c04b53828"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 2888600,
+          "bytes": 2095360,
+          "global_lower": 2402832,
+          "phase_lower": 2684376,
+          "window_lower": 2692656,
+          "serial_upper": 2891408,
+          "added_ticks": {
+            "retained_norm_store": 468,
+            "retained_norm_load": 2340
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1044568,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1123800,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2888600,
+          "witness": 2888600,
+          "policy": "critical",
+          "digest": "892defbee324c50732bc5b418426b34a061781b14d3a5fc3bcc465d218bac7fb"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 3634751,
+          "bytes": 333312,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3634751,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3634751,
+          "witness": 3634751,
+          "policy": "critical",
+          "digest": "3e7731fe8f302b121744d7c165a5cba8d7d8b67baf12f15801a9d03201de10d8"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 3357061,
+          "bytes": 2095872,
+          "global_lower": 2972944,
+          "phase_lower": 3438133,
+          "window_lower": 3438389,
+          "serial_upper": 3522301,
+          "added_ticks": {
+            "retained_norm_store": 27540,
+            "retained_norm_load": 137700
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1885400,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 1028445,
+              "vector": 1028445,
+              "result": 1028701,
+              "matrix": 1028445
+            }
+          ],
+          "heuristic": 3477066,
+          "witness": 3477066,
+          "policy": "critical",
+          "digest": "cd53d60167eb968c8716ab558af49a5915a8cb457159162bb22d0bafce1a23f9"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 365568,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "98f8c38521d2fd5aa14fc569615d8a5dcfd9eea7dbb7675f871db974d2525577"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 3339183,
+          "bytes": 2095872,
+          "global_lower": 2978992,
+          "phase_lower": 3435991,
+          "window_lower": 3436247,
+          "serial_upper": 3501399,
+          "added_ticks": {
+            "retained_norm_store": 27036,
+            "retained_norm_load": 135180
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1886408,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 1025295,
+              "vector": 1025295,
+              "result": 1025551,
+              "matrix": 1025295
+            }
+          ],
+          "heuristic": 3479853,
+          "witness": 3479853,
+          "policy": "critical",
+          "digest": "4e40308cce64fda6b8e056dedace07b7aa01d178f4ab55fc3a842017c25dcd1d"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 623616,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "f8f6c60bbceabbe941d3136a0c85c2761087309ce2341b6a2080f96a2dfe03c9"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 3390692,
+          "bytes": 2095872,
+          "global_lower": 3027376,
+          "phase_lower": 3464935,
+          "window_lower": 3465191,
+          "serial_upper": 3528716,
+          "added_ticks": {
+            "retained_norm_store": 23004,
+            "retained_norm_load": 115020
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1894472,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 1046175,
+              "vector": 1046175,
+              "result": 1046431,
+              "matrix": 1046175
+            }
+          ],
+          "heuristic": 3502832,
+          "witness": 3502832,
+          "policy": "critical",
+          "digest": "8121155361ac10c25cae4ee67685fa5efaa8cd06caf3e2267611f68aabd8e2ac"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3196490,
+          "window_lower": 3302557,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1653533,
+              "vector": 1556731,
+              "matrix": 1556682
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "82e445a5b244aa0255700658c212e5f64be913b947a29b7e5f161c1e6383ae5d"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 3089930,
+          "window_lower": 3143632,
+          "serial_upper": 3408056,
+          "added_ticks": {
+            "retained_norm_store": 29664,
+            "retained_norm_load": 148320
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1610128,
+              "vector": 1556731,
+              "matrix": 1556682,
+              "result": 1537443
+            },
+            {
+              "dma": 1008960,
+              "vector": 1008960,
+              "result": 1009216,
+              "matrix": 1008960
+            }
+          ],
+          "heuristic": 3350272,
+          "witness": 3350272,
+          "policy": "critical",
+          "digest": "317fd686cb0345ff4abe8a16de7e34d39fac4d6ad3fdaf81efffb856e9a429ab"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3191212,
+          "window_lower": 3332284,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1683260,
+              "vector": 1551453,
+              "matrix": 1551404
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "ec467b4de48b0f4b48e9dd9897675c19989accce8d16c8fd7cc0b88c7ad76b11"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 3084652,
+          "window_lower": 3151144,
+          "serial_upper": 3408056,
+          "added_ticks": {
+            "retained_norm_store": 29664,
+            "retained_norm_load": 148320
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1617640,
+              "vector": 1551453,
+              "matrix": 1551404,
+              "result": 1518335
+            },
+            {
+              "dma": 1008960,
+              "vector": 1008960,
+              "result": 1009216,
+              "matrix": 1008960
+            }
+          ],
+          "heuristic": 3345272,
+          "witness": 3345272,
+          "policy": "critical",
+          "digest": "b438453782b467c5bb8caedf9e5df682163e1c0f40268ae6f18c81772adec2dc"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 345088,
+          "global_lower": 2811904,
+          "phase_lower": 3191065,
+          "window_lower": 3325818,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1676794,
+              "vector": 1551306,
+              "matrix": 1551257
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "d5245373f440f635ec4a8e11908fd03e118edf859983ec5f2bc95341392dd8f3"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 3254480,
+          "bytes": 2096128,
+          "global_lower": 2483584,
+          "phase_lower": 3102865,
+          "window_lower": 3146702,
+          "serial_upper": 3418640,
+          "added_ticks": {
+            "retained_norm_store": 27360,
+            "retained_norm_load": 136800
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1594838,
+              "vector": 1551306,
+              "matrix": 1551257,
+              "result": 1494853
+            },
+            {
+              "dma": 1027320,
+              "vector": 1027320,
+              "result": 1027576,
+              "matrix": 1027320
+            }
+          ],
+          "heuristic": 3368240,
+          "witness": 3368240,
+          "policy": "critical",
+          "digest": "d2de1d92196ce99c3725d099a31978fc6352518cb33e5bf6a176765c4a72a450"
+        }
+      ]
+    },
+    {
+      "profile": "narrow",
+      "bridge_rate": 16,
+      "intervals": {
+        "dma": [
+          2694528,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2899832
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          2685312,
+          2894216
+        ],
+        "result": [
+          2671344,
+          2899832
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 2894216,
+        "result": 2873586
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 2923749,
+          "bytes": 1775104,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2923749,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 754960,
+              "result": 754920,
+              "matrix": 754911
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2923749,
+          "witness": 2923749,
+          "policy": "critical",
+          "digest": "126d93dde5c78611c9fd6d1670d3fa7582e8d013516b7caf920503f3dee62e78"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 2863851,
+          "bytes": 2095360,
+          "global_lower": 2348400,
+          "phase_lower": 2671344,
+          "window_lower": 2671344,
+          "serial_upper": 2983947,
+          "added_ticks": {
+            "retained_norm_store": 20016,
+            "retained_norm_load": 100080
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1035496,
+              "vector": 755210,
+              "result": 757737,
+              "matrix": 755161
+            },
+            {
+              "dma": 1111560,
+              "vector": 1111560,
+              "result": 1111560,
+              "matrix": 1111560
+            }
+          ],
+          "heuristic": 2877464,
+          "witness": 2877464,
+          "policy": "drain",
+          "digest": "a99963448feb13a5c7077ff434efa960a9288b644a4defd281136438981ceab7"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 2919626,
+          "bytes": 1807360,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2919626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2919626,
+          "witness": 2919626,
+          "policy": "critical",
+          "digest": "cb01be906a4211ef20df4ceebb696f8058599346059cf43a3f8ee016a83bdec2"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 2865626,
+          "bytes": 2095360,
+          "global_lower": 2354448,
+          "phase_lower": 2676312,
+          "window_lower": 2676528,
+          "serial_upper": 2973626,
+          "added_ticks": {
+            "retained_norm_store": 18000,
+            "retained_norm_load": 90000
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1036504,
+              "vector": 728720,
+              "result": 728680,
+              "matrix": 728671
+            },
+            {
+              "dma": 1115736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2873586,
+          "witness": 2873586,
+          "policy": "drain",
+          "digest": "05c8324f50efe79e704b3fcfeb22be22fa783af6786c388d6631bf5ea2677fc7"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 2894216,
+          "bytes": 2065408,
+          "global_lower": 2408448,
+          "phase_lower": 2685312,
+          "window_lower": 2694528,
+          "serial_upper": 2894216,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1045504,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2894216,
+          "witness": 2894216,
+          "policy": "critical",
+          "digest": "a5128ef43cc72dec8c3d34c3d6fa691fd296300854035063fbdd1d7c04b53828"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 2888600,
+          "bytes": 2095360,
+          "global_lower": 2402832,
+          "phase_lower": 2684376,
+          "window_lower": 2692656,
+          "serial_upper": 2899832,
+          "added_ticks": {
+            "retained_norm_store": 1872,
+            "retained_norm_load": 9360
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1044568,
+              "vector": 727922,
+              "result": 727882,
+              "matrix": 727873
+            },
+            {
+              "dma": 1123800,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 2888643,
+          "witness": 2888643,
+          "policy": "critical",
+          "digest": "6e6d638d98003c080d37e7e4fcba6961b5212f135155706d252432fb2846dc8e"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 3634751,
+          "bytes": 333312,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3634751,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3634751,
+          "witness": 3634751,
+          "policy": "critical",
+          "digest": "3e7731fe8f302b121744d7c165a5cba8d7d8b67baf12f15801a9d03201de10d8"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 3357061,
+          "bytes": 2095872,
+          "global_lower": 2972944,
+          "phase_lower": 3782113,
+          "window_lower": 3782369,
+          "serial_upper": 4018021,
+          "added_ticks": {
+            "retained_norm_store": 110160,
+            "retained_norm_load": 550800
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1885400,
+              "vector": 1110516,
+              "result": 1110476,
+              "matrix": 1110467
+            },
+            {
+              "dma": 1372425,
+              "vector": 1372425,
+              "result": 1372681,
+              "matrix": 1372425
+            }
+          ],
+          "heuristic": 3861064,
+          "witness": 3861064,
+          "policy": "drain",
+          "digest": "d342d6ebc0d9677c33e1bf24d3975043ed364dc04f42dde442be253f68d99ea4"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 365568,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "98f8c38521d2fd5aa14fc569615d8a5dcfd9eea7dbb7675f871db974d2525577"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 3339183,
+          "bytes": 2095872,
+          "global_lower": 2978992,
+          "phase_lower": 3772411,
+          "window_lower": 3772667,
+          "serial_upper": 3988047,
+          "added_ticks": {
+            "retained_norm_store": 108144,
+            "retained_norm_load": 540720
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1886408,
+              "vector": 1099281,
+              "result": 1099241,
+              "matrix": 1099232
+            },
+            {
+              "dma": 1361715,
+              "vector": 1361715,
+              "result": 1361971,
+              "matrix": 1361715
+            }
+          ],
+          "heuristic": 3835713,
+          "witness": 3835713,
+          "policy": "drain",
+          "digest": "e4f4dc3b769c6cea5a729a66b37c1cbde6e8a50dd30adf195f1e214f275ad046"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 3629827,
+          "bytes": 623616,
+          "global_lower": 3303424,
+          "phase_lower": 3580288,
+          "window_lower": 3589504,
+          "serial_upper": 3629827,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1940480,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3629827,
+          "witness": 3629827,
+          "policy": "critical",
+          "digest": "f8f6c60bbceabbe941d3136a0c85c2761087309ce2341b6a2080f96a2dfe03c9"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 3390692,
+          "bytes": 2095872,
+          "global_lower": 3027376,
+          "phase_lower": 3740875,
+          "window_lower": 3741131,
+          "serial_upper": 3942788,
+          "added_ticks": {
+            "retained_norm_store": 92016,
+            "retained_norm_load": 460080
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1894472,
+              "vector": 1098483,
+              "result": 1098443,
+              "matrix": 1098434
+            },
+            {
+              "dma": 1322115,
+              "vector": 1322115,
+              "result": 1322371,
+              "matrix": 1322115
+            }
+          ],
+          "heuristic": 3805633,
+          "witness": 3805633,
+          "policy": "critical",
+          "digest": "4cb796110eb58273e16a1555d61bf8b348154f2d5256c69b5cc95943bccf8087"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3196490,
+          "window_lower": 3302557,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1653533,
+              "vector": 1556731,
+              "matrix": 1556682
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "82e445a5b244aa0255700658c212e5f64be913b947a29b7e5f161c1e6383ae5d"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 3452450,
+          "window_lower": 3506152,
+          "serial_upper": 3942008,
+          "added_ticks": {
+            "retained_norm_store": 118656,
+            "retained_norm_load": 593280
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1610128,
+              "vector": 1556731,
+              "matrix": 1556682,
+              "result": 1541407
+            },
+            {
+              "dma": 1371480,
+              "vector": 1371480,
+              "result": 1371736,
+              "matrix": 1371480
+            }
+          ],
+          "heuristic": 3756271,
+          "witness": 3756271,
+          "policy": "fifo",
+          "digest": "5c819929f2c0e9a7b1590e790345b043fce85453734ea60f3e42eddbefa75853"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 196608,
+          "global_lower": 2811904,
+          "phase_lower": 3191212,
+          "window_lower": 3332284,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1683260,
+              "vector": 1551453,
+              "matrix": 1551404
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "ec467b4de48b0f4b48e9dd9897675c19989accce8d16c8fd7cc0b88c7ad76b11"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 3230072,
+          "bytes": 2095104,
+          "global_lower": 2455936,
+          "phase_lower": 3447172,
+          "window_lower": 3513664,
+          "serial_upper": 3942008,
+          "added_ticks": {
+            "retained_norm_store": 118656,
+            "retained_norm_load": 593280
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1617640,
+              "vector": 1551453,
+              "matrix": 1551404,
+              "result": 1524167
+            },
+            {
+              "dma": 1371480,
+              "vector": 1371480,
+              "result": 1371736,
+              "matrix": 1371480
+            }
+          ],
+          "heuristic": 3744369,
+          "witness": 3744369,
+          "policy": "drain",
+          "digest": "09ec26bddb02bea9ac2204f449a6be144a740b6396ec4af177e9f80dab04ab1b"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 3550840,
+          "bytes": 345088,
+          "global_lower": 2811904,
+          "phase_lower": 3191065,
+          "window_lower": 3325818,
+          "serial_upper": 3550840,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1676794,
+              "vector": 1551306,
+              "matrix": 1551257
+            },
+            {
+              "dma": 1124736,
+              "vector": 1115520,
+              "result": 1115520,
+              "matrix": 1115520
+            }
+          ],
+          "heuristic": 3550840,
+          "witness": 3550840,
+          "policy": "critical",
+          "digest": "d5245373f440f635ec4a8e11908fd03e118edf859983ec5f2bc95341392dd8f3"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 3254480,
+          "bytes": 2096128,
+          "global_lower": 2483584,
+          "phase_lower": 3444145,
+          "window_lower": 3487982,
+          "serial_upper": 3911120,
+          "added_ticks": {
+            "retained_norm_store": 109440,
+            "retained_norm_load": 547200
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 1594838,
+              "vector": 1551306,
+              "matrix": 1551257,
+              "result": 1500253
+            },
+            {
+              "dma": 1368600,
+              "vector": 1368600,
+              "result": 1368856,
+              "matrix": 1368600
+            }
+          ],
+          "heuristic": 3709520,
+          "witness": 3709520,
+          "policy": "critical",
+          "digest": "455fbbf0b7e67a975d5e980ae3f139f50178545822aa4bd5910210d2a407144c"
+        }
+      ]
+    },
+    {
+      "profile": "wide",
+      "bridge_rate": 256,
+      "intervals": {
+        "dma": [
+          1216075,
+          1253038
+        ],
+        "result": [
+          1238129,
+          1287096
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          1212363,
+          1253038
+        ],
+        "result": [
+          1235313,
+          1287096
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 1253038,
+        "result": 1275585
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 1329626,
+          "bytes": 1775104,
+          "global_lower": 1058816,
+          "phase_lower": 1257987,
+          "window_lower": 1263821,
+          "serial_upper": 1329626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 507651,
+              "vector": 510797,
+              "result": 506124,
+              "matrix": 506115
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1329626,
+          "witness": 1329626,
+          "policy": "critical",
+          "digest": "f1dd0b16b8d67a83dd83a38bde0b91459dbb33a5a7f6db1643a5f6ad826599f6"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 1323369,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1258122,
+          "window_lower": 1263000,
+          "serial_upper": 1330875,
+          "added_ticks": {
+            "retained_norm_store": 1251,
+            "retained_norm_load": 6255
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 508281,
+              "vector": 511623,
+              "result": 506763,
+              "matrix": 506745
+            },
+            {
+              "dma": 614161,
+              "vector": 614161,
+              "result": 614161,
+              "matrix": 614161
+            }
+          ],
+          "heuristic": 1323834,
+          "witness": 1323834,
+          "policy": "critical",
+          "digest": "06ce08fe991e27d44906729e8f4a9067fb346881bb7642437ad81d939051de4a"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 1322204,
+          "bytes": 1807360,
+          "global_lower": 1058816,
+          "phase_lower": 1248885,
+          "window_lower": 1254935,
+          "serial_upper": 1322204,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 497022,
+              "matrix": 497013
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322204,
+          "witness": 1322204,
+          "policy": "critical",
+          "digest": "e2c594141cc7439ff781a7be607991010f4130cffe133486bf2c2f6890600f34"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 1316579,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1248885,
+          "window_lower": 1253810,
+          "serial_upper": 1323329,
+          "added_ticks": {
+            "retained_norm_store": 1125,
+            "retained_norm_load": 5625
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 497022,
+              "matrix": 497013
+            },
+            {
+              "dma": 614683,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1316620,
+          "witness": 1316620,
+          "policy": "critical",
+          "digest": "5f0c350990fc60c11d5e03025fdc4da290e0e88c0d7b881becf12e62f401d7e1"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 1322089,
+          "bytes": 2065408,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252997,
+          "serial_upper": 1322089,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322089,
+          "witness": 1322089,
+          "policy": "critical",
+          "digest": "582fcf03942761b731e8d8ba24b5471526cc7ae70ba5432a443e69c42b49d98f"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 1321504,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252880,
+          "serial_upper": 1322206,
+          "added_ticks": {
+            "retained_norm_store": 117,
+            "retained_norm_load": 585
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615691,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1321504,
+          "witness": 1321504,
+          "policy": "critical",
+          "digest": "2d02c8ac4a4dd86b33652b72aacdfcf55fbfa55376d9f83b2d795e926e6ae8c4"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 1253038,
+          "bytes": 333312,
+          "global_lower": 1058816,
+          "phase_lower": 1216899,
+          "window_lower": 1220611,
+          "serial_upper": 1253038,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 467587,
+              "vector": 465076,
+              "result": 465036,
+              "matrix": 465027
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253038,
+          "witness": 1253038,
+          "policy": "critical",
+          "digest": "f94cf8560131617906e069849e47fd68ceabd367bea8443e86067d84f6a266db"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 1254047,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1245429,
+          "window_lower": 1248245,
+          "serial_upper": 1295357,
+          "added_ticks": {
+            "retained_norm_store": 6885,
+            "retained_norm_load": 34425
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 467587,
+              "vector": 465076,
+              "result": 465036,
+              "matrix": 465027
+            },
+            {
+              "dma": 643186,
+              "vector": 643186,
+              "result": 643442,
+              "matrix": 643186
+            }
+          ],
+          "heuristic": 1282712,
+          "witness": 1282712,
+          "policy": "critical",
+          "digest": "479bada20b8344bb36eeae34f1d6c42989ab87665d4277997d7678627a1d3685"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 1253506,
+          "bytes": 365568,
+          "global_lower": 1058816,
+          "phase_lower": 1212671,
+          "window_lower": 1216383,
+          "serial_upper": 1253506,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 460808,
+              "matrix": 460799
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253506,
+          "witness": 1253506,
+          "policy": "critical",
+          "digest": "088e946abee9827023d485a67fe611d4dac19db6623872d4af2a4b4357d81811"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 1253381,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1239941,
+          "window_lower": 1242757,
+          "serial_upper": 1293935,
+          "added_ticks": {
+            "retained_norm_store": 6759,
+            "retained_norm_load": 33795
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 460808,
+              "matrix": 460799
+            },
+            {
+              "dma": 641926,
+              "vector": 641926,
+              "result": 642182,
+              "matrix": 641926
+            }
+          ],
+          "heuristic": 1281416,
+          "witness": 1281416,
+          "policy": "critical",
+          "digest": "f3d131062104907b30aaf5aa09640c8169de10e68be1cd9d8fc19ac51572785b"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 1253275,
+          "bytes": 623616,
+          "global_lower": 1058816,
+          "phase_lower": 1212363,
+          "window_lower": 1216075,
+          "serial_upper": 1253275,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253275,
+          "witness": 1253275,
+          "policy": "critical",
+          "digest": "40bbdbd2dae3f9e1fd05f7ecda16b3195df6d6f4b97f666f38c87698f67e845c"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 1252590,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1235313,
+          "window_lower": 1238129,
+          "serial_upper": 1287096,
+          "added_ticks": {
+            "retained_norm_store": 5751,
+            "retained_norm_load": 28755
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 637606,
+              "vector": 637606,
+              "result": 637862,
+              "matrix": 637606
+            }
+          ],
+          "heuristic": 1275585,
+          "witness": 1275585,
+          "policy": "critical",
+          "digest": "d1455c48d22011224c995e48ba03070ab0fe413cd616a7c6a1b23f0f62b3c05f"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 1448787,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1376427,
+          "window_lower": 1379435,
+          "serial_upper": 1448787,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 626411,
+              "vector": 624604,
+              "matrix": 624555
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448787,
+          "witness": 1448787,
+          "policy": "critical",
+          "digest": "7678588d34422692bafca6cae6a8eba0f129b559701265d2f66e0e36f387fabe"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 1428063,
+          "bytes": 2095104,
+          "global_lower": 1138304,
+          "phase_lower": 1404507,
+          "window_lower": 1406619,
+          "serial_upper": 1472559,
+          "added_ticks": {
+            "retained_norm_store": 7416,
+            "retained_norm_load": 37080
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 626411,
+              "vector": 624604,
+              "matrix": 624555,
+              "result": 618841
+            },
+            {
+              "dma": 642736,
+              "vector": 642736,
+              "result": 642992,
+              "matrix": 642736
+            }
+          ],
+          "heuristic": 1459383,
+          "witness": 1459383,
+          "policy": "critical",
+          "digest": "0c988d3e73f6ca2442d820256dc266f57b63c1dfb8f5dcc1571576fa99592801"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 1448348,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1374579,
+          "window_lower": 1377587,
+          "serial_upper": 1448348,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448348,
+          "witness": 1448348,
+          "policy": "critical",
+          "digest": "2e970a5ea5674c221d8a94884da1559b4e1a155a4bc380036550e739caffa5db"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 1427624,
+          "bytes": 2095104,
+          "global_lower": 1138304,
+          "phase_lower": 1402659,
+          "window_lower": 1404771,
+          "serial_upper": 1472120,
+          "added_ticks": {
+            "retained_norm_store": 7416,
+            "retained_norm_load": 37080
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707,
+              "result": 611833
+            },
+            {
+              "dma": 642736,
+              "vector": 642736,
+              "result": 642992,
+              "matrix": 642736
+            }
+          ],
+          "heuristic": 1458944,
+          "witness": 1458944,
+          "policy": "critical",
+          "digest": "a1ea806c12b1bf348aec3e43f673ca7f8380af3f6716c8a086736696be69e783"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 1448306,
+          "bytes": 345088,
+          "global_lower": 1138304,
+          "phase_lower": 1374474,
+          "window_lower": 1377482,
+          "serial_upper": 1448306,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448306,
+          "witness": 1448306,
+          "policy": "critical",
+          "digest": "1da6836f77ce06913c637e76ba17f7508d488d3b17ac28db6ffd665d5f4ed1c8"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 1431338,
+          "bytes": 2096128,
+          "global_lower": 1138304,
+          "phase_lower": 1402554,
+          "window_lower": 1404666,
+          "serial_upper": 1472378,
+          "added_ticks": {
+            "retained_norm_store": 6840,
+            "retained_norm_load": 34200
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602,
+              "result": 604251
+            },
+            {
+              "dma": 642736,
+              "vector": 642736,
+              "result": 642992,
+              "matrix": 642736
+            }
+          ],
+          "heuristic": 1459778,
+          "witness": 1459778,
+          "policy": "critical",
+          "digest": "afb984732aa7b9f03b7867393f06f51280cdb38f096448e2aa6b39e695296b75"
+        }
+      ]
+    },
+    {
+      "profile": "wide",
+      "bridge_rate": 64,
+      "intervals": {
+        "dma": [
+          1216075,
+          1253038
+        ],
+        "result": [
+          1252880,
+          1324312
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          1212363,
+          1253038
+        ],
+        "result": [
+          1248577,
+          1324312
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 1253038,
+        "result": 1318857
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 1329626,
+          "bytes": 1775104,
+          "global_lower": 1058816,
+          "phase_lower": 1257987,
+          "window_lower": 1263821,
+          "serial_upper": 1329626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 507651,
+              "vector": 510797,
+              "result": 506124,
+              "matrix": 506115
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1329626,
+          "witness": 1329626,
+          "policy": "critical",
+          "digest": "f1dd0b16b8d67a83dd83a38bde0b91459dbb33a5a7f6db1643a5f6ad826599f6"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 1323369,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1262316,
+          "window_lower": 1267194,
+          "serial_upper": 1353393,
+          "added_ticks": {
+            "retained_norm_store": 5004,
+            "retained_norm_load": 25020
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 510171,
+              "vector": 513513,
+              "result": 508887,
+              "matrix": 508635
+            },
+            {
+              "dma": 616465,
+              "vector": 616465,
+              "result": 616465,
+              "matrix": 616465
+            }
+          ],
+          "heuristic": 1327246,
+          "witness": 1327246,
+          "policy": "critical",
+          "digest": "593f665e3846b197e8fbd169a9e0f9423dca0293a87764c489eed01bdbd11870"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 1322204,
+          "bytes": 1807360,
+          "global_lower": 1058816,
+          "phase_lower": 1248885,
+          "window_lower": 1254935,
+          "serial_upper": 1322204,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 497022,
+              "matrix": 497013
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322204,
+          "witness": 1322204,
+          "policy": "critical",
+          "digest": "e2c594141cc7439ff781a7be607991010f4130cffe133486bf2c2f6890600f34"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 1316579,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1251054,
+          "window_lower": 1255979,
+          "serial_upper": 1343579,
+          "added_ticks": {
+            "retained_norm_store": 4500,
+            "retained_norm_load": 22500
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 497022,
+              "matrix": 497013
+            },
+            {
+              "dma": 616852,
+              "vector": 616825,
+              "result": 616825,
+              "matrix": 616825
+            }
+          ],
+          "heuristic": 1318857,
+          "witness": 1318857,
+          "policy": "critical",
+          "digest": "148f177489c5cda590ab823026351ff8e5a76e1429ee847312f024e24000c1ff"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 1322089,
+          "bytes": 2065408,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252997,
+          "serial_upper": 1322089,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322089,
+          "witness": 1322089,
+          "policy": "critical",
+          "digest": "582fcf03942761b731e8d8ba24b5471526cc7ae70ba5432a443e69c42b49d98f"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 1321504,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252880,
+          "serial_upper": 1324312,
+          "added_ticks": {
+            "retained_norm_store": 468,
+            "retained_norm_load": 2340
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615691,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1321504,
+          "witness": 1321504,
+          "policy": "critical",
+          "digest": "5ca3c479b398d19f9ac9c7167d34fa54b7f26befab812e7269656bac77d783b9"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 1253038,
+          "bytes": 333312,
+          "global_lower": 1058816,
+          "phase_lower": 1216899,
+          "window_lower": 1220611,
+          "serial_upper": 1253038,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 467587,
+              "vector": 465076,
+              "result": 465036,
+              "matrix": 465027
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253038,
+          "witness": 1253038,
+          "policy": "critical",
+          "digest": "f94cf8560131617906e069849e47fd68ceabd367bea8443e86067d84f6a266db"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 1254047,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1333728,
+          "window_lower": 1336544,
+          "serial_upper": 1419287,
+          "added_ticks": {
+            "retained_norm_store": 27540,
+            "retained_norm_load": 137700
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 467587,
+              "vector": 465076,
+              "result": 465036,
+              "matrix": 465027
+            },
+            {
+              "dma": 731485,
+              "vector": 731485,
+              "result": 731741,
+              "matrix": 731485
+            }
+          ],
+          "heuristic": 1375450,
+          "witness": 1375450,
+          "policy": "drain",
+          "digest": "87524605331245c5028315e402a3174b0c1ce5ace730d49b7afdb267c1d91df3"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 1253506,
+          "bytes": 365568,
+          "global_lower": 1058816,
+          "phase_lower": 1212671,
+          "window_lower": 1216383,
+          "serial_upper": 1253506,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 460808,
+              "matrix": 460799
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253506,
+          "witness": 1253506,
+          "policy": "critical",
+          "digest": "088e946abee9827023d485a67fe611d4dac19db6623872d4af2a4b4357d81811"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 1253381,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1326350,
+          "window_lower": 1329166,
+          "serial_upper": 1415597,
+          "added_ticks": {
+            "retained_norm_store": 27036,
+            "retained_norm_load": 135180
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 460808,
+              "matrix": 460799
+            },
+            {
+              "dma": 728335,
+              "vector": 728335,
+              "result": 728591,
+              "matrix": 728335
+            }
+          ],
+          "heuristic": 1367919,
+          "witness": 1367919,
+          "policy": "critical",
+          "digest": "01da3105818b3e6d64150f6c1c9534c6b55dbe8c285647544dc6042b06a20f1c"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 1253275,
+          "bytes": 623616,
+          "global_lower": 1058816,
+          "phase_lower": 1212363,
+          "window_lower": 1216075,
+          "serial_upper": 1253275,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253275,
+          "witness": 1253275,
+          "policy": "critical",
+          "digest": "40bbdbd2dae3f9e1fd05f7ecda16b3195df6d6f4b97f666f38c87698f67e845c"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 1252590,
+          "bytes": 2095872,
+          "global_lower": 1058816,
+          "phase_lower": 1306602,
+          "window_lower": 1309418,
+          "serial_upper": 1390614,
+          "added_ticks": {
+            "retained_norm_store": 23004,
+            "retained_norm_load": 115020
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 708895,
+              "vector": 708895,
+              "result": 709151,
+              "matrix": 708895
+            }
+          ],
+          "heuristic": 1347130,
+          "witness": 1347130,
+          "policy": "critical",
+          "digest": "5ce9a27c748dc905fc84839cabb4503c31a220da9879c0eb2e2b8dfe08fb7789"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 1448787,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1376427,
+          "window_lower": 1379435,
+          "serial_upper": 1448787,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 626411,
+              "vector": 624604,
+              "matrix": 624555
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448787,
+          "witness": 1448787,
+          "policy": "critical",
+          "digest": "7678588d34422692bafca6cae6a8eba0f129b559701265d2f66e0e36f387fabe"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 1428063,
+          "bytes": 2095104,
+          "global_lower": 1138304,
+          "phase_lower": 1500771,
+          "window_lower": 1502883,
+          "serial_upper": 1606047,
+          "added_ticks": {
+            "retained_norm_store": 29664,
+            "retained_norm_load": 148320
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 626411,
+              "vector": 624604,
+              "matrix": 624555,
+              "result": 619624
+            },
+            {
+              "dma": 739000,
+              "vector": 739000,
+              "result": 739256,
+              "matrix": 739000
+            }
+          ],
+          "heuristic": 1555903,
+          "witness": 1555903,
+          "policy": "critical",
+          "digest": "1c6099fbae5d3dd08bbc277daa723507e743a55de991d2f41b996e060304f1b7"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 1448348,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1374579,
+          "window_lower": 1377587,
+          "serial_upper": 1448348,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448348,
+          "witness": 1448348,
+          "policy": "critical",
+          "digest": "2e970a5ea5674c221d8a94884da1559b4e1a155a4bc380036550e739caffa5db"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 1427624,
+          "bytes": 2095104,
+          "global_lower": 1138304,
+          "phase_lower": 1498923,
+          "window_lower": 1501035,
+          "serial_upper": 1605608,
+          "added_ticks": {
+            "retained_norm_store": 29664,
+            "retained_norm_load": 148320
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707,
+              "result": 613291
+            },
+            {
+              "dma": 739000,
+              "vector": 739000,
+              "result": 739256,
+              "matrix": 739000
+            }
+          ],
+          "heuristic": 1555464,
+          "witness": 1555464,
+          "policy": "critical",
+          "digest": "7290b0fa49d5400c029efe8fef936f426202051a3cfe2113ff82f77d6baa8cad"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 1448306,
+          "bytes": 345088,
+          "global_lower": 1138304,
+          "phase_lower": 1374474,
+          "window_lower": 1377482,
+          "serial_upper": 1448306,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448306,
+          "witness": 1448306,
+          "policy": "critical",
+          "digest": "1da6836f77ce06913c637e76ba17f7508d488d3b17ac28db6ffd665d5f4ed1c8"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 1431338,
+          "bytes": 2096128,
+          "global_lower": 1138304,
+          "phase_lower": 1490178,
+          "window_lower": 1492290,
+          "serial_upper": 1595498,
+          "added_ticks": {
+            "retained_norm_store": 27360,
+            "retained_norm_load": 136800
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602,
+              "result": 605601
+            },
+            {
+              "dma": 730360,
+              "vector": 730360,
+              "result": 730616,
+              "matrix": 730360
+            }
+          ],
+          "heuristic": 1547658,
+          "witness": 1547658,
+          "policy": "critical",
+          "digest": "72e66dd097a50d42470f70cc54f90768d99fcab379384c79eaddbd1904fc067b"
+        }
+      ]
+    },
+    {
+      "profile": "wide",
+      "bridge_rate": 16,
+      "intervals": {
+        "dma": [
+          1216075,
+          1253038
+        ],
+        "result": [
+          1252880,
+          1332736
+        ]
+      },
+      "phase_intervals": {
+        "dma": [
+          1212363,
+          1253038
+        ],
+        "result": [
+          1248577,
+          1332736
+        ]
+      },
+      "predicted": null,
+      "best_witness": {
+        "dma": 1253038,
+        "result": 1322756
+      },
+      "candidates": [
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "dma",
+          "old": 1329626,
+          "bytes": 1775104,
+          "global_lower": 1058816,
+          "phase_lower": 1257987,
+          "window_lower": 1263821,
+          "serial_upper": 1329626,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 507651,
+              "vector": 510797,
+              "result": 506124,
+              "matrix": 506115
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1329626,
+          "witness": 1329626,
+          "policy": "critical",
+          "digest": "f1dd0b16b8d67a83dd83a38bde0b91459dbb33a5a7f6db1643a5f6ad826599f6"
+        },
+        {
+          "order": "cohort",
+          "quota": 2,
+          "route": "result",
+          "old": 1323369,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1337538,
+          "window_lower": 1343499,
+          "serial_upper": 1443465,
+          "added_ticks": {
+            "retained_norm_store": 20016,
+            "retained_norm_load": 100080
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 517731,
+              "vector": 521073,
+              "result": 521900,
+              "matrix": 516195
+            },
+            {
+              "dma": 684127,
+              "vector": 684127,
+              "result": 684383,
+              "matrix": 684127
+            }
+          ],
+          "heuristic": 1410797,
+          "witness": 1410797,
+          "policy": "drain",
+          "digest": "e2db6eb96ce01d8e349010560da5fa36a07c12ea19b60ce98706b5cfbdd9dd5d"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "dma",
+          "old": 1322204,
+          "bytes": 1807360,
+          "global_lower": 1058816,
+          "phase_lower": 1248885,
+          "window_lower": 1254935,
+          "serial_upper": 1322204,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 497022,
+              "matrix": 497013
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322204,
+          "witness": 1322204,
+          "policy": "critical",
+          "digest": "e2c594141cc7439ff781a7be607991010f4130cffe133486bf2c2f6890600f34"
+        },
+        {
+          "order": "cohort",
+          "quota": 16,
+          "route": "result",
+          "old": 1316579,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1313406,
+          "window_lower": 1320742,
+          "serial_upper": 1424579,
+          "added_ticks": {
+            "retained_norm_store": 18000,
+            "retained_norm_load": 90000
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498549,
+              "vector": 501911,
+              "result": 504349,
+              "matrix": 497013
+            },
+            {
+              "dma": 679177,
+              "vector": 679177,
+              "result": 679177,
+              "matrix": 679177
+            }
+          ],
+          "heuristic": 1392443,
+          "witness": 1392443,
+          "policy": "drain",
+          "digest": "bbe339d80f2e38af0cc60db0d1e81a8912f6ab5e76d46fe5ee3a33951d3936bb"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "dma",
+          "old": 1322089,
+          "bytes": 2065408,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252997,
+          "serial_upper": 1322089,
+          "added_ticks": {},
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322089,
+          "witness": 1322089,
+          "policy": "critical",
+          "digest": "582fcf03942761b731e8d8ba24b5471526cc7ae70ba5432a443e69c42b49d98f"
+        },
+        {
+          "order": "cohort",
+          "quota": 128,
+          "route": "result",
+          "old": 1321504,
+          "bytes": 2095360,
+          "global_lower": 1058816,
+          "phase_lower": 1248577,
+          "window_lower": 1252880,
+          "serial_upper": 1332736,
+          "added_ticks": {
+            "retained_norm_store": 1872,
+            "retained_norm_load": 9360
+          },
+          "common_result": {
+            "fp32_write": 18432,
+            "fp32_read": 18432,
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 498241,
+              "vector": 499973,
+              "result": 496714,
+              "matrix": 496705
+            },
+            {
+              "dma": 615691,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1322756,
+          "witness": 1322756,
+          "policy": "critical",
+          "digest": "d3001bd4d4867b545ba9ca7706ccd2917fda8202c1175ce2acae426b5e4df455"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "dma",
+          "old": 1253038,
+          "bytes": 333312,
+          "global_lower": 1058816,
+          "phase_lower": 1216899,
+          "window_lower": 1220611,
+          "serial_upper": 1253038,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 467587,
+              "vector": 465076,
+              "result": 465036,
+              "matrix": 465027
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253038,
+          "witness": 1253038,
+          "policy": "critical",
+          "digest": "f94cf8560131617906e069849e47fd68ceabd367bea8443e86067d84f6a266db"
+        },
+        {
+          "order": "complete",
+          "quota": 2,
+          "route": "result",
+          "old": 1254047,
+          "bytes": 2095872,
+          "global_lower": 1277193,
+          "phase_lower": 1775520,
+          "window_lower": 1780521,
+          "serial_upper": 1915007,
+          "added_ticks": {
+            "retained_norm_store": 110160,
+            "retained_norm_load": 550800
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 500887,
+              "vector": 498376,
+              "result": 503072,
+              "matrix": 498327
+            },
+            {
+              "dma": 1139977,
+              "vector": 1139977,
+              "result": 1140233,
+              "matrix": 1139977
+            }
+          ],
+          "heuristic": 1850176,
+          "witness": 1850176,
+          "policy": "drain",
+          "digest": "3f8bdb189d4597481ddee59624d5a1e41e40baf320f34ba01fa27362adb2fb32"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "dma",
+          "old": 1253506,
+          "bytes": 365568,
+          "global_lower": 1058816,
+          "phase_lower": 1212671,
+          "window_lower": 1216383,
+          "serial_upper": 1253506,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 460808,
+              "matrix": 460799
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253506,
+          "witness": 1253506,
+          "policy": "critical",
+          "digest": "088e946abee9827023d485a67fe611d4dac19db6623872d4af2a4b4357d81811"
+        },
+        {
+          "order": "complete",
+          "quota": 16,
+          "route": "result",
+          "old": 1253381,
+          "bytes": 2095872,
+          "global_lower": 1266483,
+          "phase_lower": 1727282,
+          "window_lower": 1732527,
+          "serial_upper": 1902245,
+          "added_ticks": {
+            "retained_norm_store": 108144,
+            "retained_norm_load": 540720
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463359,
+              "vector": 460848,
+              "result": 465788,
+              "matrix": 460799
+            },
+            {
+              "dma": 1129267,
+              "vector": 1129267,
+              "result": 1129523,
+              "matrix": 1129267
+            }
+          ],
+          "heuristic": 1836676,
+          "witness": 1836676,
+          "policy": "drain",
+          "digest": "29403a1cd71108ef8bab7bcdb7163a9a9cfb4871c9604a8e52fe750fca2e4c67"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "dma",
+          "old": 1253275,
+          "bytes": 623616,
+          "global_lower": 1058816,
+          "phase_lower": 1212363,
+          "window_lower": 1216075,
+          "serial_upper": 1253275,
+          "added_ticks": {},
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1253275,
+          "witness": 1253275,
+          "policy": "critical",
+          "digest": "40bbdbd2dae3f9e1fd05f7ecda16b3195df6d6f4b97f666f38c87698f67e845c"
+        },
+        {
+          "order": "complete",
+          "quota": 128,
+          "route": "result",
+          "old": 1252590,
+          "bytes": 2095872,
+          "global_lower": 1186563,
+          "phase_lower": 1647054,
+          "window_lower": 1649870,
+          "serial_upper": 1804686,
+          "added_ticks": {
+            "retained_norm_store": 92016,
+            "retained_norm_load": 460080
+          },
+          "common_result": {
+            "output_store": 9216,
+            "row_read": 9216,
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 463051,
+              "vector": 460540,
+              "result": 460500,
+              "matrix": 460491
+            },
+            {
+              "dma": 1049347,
+              "vector": 1049347,
+              "result": 1049603,
+              "matrix": 1049347
+            }
+          ],
+          "heuristic": 1746369,
+          "witness": 1746369,
+          "policy": "critical",
+          "digest": "be1604c92d99b6cf1bf6b32e777834088fd3007d8edec8775d0e1cf792822713"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "dma",
+          "old": 1448787,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1376427,
+          "window_lower": 1379435,
+          "serial_upper": 1448787,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 626411,
+              "vector": 624604,
+              "matrix": 624555
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448787,
+          "witness": 1448787,
+          "policy": "critical",
+          "digest": "7678588d34422692bafca6cae6a8eba0f129b559701265d2f66e0e36f387fabe"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 2,
+          "route": "result",
+          "old": 1428063,
+          "bytes": 2095104,
+          "global_lower": 1316568,
+          "phase_lower": 1964899,
+          "window_lower": 2004353,
+          "serial_upper": 2139999,
+          "added_ticks": {
+            "retained_norm_store": 118656,
+            "retained_norm_load": 593280
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 650187,
+              "vector": 648380,
+              "matrix": 648331,
+              "result": 687529
+            },
+            {
+              "dma": 1179352,
+              "vector": 1179352,
+              "result": 1179608,
+              "matrix": 1179352
+            }
+          ],
+          "heuristic": 2071505,
+          "witness": 2071505,
+          "policy": "critical",
+          "digest": "adcffa6f7fc77f366fe67c3faccff80bc398fafbe602d7f8d113d4829aad98b3"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "dma",
+          "old": 1448348,
+          "bytes": 196608,
+          "global_lower": 1138304,
+          "phase_lower": 1374579,
+          "window_lower": 1377587,
+          "serial_upper": 1448348,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448348,
+          "witness": 1448348,
+          "policy": "critical",
+          "digest": "2e970a5ea5674c221d8a94884da1559b4e1a155a4bc380036550e739caffa5db"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 16,
+          "route": "result",
+          "old": 1427624,
+          "bytes": 2095104,
+          "global_lower": 1316568,
+          "phase_lower": 1939275,
+          "window_lower": 1998457,
+          "serial_upper": 2139560,
+          "added_ticks": {
+            "retained_norm_store": 118656,
+            "retained_norm_load": 593280
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624563,
+              "vector": 622756,
+              "matrix": 622707,
+              "result": 681633
+            },
+            {
+              "dma": 1179352,
+              "vector": 1179352,
+              "result": 1179608,
+              "matrix": 1179352
+            }
+          ],
+          "heuristic": 2052366,
+          "witness": 2052366,
+          "policy": "fifo",
+          "digest": "887618a95ef691d959b995268812f119d882c158cec2bcfe2b962f479d792e49"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "dma",
+          "old": 1448306,
+          "bytes": 345088,
+          "global_lower": 1138304,
+          "phase_lower": 1374474,
+          "window_lower": 1377482,
+          "serial_upper": 1448306,
+          "added_ticks": {},
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602
+            },
+            {
+              "dma": 615808,
+              "vector": 614656,
+              "result": 614656,
+              "matrix": 614656
+            }
+          ],
+          "heuristic": 1448306,
+          "witness": 1448306,
+          "policy": "critical",
+          "digest": "1da6836f77ce06913c637e76ba17f7508d488d3b17ac28db6ffd665d5f4ed1c8"
+        },
+        {
+          "order": "panel_backing",
+          "quota": 128,
+          "route": "result",
+          "old": 1431338,
+          "bytes": 2096128,
+          "global_lower": 1273368,
+          "phase_lower": 1895970,
+          "window_lower": 1944795,
+          "serial_upper": 2087978,
+          "added_ticks": {
+            "retained_norm_store": 109440,
+            "retained_norm_load": 547200
+          },
+          "common_result": {
+            "qkv_return": 55296
+          },
+          "window_by_resource": [
+            {
+              "dma": 624458,
+              "vector": 622651,
+              "matrix": 622602,
+              "result": 671171
+            },
+            {
+              "dma": 1136152,
+              "vector": 1136152,
+              "result": 1136408,
+              "matrix": 1136152
+            }
+          ],
+          "heuristic": 1990670,
+          "witness": 1990670,
+          "policy": "drain",
+          "digest": "261bd109429c56a3d0cb810433eeb94c5bacf9a62efb5c6bfeb890d7b9f06fd1"
+        }
+      ]
+    }
+  ]
+}
