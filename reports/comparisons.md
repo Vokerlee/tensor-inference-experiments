@@ -1065,6 +1065,12 @@ removes release-anchor sampling and adds distinct exclusive work
 before and after each task. The screen certifies 10 of 16 profiles
 against fixed archived witnesses. The hardest cases still require
 scheduling across competing resources.
+[Graph port deadlines](statistics/2026-12-20-graph-port-deadlines/README.md)
+add explicit deadlines for both SANA readers and transfer the
+same screen to three held-out ConvNeXt result-port widths. Distinct
+mandatory work excludes packing at 48 B/tick where independent
+windows abstain. On SANA the windows leave all 12 layouts for
+the static scheduler.
 [Result SRAM transport](statistics/2026-12-20-gradient-spill-transport/README.md)
 prices explicit global and local routes for the same exact operands.
 A bidirectional local route can share the result port and still beat
