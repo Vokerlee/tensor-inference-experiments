@@ -340,6 +340,10 @@ prices two staging slots, argument writes and the same optional pointwise
 resource for storage and exact reconstruction. Reconstruction wins at
 narrow DMA, including when arithmetic stays on the shared vector pipe.
 At wide DMA the matched static storage route remains faster.
+[Addressed SANA feeder](statistics/2026-12-20-sana-qkv-feeder-banks/README.md)
+prices named SRAM banks and the write-to-read dependency of every RHS
+record. At narrow DMA the advantage survives only when the DMA stream
+bypasses raw SRAM staging before it reaches the vector path.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
