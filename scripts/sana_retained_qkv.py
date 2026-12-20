@@ -36,7 +36,8 @@ def projection_reservation(tile, panel_group, panels):
     return argument, result
 
 
-def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader=None):
+def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader=None,
+                 row_start=0, row_stop=None, track_tiles=False):
     """Reuse the normalized tile for each weight panel resident in its group."""
     panels = shape.panels
     rhs_panels = 3 * panels
@@ -46,10 +47,13 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
     argument_release = start
     output_release = [start] * OUTPUT_SLOTS
     turn = 0
+    row_stop = shape.rows if row_stop is None else row_stop
+    tile_writes = {}
 
     for pfirst, plast in groups(rhs_panels, panel_group):
         weights = cal.add("dma", (plast - pfirst) * panels * RHS_BLOCK, "qkv_rhs", last_matrix)
-        for first, last in groups(shape.rows, tile):
+        for lo, hi in groups(row_stop - row_start, tile):
+            first, last = lo + row_start, hi + row_start
             rows = last - first
             if input_loader is None:
                 cached = max(0, min(last, retained) - first)
@@ -66,8 +70,14 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
                 last_pull = cal.add("result", rows * FP32_WORD, "qkv_return", last_matrix)
                 cast = cal.add("vector", rows * BANK_WORD, "qkv_cast", last_pull, ticks=rows)
                 output_release[slot] = cal.add("dma", rows * BANK_WORD, "qkv_store", cast)
+                if track_tiles:
+                    tile_writes.setdefault(first, []).append(output_release[slot])
                 turn += 1
             argument_release = last_matrix
+    if track_tiles:
+        assert all(len(tasks) == rhs_panels for tasks in tile_writes.values())
+        return {first: cal.join(*tasks) for first, tasks in tile_writes.items()}
+    return {}
 
 
 def inventory_check(cal, shape, comparison, retained, group_width):

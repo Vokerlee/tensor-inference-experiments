@@ -147,17 +147,22 @@ class SpillCalendar(Calendar):
         return add(resource, amount, kind, *dependencies, ticks=ticks)
 
 
+def spilled_words(shape, tile, limit, panel, first, last):
+    base = first // tile * tile
+    rows = min(tile, shape.rows - base)
+    offset = panel * rows + (first - base)
+    local = max(0, min(last - first, limit - offset))
+    return last - first - local
+
+
 class SpillProjection(Projection):
     def __init__(self, shape, plan, calendar, limit):
         super().__init__(shape, plan, calendar, reuse_singleton=True)
         self.limit = limit
 
     def chunk(self, panel, first, last, start_k, stop_k, lhs, backing, rhs_load, *, reuse_weights=False):
-        base = first // self.plan["rows"] * self.plan["rows"]
-        rows = min(self.plan["rows"], self.shape.rows - base)
-        offset = panel * rows + (first - base)
-        local = max(0, min(last - first, self.limit - offset))
-        self.cal.external_words = last - first - local
+        self.cal.external_words = spilled_words(self.shape, self.plan["rows"], self.limit,
+                                                panel, first, last)
         return super().chunk(panel, first, last, start_k, stop_k, lhs, backing, rhs_load,
                              reuse_weights=reuse_weights)
 
