@@ -449,6 +449,11 @@ The service model meets tick 36 and 44 B only with dual one-tick
 preparation and direct packet turnover. Grouping the last two roots
 does not preserve the accepted certificate.
 
+[P/V finalizer transfer](statistics/2026-12-20-attention-finalizer-transfer/README.md)
+freezes the full selector across five additional heads. No independent
+head needs the protected menu. All held refusals occur in the original
+numerical certificate, even though measured replacement error fits.
+
 [Certified static P/V fallback](statistics/2026-12-20-attention-static-guards/README.md)
 matches the previous protected acceptance on case 21 with a fixed
 certified recipe. In the other same-head pair, a full paid scan
