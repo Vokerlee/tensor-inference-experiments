@@ -70,20 +70,23 @@ def evaluate_modes(mask, menus, source, inverses, gain, shift, profile, shape):
     rebuilt = []
     reservations = []
     clocks = []
+    capacity = profile[-1]
+    measured_profile = (*profile[:3], 2048)
     for (panels, options), row in zip(menus, source, strict=True):
         rebuilt.append(np.concatenate([*(q[i] for q, i in zip(options, mask, strict=True)), row[-PANEL:]]))
         state = (0, 0, 0, (), ())
         for panel, mode in zip(panels, mask, strict=True):
-            state = advance(state, panel, mode, profile, 0)
+            state = advance(state, panel, mode, measured_profile, 0)
             if state is None:
                 break
-        outcome = finish(state, profile) if state is not None else None
+        outcome = finish(state, measured_profile) if state is not None else None
         reservations.append(outcome["peak"] if outcome else None)
         clocks.append(outcome["ticks"] if outcome else None)
     projected_input = bf16_receiver(np.stack(rebuilt), inverses, gain, shift).reshape(shape)
     peak = max(reservations) if None not in reservations else None
     worst_ticks = max(clocks) if None not in clocks else None
-    return projected_input, dict(fitting=len(reservations) - reservations.count(None), peak=peak, ticks=worst_ticks)
+    return projected_input, dict(fitting=sum(x is not None and x <= capacity for x in reservations),
+                                 peak=peak, ticks=worst_ticks)
 
 
 def masks_for(frozen):
