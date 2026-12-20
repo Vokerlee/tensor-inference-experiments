@@ -11,7 +11,7 @@ jobs:
         timeout-minutes: 8
         strategy:
             matrix:
-                mode: [forecast]
+                mode: [verify]
         env:
             PYTHONDONTWRITEBYTECODE: "1"
         steps:

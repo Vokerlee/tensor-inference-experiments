@@ -136,7 +136,7 @@ def models(parent, architecture, receiver, mode):
 
 
 def feasible(witness, deadline):
-    return witness["first"] <= deadline["first"] and witness["raw"] <= deadline["raw"]
+    return all(witness[k] <= deadline[k] for k in ("first", "raw") if k in deadline)
 
 
 def decision(records, deadline, level):
@@ -184,8 +184,16 @@ def main():
     first = decision(records, deadline_test, "first")
     refined = decision(records, deadline_test, "refined")
     oracle = compare(records, deadline) if args.mode == "verify" else None
+    counterfactual = None
+    if oracle is not None:
+        first_only = dict(first=deadline["first"])
+        counterfactual = dict(deadline=first_only, refined=decision(records, first_only, "refined"),
+                              oracle=compare(records, first_only))
+        fixed, prefix = oracle["fixed"], oracle["prefix"]
+        exact_win = prefix is not None and (fixed is None or prefix["final"] < fixed["final"])
+        assert refined["status"] == "abstain" or (refined["status"] == "witness") == exact_win
     output = dict(inputs=reports, deadline=deadline, incumbent=incumbent, initial=first, refined=refined,
-                  oracle=oracle, records=records)
+                  oracle=oracle, counterfactual=counterfactual, records=records)
     print(deadline, first, refined, oracle, flush=True)
     args.output.write_text(json.dumps(output, separators=(",", ":"), allow_nan=False) + "\n")
 
