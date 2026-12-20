@@ -211,7 +211,7 @@ def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, proj
     cases = [cal.simulate(p) for p in policies]
     for row in cases:
         row["qk_export"] = row["finish"] + suffix
-    best = min(cases, key=lambda row: (row["qk_export"], row["first_qkv_tile"]))
+    best = min(cases, key=lambda row: (row["qk_export"], row["first_qkv_tile"]), default=None)
     return dict(label=label, narrow=narrow, plan=asdict(plan), quota=quota, retained=retained,
                 result_bytes=reserve + retained * row_size, spill=spill, early_group=early_group,
                 recycle=recycle, unique_retained=len(local_rows),
