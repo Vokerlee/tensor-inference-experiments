@@ -128,7 +128,7 @@ def stronger_floors(tasks, phase):
     per_phase = [{resource: anchored_window(rows) for resource, rows in family.items()} for family in jobs]
     exact_path = sum(max((anchored_window(rows)["lower"] for rows in family.values()), default=0)
                      for family in unrestricted)
-    combined = sum(max(path, *(proof["lower"] for proof in windows.values()))
+    combined = sum(max([path, *(proof["lower"] for proof in windows.values())])
                    for path, windows in zip(paths, per_phase))
     return dict(exact_path_window=exact_path, causal_lower=combined, proofs=per_phase, paths=paths)
 
