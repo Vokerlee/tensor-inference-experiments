@@ -431,6 +431,11 @@ preserves an exact row tile across neighboring weight groups.
 Reversing the traversal with one tile saves four reads without
 shrinking the RHS group. A second tile causes an extra RHS group
 and misses the matched row-zero deadline.
+[QKV boundary range exchange](statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
+retains two exact tiles briefly at the same six-panel RHS width.
+K128 weight records exchange addresses with activation stripes
+at their last readers. Paying both copies saves 3,063 narrow-profile
+ticks and loses to the one-tile control at wide service.
 [First-K QKV prefix issue](statistics/2026-12-20-sana-qkv-prefix-issue/README.md)
 preserves each group's activation reuse while admitting
 matrix setup on the necessary weight block instead of the
