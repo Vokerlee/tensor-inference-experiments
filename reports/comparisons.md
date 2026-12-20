@@ -395,6 +395,13 @@ in 127 B. Recentering after choosing the escapes passes all held
 rows at the looser threshold. The two early guards authorize no
 narrow feedback. The full-width Wan replay does not inherit the
 half-slot result.
+[Exact top-k from the shared score stream](statistics/2026-12-20-topk-feedback/README.md)
+compares deferred tie refinement with ordinary and code-first streaming
+heaps. A capacity check and exact fallback preserve the ordering even
+when all scores quantize into one cell. The delayed policy reduces
+FP32 comparisons in both archived cohorts. The streaming exact heaps
+already meet the same single-slot budget.
+
 [Exact feedback transport](statistics/2026-12-20-fp32-feedback-transport/README.md)
 checks whether bitwise preservation can use one 256 B beat. The tested
 lossless codes need two beats for every held ConvNeXt record and all
