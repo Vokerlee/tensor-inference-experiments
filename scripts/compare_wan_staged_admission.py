@@ -63,44 +63,84 @@ def transitions(model, key, time, mode):
         yield after, start, finish, name, FRAME, peak, CHUNK if backing else 0
 
 
-def solve(model, mode, limit):
-    initial = (INITIAL, 0, False, 0)
+def layout_ok(model, after, required, name, frame):
+    if name in MODES[1:]:
+        return MODES[(required >> (2 * frame)) & 3] == name
+    if name == "arrive":
+        return MODES[(required >> (2 * frame)) & 3] != "arrive-backed"
+    if name in ("part", "part-backed"):
+        return (MODES[(required >> (2 * frame)) & 3] == "arrive-backed") == (name == "part-backed")
+    (admitted, done, packed, backed), _, _, signature = after
+    for frame in model.jobs[model.job_index[name]].frames:
+        if frame < admitted and not model.readers[frame] & ~done:
+            if ((required ^ signature) >> (2 * frame)) & 3:
+                return False
+    return True
+
+
+def solve(model, mode, limit, required=None):
+    # The full-frontier pass stores one compact integer per search state.
+    # Predecessors are needed only when reconstructing a selected signature.
+    frame_bits = (1 << FRAMES) - 1
+    done_bits = model.complete
+    done_width = len(model.jobs)
+
+    def number(key):
+        (admitted, done, packed, backed), part, external, signature = key
+        storage = (packed << FRAMES) | backed
+        arrival = (admitted << 3) | (part << 1) | external
+        history = (signature << (2 * FRAMES)) | storage
+        return (((history << done_width) | done) << 6) | arrival
+
+    def state(code):
+        arrival = code & 63
+        admitted, part, external = arrival >> 3, (arrival >> 1) & 3, bool(arrival & 1)
+        body = code >> 6
+        done, history = body & done_bits, body >> done_width
+        backed, packed = history & frame_bits, (history >> FRAMES) & frame_bits
+        return (admitted, done, packed, backed), part, external, history >> (2 * FRAMES)
+
+    initial = number((INITIAL, 0, False, 0))
     times = {initial: 0}
-    history = {}
+    history = {} if required is not None else None
     queue = [(0, initial)]
     terminals = {}
     while queue:
-        tick, key = heapq.heappop(queue)
-        if tick != times[key]:
+        tick, code = heapq.heappop(queue)
+        if tick != times[code]:
             continue
+        key = state(code)
         if key[0][:2] == (FRAMES, model.complete):
-            terminals.setdefault(key[3], key)
+            terminals.setdefault(key[3], tick)
+            if required is not None:
+                assert key[3] == required
+                path = []
+                while code != initial:
+                    code, event = history[code]
+                    path.append(event)
+                path.reverse()
+                records = [row for row in path if row["name"] in ("part", "part-backed")
+                           or row["frame"] == FRAME and row["name"].startswith("arrive")]
+                if mode != "burst":
+                    assert [row["start"] for row in records] == [
+                        FRAME * model.pitch + i * SEPARATION for i in range(PARTS)]
+                return dict(finish=tick, frames=decode(required), path=path,
+                            backing_bytes=sum(row["backing"] for row in path),
+                            peak=max(row["peak"] for row in path))
             continue
         for after, start, finish, name, frame, peak, backing in transitions(model, key, tick, mode):
             assert start >= tick and peak <= model.capacity
-            if finish <= limit and finish < times.get(after, limit + 1):
-                times[after] = finish
-                history[after] = key, dict(start=start, finish=finish, name=name,
-                                           frame=frame, peak=peak, backing=backing)
-                heapq.heappush(queue, (finish, after))
-
-    def witness(signature):
-        cursor = terminals[signature]
-        path = []
-        while cursor != initial:
-            cursor, event = history[cursor]
-            path.append(event)
-        path.reverse()
-        records = [row for row in path if row["name"] in ("part", "part-backed")
-                   or row["frame"] == FRAME and row["name"].startswith("arrive")]
-        if mode != "burst":
-            assert [row["start"] for row in records] == [
-                FRAME * model.pitch + i * SEPARATION for i in range(PARTS)]
-        return dict(finish=path[-1]["finish"], frames=decode(signature), path=path,
-                    backing_bytes=sum(row["backing"] for row in path),
-                    peak=max(row["peak"] for row in path))
-
-    return {code: times[key] for code, key in terminals.items()}, witness, len(times)
+            if finish > limit or required is not None and not layout_ok(model, after, required, name, frame):
+                continue
+            next_code = number(after)
+            if finish < times.get(next_code, limit + 1):
+                times[next_code] = finish
+                if history is not None:
+                    history[next_code] = code, dict(start=start, finish=finish, name=name,
+                                                    frame=frame, peak=peak, backing=backing)
+                heapq.heappush(queue, (finish, next_code))
+    assert required is None
+    return terminals, len(times)
 
 
 def addresses(model, mode, witness):
@@ -125,7 +165,7 @@ def evaluate(case, archive):
     result = {}
     for mode in MODES_INTAKE:
         ceiling = max(deadlines) + models[0].pitch
-        tables, witnesses, states = zip(*(solve(model, mode, ceiling) for model in models), strict=True)
+        tables, states = zip(*(solve(model, mode, ceiling) for model in models), strict=True)
         shared = set(tables[0]) & set(tables[1])
         assert shared
         optimal = [min(table.values()) for table in tables]
@@ -141,7 +181,9 @@ def evaluate(case, archive):
         verified = None
         tested = []
         for code in order[:12]:
-            outcomes = [w(code) for w in witnesses]
+            outcomes = [solve(model, mode, table[code], required=code)
+                        for model, table in zip(models, tables, strict=True)]
+            assert [row["finish"] for row in outcomes] == [table[code] for table in tables]
             status = [addresses(m, mode, row) for m, row in zip(models, outcomes, strict=True)]
             tested.append(dict(layout=decode(code), finish=[row["finish"] for row in outcomes],
                                status=[row["status"] for row in status]))
