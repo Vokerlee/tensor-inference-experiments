@@ -652,6 +652,15 @@ against the rounded receiver still certifies no compression on
 either sampled block. Even perfect late information leaves the
 original raw backing allocation and adds rewrite traffic.
 
+The [joint SANA format replay](statistics/2026-12-20-sana-joint-skip-feedback/README.md)
+permits feedback and skip errors to meet a common BF16 residual
+and normalization contract. More rows can shrink the skip, but
+full INT8 feedback is legal on the same 54 rows with or without
+the joint criterion. With identical oracle feedback choices,
+rewriting the previously stored skip adds 51,885 model ticks.
+A ready compressed operand gives an optimistic gain that depends
+on moving the representation choice and preparation upstream.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
