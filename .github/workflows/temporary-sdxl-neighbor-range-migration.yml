@@ -1,0 +1,37 @@
+name: Temporary SDXL neighbor range migration
+on:
+    push:
+        branches: [verify/sdxl-neighbor-range-migration-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                dma: [32, 128]
+                tails: [2, 4]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/statistics/2026-12-20-range-ownership-handoff/sdxl.json.gz
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+                      /reports/statistics/2026-12-20-sdxl-result-slot-credit/result.json.gz
+                      /scripts/
+                      /scripts/sdxl_neighbor_range_migration.py
+            - name: Replay capacity credit with exact copied source ranges
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/sdxl_neighbor_range_migration.py --dma ${{ matrix.dma }} --tails ${{ matrix.tails }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sdxl-neighbor-range-migration-${{ matrix.dma }}-${{ matrix.tails }}
+                  path: /tmp/result.json
