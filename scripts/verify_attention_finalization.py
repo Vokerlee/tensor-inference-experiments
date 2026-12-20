@@ -92,7 +92,15 @@ def finish_row(row):
     assert right_input < 1 << 24
     compact = (not row["base_overflow"] and normalized_early < 1 << 24 and normalized_margin >= 0 and left <= right)
     assert not compact or replaced
+    # Reserve the all-ones root word as an early refusal token.
+    # This leaves 56 bits for each in-flight early packet and
+    # does not require an additional bit in the root queue.
+    early_overflows = [i for i, packet in enumerate(packets[:-1])
+                       if packet["normalized_root_input"] >= (1 << 40) - 1
+                       or packet["normalized_mean"] >= 1 << 16]
     return dict(original=previous, square_tail=replaced, normalized_square=compact,
+                fixed_payload_accepts=compact and not early_overflows,
+                early_payload_overflows=early_overflows,
                 normalized_width=dict(weight=tail["upward_weight"].bit_length(),
                                       variance=tail["variance_counter"].bit_length(),
                                       left=left.bit_length(), right=right.bit_length(), right_input=right_input.bit_length()),
@@ -188,10 +196,15 @@ def schedule(rows, *, finish, slots, prep, accumulate, normalized=False, bypass=
         times = sorted({t for a, b, _ in intervals for t in (a, b)})
         return max((sum(size for lo, hi, size in intervals if lo <= t < hi) for t in times), default=0)
     end = max(completed.values())
+    fixed_pipeline = [(lo, hi, 7) for lo, hi, _ in resident]
+    tail_started = [starts[f"{i}/{len(row['packets']) - 1}/prep"] for i, row in enumerate(rows)]
+    tail_state_can_reuse = not any(hi > min(tail_started) for _, hi, _ in resident)
     return dict(finish=finish, lanes_per_resource=slots, prepare_ticks=prep, accumulate_ticks=accumulate,
                 normalized=normalized, bypass=bypass,
                 done=end, on_time=end <= DEADLINE, rollover_snapshot_bytes=peak(roll),
                 occupied_bytes_including_counter_state=30 + peak(roll + resident),
+                fixed_payload_peak=30 + peak(roll + fixed_pipeline) if normalized else None,
+                tail_state_can_reuse=tail_state_can_reuse,
                 starts=starts, completed=completed)
 
 
@@ -214,6 +227,7 @@ def run():
         decisions = [finish_row(row) for row in ready_rows]
         previous = archived["train"].get(str(cid), archived["holdout"])
         assert all(r["square_tail"] == old["compact"]["accepts"] for r, old in zip(decisions, previous["rows"], strict=True))
+        assert not all(r["fixed_payload_accepts"] for r in decisions) or previous["compact_accepts"]
         bounds = [[grouped(row, n, mode) for n, mode in product((2, 4), ("uniform", "v_dispersion"))]
                   for row in ready_rows]
         schedules = [schedule(ready_rows, finish=finish, slots=slots, prep=prep, accumulate=1)
