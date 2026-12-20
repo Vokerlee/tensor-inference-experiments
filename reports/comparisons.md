@@ -997,6 +997,14 @@ remaining rounded skip-add. The unconstrained finite continuation
 blocks narrowing in the tested menu. Early range contracts can
 help conditionally, and reversible storage trades extra traffic
 for a smaller live representation.
+[SANA exact skip lease across both edges](statistics/2026-12-20-sana-skip-compact-lease/README.md)
+checks whether reversible space survives until a concurrent client's
+lease expires. Encoding just the skip admits the client at join start
+but never meets the fixed 32-tick deadline, even with ordered retiming
+and ideal decode. Uniform 224 B records on both edges preserve the
+lease for all 448 cohorts under ideal codec service. The storage and
+address result is conditional on the record-size contract and moving
+source compaction before the join.
 
 The [SANA partial-result replay](statistics/2026-12-20-sana-skip-prefix-window/README.md)
 checks an already scheduled observation and the actual last-read
