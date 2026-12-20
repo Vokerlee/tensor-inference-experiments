@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Retained-value separator at Wan intake](statistics/2026-12-20-wan-launch-liveness/README.md)
+isolates a single infeasible intake even with free feedback and no
+transient capacity limits. It matches the exact split-Winograd threshold
+and tightens capacity bounds on several independent graph families.
+
 [Compulsory graph-cut screening](statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
