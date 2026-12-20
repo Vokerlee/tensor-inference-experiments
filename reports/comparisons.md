@@ -302,6 +302,13 @@ uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
 can save at most one tick in the fixed calendar and leaves the peak
 reservation unchanged.
+[Direct LTX ring capture](statistics/2026-12-20-ltx-direct-ring-capture/README.md)
+uses the same bank port to capture a complete operand into the
+preparer, bypassing the copied raw staging area. The 256 record
+keeps seven-patch batches at 1.25 MiB while meeting both original
+2 MiB deadlines. The smaller record misses its full-budget target
+at 1.25 MiB, despite beating the ordinary same-cap control.
+
 
 [Fixed GRN tail formats](statistics/2026-12-20-grn-fixed-format-tail/README.md)
 prices one certificate against the six-format search in the paid GRN

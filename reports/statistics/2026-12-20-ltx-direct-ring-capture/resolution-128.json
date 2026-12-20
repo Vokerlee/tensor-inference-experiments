@@ -1,0 +1,628 @@
+[
+  {
+    "capacity": 2097152,
+    "static": {
+      "deep": [
+        {
+          "identity": [
+            "deep"
+          ],
+          "peak": {
+            "argument": 2063936,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 107135,
+            "final": 213246
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 998976,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3731,
+            3731
+          ],
+          "direct_banks": null
+        }
+      ],
+      "paused": [
+        {
+          "identity": [
+            "paused"
+          ],
+          "peak": {
+            "argument": 2073664,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 107247,
+            "final": 213470
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 908864,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3870,
+            3870
+          ],
+          "direct_banks": null
+        }
+      ],
+      "tap-paused": [
+        {
+          "identity": [
+            "tap-paused"
+          ],
+          "peak": {
+            "argument": 2088512,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106523,
+            "final": 212022
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 890432,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3155,
+            3155
+          ],
+          "direct_banks": null
+        }
+      ],
+      "striped": [
+        {
+          "identity": [
+            "striped"
+          ],
+          "peak": {
+            "argument": 2073664,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106737,
+            "final": 212450
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 908864,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3360,
+            3360
+          ],
+          "direct_banks": null
+        }
+      ],
+      "bank-window": [
+        {
+          "identity": [
+            "bank-window"
+          ],
+          "peak": {
+            "argument": 2088512,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106523,
+            "final": 212022
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 890432,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3155,
+            3155
+          ],
+          "direct_banks": null
+        }
+      ]
+    },
+    "direct": {
+      "direct-512": [
+        {
+          "identity": [
+            "direct-512"
+          ],
+          "peak": {
+            "argument": 2067520,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106346,
+            "final": 211668
+          },
+          "quality_tick": 0,
+          "bytes": 1769472
+        },
+        {
+          "minimum_argument": 503360,
+          "copy_pass_removed": 884736,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3077,
+            3077
+          ],
+          "direct_banks": [
+            [
+              {
+                "raw_ring": 131072,
+                "occupied_ring_bytes": 131072,
+                "last_write": 53517,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53ceed0a08c7fc9909f9e428d8ff1b30743853118f50c6e540eac5cd0fb63b42"
+              }
+            ],
+            [
+              {
+                "raw_ring": 131072,
+                "occupied_ring_bytes": 131072,
+                "last_write": 53517,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53ceed0a08c7fc9909f9e428d8ff1b30743853118f50c6e540eac5cd0fb63b42"
+              }
+            ]
+          ]
+        }
+      ],
+      "direct-288": [
+        {
+          "identity": [
+            "direct-288"
+          ],
+          "peak": {
+            "argument": 2076736,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106328,
+            "final": 211632
+          },
+          "quality_tick": 0,
+          "bytes": 1769472
+        },
+        {
+          "minimum_argument": 446016,
+          "copy_pass_removed": 884736,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3077,
+            3077
+          ],
+          "direct_banks": [
+            [
+              {
+                "raw_ring": 73728,
+                "occupied_ring_bytes": 73728,
+                "last_write": 53741,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53f5058551c1792e98cf3681e5e4025a146fc563ceb8eda4677451f948eaf4c5"
+              }
+            ],
+            [
+              {
+                "raw_ring": 73728,
+                "occupied_ring_bytes": 73728,
+                "last_write": 53741,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53f5058551c1792e98cf3681e5e4025a146fc563ceb8eda4677451f948eaf4c5"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "incumbent": {
+      "identity": [
+        "bank-window"
+      ],
+      "peak": {
+        "argument": 2088512,
+        "result": 573440
+      },
+      "outputs": {
+        "bridge": 106523,
+        "final": 212022
+      },
+      "quality_tick": 0,
+      "bytes": 3538944
+    },
+    "chosen": {
+      "identity": [
+        "direct-288"
+      ],
+      "peak": {
+        "argument": 2076736,
+        "result": 573440
+      },
+      "outputs": {
+        "bridge": 106328,
+        "final": 211632
+      },
+      "quality_tick": 0,
+      "bytes": 1769472
+    }
+  },
+  {
+    "capacity": 1835008,
+    "static": {
+      "deep": [
+        {
+          "identity": [
+            "deep"
+          ],
+          "peak": {
+            "argument": 1830976,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 107198,
+            "final": 213372
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 998976,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3731,
+            3731
+          ],
+          "direct_banks": null
+        }
+      ],
+      "paused": [
+        {
+          "identity": [
+            "paused"
+          ],
+          "peak": {
+            "argument": 1807424,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 107319,
+            "final": 213614
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 908864,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3870,
+            3870
+          ],
+          "direct_banks": null
+        }
+      ],
+      "tap-paused": [
+        {
+          "identity": [
+            "tap-paused"
+          ],
+          "peak": {
+            "argument": 1822272,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106595,
+            "final": 212166
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 890432,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3155,
+            3155
+          ],
+          "direct_banks": null
+        }
+      ],
+      "striped": [
+        {
+          "identity": [
+            "striped"
+          ],
+          "peak": {
+            "argument": 1807424,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106809,
+            "final": 212594
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 908864,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3360,
+            3360
+          ],
+          "direct_banks": null
+        }
+      ],
+      "bank-window": [
+        {
+          "identity": [
+            "bank-window"
+          ],
+          "peak": {
+            "argument": 1822272,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106595,
+            "final": 212166
+          },
+          "quality_tick": 0,
+          "bytes": 3538944
+        },
+        {
+          "minimum_argument": 890432,
+          "copy_pass_removed": 0,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3155,
+            3155
+          ],
+          "direct_banks": null
+        }
+      ]
+    },
+    "direct": {
+      "direct-512": [
+        {
+          "identity": [
+            "direct-512"
+          ],
+          "peak": {
+            "argument": 1834560,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106409,
+            "final": 211794
+          },
+          "quality_tick": 0,
+          "bytes": 1769472
+        },
+        {
+          "minimum_argument": 503360,
+          "copy_pass_removed": 884736,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3077,
+            3077
+          ],
+          "direct_banks": [
+            [
+              {
+                "raw_ring": 131072,
+                "occupied_ring_bytes": 131072,
+                "last_write": 53517,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53ceed0a08c7fc9909f9e428d8ff1b30743853118f50c6e540eac5cd0fb63b42"
+              }
+            ],
+            [
+              {
+                "raw_ring": 131072,
+                "occupied_ring_bytes": 131072,
+                "last_write": 53517,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53ceed0a08c7fc9909f9e428d8ff1b30743853118f50c6e540eac5cd0fb63b42"
+              }
+            ]
+          ]
+        }
+      ],
+      "direct-288": [
+        {
+          "identity": [
+            "direct-288"
+          ],
+          "peak": {
+            "argument": 1810496,
+            "result": 573440
+          },
+          "outputs": {
+            "bridge": 106400,
+            "final": 211776
+          },
+          "quality_tick": 0,
+          "bytes": 1769472
+        },
+        {
+          "minimum_argument": 446016,
+          "copy_pass_removed": 884736,
+          "widths": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "first_k": [
+            3077,
+            3077
+          ],
+          "direct_banks": [
+            [
+              {
+                "raw_ring": 73728,
+                "occupied_ring_bytes": 73728,
+                "last_write": 53741,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53f5058551c1792e98cf3681e5e4025a146fc563ceb8eda4677451f948eaf4c5"
+              }
+            ],
+            [
+              {
+                "raw_ring": 73728,
+                "occupied_ring_bytes": 73728,
+                "last_write": 53741,
+                "copy_peak": 18432,
+                "bank_schedule_sha256": "53f5058551c1792e98cf3681e5e4025a146fc563ceb8eda4677451f948eaf4c5"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "incumbent": {
+      "identity": [
+        "bank-window"
+      ],
+      "peak": {
+        "argument": 1822272,
+        "result": 573440
+      },
+      "outputs": {
+        "bridge": 106595,
+        "final": 212166
+      },
+      "quality_tick": 0,
+      "bytes": 3538944
+    },
+    "chosen": {
+      "identity": [
+        "direct-288"
+      ],
+      "peak": {
+        "argument": 1810496,
+        "result": 573440
+      },
+      "outputs": {
+        "bridge": 106400,
+        "final": 211776
+      },
+      "quality_tick": 0,
+      "bytes": 1769472
+    }
+  }
+]

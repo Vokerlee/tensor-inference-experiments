@@ -134,6 +134,9 @@ def prepare(patches, schedule, groups, transform_ticks, planes, budget):
         # Delaying the new patch can only free old bytes earlier relative
         # to its new writes and reduce vector backlog in its own groups.
         low, high = released, max(released, time)
+        ceiling, _ = candidate(high)
+        if raw_peak(ceiling) > budget:
+            return None
         while low < high:
             middle = (low + high) // 2
             pending, _ = candidate(middle)
@@ -188,18 +191,31 @@ def issue(available, blocks, order, credit, cold, result_rate):
 
 
 def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
-          *, schedule=None):
-    if schedule is None:
+          *, schedule=None, argument_limit=ARENA, direct_capture=None):
+    if schedule is None and direct_capture is None:
         schedule = source_schedule(mode, k_groups())
-    # Reserve both raw bank capacity and the complete encoded patch batch.
-    # Its maximum can precede the last bank read, so this is provisioned
-    # storage rather than an alleged exact peak of a sharing allocation.
     encoded = patches * PARTS * planes * LHS
-    budget = ARENA - schedule["ring_bytes"] - encoded - WIDTH - 2 * RHS
-    available, copies = prepare(patches, schedule, k_groups(), transform_ticks, planes, budget)
-    input_space = schedule["ring_bytes"] + copies + encoded + WIDTH
-    credit = (ARENA - input_space) // RHS
-    assert credit >= 2
+    if direct_capture is None:
+        # Provision the raw bank capacity and complete encoded patch batch.
+        ring = schedule["ring_bytes"]
+        budget = argument_limit - ring - encoded - WIDTH - 2 * RHS
+        if budget < 0:
+            return None
+        prepared = prepare(patches, schedule, k_groups(), transform_ticks, planes, budget)
+        if prepared is None:
+            return None
+        available, copies = prepared
+        copy_finish = schedule["copy_finish"]
+        extra = {}
+    else:
+        ready = direct_capture(patches, k_groups(), transform_ticks, planes)
+        if ready is None:
+            return None
+        available, copies, ring, copy_finish, extra = ready
+    input_space = ring + copies + encoded + WIDTH
+    credit = (argument_limit - input_space) // RHS
+    if credit < 2:
+        return None
     result_space = planes * patches * CHANNELS * FP32_BYTES + patches * 16 * CHANNELS * FP32_BYTES + residual_bytes
     assert result_space <= ARENA
     menus = {order: issue(available, planes, order, credit, cold, WIDTH)
@@ -209,15 +225,15 @@ def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inv
     best = min(menus, key=lambda mode: menus[mode]["finish"])
     return dict(finish=menus[best]["finish"] + patches * inverse_ticks,
                 output_ready=menus[best]["finish"] + patches * inverse_ticks,
-                copy_finish=schedule["copy_finish"], first_k_ready=available[0][0],
-                last_k_ready=available[-1][-1], raw_ring=schedule["ring_bytes"],
+                copy_finish=copy_finish, first_k_ready=available[0][0],
+                last_k_ready=available[-1][-1], raw_ring=ring,
                 copy_peak=copies, encoded=encoded, arg_reserved=input_space + credit * RHS,
                 minimum_arg=input_space + 2 * RHS, credit=credit, result_reserved=result_space,
-                order=best, schedules=menus)
+                order=best, schedules=menus, **extra)
 
 
 def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
-          *, schedule=None):
+          *, schedule=None, argument_limit=ARENA, direct_capture=None):
     result_per_patch = (planes + 16) * CHANNELS * FP32_BYTES
     limit = min(patches, (ARENA - residual_bytes) // result_per_patch)
     candidates = []
@@ -228,10 +244,15 @@ def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, res
         for width in widths:
             if width not in cache:
                 cache[width] = batch(call, width, patches, mode, cold, planes, transform_ticks, inverse_ticks,
-                                     residual_bytes, schedule=schedule)
+                                     residual_bytes, schedule=schedule, argument_limit=argument_limit,
+                                     direct_capture=direct_capture)
             plan.append(cache[width])
+        if any(row is None for row in plan):
+            continue
         candidates.append(dict(finish=sum(row["finish"] for row in plan),
                                minimum_arg=max(row["minimum_arg"] for row in plan), widths=widths, batches=plan))
+    if not candidates:
+        return None
     best = min(candidates, key=lambda row: (row["finish"], row["minimum_arg"]))
     best["candidate_finishes"] = [{key: value for key, value in row.items() if key != "batches"}
                                   for row in candidates]
