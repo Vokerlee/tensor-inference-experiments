@@ -409,6 +409,13 @@ when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
 
+[Bounded SDXL row cohorts](statistics/2026-12-20-sdxl-row-cohort/README.md)
+matches early Conv2 against a waiting schedule with the same early output
+release. On narrow DMA half a panel can preserve the producer fence and
+improve delivery, while the full prefix delays that fence. The preferred
+cohort and whether it is worth spilling depend on the result reservation
+and the receiver deadline.
+
 [Halo and the first normalized row](statistics/2026-12-20-glu-normalized-receiver/README.md)
 checks the SANA residual followed by a row-statistics barrier. Early
 residual work makes its first panel ready sooner and the first useful

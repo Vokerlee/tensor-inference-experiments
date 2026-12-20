@@ -58,7 +58,7 @@ class Projection:
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
                  resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
-                 return_sink=None, lhs_transform=None, input_start=0):
+                 return_sink=None, lhs_transform=None, input_start=0, completed_parts=None):
         if not rows:
             return available
         assert block_ready is None or len(block_ready) == k // PANEL
@@ -111,6 +111,8 @@ class Projection:
                                                     cast, compacted)
                         if compact_output:
                             compacted = parts[index]
+            if completed_parts is not None:
+                completed_parts.append(tuple(parts))
             completion = self.cal.join(*parts)
         self.weight_slot = rhs_stage
         self.retired = completion
