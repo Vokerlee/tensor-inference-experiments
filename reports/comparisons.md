@@ -321,6 +321,11 @@ keeps the same live graph and assigns 15 KiB of spare result SRAM
 to raw activation packets. This beats exact packing at 64–256 B/tick
 in the tested direct-move model. At 32 B/tick the raw variant's
 shared result-port work alone exceeds the packed calendar.
+[Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
+uses precedence, compulsory storage and finite port windows before building
+a schedule. Exhaustive search of a separate fork fixture shows why the
+absolute-time conditions miss a movable, mandatory co-residency at the
+start of a matrix task. A task-relative memory check catches those misses.
 [Protected convolution vector join](statistics/2026-12-20-conv-protected-vector-join/README.md)
 prices the decision prefix, input rereads and persistent vector
 accumulator. A common one-tile exact prefix makes signed bounds useful
