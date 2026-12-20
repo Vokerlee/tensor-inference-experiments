@@ -62,8 +62,10 @@ def follow(model, prefix, suffix, slots):
             assert len(actions) == 1
             after, end, size, bytes_moved = actions[0]
             action = event(model, state, after, time, end, name, size, bytes_moved)
-            reason = ({"reason": "late_intake"} if action["start"] < time
-                      else check_fixed(model, [*trace, action], slots))
+            if action["start"] < time:
+                reason = {"reason": "late_intake"}
+            elif slots is not None:
+                reason = check_fixed(model, [*trace, action], slots)
         if reason is not None:
             return dict(failure=dict(name=name, frame=frame, command=i, tick=time, **reason),
                         state=state, time=time, trace=trace, backing=sum(x["backing"] for x in trace))
@@ -73,7 +75,7 @@ def follow(model, prefix, suffix, slots):
     return dict(finish=time, trace=trace, backing=sum(x["backing"] for x in trace))
 
 
-def no_pack_recovery(model, failed, slots):
+def no_pack_recovery(model, failed, slots, *, evacuate=False):
     """Keep placed buffers, prohibit new packing, and pay every fallback transfer."""
     fixed = {value.label: slots[value.label]
              for value in physical_trace(model, {"path": failed["trace"]}, complete=False)}
@@ -98,7 +100,11 @@ def no_pack_recovery(model, failed, slots):
                         extra_backing=sum(row["backing"] for row in suffix),
                         total_backing=sum(row["backing"] for row in trace),
                         suffix=suffix, allocation=allocation)
+        admitted, done, packed, backed = state
+        raw = any(model.readers[i] & ~done and not (packed | backed) & (1 << i) for i in range(admitted))
         for after, finish, name, peak, backing in model.transitions(state, tick):
+            if evacuate and (name == "arrive" or raw and name != "spill"):
+                continue
             if name == "pack" or finish >= states.get(after, float("inf")):
                 continue
             step = event(model, state, after, tick, finish, name, peak, backing)
@@ -130,9 +136,17 @@ def conditioned(case, pair, witness, recipes, exponent):
         sizes = initial[:3] + [values["bound"]] + [RAW_FRAME, RAW_FRAME]
         model = make_model(case, sizes=sizes)
         trace = follow(model, witness["prefix"], witness["tails"][branch], recipes[branch])
+        relaxed = follow(model, witness["prefix"], witness["tails"][branch], None)
+        recompiled = None
+        if relaxed.get("finish") is not None:
+            prefix = relaxed["trace"][:len(witness["prefix"])]
+            fixed = {value.label: recipes[branch][value.label]
+                     for value in physical_trace(model, {"path": prefix}, complete=False)}
+            assigned = place_intervals(physical_trace(model, relaxed), model.capacity, 2000, fixed=fixed)
+            recompiled = dict(finish=relaxed["finish"], address_status=assigned["status"], allocation=assigned)
         records.append(dict(kind="observed_bound_corner", branch=branch, sizes=sizes,
                             finish=trace.get("finish"), failure=trace.get("failure"),
-                            backing=trace["backing"]))
+                            backing=trace["backing"], recompiled=recompiled))
     return records
 
 
@@ -165,11 +179,13 @@ def run():
         model = make_model(case)
         row = follow(model, witness["prefix"], witness["tails"][branch], recipes[branch])
         recovery = no_pack_recovery(model, row, recipes[branch]) if row.get("failure") else None
+        evacuated = (no_pack_recovery(model, row, recipes[branch], evacuate=True)
+                     if recovery is not None else None)
         fixed_row = fixed_rows[key]
         held.append(dict(source=case["source"], in_training=key in {(60, 0), (94, 11702)},
                          bounds=[x["bound"] for x in observed], selector_branch=branch,
                          static=fixed_row["finish"], independent_optimum=case["global_mixed"]["finish"],
-                         static_backing=fixed_row["backing_bytes"], replay=row, recovery=recovery))
+                         static_backing=fixed_row["backing_bytes"], replay=row, recovery=recovery, evacuated=evacuated))
         print(key, branch, row.get("finish"), row.get("failure"), recovery and recovery["status"], flush=True)
     return dict(input_sha256=sha256(source).hexdigest(), measured_sha256=sha256(measure).hexdigest(),
                 static_sha256=sha256(reference).hexdigest(), cost=PRICE, threshold=THRESHOLD,
