@@ -1,0 +1,31 @@
+name: Wan fixed-ingress shared-bank cutoff
+on:
+    push:
+        branches: [verify/wan-shared-port-cutoff-20261220]
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  filter: blob:none
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+                      /reports/statistics/2026-12-20-wan-port-readiness/result.json.gz
+                      /reports/statistics/2026-12-20-wan-striped-ingress/result.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+            - run: timeout 120s python3 scripts/check_wan_shared_port_cutoff.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: wan-striped-ingress
+                  path: /tmp/result.json
