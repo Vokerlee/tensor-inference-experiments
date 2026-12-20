@@ -467,6 +467,12 @@ readers. One continuous stream with a shared line-assembly tail
 fits two ingress slots at 58,368 B even with 512 B transactions.
 With separate assembly storage the same arena only fits one
 ingress slot, whose replay loses to raw backing at 4 B/tick.
+[Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
+checks the previously missing late-sized records. A one-byte
+carry repairs exact gradient assembly, while total live payload
+limits the admitted burst. On SANA, a per-group reserve preserves
+the first-QKV-tile deadline for up to 40 wide records per group,
+conditional on receiving correct flags.
 [Result-port capacity reassignment](statistics/2026-12-20-gradient-result-port/README.md)
 keeps the same live graph and assigns 15 KiB of spare result SRAM
 to raw activation packets. This beats exact packing at 64–256 B/tick
