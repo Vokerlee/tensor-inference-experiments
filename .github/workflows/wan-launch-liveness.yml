@@ -1,0 +1,34 @@
+name: Wan transient lifetime ablation
+on:
+    push:
+        branches:
+            - ci/wan-launch-liveness-*
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-launch-liveness.yml
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+                      /data/live-cut-bounds-20261216/protocol.json
+                      /data/delayed-affine-readout-20261216/protocol.json
+                      /reports/statistics/2026-12-16-live-cut-bounds/evidence.zip
+                      /reports/statistics/2026-12-16-banked-compact-observer/evidence.zip
+            - name: Replay transient allocation ablations
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  PYTHONDONTWRITEBYTECODE=1 python3 scripts/compare_wan_launch_liveness.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: wan-launch-liveness
+                  path: result.json
+                  retention-days: 7
