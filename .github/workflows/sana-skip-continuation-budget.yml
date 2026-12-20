@@ -1,0 +1,50 @@
+name: SANA skip continuation budget
+run-name: SANA skip continuation budget at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/sana-skip-continuation-budget-*
+
+permissions:
+    contents: read
+
+jobs:
+    audit:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/sana_skip_continuation_budget.py
+                      /scripts/sana_residual_bank_last_read.py
+                      /scripts/array_evidence_audit.py
+                      /scripts/experiment_evidence.py
+                      /scripts/research_log_capsule.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/dyadic_activation_codebook.py
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Install the pinned numerical dependency
+              run: python -m pip install numpy==2.5.4
+            - name: Enumerate the finite rounded receiver contract
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/sana_skip_continuation_budget.py --output results/sana-skip-continuation-budget/result.json
+            - name: Preserve result in job log
+              run: |
+                  git rev-parse HEAD
+                  python scripts/research_log_capsule.py results/sana-skip-continuation-budget
