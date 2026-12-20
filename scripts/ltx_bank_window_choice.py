@@ -1,6 +1,7 @@
 """Compare source deadline selection with full LTX static pair calendars."""
 
 import argparse
+from bisect import bisect_right
 from collections import deque
 import gzip
 from hashlib import sha256
@@ -62,10 +63,28 @@ def earliest_deadline(write, slots, close):
     return read if all(t is not None for t in read) else None
 
 
+def first_group_load(write, slots, close, rows):
+    """Report a compulsory stripe count when earliest group service cannot fit."""
+    target = max(write[row] for row in rows) + 1
+    # The last stripe's release is only a lower bound. Count how many
+    # spare slots would be needed to read the entire group this early.
+    end = max(target, slots[len(rows) - 1])
+    tightened = close.copy()
+    for row in rows:
+        tightened[row] = min(tightened[row], end)
+    for count, deadline in enumerate(sorted(tightened), 1):
+        capacity = bisect_right(slots, deadline)
+        if count > capacity:
+            return dict(group_target=end + 1, interval_end=deadline + 1,
+                        required=count, slots=capacity)
+    return None
+
+
 def source(pause):
     groups = k_groups()
     write = fixed_writes(pause)
     slots, close = deadlines(write, DEPTH)
+    first_group_shortfall = first_group_load(write, slots, close, groups[0])
     releases = []
     for group in groups:
         lower = max(write[row] for row in group) + 1
@@ -88,7 +107,8 @@ def source(pause):
     assert len(set(read)) == len(read) and set(read).isdisjoint(write)
     assert all(w < r < write[i + DEPTH] if i + DEPTH < len(write) else w < r
                for i, (w, r) in enumerate(zip(write, read, strict=True)))
-    return dict(pause=pause, write=write, read=read, releases=releases, ring_bytes=DEPTH * WIDTH,
+    return dict(pause=pause, write=write, read=read, releases=releases,
+                first_group_shortfall=first_group_shortfall, ring_bytes=DEPTH * WIDTH,
                 write_finish=write[-1] + 1, copy_finish=max(write[-1], max(read)) + 1)
 
 
@@ -124,6 +144,7 @@ def run(resolution):
     rows_per_group = len(k_groups()[0])
     schedules = [source(pause) for pause in range(0, STRIPES // TAPS + 1, rows_per_group)]
     rank = min(schedules, key=lambda row: row["releases"])["pause"]
+    first_only = min(schedules, key=lambda row: (row["releases"][0], row["pause"]))["pause"]
     results = []
     for cold in (True, False):
         baseline_rows = [row for row in archived["rows"] if row["cold"] == cold and row["resolution"] == resolution]
@@ -136,7 +157,7 @@ def run(resolution):
         print(resolution, cold, "baseline", baseline["finish"], "source choice", rank,
               [(row["pause"], row["first_k"][0], row["finish"]) for row in candidates], flush=True)
         results.append(dict(cold=cold, best_archived=baseline["mode"], controls=controls,
-                            frozen_source_choice=rank, candidates=candidates))
+                            frozen_source_choice=rank, first_only=first_only, candidates=candidates))
     return dict(resolution=resolution, control_sha256=sha256(raw).hexdigest(),
                 source_sha256=sha256(prior).hexdigest(), source=schedules, results=results)
 
