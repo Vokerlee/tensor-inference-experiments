@@ -103,7 +103,7 @@ def evaluate(cohort, resource, counts, metadata, selector, masks, placement):
     assert cal.skip_bus == expected
     return dict(placement=placement, selector=selector, feedback_reservation=reserve, skip_scratch=skip_scratch,
                 skip_bus=cal.skip_bus, original_skip_peak=raw_peak,
-                settled_skip_bytes=int(just_skip + tags), retained=series["retained"],
+                settled_skip_bytes=int(raw_peak if placement == "raw" else just_skip + tags), retained=series["retained"],
                 first=best["first_qkv_tile"], final=best["qk_export"], policy=best["policy"])
 
 
