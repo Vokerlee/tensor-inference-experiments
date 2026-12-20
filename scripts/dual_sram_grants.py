@@ -34,14 +34,15 @@ def merged_intervals(intervals):
 
 
 def reserved_schedule(plan, port_map, grants):
+    used_grants = [used.intersection(grants) for used in port_map]
     merged = {selected: merged_intervals(span for port in selected for span in grants[port])
-              for selected in (frozenset(), frozenset(PORTS), *(frozenset((p,)) for p in PORTS))}
+              for selected in set(used_grants)}
     started = [0] * len(plan.parents)
     finished = started.copy()
     for i in plan.order:
         ready = max((finished[p] for p in plan.parents[i]), default=0)
         ticks = plan.duration[i]
-        started[i] = exclude(ready, ticks, merged[port_map[i].intersection(PORTS)], 0)[0] if ticks else ready
+        started[i] = exclude(ready, ticks, merged[used_grants[i]], 0)[0] if ticks else ready
         finished[i] = started[i] + ticks
     return started, finished, grants
 
@@ -52,10 +53,11 @@ def priority_schedule(plan, port_map, releases, duration):
     finished = started.copy()
     wait = list(map(len, plan.parents))
     native_ready = {i for i, count in enumerate(wait) if not count}
-    released = {p: deque() for p in PORTS}
-    incoming = deque(sorted((release, p) for p in PORTS for release in releases[p]))
+    durations = dict.fromkeys(releases, duration) if isinstance(duration, int) else duration
+    released = {p: deque() for p in releases}
+    incoming = deque(sorted((release, p) for p, ticks in releases.items() for release in ticks))
     done = []
-    grants = {p: [] for p in PORTS}
+    grants = {p: [] for p in releases}
     held = set()
     now = 0
 
@@ -77,12 +79,12 @@ def priority_schedule(plan, port_map, releases, duration):
                 complete(i)
             else:
                 held.remove(p)
-        for p in PORTS:
+        for p, span in durations.items():
             if released[p] and p not in held:
                 released[p].popleft()
                 held.add(p)
-                grants[p].append((now, now + duration))
-                heappush(done, (now + duration, -1, p))
+                grants[p].append((now, now + span))
+                heappush(done, (now + span, -1, p))
         while True:
             available = [i for i in native_ready if not port_map[i].intersection(held)]
             if not available:
@@ -117,14 +119,15 @@ def audit(plan, port_map, replay, releases, duration, allowances):
         plan.cal.trace_native_chain = not any(grants.values())
     plan.cal.audit(started, finished, work)
     delays = {}
-    for p in PORTS:
+    durations = dict.fromkeys(releases, duration) if isinstance(duration, int) else duration
+    for p in releases:
         native = [(started[i], finished[i]) for i, used in enumerate(port_map) if p in used]
         windows = sorted(grants[p] + native)
         assert all(end <= lo for (_, end), (lo, _) in zip(windows, windows[1:]))
         delays[p] = max((lo - release for release, (lo, _) in zip(releases[p], grants[p], strict=True)), default=0)
-        assert all(release <= lo <= release + allowances[p] and hi - lo == duration
+        assert all(release <= lo <= release + allowances[p] and hi - lo == durations[p]
                    for release, (lo, hi) in zip(releases[p], grants[p], strict=True))
-    joint = merged_intervals(grants[PORTS[0]] + grants[PORTS[1]])
+    joint = merged_intervals(span for spans in grants.values() for span in spans)
     return dict(times=plan.measure(finished), max_wait=delays,
                 joint_blocked=sum(hi - lo for lo, hi in joint),
                 grants=grants, peak_lhs=getattr(plan.cal, "peak_lhs", None))
