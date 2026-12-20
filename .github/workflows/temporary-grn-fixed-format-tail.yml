@@ -1,0 +1,36 @@
+name: Temporary GRN fixed-format tail
+on:
+    push:
+        branches: [verify/grn-fixed-format-tail-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                block: [0, 1, 2]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-grn-shared-producer/result.json
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.*.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.*.mlp.grn.npz
+            - name: Replay the fixed and oracle format menus
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/grn_fixed_format_tail.py --block ${{ matrix.block }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: grn-fixed-format-${{ matrix.block }}
+                  path: /tmp/result.json

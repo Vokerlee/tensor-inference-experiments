@@ -8,7 +8,7 @@ from math import ceil
 from pathlib import Path
 
 from audit_grn_retention_service import (
-    COMPONENTS, GRID, HEAD, HEAD_BYTES, K, MAX_COMPACT, PICKS, PIVOTS, RETURN,
+    GRID, HEAD, HEAD_BYTES, K, MAX_COMPACT, PICKS, PIVOTS, RETURN,
     TAIL_BYTES, WIDE_PAIR, Service, choices, difference, dot, gram, partials,
     reciprocal_bounds, represented_norms, round_binary, rounded_word, source_data,
     square_limit, units,
@@ -99,7 +99,7 @@ class ProducerReplay(Service):
             # At this boundary FC1 has no further issues. The available
             # interval and all three service lengths are already known.
             switch = self.switch if self.shared and self.last_matrix == "producer" else 0
-            encode = 0 if self.wide else ceil((128 + len(COMPONENTS) * 5 * 128) / self.lanes)
+            encode = 0 if self.wide else ceil(self.encoding_work(self.prepared) / self.lanes)
             attempt_ticks = ceil(HEAD / self.lanes) + 4 * self.issue + switch + encode
             available = (available and self.scalar_ready is not None
                          and tick + attempt_ticks <= self.scalar_ready
