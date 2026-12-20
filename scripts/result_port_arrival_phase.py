@@ -123,17 +123,23 @@ class FrozenService:
         if successor is not None:
             assert chosen["background_end"] <= retimed[successor] - self.duration[successor]
 
-    def insert(self, release, duration, max_wait):
+    def positions(self, release, duration, max_wait):
         first = bisect_right(self.result_ends, release)
         last = bisect_right(self.result_ends, release + max_wait)
         available = [self.projection(i, release, duration) for i in range(first, last + 1)]
         assert available and all(row["background_end"] <= release + max_wait + duration for row in available)
-        asap = available[0]
-        reserved = min(available, key=lambda row: (*(row[k] for k in METRICS if k in row), row["background_end"]))
-        for result in (asap, reserved):
-            self.verify(result)
-        assert reserved["final"] <= asap["final"]
-        return dict(asap=asap, reserved=reserved)
+        return available
+
+    def choose(self, available, deadlines=None):
+        def score(row):
+            return (*(row[k] for k in METRICS if k in row), row["background_end"])
+
+        if deadlines is not None:
+            available = [r for r in available if all(r[k] <= v for k, v in deadlines.items())]
+        selected = min(available, key=score, default=None)
+        if selected is not None:
+            self.verify(selected)
+        return selected
 
 
 def gradient():
@@ -239,7 +245,7 @@ def compare(histories, mode, fallback, cutoff):
         reference = history["results"][fallback][mode]
         for route, outcomes in history["results"].items():
             candidate = outcomes[mode]
-            legal[route].append(candidate["final"] if all(
+            legal[route].append(candidate["final"] if candidate is not None and all(
                 candidate[k] <= reference[k] for k in ("first", "skip") if k in reference
             ) else None)
     fixed = min((route for route in legal if None not in legal[route]), key=lambda route: sum(legal[route]))
@@ -262,12 +268,22 @@ def evaluate(plans, milestones, duration):
     # controlled burst. No future arrival is needed to place this one.
     waiting = duration + max(plan.duration[i] for plan in plans.values() for i in plan.result)
     histories = []
+    fallback = "packed" if "packed" in plans else "dma"
     for phase, release in sorted({"entry": 0, **milestones}.items(), key=lambda item: item[1]):
-        results = {mode: plan.insert(release, duration, waiting) for mode, plan in plans.items()}
+        positions = {mode: plan.positions(release, duration, waiting) for mode, plan in plans.items()}
+        incumbent = plans[fallback].choose(positions[fallback])
+        deadlines = {k: incumbent[k] for k in ("first", "skip") if k in incumbent}
+        results = {}
+        for mode, plan in plans.items():
+            available = positions[mode]
+            plan.verify(available[0])
+            reserved = plan.choose(available)
+            assert reserved["final"] <= available[0]["final"]
+            results[mode] = dict(asap=available[0], reserved=reserved,
+                                 protected=plan.choose(available, deadlines))
         histories.append(dict(phase=phase, release=release, deadline=release+waiting+duration, results=results))
     cutoff = min(plan.commit for plan in plans.values())
-    fallback = "packed" if "packed" in plans else "dma"
-    decisions = {mode: compare(histories, mode, fallback, cutoff) for mode in ("asap", "reserved")}
+    decisions = {mode: compare(histories, mode, fallback, cutoff) for mode in ("asap", "reserved", "protected")}
     return dict(duration=duration, max_wait=waiting, cutoff=cutoff,
                 plans={k: dict(base=v.base, commit=v.commit) for k, v in plans.items()},
                 histories=histories, decisions=decisions)
@@ -278,11 +294,11 @@ def main():
     parser.add_argument("--cohort", choices=("gradient", "sana"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    function, duration, path = (gradient, 512, GRADIENT) if args.cohort == "gradient" else (sana, 8192, SANA)
+    function, durations, path = (gradient, (128, 256, 512), GRADIENT) if args.cohort == "gradient" else (sana, (8192,), SANA)
     plans, milestones = function()
-    evidence = evaluate(plans, milestones, duration)
+    evidence = [evaluate(plans, milestones, duration) for duration in durations]
     args.output.write_text(json.dumps(dict(cohort=args.cohort, parent=sha256(path.read_bytes()).hexdigest(),
-                                          **evidence), separators=(",", ":")) + "\n")
+                                          cases=evidence), separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
