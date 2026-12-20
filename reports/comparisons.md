@@ -685,6 +685,12 @@ prices explicit global and local routes for the same exact operands.
 A bidirectional local route can share the result port and still beat
 packing under narrow global DMA and wide result service. The global
 bounce and single-direction controls do not reproduce that gain.
+[Addressed gradient bridge](statistics/2026-12-20-gradient-addressed-bridge/README.md)
+reserves both SRAM endpoints during a move and audits actual retained
+packet addresses. The tested route first beats the strongest packing
+witness at 10 B/tick with wide result service. First and final gradient
+deadlines disagree at 8 B/tick, and narrow result service rules out a
+final-time win on its own.
 
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
