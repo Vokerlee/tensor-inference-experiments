@@ -760,6 +760,12 @@ freezes the incumbent-first prefix at the same modeled observation
 cost. The calibration recipe fails certification on all six held pairs.
 With locally certified choices granted as an oracle, three held pairs
 improve at the exact static refusal deadline in both layouts.
+[Runtime P/V certification](statistics/2026-12-20-attention-runtime-certificate/README.md)
+freezes the physically faster menu without looking at the archived
+certificate outcome. One pair still passes with supplied V descriptors.
+Shared P counters exceed the prefix deadline and source slack, and the
+mandatory value reads omit rows needed by those descriptors.
+
 [Exact sibling contracts](statistics/2026-12-20-attention-receiver-contract/README.md)
 connect the same signed P/V allowance to late shared-link traffic.
 An exact mass or early fixed support preserves some packet savings.
