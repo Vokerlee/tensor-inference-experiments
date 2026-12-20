@@ -1178,6 +1178,11 @@ result service. At faster backing, raw DMA wins both tested profiles.
 keeps the wide-result-port gain with a single exact placement across both
 release orders. At narrow result service, early order information saves at
 most 179 more model ticks within the tested menu.
+[Full-panel ConvNeXt FP32 feedback](statistics/2026-12-20-convnext-full-panel-feedback/README.md)
+compares exact and narrow records with an exact complete-K plan. At the
+strict first-context deadline and a small quota, the FP16 gain over separate
+FP32 allocations disappears when exact FP32 reuses the result address after
+its last reload. No format improves the best unconstrained completion.
 [Result-port request phases](statistics/2026-12-20-result-port-arrival-phase/README.md)
 shift one equal-size request against fixed native orders. The
 ConvNeXt placement can switch near its crossover, but a reserved
