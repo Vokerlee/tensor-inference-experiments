@@ -205,6 +205,12 @@ saves the necessary old word on an existing SANA skip read or FC2
 argument stream. It recovers 32 ticks at 5,632 B in four controlled
 SANA cases. The ConvNeXt fanout saves 96 model ticks with wide
 result service and ties the fast static control at narrow service.
+[SANA shared prefix for an undisclosed reader](statistics/2026-12-20-sana-late-reader-prefix/README.md)
+compares common scheduling to three individually known requests at
+the same late release. One early grouping bit restores their matched
+34-tick deadline at 5,632 B only if delivered by tick nine. The exact
+reader is still disclosed at tick 23. The extra reader remains a
+controlled fixture.
 [Residual-conditioned retention](statistics/2026-12-20-residual-conditioned-retention/README.md)
 uses the new residual as side information for the exact old skip.
 It saves bytes relative to the standalone reversible baseline,
