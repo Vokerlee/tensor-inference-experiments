@@ -322,6 +322,11 @@ each batch. At full rate, seven patches already require 737,280 B
 of queue with the 288-row ring. Smaller batches still narrowly
 beat the deadline-ordered concurrent copy control, but lose the
 original 256-pixel capacity and deadline result.
+[Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
+sends each LTX stripe straight to its one transform group. Seven
+patches still need more than the argument cap even with free capture
+because unread groups wait for the original preparer. In the archived
+Wan graph, only the end frames have a single consumer.
 
 
 [Fixed GRN tail formats](statistics/2026-12-20-grn-fixed-format-tail/README.md)

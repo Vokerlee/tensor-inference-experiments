@@ -1,0 +1,995 @@
+{
+  "status": "complete",
+  "resolution": 256,
+  "input_sha256": "dc85cafb2738f6de3d1451627e104ef952bb6beaf808f3b706f040732cb8a038",
+  "full_cap_deadlines": {
+    "bridge": 422728,
+    "final": 841360
+  },
+  "widths": {
+    "1": {
+      "copy": {
+        "group_store": 202752,
+        "preparer": 18432,
+        "encoded": 143520,
+        "total": 431520,
+        "group_slots": 11,
+        "group_bytes_at_burst_end": 202752,
+        "group_peak_tick": 582,
+        "source_write_bytes": 221184,
+        "group_read_bytes": 221184
+      },
+      "lease": {
+        "group_store": 221184,
+        "preparer": 0,
+        "encoded": 143520,
+        "total": 431520,
+        "group_slots": 12,
+        "group_bytes_at_burst_end": 221184,
+        "group_peak_tick": 582,
+        "source_write_bytes": 221184,
+        "group_read_bytes": 221184
+      },
+      "free-capture": {
+        "group_store": 202752,
+        "preparer": 0,
+        "encoded": 143520,
+        "total": 413088,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 202752,
+        "group_peak_tick": 863,
+        "source_write_bytes": 221184,
+        "group_read_bytes": 0
+      }
+    },
+    "2": {
+      "copy": {
+        "group_store": 423936,
+        "preparer": 18432,
+        "encoded": 287040,
+        "total": 796224,
+        "group_slots": 23,
+        "group_bytes_at_burst_end": 423936,
+        "group_peak_tick": 1446,
+        "source_write_bytes": 442368,
+        "group_read_bytes": 442368
+      },
+      "lease": {
+        "group_store": 442368,
+        "preparer": 0,
+        "encoded": 287040,
+        "total": 796224,
+        "group_slots": 24,
+        "group_bytes_at_burst_end": 442368,
+        "group_peak_tick": 1446,
+        "source_write_bytes": 442368,
+        "group_read_bytes": 442368
+      },
+      "free-capture": {
+        "group_store": 423936,
+        "preparer": 0,
+        "encoded": 287040,
+        "total": 777792,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 423936,
+        "group_peak_tick": 1727,
+        "source_write_bytes": 442368,
+        "group_read_bytes": 0
+      }
+    },
+    "3": {
+      "copy": {
+        "group_store": 645120,
+        "preparer": 18432,
+        "encoded": 430560,
+        "total": 1160928,
+        "group_slots": 35,
+        "group_bytes_at_burst_end": 645120,
+        "group_peak_tick": 2310,
+        "source_write_bytes": 663552,
+        "group_read_bytes": 663552
+      },
+      "lease": {
+        "group_store": 663552,
+        "preparer": 0,
+        "encoded": 430560,
+        "total": 1160928,
+        "group_slots": 36,
+        "group_bytes_at_burst_end": 663552,
+        "group_peak_tick": 2310,
+        "source_write_bytes": 663552,
+        "group_read_bytes": 663552
+      },
+      "free-capture": {
+        "group_store": 645120,
+        "preparer": 0,
+        "encoded": 430560,
+        "total": 1142496,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 645120,
+        "group_peak_tick": 2591,
+        "source_write_bytes": 663552,
+        "group_read_bytes": 0
+      }
+    },
+    "4": {
+      "copy": {
+        "group_store": 847872,
+        "preparer": 18432,
+        "encoded": 574080,
+        "total": 1507200,
+        "group_slots": 46,
+        "group_bytes_at_burst_end": 847872,
+        "group_peak_tick": 3174,
+        "source_write_bytes": 884736,
+        "group_read_bytes": 884736
+      },
+      "lease": {
+        "group_store": 866304,
+        "preparer": 0,
+        "encoded": 574080,
+        "total": 1507200,
+        "group_slots": 47,
+        "group_bytes_at_burst_end": 866304,
+        "group_peak_tick": 3174,
+        "source_write_bytes": 884736,
+        "group_read_bytes": 884736
+      },
+      "free-capture": {
+        "group_store": 847872,
+        "preparer": 0,
+        "encoded": 574080,
+        "total": 1488768,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 847872,
+        "group_peak_tick": 3455,
+        "source_write_bytes": 884736,
+        "group_read_bytes": 0
+      }
+    },
+    "5": {
+      "copy": {
+        "group_store": 1069056,
+        "preparer": 18432,
+        "encoded": 717600,
+        "total": 1871904,
+        "group_slots": 58,
+        "group_bytes_at_burst_end": 1069056,
+        "group_peak_tick": 4038,
+        "source_write_bytes": 1105920,
+        "group_read_bytes": 1105920
+      },
+      "lease": {
+        "group_store": 1087488,
+        "preparer": 0,
+        "encoded": 717600,
+        "total": 1871904,
+        "group_slots": 59,
+        "group_bytes_at_burst_end": 1087488,
+        "group_peak_tick": 4038,
+        "source_write_bytes": 1105920,
+        "group_read_bytes": 1105920
+      },
+      "free-capture": {
+        "group_store": 1069056,
+        "preparer": 0,
+        "encoded": 717600,
+        "total": 1853472,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 1069056,
+        "group_peak_tick": 4319,
+        "source_write_bytes": 1105920,
+        "group_read_bytes": 0
+      }
+    },
+    "6": {
+      "copy": {
+        "group_store": 1290240,
+        "preparer": 18432,
+        "encoded": 861120,
+        "total": 2236608,
+        "group_slots": 70,
+        "group_bytes_at_burst_end": 1290240,
+        "group_peak_tick": 4902,
+        "source_write_bytes": 1327104,
+        "group_read_bytes": 1327104
+      },
+      "lease": {
+        "group_store": 1308672,
+        "preparer": 0,
+        "encoded": 861120,
+        "total": 2236608,
+        "group_slots": 71,
+        "group_bytes_at_burst_end": 1308672,
+        "group_peak_tick": 4902,
+        "source_write_bytes": 1327104,
+        "group_read_bytes": 1327104
+      },
+      "free-capture": {
+        "group_store": 1290240,
+        "preparer": 0,
+        "encoded": 861120,
+        "total": 2218176,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 1290240,
+        "group_peak_tick": 5183,
+        "source_write_bytes": 1327104,
+        "group_read_bytes": 0
+      }
+    },
+    "7": {
+      "copy": {
+        "group_store": 1511424,
+        "preparer": 18432,
+        "encoded": 1004640,
+        "total": 2601312,
+        "group_slots": 82,
+        "group_bytes_at_burst_end": 1492992,
+        "group_peak_tick": 5766,
+        "source_write_bytes": 1548288,
+        "group_read_bytes": 1548288
+      },
+      "lease": {
+        "group_store": 1529856,
+        "preparer": 0,
+        "encoded": 1004640,
+        "total": 2601312,
+        "group_slots": 83,
+        "group_bytes_at_burst_end": 1511424,
+        "group_peak_tick": 5766,
+        "source_write_bytes": 1548288,
+        "group_read_bytes": 1548288
+      },
+      "free-capture": {
+        "group_store": 1492992,
+        "preparer": 0,
+        "encoded": 1004640,
+        "total": 2564448,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 1492992,
+        "group_peak_tick": 6047,
+        "source_write_bytes": 1548288,
+        "group_read_bytes": 0
+      }
+    },
+    "8": {
+      "copy": {
+        "group_store": 1714176,
+        "preparer": 18432,
+        "encoded": 1148160,
+        "total": 2947584,
+        "group_slots": 93,
+        "group_bytes_at_burst_end": 1714176,
+        "group_peak_tick": 6630,
+        "source_write_bytes": 1769472,
+        "group_read_bytes": 1769472
+      },
+      "lease": {
+        "group_store": 1732608,
+        "preparer": 0,
+        "encoded": 1148160,
+        "total": 2947584,
+        "group_slots": 94,
+        "group_bytes_at_burst_end": 1732608,
+        "group_peak_tick": 6630,
+        "source_write_bytes": 1769472,
+        "group_read_bytes": 1769472
+      },
+      "free-capture": {
+        "group_store": 1714176,
+        "preparer": 0,
+        "encoded": 1148160,
+        "total": 2929152,
+        "group_slots": null,
+        "group_bytes_at_burst_end": 1714176,
+        "group_peak_tick": 6911,
+        "source_write_bytes": 1769472,
+        "group_read_bytes": 0
+      }
+    }
+  },
+  "cases": {
+    "1310720": {
+      "copy_control": [
+        849288,
+        426692,
+        "deadline-read-352-221184"
+      ],
+      "trials": {
+        "copy": {
+          "first": 426536,
+          "final": 848976,
+          "min_bytes": 796224,
+          "reserved_bytes": 1295424,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ],
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ]
+          ]
+        },
+        "lease": {
+          "first": 426536,
+          "final": 848976,
+          "min_bytes": 796224,
+          "reserved_bytes": 1295424,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ],
+            [
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ]
+          ]
+        },
+        "free-capture": {
+          "first": 422756,
+          "final": 841416,
+          "min_bytes": 777792,
+          "reserved_bytes": 1310272,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              }
+            ],
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "2097152": {
+      "copy_control": [
+        847560,
+        425828,
+        "deadline-read-352-221184"
+      ],
+      "trials": {
+        "copy": {
+          "first": 425672,
+          "final": 847248,
+          "min_bytes": 796224,
+          "reserved_bytes": 2094144,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ],
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": 23,
+                "copy_peak": 18432,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ]
+          ]
+        },
+        "lease": {
+          "first": 425672,
+          "final": 847248,
+          "min_bytes": 796224,
+          "reserved_bytes": 2094144,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ],
+            [
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              },
+              {
+                "raw_ring": 442368,
+                "group_slots": 24,
+                "copy_peak": 0,
+                "first_k_ready": 3077,
+                "last_k_ready": 67362,
+                "group_bytes_at_burst_end": 442368,
+                "group_peak_tick": 1446,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 442368
+              }
+            ]
+          ]
+        },
+        "free-capture": {
+          "first": 421928,
+          "final": 839760,
+          "min_bytes": 777792,
+          "reserved_bytes": 2075712,
+          "widths": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "stages": [
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              }
+            ],
+            [
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              },
+              {
+                "raw_ring": 423936,
+                "group_slots": null,
+                "copy_peak": 0,
+                "first_k_ready": 3005,
+                "last_k_ready": 65634,
+                "group_bytes_at_burst_end": 423936,
+                "group_peak_tick": 1727,
+                "source_write_bytes": 442368,
+                "group_read_bytes": 0
+              }
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
