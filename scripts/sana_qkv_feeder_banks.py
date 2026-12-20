@@ -327,8 +327,7 @@ def main():
     parser.add_argument("--topology", choices=TOPOLOGIES, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.ports, args.topology), separators=(",", ":")) + "
-")
+    args.output.write_text(json.dumps(run(args.ports, args.topology), separators=(",", ":")) + chr(10))
 
 
 if __name__ == "__main__":
