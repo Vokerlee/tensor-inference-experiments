@@ -600,6 +600,11 @@ schedules global score reduction and query output on the same
 resources as QKV. Narrow-DMA result placement retains a final-time
 advantage with the original first-QKV and raw-skip deadlines.
 Open overlap can be faster while violating first-QKV readiness.
+[SANA through the projected skip](statistics/2026-12-20-sana-attention-output/README.md)
+adds the output GEMM and residual in a single-context model.
+At narrow DMA the QKV placement gain survives the fenced
+projection. The early K128 route trades more weight and FP32
+traffic for a quicker first projected tile.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
