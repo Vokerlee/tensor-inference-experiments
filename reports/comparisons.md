@@ -310,6 +310,11 @@ reuses the reversible packet format and changes the early FC2 traversal.
 Two-row ingress and separate FP32 feedback make the exact no-backing
 variant feasible. A finite calendar charges array reprogramming and
 two-slot overlap in the same static raw-with-backing comparison.
+[Result-port capacity reassignment](statistics/2026-12-20-gradient-result-port/README.md)
+keeps the same live graph and assigns 15 KiB of spare result SRAM
+to raw activation packets. This beats exact packing at 64–256 B/tick
+in the tested direct-move model. At 32 B/tick the raw variant's
+shared result-port work alone exceeds the packed calendar.
 [Protected convolution vector join](statistics/2026-12-20-conv-protected-vector-join/README.md)
 prices the decision prefix, input rereads and persistent vector
 accumulator. A common one-tile exact prefix makes signed bounds useful
