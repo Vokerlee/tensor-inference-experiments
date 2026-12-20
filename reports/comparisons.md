@@ -353,6 +353,11 @@ two-write layout used in the SANA cohort study. FP16 and BF16 pass the
 stricter 1/256 local residual and centered-normalization controls
 on the sampled rows.
 
+[SANA feedback exception budget](statistics/2026-12-20-sana-feedback-exception-budget/README.md)
+charges range checks, packed tags and exact FP32 exceptions on the same
+QKV deadline. Equal global byte counts produce different calendars when
+wide dependencies are clustered instead of spread across subgroups.
+
 [SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first matrix-path reader exact and tests narrowing for the
 remaining rounded skip-add. The unconstrained finite continuation
