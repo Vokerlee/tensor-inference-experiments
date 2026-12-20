@@ -108,7 +108,7 @@ class Projection:
 
 
 def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type=Calendar,
-           defer_projected_read=False):
+           defer_projected_read=False, policies=PRIORITIES):
     k, n = cut["k"], cut["n"]
     early, pre_kept, raw_kept = (placement[x] for x in ("early", "projected_resident", "raw_resident"))
     late = TILE - early
@@ -193,8 +193,8 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
     stored = cal.add("dma", TILE * projected, "output_store", mod)
     cal.add("vector", 0, "row_ready", stored, ticks=0)
 
-    winners = [cal.simulate(p) for p in PRIORITIES]
-    best = min(winners, key=lambda x: (x["finish"], x["policy"]))
+    winners = [cal.simulate(p) for p in policies]
+    best = min(winners, key=lambda x: (x["finish"], x["policy"]), default={})
     # The selected static DAG can always finish by that calendar. A separate
     # pure matrix floor ignores setup repetitions and all layout restrictions.
     matrix_issues = TILE * (9 * k * n + 9 * n * n + k * n) // PANEL**2
