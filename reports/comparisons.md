@@ -87,6 +87,12 @@ the same landing budget. A suffix-aware choice makes space for
 Shorter arrival gaps exclude the gain before the numerical test,
 and 256-byte alignment removes the narrow transport benefit.
 
+[Coalesced SiLU lines](statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
+restores a 1,536 B capacity point at 256-byte alignment when the
+destination line can also assemble records. A separate 256 B slot
+lowers causal coverage and rules out two of the four exhaustively
+searched rows. Fast ingress still excludes that capacity.
+
 ## Can a vector stage read the working storage in place?
 
 The [in-place pair replay](statistics/2026-12-19-inverse-pair-reuse/README.md)
