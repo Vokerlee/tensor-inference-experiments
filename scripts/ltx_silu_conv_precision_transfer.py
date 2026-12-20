@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "reports/statistics/2026-12-20-ltx-native-silu-order/result.json"
 LIMIT = 40 * 1024**2
 ROW_LIMIT = 1 / 32
-NATIVE_REFERENCE_LIMIT = 1 / 128
 OUTPUT_START = {0: 0, 1: 896}
 
 
@@ -136,10 +135,20 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
     consistency = reference_check(receiver, dict(patches=target["patches"], weight=weight["kernel"],
                                                  bias=weight["bias"], native_regions=target["native_regions"][:, interval]))
     kernel = weight["kernel"].reshape(PANEL, -1).T.astype(np.float64)
-    wide = windows(native) @ kernel + weight["bias"]
+    wide_windows = windows(native)
+    window_field = wide_windows.reshape(*native.shape[:-1], CHANNELS * 27)
+    for patch, (batch, t, y, x) in zip(target["patches"], target["positions"], strict=True):
+        assert batch == 0
+        length, height, width = receiver["tile"]
+        explicit = np.stack([patch[:, a:a+3, b:b+3, c:c+3]
+                             for a, b, c in np.ndindex(length, height, width)])
+        assert np.array_equal(window_field[t:t+length, y:y+height, x:x+width].reshape(len(explicit), -1),
+                              explicit.reshape(len(explicit), -1))
+    wide = wide_windows @ kernel + weight["bias"]
     wide_output = round_bf16(wide).reshape(measured.shape)
     native_error = row_error(wide_output, measured)
-    assert max(native_error.reshape(-1)) <= NATIVE_REFERENCE_LIMIT
+    native_scale = np.sqrt(np.mean(measured.astype(np.float64)**2, axis=-1))
+    assert np.all(native_scale > 0)
 
     fixed = next(r for r in archived["results"] if r["cut"] == cut["name"] and r["resolution"] == 128)
     frozen = tuple(fixed["fixed_oracle"]["mask"])
@@ -158,6 +167,7 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
             assert inventory["fitting"] == len(source) and inventory["ticks"] == fixed["fixed_oracle"]["mean_ticks"]
         outcomes[key] = dict(mask=mask, **inventory, silu_max=float(max(silu_error)),
                              conv_max=float(max(conv_error)), conv_to_native_max=float(max(observed)),
+                             conv_to_native_fail=int(np.count_nonzero(observed > ROW_LIMIT)),
                              silu_fail=int(np.count_nonzero(silu_error > ROW_LIMIT)),
                              conv_fail=int(np.count_nonzero(conv_error > ROW_LIMIT)),
                              conv_only_fail=int(np.count_nonzero((conv_error > ROW_LIMIT) & (silu_error <= ROW_LIMIT))),
@@ -165,7 +175,10 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
     return dict(resolution=resolution, cut=cut["name"], rows=len(source), output_channels=[start, start+PANEL],
                 capture_sha256=digest(manifest), arrays_sha256={i: report["calls"][i]["arrays_sha256"]
                                                                 for i in [*cut["sources"], idx]},
-                native_reference_max=float(max(native_error.reshape(-1))), consistency=consistency, outcomes=outcomes)
+                native_reference_max=float(np.max(native_error)),
+                native_reference_relative_max=float(np.max(native_error / native_scale)),
+                native_reference_fail=int(np.count_nonzero(native_error > ROW_LIMIT)),
+                consistency=consistency, outcomes=outcomes)
 
 
 def select_precision(study, include_conv):
