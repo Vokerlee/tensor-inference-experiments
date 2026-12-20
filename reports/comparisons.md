@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
+preserve producer and consumer order and pay for a finite DMA staging queue.
+The queue recovers a benefit over exact for distributed exceptions, while
+local fallback remains faster at the tested SRAM budget and deadlines.
+
 [SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first matrix-path reader exact and tests narrowing for the
 remaining rounded skip-add. The unconstrained finite continuation
