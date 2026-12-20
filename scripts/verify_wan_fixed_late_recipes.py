@@ -62,7 +62,8 @@ def follow(model, prefix, suffix, slots):
             assert len(actions) == 1
             after, end, size, bytes_moved = actions[0]
             action = event(model, state, after, time, end, name, size, bytes_moved)
-            reason = check_fixed(model, [*trace, action], slots)
+            reason = ({"reason": "late_intake"} if action["start"] < time
+                      else check_fixed(model, [*trace, action], slots))
         if reason is not None:
             return dict(failure=dict(name=name, frame=frame, command=i, tick=time, **reason),
                         state=state, time=time, trace=trace, backing=sum(x["backing"] for x in trace))
@@ -100,8 +101,11 @@ def no_pack_recovery(model, failed, slots):
         for after, finish, name, peak, backing in model.transitions(state, tick):
             if name == "pack" or finish >= states.get(after, float("inf")):
                 continue
+            step = event(model, state, after, tick, finish, name, peak, backing)
+            if step["start"] < tick:
+                continue
             states[after] = finish
-            previous[after] = state, event(model, state, after, tick, finish, name, peak, backing)
+            previous[after] = state, step
             heappush(queue, (finish, after))
     return dict(status="infeasible")
 
