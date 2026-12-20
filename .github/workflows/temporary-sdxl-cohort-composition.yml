@@ -1,0 +1,60 @@
+name: Bounded SDXL composition with a downstream receiver
+on:
+    push:
+        branches: [verify/sdxl-cohort-composition-v2-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - dma: 32
+                      cap: 2
+                      receiver: vector
+                    - dma: 32
+                      cap: 2
+                      receiver: matrix
+                    - dma: 128
+                      cap: 1
+                      receiver: vector
+                    - dma: 128
+                      cap: 1
+                      receiver: matrix
+                    - dma: 128
+                      cap: 2
+                      receiver: vector
+                    - dma: 128
+                      cap: 2
+                      receiver: matrix
+                    - dma: 256
+                      cap: 1
+                      receiver: vector
+                    - dma: 256
+                      cap: 1
+                      receiver: matrix
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-row-cohort/result.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay matched first-reader and final completion
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sdxl_cohort_composition.py --dma "${{ matrix.dma }}" --cap-mib "${{ matrix.cap }}" --receiver "${{ matrix.receiver }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: cohort-${{ matrix.dma }}-${{ matrix.cap }}-${{ matrix.receiver }}
+                  path: /tmp/result.json
