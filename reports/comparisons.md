@@ -1174,6 +1174,10 @@ and pays a repeated weight-gradient program when it switches back.
 force backing even for the packed representations. The preferred
 use of the result bridge changes with backward order at narrow
 result service. At faster backing, raw DMA wins both tested profiles.
+[Placement before backward order is known](statistics/2026-12-20-convnext-order-commitment/README.md)
+keeps the wide-result-port gain with a single exact placement across both
+release orders. At narrow result service, early order information saves at
+most 179 more model ticks within the tested menu.
 [Result-port request phases](statistics/2026-12-20-result-port-arrival-phase/README.md)
 shift one equal-size request against fixed native orders. The
 ConvNeXt placement can switch near its crossover, but a reserved

@@ -1,0 +1,686 @@
+[
+  {
+    "offsets": [
+      0,
+      3
+    ],
+    "dma_rate": 16,
+    "comparisons": [
+      {
+        "result_rate": 32,
+        "move_rate": 64,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          53004,
+          53004,
+          53004,
+          53004
+        ],
+        "best_known_order": [
+          53004,
+          53004,
+          53004,
+          53004
+        ],
+        "committed_backing": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            53004,
+            53004,
+            53004,
+            53004
+          ],
+          "trace_digests": [
+            "9ac8f555330752edf799736d64569513edc539dae46032c66c8bc1478a63ecf5",
+            "9e2155c927f5c6ca95c1e15ef57a19e9ce8ab54d817e8c65ff5c884fe92e011c",
+            "27b5062c66a9f7827a1085355e143b9a6d822c6a5c4883347ec24e8d2e4ac0ab",
+            "28b3e28605ba73a7799efd8e8f3a99e93ad954b3aa3c7170c41b2332737c1a68"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            53004,
+            53004,
+            53004,
+            53004
+          ],
+          "trace_digests": [
+            "9ac8f555330752edf799736d64569513edc539dae46032c66c8bc1478a63ecf5",
+            "9e2155c927f5c6ca95c1e15ef57a19e9ce8ab54d817e8c65ff5c884fe92e011c",
+            "27b5062c66a9f7827a1085355e143b9a6d822c6a5c4883347ec24e8d2e4ac0ab",
+            "28b3e28605ba73a7799efd8e8f3a99e93ad954b3aa3c7170c41b2332737c1a68"
+          ]
+        }
+      },
+      {
+        "result_rate": 256,
+        "move_rate": 16,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          26748,
+          26748,
+          26748,
+          26748
+        ],
+        "best_known_order": [
+          26748,
+          26748,
+          26748,
+          26748
+        ],
+        "committed_backing": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            26748,
+            26748,
+            26748,
+            26748
+          ],
+          "trace_digests": [
+            "af12b2593f181c2fdbbf576b38452022f17ffefd85ede77183ae8544ffb28f61",
+            "2e0d1fa3b6c005f847fc43874af1cbf08fbec2cc825d4e4c7d932f8e6fdc3a58",
+            "d264e8b0d5aafcc76b73ec27b5b0e45f5ad1191718d84852d898aa49586526ee",
+            "89d4a99af1e8f63d9c8d1f73b767b3f213546a5602b68b892a56c4cda9f74cc7"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            26748,
+            26748,
+            26748,
+            26748
+          ],
+          "trace_digests": [
+            "af12b2593f181c2fdbbf576b38452022f17ffefd85ede77183ae8544ffb28f61",
+            "2e0d1fa3b6c005f847fc43874af1cbf08fbec2cc825d4e4c7d932f8e6fdc3a58",
+            "d264e8b0d5aafcc76b73ec27b5b0e45f5ad1191718d84852d898aa49586526ee",
+            "89d4a99af1e8f63d9c8d1f73b767b3f213546a5602b68b892a56c4cda9f74cc7"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "offsets": [
+      0,
+      3
+    ],
+    "dma_rate": 4,
+    "comparisons": [
+      {
+        "result_rate": 32,
+        "move_rate": 64,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          60521,
+          60521,
+          60521,
+          60521
+        ],
+        "best_known_order": [
+          58135,
+          58135,
+          57956,
+          57956
+        ],
+        "committed_backing": {
+          "modes": [
+            "packed",
+            "packed"
+          ],
+          "caps": [
+            29292,
+            31768
+          ],
+          "policy": "critical",
+          "finishes": [
+            60521,
+            60521,
+            60521,
+            60521
+          ],
+          "trace_digests": [
+            "0a81c2a731ccbed8512eb77ff42fd0e762a19f78522dc6f2f35b90a529f8e31b",
+            "91030e9ceca2d2b67ff5633cbf7eb4ae55926b7ddcb8427dd4c7ec671f03e335",
+            "f86f5514754d9cf5ec0e6b6ace114b60e2f0bbfe0fba108bfacb82ad057b538a",
+            "44d7f7ed7222a2fd2ab1759ec919bd1a5dd374e0106f9833d1a94d02a0d59597"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "result",
+            "packed"
+          ],
+          "caps": [
+            1024,
+            58072
+          ],
+          "policy": "fifo",
+          "finishes": [
+            58135,
+            58135,
+            58135,
+            58135
+          ],
+          "trace_digests": [
+            "3597a7ff41a3a0fdf37295b7d072d299ff8d953e8f17ec183ca10efc25604902",
+            "961cd3753444bb3be40b6062677033c4d1f040198f7f0a25ac652516ecc3185a",
+            "3c838148ecfb9c6e788a9376a447aaaf2d60fb8768a4ac42bec7529e33caebec",
+            "07f44bd7becb640af21434bad4bdb0cf051a1346882b1c88b9bf8c0ce4e19eae"
+          ]
+        }
+      },
+      {
+        "result_rate": 256,
+        "move_rate": 16,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          50726,
+          50726,
+          50726,
+          50726
+        ],
+        "best_known_order": [
+          27844,
+          27844,
+          27844,
+          27844
+        ],
+        "committed_backing": {
+          "modes": [
+            "packed",
+            "packed"
+          ],
+          "caps": [
+            14646,
+            45880
+          ],
+          "policy": "critical",
+          "finishes": [
+            50726,
+            50726,
+            50726,
+            50726
+          ],
+          "trace_digests": [
+            "6d3071bc82a89fc423bb9e47bbb21fb209f038e62d4b759890f05cb1a1b257d3",
+            "61870ce41a9e19b3aa4acb6fdcf4648d288d80eeed1e9cc2761621ebfb027c73",
+            "6b2704421277ef7f05d3df0c13ee30aeab9c24a1618942e6efe089e1d577bdfe",
+            "99412f144a77f5aea3ac57cf3ec95aac63851e7aa3b10c3563411eabc53939d6"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "result",
+            "result"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            27844,
+            27844,
+            27844,
+            27844
+          ],
+          "trace_digests": [
+            "55e97b9ff383e942f62170cafc96764894605d0859b0d5b82802550977c9598a",
+            "5632caa4063e9e8c0504ede07a1c2448d896de5f25e0410a2f26bebab20fda33",
+            "4020df37ab5e6205dd802f0d6f2388be5d362ad2e34ea03f6b7ce2ae6a1e47ae",
+            "fb880075b352f5b8cb0ae3b4d85c4ab0cd60b374467099e96feb95260e06dcfe"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "offsets": [
+      3,
+      0
+    ],
+    "dma_rate": 16,
+    "comparisons": [
+      {
+        "result_rate": 32,
+        "move_rate": 64,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          53004,
+          53004,
+          53004,
+          53004
+        ],
+        "best_known_order": [
+          53004,
+          53004,
+          53004,
+          53004
+        ],
+        "committed_backing": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            53004,
+            53004,
+            53004,
+            53004
+          ],
+          "trace_digests": [
+            "9ac8f555330752edf799736d64569513edc539dae46032c66c8bc1478a63ecf5",
+            "9e2155c927f5c6ca95c1e15ef57a19e9ce8ab54d817e8c65ff5c884fe92e011c",
+            "27b5062c66a9f7827a1085355e143b9a6d822c6a5c4883347ec24e8d2e4ac0ab",
+            "28b3e28605ba73a7799efd8e8f3a99e93ad954b3aa3c7170c41b2332737c1a68"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            53004,
+            53004,
+            53004,
+            53004
+          ],
+          "trace_digests": [
+            "9ac8f555330752edf799736d64569513edc539dae46032c66c8bc1478a63ecf5",
+            "9e2155c927f5c6ca95c1e15ef57a19e9ce8ab54d817e8c65ff5c884fe92e011c",
+            "27b5062c66a9f7827a1085355e143b9a6d822c6a5c4883347ec24e8d2e4ac0ab",
+            "28b3e28605ba73a7799efd8e8f3a99e93ad954b3aa3c7170c41b2332737c1a68"
+          ]
+        }
+      },
+      {
+        "result_rate": 256,
+        "move_rate": 16,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          26748,
+          26748,
+          26748,
+          26748
+        ],
+        "best_known_order": [
+          26748,
+          26748,
+          26748,
+          26748
+        ],
+        "committed_backing": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            26748,
+            26748,
+            26748,
+            26748
+          ],
+          "trace_digests": [
+            "af12b2593f181c2fdbbf576b38452022f17ffefd85ede77183ae8544ffb28f61",
+            "2e0d1fa3b6c005f847fc43874af1cbf08fbec2cc825d4e4c7d932f8e6fdc3a58",
+            "d264e8b0d5aafcc76b73ec27b5b0e45f5ad1191718d84852d898aa49586526ee",
+            "89d4a99af1e8f63d9c8d1f73b767b3f213546a5602b68b892a56c4cda9f74cc7"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "dma",
+            "dma"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            26748,
+            26748,
+            26748,
+            26748
+          ],
+          "trace_digests": [
+            "af12b2593f181c2fdbbf576b38452022f17ffefd85ede77183ae8544ffb28f61",
+            "2e0d1fa3b6c005f847fc43874af1cbf08fbec2cc825d4e4c7d932f8e6fdc3a58",
+            "d264e8b0d5aafcc76b73ec27b5b0e45f5ad1191718d84852d898aa49586526ee",
+            "89d4a99af1e8f63d9c8d1f73b767b3f213546a5602b68b892a56c4cda9f74cc7"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "offsets": [
+      3,
+      0
+    ],
+    "dma_rate": 4,
+    "comparisons": [
+      {
+        "result_rate": 32,
+        "move_rate": 64,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          60521,
+          60521,
+          60521,
+          60521
+        ],
+        "best_known_order": [
+          58135,
+          58135,
+          57956,
+          57956
+        ],
+        "committed_backing": {
+          "modes": [
+            "packed",
+            "packed"
+          ],
+          "caps": [
+            29292,
+            31768
+          ],
+          "policy": "critical",
+          "finishes": [
+            60521,
+            60521,
+            60521,
+            60521
+          ],
+          "trace_digests": [
+            "0a81c2a731ccbed8512eb77ff42fd0e762a19f78522dc6f2f35b90a529f8e31b",
+            "91030e9ceca2d2b67ff5633cbf7eb4ae55926b7ddcb8427dd4c7ec671f03e335",
+            "f86f5514754d9cf5ec0e6b6ace114b60e2f0bbfe0fba108bfacb82ad057b538a",
+            "44d7f7ed7222a2fd2ab1759ec919bd1a5dd374e0106f9833d1a94d02a0d59597"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "result",
+            "packed"
+          ],
+          "caps": [
+            1024,
+            58072
+          ],
+          "policy": "fifo",
+          "finishes": [
+            58135,
+            58135,
+            58135,
+            58135
+          ],
+          "trace_digests": [
+            "3597a7ff41a3a0fdf37295b7d072d299ff8d953e8f17ec183ca10efc25604902",
+            "961cd3753444bb3be40b6062677033c4d1f040198f7f0a25ac652516ecc3185a",
+            "3c838148ecfb9c6e788a9376a447aaaf2d60fb8768a4ac42bec7529e33caebec",
+            "07f44bd7becb640af21434bad4bdb0cf051a1346882b1c88b9bf8c0ce4e19eae"
+          ]
+        }
+      },
+      {
+        "result_rate": 256,
+        "move_rate": 16,
+        "cases": [
+          [
+            "fifo",
+            0
+          ],
+          [
+            "fifo",
+            512
+          ],
+          [
+            "lifo",
+            0
+          ],
+          [
+            "lifo",
+            512
+          ]
+        ],
+        "common_plans": 33,
+        "backing_known_order": [
+          50726,
+          50726,
+          50726,
+          50726
+        ],
+        "best_known_order": [
+          27844,
+          27844,
+          27844,
+          27844
+        ],
+        "committed_backing": {
+          "modes": [
+            "packed",
+            "packed"
+          ],
+          "caps": [
+            14646,
+            45880
+          ],
+          "policy": "critical",
+          "finishes": [
+            50726,
+            50726,
+            50726,
+            50726
+          ],
+          "trace_digests": [
+            "6d3071bc82a89fc423bb9e47bbb21fb209f038e62d4b759890f05cb1a1b257d3",
+            "61870ce41a9e19b3aa4acb6fdcf4648d288d80eeed1e9cc2761621ebfb027c73",
+            "6b2704421277ef7f05d3df0c13ee30aeab9c24a1618942e6efe089e1d577bdfe",
+            "99412f144a77f5aea3ac57cf3ec95aac63851e7aa3b10c3563411eabc53939d6"
+          ]
+        },
+        "committed_any": {
+          "modes": [
+            "result",
+            "result"
+          ],
+          "caps": [
+            14646,
+            44248
+          ],
+          "policy": "critical",
+          "finishes": [
+            27844,
+            27844,
+            27844,
+            27844
+          ],
+          "trace_digests": [
+            "55e97b9ff383e942f62170cafc96764894605d0859b0d5b82802550977c9598a",
+            "5632caa4063e9e8c0504ede07a1c2448d896de5f25e0410a2f26bebab20fda33",
+            "4020df37ab5e6205dd802f0d6f2388be5d362ad2e34ea03f6b7ce2ae6a1e47ae",
+            "fb880075b352f5b8cb0ae3b4d85c4ab0cd60b374467099e96feb95260e06dcfe"
+          ]
+        }
+      }
+    ]
+  }
+]
