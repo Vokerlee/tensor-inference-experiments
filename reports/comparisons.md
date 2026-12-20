@@ -380,6 +380,13 @@ four-word Winograd commits preserve both queue deadlines with 64 B
 and 128 B lower reservation. The first independent-read deadline
 for continuous Winograd remains outside this single-port menu.
 
+[SANA posted operand writes](statistics/2026-12-21-sana-posted-operand-writes/README.md)
+transfers the write-side idea to the LayerNorm/QKV bridge. Fixed
+bundles fail on the shared argument banks. Per-bank posting with
+4,064 B preserves the separate-bank deadlines at 32 B/tick.
+At 256 B/tick, 202 RHS transfers per tested calendar miss their
+original publication even with unlimited staging.
+
 [LTX decoder bank transfer](statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
 checks the gather premise on all layers of the fixed encoded decoder.
 Full-width ingress leaves no idle single-port groups. The actual
