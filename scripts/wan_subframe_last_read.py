@@ -56,10 +56,19 @@ class Model:
         self.children = tuple(
             tuple(j for j, job in enumerate(self.jobs) if i in job.parents) for i in range(len(self.jobs)))
 
+    def source_live(self, admitted, done):
+        return sum(CHUNK for src in range(admitted)
+                   if any(done[i] <= src % PARTS for i in self.readers[src // PARTS]))
+
+    def source_read_ticks(self, job, begin, end):
+        return (end - begin) * len(job.frames) * CHUNK // self.scenario.read
+
+    def intake(self, admitted, done, live):
+        return self.arrivals[admitted] + CHUNK // INPUT_PORT, live + CHUNK
+
     @lru_cache(maxsize=131072)
     def live(self, admitted, done):
-        raw = sum(CHUNK for src in range(admitted)
-                  if any(done[i] <= src % PARTS for i in self.readers[src // PARTS]))
+        raw = self.source_live(admitted, done)
         written = sum(job.bytes_out for i, job in enumerate(self.jobs)
                       if done[i] and any(not done[j] for j in self.children[i]))
         return SCRATCH + raw + written
@@ -68,8 +77,11 @@ class Model:
         admitted, done = state
         live = self.live(admitted, done)
         deadline = self.arrivals[admitted] if admitted < len(self.arrivals) else float("inf")
-        if admitted < len(self.arrivals) and live + CHUNK <= self.scenario.capacity:
-            yield (admitted + 1, done), deadline + CHUNK // INPUT_PORT, None, live + CHUNK, 0, 0
+        if admitted < len(self.arrivals):
+            end, peak = self.intake(admitted, done, live)
+            next_intake = self.arrivals[admitted + 1] if admitted + 1 < len(self.arrivals) else float("inf")
+            if peak <= self.scenario.capacity and end <= next_intake:
+                yield (admitted + 1, done), end, None, peak, 0, 0
         for i, job in enumerate(self.jobs):
             begin = done[i]
             length = self.sizes[i]
@@ -95,7 +107,7 @@ class Model:
                 count = end - begin
                 math = job.math_ticks * count // length
                 program_blocks = K_ISSUES_PER_PART * count if job.frames else 0
-                source_ticks = count * len(job.frames) * CHUNK // self.scenario.read
+                source_ticks = self.source_read_ticks(job, begin, end)
                 feedback_bytes = 0
                 if self.feedback:
                     # Materialize a result after each explicit dispatch.
@@ -155,7 +167,8 @@ class Model:
             if action is None:
                 admitted = state[0]
                 arrival = self.arrivals[admitted]
-                assert finish == arrival + CHUNK // INPUT_PORT and arrival >= start
+                assert (finish, local) == self.intake(admitted, state[1], self.live(*state))
+                assert arrival >= start
                 incoming.append(arrival)
                 calendar.append((arrival, finish, "intake", [admitted // PARTS, admitted % PARTS], local))
             else:
