@@ -298,6 +298,12 @@ The resource lease changes which reversible representation
 fits in LTX. An independent ConvNeXt control identifies a
 nonpreemptive weight transaction and changes its issue
 granularity without changing the exact operands.
+[Disclosed exact readers in LTX](statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md)
+checks all four consumer deadlines against a stronger fixed frontier.
+A reader descriptor after three publications lowers the matched local
+capacity from 1,696 to 1,536 B. The fastest full-reader FIFO control
+still favors fixed placement.
+
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum

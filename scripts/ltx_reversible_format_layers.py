@@ -314,7 +314,8 @@ def summarize(rows, late):
 
 
 def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
-             leased_panels=None, measure_lease=False, late_indices=None):
+             leased_panels=None, measure_lease=False, late_indices=None, disclose_after=None,
+             dispatch=None):
     """Read both representations through their paid ports on a row DAG."""
     cal = Calendar(bandwidth, LINE, 256)
     cal.rates["ingress"] = LINE
@@ -330,6 +331,9 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
     producer_free = previous = first_raw
     data = []
     leases = []
+    disclosure = None
+    if disclose_after is not None:
+        assert 0 < disclose_after < len(panels) and late_indices is not None
     for i, panel in enumerate(panels):
         # Raw-only storage can be written directly to its permanent
         # slot. Other formats reuse one released capture at a time.
@@ -338,7 +342,10 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
         hold = captured and (producer_hold if leased_panels is None else reserved)
         # A finite producer lease waits for the existing publications,
         # then fences younger producers until its own publication.
-        drained = cal.join(*data) if reserved else None
+        if i == disclose_after:
+            disclosure = cal.add("vector", 0, "reader_disclosure", *data, ticks=2)
+            previous = disclosure
+        drained = cal.join(*data, disclosure) if reserved else None
         raw = cal.add("ingress", RAW, f"source_{i}", previous, producer_free if captured else None, drained)
         local, backing, vector = panel["producer"]
         read = cal.add("result", panel["raw_read"] if not hold else 0, "capture_read", raw)
@@ -367,7 +374,7 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
                                       (decoder_price - 1) * panel["late"][2]))
     cal.add("vector", 0, "row_ready", early_end, *last_reads, ticks=0)
 
-    scores, dwell, prefixes = [], [], []
+    scores, dwell, prefixes, boundaries = [], [], [], []
     original = cal.audit
 
     def audit(started, finished, work):
@@ -376,13 +383,17 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
         if measure_lease:
             dwell.append({i: finished[stop] - finished[start] for i, start, stop in leases})
         if late_indices is not None:
-            cutoff = finished[early_end]
+            cutoff = finished[early_end] if disclosure is None else finished[disclosure]
+            boundaries.append(cutoff)
             seen = [(task[:3], s, e) for task, s, e in zip(cal.tasks, started, finished, strict=True)
                     if s < cutoff]
             prefixes.append(sha256(str(seen).encode()).hexdigest())
 
     cal.audit = audit
     priorities = PRIORITIES if late_indices is None else ("fifo",)
+    if dispatch is not None:
+        assert dispatch in PRIORITIES
+        priorities = (dispatch,)
     results = [cal.simulate(p) for p in priorities]
     winner = min(range(len(scores)), key=lambda i: (scores[i], results[i]["policy"]))
     early, finish = scores[winner]
@@ -391,6 +402,8 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
         outcome["dwell"] = dwell[winner]
     if late_indices is not None:
         outcome["prefix_sha256"] = prefixes[winner]
+        if disclosure is not None:
+            outcome["disclosed"] = boundaries[winner]
     return outcome
 
 
