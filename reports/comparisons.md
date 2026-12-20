@@ -580,6 +580,11 @@ checks whether the existing route choice can be certified before a new
 schedule. The rule separates the wide result-port ConvNeXt winners.
 Transferring it to the SANA LayerNorm-to-QKV cut leaves an overlap in
 all six intervals, even with tighter compulsory service windows.
+[Result SRAM mandatory work](statistics/2026-12-20-result-sram-mandatory-work/README.md)
+removes release-anchor sampling and adds distinct exclusive work
+before and after each task. The screen certifies 10 of 16 profiles
+against fixed archived witnesses. The hardest cases still require
+scheduling across competing resources.
 [Result SRAM transport](statistics/2026-12-20-gradient-spill-transport/README.md)
 prices explicit global and local routes for the same exact operands.
 A bidirectional local route can share the result port and still beat
