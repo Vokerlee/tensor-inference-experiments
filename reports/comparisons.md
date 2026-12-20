@@ -189,6 +189,11 @@ checks whether two exact continuations can share the result arena and
 improve on the one-prefix schedule. Ordered BF16 compaction makes
 the resident pair fit. A single prefix wins at 32 B/tick, while a
 resident pair wins at 128 and 256 B/tick in the tested windows.
+[Observed DMA demand at the SDXL spatial fence](statistics/2026-12-20-sdxl-prefix-queue-observation/README.md)
+changes predicted completion but leaves the winning placement and
+dispatch priority fixed on each port profile. A priced fork after
+a shared early checkpoint sees the near-fence request and still
+picks the same continuation.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
