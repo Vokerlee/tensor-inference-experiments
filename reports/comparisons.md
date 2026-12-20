@@ -581,6 +581,10 @@ uses addresses released by the producer to retain selected QKV tiles.
 At narrow DMA, the paid fills and local copies reduce final time while
 preserving raw export and advancing row-zero QKV. At wide DMA the
 same placements lose to backing.
+[SANA under repeated result requests](statistics/2026-12-20-sana-post-fence-bursts/README.md)
+freezes tile selection from the visit counts. The fast move link keeps
+both deadlines at every tested phase. At the slower link eight requests
+can still win on final export while missing the first QKV deadline.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
