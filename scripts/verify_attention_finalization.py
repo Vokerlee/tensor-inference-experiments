@@ -46,9 +46,15 @@ def row_packets(case, row, index, recipe, p, metadata, ep, head_max):
         budget_cap = ((1 << 24) - 1) * word * head_max // 128
         shift = max(0, (budget_cap * length).bit_length() - 24)
         coefficient = ceil_div(length * square * constants.spread, 1 << (2 * shift))
+        normalized_root_input = ceil_div(radicand, (length * amount)**2)
+        normalized_mean = ceil_div(mean, amount)
+        normalized_early = ceil_root(normalized_root_input) + normalized_mean
+        assert normalized_early >= exact
         output.append(dict(row=row, start=lo, stop=hi, mean=mean, radicand=radicand, length=length,
                            exact=exact, dispersion=constants.spread, overflow=overflow,
                            compare_shift=shift, upward_weight=coefficient, variance_counter=moment,
+                           normalized_root_input=normalized_root_input, normalized_mean=normalized_mean,
+                           normalized_early=normalized_early,
                            close=arrival(hi - 1, row) + 1))
     base_overflow = probability_mass >= 1 << 24 or any(x["overflow"] for x in output)
     return dict(packets=output, budget=budget, amount=amount, base_overflow=base_overflow,
@@ -78,11 +84,13 @@ def finish_row(row):
     replaced = (not row["base_overflow"] and early < 1 << 24
                 and remaining >= 0 and tail["radicand"] <= squared)
     assert previous == replaced
+    normalized_early = sum(p["normalized_early"] for p in packets[:-1])
+    normalized_margin = (ceiling_unit(budget, amount) - normalized_early) * amount - tail["mean"]
     left = tail["variance_counter"] * tail["upward_weight"]
-    right_input = (max(0, remaining) * tail["length"]) >> tail["compare_shift"]
+    right_input = (max(0, normalized_margin) * tail["length"]) >> tail["compare_shift"]
     right = right_input**2
     assert right_input < 1 << 24
-    compact = (not row["base_overflow"] and early < 1 << 24 and remaining >= 0 and left <= right)
+    compact = (not row["base_overflow"] and normalized_early < 1 << 24 and normalized_margin >= 0 and left <= right)
     assert not compact or replaced
     return dict(original=previous, square_tail=replaced, normalized_square=compact,
                 normalized_width=dict(weight=tail["upward_weight"].bit_length(),
@@ -119,7 +127,7 @@ def grouped(row, count, mode):
                 individual_radius=individual, grouped_radius=grouped_upper)
 
 
-def schedule(rows, *, finish, slots, prep, accumulate):
+def schedule(rows, *, finish, slots, prep, accumulate, normalized=False, bypass=False):
     """List schedule separate prepare, root and compare work with named limits."""
     jobs = []
     groups = []
@@ -167,16 +175,21 @@ def schedule(rows, *, finish, slots, prep, accumulate):
         if packet["stop"] != rows[packet["row"]]["packets"][-1]["stop"]:
             # When the next packet is taking input, unfinished prep
             # requires a snapshot of the three 24-bit active words.
-            roll.append((packet["close"], completed[stage], 9))
+            direct_roll = bypass and prep == 1 and starts[stage] == packet["close"]
+            if not direct_roll:
+                roll.append((packet["close"], completed[stage], 9))
             # The post-prep root data and mean use their true integer
             # widths for this sample. That transient is not in the 30 B.
-            width = (packet["radicand"].bit_length() + packet["mean"].bit_length() + 7) // 8
+            fields = ((packet["normalized_root_input"], packet["normalized_mean"]) if normalized
+                      else (packet["radicand"], packet["mean"]))
+            width = (sum(x.bit_length() for x in fields) + 7) // 8
             resident.append((completed[stage], completed[done], width))
     def peak(intervals):
         times = sorted({t for a, b, _ in intervals for t in (a, b)})
         return max((sum(size for lo, hi, size in intervals if lo <= t < hi) for t in times), default=0)
     end = max(completed.values())
     return dict(finish=finish, lanes_per_resource=slots, prepare_ticks=prep, accumulate_ticks=accumulate,
+                normalized=normalized, bypass=bypass,
                 done=end, on_time=end <= DEADLINE, rollover_snapshot_bytes=peak(roll),
                 occupied_bytes_including_counter_state=30 + peak(roll + resident),
                 starts=starts, completed=completed)
@@ -205,6 +218,9 @@ def run():
                   for row in ready_rows]
         schedules = [schedule(ready_rows, finish=finish, slots=slots, prep=prep, accumulate=1)
                      for finish, slots, prep in product(("root", "square"), (1, 2), (1, 2))]
+        schedules.extend(schedule(ready_rows, finish="square", slots=2, prep=prep, accumulate=1,
+                                  normalized=True, bypass=bypass)
+                         for prep, bypass in product((1, 2), (False, True)))
         rows.append(dict(case=cid, head=head, inputs=ready_rows, decisions=decisions,
                          bounds=bounds, schedules=schedules))
     return dict(parent_sha256=sha256(data).hexdigest(), lanes=LANES, deadline=DEADLINE, rows=rows)
