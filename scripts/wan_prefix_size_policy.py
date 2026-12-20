@@ -17,30 +17,38 @@ OBSERVATION_COSTS = (0, 9, 18)
 TRAINING = ([60, 0], [94, 11702])
 
 
-def first_frame_bounds():
+def frame_bounds(count):
     evidence = {}
     for (call, pair, position), history in cases():
         if pair != 0:
             continue
-        total = 0
-        actual = 0
-        for words in history[0]:
-            assert len(words) == LANES
-            exponents = [(word >> 7) & 255 for word in words]
-            width = (max(exponents) - min(exponents)).bit_length()
-            candidate = RAW_BYTES if width > 7 else 3 + LANES + (LANES * width + 7) // 8
-            bound = min(RAW_BYTES, align(candidate, PORT))
-            record = encode_exponent(words)
-            exact = min(RAW_BYTES, align(len(record), PORT))
-            assert decode(record) == words and exact <= bound
-            total += bound
-            actual += exact
-        evidence[call, position] = dict(bound=total, archived_size=actual, packets=len(history[0]))
+        records = []
+        for frame in history[:count]:
+            total = 0
+            actual = 0
+            for words in frame:
+                assert len(words) == LANES
+                exponents = [(word >> 7) & 255 for word in words]
+                width = (max(exponents) - min(exponents)).bit_length()
+                candidate = RAW_BYTES if width > 7 else 3 + LANES + (LANES * width + 7) // 8
+                bound = min(RAW_BYTES, align(candidate, PORT))
+                record = encode_exponent(words)
+                exact = min(RAW_BYTES, align(len(record), PORT))
+                assert decode(record) == words and exact <= bound
+                total += bound
+                actual += exact
+            records.append(dict(bound=total, archived_size=actual, packets=len(frame)))
+        assert len(records) == count
+        evidence[call, position] = records
     assert len(evidence) == 6
     return evidence
 
 
-def follow(model, reference, observer_ticks):
+def first_frame_bounds():
+    return {key: frames[0] for key, frames in frame_bounds(1).items()}
+
+
+def follow(model, reference, observer_ticks, *, after_landing=1, first_observer_ticks=0, stop_after=None):
     state = INITIAL
     time = 0
     peak = 0
@@ -63,9 +71,13 @@ def follow(model, reference, observer_ticks):
                          backing=traffic))
         peak = max(peak, size)
         backing += traffic
-        first_landing = state[0] == 0 and after[0] == 1
+        arrival = after[0] != state[0]
         state = after
-        time = finish + (observer_ticks if first_landing else 0)
+        time = finish + (observer_ticks if arrival and state[0] == after_landing else 0)
+        if arrival and state[0] == 1:
+            time += first_observer_ticks
+        if arrival and state[0] == stop_after:
+            return dict(feasible=True, time=time, state=state, path=path)
     assert state[:2] == (FRAMES, model.complete)
     return dict(feasible=True, finish=time, peak=peak, backing_bytes=backing,
                 observations=observer_ticks, path=path)
