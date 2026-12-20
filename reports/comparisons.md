@@ -576,6 +576,11 @@ transfer the exact BF16 bridge to QKV with a separate raw skip
 deadline. With wide DMA the backing route beats retaining normalized
 rows. With narrow DMA and a fast bridge, keeping both reader deadlines
 shrinks the retained route's final-time advantage to 3,393 ticks.
+[SANA placement after the normalization fence](statistics/2026-12-20-sana-post-fence-placement/README.md)
+uses addresses released by the producer to retain selected QKV tiles.
+At narrow DMA, the paid fills and local copies reduce final time while
+preserving raw export and advancing row-zero QKV. At wide DMA the
+same placements lose to backing.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
