@@ -7,7 +7,11 @@ permissions:
 jobs:
     replay:
         runs-on: ubuntu-latest
-        timeout-minutes: 10
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                cohort: [narrow, wide, convnext]
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
@@ -50,8 +54,8 @@ jobs:
               run: |
                   ulimit -v 786432
                   ulimit -t 225
-                  timeout 240s python3 scripts/result_sram_mandatory_work.py --output /tmp/result.json
+                  timeout 240s python3 scripts/result_sram_mandatory_work.py --cohort ${{ matrix.cohort }} --output /tmp/result.json
             - uses: actions/upload-artifact@v4
               with:
-                  name: result-sram-mandatory-work
+                  name: result-sram-mandatory-work-${{ matrix.cohort }}
                   path: /tmp/result.json

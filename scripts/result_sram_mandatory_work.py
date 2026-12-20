@@ -147,13 +147,15 @@ def compare(rows):
     return choices
 
 
-def check_sana(old):
+def check_sana(old, profile_filter=None):
     timed, source, priced = (json.loads(p.read_bytes()) for p in (TIMED, INPUT, PARENT))
     control = next(row for row in source["results"]["sana"]
                    if row["core_vectors"] == 128 and row["dma_profile"] == "rolling_lhs")
     shape = Shape(**control["shape"])
     plans = {plan["order"]: plan for plan in timed["plans"]}
     for archived in old["transfer"]:
+        if profile_filter is not None and archived["profile"] != profile_filter:
+            continue
         profile = next(p for p in timed["results"] if p["ports"] == archived["profile"])
         comparisons = {row["order"]: row for row in profile["comparison"]}
         tail = phased_tail(shape, priced["geometry"], profile)
@@ -221,10 +223,16 @@ def check_convnext(old):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cohort", choices=("all", "narrow", "wide", "convnext"), default="all")
     args = parser.parse_args()
     inputs = {p.parent.name: sha256(p.read_bytes()).hexdigest() for p in (PRIOR, GRADIENT, TIMED, INPUT, PARENT)}
-    sana = list(check_sana(json.loads(PRIOR.read_bytes())))
-    convnext = list(check_convnext(json.loads(GRADIENT.read_bytes())))
+    sana = []
+    convnext = []
+    if args.cohort != "convnext":
+        profile_filter = None if args.cohort == "all" else args.cohort
+        sana = list(check_sana(json.loads(PRIOR.read_bytes()), profile_filter))
+    if args.cohort in ("all", "convnext"):
+        convnext = list(check_convnext(json.loads(GRADIENT.read_bytes())))
     output = dict(inputs=inputs, sana=sana, convnext=convnext)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
 
