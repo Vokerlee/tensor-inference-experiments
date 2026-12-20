@@ -167,7 +167,7 @@ def main():
     contract = next(c for c in next(c for c in json.loads(DEPENDENCY.read_bytes())["cases"] if c["k"] == 512)
                     ["contracts"] if c["order"] == "channel_first")
     cases = [compare(contract, row) for row in archived
-             if row["banked"] and row["dma"] == 32]
+             if row.get("banked", False) and row["dma"] == 32]
     assert sorted(row["tails"] for row in cases) == [2, 4]
     args.output.write_text(json.dumps(dict(parent_sha256=sha256(archived_bytes).hexdigest(),
                                           prefix_sha256=sha256(CONTROL.read_bytes()).hexdigest(),
