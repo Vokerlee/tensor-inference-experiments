@@ -391,6 +391,11 @@ checks the four-pass capacity frontier and prices the extra transfers.
 Coordinate-driven padding and relocation of the live residual
 eliminate the fifth cold pass only when used together at equal
 argument and result arena sizes.
+[Physical LTX result-slot reuse](statistics/2026-12-20-ltx-physical-result-layout/README.md)
+uses each retired transform-domain patch as the output location for the
+next inverse patch. With coarse alignment and a reserved result queue, the
+exact plan preserves four cold passes without moving the residual.
+Using raw ingress still requires five passes.
 
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven
