@@ -248,6 +248,12 @@ connect the same signed P/V allowance to late shared-link traffic.
 An exact mass or early fixed support preserves some packet savings.
 An undisclosed even-or-odd request needs the entire wide inventory
 at the commitment cut, eliminating the narrow traffic advantage.
+[Deferred exact support](statistics/2026-12-20-attention-deferred-exact/README.md)
+allows a paid reread on that link. With a one-tick request, fewer
+than 12 sender blocks or less than eight ticks of lead exclude a
+strict transport win. Reoptimized masks find a one-tick gain at
+that threshold; prior masks do not. Frozen winning masks certify
+six of twelve eligible held rows.
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
