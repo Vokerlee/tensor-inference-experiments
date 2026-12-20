@@ -1,5 +1,5 @@
-name: Bounded SANA FC2 feedback precision
-run-name: Bounded SANA FC2 feedback precision at ${{ github.sha }}
+name: SANA skip prefix availability
+run-name: SANA skip prefix availability at ${{ github.sha }}
 
 on:
     push:
@@ -13,6 +13,10 @@ jobs:
     audit:
         runs-on: ubuntu-24.04
         timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                feedback: [fp16, timing]
         env:
             PYTHONDONTWRITEBYTECODE: "1"
             OPENBLAS_NUM_THREADS: "1"
@@ -24,6 +28,8 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/
+                      /reports/statistics/2026-12-20-sana-cohort-qkv-release/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/result.json
                       /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz
                       /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py
                       /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call000-block00.npz
@@ -39,8 +45,8 @@ jobs:
               run: |
                   ulimit -v 524288
                   ulimit -t 225
-                  timeout 240s python scripts/sana_skip_prefix_window.py --output /tmp/result.json
+                  timeout 240s python scripts/sana_skip_prefix_window.py --feedback ${{ matrix.feedback }} --output /tmp/result.json
             - uses: actions/upload-artifact@v4
               with:
-                  name: sana-skip-prefix-window
+                  name: sana-skip-prefix-${{ matrix.feedback }}
                   path: /tmp/result.json
