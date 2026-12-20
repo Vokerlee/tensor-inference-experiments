@@ -1,0 +1,33 @@
+name: Matched ConvNeXt full panel feedback
+on:
+    push:
+        branches: [verify/convnext-full-panel-feedback-20261220]
+permissions:
+    contents: read
+jobs:
+    screen:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        strategy:
+            fail-fast: false
+            matrix:
+                dma: [32, 256]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-04-full-row-accumulator/results/full-row-state-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-full-row-accumulator/results/full-row-state-audit-20261204/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  ulimit -v 262144
+                  timeout 100s python3 scripts/check_convnext_full_panel_feedback.py --dma "${{ matrix.dma }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: panel-feedback-${{ matrix.dma }}
+                  path: /tmp/result.json
