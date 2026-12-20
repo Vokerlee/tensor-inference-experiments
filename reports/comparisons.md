@@ -223,6 +223,12 @@ from a residual. One late exact panel can justify using
 the slow port for only the residual at tight SRAM. A
 mixed local/backed exact control changes the outcome when
 all panels need the later read.
+[Finite producer leases](statistics/2026-12-20-ltx-producer-lease/README.md)
+separate reader disclosure from a timed producer hold.
+The resource lease changes which reversible representation
+fits in LTX. An independent ConvNeXt control identifies a
+nonpreemptive weight transaction and changes its issue
+granularity without changing the exact operands.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
