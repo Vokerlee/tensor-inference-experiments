@@ -386,6 +386,11 @@ compares all contiguous raster partitions under the same direct capture.
 The geometry rule removes one cold pass per convolution at 1.25 MiB.
 At 2 MiB the result arena already forces five batches and packing
 has little effect on pair time.
+[Joint argument and result placement](statistics/2026-12-20-ltx-ingress-result-cut/README.md)
+checks the four-pass capacity frontier and prices the extra transfers.
+Coordinate-driven padding and relocation of the live residual
+eliminate the fifth cold pass only when used together at equal
+argument and result arena sizes.
 
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven
