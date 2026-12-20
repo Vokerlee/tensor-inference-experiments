@@ -1,6 +1,7 @@
 """Audit exact address reuse and ideal one-beat output projection feedback."""
 
 import argparse
+from collections import Counter
 from copy import deepcopy
 import gzip
 from hashlib import sha256
@@ -23,7 +24,7 @@ MODES = (("raw_separate", PARTIAL_N, False, 0), ("raw_reuse", PARTIAL_N, True, 0
 ENDPOINTS = ("raw", "first_qkv", "first_attention", "first")
 
 
-def observe(cal, attention, out, policy, *, frozen=None):
+def observe(cal, attention, out, policy, *, frozen=None, overhead=0):
     if frozen is None:
         replay = cal.simulate(policy)
         starts, ends = cal.trace
@@ -38,9 +39,13 @@ def observe(cal, attention, out, policy, *, frozen=None):
             assert old[2] == new[2] or (old[2], new[2]) == ("out_fp32_return", "out_narrow_partial_store")
         old_trace = build_graph(tasks, orders)
         assert old_trace["end"] == reference
+        if overhead:
+            cal.tasks = [(lane, ticks + (overhead if kind in ("out_narrow_partial_store", "out_reload_fp32") else 0),
+                          kind, deps) for lane, ticks, kind, deps in cal.tasks]
         retimed = build_graph(cal.tasks, orders)
         ends = retimed["end"]
-        assert all(end <= control for end, control in zip(ends, reference, strict=True))
+        if not overhead:
+            assert all(end <= control for end, control in zip(ends, reference, strict=True))
         starts = [end - t[1] for end, t in zip(ends, cal.tasks, strict=True)]
         cal.audit(starts, ends, {lane: sum(cal.tasks[i][1] for i in ids) for lane, ids in orders.items()})
         digest = sha256(json.dumps(ends, separators=(",", ":")).encode()).hexdigest()
@@ -52,7 +57,11 @@ def observe(cal, attention, out, policy, *, frozen=None):
                   "out_encode_feedback", "out_decode_feedback")
     service = {k: sum(ends[i] - starts[i] for i, t in enumerate(cal.tasks) if t[2] == k)
                for k in operations}
-    return endpoints, service, digest
+    spilled = Counter()
+    for i, (_, _, name, _) in enumerate(cal.tasks):
+        if name.startswith("out_") and cal.exclusive_accesses.get(i) == ("dma",):
+            spilled[name] += cal.task_bytes[i]
+    return endpoints, dict(service, backed_bytes=sum(spilled.values())), digest
 
 
 def select(candidates, target, protected):
@@ -60,7 +69,7 @@ def select(candidates, target, protected):
     return min(eligible, key=lambda row: row["metrics"]["full"], default=None)
 
 
-def run(ports):
+def run(ports, *, port_side=False):
     output_path = OUTPUTS / f"{ports}.json.gz"
     attention_path = PARENT_RUN / f"{ports}.json.gz"
     placement_path = ARCHIVE / f"{ports}.json.gz"
@@ -105,11 +114,18 @@ def run(ports):
         quotient = add_attention(cal, shape, geometry, "protected", parent["post_order"], single_context=True)
         variants = [("first_full_tile", 9, MODES), ("first_k_blocks", 9, MODES)]
         variants += [("first_k_blocks", lanes, (MODES[1],)) for lanes in (1, 3, 6)]
+        if port_side:
+            extra = (("port_codec", PARTIAL_N // 2, True, 1),
+                     ("back_last", PARTIAL_N, True, 0), ("back_middle", PARTIAL_N, True, 0),
+                     ("back_alternate", PARTIAL_N, True, 0))
+            variants.append(("first_k_blocks", 9, extra))
+        spills = {"back_last": (5, 6, 7, 8), "back_middle": (2, 3, 4, 5), "back_alternate": (1, 3, 5, 7)}
         for variant, early, formats in variants:
             for name, width, reuse, price in formats:
                 graph = deepcopy(cal)
                 result = add_output(graph, Shape(shape.rows, shape.n, shape.n), quotient, variant,
-                                    feedback_bytes=width, reuse=reuse, codec_ticks=price, early_panels=early)
+                                    feedback_bytes=width, reuse=reuse, codec_ticks=price, early_panels=early,
+                                    port_codec=name == "port_codec", backed_panels=spills.get(name, ()))
                 for policy in PRIORITIES:
                     metrics, service, digest = observe(graph, quotient, result, policy)
                     if early == 9 and name in ("raw_separate", "raw_reuse"):
@@ -131,11 +147,15 @@ def run(ports):
                         starts, ends = graph.trace
                         orders = service_order(graph.tasks, starts, graph.exclusive_accesses)
                         witnesses[key] = graph.tasks, orders, ends, graph.exclusive_accesses
-                    if name == "half_ideal":
+                    if name in ("half_ideal", "port_codec"):
                         frozen, service, digest = observe(graph, quotient, result, policy, frozen=witnesses[key])
                         choices.append(dict(row, metrics=frozen, service=service, digest=digest, policy=policy + "_fixed"))
+                    if name == "port_codec":
+                        plus, service, digest = observe(deepcopy(graph), quotient, result, policy,
+                                                        frozen=witnesses[key], overhead=1)
+                        choices.append(dict(row, metrics=plus, service=service, digest=digest, policy=policy + "_fixed_setup"))
     exact = [r for r in output["candidates"] if r["variant"] in ("fenced", "row_ready")]
-    raw = [*exact, *(r for r in choices if r["format"] == "raw_reuse")]
+    raw = [*exact, *(r for r in choices if r["format"] == "raw_reuse" or r["format"] in spills)]
     limits = output["limits"]
     original = [row for row in raw if all(row["metrics"][key] <= value for key, value in limits.items())]
     original_best = min(original, key=lambda row: row["metrics"]["full"])
@@ -144,6 +164,10 @@ def run(ports):
     for key, ref in references.items():
         menus = {name: [*raw, *(row for row in choices if row["format"] == name)]
                  for name, *_ in MODES if name != "raw_separate"}
+        if port_side:
+            port = [row for row in choices if row["format"] == "port_codec"]
+            menus["port_codec"] = [*raw, *(r for r in port if not r["policy"].endswith("_setup"))]
+            menus["port_codec_setup"] = [*raw, *(r for r in port if r["policy"].endswith("_setup"))]
         modes = {name: select(menu, ref, ENDPOINTS) for name, menu in menus.items()}
         quota = 192 * 1024
         capped = {name: select([row for row in menu if row.get("split_lease", 0) <= quota], ref, ENDPOINTS)
@@ -156,6 +180,7 @@ def run(ports):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ports", choices=("narrow", "wide"), required=True)
+    parser.add_argument("--port-side", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.ports), separators=(",", ":")) + chr(10), encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.ports, port_side=args.port_side), separators=(",", ":")) + chr(10), encoding="utf-8")

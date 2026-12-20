@@ -610,6 +610,11 @@ checks exact reuse after the last reload and gives the exact schedule
 smaller early panel groups. At wide DMA and a 192 KiB early workspace cap,
 only the ideal half-width replay meets all frozen deadlines within the
 tested menu. Pricing conversion on the shared vector path misses them.
+[Port-side conversion and exact SANA backing](statistics/2026-12-20-sana-output-port-codec/README.md)
+extends that menu. At wide DMA, a converter holding the result port through
+conversion and transfer meets all deadlines at 177 KiB. Alternating exact
+spill meets the same deadlines at 176.5 KiB and adds 2 MiB of DMA traffic.
+The narrow-DMA exact fenced control remains best.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
