@@ -194,6 +194,11 @@ checks exact source identity and gives the chunked storage control
 the same physical K128 gather service as the fused route. At narrow
 DMA fusion mainly advances the first output, with unchanged backing
 reads and almost unchanged final time.
+[Fixed resource orders for SDXL fusion](statistics/2026-12-20-sdxl-resource-order/README.md)
+show that shortcut-first scheduling accounts for 10,632 of the 11,400
+first-output ticks in the matched comparison. Fusion delays the first
+output when Conv2 is computed first. Removing the temporary transfers
+for free in the original order leaves the first-output time unchanged.
 [Observed DMA demand at the SDXL spatial fence](statistics/2026-12-20-sdxl-prefix-queue-observation/README.md)
 changes predicted completion but leaves the winning placement and
 dispatch priority fixed on each port profile. A priced fork after
