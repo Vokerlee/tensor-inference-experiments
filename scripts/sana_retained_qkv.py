@@ -37,7 +37,8 @@ def projection_reservation(tile, panel_group, panels):
 
 
 def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader=None,
-                 row_start=0, row_stop=None, track_tiles=False):
+                 row_start=0, row_stop=None, track_tiles=False,
+                 rhs_chunk=0, progressive=False, lhs_first=False, protect_first=False):
     """Reuse the normalized tile for each weight panel resident in its group."""
     panels = shape.panels
     rhs_panels = 3 * panels
@@ -50,22 +51,67 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
     row_stop = shape.rows if row_stop is None else row_stop
     tile_writes = {}
 
+    assert not progressive or rhs_chunk
+    assert not protect_first or progressive and lhs_first
+    assert not rhs_chunk or RHS_BLOCK % rhs_chunk == 0
+
+    def load(first, last):
+        if input_loader is not None:
+            return input_loader(first, last, argument_release)
+        cached = max(0, min(last, retained) - first)
+        local = cal.add("result", cached * row_bytes, "retained_norm_load", argument_release) if cached else None
+        external = cal.add("dma", (last - first - cached) * row_bytes, "qkv_lhs", argument_release) if last - first > cached else None
+        return local, external
+
     for pfirst, plast in groups(rhs_panels, panel_group):
-        weights = cal.add("dma", (plast - pfirst) * panels * RHS_BLOCK, "qkv_rhs", last_matrix)
+        group_start = len(cal.tasks)
+        first_end = min(row_start + tile, row_stop)
+        predecessor = last_matrix
+        first_input = load(row_start, first_end) if lhs_first else None
+        issued = []
+        first_program = None
+        before_weights = [predecessor]
+        if first_input is not None:
+            # Only the backed operand component shares the weight DMA.
+            # A resident result read can complete on its own port.
+            before_weights.append(first_input[1])
+
+        def block(start_after=None):
+            ready = issued[-1] if issued else None
+            for _ in range(0, RHS_BLOCK, rhs_chunk):
+                ready = cal.add("dma", rhs_chunk, "qkv_rhs", *before_weights, ready, start_after,
+                                ticks=(rhs_chunk + cal.rates["dma"] - 1) // cal.rates["dma"] + 1)
+            issued.append(ready)
+            return ready
+
+        if rhs_chunk:
+            for _ in range(1 if protect_first else (plast - pfirst) * panels):
+                block()
+            weights = issued[-1]
+        else:
+            weights = cal.add("dma", (plast - pfirst) * panels * RHS_BLOCK, "qkv_rhs", *before_weights)
+
         for lo, hi in groups(row_stop - row_start, tile):
             first, last = lo + row_start, hi + row_start
             rows = last - first
-            if input_loader is None:
-                cached = max(0, min(last, retained) - first)
-                local = cal.add("result", cached * row_bytes, "retained_norm_load", argument_release) if cached else None
-                external = cal.add("dma", (rows - cached) * row_bytes, "qkv_lhs", argument_release) if rows > cached else None
-            else:
-                local, external = input_loader(first, last, argument_release)
-            for _ in range(pfirst, plast):
+            local, external = first_input if lo == 0 and lhs_first else load(first, last)
+            for panel in range(pfirst, plast):
                 slot = turn % OUTPUT_SLOTS
                 for k in range(panels):
-                    deps = (weights, local, external, last_pull, output_release[slot]) if k == 0 else ()
-                    setup = cal.add("matrix", RHS_BLOCK, "qkv_program", last_matrix, *deps)
+                    index = (panel - pfirst) * panels + k
+                    if progressive:
+                        weight = issued[index] if index < len(issued) else block(first_program)
+                    else:
+                        weight = weights
+                    deps = (local, external, last_pull, output_release[slot]) if k == 0 else ()
+                    setup = cal.add("matrix", RHS_BLOCK, "qkv_program", last_matrix,
+                                    weight if k == 0 or progressive else None, *deps)
+                    if first_program is None:
+                        first_program = setup
+                        if hasattr(cal, "qkv_entries"):
+                            cal.qkv_entries.append(dict(boundary=predecessor, local=local,
+                                                        external=external, rhs=weight, program=setup,
+                                                        group_start=group_start, protected=protect_first))
                     last_matrix = cal.add("matrix", rows * BANK_WORD, "qkv_issue", setup, ticks=rows)
                 last_pull = cal.add("result", rows * FP32_WORD, "qkv_return", last_matrix)
                 cast = cal.add("vector", rows * BANK_WORD, "qkv_cast", last_pull, ticks=rows)
