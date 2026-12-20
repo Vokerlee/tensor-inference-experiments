@@ -979,6 +979,12 @@ uses the 18 known outgoing stencil classes. Retrospective fixed-length
 tables fit 1,504 B and pass both readers at 392 model ticks.
 Frozen tables retain those physical bounds on held input but
 miss the convolution tolerance on four and three sites.
+[Late exact LTX panel repair](statistics/2026-12-20-ltx-late-panel-repair/README.md)
+retains the same held captures and freezes the repair interface to
+complete BF16 panels. Both cuts require at least two panels to touch
+all failures. Restoring every implicated panel recovers both numerical
+contracts. A dedicated one-panel shadow already exceeds the 1,504 B
+cap, and external readback requires at least 16 link service ticks.
 
 [SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
 preserve producer and consumer order and pay for a finite DMA staging queue.
