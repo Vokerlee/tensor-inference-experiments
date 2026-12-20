@@ -124,10 +124,12 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
 def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
-                  carry_byte=False, early_reuse=None):
+                  carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None):
     raw, slabs, lengths, committed, final = prepared
     assert early_reuse in (None, "whole", "halves")
     assert not early_reuse or packed and ordered_lines and not directory
+    assert not owner_before_capture or early_reuse
+    assert rhs_chunk is None or rhs_chunk > 0 and RHS_BYTES % rhs_chunk == 0
     identities = [(packet.panels[0], packet.start) for packet in raw]
     order = sorted(identities) if traversal == "K-major" else identities
     assert set(order) == set(lengths) and len(order) == len(lengths)
@@ -140,6 +142,15 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     cal = calendar_type(backing_rate, result_rate, ARGUMENT_RATE)
     cal.rates["local"] = PORT
     cal.rates["argument"] = ARGUMENT_RATE
+    def stage_rhs(name, *dependencies):
+        if rhs_chunk is None:
+            return cal.add("argument", RHS_BYTES, name, *dependencies)
+        staged = None
+        for _ in range(0, RHS_BYTES, rhs_chunk):
+            staged = cal.add("argument", rhs_chunk, name, *dependencies, staged,
+                             ticks=ticks(rhs_chunk, ARGUMENT_RATE) + 1)
+        return staged
+
     prog = release = after_rhs = None
     fc2_state = {}
     landed = {}
@@ -170,7 +181,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         if pane != prior_pane:
             # The weights are already in operand SRAM. The array still has
             # to load its physical tile. Row-major revisits every K block.
-            rhs = cal.add("argument", RHS_BYTES, "fc2_rhs_stage", after_rhs, stats_ready)
+            rhs = stage_rhs("fc2_rhs_stage", after_rhs, stats_ready)
             prog = cal.add("matrix", RHS_BYTES, "fc2_program", rhs, prog)
             after_rhs = prog
         partial = fc2_state.get(row)
@@ -193,7 +204,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             if ordered_lines:
                 owner = release if traversal == "K-major" else forward_slabs.get(key)
             if early_reuse:
-                first = cal.add("local", half, "capture_first", prog, capture_free)
+                first = cal.add("local", half, "capture_first", prog, capture_free,
+                                owner if owner_before_capture else None)
                 copied0 = cal.add("argument", half, "copy_first", first)
                 second = cal.add("local", half, "capture_second", first)
                 copied1 = cal.add("argument", half, "copy_second", second)
@@ -227,7 +239,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     if packed and ordered_lines:
         late_ready = cal.add("local", layout["descriptor"], "directory_write", late_ready)
     index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
-    gradient_weights = cal.add("argument", RHS_BYTES, "gradient_rhs_stage", index_ready)
+    gradient_weights = stage_rhs("gradient_rhs_stage", index_ready)
     prog = cal.add("matrix", RHS_BYTES, "gradient_program", gradient_weights, prog)
     stage_free = decode_free = None
     for pane in range(last_panel + 1):

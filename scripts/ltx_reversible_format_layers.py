@@ -313,7 +313,8 @@ def summarize(rows, late):
     return candidates
 
 
-def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1):
+def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1,
+             leased_panels=None, measure_lease=False, late_indices=None):
     """Read both representations through their paid ports on a row DAG."""
     cal = Calendar(bandwidth, LINE, 256)
     cal.rates["ingress"] = LINE
@@ -328,14 +329,19 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1):
     first_raw = cal.add("ingress", RAW, "raw_endpoint")
     producer_free = previous = first_raw
     data = []
+    leases = []
     for i, panel in enumerate(panels):
         # Raw-only storage can be written directly to its permanent
         # slot. Other formats reuse one released capture at a time.
         captured = panel["capture"]
-        raw = cal.add("ingress", RAW, f"source_{i}", previous, producer_free if captured else None)
-        previous = raw
+        reserved = captured and leased_panels is not None and i in leased_panels
+        hold = captured and (producer_hold if leased_panels is None else reserved)
+        # A finite producer lease waits for the existing publications,
+        # then fences younger producers until its own publication.
+        drained = cal.join(*data) if reserved else None
+        raw = cal.add("ingress", RAW, f"source_{i}", previous, producer_free if captured else None, drained)
         local, backing, vector = panel["producer"]
-        read = cal.add("result", panel["raw_read"] if not producer_hold else 0, "capture_read", raw)
+        read = cal.add("result", panel["raw_read"] if not hold else 0, "capture_read", raw)
         encoded = cal.add("vector", 0, "encode", read, ticks=vector)
         # One capture cannot be reused until both published portions
         # have been written. Persistent slots are separate.
@@ -343,6 +349,9 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1):
         elsewhere = cal.add("dma", backing, "backing_store", encoded)
         published = cal.join(here, elsewhere)
         data.append(published)
+        previous = published if reserved else raw
+        if reserved or measure_lease and hold:
+            leases.append((i, raw, published))
         if captured:
             producer_free = published
     final_raw = cal.add("ingress", RAW, "raw_endpoint", previous)
@@ -352,24 +361,37 @@ def calendar(ledger_row, bandwidth, *, producer_hold=False, decoder_price=1):
         early_reads.append(receive(panel["first"], root, "early_read"))
     early_end = cal.add("vector", 0, "early_consumer", *early_reads, ticks=96)
     last_reads = []
-    for panel in panels:
-        if panel["exact"]:
+    for i, panel in enumerate(panels):
+        if panel["exact"] and (late_indices is None or i in late_indices):
             last_reads.append(receive(panel["late"], early_end, "late_read",
                                       (decoder_price - 1) * panel["late"][2]))
     cal.add("vector", 0, "row_ready", early_end, *last_reads, ticks=0)
 
-    scores = []
+    scores, dwell, prefixes = [], [], []
     original = cal.audit
 
     def audit(started, finished, work):
         original(started, finished, work)
         scores.append((finished[early_end], max(finished)))
+        if measure_lease:
+            dwell.append({i: finished[stop] - finished[start] for i, start, stop in leases})
+        if late_indices is not None:
+            cutoff = finished[early_end]
+            seen = [(task[:3], s, e) for task, s, e in zip(cal.tasks, started, finished, strict=True)
+                    if s < cutoff]
+            prefixes.append(sha256(str(seen).encode()).hexdigest())
 
     cal.audit = audit
-    results = [cal.simulate(p) for p in PRIORITIES]
+    priorities = PRIORITIES if late_indices is None else ("fifo",)
+    results = [cal.simulate(p) for p in priorities]
     winner = min(range(len(scores)), key=lambda i: (scores[i], results[i]["policy"]))
     early, finish = scores[winner]
-    return dict(early=early, finish=finish, policy=results[winner]["policy"])
+    outcome = dict(early=early, finish=finish, policy=results[winner]["policy"])
+    if measure_lease:
+        outcome["dwell"] = dwell[winner]
+    if late_indices is not None:
+        outcome["prefix_sha256"] = prefixes[winner]
+    return outcome
 
 
 def schedule_controls(rows):
