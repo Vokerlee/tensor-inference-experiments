@@ -10,7 +10,7 @@ from array_evidence_audit import digest
 from grn_aligned_tail import HEAD, HEAD_BYTES, ISSUE, LINE, WIDE_PAIR
 from grn_shared_producer_service import LANES
 from wan_port_separated_readiness import CHUNK, PARTS, PortCalendar, Scenario, evaluate
-from wan_subframe_last_read import SCRATCH
+from wan_subframe_last_read import RESULT_PORT, SCRATCH
 
 
 ROOT = Path(__file__).resolve().parents[1] / "reports/statistics"
@@ -109,24 +109,31 @@ def quiet_read(model, start, duration):
     return start
 
 
-def lower_calendar(model):
-    """Allow every contraction an independent engine and free feedback."""
+def lower_calendar(model, include_feedback=False):
+    """Relax interference between contractions, retaining fixed ingress."""
     earliest = []
     total = []
     for i, job in enumerate(model.jobs):
         parents = max((earliest[p][-1] for p in job.parents), default=0)
         size = model.sizes[i]
         endpoints = [parents]
+        parent_read = sum(model.jobs[p].bytes_out for p in job.parents)
+        first_release = None
         for end in range(1, size+1):
             if job.frames:
                 release = max(model.completions[frame * PARTS + end - 1] for frame in job.frames)
             else:
                 release = parents
+            if first_release is None:
+                first_release = max(parents, release)
             if model.split or end == size:
                 options = []
                 for start in range(end) if model.split else (0,):
                     read = model.source_read_ticks(job, start, end)
                     elapsed = job.math_ticks * (end - start) // size
+                    if include_feedback:
+                        feedback = job.bytes_out + (job.bytes_out if start else parent_read)
+                        elapsed += feedback // RESULT_PORT
                     start_at = quiet_read(model, max(release, endpoints[start]), read)
                     options.append(start_at + read + elapsed)
                 endpoints.append(min(options))
@@ -136,6 +143,9 @@ def lower_calendar(model):
             # Use minimum work over any permitted aggregation containing it.
             piece = job.math_ticks // size + model.source_read_ticks(job, end-1, end)
             total.append((max(parents, release), piece))
+        if include_feedback:
+            total.extend(((first_release, parent_read // RESULT_PORT),
+                          (max(parents, release), job.bytes_out // RESULT_PORT)))
         earliest.append([min(endpoints[end:]) for end in range(1, size+1)])
     gate = max(bound(total), max(nodes[-1] for nodes in earliest), model.completions[-1])
     live = []
@@ -170,6 +180,22 @@ def oracle_wan(archived, scenario):
     return evaluate(archived["route"], scenario, archived["split"], archived["shared"])["finish"]
 
 
+
+def prefer_alternative(candidates, capacity, lower_key):
+    baseline, alternate = {}, {}
+    for family, shared in ((baseline, True), (alternate, False)):
+        live = [candidates[shared, split] for split in (False, True)]
+        family["floor"] = min((row[lower_key]["finish"] for row in live
+                               if row[lower_key]["capacity"] <= capacity), default=float("inf"))
+        family["witness"] = min((row["witness"] for row in live if row["witness"] is not None),
+                                default=float("inf"))
+    if alternate["floor"] == float("inf") or alternate["floor"] >= baseline["witness"]:
+        return "exclude"
+    if alternate["witness"] < baseline["floor"]:
+        return "witness"
+    return "abstain"
+
+
 def holdout_wan():
     archived = json.loads(gzip.decompress(WAN.read_bytes()))["cases"]
     cases = []
@@ -182,41 +208,28 @@ def holdout_wan():
         for shared, split in product((True, False), (False, True)):
             model = PortCalendar(route, scenario, split, shared)
             lower = lower_calendar(model)
+            refined = lower_calendar(model, include_feedback=True)
             solution = greedy(model)
             model.live.cache_clear()
-            candidates[shared, split] = dict(lower=lower, witness=solution.get("finish"))
+            candidates[shared, split] = dict(lower=lower, refined=refined, witness=solution.get("finish"))
         # Archive access for the exact labels follows the frozen forecasts.
         reference = { (r["shared"], r["split"]): oracle_wan(r, scenario) for r in group }
         for key, candidate in candidates.items():
             time = reference[key]
             if time is not None:
-                assert candidate["lower"]["capacity"] <= scenario.capacity
-                assert candidate["lower"]["finish"] <= time
+                for key in ("lower", "refined"):
+                    assert candidate[key]["capacity"] <= scenario.capacity
+                    assert candidate[key]["finish"] <= time
             if candidate["witness"] is not None:
                 assert time is not None and time <= candidate["witness"]
-        # A guaranteed win needs a legal independent-port schedule and a
-        # lower bound on *both* existing shared-port candidates.
-        base_floors = [candidates[True, split]["lower"]["finish"] for split in (False, True)
-                       if candidates[True, split]["lower"]["capacity"] <= scenario.capacity]
-        base_witnesses = [candidates[True, split]["witness"] for split in (False, True)
-                          if candidates[True, split]["witness"] is not None]
-        alt_witnesses = [candidates[False, split]["witness"] for split in (False, True)
-                         if candidates[False, split]["witness"] is not None]
-        alt_floors = [candidates[False, split]["lower"]["finish"] for split in (False, True)
-                      if candidates[False, split]["lower"]["capacity"] <= scenario.capacity]
-        comparable_upper = min(base_witnesses, default=float("inf"))
-        if min(alt_floors, default=float("inf")) >= comparable_upper and (base_witnesses or not alt_floors):
-            status = "exclude"
-        elif min(alt_witnesses, default=float("inf")) < min(base_floors, default=float("inf")):
-            status = "witness"
-        else:
-            status = "abstain"
+        initial = prefer_alternative(candidates, scenario.capacity, "lower")
+        status = prefer_alternative(candidates, scenario.capacity, "refined") if initial == "abstain" else initial
         exact_base = min((v for (shared, _), v in reference.items() if shared and v is not None), default=None)
         exact_alt = min((v for (shared, _), v in reference.items() if not shared and v is not None), default=None)
         improves = exact_alt is not None and (exact_base is None or exact_alt < exact_base)
         assert status == "abstain" or (status == "witness") == improves
         cases.append(dict(route=route, separation=separation, capacity=scenario.capacity,
-                          screen=status, exact_base=exact_base, exact_alternative=exact_alt, improves=improves,
+                          initial=initial, screen=status, exact_base=exact_base, exact_alternative=exact_alt, improves=improves,
                           candidates=[dict(shared=s, split=p, **r) for (s, p), r in candidates.items()]))
         print(route, separation, cap, status, improves, flush=True)
     return cases
