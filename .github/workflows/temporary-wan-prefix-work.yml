@@ -1,0 +1,29 @@
+name: Temporary Wan prefix work bound
+on:
+    push:
+        branches: [verify/wan-prefix-work-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-frame-observation-deadline/deadlines.json.gz
+                      /reports/statistics/2026-12-20-wan-joint-frame-window/result.json.gz
+            - name: Check bounds against exact continuations
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/compare_wan_prefix_work_bound.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: wan-prefix-work
+                  path: /tmp/result.json
