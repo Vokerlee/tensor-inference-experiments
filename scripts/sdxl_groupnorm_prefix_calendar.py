@@ -38,18 +38,22 @@ def activate(cal, channels, staged, root, name):
                    ticks=HALO * HALO * channels * 3 // 128)
 
 
-def tail_panel(cal, array, incoming_free, result_free, tag):
+def prepare_tail(cal, incoming_free, tag):
     staged = layout(cal, SOURCE_CHANNELS, True, incoming_free, tag)
-    source = activate(cal, SOURCE_CHANNELS, staged, None, tag + "_gn_silu")
+    return activate(cal, SOURCE_CHANNELS, staged, None, tag + "_gn_silu")
+
+
+def tail_panel(cal, array, incoming_free, result_free, tag, *, prepared_source=None):
+    source = prepare_tail(cal, incoming_free, tag) if prepared_source is None else prepared_source
     producer = array.contract(9 * SOURCE_CHANNELS, PANEL, TILE, cal.join(source, result_free))
     stats = cal.add("vector", TILE * PACKED_WORD, tag + "_group_stats", producer)
     backed = cal.add("dma", TILE * PACKED_WORD, tag + "_conv1_backing", producer)
     return producer, stats, backed
 
 
-def early_checkpoint(cal, array, source, prefix, spill, *, lhs_extra=None, return_sink=None):
+def early_checkpoint(cal, array, source, prefix, spill, *, lhs_extra=None, return_sink=None, before_return=None):
     partial = array.contract(prefix * PANEL, PANEL, TILE, source, open_result=True, lhs_extra=lhs_extra,
-                             return_sink=return_sink)
+                             return_sink=return_sink, before_return=before_return)
     visible = cal.add("vector", 0, "early_contraction_complete", partial, ticks=0)
     if not spill:
         return visible
