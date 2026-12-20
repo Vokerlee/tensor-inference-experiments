@@ -57,7 +57,7 @@ class Calendar:
         return tick, duration
 
 
-def run(batches, mode, pairs, ports):
+def run(batches, mode, pairs, ports, *, record=None):
     matrix = horizontal = vertical = link = receiver = 0
     released = [0] * pairs
     panels = [0] * TILES
@@ -107,12 +107,21 @@ def run(batches, mode, pairs, ports):
                 served, beats = next_vertical, 1
             vertical = served + ROW_SERVICE[row] + beats - 1
             released[slot] = vertical
+            if record is not None:
+                record["handoff"].append((handoff, start, vertical))
             if row >= 2:
                 link = max(link, vertical) + 8
             if row == 3:
                 panels[tile] += 1
                 if panels[tile] == PANELS:
                     receiver = max(receiver, link) + 12 * PANELS + 4
+                    if record is not None:
+                        record["normalize"].append(receiver)
+        if record is not None:
+            for key, amount in calendar.used.items():
+                total = record["banks"].get(key, 0) + amount
+                assert total <= ports.width
+                record["banks"][key] = total
     return dict(norm=receiver, link=link, **statistics)
 
 

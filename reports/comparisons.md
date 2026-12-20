@@ -112,6 +112,13 @@ shared receiver schedules on a branch-and-join graph.
 [Finite bank service](statistics/2026-12-19-ltx-pair-bank-service/README.md)
 allows a four-pair queue to change the calendar. It fits in 32 KiB and
 recovers most of the aliased plan's observed throughput.
+[Sharing the LTX handoff with a residual reader](statistics/2026-12-20-ltx-composed-reservation/README.md)
+uses the same 32 KiB and bank ports, while permitting the static
+queue to lend addresses between leases. Narrow backing changes
+the useful prefetch group size. The first add relative to its
+parent and the extra time beyond parent completion match in
+all 16 profiles after changing group size or waiting for the
+shared vector pipeline.
 [Format and last read](statistics/2026-12-19-format-and-last-read/README.md)
 then crosses issue rate and placement and tests eligibility at two receivers.
 The dense K256 model stalls twice with aliasing but still beats K128 when
