@@ -132,6 +132,28 @@ def preemptible(loads, gaps, startup=None):
     return dict(feasible=False, witness=job, due=due, unissued_ticks=work, completed=done)
 
 
+def shortage_at(loads, available, due):
+    demand = sum(load.ticks for load in loads if load.due <= due)
+    service = sum(max(0, min(due, right) - left) for left, right in available)
+    return dict(due=due, demand_ticks=demand, service_ticks=service, deficit_ticks=demand - service)
+
+
+def upstream_seeds(loads, available):
+    # Only the first instance at each physical address can survive into QKV.
+    seen = set()
+    for i, load in enumerate(loads):
+        if load.address in seen:
+            return dict(feasible=False, tested_max=i)
+        seen.add(load.address)
+        tail = loads[i + 1:]
+        scheduled = preemptible(tail, available)
+        if scheduled["feasible"]:
+            whole = fixed_commands(tail, available)
+            return dict(feasible=True, seed_blocks=i + 1, bytes=(i + 1) * RHS_BLOCK,
+                        fixed_order_after_seed=whole["feasible"], remaining=scheduled)
+    return dict(feasible=False, tested_max=len(seen))
+
+
 def audit(cal, topology):
     start, loads, spans = inventory(cal)
     stop = max(load.due for load in loads)
@@ -146,6 +168,11 @@ def audit(cal, topology):
         cases[mode] = dict(fixed_order=full, preemptible=released, all_addresses_free=no_retain,
                            total_available_ticks=sum(b - a for a, b in available),
                            longest_window=max((b - a for a, b in available), default=0))
+        if not no_retain["feasible"]:
+            witness = shortage_at(loads, available, no_retain["due"])
+            assert witness["deficit_ticks"] > 0
+            cases[mode]["first_window_shortfall"] = witness
+            cases[mode]["upstream_seed_control"] = upstream_seeds(loads, available)
     assert cases["independent"]["fixed_order"]["feasible"]
     if topology == "unified":
         assert cases["merged"]["fixed_order"]["feasible"]
