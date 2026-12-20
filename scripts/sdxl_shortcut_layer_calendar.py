@@ -46,10 +46,12 @@ def layout(cal, channels, halo, dependency, name):
 class Projection:
     """Square interior tile, fixed K reduction, bounded matrix and return scratch."""
 
-    def __init__(self, cal, reader, *, gather=None):
+    def __init__(self, cal, reader, *, gather=None, mode_switch_ticks=0):
         self.cal = cal
         self.reader = reader
         self.gather = gather
+        self.mode = "bf16"
+        self.mode_switch_ticks = mode_switch_ticks
         self.core = None
         self.weight_slot = None
         self.lhs_slot = [None, None]
@@ -58,10 +60,16 @@ class Projection:
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
                  resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
-                 return_sink=None, lhs_transform=None, input_start=0, completed_parts=None):
+                 return_sink=None, lhs_transform=None, input_start=0, completed_parts=None,
+                 tile_formats=None):
         if not rows:
             return available
-        assert block_ready is None or len(block_ready) == k // PANEL
+        formats = ("bf16",) * (k // PANEL) if tile_formats is None else tile_formats
+        if tile_formats is not None:
+            assert k % PANEL == 0 and k > 0
+            assert all(mode in ("bf16", "fp8") for mode in formats)
+            assert k // PANEL <= sum(1 if mode == "bf16" else 2 for mode in formats)
+        assert block_ready is None or len(block_ready) == len(formats)
         assert n == PANEL or (resume is None and not open_result)
         op = "shortcut" if shortcut else "main"
         rhs_stage = self.weight_slot
@@ -76,7 +84,11 @@ class Projection:
                 sources = resume if isinstance(resume, tuple) else (resume,) * len(batches)
                 parts = [self.cal.add("result", batch * PARTIAL_WORD, op + "_partial_read", completion, source)
                          for batch, source in zip(batches, sources, strict=True)]
-            for block in range(k // PANEL):
+            for block, mode in enumerate(formats):
+                if self.mode != mode:
+                    self.core = self.cal.add("matrix", 0, "format_switch", self.core, available,
+                                             ticks=self.mode_switch_ticks)
+                    self.mode = mode
                 weights = self.cal.add("dma", WEIGHT_BLOCK, op + "_rhs_fetch", rhs_stage, preparation)
                 staged = self.cal.add("argument", WEIGHT_BLOCK, op + "_rhs_stage", weights)
                 configured = self.cal.add("matrix", WEIGHT_BLOCK, op + "_program", staged, self.core, available)
@@ -97,7 +109,7 @@ class Projection:
                                              self.core, lhs, parts[index], ticks=batch)
                     self.lhs_slot[slot] = self.core
                     result = self.cal.add("result", batch * PARTIAL_WORD, op + "_return", self.core)
-                    if block + 1 < k // PANEL:
+                    if block + 1 < len(formats):
                         # Keep at most one FP32 output panel over the tile.
                         parts[index] = self.cal.add("result", batch * PARTIAL_WORD,
                                                     op + "_partial_read", result)
