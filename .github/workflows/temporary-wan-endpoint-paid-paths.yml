@@ -1,0 +1,22 @@
+name: Wan priced endpoint actions
+on:
+    push:
+        branches: [verify/wan-endpoint-paid-paths-20261220]
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  filter: blob:none
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-endpoint-projection/result.json
+                      /reports/statistics/2026-12-20-wan-endpoint-actions/result.json
+            - run: timeout 120s python3 scripts/check_wan_endpoint_paid_paths.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: wan-endpoint-paid-paths
+                  path: /tmp/result.json
