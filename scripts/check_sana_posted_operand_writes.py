@@ -12,7 +12,7 @@ from sana_qkv_feeder_banks import (
     BANKS, GROUP, INPUT, NATIVE, REPORTS, TIMED, TILE, BankCalendar, Shape,
     build_feeder, phased_tail, physical_chunks, serviced,
 )
-from residual_layer_placement import BANK_WORD, RHS_BLOCK
+from residual_layer_placement import ARGUMENT_CAPACITY, BANK_WORD, RHS_BLOCK
 
 
 ARCHIVE = REPORTS / "2026-12-20-sana-qkv-feeder-banks/result.json.gz"
@@ -67,18 +67,19 @@ def split_trace(cal):
 
 def fixed_locks(fixed):
     """Keep immutable read and non-DMA intervals on the merged bank domain."""
-    active = [[] for _ in range(BANKS)]
+    intervals = [[] for _ in range(BANKS)]
+    live = [[] for _ in range(BANKS)]
     conflicts = Counter()
     for start, end, kind, mask in fixed:
-        for bank, spans in enumerate(active):
+        for bank, spans in enumerate(intervals):
             if not mask & (1 << bank):
                 continue
-            for other_start, other_end, other in reversed(spans):
-                if other_end <= start:
-                    break
+            live[bank] = [(stop, old) for stop, old in live[bank] if stop > start]
+            for other_end, other in live[bank]:
                 conflicts[" / ".join(sorted((kind, other)))] += min(end, other_end) - start
+            live[bank].append((end, kind))
             spans.append((start, end, kind))
-    return active, conflicts
+    return intervals, conflicts
 
 
 def calendar_for_window(start, end, fixed, ends):
@@ -86,7 +87,8 @@ def calendar_for_window(start, end, fixed, ends):
     for bank, spans in enumerate(fixed):
         bit = 1 << bank
         pos = bisect_right(ends[bank], start)
-        for left, right, _ in spans[pos:]:
+        for index in range(pos, len(spans)):
+            left, right, _ = spans[index]
             if left >= end:
                 break
             for tick in range(max(left, start) - start, min(end, right) - start):
@@ -99,6 +101,7 @@ def settled_write(busy, base, words, rate):
     queue = [0] * BANKS
     written = 0
     peak = 0
+    bank_peaks = [0] * BANKS
     for tick, mask in enumerate(busy):
         offset = tick * rate
         for word in range(offset, min(offset + rate, words)):
@@ -107,9 +110,10 @@ def settled_write(busy, base, words, rate):
             if depth and not (mask & (1 << bank)):
                 queue[bank] -= 1
                 written += 1
+            bank_peaks[bank] = max(bank_peaks[bank], queue[bank])
         peak = max(peak, sum(queue))
     assert written + sum(queue) == words
-    return peak, words - written
+    return peak, words - written, bank_peaks
 
 
 def fixed_bundle(busy, base, words, rate, bundle):
@@ -133,6 +137,7 @@ def audit(cal):
         return dict(immutable_bank_conflicts=dict(conflicts), writers=len(writers))
     ends = [[end for _, end, _ in spans] for spans in fixed]
     assert all(a[1] <= b[0] for a, b in zip(writers, writers[1:]))
+    bank_peaks = [0] * BANKS
     result = dict(immutable_bank_conflicts={}, writers=len(writers), fixed_bundle_failures=Counter(),
                   posted_deadline_failures=Counter(), peak_posted_bytes=0, unwritten_bytes=0)
     worst = None
@@ -140,7 +145,8 @@ def audit(cal):
         activity = calendar_for_window(start, end, fixed, ends)
         if not any(activity):
             continue
-        peak, missed = settled_write(activity, base, words, rate)
+        peak, missed, peaks = settled_write(activity, base, words, rate)
+        bank_peaks = [max(old, new) for old, new in zip(bank_peaks, peaks, strict=True)]
         result["peak_posted_bytes"] = max(result["peak_posted_bytes"], peak * GROUP)
         for bundle in BUNDLES:
             if not fixed_bundle(activity, base, words, rate, bundle):
@@ -153,7 +159,15 @@ def audit(cal):
                        unwritten_bytes=missed * GROUP, peak_posted_bytes=peak * GROUP)
             if worst is None or row["unwritten_bytes"] > worst["unwritten_bytes"]:
                 worst = row
-    return dict(result, worst=worst)
+    # The static route uses no normalization staging. On the streaming
+    # route use the declared end of its two argument staging regions.
+    used = cal.scratch_limit if cal.route == "streaming" else cal.argument_bytes
+    queue_bytes = GROUP * sum(bank_peaks)
+    headroom = ARGUMENT_CAPACITY - used
+    return dict(result, worst=worst, bank_queue_bytes=[GROUP * n for n in bank_peaks],
+                dedicated_queue_bytes=queue_bytes, argument_headroom=headroom,
+                legal_with_dedicated_payload=(queue_bytes <= headroom
+                                              and not result["posted_deadline_failures"]))
 
 
 def main():
