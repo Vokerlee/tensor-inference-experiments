@@ -149,6 +149,11 @@ connect the archived SDXL normalization groups to two fixed im2col orders.
 After the first producer panel, the larger cut admits either nine K128
 panels or one. Map-wide early FP32 state cannot remain entirely resident,
 while the optimistic DMA floor leaves the timing comparison open.
+[Paid GroupNorm prefix scheduling](statistics/2026-12-20-sdxl-groupnorm-prefix-calendar/README.md)
+compares early K128 issue with early preparation, early shortcut orders
+and a full barrier on one shared array. A resident nine-block prefix
+improves the modeled tail with unchanged resource work. A one-block
+prefix has little or no advantage in the tested schedules.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
