@@ -74,12 +74,14 @@ def queue_arrival(cal, dependency, traffic):
 
 
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
-           compact=False, *, probe=None, priorities=PRIORITIES, credit=None):
+           compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
     assert prefix == 9
-    cal = configure(dma, reader=0, calendar_type=credit.calendar if credit else QueueCalendar if probe else TailCalendar)
+    if calendar_type is None:
+        calendar_type = credit.calendar if credit else QueueCalendar if probe else TailCalendar
+    cal = configure(dma, reader=0, calendar_type=calendar_type)
     neighbor_release = credit.release(cal) if credit else None
     array = Projection(cal, reader=0)
     first_root = cal.add("vector", 0, "first_stats", ticks=0)
