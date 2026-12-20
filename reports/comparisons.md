@@ -558,6 +558,11 @@ reuses the reversible packet format and changes the early FC2 traversal.
 Two-row ingress and separate FP32 feedback make the exact no-backing
 variant feasible. A finite calendar charges array reprogramming and
 two-slot overlap in the same static raw-with-backing comparison.
+[Gradient argument handoff](statistics/2026-12-20-gradient-argument-handoff/README.md)
+separates FC2 issue from source capture, under finite argument slots.
+A priced relay through the captured operand reaches 7,712 ticks
+at wide result service, against 8,282 for the issue-gated source read.
+At narrow result service the best static control ties the early relay.
 [Whole-line gradient retention](statistics/2026-12-20-gradient-line-ownership/README.md)
 transfers the ownership rule to exact early FC2 and late gradient
 readers. One continuous stream with a shared line-assembly tail
