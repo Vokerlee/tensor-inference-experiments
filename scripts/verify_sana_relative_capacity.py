@@ -70,6 +70,37 @@ def count_word_lifetimes(events, interval):
     return peak
 
 
+def recycled_addresses(plan, events):
+    """Use the preceding skip address on each bank and one spare slot."""
+    source, sink = banks_of(plan)
+    if source != sink:
+        return None
+    prior = {bank: COUNT + bank for bank in set(source)}
+    assignment = []
+    for i, bank in enumerate(source):
+        address = prior[bank]
+        assert address != i
+        assignment.append(address)
+        prior[bank] = i
+    cells = {i: ("skip", i) for i in range(COUNT)}
+    staged = set()
+    for actions in events:
+        for action, i in actions:
+            if action == "read":
+                assert cells.pop(i) == ("skip", i)
+                assert i not in staged
+                staged.add(i)
+            elif action == "write":
+                staged.remove(i)
+                address = assignment[i]
+                assert address not in cells
+                cells[address] = "output", i
+            else:
+                assert cells.pop(assignment[i]) == ("output", i)
+    assert not staged and len(cells) == (0 if plan["drains"] else COUNT)
+    return dict(addressed_bytes=(COUNT + len(prior)) * WORD, assignment=assignment)
+
+
 def compare(plan):
     old = search(plan)
     assert old["feasible"] == plan["feasible"]
@@ -102,6 +133,7 @@ def compare(plan):
     return dict(plan={key: plan[key] for key in FIELDS},
                 original_ticks=old.get("ticks"), exact=evidence,
                 relative=relative, first_drains=first_drains, forecasts=forecasts,
+                recycled=recycled_addresses(plan, old["events"]) if old["feasible"] else None,
                 addressed_bytes=sum(old["per_bank_bytes"]) if old["feasible"] else None,
                 staged_bytes=old.get("pending_vector_bytes"))
 
