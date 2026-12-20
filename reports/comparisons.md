@@ -424,6 +424,14 @@ improve delivery, while the full prefix delays that fence. The preferred
 cohort and whether it is worth spilling depend on the result reservation
 and the receiver deadline.
 
+[SDXL cohorts with downstream service](statistics/2026-12-20-sdxl-cohort-composition/README.md)
+appends a pointwise activation or BF16 projection with shared
+service and charged buffers. The latter can batch the output
+tile to reuse weights. Three of four profiles keep their original
+completion gains through both consumers. At 1 MiB and 128 B/tick,
+taking the earlier result still delays completion if the producer
+statistics deadline is protected.
+
 [Halo and the first normalized row](statistics/2026-12-20-glu-normalized-receiver/README.md)
 checks the SANA residual followed by a row-statistics barrier. Early
 residual work makes its first panel ready sooner and the first useful
