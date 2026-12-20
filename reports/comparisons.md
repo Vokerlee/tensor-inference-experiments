@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[One retained state for the late Wan inverse](statistics/2026-12-20-wan-inverse-shared-state/README.md)
+fits Winograd in 12 KiB by changing the retained recurrence or storing
+two FP16 halves. Direct convolution stays faster on the matched
+intake and issue profiles.
+
 [Retained-value separator at Wan intake](statistics/2026-12-20-wan-launch-liveness/README.md)
 isolates a single infeasible intake even with free feedback and no
 transient capacity limits. It matches the exact split-Winograd threshold
