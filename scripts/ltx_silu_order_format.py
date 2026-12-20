@@ -137,7 +137,8 @@ def select(panels, profile, eps, policy, fixture=None, exhaustive=False):
     mode_menu = (0,) if policy == "raw" else (0, 1) if policy == "exact" else range(4)
     observation_passes = 0 if policy in ("raw", "exact") else 8 if policy == "shared_costly" else 4
     reserve = policy in ("exact", "shared_reserve", "shared_costly")
-    used_receivers = (fixture,) if policy == "known" else range(3)
+    receivers = len(panels[0].charges)
+    used_receivers = (fixture,) if policy == "known" else range(receivers)
     initial = (0, 0, 0, (), ())
     best = None
 
@@ -172,11 +173,11 @@ def select(panels, profile, eps, policy, fixture=None, exhaustive=False):
                 continue
             search(trial, charge, position + 1)
 
-    search(initial, (0, 0, 0), 0)
+    search(initial, (0,) * receivers, 0)
     if best is None:
         return None
     rms = tuple(sqrt(fsum(panel.actual[i][mode] for panel, mode in zip(panels, best["mask"], strict=True))
-                     / (8 * PANEL)) for i in range(3))
+                     / (8 * PANEL)) for i in range(receivers))
     assert all(rms[i] <= 1 / TOLERANCE + 1e-12 for i in used_receivers)
     return dict(**best, rms=rms, safe_all=max(rms) <= 1 / TOLERANCE + 1e-12)
 

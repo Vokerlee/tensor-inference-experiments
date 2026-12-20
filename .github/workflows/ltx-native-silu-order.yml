@@ -1,0 +1,37 @@
+name: LTX native SiLU ordering holdout
+on:
+    push:
+        branches:
+            - ci/ltx-native-silu-order-*
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/ltx-native-silu-order.yml
+                      /scripts/
+                      /data/ltx-native-silu-order-20261220/protocol.json
+                      /data/ltx-silu-retention-20261216/protocol.json
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/owned-parent/report.json
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native*/call00[0-3].npz
+            - run: python3 -m pip install numpy==2.5.4
+            - name: Replay archive with bounded modulation slices
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  python3 scripts/ltx_native_silu_order.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: native-silu
+                  path: result.json
+                  retention-days: 7
