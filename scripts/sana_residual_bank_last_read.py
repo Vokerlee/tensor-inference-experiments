@@ -29,7 +29,8 @@ def bank_map(banks, striping):
     return (0,) * count
 
 
-def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *, live_limit=None):
+def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *,
+              live_limit=None, optional_skip_read=None):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -47,10 +48,14 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                          output_phase=output_phase, alias=alias, interval=interval,
                          drains=drains, stages=staging, queue_limit=queue_limit)
     arrivals = tuple(i * interval for i in range(count))
-    start = (0, 0, (0,) * ROWS)
-    end = (count, count, (PANELS if drains else 0,) * ROWS)
+    first = optional_skip_read is None
+    if optional_skip_read is not None:
+        panel, earliest = optional_skip_read
+        assert 0 <= panel < count and earliest >= 0
+    start = (0, 0, (0,) * ROWS, first)
+    end = (count, count, (PANELS if drains else 0,) * ROWS, True)
     layers = [{start: None}]
-    for tick in range(count * 4 * interval + 1):
+    for tick in range(count * 4 * interval + 1 + (0 if first else earliest)):
         layer = layers[-1]
         if end in layer:
             events = []
@@ -65,7 +70,7 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
         arrived = bisect_right(arrivals, tick)
         next_layer = {}
         for state in layer:
-            read, write, drain = state
+            read, write, drain, extra_done = state
             if arrived - read > queue_limit:
                 continue
             if live_limit is not None and count - sum(drain) + arrived - read > live_limit:
@@ -74,6 +79,8 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
             # Writes retire from the old queue before this tick's read enters.
             options = []
             for do_write in range(1 + (write < read)):
+                if do_write and alias and not extra_done and write == panel:
+                    continue
                 for do_read in range(1 + ready_read):
                     if read + do_read - write - do_write > staging:
                         continue
@@ -101,8 +108,13 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                         options.append((do_read, do_write, tuple(after),
                                         actions + [("drain", index)]))
             for do_read, do_write, after, actions in options:
-                target = (read + do_read, write + do_write, after)
+                target = (read + do_read, write + do_write, after, extra_done)
                 next_layer.setdefault(target, (state, actions))
+                if not extra_done and tick >= earliest:
+                    occupied = {bank[i] if op == "read" else output[i] for op, i in actions}
+                    if bank[panel] not in occupied:
+                        assert not alias or write <= panel
+                        next_layer.setdefault((*target[:3], True), (state, actions + [("late_skip", panel)]))
         layers.append(next_layer)
     else:
         raise ValueError("modeled cohort failed to finish within the bound")
