@@ -495,6 +495,11 @@ uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
 last readers of live source portions.
 
+[Joint deadline and physical-prefix screening](statistics/2026-12-20-contract-address-windows/README.md)
+compares independent screens with dependency propagation and a shared
+prefix for accepted and fallback routes. Only the latter adds exclusions,
+on one archived P/V case. SANA and SDXL retain the same exclusions.
+
 [Attention mass-reader calendar](statistics/2026-12-20-attention-mass-calendar/README.md)
 prices QK, normalization, lifetime, transport and PV for the archived
 two-reader task. The result eliminates most apparent online savings by
