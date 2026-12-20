@@ -1,0 +1,32 @@
+name: Attention with paid value projection
+on:
+    push:
+        branches: [verify/attention-paid-value-source-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /models/dinov3-small/geometry-2026-11-23.json
+                      /reports/statistics/2026-12-20-attention-rank-reader-retention/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Price projected value residence and reader obligations
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_attention_paid_value_source.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: attention-paid-value-source
+                  path: /tmp/result.json
