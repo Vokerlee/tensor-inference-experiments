@@ -381,6 +381,11 @@ known padding from the FIFO. Bit-exact exponent packets leave more
 capacity and save only 1,040 additional modeled ticks. Circular
 allocation, simultaneous read and write service, and codec latency
 determine whether the earlier readiness calendar remains feasible.
+[Transfer to the first upsampling block](statistics/2026-12-20-ltx-ingress-geometry-transfer/README.md)
+compares all contiguous raster partitions under the same direct capture.
+The geometry rule removes one cold pass per convolution at 1.25 MiB.
+At 2 MiB the result arena already forces five batches and packing
+has little effect on pair time.
 
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven

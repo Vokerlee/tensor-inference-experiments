@@ -30,11 +30,12 @@ RHS = N * LHS
 RETURN = N * FP32_BYTES
 
 
-def k_groups():
-    groups = [[] for _ in range(PARTS)]
-    for row in range(STRIPES):
-        frame, lane = divmod(row, SPATIAL * STRIPES_PER_SITE)
-        groups[frame * (CHANNELS // K) + (lane % STRIPES_PER_SITE) // 2].append(row)
+def k_groups(channels=CHANNELS):
+    stripes_per_site = channels // (WIDTH // BF16_BYTES)
+    groups = [[] for _ in range(TAPS * channels // K)]
+    for row in range(SPATIAL * TAPS * stripes_per_site):
+        frame, lane = divmod(row, SPATIAL * stripes_per_site)
+        groups[frame * (channels // K) + (lane % stripes_per_site) // 2].append(row)
     assert set(map(len, groups)) == {SPATIAL * 2}
     return groups
 
@@ -154,14 +155,15 @@ def prepare(patches, schedule, groups, transform_ticks, planes, budget, *, admis
     return available, raw_peak(reservation)
 
 
-def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_PORT, prefill_ticks=0):
+def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_PORT, prefill_ticks=0,
+          channels_out=CHANNELS, parts=PARTS):
     """Compare two static traversals with a finite prefetch ring."""
-    panels, planes, patches = CHANNELS // N, blocks, len(available)
+    panels, planes, patches = channels_out // N, blocks, len(available)
     if order == "plane-major":
         requests = [(plane, panel, group) for plane in range(planes) for panel in range(panels)
-                    for group in range(PARTS)]
+                    for group in range(parts)]
     else:
-        requests = [(plane, panel, group) for group in range(PARTS) for plane in range(planes)
+        requests = [(plane, panel, group) for group in range(parts) for plane in range(planes)
                     for panel in range(panels)]
     rhs_ticks = div_up(RHS, rhs_rate)
     prefilled = min(credit, prefill_ticks // rhs_ticks) if cold else 0
@@ -183,13 +185,13 @@ def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_P
                 returns = first
                 spilled += RETURN
             first += 1
-            if order == "K-major" or group == PARTS - 1:
+            if order == "K-major" or group == parts - 1:
                 returns = max(returns, first) + feedback_ticks
-                if order == "K-major" and group < PARTS - 1:
+                if order == "K-major" and group < parts - 1:
                     spilled += RETURN
         array_free = first
         released.append(first)
-    assert all(group == PARTS for group in accounts.values())
+    assert all(group == parts for group in accounts.values())
     return dict(finish=max(array_free, returns), issue_count=len(requests) * patches,
                 metadata_feedback_bytes=spilled, rhs_blocks=len(requests),
                 **({"prefilled_rhs": prefilled} if prefill_ticks else {}))
