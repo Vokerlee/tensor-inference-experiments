@@ -25,7 +25,8 @@ def model(rows, profile, ordered):
     norm = ceil(K / lanes)
     multiply = 3 * issue
     tasks = [Task("input-cut", "ingress", tail), Task("reciprocal", "scalar", reciprocal, ("input-cut",)),
-             Task("normalize", "vector", norm, ("reciprocal",))]
+             Task("reserve-normalized", "vector", 0, ("reciprocal",)),
+             Task("normalize", "vector", norm, ("reserve-normalized",))]
     tasks += [Task("first-latch", "matrix", 0, ("normalize",)),
               Task("matrix", "matrix", multiply, ("first-latch",))]
     # A latch retires the relevant raw values at issue rather than
@@ -38,7 +39,7 @@ def model(rows, profile, ordered):
               Task("return", "link", 4, ("matrix", "remaining"))]
     values = (LiveValue("input-cut", ("first-latch",), raw_bytes),
               LiveValue("input-cut", ("tail-latch",), (rows - 1) * raw_bytes),
-              LiveValue("normalize", ("matrix",), raw_bytes))
+              LiveValue("reserve-normalized", ("matrix",), raw_bytes))
     return tasks, values
 
 
