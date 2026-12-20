@@ -1,0 +1,36 @@
+name: Exact second attention reader
+on:
+    push:
+        branches:
+            - ci/attention-late-reader-*
+permissions:
+    contents: read
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/attention-late-reader.yml
+                      /scripts/compare_attention_late_reader.py
+                      /scripts/compare_attention_joint_decision.py
+                      /scripts/compare_attention_prefetch_lead.py
+                      /scripts/compare_attention_protected_path.py
+                      /scripts/audit_attention_shared_staging.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-16-attention-common-path-guard/
+                      /reports/statistics/2026-12-16-attention-joint-packets/
+                      /reports/statistics/2026-12-19-attention-prefetch-lead/result.json
+            - name: Replay protected paths and exact second reads
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/compare_attention_late_reader.py --output results/attention-late-reader/result.json
+                  python3 scripts/research_log_capsule.py results/attention-late-reader

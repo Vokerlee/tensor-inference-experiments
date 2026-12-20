@@ -34,9 +34,26 @@ def counts_at(tick, limit, ingress=RATE):
                  for row in (0, 1))
 
 
-def residency(state, tick, limit, ingress):
-    admitted = counts_at(tick, limit, ingress)
-    return 2 * sum(max(0, seen - consumed) for seen, consumed in zip(admitted, state.recycled, strict=True))
+@dataclass(frozen=True)
+class SourceLayout:
+    pinned: tuple = (False, False)
+    tail_lanes: int = 0
+    tail_rate: int = 0
+    exact_read_rate: int = 128
+
+    def live_bytes(self, state, tick, limit, ingress):
+        admitted = counts_at(tick, limit, ingress)
+        split = limit - self.tail_lanes
+        return 2 * sum(max(0, min(seen, split) - (0 if pinned else consumed))
+                       for seen, consumed, pinned in zip(admitted, state.recycled, self.pinned, strict=True))
+
+    def bridge(self, start, end, limit):
+        overlaps = end > max(start, limit - self.tail_lanes)
+        return ceil(2 * self.tail_lanes / self.tail_rate) if overlaps else 0
+
+    def exact_read_ticks(self, limit):
+        native = 2 * (limit - self.tail_lanes)
+        return sum(self.pinned) * (ceil(native / self.exact_read_rate) + self.bridge(0, limit, limit))
 
 
 def observer(path, ingress=RATE):
@@ -49,7 +66,7 @@ def observer(path, ingress=RATE):
     return ceil(service / SCAN)
 
 
-def successors(family, state, ticks, cap, gate, limit, ingress):
+def successors(family, state, ticks, cap, gate, limit, ingress, source):
     for row, path in enumerate(family):
         index = state.issued[row]
         if index == len(path):
@@ -57,8 +74,8 @@ def successors(family, state, ticks, cap, gate, limit, ingress):
         packet = path[index]
         miss = packet != state.resident
         start = max(state.prepared, state.matrix, arrival(packet[1] - 1, row, ingress), gate)
-        end = start + TIMING["lhs_ticks"] + miss * TIMING["panel_ticks"]
-        used = residency(state, end, limit, ingress)
+        end = start + TIMING["lhs_ticks"] + miss * TIMING["panel_ticks"] + source.bridge(*packet[:2], limit)
+        used = source.live_bytes(state, end, limit, ingress)
         if used > cap:
             continue
         issued = tuple(value + int(i == row) for i, value in enumerate(state.issued))
@@ -73,7 +90,7 @@ def successors(family, state, ticks, cap, gate, limit, ingress):
     if state.returns:
         (row, release), *rest = state.returns
         end = max(state.prepared, release, gate) + TIMING["return_ticks"]
-        used = residency(state, end, limit, ingress)
+        used = source.live_bytes(state, end, limit, ingress)
         if used <= cap:
             yield ("R", row), replace(
                 state, prepared=end, returns=tuple(rest), retired=state.retired + 1,
@@ -82,16 +99,16 @@ def successors(family, state, ticks, cap, gate, limit, ingress):
 
 
 def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
-          fallback_deadline=None):
+          fallback_deadline=None, source=SourceLayout(), observation_ready=None):
     limit = fast[0][-1][1]
-    ready = observer(fast[0], ingress)
+    ready = observer(fast[0], ingress) if observation_ready is None else observation_ready
 
     @lru_cache(maxsize=None)
     def finish(family, state, gate=0):
         if state.retired == 2:
-            return state.prepared, state.peak, ()
+            return state.prepared + source.exact_read_ticks(limit), state.peak, ()
         best = None
-        for action, after in successors(family, state, ticks, cap, gate, limit, ingress):
+        for action, after in successors(family, state, ticks, cap, gate, limit, ingress, source):
             continuation = finish(family, after)
             if continuation is not None:
                 end, peak, suffix = continuation
@@ -114,8 +131,8 @@ def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
         best = None
         if accepted is not None and rejected is not None and rejected[0] <= deadline:
             best = accepted, rejected, ()
-        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit, ingress))
-        for action, next_left in successors(fast, left, ticks, cap, 0, limit, ingress):
+        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit, ingress, source))
+        for action, next_left in successors(fast, left, ticks, cap, 0, limit, ingress, source):
             if action not in rejected_next:
                 continue
             next_right = rejected_next[action]
