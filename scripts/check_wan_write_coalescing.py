@@ -17,7 +17,10 @@ from wan_striped_ingress import BEAT, GROUPS, WORD
 
 PROFILES = ((1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (4, 0), (4, 1))
 ARENA = 16 * 1024
-RECEIVER_CAPS = {"direct": (6656, 6784, 6912), "winograd": (14336, 14464, 14592, 15872)}
+RECEIVER_CAPS = {
+    "direct": (6656, 6720, 6784, 6912),
+    "winograd": (14336, 14464, 14592, 15872, ARENA),
+}
 ARCHIVE = ROOT / "reports/statistics/2026-12-20-wan-port-readiness/result.json.gz"
 
 
@@ -121,6 +124,10 @@ def run():
                            if row["route"] == route and row["scenario"] == vars(sample)
                            and row["split"] and not row["shared"])
         control = output_pair(route, independent)
+        queue_reference = next(row["capacity_floor"] for row in striped["rows"]
+                               if row["route"] == route and row["split"]
+                               and row["depth"] == (2 if route == "winograd" else 1))
+        queue_contract = output_pair(route, queue_reference)
         for bundle, depth in PROFILES:
             ordinary = [evaluate(route, sample, split, bundle, depth, unbounded)
                         for split in (False, True)]
@@ -135,9 +142,13 @@ def run():
             if separation == 48:
                 for cap in RECEIVER_CAPS[route]:
                     limited = replace(sample, capacity=cap)
-                    trials[cap] = [evaluate(route, limited, split, bundle, depth, control)
-                                   for split in (False, True)]
+                    trials[cap] = {
+                        name: [evaluate(route, limited, split, bundle, depth, deadlines)
+                               for split in (False, True)]
+                        for name, deadlines in (("independent", control), ("queue", queue_contract))
+                    }
             rows.append(dict(route=route, separation=separation, independent=control, ordinary=ordinary,
+                             queue_reference=queue_contract, queue_reference_peak=queue_reference["peak"],
                              protected=trials))
     return dict(striped_sha256=sha256(striped_bytes).hexdigest(),
                 archive_sha256=sha256(archive_bytes).hexdigest(), capture=capture, cases=rows)
