@@ -87,8 +87,9 @@ def inventory_check(cal, shape, comparison, retained, group_width):
     assert cal.bytes["qkv_return"] == 2 * cal.bytes["qkv_store"] == 6 * shape.output
 
 
-def realize(shape, plan, comparison, profile, tail, quota, keep):
-    cal = ConsumerCalendar(
+def build_calendar(shape, plan, comparison, profile, tail, quota, keep,
+                   calendar_type=ConsumerCalendar):
+    cal = calendar_type(
         profile["dma_B_per_tick"], profile["result_B_per_tick"], profile["rhs_B_per_tick"], quota,
     )
     row_bytes = shape.panels * BANK_WORD
@@ -105,6 +106,14 @@ def realize(shape, plan, comparison, profile, tail, quota, keep):
     qkv_calendar(cal, shape, retained, phase, TILE, group_width)
     inventory_check(cal, shape, comparison, retained, group_width)
     suffix_ticks = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
+    return cal, phase, suffix_ticks, retained, max(consumed_result, downstream_result), argument
+
+
+def realize(shape, plan, comparison, profile, tail, quota, keep):
+    cal, _, suffix_ticks, retained, reserved_result, argument = build_calendar(
+        shape, plan, comparison, profile, tail, quota, keep,
+    )
+    row_bytes = shape.panels * BANK_WORD
     cases = []
     for policy in PRIORITIES:
         row = cal.simulate(policy)
@@ -114,7 +123,7 @@ def realize(shape, plan, comparison, profile, tail, quota, keep):
                 best["service_by_resource"]["matrix"])
     assert floor <= best["end_ticks"]
     return dict(order=plan["order"], quota=quota, retained=retained, ticks=best["end_ticks"],
-                floor=floor, result_bytes=max(consumed_result, downstream_result) + retained * row_bytes,
+                floor=floor, result_bytes=reserved_result + retained * row_bytes,
                 local_bytes=cal.bytes["retained_norm_store"] + cal.bytes["retained_norm_load"],
                 backing_bytes=(cal.bytes["bridge_norm_store"] + cal.bytes["qkv_lhs"]),
                 rhs_args=argument, **best)
