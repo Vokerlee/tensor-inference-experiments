@@ -190,6 +190,13 @@ feedback. Covered suffix bounds never authorize it. The oracle
 can save at most one tick in the fixed calendar and leaves the peak
 reservation unchanged.
 
+[Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
+uses ordered archived ConvNeXt FC2 and long-K Wan operands to
+compare one-beat formats. The placement of feedback writes
+changes the receiving error even at equal write counts.
+FP16 is the strongest tested narrow representation under the
+declared contracts.
+
 [Last-reader arbitration](statistics/2026-12-20-ready-release-arbitration/README.md)
 checks whether observing completion changes which matrix job should run.
 A finite handoff fixture separates visible and hidden notifications.
