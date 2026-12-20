@@ -1,0 +1,46 @@
+name: Bounded LTX signed skip-prefix replay
+on:
+    push:
+        branches: [verify/ltx-skip-prefix-interval-v3-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                case: [attention, ffn]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0006-step00-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0031-step00-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0127-step24-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0198-step49-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0018-step00-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0020-step49-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0093-step00-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0094-step24-block15-ffn_last.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay held BF16 panels and bounded weight ranges
+              run: |
+                  python3 -m pip install numpy==2.5.4
+                  export OPENBLAS_NUM_THREADS=1
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_ltx_skip_prefix_interval.py --case "${{ matrix.case }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: ltx-${{ matrix.case }}
+                  path: /tmp/result.json
