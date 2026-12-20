@@ -1,0 +1,454 @@
+[
+  {
+    "route": "winograd",
+    "separation": 48,
+    "calendar": "capacity_floor",
+    "independent": 3394,
+    "pooled_peak": 14336,
+    "shared_best_16k": 3458,
+    "shared_min_capacity": 15872,
+    "workspace": 2560,
+    "conflicting_pairs": [
+      [
+        0,
+        7
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "one_domain_source_slots": 8,
+    "two_domain_status": "odd_cycle",
+    "three_domain_status": "placed",
+    "visited_assignments": 53,
+    "bank_source_slots": [
+      3,
+      3,
+      2
+    ],
+    "total_bytes": 14848,
+    "address_witness": [
+      {
+        "1": 0,
+        "4": 1,
+        "7": 2,
+        "10": 0,
+        "13": 1,
+        "16": 1
+      },
+      {
+        "0": 0,
+        "2": 1,
+        "5": 2,
+        "8": 0,
+        "9": 1,
+        "12": 2,
+        "15": 0,
+        "17": 0
+      },
+      {
+        "3": 0,
+        "6": 1,
+        "11": 0,
+        "14": 1
+      }
+    ]
+  },
+  {
+    "route": "winograd",
+    "separation": 48,
+    "calendar": "result",
+    "independent": 3394,
+    "pooled_peak": 15872,
+    "shared_best_16k": 3458,
+    "shared_min_capacity": 15872,
+    "workspace": 2560,
+    "conflicting_pairs": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "one_domain_source_slots": 9,
+    "two_domain_status": "odd_cycle",
+    "three_domain_status": "placed",
+    "visited_assignments": 44,
+    "bank_source_slots": [
+      3,
+      3,
+      3
+    ],
+    "total_bytes": 16384,
+    "address_witness": [
+      {
+        "0": 0,
+        "4": 1,
+        "6": 2,
+        "10": 0,
+        "12": 1,
+        "16": 1
+      },
+      {
+        "1": 0,
+        "5": 1,
+        "7": 2,
+        "11": 0,
+        "13": 1,
+        "15": 1,
+        "17": 1
+      },
+      {
+        "2": 0,
+        "3": 1,
+        "8": 2,
+        "9": 0,
+        "14": 1
+      }
+    ]
+  },
+  {
+    "route": "winograd",
+    "separation": 128,
+    "calendar": "result",
+    "independent": 3554,
+    "pooled_peak": 14848,
+    "shared_best_16k": 3554,
+    "shared_min_capacity": 12800,
+    "workspace": 2560,
+    "conflicting_pairs": [
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "one_domain_source_slots": 8,
+    "two_domain_status": "placed",
+    "colorings": 1024,
+    "bank_source_slots": [
+      4,
+      4
+    ],
+    "total_bytes": 14848,
+    "address_witness": [
+      {
+        "0": 0,
+        "2": 1,
+        "3": 2,
+        "6": 3,
+        "8": 0,
+        "9": 1,
+        "12": 2,
+        "14": 2
+      },
+      {
+        "1": 0,
+        "4": 1,
+        "5": 2,
+        "7": 3,
+        "10": 0,
+        "11": 1,
+        "13": 2,
+        "15": 2,
+        "16": 2,
+        "17": 0
+      }
+    ]
+  },
+  {
+    "route": "direct",
+    "separation": 48,
+    "calendar": "result",
+    "independent": 3372,
+    "pooled_peak": 7168,
+    "shared_best_16k": 3408,
+    "shared_min_capacity": 6656,
+    "workspace": 2560,
+    "conflicting_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "one_domain_source_slots": 3,
+    "two_domain_status": "odd_cycle",
+    "three_domain_status": "placed",
+    "visited_assignments": 36,
+    "bank_source_slots": [
+      1,
+      1,
+      1
+    ],
+    "total_bytes": 7168,
+    "address_witness": [
+      {
+        "1": 0,
+        "4": 0,
+        "6": 0,
+        "9": 0,
+        "13": 0,
+        "16": 0
+      },
+      {
+        "0": 0,
+        "2": 0,
+        "3": 0,
+        "5": 0,
+        "7": 0,
+        "10": 0,
+        "12": 0,
+        "14": 0,
+        "15": 0,
+        "17": 0
+      },
+      {
+        "8": 0,
+        "11": 0
+      }
+    ]
+  }
+]
