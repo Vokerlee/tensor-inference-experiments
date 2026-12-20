@@ -738,6 +738,12 @@ uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
 last readers of live source portions.
 
+[Contiguous deadline occupancy and simultaneous ports](statistics/2026-12-20-deadline-port-cores/README.md)
+checks the same deadlines with partial compulsory work and common
+port slots. Constructed conflicts need these checks, but they add
+zero exclusions to the containing-window control on 840 SDXL and
+SANA candidate–deadline pairs.
+
 [Joint deadline and physical-prefix screening](statistics/2026-12-20-contract-address-windows/README.md)
 compares independent screens with dependency propagation and a shared
 prefix for accepted and fallback routes. Only the latter adds exclusions,

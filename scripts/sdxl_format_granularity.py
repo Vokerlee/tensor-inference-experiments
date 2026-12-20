@@ -110,7 +110,8 @@ def contract_packets(cal, array, order, packets, rows, available, ready, *, firs
                           completed_parts=parts, tile_formats=tuple(p.kind for p in packets))
 
 
-def replay(contract, dma, kind, emit, early, *, prepare, early_shortcut, switch_ticks, pack_ticks):
+def replay(contract, dma, kind, emit, early, *, prepare, early_shortcut, switch_ticks, pack_ticks,
+           calendar_type=CohortCalendar):
     eligible = contract["issuable_prefix_by_producer_panels"][0]
     packets = packetize(kind, eligible, len(contract["panels"]))
     prefix = sum(p.end <= eligible for p in packets)
@@ -122,7 +123,7 @@ def replay(contract, dma, kind, emit, early, *, prepare, early_shortcut, switch_
     if early and not prefix:
         return None
     assert TILE % emit == 0 and 0 <= early <= emit and early % CHUNK == 0
-    cal = configure(dma, reader=0, calendar_type=CohortCalendar)
+    cal = configure(dma, reader=0, calendar_type=calendar_type)
     array = Projection(cal, reader=0, mode_switch_ticks=switch_ticks)
     load_panel = PanelPreparation(cal, "fused", banked=True)
     stats0 = cal.add("vector", 0, "first_stats", ticks=0)
