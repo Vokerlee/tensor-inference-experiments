@@ -661,6 +661,14 @@ rewriting the previously stored skip adds 51,885 model ticks.
 A ready compressed operand gives an optimistic gain that depends
 on moving the representation choice and preparation upstream.
 
+The [graph route screen](statistics/2026-12-20-graph-route-screen/README.md)
+uses compulsory service and live-state bounds with a legal
+constructed schedule. In Wan it selects all five separate-port
+wins, rejects six alternatives and abstains once. It preserves
+the distinction between an unavailable LTX observation, a GRN
+projection whose service cannot fit, and a SANA rewrite whose
+initial backing peak is already committed.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
