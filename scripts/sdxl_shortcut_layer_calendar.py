@@ -55,26 +55,34 @@ class Projection:
         self.lhs_epoch = 0
         self.retired = None
 
-    def contract(self, k, n, rows, available, *, shortcut=False):
+    def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
+                 resume=None, open_result=False, prepare_after=None):
         if not rows:
             return available
+        assert block_ready is None or len(block_ready) == k // PANEL
+        assert n == PANEL or (resume is None and not open_result)
         op = "shortcut" if shortcut else "main"
         rhs_stage = self.weight_slot
         completion = self.cal.join(available, self.retired)
         batches = steps(rows)
+        preparation = available if prepare_after is None else prepare_after
         lhs_path = "reader" if shortcut and self.reader else "argument"
         for _ in range(n // PANEL):
             parts = [completion] * len(batches)
+            if resume is not None:
+                parts = [self.cal.add("result", batch * PARTIAL_WORD, op + "_partial_read", completion, resume)
+                         for batch in batches]
             for block in range(k // PANEL):
-                weights = self.cal.add("dma", WEIGHT_BLOCK, op + "_rhs_fetch", rhs_stage, available)
+                weights = self.cal.add("dma", WEIGHT_BLOCK, op + "_rhs_fetch", rhs_stage, preparation)
                 staged = self.cal.add("argument", WEIGHT_BLOCK, op + "_rhs_stage", weights)
-                configured = self.cal.add("matrix", WEIGHT_BLOCK, op + "_program", staged, self.core)
+                configured = self.cal.add("matrix", WEIGHT_BLOCK, op + "_program", staged, self.core, available)
                 self.core = rhs_stage = configured
                 for index, batch in enumerate(batches):
                     slot = self.lhs_epoch % len(self.lhs_slot)
                     self.lhs_epoch += 1
+                    ready = None if block_ready is None else block_ready[block]
                     lhs = self.cal.add(lhs_path, batch * PACKED_WORD, op + "_lhs",
-                                       available, self.lhs_slot[slot])
+                                       preparation, ready, self.lhs_slot[slot])
                     self.core = self.cal.add("matrix", batch * PACKED_WORD, op + "_issue",
                                              self.core, lhs, parts[index], ticks=batch)
                     self.lhs_slot[slot] = self.core
@@ -83,6 +91,8 @@ class Projection:
                         # Keep at most one FP32 output panel over the tile.
                         parts[index] = self.cal.add("result", batch * PARTIAL_WORD,
                                                     op + "_partial_read", result)
+                    elif open_result:
+                        parts[index] = result
                     else:
                         cast = self.cal.add("vector", batch * PACKED_WORD, op + "_bf16", result)
                         parts[index] = self.cal.add("result", batch * PACKED_WORD, op + "_output_local", cast)
