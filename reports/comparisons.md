@@ -445,6 +445,12 @@ success saves 14 model ticks, and rejection preserves both raw
 deadlines. At 24 ticks an observed rejection would miss both by a
 tick. The stronger admission uses one fixed recipe and an
 already known port reservation.
+[Cross-graph admission screen](statistics/2026-12-20-graph-admission-transfer/README.md)
+uses P/V and SDXL as controls and predicts protected refusal for the
+same INT8+INT8 recipe on distinct GRN blocks. The price and endpoint
+checks exclude most configurations. At a free port feasible attempts
+still lose their rationale against the fixed BF16+INT8 recipe.
+
 [GRN and a late exact reader](statistics/2026-12-20-grn-late-reader/README.md)
 checks an independent user of the original BF16 head. Keeping it
 resident changes both accepted storage and the rejected final
