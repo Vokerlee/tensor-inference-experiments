@@ -99,7 +99,7 @@ class Lifetime:
     step: int
 
 
-def physical_trace(model, outcome, intake_parts=None):
+def physical_trace(model, outcome, intake_parts=None, *, complete=True):
     """Replay last readers and local aliasing before contiguous assignment."""
 
     objects = []
@@ -143,7 +143,12 @@ def physical_trace(model, outcome, intake_parts=None):
                     key = ("raw", src) if ("raw", src) in active else ("packed", src)
                     if key in active:
                         retire(key, stop)
-    assert not active and all(x.end is not None for x in objects)
+    if complete:
+        assert not active
+    else:
+        for key in tuple(active):
+            retire(key, 2 * len(outcome["path"]))
+    assert all(x.end is not None for x in objects
     if intake_parts:
         for frame, parts in intake_parts.items():
             label = str(("raw", frame))

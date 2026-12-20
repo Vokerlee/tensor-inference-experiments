@@ -1,0 +1,40 @@
+name: Wan fixed late recipes verification
+on:
+    push:
+        branches: [verify/wan-fixed-late-recipes-20261220]
+permissions:
+    contents: read
+jobs:
+    validate:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-joint-frame-window/result.json.gz
+                      /reports/statistics/2026-12-20-wan-prefix-work-bound/result.json.gz
+                      /reports/statistics/2026-12-20-wan-common-physical-prefix/port-32.json
+                      /reports/statistics/2026-12-20-wan-common-physical-prefix/port-128.json
+                      /reports/statistics/2026-12-20-wan-after-intake/port-32.json
+                      /reports/statistics/2026-12-20-wan-frame-observation-deadline/deadlines.json.gz
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+            - name: Price observations on a common intake path
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/verify_wan_fixed_late_recipes.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: fixed-late-recipes
+                  path: /tmp/result.json
