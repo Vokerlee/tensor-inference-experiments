@@ -458,6 +458,11 @@ in 127 B. Recentering after choosing the escapes passes all held
 rows at the looser threshold. The two early guards authorize no
 narrow feedback. The full-width Wan replay does not inherit the
 half-slot result.
+[Paired GRN/FC2 feedback beats](statistics/2026-12-20-grn-half-beat-feedback/README.md)
+pair two adjacent 127 B records within the same 96-lane context.
+Pairing halves feedback traffic but does not beat exact complete K
+or reduce its single-context allocation. Even free feedback transport
+loses at narrow DMA and ties at wide DMA in the tested schedules.
 [Rank selection at a packet service](statistics/2026-12-20-topk-packet-service/README.md)
 prices output pacing, selection state writes, exact compares, and the
 chosen late request. Deferred ranking often finishes earlier with a
