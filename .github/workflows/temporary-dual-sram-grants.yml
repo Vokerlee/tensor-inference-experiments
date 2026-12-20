@@ -1,0 +1,42 @@
+name: Dual SRAM grant comparison
+on:
+    push:
+        branches: [verify/dual-sram-grants-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                cohort: [gradient, sana]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-20-gradient-addressed-bridge/result.json.gz
+                      /reports/statistics/2026-12-20-gradient-argument-handoff/result.json.gz
+                      /reports/statistics/2026-12-20-gradient-streamed-landing/result.json
+                      /reports/statistics/2026-12-20-sana-qkv-coupled-transfer/result.json.gz
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+            - name: Replay independent and paired port reservations
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/dual_sram_grants.py --cohort ${{ matrix.cohort }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: dual-${{ matrix.cohort }}
+                  path: /tmp/result.json
