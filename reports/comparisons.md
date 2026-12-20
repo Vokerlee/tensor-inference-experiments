@@ -128,6 +128,12 @@ join. The static two-bank placements reach the same 32-tick boundary
 with downstream reads, while aliasing cuts the modeled storage subtotal
 from 10,240 to 5,632 bytes. At one bank, neither layout keeps up with
 the faster arrivals under the two-word projection quota.
+[The SDXL shortcut frontier](statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
+checks a residual reader with a channel-reducing 1×1 projection. Writing
+and rereading the half-width result consumes the same traffic as a late
+raw read when neither can stay resident. Equal persistent budgets and a
+static split isolate cases where an added operand reader changes the
+service floor. The full projected maps exceed the target memory.
 [Whole-layer residual placement](statistics/2026-12-20-residual-layer-placement/README.md)
 adds backing assembly, weight residency and the FP32 partial footprint.
 At 2 MiB in SANA, both resident skip layouts tie in backing traffic.
