@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from graphlib import CycleError, TopologicalSorter
 import gzip
 import json
 from pathlib import Path
@@ -56,31 +57,58 @@ def port_order(calendar, starts, mapping):
     return {port: [mapping[i] for i in sorted(ids, key=starts.__getitem__)] for port, ids in ports.items()}
 
 
+
+def cycle_summary(tasks, lanes, old_edges):
+    parents = {i: set(t[3]) for i, t in enumerate(tasks)}
+    resource_edges = defaultdict(set)
+    for port, order in lanes.items():
+        for left, right in zip(order, order[1:]):
+            parents[right].add(left)
+            resource_edges[left, right].add(port)
+    try:
+        TopologicalSorter(parents).prepare()
+    except CycleError as error:
+        cycle = error.args[1]
+    else:
+        raise AssertionError("an expected resource cycle was absent")
+    arcs = list(zip(cycle, cycle[1:]))
+    assert all(left in parents[right] for left, right in arcs)
+    ports = sorted({port for arc in arcs for port in resource_edges[arc]})
+    changed = [[tasks[left][2], tasks[right][2]] for left, right in arcs
+               if left in tasks[right][3] and (left, right) not in old_edges]
+    return dict(length=len(arcs), ports=ports, new_dependencies=changed)
+
+
+def audit_transfer(calendar, lanes):
+    graph = build_graph(calendar.tasks, lanes)
+    if graph is None:
+        return None
+    work = Counter()
+    for i, (resource, ticks, _, _) in enumerate(calendar.tasks):
+        for port in {resource, *calendar.exclusive_accesses.get(i, ())}:
+            work[port] += ticks
+    starts = [finish - task[1] for finish, task in zip(graph["end"], calendar.tasks, strict=True)]
+    calendar.audit(starts, graph["end"], work)
+    return graph["end"]
+
+
 def transfer(old, new, endpoints, suffix=0):
     mapping, cause = map_tasks(old, new)
     if cause:
         return dict(status=cause)
     if any({mapping[i] for i in older} != set(current) for older, current in endpoints.values()):
         return dict(status="different_readers")
-    work = Counter()
-    for i, (resource, ticks, _, _) in enumerate(new.tasks):
-        work[resource] += ticks
-        for port in new.exclusive_accesses.get(i, ()):
-            if port != resource:
-                work[port] += ticks
     old_edges = {(mapping[p], mapping[i]) for i, t in enumerate(old.tasks) for p in t[3]}
     new_edges = {(p, i) for i, t in enumerate(new.tasks) for p in t[3]}
     variants = []
     for policy, (starts, ends) in old.traces.items():
         lanes = port_order(old, starts, mapping)
-        finish = build_graph(new.tasks, lanes)
+        finish = audit_transfer(new, lanes)
         if finish is None:
-            variants.append(dict(policy=policy, status="cycle"))
+            variants.append(dict(policy=policy, status="cycle", cycle=cycle_summary(new.tasks, lanes, old_edges)))
             continue
-        ready = [end - task[1] for end, task in zip(finish["end"], new.tasks, strict=True)]
-        new.audit(ready, finish["end"], work)
         raw_metrics = {name: max(ends[i] for i in older) for name, (older, _) in endpoints.items()}
-        mapped = {name: max(finish["end"][i] for i in current) for name, (_, current) in endpoints.items()}
+        mapped = {name: max(finish[i] for i in current) for name, (_, current) in endpoints.items()}
         # Final export includes the same serialized downstream work.
         raw_metrics["final"] += suffix
         mapped["final"] += suffix
@@ -95,6 +123,26 @@ def sana_endpoints(cal):
     return dict(first=[cal.tiles[0]], raw=raw, final=list(range(len(cal.tasks))))
 
 
+
+def substitute_one_port(old, new, suffix):
+    """Use one explicitly reoptimized order as a diagnostic, not as a forecast."""
+    mapping, cause = map_tasks(old, new)
+    assert cause is None
+    before = port_order(old, old.traces["critical"][0], mapping)
+    target = port_order(new, new.traces["critical"][0], dict(enumerate(range(len(new.tasks)))))
+    cases = {}
+    endpoints = sana_endpoints(new)
+    for label in (*sorted(target), "all"):
+        mixed = target if label == "all" else dict(before, **{label: target[label]})
+        finish = audit_transfer(new, mixed)
+        if finish is None:
+            cases[label] = None
+        else:
+            cases[label] = {k: max(finish[i] for i in ids) for k, ids in endpoints.items()}
+            cases[label]["final"] += suffix
+    return cases
+
+
 def sana():
     parent, geometry, receiver = [json.loads(p.read_bytes()) for p in (COHORT, ARCHIVE, PARENT)]
     shape = Shape(**geometry["shape"])
@@ -105,6 +153,7 @@ def sana():
         ("dma_B_per_tick", "result_B_per_tick", "rhs_B_per_tick"), RATES, strict=True)))
     suffix = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
     cases = []
+    diagnostics = None
     for case, original in recipe_rows(parent).items():
         label, retain, recycle = case
         models = {}
@@ -123,6 +172,10 @@ def sana():
             metrics = {k: (v, sana_endpoints(new)[k]) for k, v in sana_endpoints(old).items()}
             cases.append(dict(case=list(case), source=source, target=target,
                               **transfer(old, new, metrics, suffix)))
+        if case == ("cohort", True, True):
+            old, new = models["chunk_barrier"], models["prefix"]
+            new.simulate("critical")
+            diagnostics = substitute_one_port(old, new, suffix)
         print(label, retain, recycle, flush=True)
     # Comparison results are looked up only after all mapped schedules exist.
     reference = json.loads(SANA_REFERENCE.read_bytes())
@@ -136,7 +189,8 @@ def sana():
                 assert version["old"] == {k: old[k] for k in ("first", "raw", "final")}
                 version["meets_deadlines"] = all(version["transferred"][k] <= v for k, v in deadline.items())
         row["explicit_target"] = indexed[tuple(row["case"]), row["target"]]["schedules"]
-    return dict(deadline=deadline, incumbent=reference["incumbent"], oracle=reference["oracle"], cases=cases)
+    return dict(deadline=deadline, incumbent=reference["incumbent"], oracle=reference["oracle"],
+                diagnostic=diagnostics, cases=cases)
 
 
 def shortcut_model(cut, archived, subdivide, deferred):
