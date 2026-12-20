@@ -12,6 +12,7 @@ from sdxl_groupnorm_prefix_window import DEPENDENCY, ROOT, replay
 
 
 REFERENCE = ROOT / "reports/statistics/2026-12-20-sdxl-groupnorm-stream/result.json.gz"
+GROUP_PREPARATION = ("first_input_", "low_input_", "high_input_")
 REMOVED_TRANSFERS = ("_raw_stage", "_normalize_read")
 REMOVED_OPERATIONS = (*REMOVED_TRANSFERS, "_nchw_pack")
 SCHEDULE_FIELDS = ("finish", "first_full_row", "completions_sha256", "service_by_resource",
@@ -40,7 +41,7 @@ def operation_ids(cal, *, map_fusion=False):
     counts = Counter()
     keys = {}
     for i, (_, ticks, kind, _) in enumerate(cal.tasks):
-        if map_fusion and kind.endswith(REMOVED_OPERATIONS):
+        if map_fusion and kind.startswith(GROUP_PREPARATION) and kind.endswith(REMOVED_OPERATIONS):
             continue
         if map_fusion and kind.endswith("_pack_activate"):
             kind = kind.removesuffix("_pack_activate") + "_activate"
@@ -52,8 +53,8 @@ def operation_ids(cal, *, map_fusion=False):
 
 def frozen_order(cal, orders, *, free_transfers=False):
     """Retiming under precedence, including observed exclusive-resource order."""
-    durations = [0 if free_transfers and kind.endswith(REMOVED_TRANSFERS) else ticks
-                 for _, ticks, kind, _ in cal.tasks]
+    durations = [0 if free_transfers and kind.startswith(GROUP_PREPARATION)
+                 and kind.endswith(REMOVED_TRANSFERS) else ticks for _, ticks, kind, _ in cal.tasks]
     parents = [set(parents) for _, _, _, parents in cal.tasks]
     for order in orders.values():
         for pred, after in zip(order, order[1:]):
@@ -140,6 +141,7 @@ def compare(contract, menu):
     zero_transfers = frozen_order(base_cal, base_order, free_transfers=True)
     assert "cycle" not in zero_transfers
     assert zero_transfers["service_by_resource"] == actual_fused_frozen["service_by_resource"]
+    assert base_frozen["service_by_resource"]["argument"] - zero_transfers["service_by_resource"]["argument"] == 9280
 
     base_keys = operation_ids(base_cal, map_fusion=True)
     fused_keys = {key: i for i, key in operation_ids(fused_cal, map_fusion=True).items()}
