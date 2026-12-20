@@ -23,7 +23,8 @@ PARTIAL_WORD = PANEL * 4
 BACKING_RATES = (4, 8, 16, 32)
 
 
-def prepare(source, *, slab_rows=SLAB_ROWS, line_bytes=ALIGNMENT, across_panels=False):
+def prepare(source, *, slab_rows=SLAB_ROWS, line_bytes=ALIGNMENT, across_panels=False,
+            raw_packets=()):
     assert ROWS % slab_rows == slab_rows % ROWS_PER_PACKET == 0
     raw = packets(source, ROWS_PER_PACKET, PANEL)
     by_slab = defaultdict(list)
@@ -35,7 +36,7 @@ def prepare(source, *, slab_rows=SLAB_ROWS, line_bytes=ALIGNMENT, across_panels=
     transferred = {}
     final = {}
     for key, items in by_slab.items():
-        total, sizes, _ = make_slab(items, line_bytes)
+        total, sizes, _ = make_slab(items, line_bytes, raw_packets=raw_packets)
         offset = 0
         for i, (packet, size) in enumerate(zip(items, sizes, strict=True)):
             end = offset + size + 2
@@ -57,7 +58,7 @@ def slab_records(slabs, lengths, line_bytes):
             identity = packet.panels[0], packet.start
             end = offset + lengths[identity] + 2
             frame[identity] = (key, align(end, line_bytes) - align(offset, line_bytes),
-                               index == len(items) - 1)
+                               index == len(items) - 1, offset % line_bytes + end - offset)
             offset = end
     return frame
 
@@ -95,7 +96,7 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
     active = {}
     tails = 0
     for pane, row in order:
-        key, _, last = frames[pane, row]
+        key, _, last, _ = frames[pane, row]
         prior = active.get(key, 0)
         # One raw packet, one reserved tail per open slab and the physical
         # transactions just appended coexist until this packet retires.
@@ -122,12 +123,14 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
 
 def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
-                  line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True):
+                  line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
+                  carry_byte=False):
     raw, slabs, lengths, committed, final = prepared
     identities = [(packet.panels[0], packet.start) for packet in raw]
     order = sorted(identities) if traversal == "K-major" else identities
     assert set(order) == set(lengths) and len(order) == len(lengths)
     assert directory or ordered_lines and len(slabs) == 1 and traversal == "K-major"
+    assert not carry_byte or ordered_lines and not directory and line_bytes == RAW_BYTES
     frames = slab_records(slabs, lengths, line_bytes)
     layout = storage(order, lengths, committed, final, packed, slots, placement,
                      frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory)
@@ -174,7 +177,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         fc2_state[row] = partial
         if packed:
             size = lengths[pane, row]
-            key, _, _ = frames[pane, row]
+            key, _, _, live_assembly = frames[pane, row]
             owner = None
             if ordered_lines:
                 owner = release if traversal == "K-major" else forward_slabs.get(key)
@@ -184,6 +187,9 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                               ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE)
                               + control_ticks)
             release = cal.add("local", committed[pane, row], "slab_append", handled, descriptors)
+            if carry_byte and live_assembly > 2 * line_bytes:
+                assert live_assembly == 2 * line_bytes + 1
+                release = cal.add("vector", 0, "tail_carry_byte", release, ticks=1)
             forward_slabs[key] = release
         elif (pane, row) in spilled:
             local = cal.add("local", RAW_BYTES, "raw_spill_read", prog)
@@ -210,7 +216,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             # Each physical line is fetched once. A suffix already fetched
             # stays in read-ahead scratch even when the consumer changes K.
             for row in range(0, ROWS, ROWS_PER_PACKET):
-                key, physical, _ = frames[pane, row]
+                key, physical, _, _ = frames[pane, row]
                 size = lengths[pane, row]
                 ready = cal.add("local", physical, "slab_read", stage_free, index_ready,
                                 forward_slabs[key], decode_free)

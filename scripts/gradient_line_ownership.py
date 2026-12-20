@@ -46,10 +46,11 @@ def line_inventory(prepared, width):
                 padding=write_total - payload, live_assembly=live_assembly)
 
 
-def schedule(source, prepared, width, rows, traversal, slots, control, reference, *, stream=False):
+def schedule(source, prepared, width, rows, traversal, slots, control, reference, *,
+             stream=False, carry_byte=False):
     candidate = make_calendar(
         source, prepared, traversal, 4, True, slots, "slab", line_bytes=width,
-        ordered_lines=True, control_ticks=control, directory=not stream,
+        ordered_lines=True, control_ticks=control, directory=not stream, carry_byte=carry_byte,
     )
     inventory = line_inventory(prepared, width)
     assert candidate["bytes"]["slab_append"] == inventory["writes"]
@@ -76,7 +77,7 @@ def schedule(source, prepared, width, rows, traversal, slots, control, reference
         # A 512 B raw escape plus its header can exceed this reservation.
         # Admit the replay only if every observed packet fits it.
         assembly = max(2 * width, align(RAW_BYTES + 2, width))
-        if inventory["live_assembly"] <= assembly:
+        if inventory["live_assembly"] <= assembly + int(carry_byte):
             reused_peak = candidate["settled"] + max(
                 slots * RAW_BYTES + assembly,
                 2 * RAW_BYTES + 2 * width,

@@ -238,13 +238,13 @@ def modelled_or_none(name, ticks_total):
     return None if name == "field_oracle" else ticks_total
 
 
-def make_slab(items, line_bytes=ALIGNMENT):
+def make_slab(items, line_bytes=ALIGNMENT, *, raw_packets=()):
     body = bytearray()
     compact = 0
     lengths = []
     for item in items:
         record = encode_exponent(item.words)
-        if len(record) >= RAW_BYTES:
+        if len(record) >= RAW_BYTES or (item.panels[0], item.start) in raw_packets:
             record = WORDS.pack(*item.words)
         else:
             compact += 1
