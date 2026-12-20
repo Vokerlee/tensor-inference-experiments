@@ -1,0 +1,35 @@
+name: Exact GLUMBConv stripe halo
+on:
+    push:
+        branches: [verify/glu-halo-address-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/glu_stripe_halo.py
+                      /scripts/probe_glu_fusion_schedule.py
+                      /scripts/experiment_evidence.py
+                      /scripts/array_evidence_audit.py
+                      /reports/statistics/2026-12-09-glu-storage-residency/evidence.zip
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Audit the finite stripe and carry search
+              run: |
+                  python -m pip install numpy==2.5.4
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/glu_stripe_halo.py --evidence reports/statistics/2026-12-09-glu-storage-residency/evidence.zip --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: glu-halo
+                  path: /tmp/result.json
