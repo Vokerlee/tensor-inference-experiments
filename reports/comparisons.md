@@ -409,6 +409,13 @@ when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
 
+[Exact stripe halo carry](statistics/2026-12-20-glu-halo-layout/README.md)
+preserves FP32 expansion words between adjacent GLUMBConv stripes.
+Full carry removes the recomputation but loads more RHS data than the
+strong finite RAW control. Partial carry saves matrix input vectors at
+the original stripe count. Its benefit depends on the paid ARG route,
+DMA rate and weight residency.
+
 [Exact feedback transport](statistics/2026-12-20-fp32-feedback-transport/README.md)
 checks whether bitwise preservation can use one 256 B beat. The tested
 lossless codes need two beats for every held ConvNeXt record and all
