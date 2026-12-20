@@ -84,6 +84,12 @@ common weight reference. Paying partial rescale removes the warm
 oracle advantage. Matching compact RHS delivery removes the cold
 advantage, and the original W8 check restricts numerical transfer.
 
+[Wan W8 correction groups](statistics/2026-12-21-wan-w8-correction-groups/README.md)
+follows that weight-reference restriction. Under exact coefficients and
+dense correction, all 162 K128 halves require service even with arbitrary
+scales per half-column. The hybrid needs 81 issue units per layer against
+54 for wide execution, before adding scaling or transfers.
+
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
 the same RMSNorm cut. Whole-source waiting preserves some summed-tick gains
