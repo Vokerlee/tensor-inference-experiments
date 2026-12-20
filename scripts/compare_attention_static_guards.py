@@ -36,7 +36,7 @@ def preparation(lead, panel):
     return max(0, TIMING["panel_ticks"] - lead) if panel is not None else 0
 
 
-def static_search(paths, allowed, ticks, cap, lead, source):
+def static_search(paths, allowed, ticks, cap, lead, source, *, lookahead=False):
     """Enumerate per-row certified partitions and all useful initial panels."""
     limit = paths[0][-1][1]
     end = source.exact_read_ticks(limit)
@@ -60,7 +60,7 @@ def static_search(paths, allowed, ticks, cap, lead, source):
             break
         family = tuple(paths[i] for i in ids)
         state = State(matrix=-ticks, resident=panel, prepared=preparation(lead, panel))
-        query = continuation_search(ticks, cap, limit, INGRESS, source)
+        query = continuation_search(ticks, cap, limit, INGRESS, source, lookahead=lookahead)
         outcome = query(family, state)
         query.cache_clear()
         searched += 1

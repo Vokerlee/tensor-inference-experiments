@@ -23,6 +23,7 @@ class State:
     retired: int = 0
     recycled: tuple = (0, 0)
     peak: int = 0
+    lookahead_used: bool = False
 
 
 def arrival(key, row, ingress=RATE):
@@ -66,7 +67,15 @@ def observer(path, ingress=RATE):
     return ceil(service / SCAN)
 
 
-def successors(family, state, ticks, cap, gate, limit, ingress, source):
+def successors(family, state, ticks, cap, gate, limit, ingress, source, *, lookahead=False):
+    if lookahead and not state.lookahead_used:
+        future = {packet for row, path in enumerate(family) for packet in path[state.issued[row]:]}
+        for packet in sorted(future - {state.resident}):
+            end = max(state.prepared, gate) + TIMING["panel_ticks"]
+            used = source.live_bytes(state, end, limit, ingress)
+            if used <= cap:
+                yield ("F", packet), replace(state, resident=packet, prepared=end,
+                                             peak=max(state.peak, used), lookahead_used=True)
     for row, path in enumerate(family):
         index = state.issued[row]
         if index == len(path):
@@ -85,7 +94,7 @@ def successors(family, state, ticks, cap, gate, limit, ingress, source):
         options = (packet,) if not miss or state.resident == packet else (packet, state.resident)
         for kept in options:
             yield ("P", row, packet, kept), State(
-                issued, kept, end, matrix, returns, state.retired, recycled, max(state.peak, used)
+                issued, kept, end, matrix, returns, state.retired, recycled, max(state.peak, used), state.lookahead_used
             )
     if state.returns:
         (row, release), *rest = state.returns
@@ -98,14 +107,14 @@ def successors(family, state, ticks, cap, gate, limit, ingress, source):
             )
 
 
-def continuation_search(ticks, cap, limit, ingress, source):
+def continuation_search(ticks, cap, limit, ingress, source, *, lookahead=False):
     """Return a cache-scoped completion search for fixed or protected plans."""
     @lru_cache(maxsize=None)
     def finish(family, state, gate=0):
         if state.retired == 2:
             return state.prepared + source.exact_read_ticks(limit), state.peak, ()
         best = None
-        for action, after in successors(family, state, ticks, cap, gate, limit, ingress, source):
+        for action, after in successors(family, state, ticks, cap, gate, limit, ingress, source, lookahead=lookahead):
             continuation = finish(family, after)
             if continuation is not None:
                 end, peak, suffix = continuation
@@ -117,11 +126,12 @@ def continuation_search(ticks, cap, limit, ingress, source):
 
 
 def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
-          fallback_deadline=None, source=SourceLayout(), observation_ready=None):
+          fallback_deadline=None, source=SourceLayout(), observation_ready=None,
+          lookahead=False, common_lookahead=True):
     limit = fast[0][-1][1]
     ready = observer(fast[0], ingress) if observation_ready is None else observation_ready
 
-    finish = continuation_search(ticks, cap, limit, ingress, source)
+    finish = continuation_search(ticks, cap, limit, ingress, source, lookahead=lookahead)
     initial = State(matrix=-ticks, resident=resident, prepared=prepared)
     fixed = finish(slow, initial)
     ideal = finish(fast, initial)
@@ -136,8 +146,9 @@ def solve(fast, slow, ticks, cap, *, ingress=RATE, resident=None, prepared=0,
         best = None
         if accepted is not None and rejected is not None and rejected[0] <= deadline:
             best = accepted, rejected, ()
-        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit, ingress, source))
-        for action, next_left in successors(fast, left, ticks, cap, 0, limit, ingress, source):
+        prefix_options = dict(lookahead=lookahead and common_lookahead)
+        rejected_next = dict(successors(slow, right, ticks, cap, 0, limit, ingress, source, **prefix_options))
+        for action, next_left in successors(fast, left, ticks, cap, 0, limit, ingress, source, **prefix_options):
             if action not in rejected_next:
                 continue
             next_right = rejected_next[action]
