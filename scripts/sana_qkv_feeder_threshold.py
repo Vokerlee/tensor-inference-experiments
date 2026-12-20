@@ -243,11 +243,15 @@ def evaluate(ports, lanes, ablation=False):
             chosen = best_protected or best_remat
             order = chosen["order"]
             row["ablation"] = {}
-            for label, kwargs in (("restore_writes", {"restore_writes": True}),
-                                  ("shared_rebuild", {"shared_rebuild": True})):
+            alternatives = (
+                ("restore_writes", chosen["offload"], {"restore_writes": True}),
+                ("shared_rebuild", chosen["offload"], {"shared_rebuild": True}),
+                ("routing_only", False, {"shared_rebuild": True}),
+            )
+            for label, offload, kwargs in alternatives:
                 alternative = measure(shape, plans[order], matches[order], profile, tail,
                                       chosen["quota"], chosen["kept"], cap, lanes, True,
-                                      chosen["offload"], **kwargs)
+                                      offload, **kwargs)
                 same_priority = next(r for r in alternative["schedules"] if r["policy"] == chosen["policy"])
                 row["ablation"][label] = dict(chosen=score(chosen), same_priority=same_priority,
                                                best=min(alternative["schedules"], key=score),
