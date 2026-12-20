@@ -860,6 +860,12 @@ violations. An offline control with the same seven masks fits
 one cut at the same footprint and time, separating the score
 limitation from the available formats there.
 
+[Static LTX stencil table](statistics/2026-12-20-ltx-stencil-precision-table/README.md)
+uses the 18 known outgoing stencil classes. Retrospective fixed-length
+tables fit 1,504 B and pass both readers at 392 model ticks.
+Frozen tables retain those physical bounds on held input but
+miss the convolution tolerance on four and three sites.
+
 [SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
 preserve producer and consumer order and pay for a finite DMA staging queue.
 The queue recovers a benefit over exact for distributed exceptions, while
