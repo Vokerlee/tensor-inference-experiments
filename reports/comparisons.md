@@ -395,6 +395,12 @@ in 127 B. Recentering after choosing the escapes passes all held
 rows at the looser threshold. The two early guards authorize no
 narrow feedback. The full-width Wan replay does not inherit the
 half-slot result.
+[Exact feedback transport](statistics/2026-12-20-fp32-feedback-transport/README.md)
+checks whether bitwise preservation can use one 256 B beat. The tested
+lossless codes need two beats for every held ConvNeXt record and all
+geometrically live Wan records. All six apparent Wan one-beat wins
+are positive-zero prefixes predicted from padding by a fixed layout.
+
 [Feedback lane metadata frontier](statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
 enumerates mixed formats at both GRN/FC2 feedback boundaries.
 The strongest static pairs differ by block at the stricter contract
