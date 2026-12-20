@@ -157,7 +157,7 @@ def rms(x, y):
 MASKS = np.array(list(product(range(4), repeat=7)), dtype=np.int8)
 
 
-def fixed_lifetimes(panels, profile):
+def fixed_lifetimes(panels, profile, *, return_peak=False):
     """Vectorize the shared advance/finish calendar over all compile-time masks."""
     alignment, gap, lanes, capacity = profile
     ports = np.array([[port_bytes(panel, mode, alignment) for mode in range(4)] for panel in panels])
@@ -189,7 +189,7 @@ def fixed_lifetimes(panels, profile):
         assert bool(peak[index] <= capacity) == bool(checked)
         if checked:
             assert checked["ticks"] == ticks[index] and checked["peak"] == peak[index]
-    return peak <= capacity, ticks
+    return (peak if return_peak else peak <= capacity), ticks
 
 
 def fixed_case(panels, reconstructions, row, native, inverse, gain, shift, profile):

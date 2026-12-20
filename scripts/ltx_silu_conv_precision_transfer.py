@@ -12,8 +12,8 @@ from array_evidence_audit import digest, round_bf16
 from audit_ltx_capture import reference_check
 from ltx_capture_data import attachment
 from ltx_native_silu_order import (
-    CAPTURE, CHANNELS, FIXTURE_PROTOCOL, PANEL, PROTOCOL, advance,
-    bf16_receiver, checkpoint_slices, finish, modulation_from_slices, panel_pack, silu,
+    CAPTURE, CHANNELS, FIXTURE_PROTOCOL, MASKS, PANEL, PROTOCOL, advance,
+    bf16_receiver, checkpoint_slices, finish, fixed_lifetimes, modulation_from_slices, panel_pack, silu,
 )
 
 
@@ -51,7 +51,7 @@ def padded(field):
 def windows(field):
     halo = padded(field)
     view = np.lib.stride_tricks.sliding_window_view(halo, (3, 3, 3), axis=(0, 1, 2))
-    return np.ascontiguousarray(view.reshape(-1, CHANNELS * 27), dtype=np.float64)
+    return np.ascontiguousarray(view.reshape(-1, field.shape[-1] * 27), dtype=np.float64)
 
 
 def tiles_from_field(field, positions, tile):
@@ -98,7 +98,81 @@ def masks_for(frozen):
     return candidates
 
 
-def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
+def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel, bias, wide, profile):
+    """Enumerate all fixed masks, using linear convolution before BF16 cast."""
+    budget = profile[-1]
+    plans = [fixed_lifetimes(panels, profile, return_peak=True) for panels, _ in menus]
+    peak, ticks = (np.stack(rows).max(axis=0) for rows in zip(*plans, strict=True))
+    reference = round_bf16(wide).astype(np.float64)
+    local_square = np.zeros((len(MASKS), len(source)), dtype=np.float64)
+    increments = []
+    input_abs = float(np.max(np.abs(native)))
+    for i in range(len(MASKS[0])):
+        part = slice(i * PANEL, (i + 1) * PANEL)
+        columns = slice(i * PANEL * 27, (i + 1) * PANEL * 27)
+        exact = native[..., part]
+        changes = [np.zeros_like(wide), np.zeros_like(wide)]
+        for mode in (2, 3):
+            values = np.stack([options[i][mode] for _, options in menus])
+            output = bf16_receiver(values, inverses, gain[part], shift[part]).reshape(exact.shape)
+            input_abs = max(input_abs, float(np.max(np.abs(output))))
+            delta = output.astype(np.float64) - exact
+            square = np.sum(delta.reshape(-1, PANEL)**2, axis=1)
+            local_square[MASKS[:, i] == mode] += square
+            changes.append(windows(delta) @ kernel[columns])
+        increments.append(np.stack(changes))
+
+    local = np.all(local_square <= CHANNELS * ROW_LIMIT**2, axis=1)
+    connected = np.zeros_like(local)
+    ambiguous = 0
+    count = kernel.shape[0]
+    scale = input_abs * np.abs(kernel).sum(axis=0) + np.abs(bias)
+    epsilon = np.finfo(np.float64).eps
+    term = (4 * count + 8) * epsilon
+    # Guard the direct and factored FP64 reductions, including the
+    # seven residual additions, before applying the common BF16 cast.
+    guard = 16 * term / (1 - term) * scale
+    eligible = np.flatnonzero(local & (peak <= 2048))
+    for offset in range(0, len(eligible), 64):
+        indices = eligible[offset:offset+64]
+        approximated = np.broadcast_to(wide, (len(indices), *wide.shape)).copy()
+        for i, change in enumerate(increments):
+            approximated += change[MASKS[indices, i]]
+        low = round_bf16(approximated - guard).astype(np.float64) - reference
+        high = round_bf16(approximated + guard).astype(np.float64) - reference
+        lower = np.maximum(0, np.maximum(low, -high))
+        upper = np.maximum(np.abs(low), np.abs(high))
+        yes = np.all(np.mean(upper**2, axis=-1) <= ROW_LIMIT**2, axis=-1)
+        no = np.any(np.mean(lower**2, axis=-1) > ROW_LIMIT**2, axis=-1)
+        assert not np.any(yes & no)
+        connected[indices] = yes
+        for index in indices[~(yes | no)]:
+            ambiguous += 1
+            candidate, _ = evaluate_modes(MASKS[index], menus, source, inverses, gain, shift, profile, native.shape)
+            direct = round_bf16(windows(candidate) @ kernel + bias)
+            connected[index] = bool(np.all(row_error(direct, reference) <= ROW_LIMIT))
+
+    def best(safe, cap=None):
+        indices = np.flatnonzero(safe if cap is None else safe & (peak <= cap))
+        if not len(indices):
+            return None
+        order = np.lexsort((indices, ticks[indices], peak[indices])) if cap is None else np.lexsort(
+            (indices, peak[indices], ticks[indices]))
+        index = indices[order[0]]
+        candidate, _ = evaluate_modes(MASKS[index], menus, source, inverses, gain, shift, profile, native.shape)
+        checked = row_error(round_bf16(windows(candidate) @ kernel + bias), reference)
+        assert bool(np.all(checked <= ROW_LIMIT)) == bool(connected[index])
+        return dict(mask=MASKS[index].tolist(), ticks=int(ticks[index]), peak=int(peak[index]),
+                    conv_max=float(max(checked)), conv_fail=int(np.count_nonzero(checked > ROW_LIMIT)))
+
+    return dict(masks=len(MASKS), ambiguous=ambiguous,
+                local_at_budget=int(np.count_nonzero(local & (peak <= budget))),
+                connected_at_budget=int(np.count_nonzero(connected & (peak <= budget))),
+                local_choice=best(local, budget), connected_choice=best(connected, budget),
+                min_connected=best(connected))
+
+
+def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *, held_masks=None):
     directory = CAPTURE / f"ltx-bitchecked-native{resolution}-20261202"
     manifest = directory / "report.json.gz"
     report = json.loads(gzip.decompress(manifest.read_bytes()))
@@ -153,7 +227,10 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
     fixed = next(r for r in archived["results"] if r["cut"] == cut["name"] and r["resolution"] == 128)
     frozen = tuple(fixed["fixed_oracle"]["mask"])
     outcomes = {}
-    for key, mask in masks_for(frozen).items():
+    masks = masks_for(frozen)
+    if held_masks:
+        masks.update(held_masks)
+    for key, mask in masks.items():
         candidate, inventory = evaluate_modes(mask, menus, source, inverses, gain, shift, profile, native.shape)
         conv = windows(candidate) @ kernel + weight["bias"]
         conv_output = round_bf16(conv).reshape(measured.shape)
@@ -178,15 +255,10 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile):
                 native_reference_max=float(np.max(native_error)),
                 native_reference_relative_max=float(np.max(native_error / native_scale)),
                 native_reference_fail=int(np.count_nonzero(native_error > ROW_LIMIT)),
-                consistency=consistency, outcomes=outcomes)
-
-
-def select_precision(study, include_conv):
-    allowed = [(key, r) for key, r in study["outcomes"].items()
-               if r["fitting"] == study["rows"] and r["silu_fail"] == 0
-               and (not include_conv or r["conv_fail"] == 0)]
-    winner = min(allowed, key=lambda candidate: (candidate[1]["ticks"], candidate[1]["peak"], candidate[0]), default=None)
-    return winner[0] if winner else None
+                consistency=consistency, outcomes=outcomes,
+                calibration=(exhaustive_calibration(menus, source, inverses, gain, shift, native,
+                                                    kernel, weight["bias"], wide, profile)
+                             if resolution == 128 else None))
 
 
 def main():
@@ -213,11 +285,12 @@ def main():
         kernel = load(name + ".weight", (CHANNELS, CHANNELS, 3, 3, 3), rows=PANEL, first_row=start)
         bias = load(name + ".bias", (CHANNELS,), rows=PANEL, first_row=start)
         weight = dict(layer=layer, start=start, kernel=kernel, bias=bias)
-        low, holdout = (study(res, cut, archived, *modulation[block], weight, grid_bits, protocol["profiles"][0])
-                        for res in (128, 256))
-        decisions = {key: select_precision(low, require_conv)
-                     for key, require_conv in (("local", False), ("connected", True))}
-        studies.append(dict(selection_128=decisions, training=low, holdout=holdout))
+        common = (cut, archived, *modulation[block], weight, grid_bits, protocol["profiles"][0])
+        low = study(128, *common)
+        calibration = low["calibration"]
+        frozen = {key + "_128": value["mask"] for key, value in calibration.items() if isinstance(value, dict)}
+        holdout = study(256, *common, held_masks=frozen)
+        studies.append(dict(training=low, holdout=holdout))
     assert len(manifest["ranges"]) == n + 4
     args.output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT, checkpoint=manifest,
                                           studies=studies), separators=(",", ":")) + "\n")
