@@ -52,15 +52,25 @@ class LeaseAudit:
             assert self.peak_lhs <= self.lhs_limit
         reads = by_kind.get("retention_capture_read", [])
         writes = by_kind.get("retention_capture_store", [])
-        assert len(reads) == len(writes)
+        fanout = by_kind.get("retention_fanout_release", [])
+        if fanout:
+            assert not reads and len(writes) == len(fanout)
+            sources = [next(dep for dep in self.tasks[write][3] if self.tasks[dep][2] == "fc2_argument")
+                       for write in writes]
+            assert all(finished[arg] <= started[write] for arg, write in zip(sources, writes, strict=True))
+            assert all(finished[older] <= started[newer] for older, newer in zip(fanout, sources[1:]))
+        else:
+            assert len(reads) == len(writes)
         if reads:
             assert all(finished[read] <= started[write] for read, write in zip(reads, writes, strict=True))
             assert all(finished[older] <= started[newer] for older, newer in zip(writes, reads[1:]))
         self.relay_pairs = len(reads)
+        self.fanout_pairs = len(fanout)
 
     def simulate(self, policy, capture_rows=False):
         result = super().simulate(policy, capture_rows)
-        return dict(**result, forward_first=self.forward_first, forward_finish=self.forward_last,
+        extra = dict(fanout_pairs=self.fanout_pairs) if self.fanout_pairs else {}
+        return dict(**result, **extra, forward_first=self.forward_first, forward_finish=self.forward_last,
                     first_issue=self.first_issue, first_capture=self.first_argument,
                     worst_capture_to_issue=self.issue_gap, peak_lhs_slots=self.peak_lhs,
                     relay_pairs=self.relay_pairs)
@@ -105,6 +115,11 @@ def profile(source, prepared, cases, rate, dma, lhs_limit, mode, handoff):
             assert case["bytes"].get("retention_capture_store", 0) == pairs * RAW_BYTES
         else:
             assert case["relay_pairs"] == 0
+            if handoff == "fanned":
+                pairs = len(prepared[0]) if mode == "packed" else old["spill_count"]
+                assert pairs == case.get("fanout_pairs", 0)
+                assert case["bytes"].get("retention_capture_read", 0) == 0
+                assert case["bytes"].get("retention_capture_store", 0) == pairs * RAW_BYTES
         rows.append(case)
     best = min(rows, key=lambda row: (row["finish"], row["forward_finish"], row["peak"]))
     return dict(mode=mode, handoff=handoff, rows=rows, best=best)
