@@ -324,6 +324,12 @@ replaces the full-conflict model with four striped single-port groups.
 A paid two-beat gather queue recovers the independent-read Winograd
 finish while requiring 14.25 KiB instead of the independent path's
 14 KiB. One beat suffices for direct at the same finish.
+[Wan fixed-ingress shared-bank cutoff](statistics/2026-12-20-wan-shared-port-cutoff/README.md)
+gives the ordinary port a free per-beat pause and preserves the same
+14.25 KiB, 3,394-tick Winograd target. Both ordinary schedules are
+blocked before their first dispatch. The striped 256 B queue retains
+its witness. The direct shared-bank control continues to meet its own
+6.5 KiB capacity and 3,408-tick deadline.
 [Wan bank conflict placement](statistics/2026-12-20-wan-conflict-placement/README.md)
 checks whether fixed independent-read calendars can be assigned to
 single-port groups without changing any burst. The continuous fast
