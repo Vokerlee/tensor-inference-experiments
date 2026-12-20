@@ -16,6 +16,14 @@ def needed(model, source, done):
     return any(done[i] <= source % PARTS for i in model.readers[source // PARTS])
 
 
+def free_pages(source_map, result_map, pages):
+    width = CHUNK // VECTOR
+    occupied = {word for start in source_map.values() for word in range(start, start + width)}
+    assert len(occupied) == width * len(source_map)
+    assert len(set(result_map.values())) == len(result_map) and not occupied.intersection(result_map.values())
+    return set(range(pages)).difference(occupied, result_map.values())
+
+
 class AddressModel(Model):
     """Keep contiguous source chunks and per-job results in fixed disjoint pools."""
 
@@ -43,7 +51,7 @@ class AddressModel(Model):
             yield after, finish, action, peak, feedback, blocks
 
 
-def audit_addresses(model, calendar, source_slots, result_slots, ring):
+def audit_addresses(model, calendar, source_slots, result_slots, ring, *, shared=None, high_result=False):
     """Replay concrete source and result ownership from all last readers."""
     source_map, result_map = {}, {}
     admitted = 0
@@ -58,7 +66,14 @@ def audit_addresses(model, calendar, source_slots, result_slots, ring):
             assert admitted == begin * PARTS + end and start == model.arrivals[admitted]
             if admitted and admitted - 1 in source_map:
                 while_live_predecessor += 1
-            if ring:
+            if shared is not None:
+                free = free_pages(source_map, result_map, shared)
+                width = CHUNK // VECTOR
+                address = next((base for base in sorted(free)
+                                if all(word in free for word in range(base, base + width))), None)
+                if address is None:
+                    return None
+            elif ring:
                 address = admitted % source_slots
                 assert address not in source_map.values()
             else:
@@ -84,9 +99,14 @@ def audit_addresses(model, calendar, source_slots, result_slots, ring):
                 if old is not None:
                     result_map[i] = result_map.pop(old)
                 else:
-                    free = set(range(result_slots)).difference(result_map.values())
-                    assert free
-                    result_map[i] = min(free)
+                    if shared is not None:
+                        free = free_pages(source_map, result_map, shared)
+                        if not free:
+                            return None
+                    else:
+                        free = set(range(result_slots)).difference(result_map.values())
+                        assert free
+                    result_map[i] = max(free) if high_result else min(free)
                 highest["result"] = max(highest["result"], result_map[i] + 1)
             if job.bytes_out:
                 assert i in result_map
@@ -109,6 +129,12 @@ def evaluate(item, fastest):
     core = Model(route, scenario, split)
     direct = audit_addresses(core, reference["calendar"], len(core.arrivals), len(core.jobs), False)
     first_fit = SCRATCH + direct["highest"]["raw"] * CHUNK + direct["highest"]["result"] * VECTOR
+    shared = [
+        {"mode": "upward" if not high else "opposite",
+         "audit": audit_addresses(core, reference["calendar"], 0, 0, False,
+                                  shared=(reference["capacity"] - SCRATCH) // VECTOR, high_result=high)}
+        for high in (False, True)
+    ]
     checked = {}
 
     def solve(source_slots, result_slots, ring):
@@ -161,7 +187,7 @@ def evaluate(item, fastest):
             assert reference["capacity"] <= reusable[option]["capacity"]
     return dict(route=route, scenario=item["scenario"], split=split, absolute_fastest=fastest,
                 shared_logical_minimum=reference["capacity"], archived_first_fit=first_fit,
-                archive_audit=direct, reusable=reusable, cyclic=cyclic, exact_checks=len(checked))
+                archive_audit=direct, shared_witnesses=shared, reusable=reusable, cyclic=cyclic, exact_checks=len(checked))
 
 
 def run(route):
