@@ -18,8 +18,9 @@ TAP_DEPTH = STRIPES // TAPS
 ARGUMENT_CAPS = (ARENA, ARENA - 256 * 1024)
 
 
-def direct_capture(patches, groups, transform_ticks, planes, *, depth, arrival_period=0, writes=None):
-    total = patches * STRIPES
+def direct_capture(patches, groups, transform_ticks, planes, *, depth, arrival_period=0, writes=None,
+                   stripes_per_patch=STRIPES):
+    total = patches * stripes_per_patch
     write = [None] * total
     read = [None] * total
     resident = {}
@@ -30,7 +31,7 @@ def direct_capture(patches, groups, transform_ticks, planes, *, depth, arrival_p
     for patch in range(patches):
         groups_ready = []
         for relative in groups:
-            group = [patch * STRIPES + row for row in relative]
+            group = [patch * stripes_per_patch + row for row in relative]
             last = group[-1]
             while next_row < total and (next_row <= last or time < prepare_ready):
                 slot = next_row % depth
