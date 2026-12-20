@@ -29,8 +29,43 @@ def bank_map(banks, striping):
     return (0,) * count
 
 
+class ReusableAddresses:
+    """Track free SRAM words within each bank under ordered panel dispatch."""
+
+    def __init__(self, bank, words, mode):
+        self.bank = bank
+        self.words = words
+        self.mode = mode
+        self.count = len(bank)
+        self.prefix = [[sum(x == b for x in bank[:n]) for b in range(len(words))]
+                       for n in range(self.count + 1)]
+        assert all(amount >= self.prefix[-1][b] for b, amount in enumerate(words))
+        previous = {}
+        self.previous = []
+        for i, b in enumerate(bank):
+            self.previous.append(previous.get(b))
+            previous[b] = i
+        if mode == "previous":
+            assert all(words[b] > self.prefix[-1][b] for b in previous)
+        else:
+            assert mode == "pool"
+
+    def allowed(self, read, write, drain, extra_done, panel):
+        if self.mode == "previous":
+            return extra_done or self.previous[write] != panel
+        bank = self.bank[write]
+        raw = self.prefix[-1][bank] - self.prefix[read][bank]
+        if not extra_done and panel < read and self.bank[panel] == bank:
+            raw += 1
+        output = self.prefix[write][bank] - sum(
+            self.prefix[row * PANELS + words][bank] - self.prefix[row * PANELS][bank]
+            for row, words in enumerate(drain))
+        return raw + output < self.words[bank]
+
+
 def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *,
-              live_limit=None, optional_skip_read=None, skip_capture=None, capture_slot=False):
+              live_limit=None, optional_skip_read=None, skip_capture=None, capture_slot=False,
+              address_plan=None, deadline=None, late_deadline=None):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -55,10 +90,19 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
     if optional_skip_read is not None:
         panel, earliest = optional_skip_read
         assert 0 <= panel < count and earliest >= 0
+    placement = None
+    if address_plan is not None:
+        assert not alias and not skip_capture and bank == output
+        placement = ReusableAddresses(bank, *address_plan)
+    if first:
+        panel = None
+    if late_deadline is not None:
+        assert not first and earliest <= late_deadline
     start = (0, 0, (0,) * ROWS, first, False)
     end = (count, count, (PANELS if drains else 0,) * ROWS, True, False)
     layers = [{start: None}]
-    for tick in range(count * 4 * interval + 1 + (0 if first else earliest)):
+    bound = count * 4 * interval + (0 if first else earliest)
+    for tick in range((bound if deadline is None else min(deadline, bound)) + 1):
         layer = layers[-1]
         if end in layer:
             events = []
@@ -74,6 +118,8 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
         next_layer = {}
         for state in layer:
             read, write, drain, extra_done, held = state
+            if late_deadline is not None and tick > late_deadline and not extra_done:
+                continue
             if arrived - read > queue_limit:
                 continue
             if live_limit is not None and count - sum(drain) + arrived - read > live_limit:
@@ -82,6 +128,8 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
             # Writes retire from the old queue before this tick's read enters.
             options = []
             for do_write in range(1 + (write < read)):
+                if do_write and placement is not None and not placement.allowed(read, write, drain, extra_done, panel):
+                    continue
                 if do_write and alias and not extra_done and not held and write == panel:
                     continue
                 for do_read in range(1 + ready_read):
@@ -135,9 +183,13 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                         next_layer.setdefault((*prefix, True, False), (state, actions + [("late_skip", panel)]))
         layers.append(next_layer)
     else:
+        if deadline is not None:
+            return dict(**configuration, feasible=False)
         raise ValueError("modeled cohort failed to finish within the bound")
     sizes = Counter(output)
-    if not alias:
+    if placement is not None:
+        sizes = dict(enumerate(placement.words))
+    elif not alias:
         sizes.update(bank)
     outstanding = 0
     peak_projection = 0
