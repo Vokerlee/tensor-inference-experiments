@@ -25,7 +25,7 @@ def space_at(releases, capacity, need):
     return 0
 
 
-def step(state, plan, limits, rate):
+def step(state, plan, limits, rate, *, prefetched=None, join_update=False):
     """Use the declared output lifetimes in the existing ordered stage model."""
     inputs, cap, layout = limits
     latency, interval, slots, matrix, prepare, inverse = rate
@@ -34,10 +34,14 @@ def step(state, plan, limits, rate):
     split_direct = not wino and layout in ("direct_site", "both")
     split_wino = wino and layout in ("winograd_phased", "both")
     bank_done, prep_free, q_start, commits, matrix_done, returned, receiver, matrices, results = state
-    bank_done = max(bank_done, matrices[-inputs] if len(matrices) >= inputs else 0)+16
+    if prefetched is None:
+        bank_done = max(bank_done, matrices[-inputs] if len(matrices) >= inputs else 0) + 16
+        acquired = bank_done
+    else:
+        acquired = prefetched
     if wino:
-        prep_free = max(prep_free, bank_done)+prepare
-    ready = prep_free if wino else bank_done
+        prep_free = max(prep_free, acquired) + prepare
+    ready = prep_free if wino else acquired
     footprint = 10240 if wino else (512 if split_direct else 2048)
     free = list(results)
     timestamp = max(ready, matrix_done, space_at(free, cap, footprint))
@@ -61,17 +65,26 @@ def step(state, plan, limits, rate):
         if cut in targets:
             returned = max(returned, timestamp)+2
             if not wino:
-                receiver = max(returned, receiver)+1
+                receiver = max(returned, receiver) + 1
+                if join_update:
+                    # Serialize the accumulation port with the FP32 return
+                    # stream. Read and write each 512-byte join vector at
+                    # two slots per transfer, with a vector add between them.
+                    receiver += 5
+                    returned = receiver
                 first = receiver if first is None else first
                 if split_direct:
                     free.append((receiver, 512))
     assert job == len(deadlines)
     if wino:
         inverse_done = max(returned, receiver)+inverse
-        first, receiver = inverse_done+1, inverse_done+4
+        stride = 6 if join_update else 1
+        first, receiver = inverse_done + stride, inverse_done + 4 * stride
+        if join_update:
+            returned = receiver
         if split_wino:
             free.append((inverse_done, 8192))
-            free.extend((inverse_done+i, 512) for i in range(1, 5))
+            free.extend((inverse_done + i * stride, 512) for i in range(1, 5))
     if not split_direct and not split_wino:
         free.append((receiver, footprint))
     assert first is not None
