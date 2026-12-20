@@ -1,0 +1,164 @@
+{
+  "parent_sha256": "6975114546a7a2f9cb69f76042fd82699da2d13deb1b107c7a8a7f15eeb1598e",
+  "geometry_sha256": "9cb322298e7d1bf3869e4485abdbea7d5bd1524104b49634d5d1da8bb18ee3dc",
+  "model_source_sha256": "a6a5f3abe9e912c79ee5ab5e2cbe0f4b6a07b31f11cffc77e95712c8a58d7188",
+  "prefetch_bytes": 163840,
+  "argument_address": 1933312,
+  "control": {
+    "raw": 495324,
+    "first_qkv": 1047069,
+    "first_attention": 1547697,
+    "first": 1555361,
+    "full": 1895009
+  },
+  "candidates": [
+    {
+      "format": "port_codec",
+      "policy": "critical",
+      "metrics": {
+        "first_qkv": 1047069,
+        "first_attention": 1547697,
+        "first": 1555361,
+        "full": 1895009,
+        "raw": 495324
+      },
+      "release": 1209021,
+      "deadline": 1555361,
+      "total_idle": 128452,
+      "largest_idle": 320,
+      "outcomes": {
+        "32768": {
+          "earliest_completion": 1214461,
+          "latest_common_release": 1552033,
+          "earliest_packets": [
+            1211645,
+            1212317,
+            1212989,
+            1213661,
+            1214333
+          ],
+          "latest_packets": [
+            1552033,
+            1552817,
+            1553601,
+            1554385,
+            1555169
+          ]
+        },
+        "163840": null
+      },
+      "arg_live_high": 1916928
+    },
+    {
+      "format": "port_codec",
+      "policy": "drain",
+      "metrics": {
+        "first_qkv": 1047069,
+        "first_attention": 1547697,
+        "first": 1555361,
+        "full": 1895009,
+        "raw": 495324
+      },
+      "release": 1209021,
+      "deadline": 1555361,
+      "total_idle": 128452,
+      "largest_idle": 320,
+      "outcomes": {
+        "32768": {
+          "earliest_completion": 1214461,
+          "latest_common_release": 1552033,
+          "earliest_packets": [
+            1211645,
+            1212317,
+            1212989,
+            1213661,
+            1214333
+          ],
+          "latest_packets": [
+            1552033,
+            1552817,
+            1553601,
+            1554385,
+            1555169
+          ]
+        },
+        "163840": null
+      },
+      "arg_live_high": 1916928
+    },
+    {
+      "format": "back_alternate",
+      "policy": "critical",
+      "metrics": {
+        "first_qkv": 1047069,
+        "first_attention": 1547697,
+        "first": 1555361,
+        "full": 1895009,
+        "raw": 495324
+      },
+      "release": 1209021,
+      "deadline": 1555361,
+      "total_idle": 127940,
+      "largest_idle": 320,
+      "outcomes": {
+        "32768": {
+          "earliest_completion": 1214461,
+          "latest_common_release": 1552033,
+          "earliest_packets": [
+            1211645,
+            1212317,
+            1212989,
+            1213661,
+            1214333
+          ],
+          "latest_packets": [
+            1552033,
+            1552817,
+            1553601,
+            1554385,
+            1555169
+          ]
+        },
+        "163840": null
+      },
+      "arg_live_high": 1916928
+    },
+    {
+      "format": "back_alternate",
+      "policy": "drain",
+      "metrics": {
+        "first_qkv": 1047069,
+        "first_attention": 1547697,
+        "first": 1555361,
+        "full": 1895009,
+        "raw": 495324
+      },
+      "release": 1209021,
+      "deadline": 1555361,
+      "total_idle": 127940,
+      "largest_idle": 320,
+      "outcomes": {
+        "32768": {
+          "earliest_completion": 1214461,
+          "latest_common_release": 1552033,
+          "earliest_packets": [
+            1211645,
+            1212317,
+            1212989,
+            1213661,
+            1214333
+          ],
+          "latest_packets": [
+            1552033,
+            1552817,
+            1553601,
+            1554385,
+            1555169
+          ]
+        },
+        "163840": null
+      },
+      "arg_live_high": 1916928
+    }
+  ]
+}
