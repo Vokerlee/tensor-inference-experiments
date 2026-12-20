@@ -168,15 +168,15 @@ def replay(shape, raw, label, narrow, quota, retain, early, tail, *, recycle=Fal
                        ChainedCalendar(quota, narrow), ChainedProjection, recycle=recycle)
 
 
-def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *, recycle=False):
+def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *, recycle=False, capacity=CAPACITY):
     plan, limit, spill = fit
     group = tail["panel_group"]
     arg, downstream = projection_reservation(TILE, group, shape.panels)
     assert arg <= ARGUMENT_CAPACITY
     row_size = shape.panels * BANK_WORD
     reserve = max(plan.result_bytes + quota * row_size, downstream)
-    retained = min(shape.rows, (CAPACITY - reserve) // row_size) if retain else 0
-    assert reserve + retained * row_size <= CAPACITY
+    retained = min(shape.rows, (capacity - reserve) // row_size) if retain else 0
+    assert reserve + retained * row_size <= capacity
     if early:
         pin = plan.pinned_panels * shape.k_blocks * RHS_BLOCK
         early_group = (ARGUMENT_CAPACITY - pin - TILE * row_size) // (shape.panels * RHS_BLOCK)
