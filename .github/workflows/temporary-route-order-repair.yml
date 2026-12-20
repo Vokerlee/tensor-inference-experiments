@@ -11,7 +11,7 @@ jobs:
         timeout-minutes: 8
         strategy:
             matrix:
-                cohort: [sana, sdxl]
+                cohort: [formats]
         env:
             PYTHONDONTWRITEBYTECODE: "1"
         steps:
@@ -22,6 +22,7 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/
+                      /reports/statistics/2026-12-20-sana-feedback-format-menu/formats.json.gz
                       /reports/statistics/2026-12-20-route-order-transfer/sana.json
                       /reports/statistics/2026-12-20-route-order-transfer/sdxl.json
                       /reports/statistics/2026-12-20-sana-qkv-route-screen/verify.json
@@ -35,7 +36,7 @@ jobs:
             - run: |
                   ulimit -v 1048576
                   ulimit -t 290
-                  timeout 300s python3 scripts/route_order_repair.py --cohort ${{ matrix.cohort }} --output result.json
+                  timeout 300s python3 scripts/route_order_format_control.py --output result.json
             - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
               with:
                   name: route-order-repair-${{ matrix.cohort }}
