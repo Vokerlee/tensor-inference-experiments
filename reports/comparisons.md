@@ -181,6 +181,12 @@ checks finite reconstruction separately from the banked schedule.
 Saved FP32 statistics preserve a controlled GroupNorm operand and
 the native LTX SiLU words. Changing source membership or the
 intermediate BF16 boundaries breaks the equality.
+[Route evidence binding](statistics/2026-12-20-route-evidence-binding/README.md)
+connects those finite words to the chosen value version and deadline.
+A 32 B runtime record fits the P/V buffer but misses the fixed
+prefix deadline on its occupied link. Replaying a SANA alias with
+an added late reader distinguishes a reusable address from its
+overwritten value.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform

@@ -1,0 +1,412 @@
+{
+  "status": "complete",
+  "inputs": {
+    "reports/statistics/2026-12-20-sdxl-banked-reconstruction/result.json": "e7acd24b410a8b900b004a226318b6a4211c010f7962cadf3a46b2725334817d",
+    "reports/statistics/2026-12-20-normalization-state-words/result-sdxl.json": "e2caa6a0337029f0c09e8f742e9860b21417f7cca2831190b600bdd03367664f",
+    "reports/statistics/2026-12-20-normalization-state-words/result-ltx.json": "2d31330850a99e5db27f9cb32e2b5f2e293dc77407727c90e74dc16464eafc42",
+    "reports/statistics/2026-12-20-attention-common-panel-prefetch/split-refusal.json": "f4589805f96f836057a4daba8c1bec7ff35644dcf8757bfcefd9ae1f4f9575e6",
+    "reports/statistics/2026-12-20-attention-common-panel-prefetch/split.json": "411c0401e447297defc5276d50744f74a91832f84c76e373f5a44777ee77ebfc",
+    "reports/statistics/2026-12-20-attention-static-guards/result.json.gz": "792a99e283b9c4a466dc802a51720dbd02c7be53444eda1cdee754fb16afc757",
+    "reports/statistics/2026-12-20-sana-residual-bank-last-read/result.json": "c6f796d1ee2d5dd9e6d5683aa54de988b7a52421aad3a9989a179fcb2b7267b8"
+  },
+  "sdxl": [
+    {
+      "dma": 32,
+      "persistent": 131072,
+      "conditional": "fused",
+      "deployment": "static",
+      "static": {
+        "conv1": 424032,
+        "fence": 440416,
+        "final": 658576
+      },
+      "candidate": {
+        "conv1": 377904,
+        "fence": 435760,
+        "final": 653920
+      },
+      "unavailable": [
+        "scope"
+      ]
+    },
+    {
+      "dma": 32,
+      "persistent": 524288,
+      "conditional": "fused",
+      "deployment": "static",
+      "static": {
+        "conv1": 409312,
+        "fence": 425696,
+        "final": 653664
+      },
+      "candidate": {
+        "conv1": 377904,
+        "fence": 425520,
+        "final": 643680
+      },
+      "unavailable": [
+        "scope"
+      ]
+    },
+    {
+      "dma": 128,
+      "persistent": 131072,
+      "conditional": "static",
+      "deployment": "static",
+      "static": {
+        "conv1": 347492,
+        "fence": 351588,
+        "final": 550932
+      },
+      "candidate": {
+        "conv1": 325305,
+        "fence": 360121,
+        "final": 539117
+      },
+      "unavailable": [
+        "scope"
+      ]
+    },
+    {
+      "dma": 128,
+      "persistent": 524288,
+      "conditional": "static",
+      "deployment": "static",
+      "static": {
+        "conv1": 340836,
+        "fence": 344932,
+        "final": 547588
+      },
+      "candidate": {
+        "conv1": 325305,
+        "fence": 359097,
+        "final": 538093
+      },
+      "unavailable": [
+        "scope"
+      ]
+    }
+  ],
+  "ltx": [
+    {
+      "resolution": 128,
+      "cut": "matrix_to_silu",
+      "decisions": {
+        "saved_fp32": {
+          "changed": 0,
+          "rejected": [],
+          "admitted_if_omitted": []
+        },
+        "other_position": {
+          "changed": 31854,
+          "rejected": [
+            "source"
+          ],
+          "admitted_if_omitted": [
+            "source"
+          ]
+        },
+        "omit_rms_bf16": {
+          "changed": 5796,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "fuse_affine": {
+          "changed": 8547,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "saved_bf16": {
+          "changed": 5220,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        }
+      }
+    },
+    {
+      "resolution": 128,
+      "cut": "residual_to_silu",
+      "decisions": {
+        "saved_fp32": {
+          "changed": 0,
+          "rejected": [],
+          "admitted_if_omitted": []
+        },
+        "other_position": {
+          "changed": 31669,
+          "rejected": [
+            "source"
+          ],
+          "admitted_if_omitted": [
+            "source"
+          ]
+        },
+        "omit_rms_bf16": {
+          "changed": 5910,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "fuse_affine": {
+          "changed": 8677,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "saved_bf16": {
+          "changed": 5574,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        }
+      }
+    },
+    {
+      "resolution": 256,
+      "cut": "matrix_to_silu",
+      "decisions": {
+        "saved_fp32": {
+          "changed": 0,
+          "rejected": [],
+          "admitted_if_omitted": []
+        },
+        "other_position": {
+          "changed": 128043,
+          "rejected": [
+            "source"
+          ],
+          "admitted_if_omitted": [
+            "source"
+          ]
+        },
+        "omit_rms_bf16": {
+          "changed": 23389,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "fuse_affine": {
+          "changed": 34127,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "saved_bf16": {
+          "changed": 23440,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        }
+      }
+    },
+    {
+      "resolution": 256,
+      "cut": "residual_to_silu",
+      "decisions": {
+        "saved_fp32": {
+          "changed": 0,
+          "rejected": [],
+          "admitted_if_omitted": []
+        },
+        "other_position": {
+          "changed": 125782,
+          "rejected": [
+            "source"
+          ],
+          "admitted_if_omitted": [
+            "source"
+          ]
+        },
+        "omit_rms_bf16": {
+          "changed": 23704,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "fuse_affine": {
+          "changed": 35452,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        },
+        "saved_bf16": {
+          "changed": 22985,
+          "rejected": [
+            "recipe"
+          ],
+          "admitted_if_omitted": [
+            "recipe"
+          ]
+        }
+      }
+    }
+  ],
+  "attention": {
+    "observation": 130,
+    "atomic_fetch": [
+      33,
+      161
+    ],
+    "descriptor_bytes": 32,
+    "cap": 4096,
+    "static": {
+      "final": 739,
+      "refusal": 739
+    },
+    "candidate": 734,
+    "cases": {
+      "static_binding": {
+        "ready": 130,
+        "bytes": 4052,
+        "route": "conditional",
+        "rejected": []
+      },
+      "one_beat_sideband": {
+        "ready": 131,
+        "bytes": 4096,
+        "route": "conditional",
+        "rejected": []
+      },
+      "occupied_link": {
+        "ready": 162,
+        "bytes": 4096,
+        "route": "static",
+        "rejected": [
+          "time"
+        ]
+      }
+    }
+  },
+  "sana": {
+    "original_alias": 5632,
+    "original_separate": 10240,
+    "cases": [
+      {
+        "panel": 0,
+        "original_write": 1,
+        "extra_reader_release": 1,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": {
+          "ticks": 34,
+          "bytes": 5632
+        },
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      },
+      {
+        "panel": 0,
+        "original_write": 1,
+        "extra_reader_release": 2,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": null,
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      },
+      {
+        "panel": 8,
+        "original_write": 9,
+        "extra_reader_release": 9,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": {
+          "ticks": 34,
+          "bytes": 5632
+        },
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      },
+      {
+        "panel": 8,
+        "original_write": 9,
+        "extra_reader_release": 10,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": null,
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      },
+      {
+        "panel": 17,
+        "original_write": 22,
+        "extra_reader_release": 22,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": {
+          "ticks": 33,
+          "bytes": 5632
+        },
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      },
+      {
+        "panel": 17,
+        "original_write": 22,
+        "extra_reader_release": 23,
+        "stale_words": 128,
+        "original_acknowledgement_is_safe": false,
+        "alias": {
+          "ticks": 34,
+          "bytes": 5376
+        },
+        "separate": {
+          "ticks": 32,
+          "bytes": 10240
+        },
+        "same_budget_at_original_deadline": false
+      }
+    ]
+  }
+}
