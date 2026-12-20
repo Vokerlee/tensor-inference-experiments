@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Compulsory graph-cut screening](statistics/2026-12-20-compulsory-graph-cuts/README.md)
+uses the same exclusive-port test to rule out SANA deadline candidates
+and to bound the capacity of direct and Winograd Wan plans from the
+last readers of live source portions.
+
 [Attention mass-reader calendar](statistics/2026-12-20-attention-mass-calendar/README.md)
 prices QK, normalization, lifetime, transport and PV for the archived
 two-reader task. The result eliminates most apparent online savings by
