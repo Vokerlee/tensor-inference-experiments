@@ -710,6 +710,11 @@ actions conflict even with zero observer cost. With three
 shared frames, a confirmed address witness absorbs 18 paid
 ticks and preserves both optimal deadlines.
 
+[Wan frozen late recipes](statistics/2026-12-20-wan-fixed-late-recipes/README.md)
+verifies independence from the last two packed sizes. The fourth-frame
+bound still overflows the fast recipe's fixed slot, and three dense
+captures require fallback before that observation can be taken.
+
 [Wan fourth-frame staged admission](statistics/2026-12-20-wan-staged-admission/README.md)
 prices progressive allocation and full reservation with the same paced
 producer. It reduces early occupancy, but the best shared layout retains
