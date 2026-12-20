@@ -371,6 +371,11 @@ keeps the same live graph and assigns 15 KiB of spare result SRAM
 to raw activation packets. This beats exact packing at 64–256 B/tick
 in the tested direct-move model. At 32 B/tick the raw variant's
 shared result-port work alone exceeds the packed calendar.
+[Result SRAM route certificate](statistics/2026-12-20-result-sram-route-certificate/README.md)
+checks whether the existing route choice can be certified before a new
+schedule. The rule separates the wide result-port ConvNeXt winners.
+Transferring it to the SANA LayerNorm-to-QKV cut leaves an overlap in
+all six intervals, even with tighter compulsory service windows.
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the
