@@ -24,7 +24,7 @@ class FeedbackTrace(RecordSchedules, PackedCalendar):
     pass
 
 
-def source_plan(shape, raw, tail, counts, capacity, hold):
+def source_plan(shape, raw, tail, counts, capacity, hold, *, early=True, recycle=True):
     totals = [sum(group_bytes(n, "static") for group in cut for n in group) for cut in counts]
     original = raw.rows * shape.panels * SECTOR
     scratch = 2 * LINE if max(totals) != original else 0
@@ -33,8 +33,8 @@ def source_plan(shape, raw, tail, counts, capacity, hold):
     traffic = sum(totals) * 2 * (shape.rows // raw.rows)
     fit = replace(raw, result_bytes=reservation, feedback_bytes=traffic), None, 0
     cal = FeedbackTrace(counts, "static", 2, 0)
-    result = realize_fit(shape, fit, "paid_512", True, QUOTA, True, True,
-                         tail, cal, PackedProjection, recycle=True, capacity=capacity-credit)
+    result = realize_fit(shape, fit, "paid_512", True, QUOTA, True, early,
+                         tail, cal, PackedProjection, recycle=recycle, capacity=capacity-credit)
     return cal, result, dict(reservation=reservation, feedback_traffic=traffic, held_credit=credit)
 
 
