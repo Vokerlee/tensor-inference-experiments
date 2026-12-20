@@ -53,6 +53,12 @@ release only when its other operands are ready. The static exact
 calendar compares lifetime placement, packet compression and backing
 at the same fixed intake deadlines.
 
+[Shared lines across temporal readers](statistics/2026-12-20-wan-shared-line-readers/README.md)
+transfer exact line placement from a vector receiver to overlapping
+matrix windows. Raw direct ties the best packed time at lower peak
+capacity. At 12 KiB the fixed backing route fits Winograd, while
+the priced sharing and paced-ingress variants fail to fit.
+
 [Temporal endpoint reuse](statistics/2026-12-20-wan-endpoint-projection/README.md)
 checks whether one early frame projection can serve neighboring Winograd
 planes. Shared-grid split products match exactly on the captured arithmetic,
