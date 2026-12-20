@@ -23,6 +23,14 @@ jobs:
                       /reports/statistics/2026-12-20-wan-prefix-work-bound/result.json.gz
                       /reports/statistics/2026-12-20-wan-common-physical-prefix/port-32.json
                       /reports/statistics/2026-12-20-wan-common-physical-prefix/port-128.json
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
             - name: Price observations on a common intake path
               run: |
                   ulimit -v 786432

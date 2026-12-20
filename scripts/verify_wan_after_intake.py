@@ -11,6 +11,7 @@ from verify_wan_common_physical_prefix import (
 )
 from wan_frame_observation_deadline import latest_arrival, make_model
 from wan_joint_frame_window import physical_trace, place_intervals
+from wan_prefix_size_policy import frame_bounds
 from wan_window_reader_calendar import PORT, RAW_FRAME
 
 
@@ -101,6 +102,8 @@ def run(port):
     hints = {row["preserved"]: row for row in json.loads(saved)["outcomes"]}
     cases = json.loads(decompress(source))["cases"]
     case = next(row for row in cases if row["read_port"] == port and row["triple_changed"])
+    replacement = next(row for row in cases if row["read_port"] == port and not row["triple_changed"])
+    bounds = frame_bounds(4)
     parent = json.loads(decompress(archived))["profiles"][str(port)]
     outcomes = []
     for row in parent:
@@ -121,12 +124,14 @@ def run(port):
         assert strict["feasible_before_intake"] == row["summaries"]["exact"]["both"]
         beaten = audit_horizon(models, frontier, predecessors, reveal, target)
         labels = [size[count] for size in sizes]
-        separates = (labels[0] <= THRESHOLD) != (labels[1] <= THRESHOLD)
+        observed = [bounds[tuple(row["source"])][count] for row in (case, replacement)]
+        assert [x["archived_size"] for x in observed] == labels
+        separates = (observed[0]["bound"] <= THRESHOLD) != (observed[1]["bound"] <= THRESHOLD)
         print(port, count, [(name, [r["paid"][k]["logical"] for k in COSTS])
                              for name, r in (("ideal", strict), ("target", beaten))], flush=True)
         outcomes.append(dict(equal=count, reveal=reveal, capacity=case["capacity"],
-                             fixed=fixed, observed_size=labels, threshold=THRESHOLD,
-                             exact_size_separates=separates, ideal=strict, beat_fixed_lower_bound=beaten))
+                             fixed=fixed, observed_size=labels, exponent_observation=observed, threshold=THRESHOLD,
+                             bound_separates=separates, ideal=strict, beat_fixed_lower_bound=beaten))
     return dict(input_sha256=sha256(source).hexdigest(),
                 bound_sha256=sha256(archived).hexdigest(),
                 physical_sha256=sha256(saved).hexdigest(), port=port, outcomes=outcomes)
