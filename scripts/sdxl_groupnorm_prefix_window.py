@@ -27,15 +27,48 @@ def restore(cal, checkpoint, root):
     return cal.add("result", PARTIAL_BYTES, "checkpoint_restore", fetched)
 
 
+class QueueCalendar(TailCalendar):
+    """Expose the release, service start and completion of the injected DMA."""
+
+    def audit(self, started, finished, work):
+        super().audit(started, finished, work)
+        markers = {name: i for i, (_, _, name, _) in enumerate(self.tasks)
+                   if name in ("shared_dma", "admission_guard")}
+        for name, i in markers.items():
+            self.markers[name] = (started[i], finished[i])
+        if "admission_guard" in markers:
+            guard = markers["admission_guard"]
+            cutoff = finished[guard]
+            # Restrict the signature to issued prefix work and observable
+            # completions. A descriptor released later is not an observation.
+            prefix = [(self.tasks[i][:3], started[i], finished[i] if finished[i] <= cutoff else None)
+                      for i in range(guard) if started[i] < cutoff]
+            self.markers["guard_prefix_sha256"] = sha256(str(prefix).encode()).hexdigest()
+            request = markers.get("shared_dma")
+            pending = 0
+            if request is not None:
+                ready = max((finished[i] for i in self.tasks[request][3]), default=0)
+                if ready <= cutoff < finished[request]:
+                    pending = finished[request] - max(cutoff, started[request])
+            self.markers["observed_dma_ticks"] = pending
+
+
+def queue_arrival(cal, dependency, traffic):
+    # A ready descriptor takes the same exclusive DMA as model operands.
+    cal.add("dma", traffic, "shared_dma", dependency)
+
+
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
-           compact=False):
+           compact=False, *, probe=None, priorities=PRIORITIES):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
     assert prefix == 9
-    cal = configure(dma, reader=0, calendar_type=TailCalendar)
+    cal = configure(dma, reader=0, calendar_type=QueueCalendar if probe else TailCalendar)
     array = Projection(cal, reader=0)
     first_root = cal.add("vector", 0, "first_stats", ticks=0)
+    if probe and probe["arrival"] == "entry":
+        queue_arrival(cal, first_root, probe["bytes"])
     first = []
     for tile in range(prepared):
         staged = layout(cal, PANEL, True, None, f"first_input_{tile}")
@@ -45,6 +78,16 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     checkpoints = []
     cached_shortcut = None
     for i in range(tails):
+        last_producer = i == tails - 1
+        if probe and last_producer and probe["arrival"] == "before_last_producer":
+            queue_arrival(cal, result_free, probe["bytes"])
+        guard = None
+        if probe and last_producer and probe["fork"]:
+            # The descriptor read may overlap an outstanding DMA. Gate
+            # only the next tile and the choice to start a second prefix.
+            guard = cal.add("vector", 0, "admission_guard", result_free,
+                            ticks=probe["observation_ticks"])
+            producer_free = result_free = guard
         if early_shortcut and i == tails - 1:
             raw_skip = layout(cal, SOURCE_CHANNELS, False, producer_free, "early_skip")
             cached_shortcut = array.contract(SOURCE_CHANNELS, CONV_CHANNELS, TILE, raw_skip, shortcut=True,
@@ -52,7 +95,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             producer_free = cached_shortcut
         if i in admissions:
             tile = admissions.index(i)
-            checkpoint = early_checkpoint(cal, array, first[tile], prefix, spilled[tile])
+            checkpoint = early_checkpoint(cal, array, cal.join(first[tile], guard) if guard is not None
+                                          else first[tile], prefix, spilled[tile])
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -62,6 +106,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     assert len(checkpoints) == len(admissions)
     stats_root = cal.add("vector", 0, "second_stats", *(stats for stats, _ in results), ticks=16)
     late_backed = cal.join(*(backed for _, backed in results))
+    if probe and probe["arrival"] == "after_stats":
+        queue_arrival(cal, stats_root, probe["bytes"])
     out_slot = producer_free
 
     for tile in range(OUTPUTS):
@@ -125,7 +171,7 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     expected = tails * (9 * SOURCE_CHANNELS // PANEL) + OUTPUTS * (len(contract["panels"]) * 2
                                                                    + SOURCE_CHANNELS // PANEL * 2)
     assert cal.bytes["main_issue"] + cal.bytes["shortcut_issue"] == expected * TILE * PACKED_WORD
-    best = min((cal.simulate(p) for p in PRIORITIES), key=lambda r: (r["finish"], r["policy"]))
+    best = min((cal.simulate(p) for p in priorities), key=lambda r: (r["finish"], r["policy"]))
     return dict(prepared=prepared, admissions=admissions, spilled=spilled, shortcut_before=shortcut_before,
                 early_shortcut=early_shortcut, compact=compact, parked=parked, argument_peak=argument_peak, result_peak=result_peak, **best)
 
