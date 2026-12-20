@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Physical feedback slots in Wan and SANA](statistics/2026-12-20-feedback-slot-addressing/README.md)
+verifies contiguous raw-frame addresses and packed FP16 result placement.
+The full-line control preserves the capacity gain and subgroup alignment
+avoids cross-group preservation reads.
+
 [Early SANA FC2 residual state](statistics/2026-12-20-sana-fc2-early-residual/README.md)
 moves the skip's last read ahead of the final projection return. Fixed FP16
 has the better quality and schedule, and the original skip address can
