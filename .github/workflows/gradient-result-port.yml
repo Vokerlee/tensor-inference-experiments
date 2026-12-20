@@ -1,0 +1,60 @@
+name: Exact gradient result port
+run-name: Exact gradient result port
+
+on:
+    push:
+        branches:
+            - ci/gradient-result-port-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/gradient-result-port.yml
+                      /scripts/gradient_streamed_landing.py
+                      /scripts/gradient_result_port.py
+                      /reports/statistics/2026-12-20-gradient-streamed-landing/result.json
+                      /scripts/gradient_reversible_retention.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_layer_placement.py
+                      /reports/statistics/2026-12-20-gradient-reversible-retention/result.json
+                      /scripts/research_log_capsule.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/whole_receiver_data.py
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.1.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-20-gradient-receiver-certificate/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Verify early and late schedules for streamed packets
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/gradient_result_port.py --output results/gradient-result-port/result.json
+            - name: Preserve packet and storage evidence
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/gradient-result-port ]]; then
+                      python scripts/research_log_capsule.py results/gradient-result-port
+                  fi

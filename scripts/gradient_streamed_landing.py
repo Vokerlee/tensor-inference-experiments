@@ -100,14 +100,15 @@ def storage(order, lengths, committed, final, packed, slots, placement):
                 spilled=set(), descriptor=descriptor)
 
 
-def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement):
+def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
+                  result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar):
     raw, slabs, lengths, committed, final = prepared
     identities = [(packet.panels[0], packet.start) for packet in raw]
     order = sorted(identities) if traversal == "K-major" else identities
     assert set(order) == set(lengths) and len(order) == len(lengths)
     layout = storage(order, lengths, committed, final, packed, slots, placement)
     spilled = layout.pop("spilled")
-    cal = Calendar(backing_rate, RESULT_RATE, ARGUMENT_RATE)
+    cal = calendar_type(backing_rate, result_rate, ARGUMENT_RATE)
     cal.rates["local"] = PORT
     cal.rates["argument"] = ARGUMENT_RATE
     prog = release = after_rhs = None
@@ -155,7 +156,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             forward_slabs[pane, row // SLAB_ROWS] = release
         elif (pane, row) in spilled:
             local = cal.add("local", RAW_BYTES, "raw_spill_read", prog)
-            release = cal.add("dma", RAW_BYTES, "raw_spill", local)
+            release = cal.add(spill_port, RAW_BYTES, "raw_spill", local)
         else:
             release = prog
         previous_retirement = retired_prefix[-1] if retired_prefix else None
@@ -195,7 +196,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         else:
             for row in range(0, ROWS, ROWS_PER_PACKET):
                 key = pane, row
-                resource = "dma" if key in spilled else "local"
+                resource = spill_port if key in spilled else "local"
                 resident = cal.add(resource, RAW_BYTES, "raw_gradient_operand",
                                    landed[key], stage_free, late_ready)
                 staged.append(cal.add("argument", RAW_BYTES, "gradient_operand_stage", resident))
