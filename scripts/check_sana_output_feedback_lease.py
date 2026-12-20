@@ -69,7 +69,7 @@ def select(candidates, target, protected):
     return min(eligible, key=lambda row: row["metrics"]["full"], default=None)
 
 
-def run(ports, *, port_side=False):
+def run(ports, *, port_side=False, observe_candidate=None):
     output_path = OUTPUTS / f"{ports}.json.gz"
     attention_path = PARENT_RUN / f"{ports}.json.gz"
     placement_path = ARCHIVE / f"{ports}.json.gz"
@@ -142,6 +142,8 @@ def run(ports, *, port_side=False):
                                metrics=metrics, service=service, digest=digest,
                                result_peak=max(result_base, quotient["result_peak"], result["peak_result"]))
                     choices.append(row)
+                    if observe_candidate is not None:
+                        observe_candidate(graph, quotient, result, row)
                     key = label, variant, policy
                     if early == 9 and name == "raw_reuse":
                         starts, ends = graph.trace
