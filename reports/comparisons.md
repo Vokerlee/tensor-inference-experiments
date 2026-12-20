@@ -669,6 +669,14 @@ the distinction between an unavailable LTX observation, a GRN
 projection whose service cannot fit, and a SANA rewrite whose
 initial backing peak is already committed.
 
+The [two-deadline SANA transfer](statistics/2026-12-20-sana-qkv-route-screen/README.md)
+freezes the same resource screen before verifying its choices.
+The reserved K128 prefix has a legal witness at both early
+outputs. The strongest verified prefix is 80,282 ticks faster
+than the fixed menu, but unavoidable service alone cannot
+rank those families. Removing only the raw-skip deadline leaves
+the winners unchanged.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings

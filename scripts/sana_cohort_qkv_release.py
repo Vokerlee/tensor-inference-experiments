@@ -169,7 +169,7 @@ def replay(shape, raw, label, narrow, quota, retain, early, tail, *, recycle=Fal
 
 
 def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *,
-                recycle=False, capacity=CAPACITY, group_limit=None):
+                recycle=False, capacity=CAPACITY, group_limit=None, policies=PRIORITIES):
     plan, limit, spill = fit
     group = tail["panel_group"] if group_limit is None else min(tail["panel_group"], group_limit)
     arg, downstream = projection_reservation(TILE, group, shape.panels)
@@ -208,7 +208,7 @@ def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, proj
                                   row_start=TILE if early else 0, track_tiles=True, **getattr(cal, "qkv_route", {})))
     checks(cal, shape, plan, local_rows, group, early_group, spill)
     suffix = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
-    cases = [cal.simulate(p) for p in PRIORITIES]
+    cases = [cal.simulate(p) for p in policies]
     for row in cases:
         row["qk_export"] = row["finish"] + suffix
     best = min(cases, key=lambda row: (row["qk_export"], row["first_qkv_tile"]))
