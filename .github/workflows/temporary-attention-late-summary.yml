@@ -1,0 +1,31 @@
+name: Attention late-reader summaries
+on:
+    push:
+        branches:
+            - verify/attention-late-summary-physical-20261220
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /reports/statistics/2026-12-20-attention-mass-calendar/result.json
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-*.npz
+            - name: Replay shape-matched calendar and archive masks
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  PYTHONDONTWRITEBYTECODE=1 python3 scripts/attention_late_summary_state.py --joint --physical --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: attention-late-summary-state
+                  path: result.json
+                  retention-days: 7
