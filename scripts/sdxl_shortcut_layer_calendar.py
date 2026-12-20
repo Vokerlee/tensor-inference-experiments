@@ -106,7 +106,8 @@ class Projection:
         return completion
 
 
-def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type=Calendar):
+def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type=Calendar,
+           defer_projected_read=False):
     k, n = cut["k"], cut["n"]
     early, pre_kept, raw_kept = (placement[x] for x in ("early", "projected_resident", "raw_resident"))
     late = TILE - early
@@ -181,7 +182,8 @@ def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type
         main2 = proj.contract(9 * n, n, TILE, normalized2)
         shortcut_end = proj.contract(k, n, late, late_source, shortcut=True)
 
-    shortcut_local = cal.add("result", pre_kept * projected, "retained_projected_read", fence)
+    shortcut_local = cal.add("result", pre_kept * projected, "retained_projected_read", fence,
+                             main2 if defer_projected_read else None)
     early_reload = cal.add("dma", (early - pre_kept) * projected, "projected_reload", fence)
     main_join = cal.add("result", TILE * projected, "main2_add_operand", main2)
     late_join = cal.add("result", late * projected, "shortcut_add_operand", shortcut_end)
