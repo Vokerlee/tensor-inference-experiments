@@ -644,6 +644,14 @@ blocks narrowing in the tested menu. Early range contracts can
 help conditionally, and reversible storage trades extra traffic
 for a smaller live representation.
 
+The [SANA partial-result replay](statistics/2026-12-20-sana-skip-prefix-window/README.md)
+checks an already scheduled observation and the actual last-read
+window for its skip operand. The prefix and suffix data arrive
+before the final skip read in the archived calendar. A norm bound
+against the rounded receiver still certifies no compression on
+either sampled block. Even perfect late information leaves the
+original raw backing allocation and adds rewrite traffic.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
