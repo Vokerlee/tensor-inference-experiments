@@ -123,14 +123,27 @@ def compare(contract, menu):
     tails, dma = menu["tails"], menu["dma"]
     chunked = menu["best"]["chunked"]["protected"]
     fused = menu["best"]["fused"]["protected"]
-    matching = next(row for row in menu["options"]
-                    if row["mode"] == "fused" and row["prior_index"] == chunked["prior_index"])
-    base_cal, base_measured = capture(contract, chunked, "chunked", tails, dma)
-    fused_cal, fused_measured = capture(contract, matching, "fused", tails, dma)
-    for actual, expected in ((base_measured, chunked), (fused_measured, matching)):
-        assert all(actual[k] == expected[k] for k in SCHEDULE_FIELDS)
-        assert actual["events"] == expected["events"]
+    placement_fields = ("admissions", "spilled", "prepared", "early_shortcut", "compact", "policy")
+    assert all(chunked[key] == fused[key] for key in placement_fields)
+    assert not chunked["shortcut_before"] and fused["shortcut_before"]
+    factorial = {}
+    calendars = {}
+    for mode in ("chunked", "fused"):
+        for placement in (chunked, fused):
+            case = next(row for row in menu["options"]
+                        if row["mode"] == mode and row["prior_index"] == placement["prior_index"])
+            cal, measured = capture(contract, case, mode, tails, dma)
+            assert all(measured[key] == case[key] for key in SCHEDULE_FIELDS)
+            assert measured["events"] == case["events"]
+            assert all(case[key] == chunked[key] for key in placement_fields)
+            assert all(case[key] == chunked[key] for key in ("argument_peak", "result_peak", "source_bytes"))
+            key = f"{mode}_{'shortcut_first' if case['shortcut_before'] else 'conv2_first'}"
+            calendars[key] = cal, measured
+            factorial[key] = dict(finish=case["finish"], first_full_row=case["first_full_row"],
+                                  policy=case["policy"], prior_index=case["prior_index"])
 
+    base_cal, base_measured = calendars["chunked_conv2_first"]
+    fused_cal, fused_measured = calendars["fused_conv2_first"]
     base_order = order_by_resource(base_cal)
     actual_fused_order = order_by_resource(fused_cal)
     base_frozen = frozen_order(base_cal, base_order)
@@ -156,7 +169,7 @@ def compare(contract, menu):
     keep_one = {resource: frozen_order(fused_cal, {**actual_fused_order, resource: projected[resource]})
                 for resource in release_one}
     return dict(dma=dma, tails=tails, base_index=chunked["prior_index"], global_fused_index=fused["prior_index"],
-                baseline=base_frozen, free_local_transfers=zero_transfers, projected_fusion=frozen_fusion,
+                factorial=factorial, baseline=base_frozen, free_local_transfers=zero_transfers, projected_fusion=frozen_fusion,
                 matching_fusion=actual_fused_frozen, replace_one_order=release_one, preserve_one_order=keep_one)
 
 
