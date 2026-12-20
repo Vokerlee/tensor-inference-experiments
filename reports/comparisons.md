@@ -830,6 +830,12 @@ compares the best shared suffix with per-input decisions on two calls at
 each known site. The paid oracle retains most of the modeled margin,
 while the measured certificates fail to improve on site specialization.
 
+[Wan cache-depth hint](statistics/2026-12-20-wan-cache-phase-formats/README.md)
+finds that the original same-site split differs by a known cache depth.
+On 36 additional paired sites no common-mask deadline split recurs.
+The early metadata arrives before the suffix choice and still increases
+held accuracy failures in the tested format tables.
+
 [Available Wan wide accumulators](statistics/2026-12-20-wan-causal-prefix/README.md)
 checks signed prefixes of the convolution against the same paid menu
 without their values. No receiver choice changes. Later exports
