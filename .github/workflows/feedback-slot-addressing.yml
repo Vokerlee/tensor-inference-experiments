@@ -1,0 +1,37 @@
+name: Physical feedback slot addressing
+on:
+    push:
+        branches:
+            - ci/feedback-slot-addressing-*
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/feedback-slot-addressing.yml
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-cohort-qkv-release/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-exception-budget/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/result.json
+                      /reports/statistics/2026-12-20-wan-inverse-shared-state/result.json
+            - run: python3 -m pip install numpy==2.5.4
+            - name: Replay addressed transfers and finite arenas
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  python3 scripts/compare_feedback_slot_addressing.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: feedback-slot-addressing
+                  path: result.json
+                  retention-days: 7
