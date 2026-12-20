@@ -81,7 +81,7 @@ class Field:
                     receiver_fail=int(np.count_nonzero(failures)),
                     relative_max=float(max(relative / np.sqrt(self.limit_squared) * RELATIVE_LIMIT)))
 
-    def paid_oracle(self, fixed):
+    def paid_oracle(self, fixed, allowed=None):
         """Search for a per-site witness with foreknowledge of all readers."""
         n = len(self.wide)
         shape = self.native.shape[:-1]
@@ -95,6 +95,8 @@ class Field:
             ids = np.flatnonzero((self.peak[source] + TAG_BYTES <= BUDGET)
                                  & (self.ticks[source] + TAG_TICKS <= 397)
                                  & (self.square[source] <= CHANNELS * ROW_LIMIT**2))
+            if allowed is not None:
+                ids = ids[allowed[ids]]
             if not len(ids):
                 return dict(no_local_candidate=source, best=None)
             mapping = consumers == source

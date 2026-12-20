@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from ltx_native_silu_order import CHANNELS, MASKS, PANEL, advance, finish
-from ltx_silu_conv_precision_transfer import padded, run_studies
+from ltx_silu_conv_precision_transfer import ROW_LIMIT, padded, run_studies
 from ltx_spatial_precision_masks import BUDGET, TAG_BYTES, TAG_TICKS, Field
 
 
@@ -80,7 +80,8 @@ def replay(field, source, menus, factors, threshold, observer, passes):
     shape = field.native.shape[:-1]
     coordinates = np.arange(len(source)).reshape(shape)
     outcome = field.direct((coordinates == i for i in range(len(source))), ids)
-    assert outcome["local_fail"] == 0 or np.any(field.square[np.arange(len(ids)), list(ids)] > CHANNELS * (1/32)**2)
+    check = field.square[np.arange(len(ids)), list(ids)] > CHANNELS * ROW_LIMIT**2
+    assert outcome["local_fail"] == int(np.count_nonzero(check))
     return dict(local_fail=outcome["local_fail"], receiver_fail=outcome["receiver_fail"],
                 relative_max=outcome["relative_max"], over_capacity=sum(p > BUDGET for p in peaks),
                 peak=max(peaks), ticks=max(ticks), wide_index_counts=np.bincount(
@@ -96,21 +97,24 @@ def experiment():
         weights = {"local": np.ones((len(source), MODE_COUNT)), "weighted": position_weights(native.shape[:-1], kernel)}
         outcomes = {}
         for observer in OBSERVERS:
+            trials = [dict(threshold=value, **replay(field, source, menus, weights[observer], value, observer, PAID_PASSES))
+                      for value in THRESHOLDS]
+            selected = min(trials, key=lambda x: (x["over_capacity"], x["local_fail"], x["receiver_fail"],
+                                                   x["ticks"], x["relative_max"]))
             if resolution == 128:
-                trials = [dict(threshold=value, **replay(field, source, menus, weights[observer], value, observer, PAID_PASSES))
-                          for value in THRESHOLDS]
-                selected = min(trials, key=lambda x: (x["over_capacity"], x["local_fail"], x["receiver_fail"],
-                                                       x["ticks"], x["relative_max"]))
                 frozen[cut["name"], observer] = selected["threshold"]
             threshold = frozen[cut["name"], observer]
-            outcomes[observer] = dict(threshold=threshold, paid=replay(field, source, menus, weights[observer],
-                                                                       threshold, observer, PAID_PASSES),
+            paid = next(row for row in trials if row["threshold"] == threshold)
+            outcomes[observer] = dict(threshold=threshold, paid=paid, retrospective=selected,
                                       free=replay(field, source, menus, weights[observer], threshold, observer, 0))
+        one_wide_menu = (np.count_nonzero(MASKS == 0, axis=1) == 1) & (np.count_nonzero(MASKS == 2, axis=1) == 6)
+        restricted = (field.paid_oracle(2730, allowed=one_wide_menu) if resolution == 256 else None)
         # A recoverable decline can keep an exact row outside the narrow
         # arena. Without a trusted early success bit, preserving all rows
         # has the following write obligation at the stated backing rate.
         print(resolution, cut["name"], {k: v["paid"]["receiver_fail"] for k, v in outcomes.items()}, flush=True)
-        return dict(outcomes=outcomes, ticks_reference=TARGET_TICKS,
+        return dict(outcomes=outcomes, ticks_reference=TARGET_TICKS, restricted_oracle=restricted,
+                    weight_classes=len(np.unique(weights["weighted"], axis=0)),
                     raw_shadow_bytes=len(source) * CHANNELS * 2,
                     raw_shadow_write_floor=len(source) * CHANNELS * 2 // 32)
 
