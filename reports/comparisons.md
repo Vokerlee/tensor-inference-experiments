@@ -686,6 +686,16 @@ the shortcut reload makes all inherited early port orders
 cyclic. Relaxing the dependency retains a legal incumbent and
 protects four layouts from a heuristic scheduling regression.
 
+The [selective order repair](statistics/2026-12-20-route-order-repair/README.md)
+chooses the DMA order from the changed SANA graph and recovers
+24,716 of the remaining 34,816 ticks without consulting a target
+schedule. It also recovers feasible schedules for the independent
+SDXL dependency reversal. In the numerical control, the accepted
+INT8 feedback saves 170 ticks with unchanged retention and 84,941
+when the freed result capacity holds 220 additional rows. The
+inherited and selectively repaired orders both miss the raw-skip
+deadline after the format change.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
