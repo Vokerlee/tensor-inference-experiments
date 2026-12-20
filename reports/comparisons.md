@@ -595,6 +595,11 @@ price staged coding, both SRAM endpoints and space for raw fallback.
 The paid pipeline restores the first QKV deadline at the slow move
 rate in the sampled packed and periodic fallback cases. All-raw
 fallback still misses a deadline even though it fits.
+[SANA through the attention quotient](statistics/2026-12-20-sana-attention-consumer/README.md)
+schedules global score reduction and query output on the same
+resources as QKV. Narrow-DMA result placement retains a final-time
+advantage with the original first-QKV and raw-skip deadlines.
+Open overlap can be faster while violating first-QKV readiness.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
