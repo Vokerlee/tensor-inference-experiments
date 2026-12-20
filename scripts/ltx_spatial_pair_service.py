@@ -156,7 +156,7 @@ def prepare(patches, schedule, groups, transform_ticks, planes, budget, *, admis
 
 
 def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_PORT, prefill_ticks=0,
-          channels_out=CHANNELS, parts=PARTS):
+          channels_out=CHANNELS, parts=PARTS, result_accesses=None):
     """Compare two static traversals with a finite prefetch ring."""
     panels, planes, patches = channels_out // N, blocks, len(available)
     if order == "plane-major":
@@ -183,10 +183,14 @@ def issue(available, blocks, order, credit, cold, result_rate, *, rhs_rate=RHS_P
             if order == "K-major" and group:
                 first = max(first, returns) + feedback_ticks
                 returns = first
+                if result_accesses is not None:
+                    result_accesses.append((returns - feedback_ticks, returns))
                 spilled += RETURN
             first += 1
             if order == "K-major" or group == parts - 1:
                 returns = max(returns, first) + feedback_ticks
+                if result_accesses is not None:
+                    result_accesses.append((returns - feedback_ticks, returns))
                 if order == "K-major" and group < parts - 1:
                     spilled += RETURN
         array_free = first
