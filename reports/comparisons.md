@@ -139,6 +139,12 @@ schedules both 3×3 convolutions and the 1×1 shortcut on a shared matrix
 array. The dedicated reader reduces argument service while both narrow-DMA
 completion times tie the best static shared-port schedules. The spatial
 normalization barrier caps how many cohorts can retain their result at once.
+[Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
+splits physical intake while preserving each lowering's K order.
+With gaps between portions, paid partial dispatch reduces the minimum
+arena for both routes. A continuous input burst gives no such
+opportunity on the serial service. The Winograd sibling dependency
+still prevents completion at 12 KiB.
 [Last-reader arbitration](statistics/2026-12-20-ready-release-arbitration/README.md)
 checks whether observing completion changes which matrix job should run.
 A finite handoff fixture separates visible and hidden notifications.
