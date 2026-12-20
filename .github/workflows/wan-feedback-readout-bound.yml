@@ -1,0 +1,90 @@
+name: Wan feedback readout bound
+
+on:
+    push:
+        branches:
+            - ci/wan-feedback-readout-bound-*
+
+permissions:
+    contents: read
+
+jobs:
+    convolution-overlap:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-feedback-readout-bound.yml
+                      /scripts/wan_feedback_readout_bound.py
+                      /scripts/wan_subframe_last_read.py
+                      /scripts/array_evidence_audit.py
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /requirements.txt
+                      /scripts/audit_convolution_overlap_error.py
+                      /scripts/wan_feedback_readout_bound.py
+                      /scripts/wan_endpoint_projection_reuse.py
+                      /scripts/wan_window_reader_calendar.py
+                      /scripts/replay_wan_retained_packets.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/banked_compact_observer.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/compact_observer_feeder.py
+                      /scripts/compact_variance_observer.py
+                      /scripts/conv_bank_deadlines.py
+                      /scripts/conv_budgeted_issues.py
+                      /scripts/conv_circular_feeder.py
+                      /scripts/conv_finite_format.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/conv_receiver_energy.py
+                      /scripts/learned_column_observer_inputs.py
+                      /scripts/learned_wan_receiver_admission.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/ordered_buffer_flow.py
+                      /scripts/paired_convolution_lowering.py
+                      /scripts/paired_prefix_bound.py
+                      /scripts/parametric_receiver_admission.py
+                      /scripts/receiver_certificate_frontier.py
+                      /scripts/research_log_capsule.py
+                      /scripts/service_duration_frontier.py
+                      /scripts/shift_radius_receivers.py
+                      /scripts/spatial_readout_frontier.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Evaluate bounded continuations of a scheduled feedback word
+              env:
+                  OPENBLAS_NUM_THREADS: "1"
+              run: |
+                  python -m pip install "$(awk '/^numpy==/' requirements.txt)"
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 250s python scripts/wan_feedback_readout_bound.py \
+                    --output results/wan-feedback-readout-bound/result.json
+            - name: Preserve result in job log
+              run: |
+                  git rev-parse HEAD
+                  python scripts/research_log_capsule.py results/wan-feedback-readout-bound
