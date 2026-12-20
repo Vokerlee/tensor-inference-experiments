@@ -727,6 +727,12 @@ ConvNeXt placement can switch near its crossover, but a reserved
 grant leaves no useful early arrival-bit gain. Backing stays
 strongest on SANA at every tested phase.
 
+[Repeated result SRAM grants](statistics/2026-12-20-result-port-burst-contract/README.md)
+tests the same exact routes with a fixed arbitration policy and multiple
+nonpreemptive requests. The ConvNeXt resident route loses its worst-case
+lead at 10 B/tick, retains a certified lead at 16 B/tick, and does not
+transfer the win to wide-DMA SANA.
+
 [Compile-time exclusions](statistics/2026-12-20-graph-deadline-screen/README.md)
 uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the

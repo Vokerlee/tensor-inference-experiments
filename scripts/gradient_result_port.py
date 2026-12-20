@@ -20,6 +20,8 @@ BACKING_RATE = 4
 class TracedCalendar(Calendar):
     """Recover a critical chain including the realized same-port order."""
 
+    trace_native_chain = True
+
     def simulate(self, policy, capture_rows=False):
         result = super().simulate(policy, capture_rows)
         result["critical_chain_ticks"] = self.critical_chain_ticks
@@ -28,6 +30,8 @@ class TracedCalendar(Calendar):
 
     def audit(self, started, finished, work):
         super().audit(started, finished, work)
+        if not self.trace_native_chain:
+            return
         by_resource = defaultdict(list)
         for i, (resource, duration, _, _) in enumerate(self.tasks):
             if duration:

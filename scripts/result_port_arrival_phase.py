@@ -146,10 +146,10 @@ class FrozenService:
         return selected
 
 
-def gradient():
+def gradient(bridge=10):
     path = json.loads(gzip.decompress(GRADIENT.read_bytes()))
     parent = next(r for r in path if r["cohort"] == "primary")
-    menu = next(p for p in parent["profiles"] if p["result_rate"] == 256 and p["bridge"] == 10)
+    menu = next(p for p in parent["profiles"] if p["result_rate"] == 256 and p["bridge"] == bridge)
     rows, _ = exact_source([json.loads(STREAMED.read_bytes())["cohorts"][0]["offset"]])
     source = rows[0]
     prepared = prepare(source)
@@ -166,7 +166,7 @@ def gradient():
                            if row["mode"] == mode and row["best"]["completions_sha256"] == old["completions_sha256"])
         def factory(dma, result, rhs):
             if mode == "result":
-                return GradientBridge(dma, result, rhs, 10, len(source[0]) // PANEL, handoff, old["slots"])
+                return GradientBridge(dma, result, rhs, bridge, len(source[0]) // PANEL, handoff, old["slots"])
             cal = GradientControl(dma, result, rhs)
             cal.lhs_limit = 2
             return cal
