@@ -316,6 +316,12 @@ preparer, bypassing the copied raw staging area. The 256 record
 keeps seven-patch batches at 1.25 MiB while meeting both original
 2 MiB deadlines. The smaller record misses its full-budget target
 at 1.25 MiB, despite beating the ordinary same-cap control.
+[LTX ingress FIFO](statistics/2026-12-20-ltx-nonstallable-ingress/README.md)
+retains the direct K256 capture and charges continuous ingress within
+each batch. At full rate, seven patches already require 737,280 B
+of queue with the 288-row ring. Smaller batches still narrowly
+beat the deadline-ordered concurrent copy control, but lose the
+original 256-pixel capacity and deadline result.
 
 
 [Fixed GRN tail formats](statistics/2026-12-20-grn-fixed-format-tail/README.md)

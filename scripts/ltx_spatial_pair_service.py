@@ -95,7 +95,7 @@ def source_schedule(mode, groups):
     assert len(set(read)) == len(read) and len(set(write)) == len(write)
     if mode != "striped":
         assert set(write).isdisjoint(read)
-    return dict(write_finish=max(write) + 1, copy_finish=time, read=read, ring_bytes=depth * WIDTH)
+    return dict(write_finish=max(write) + 1, copy_finish=time, read=read, write=write, ring_bytes=depth * WIDTH)
 
 
 def raw_peak(events):
@@ -108,7 +108,7 @@ def raw_peak(events):
     return peak * WIDTH
 
 
-def prepare(patches, schedule, groups, transform_ticks, planes, budget):
+def prepare(patches, schedule, groups, transform_ticks, planes, budget, *, admissions=None):
     """Use the earliest finite-credit patch admission in the fixed group order."""
     reservation = Counter()
     read, copy_finish = schedule["read"], schedule["copy_finish"]
@@ -146,6 +146,8 @@ def prepare(patches, schedule, groups, transform_ticks, planes, budget):
                 low = middle + 1
         reservation, times = candidate(low)
         assert raw_peak(reservation) <= budget
+        if admissions is not None:
+            admissions.append(low)
         released = low + copy_finish
         available.append(times)
         time = times[-1]
