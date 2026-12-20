@@ -519,6 +519,13 @@ allow every layout to exchange backing traffic for result-port service
 during the same timed QKV mapping. Complete K moves several passes'
 worth of bytes off DMA. At 32 B/tick its best remaining inventory bound
 still exceeds a feasible K-window calendar after both get the option.
+[Repeated QKV reads with exact storage](statistics/2026-12-20-sana-repeated-qkv-codec/README.md)
+checks reversible records and extends the strongest static tile
+reuse plans. Narrow DMA gains from encoding once with repeated
+decodes. At wide DMA dynamic fallback loses to retimed raw
+retention, while a fixed mixed format and placement can use
+additional arena space to improve the same cut.
+
 [LayerNorm-state rematerialization](statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
 uses the same graph with two readers. The live raw residual and eight
 bytes of FP32 statistics per row suffice to reconstruct the declared
