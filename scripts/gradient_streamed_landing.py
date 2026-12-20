@@ -23,28 +23,43 @@ PARTIAL_WORD = PANEL * 4
 BACKING_RATES = (4, 8, 16, 32)
 
 
-def prepare(source):
+def prepare(source, *, slab_rows=SLAB_ROWS, line_bytes=ALIGNMENT, across_panels=False):
+    assert ROWS % slab_rows == slab_rows % ROWS_PER_PACKET == 0
     raw = packets(source, ROWS_PER_PACKET, PANEL)
     by_slab = defaultdict(list)
-    for packet in raw:
-        pane, = packet.panels
-        by_slab[pane, packet.start // SLAB_ROWS].append(packet)
+    for packet in sorted(raw, key=lambda item: (item.panels[0], item.start)):
+        identity = packet.panels[0], packet.start
+        key = (0, 0) if across_panels else (identity[0], identity[1] // slab_rows)
+        by_slab[key].append(packet)
     lengths = {}
     transferred = {}
     final = {}
     for key, items in by_slab.items():
-        total, sizes, _ = make_slab(items)
+        total, sizes, _ = make_slab(items, line_bytes)
         offset = 0
         for i, (packet, size) in enumerate(zip(items, sizes, strict=True)):
             end = offset + size + 2
-            completed = end // ALIGNMENT * ALIGNMENT if i + 1 < len(items) else total
+            completed = end // line_bytes * line_bytes if i + 1 < len(items) else total
             identity = packet.panels[0], packet.start
             lengths[identity] = size
-            transferred[identity] = completed - offset // ALIGNMENT * ALIGNMENT
+            transferred[identity] = completed - offset // line_bytes * line_bytes
             offset = end
         final[key] = total
         assert sum(transferred[p.panels[0], p.start] for p in items) == total
     return raw, by_slab, lengths, transferred, final
+
+
+def slab_records(slabs, lengths, line_bytes):
+    frame = {}
+    for key, items in slabs.items():
+        offset = 0
+        for index, packet in enumerate(items):
+            identity = packet.panels[0], packet.start
+            end = offset + lengths[identity] + 2
+            frame[identity] = (key, align(end, line_bytes) - align(offset, line_bytes),
+                               index == len(items) - 1)
+            offset = end
+    return frame
 
 
 def backing_layout(order, slots, placement):
@@ -69,44 +84,53 @@ def backing_layout(order, slots, placement):
     raise ValueError("the activation arena cannot even hold the ingress slots")
 
 
-def storage(order, lengths, committed, final, packed, slots, placement):
+def storage(order, lengths, committed, final, packed, slots, placement, *,
+            frames, line_bytes=ALIGNMENT, ordered_lines=False, directory=True):
     if not packed:
         return backing_layout(order, slots, placement)
-    descriptor = align(4 * len(final))
+    descriptor = align(4 * len(final), line_bytes) if directory else 0
+    directory_scratch = descriptor if ordered_lines else 0
     closed = 0
     peak = descriptor
     active = {}
     tails = 0
     for pane, row in order:
-        key = pane, row // SLAB_ROWS
+        key, _, last = frames[pane, row]
         prior = active.get(key, 0)
         # One raw packet, one reserved tail per open slab and the physical
         # transactions just appended coexist until this packet retires.
         activated = prior == 0
         tails += int(activated)
         appending = committed[pane, row]
-        peak = max(peak, descriptor + closed + tails * ALIGNMENT + slots * RAW_BYTES + appending)
+        peak = max(peak, descriptor + directory_scratch + closed + tails * line_bytes
+                   + slots * RAW_BYTES + appending)
         closed += appending
         size = prior + lengths[pane, row] + 2
-        if row % SLAB_ROWS == SLAB_ROWS - ROWS_PER_PACKET:
-            assert final[key] == align(size)
+        if last:
+            assert final[key] == align(size, line_bytes)
             active.pop(key, None)
             tails -= 1
         else:
             active[key] = size
     assert not active and tails == 0 and closed == sum(final.values())
     settled = descriptor + closed
-    return dict(peak=max(peak, settled + 2 * RAW_BYTES), settled=settled, spill_count=0,
+    read_ahead = line_bytes if ordered_lines else 0
+    return dict(peak=max(peak, settled + 2 * RAW_BYTES + read_ahead,
+                         settled + directory_scratch), settled=settled, spill_count=0,
                 spilled=set(), descriptor=descriptor)
 
 
 def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
-                  result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar):
+                  result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
+                  line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True):
     raw, slabs, lengths, committed, final = prepared
     identities = [(packet.panels[0], packet.start) for packet in raw]
     order = sorted(identities) if traversal == "K-major" else identities
     assert set(order) == set(lengths) and len(order) == len(lengths)
-    layout = storage(order, lengths, committed, final, packed, slots, placement)
+    assert directory or ordered_lines and len(slabs) == 1 and traversal == "K-major"
+    frames = slab_records(slabs, lengths, line_bytes)
+    layout = storage(order, lengths, committed, final, packed, slots, placement,
+                     frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory)
     spilled = layout.pop("spilled")
     cal = calendar_type(backing_rate, result_rate, ARGUMENT_RATE)
     cal.rates["local"] = PORT
@@ -116,7 +140,9 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     landed = {}
     forward_slabs = {}
     stats_ready = cal.add("vector", 0, "grn_root_available", ticks=0)
-    descriptors = cal.add("local", layout["descriptor"], "directory_write", stats_ready)
+    descriptors = None
+    if not ordered_lines:
+        descriptors = cal.add("local", layout["descriptor"], "directory_write", stats_ready)
     prior_pane = None
     last_panel = len(source[0]) // PANEL - 1
     retired_prefix = []
@@ -148,12 +174,17 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         fc2_state[row] = partial
         if packed:
             size = lengths[pane, row]
+            key, _, _ = frames[pane, row]
+            owner = None
+            if ordered_lines:
+                owner = release if traversal == "K-major" else forward_slabs.get(key)
             reread = cal.add("local", RAW_BYTES, "retention_encoder_read", prog)
             encode_passes = 2 if size < RAW_BYTES else 1
-            handled = cal.add("vector", 0, "encode_or_raw", reread,
-                              ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
+            handled = cal.add("vector", 0, "encode_or_raw", reread, owner,
+                              ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE)
+                              + control_ticks)
             release = cal.add("local", committed[pane, row], "slab_append", handled, descriptors)
-            forward_slabs[pane, row // SLAB_ROWS] = release
+            forward_slabs[key] = release
         elif (pane, row) in spilled:
             local = cal.add("local", RAW_BYTES, "raw_spill_read", prog)
             release = cal.add(spill_port, RAW_BYTES, "raw_spill", local)
@@ -167,6 +198,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     # A possible future gradient is not available before the exact
     # forward cut. The horizon between phases is excluded for all paths.
     late_ready = cal.join(retired_prefix[-1], *fc2_state.values())
+    if packed and ordered_lines:
+        late_ready = cal.add("local", layout["descriptor"], "directory_write", late_ready)
     index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
     gradient_weights = cal.add("argument", RHS_BYTES, "gradient_rhs_stage", index_ready)
     prog = cal.add("matrix", RHS_BYTES, "gradient_program", gradient_weights, prog)
@@ -174,25 +207,20 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     for pane in range(last_panel + 1):
         staged = []
         if packed:
-            for slab in range(ROWS // SLAB_ROWS):
-                key = pane, slab
-                offset = 0
-                for packet in slabs[key]:
-                    size = lengths[pane, packet.start]
-                    end = offset + size + 2
-                    # Fetch each 32-byte line once. Keep one encoded record
-                    # and one decoded record in scratch, serializing their
-                    # reuse through consumption by the gradient assembler.
-                    physical = align(end) - align(offset)
-                    offset = end
-                    ready = cal.add("local", physical, "slab_read", stage_free, index_ready,
-                                    forward_slabs[key], decode_free)
-                    if size < RAW_BYTES:
-                        ready = cal.add("vector", 0, "decode_packet", ready,
-                                        ticks=ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
-                    decode_free = cal.add("argument", RAW_BYTES, "gradient_operand_stage", ready)
-                    staged.append(decode_free)
-                assert align(offset) == final[key]
+            # Each physical line is fetched once. A suffix already fetched
+            # stays in read-ahead scratch even when the consumer changes K.
+            for row in range(0, ROWS, ROWS_PER_PACKET):
+                key, physical, _ = frames[pane, row]
+                size = lengths[pane, row]
+                ready = cal.add("local", physical, "slab_read", stage_free, index_ready,
+                                forward_slabs[key], decode_free)
+                if size < RAW_BYTES:
+                    ready = cal.add("vector", 0, "decode_packet", ready,
+                                    ticks=ticks(PANEL * ROWS_PER_PACKET, LANE_RATE) + control_ticks)
+                elif control_ticks:
+                    ready = cal.add("vector", 0, "decode_raw_header", ready, ticks=control_ticks)
+                decode_free = cal.add("argument", RAW_BYTES, "gradient_operand_stage", ready)
+                staged.append(decode_free)
         else:
             for row in range(0, ROWS, ROWS_PER_PACKET):
                 key = pane, row
