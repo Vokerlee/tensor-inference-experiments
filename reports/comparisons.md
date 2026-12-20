@@ -194,6 +194,11 @@ changes predicted completion but leaves the winning placement and
 dispatch priority fixed on each port profile. A priced fork after
 a shared early checkpoint sees the near-fence request and still
 picks the same continuation.
+[Result slot released by a neighboring reader](statistics/2026-12-20-sdxl-result-slot-credit/README.md)
+changes which SDXL checkpoint placement wins at 128 B/tick.
+A bounded wait preserves the early benefit, but late release
+makes the causal policy lose to a common static strategy
+on an equal fixture mix.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum

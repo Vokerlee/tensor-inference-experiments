@@ -53,18 +53,34 @@ class QueueCalendar(TailCalendar):
             self.markers["observed_dma_ticks"] = pending
 
 
+class CreditCalendar(TailCalendar):
+    """Audit the neighbor's last read and the second allocation boundary."""
+
+    def audit(self, started, finished, work):
+        super().audit(started, finished, work)
+        for i, (_, _, name, _) in enumerate(self.tasks):
+            if name in ("neighbor_last_read", "credit_guard", "credit_decision", "second_result_credit"):
+                self.markers[name] = (started[i], finished[i])
+            if name == "credit_guard":
+                cutoff = finished[i]
+                history = [(self.tasks[j][:3], started[j], finished[j] if finished[j] <= cutoff else None)
+                           for j in range(i) if started[j] < cutoff and self.tasks[j][0] != "clock"]
+                self.markers["credit_prefix_sha256"] = sha256(str(history).encode()).hexdigest()
+
+
 def queue_arrival(cal, dependency, traffic):
     # A ready descriptor takes the same exclusive DMA as model operands.
     cal.add("dma", traffic, "shared_dma", dependency)
 
 
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
-           compact=False, *, probe=None, priorities=PRIORITIES):
+           compact=False, *, probe=None, priorities=PRIORITIES, credit=None):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
     assert prefix == 9
-    cal = configure(dma, reader=0, calendar_type=QueueCalendar if probe else TailCalendar)
+    cal = configure(dma, reader=0, calendar_type=credit.calendar if credit else QueueCalendar if probe else TailCalendar)
+    neighbor_release = credit.release(cal) if credit else None
     array = Projection(cal, reader=0)
     first_root = cal.add("vector", 0, "first_stats", ticks=0)
     if probe and probe["arrival"] == "entry":
@@ -88,6 +104,17 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             guard = cal.add("vector", 0, "admission_guard", result_free,
                             ticks=probe["observation_ticks"])
             producer_free = result_free = guard
+        if credit and last_producer and credit.inspect:
+            guard = cal.add("vector", 0, "credit_guard", producer_free, ticks=credit.inspect)
+            producer_free = guard
+            result_free = cal.join(result_free, guard)
+        if credit and last_producer and credit.hold:
+            # The next producer can load operands while the credit is
+            # pending. Matrix issue and local result writes wait for dispatch.
+            cal.rates["credit_clock"] = 1
+            hold = cal.add("credit_clock", 0, "credit_decision", guard, ticks=credit.hold)
+            result_free = cal.join(result_free, hold)
+            guard = hold
         if early_shortcut and i == tails - 1:
             raw_skip = layout(cal, SOURCE_CHANNELS, False, producer_free, "early_skip")
             cached_shortcut = array.contract(SOURCE_CHANNELS, CONV_CHANNELS, TILE, raw_skip, shortcut=True,
@@ -95,8 +122,10 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             producer_free = cached_shortcut
         if i in admissions:
             tile = admissions.index(i)
-            checkpoint = early_checkpoint(cal, array, cal.join(first[tile], guard) if guard is not None
-                                          else first[tile], prefix, spilled[tile])
+            source = cal.join(first[tile], guard) if guard is not None else first[tile]
+            if credit and tile == 1 and not any(spilled):
+                source = cal.add("vector", 0, "second_result_credit", source, neighbor_release, ticks=0)
+            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile])
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -166,6 +195,11 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     assert not (spilled and len(spilled) == 2 and spilled == (True, False))
     result_peak = max(producer_peak, output_peak, TILE * CONV_CHANNELS * 2 + restore_pad)
     assert result_peak <= RESULT_CAPACITY
+    if credit:
+        peak_while_leased = output_peak if parked <= PARTIAL_BYTES else output_peak - PARTIAL_BYTES + TILE * PACKED_WORD
+        producer_while_leased = producer_peak - PARTIAL_BYTES if parked > PARTIAL_BYTES else producer_peak
+        if max(peak_while_leased, producer_while_leased, TILE * CONV_CHANNELS * 2 + restore_pad) > credit.base_capacity:
+            return None
 
     assert cal.bytes["checkpoint_spill"] == cal.bytes["checkpoint_reload"] == sum(spilled) * PARTIAL_BYTES
     expected = tails * (9 * SOURCE_CHANNELS // PANEL) + OUTPUTS * (len(contract["panels"]) * 2
