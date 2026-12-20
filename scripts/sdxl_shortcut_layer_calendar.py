@@ -25,8 +25,8 @@ def steps(size, chunk=CHUNK):
     return [min(chunk, size - start) for start in range(0, size, chunk)]
 
 
-def configure(dma, reader):
-    cal = Calendar(dma, 256, 256)
+def configure(dma, reader, calendar_type=Calendar):
+    cal = calendar_type(dma, 256, 256)
     cal.rates["argument"] = 256
     cal.rates["reader"] = reader if reader else 256
     return cal
@@ -92,7 +92,7 @@ class Projection:
         return completion
 
 
-def replay(cut, dma, reader, cap, placement, order, late_first):
+def replay(cut, dma, reader, cap, placement, order, late_first, *, calendar_type=Calendar):
     k, n = cut["k"], cut["n"]
     early, pre_kept, raw_kept = (placement[x] for x in ("early", "projected_resident", "raw_resident"))
     late = TILE - early
@@ -100,7 +100,7 @@ def replay(cut, dma, reader, cap, placement, order, late_first):
     assert 0 <= pre_kept <= early <= TILE and 0 <= raw_kept <= late
     reserved = pre_kept * projected + raw_kept * raw
     assert reserved <= cap
-    cal = configure(dma, reader)
+    cal = configure(dma, reader, calendar_type)
     proj = Projection(cal, reader)
 
     # This predecessor stands for the global first normalization statistics.
@@ -148,7 +148,8 @@ def replay(cut, dma, reader, cap, placement, order, late_first):
     early_spill = cal.add("dma", (early - pre_kept) * projected, "projected_spill", early_done)
     # At full-layer scope the remaining cohorts contribute to this fence. The
     # selected cohort may not release either persistent representation yet.
-    fence = cal.join(main_pre_spill, updated_stats, early_local, early_spill, raw_store)
+    fence = cal.add("vector", 0, "spatial_fence", main_pre_spill, updated_stats,
+                    early_local, early_spill, raw_store, ticks=0)
 
     conv2_input = layout(cal, n, True, fence, "norm2")
     normalized2 = cal.add("vector", HALO * HALO * projected, "norm2_silu", conv2_input,
