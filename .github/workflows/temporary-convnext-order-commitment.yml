@@ -1,0 +1,28 @@
+name: ConvNeXt order commitment audit
+on:
+    push:
+        branches: [verify/convnext-order-commitment-20261220]
+permissions:
+    contents: read
+jobs:
+    audit:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/check_convnext_order_commitment.py
+                      /reports/statistics/2026-12-20-convnext-overlapping-retention/*.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  ulimit -v 262144
+                  timeout 20s python3 scripts/check_convnext_order_commitment.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: order-commitment
+                  path: /tmp/result.json
