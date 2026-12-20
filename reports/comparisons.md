@@ -502,6 +502,11 @@ two compiled recipes chosen from the first frame. The rule reaches
 the faster exact finish on the held spans at 16 KiB. A suffix
 change with identical initial observation defeats the rule, while
 a different shared early state leaves both logical finishes reachable.
+[Wan second-frame guard](statistics/2026-12-20-wan-second-frame-guard/README.md)
+shares two initial addresses and charges an observer after each
+landing. It distinguishes the same observer cost on or off the
+packing critical path, a conditional address envelope, and a
+two-frame prefix that still hides a consequential suffix.
 [Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
 checks the previously missing late-sized records. A one-byte
 carry repairs exact gradient assembly, while total live payload
