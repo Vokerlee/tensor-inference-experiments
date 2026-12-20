@@ -1088,6 +1088,12 @@ lease for all 448 cohorts under ideal codec service. The storage and
 address result is conditional on the record-size contract and moving
 source compaction before the join.
 
+[Early SANA projection omission](statistics/2026-12-20-sana-early-projection-omission/README.md)
+checks the gate before projection and even grants actual future
+outputs to the omission decision. No sampled row can drop an N128
+panel under either declared budget. A fixed mean substitute also
+fails the held control at that granularity.
+
 The [SANA partial-result replay](statistics/2026-12-20-sana-skip-prefix-window/README.md)
 checks an already scheduled observation and the actual last-read
 window for its skip operand. The prefix and suffix data arrive
