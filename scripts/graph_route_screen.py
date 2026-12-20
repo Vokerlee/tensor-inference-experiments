@@ -46,7 +46,7 @@ def calibration_grn():
         for case in block["cases"]:
             if not case["charge"] or case["copied"] or case["plan"] not in (["wide"], ["wide", "wide"]):
                 continue
-            window = {2: 19, 8: 73}[case["roots"]]
+            window = {2: 73, 8: 19}[case["roots"]]
             count = len(case["plan"])
             work = [(0, one + case["switch"]), *((0, one) for _ in range(count - 1))]
             floor = bound(work)
