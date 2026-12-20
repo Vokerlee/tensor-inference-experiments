@@ -154,6 +154,11 @@ compares early K128 issue with early preparation, early shortcut orders
 and a full barrier on one shared array. A resident nine-block prefix
 improves the modeled tail with unchanged resource work. A one-block
 prefix has little or no advantage in the tested schedules.
+[Multiple SDXL prefixes at one spatial fence](statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md)
+checks whether two exact continuations can share the result arena and
+improve on the one-prefix schedule. Ordered BF16 compaction makes
+the resident pair fit. A single prefix wins at 32 B/tick, while a
+resident pair wins at 128 and 256 B/tick in the tested windows.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
