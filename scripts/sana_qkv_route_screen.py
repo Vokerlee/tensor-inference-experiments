@@ -44,14 +44,47 @@ def lower_finish(tasks, accesses, earliest, endpoints):
     floors = {port: bound([(earliest_start, duration) for earliest_start, _, duration in work])
               for port, work in jobs.items()}
     detailed = {port: mandatory_window(work) for port, work in jobs.items()}
-    first = max(chain, *floors.values())
-    refined = max(first, *detailed.values())
+    first = max((chain, *floors.values()))
+    refined = max((first, *detailed.values()))
     return dict(first=first, refined=refined, chain=chain, refinements=detailed)
 
 
+
+def complete_phases(tasks, accesses):
+    """Add phase bounds only across joins that order all positive-duration work."""
+    cuts = [0]
+    for i, (_, ticks, _, parents) in enumerate(tasks):
+        if ticks or i == 0 or len(parents) != i:
+            continue
+        assert set(parents) == set(range(i))
+        released = {i}
+        for j in range(i + 1, len(tasks)):
+            if any(parent in released for parent in tasks[j][3]):
+                released.add(j)
+            elif tasks[j][1]:
+                break
+        else:
+            cuts.append(i)
+    cuts.append(len(tasks))
+    phases = []
+    for lo, hi in zip(cuts, cuts[1:]):
+        local = []
+        earliest = []
+        sinks = set(range(hi - lo))
+        for resource, duration, name, parents in tasks[lo:hi]:
+            deps = [p - lo for p in parents if p >= lo]
+            sinks.difference_update(deps)
+            local.append((resource, duration, name, deps))
+            earliest.append(duration + max((earliest[p] for p in deps), default=0))
+        ports = {i-lo: value for i, value in accesses.items() if lo <= i < hi}
+        phases.append(lower_finish(local, ports, earliest, tuple(sorted(sinks))))
+    return phases
+
+
 class ScreenCalendar(QKVTrace):
-    def __init__(self, quota, route):
+    def __init__(self, quota, route, use_phases=False):
         super().__init__(quota, route)
+        self.use_phases = use_phases
         self.endpoints = None
         self.floors = None
 
@@ -74,6 +107,12 @@ class ScreenCalendar(QKVTrace):
                 earliest.append(duration + max((earliest[parent] for parent in parents), default=0))
             self.floors = {k: lower_finish(self.tasks, self.exclusive_accesses, earliest, nodes)
                            for k, nodes in self.endpoints.items()}
+            if self.use_phases:
+                phases = complete_phases(self.tasks, self.exclusive_accesses)
+                final = self.floors["final"]
+                final["phases"] = [phase["refined"] for phase in phases]
+                final["unphased"] = final["refined"]
+                final["refined"] = max(final["refined"], sum(final["phases"]))
         reading = super().simulate(policy, capture_rows)
         finished = self.traces[policy][1]
         observed = {k: max(finished[i] for i in nodes) for k, nodes in self.endpoints.items()}
@@ -111,7 +150,7 @@ def models(parent, architecture, receiver, mode):
             protocol = ROUTES.get(route)
             if protocol is None:
                 protocol = {"rhs_chunk": 32768, "lhs_first": True} if route.endswith("_lhs") else {}
-            cal = ScreenCalendar(original["quota"], protocol)
+            cal = ScreenCalendar(original["quota"], protocol, use_phases=mode == "phases")
             limit = GROUP_LIMITS.get(route)
             policy = PRIORITIES if mode == "verify" or route == "bulk" else ("fifo",)
             record = realize_fit(shape, make_fit(shape, recipes[label], original["quota"], False),
@@ -170,7 +209,7 @@ def compare(records, deadline):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("forecast", "verify"), required=True)
+    parser.add_argument("--mode", choices=("forecast", "verify", "phases"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     reports = {p.parent.name: digest(p) for p in (COHORT, ARCHIVE, PARENT)}
