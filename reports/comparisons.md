@@ -343,6 +343,12 @@ benefit from the existing fanout instead.
 
 
 
+[SANA residual calendar commitment](statistics/2026-12-21-sana-reader-calendar-commitment/README.md)
+checks paired ready times with a single mapping. The only pair that
+meets both deadlines uses the same fixed reserved tick for either
+arrival. Faster notification does not cure the other pairs' individually
+infeasible reader deadlines.
+
 [Wan port readiness](statistics/2026-12-20-wan-port-readiness/README.md)
 separates input bank access from arithmetic and result service.
 On continuous writes, portions reduce finish time only when the

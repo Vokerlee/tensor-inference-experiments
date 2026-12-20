@@ -65,7 +65,8 @@ class ReusableAddresses:
 
 def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *,
               live_limit=None, optional_skip_read=None, skip_capture=None, capture_slot=False,
-              address_plan=None, deadline=None, late_deadline=None, bank_capacity=None):
+              address_plan=None, deadline=None, late_deadline=None, bank_capacity=None,
+              branch_tick=None, reserved_reader=None):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -98,13 +99,29 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
         panel = None
     if late_deadline is not None:
         assert not first and earliest <= late_deadline
+    if branch_tick is not None:
+        assert not first and deadline is not None and 0 <= branch_tick <= earliest
+    if reserved_reader is not None:
+        reserve_ticks, transfer = reserved_reader
+        assert transfer in ("bank", "saved") and bool(skip_capture) == (transfer == "saved")
+        assert earliest == late_deadline == max(reserve_ticks)
+    else:
+        reserve_ticks, transfer = (), None
     start = (0, 0, (0,) * ROWS, first, False)
     end = (count, count, (PANELS if drains else 0,) * ROWS, True, False)
     layers = [{start: None}]
+    origins = {start: 0}
+    boundary = ()
+    successful_origins = 0
     bound = count * 4 * interval + (0 if first else earliest)
     for tick in range((bound if deadline is None else min(deadline, bound)) + 1):
         layer = layers[-1]
-        if end in layer:
+        if tick == branch_tick:
+            boundary = tuple(layer)
+            origins = {state: 1 << index for index, state in enumerate(boundary)}
+        if branch_tick is not None and end in layer:
+            successful_origins |= origins[end]
+        if branch_tick is None and end in layer:
             events = []
             state = end
             for previous in reversed(layers[1:]):
@@ -112,12 +129,21 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                 events.append(events_at_tick)
             events.reverse()
             break
-        if not layer:
+        if not layer and branch_tick is None:
             return dict(**configuration, feasible=False)
         arrived = bisect_right(arrivals, tick)
         next_layer = {}
+        next_origins = {}
+
+        def add_transition(after, previous, actions):
+            next_layer.setdefault(after, (previous, actions))
+            if branch_tick is not None:
+                next_origins[after] = next_origins.get(after, 0) | origins[previous]
+
         for state in layer:
             read, write, drain, extra_done, held = state
+            if transfer == "saved" and tick in reserve_ticks and not held and not extra_done:
+                continue
             if late_deadline is not None and tick > late_deadline and not extra_done:
                 continue
             if arrived - read > queue_limit:
@@ -160,6 +186,10 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                                         actions + [("drain", index)]))
             for do_read, do_write, after, actions in options:
                 prefix = (read + do_read, write + do_write, after)
+                occupied = {bank[i] if op == "read" else output[i] for op, i in actions}
+                if tick in reserve_ticks and (transfer == "bank" and bank[panel] in occupied
+                                              or transfer == "saved" and do_write):
+                    continue
                 if bank_capacity is not None and not bank_capacity(write, *prefix):
                     continue
                 pending = prefix[0] - prefix[1]
@@ -167,24 +197,26 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                 keep = held or fanout
                 captured = actions + [("capture_fanout", panel)] if fanout else actions
                 if pending + (keep and not capture_slot) <= staging:
-                    next_layer.setdefault((*prefix, extra_done, keep), (state, captured))
+                    add_transition((*prefix, extra_done, keep), state, captured)
                 if extra_done:
                     continue
-                occupied = {bank[i] if op == "read" else output[i] for op, i in actions}
                 unoverwritten = not alias or prefix[1] <= panel
                 bank_ready = unoverwritten and bank[panel] not in occupied
                 if skip_capture == "copy" and not held and bank_ready:
                     if pending + (not capture_slot) <= staging:
-                        next_layer.setdefault((*prefix, False, True), (state, actions + [("capture_read", panel)]))
+                        add_transition((*prefix, False, True), state, actions + [("capture_read", panel)])
                 if tick >= earliest:
                     if held and not do_write:
                         # The late register read and residual write use
                         # the same staging output selector.
-                        next_layer.setdefault((*prefix, True, False), (state, actions + [("late_saved", panel)]))
+                        add_transition((*prefix, True, False), state, actions + [("late_saved", panel)])
                     elif not keep and bank_ready:
-                        next_layer.setdefault((*prefix, True, False), (state, actions + [("late_skip", panel)]))
+                        add_transition((*prefix, True, False), state, actions + [("late_skip", panel)])
         layers.append(next_layer)
+        origins = next_origins
     else:
+        if branch_tick is not None:
+            return {state for index, state in enumerate(boundary) if successful_origins & (1 << index)}
         if deadline is not None:
             return dict(**configuration, feasible=False)
         raise ValueError("modeled cohort failed to finish within the bound")
