@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from gradient_addressed_bridge import AddressedBridge, Measured, PANEL, STREAMED, make_calendar, prepare, exact_source
+from gradient_streamed_landing import independent_source
 from sana_qkv_coupled_transfer import (
     CoupledCalendar, INPUT, MODES, PARENT, REPORTS, RETAINED, TIMED, TILE,
     Shape, build_calendar, coupled_schedule, phased_tail,
@@ -146,17 +147,21 @@ class FrozenService:
         return selected
 
 
-def gradient(bridge=10):
+def gradient(bridge=10, *, cohort="primary"):
     path = json.loads(gzip.decompress(GRADIENT.read_bytes()))
-    parent = next(r for r in path if r["cohort"] == "primary")
+    parent = next(r for r in path if r["cohort"] == cohort)
     menu = next(p for p in parent["profiles"] if p["result_rate"] == 256 and p["bridge"] == bridge)
-    rows, _ = exact_source([json.loads(STREAMED.read_bytes())["cohorts"][0]["offset"]])
-    source = rows[0]
+    if cohort == "primary":
+        rows, _ = exact_source([json.loads(STREAMED.read_bytes())["cohorts"][0]["offset"]])
+        source = rows[0]
+    else:
+        assert cohort == "independent"
+        source, _ = independent_source()
     prepared = prepare(source)
     controls = {"packed": menu["controls"]["packed"], "dma": menu["controls"]["dma"], "result": menu["best"]}
     archive = json.loads(gzip.decompress(GRADIENT_HANDOFF.read_bytes()))
     archived = next(row for row in archive["studies"] if
-                    (row["cohort"], row["result_rate"], row["dma"], row["lhs_slots"]) == ("primary", 256, 4, 2))
+                    (row["cohort"], row["result_rate"], row["dma"], row["lhs_slots"]) == (cohort, 256, 4, 2))
     plans = {}
     milestones = {}
     for mode, old in controls.items():

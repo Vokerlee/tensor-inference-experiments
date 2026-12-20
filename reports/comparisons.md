@@ -1123,6 +1123,13 @@ nonpreemptive requests. The ConvNeXt resident route loses its worst-case
 lead at 10 B/tick, retains a certified lead at 16 B/tick, and does not
 transfer the win to wide-DMA SANA.
 
+[Resumable result SRAM grants](statistics/2026-12-20-gradient-bounded-grants/README.md)
+transfer the bounded Wan grant to both ConvNeXt operands with
+the same result-port payload and either one or two setups.
+The best addressed route recovers 12 ticks only when an
+early request would otherwise delay late reads. The other
+settings tie or favor the contiguous grant.
+
 [Result and argument SRAM grants](statistics/2026-12-20-dual-sram-grants/README.md)
 adds matched recurring requests at the other endpoint. At 16 B/tick
 the ConvNeXt choice survives. Aligning the grants minimizes total
