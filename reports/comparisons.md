@@ -176,6 +176,11 @@ The fused route preserves the narrow-DMA fence and final deadline.
 At faster DMA it reaches the final output earlier while missing
 the fence. Serial map allocation at 32 MiB preserves both early
 outputs at a 0.71% lower final time.
+[Normalization state words](statistics/2026-12-20-normalization-state-words/README.md)
+checks finite reconstruction separately from the banked schedule.
+Saved FP32 statistics preserve a controlled GroupNorm operand and
+the native LTX SiLU words. Changing source membership or the
+intermediate BF16 boundaries breaks the equality.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform

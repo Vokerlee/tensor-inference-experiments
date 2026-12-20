@@ -1,0 +1,289 @@
+{
+  "status": "complete",
+  "prior_sha256": "7b21644d90b73b832706b7a92c2102049c77da306bb2c1cfd4fc8c65b72b34db",
+  "source": {
+    "repository": "Lightricks/LTX-Video-0.9.7-dev",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "lfs_oid": "3419989c7059923ee4134b858e0511d0b294a7c88b7745169763b37ebc4db7f0",
+    "header_sha256": "8d324d83e4a686ca72ad474eddd77e54b18d37d2feb6d3cf19e97ec0c0ab78f3",
+    "ranges": [
+      {
+        "name": "decoder.mid_block.time_embedder.timestep_embedder.linear_1.weight",
+        "slice": [
+          573740536,
+          575837687
+        ],
+        "bytes": 2097152,
+        "sha256": "06043052966f6336326c85ff3e2023e747e9aeb3b7e0ba10bc1123485f07cd18"
+      },
+      {
+        "name": "decoder.mid_block.time_embedder.timestep_embedder.linear_1.bias",
+        "slice": [
+          573732344,
+          573740535
+        ],
+        "bytes": 8192,
+        "sha256": "f8890e2af39b6f0ec8f48fd9ad18f19b43346fbfc234fd1c89262d4e4c23967c"
+      },
+      {
+        "name": "decoder.mid_block.time_embedder.timestep_embedder.linear_2.weight",
+        "slice": [
+          575845880,
+          592623095
+        ],
+        "bytes": 16777216,
+        "sha256": "77f44ad8c4d5baad58cb951055b4c0b12dcec4d2ea060704c72d11f21026cd64"
+      },
+      {
+        "name": "decoder.mid_block.time_embedder.timestep_embedder.linear_2.bias",
+        "slice": [
+          575837688,
+          575841783
+        ],
+        "bytes": 4096,
+        "sha256": "69623ca2a907e0be29900318301e07b6537dc1c2147129c7d2071567a385cf93"
+      },
+      {
+        "name": "decoder.mid_block.resnets.0.scale_shift_table",
+        "slice": [
+          120690168,
+          120694263
+        ],
+        "bytes": 4096,
+        "sha256": "977c898c0796cfabc4fac47af79a6171803c8b0e65ce272a38f1c3b03ba69ded"
+      },
+      {
+        "name": "decoder.mid_block.resnets.1.scale_shift_table",
+        "slice": [
+          233948664,
+          233952759
+        ],
+        "bytes": 4096,
+        "sha256": "e0fb56845cb1b148c035b74ba88158822254ee8b9ce21248e27937a9b3dccbf2"
+      }
+    ]
+  },
+  "slices_bytes": 18894848,
+  "records": [
+    {
+      "resolution": 128,
+      "cut": "matrix_to_silu",
+      "native_control": {
+        "words": 32768,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      },
+      "cases": {
+        "existing_replay": {
+          "words": 32768,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_fp32": {
+          "words": 32768,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_bf16": {
+          "words": 32768,
+          "changed": 5220,
+          "rows_changed": 32,
+          "relative": 0.0036429669074629933,
+          "max_absolute": 0.078125
+        },
+        "omit_rms_bf16": {
+          "words": 32768,
+          "changed": 5796,
+          "rows_changed": 32,
+          "relative": 0.003395194430258865,
+          "max_absolute": 0.0625
+        },
+        "fuse_affine": {
+          "words": 32768,
+          "changed": 8547,
+          "rows_changed": 32,
+          "relative": 0.0032097765047637847,
+          "max_absolute": 0.046875
+        },
+        "other_position": {
+          "words": 32768,
+          "changed": 31854,
+          "rows_changed": 32,
+          "relative": 0.134005359014984,
+          "max_absolute": 1.09375
+        }
+      }
+    },
+    {
+      "resolution": 128,
+      "cut": "residual_to_silu",
+      "native_control": {
+        "words": 32768,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      },
+      "cases": {
+        "existing_replay": {
+          "words": 32768,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_fp32": {
+          "words": 32768,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_bf16": {
+          "words": 32768,
+          "changed": 5574,
+          "rows_changed": 32,
+          "relative": 0.0036094372292400766,
+          "max_absolute": 0.0234375
+        },
+        "omit_rms_bf16": {
+          "words": 32768,
+          "changed": 5910,
+          "rows_changed": 32,
+          "relative": 0.00357431466429764,
+          "max_absolute": 0.03125
+        },
+        "fuse_affine": {
+          "words": 32768,
+          "changed": 8677,
+          "rows_changed": 32,
+          "relative": 0.003384686163681497,
+          "max_absolute": 0.03125
+        },
+        "other_position": {
+          "words": 32768,
+          "changed": 31669,
+          "rows_changed": 32,
+          "relative": 0.15742352668219783,
+          "max_absolute": 0.609375
+        }
+      }
+    },
+    {
+      "resolution": 256,
+      "cut": "matrix_to_silu",
+      "native_control": {
+        "words": 131072,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      },
+      "cases": {
+        "existing_replay": {
+          "words": 131072,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_fp32": {
+          "words": 131072,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_bf16": {
+          "words": 131072,
+          "changed": 23440,
+          "rows_changed": 125,
+          "relative": 0.0036667777092727013,
+          "max_absolute": 0.078125
+        },
+        "omit_rms_bf16": {
+          "words": 131072,
+          "changed": 23389,
+          "rows_changed": 128,
+          "relative": 0.0034191296581105226,
+          "max_absolute": 0.0625
+        },
+        "fuse_affine": {
+          "words": 131072,
+          "changed": 34127,
+          "rows_changed": 128,
+          "relative": 0.0032781193509159594,
+          "max_absolute": 0.046875
+        },
+        "other_position": {
+          "words": 131072,
+          "changed": 128043,
+          "rows_changed": 128,
+          "relative": 0.19972716803224677,
+          "max_absolute": 2.234375
+        }
+      }
+    },
+    {
+      "resolution": 256,
+      "cut": "residual_to_silu",
+      "native_control": {
+        "words": 131072,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      },
+      "cases": {
+        "existing_replay": {
+          "words": 131072,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_fp32": {
+          "words": 131072,
+          "changed": 0,
+          "rows_changed": 0,
+          "relative": 0.0,
+          "max_absolute": 0.0
+        },
+        "saved_bf16": {
+          "words": 131072,
+          "changed": 22985,
+          "rows_changed": 128,
+          "relative": 0.003880944710586781,
+          "max_absolute": 0.046875
+        },
+        "omit_rms_bf16": {
+          "words": 131072,
+          "changed": 23704,
+          "rows_changed": 128,
+          "relative": 0.003616941618391869,
+          "max_absolute": 0.046875
+        },
+        "fuse_affine": {
+          "words": 131072,
+          "changed": 35452,
+          "rows_changed": 128,
+          "relative": 0.0033966748090344095,
+          "max_absolute": 0.03125
+        },
+        "other_position": {
+          "words": 131072,
+          "changed": 125782,
+          "rows_changed": 128,
+          "relative": 0.2083540358821356,
+          "max_absolute": 1.1875
+        }
+      }
+    }
+  ]
+}

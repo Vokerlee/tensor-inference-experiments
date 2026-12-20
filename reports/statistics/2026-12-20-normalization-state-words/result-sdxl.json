@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "source_trace_sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+  "seed": 12020,
+  "shape": [
+    4,
+    512,
+    8,
+    8
+  ],
+  "group_count": 32,
+  "output_rows": 36,
+  "contraction": [
+    4608,
+    12
+  ],
+  "cases": {
+    "saved_fp32": {
+      "operand": {
+        "words": 663552,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      },
+      "receiver_error": 0.0,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      }
+    },
+    "saved_bf16": {
+      "operand": {
+        "words": 663552,
+        "changed": 134683,
+        "rows_changed": 144,
+        "relative": 0.0022821020690509133,
+        "max_absolute": 0.046875
+      },
+      "receiver_error": 0.002511025653487984,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 923,
+        "rows_changed": 144,
+        "relative": 0.0033609329687751296,
+        "max_absolute": 0.125
+      }
+    },
+    "omit_norm_bf16": {
+      "operand": {
+        "words": 663552,
+        "changed": 166315,
+        "rows_changed": 144,
+        "relative": 0.0030519673315724965,
+        "max_absolute": 0.03125
+      },
+      "receiver_error": 0.003391698504670932,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 1040,
+        "rows_changed": 144,
+        "relative": 0.004048052735998821,
+        "max_absolute": 0.125
+      }
+    },
+    "affine_fma": {
+      "operand": {
+        "words": 663552,
+        "changed": 9,
+        "rows_changed": 9,
+        "relative": 8.690452791106843e-07,
+        "max_absolute": 0.00048828125
+      },
+      "receiver_error": 8.290310441291764e-07,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      }
+    },
+    "expand_centering": {
+      "operand": {
+        "words": 663552,
+        "changed": 11,
+        "rows_changed": 11,
+        "relative": 8.695216947967492e-07,
+        "max_absolute": 0.00048828125
+      },
+      "receiver_error": 8.29572269398906e-07,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 0,
+        "rows_changed": 0,
+        "relative": 0.0,
+        "max_absolute": 0.0
+      }
+    },
+    "other_tile": {
+      "operand": {
+        "words": 663552,
+        "changed": 647540,
+        "rows_changed": 144,
+        "relative": 0.3557262544750272,
+        "max_absolute": 2.015625
+      },
+      "receiver_error": 0.3789295262060894,
+      "receiver_bf16": {
+        "words": 1728,
+        "changed": 1721,
+        "rows_changed": 144,
+        "relative": 0.37900091392969026,
+        "max_absolute": 14.0
+      }
+    }
+  }
+}
