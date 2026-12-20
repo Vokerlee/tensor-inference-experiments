@@ -1,0 +1,35 @@
+name: SDXL late binding of conflicting checkpoint returns
+on:
+    push:
+        branches: [verify/sdxl-late-tail-binding-run-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                tails: [2, 4]
+                dma: [32, 128]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/statistics/2026-12-20-sdxl-result-slot-credit/result.json.gz
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+                      /scripts/
+            - name: Replay capacity credit with exact copied source ranges
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sdxl_late_tail_binding.py --dma "${{ matrix.dma }}" --tails ${{ matrix.tails }} --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: sdxl-${{ matrix.dma }}-${{ matrix.tails }}
+                  path: /tmp/result.json
