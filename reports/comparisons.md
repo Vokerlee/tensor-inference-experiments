@@ -256,6 +256,14 @@ checks cyclic placement, compile-assigned free slots and a shared
 raw/result arena. A ring matches arbitrary raw slot selection in
 both lowerings. Sharing the raw and result pools saves 512 B in
 Winograd at unchanged completion.
+[Wan final physical capture](statistics/2026-12-20-wan-last-capture-release/README.md)
+retires a source portion after its final stripe enters bounded operand
+staging, preserving future readers. In paced Winograd this moves a
+release before an intake without reducing the 12.5 KiB requirement.
+On continuous writes, the stripe feed at 14.25 KiB meets the final
+target and misses the first output by one tick. Charging a full
+operand burst leaves no feasible calendar at either original cap.
+
 
 [Wan port readiness](statistics/2026-12-20-wan-port-readiness/README.md)
 separates input bank access from arithmetic and result service.
