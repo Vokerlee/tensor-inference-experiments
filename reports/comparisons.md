@@ -606,6 +606,10 @@ shares two initial addresses and charges an observer after each
 landing. It distinguishes the same observer cost on or off the
 packing critical path, a conditional address envelope, and a
 two-frame prefix that still hides a consequential suffix.
+[Wan common-prefix work bound](statistics/2026-12-20-wan-prefix-work-bound/README.md)
+tests the same compiler decision before two possible frame continuations.
+Separate intake windows add no exclusions. Mandatory backing on the next
+intake rules out additional shared prefix states at both tested capacities.
 [Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
 checks the previously missing late-sized records. A one-byte
 carry repairs exact gradient assembly, while total live payload
