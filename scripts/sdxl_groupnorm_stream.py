@@ -1,6 +1,8 @@
 """Price group-ready SDXL halo preparation without assuming a shared skip operand."""
 
 import argparse
+from collections import Counter
+from functools import lru_cache
 from hashlib import sha256
 import gzip
 import json
@@ -8,7 +10,7 @@ from pathlib import Path
 
 from residual_k_service_calendar import PRIORITIES
 from sdxl_groupnorm_prefix_window import DEPENDENCY, ROOT, TailCalendar, replay
-from sdxl_shortcut_layer_calendar import HALO, HALO_BACKING_COLUMNS, PANEL
+from sdxl_shortcut_layer_calendar import CHUNK, HALO, HALO_BACKING_COLUMNS, PANEL, SIDE
 from sdxl_shortcut_retention_frontier import ARCHIVE, ceil_div
 
 
@@ -24,6 +26,35 @@ STRIDE_WORDS = ceil_div(SLICE_WORDS, BANKS) * BANKS + 1
 SLOT_BYTES = ROW_BAND * CHANNELS * 2 * (HALO_BACKING_COLUMNS + HALO)
 PANEL_PAD = SLICES * (STRIDE_WORDS - SLICE_WORDS) * WORD
 MODES = ("chunked", "early_fused", "fused")
+ROLLING_WORDS = 2 * 3 * 3
+
+
+@lru_cache(maxsize=None)
+def bank_window(k_block, batch, rows):
+    """Count legal rolling-window reads for one channel-outer K128 batch."""
+    terms = [divmod(i, 9) for i in range(k_block * PANEL, (k_block + 1) * PANEL)]
+    assert len({channel // PANEL for channel, _ in terms}) == 1
+    retained = set()
+    service = 0
+    traffic = 0
+    peak = 0
+    for pixel in range(batch * CHUNK, batch * CHUNK + rows):
+        y, x = divmod(pixel, SIDE)
+        needed = set()
+        for channel, tap in terms:
+            group = channel % PANEL // CHANNELS
+            dy, dx = divmod(tap, 3)
+            needed.add(group * STRIDE_WORDS + (y + dy) * HALO + x + dx)
+        added = needed - retained
+        per_bank = Counter(word % BANKS for word in added)
+        service += max(per_bank.values(), default=0)
+        traffic += len(added)
+        peak = max(peak, len(needed))
+        # Last uses are known from the fixed window before reading the
+        # next one. Only the intersection needs to remain in scratch.
+        retained = needed
+    assert peak <= ROLLING_WORDS
+    return service, traffic, peak
 
 
 class StreamCalendar(TailCalendar):
@@ -54,11 +85,24 @@ class PanelPreparation:
     # panels and two transport/packing slots within the existing 2 MiB.
     extra_argument_bytes = BUFFERS * SLOT_BYTES + 3 * PANEL_PAD
 
-    def __init__(self, cal, mode):
+    def __init__(self, cal, mode, banked):
         self.cal = cal
         self.mode = mode
+        self.banked = banked
+        self.extra_argument_bytes += ROLLING_WORDS * WORD if banked else 0
         self.free = [None] * BUFFERS
         self.next_slot = 0
+
+    def gather_cost(self, first_block):
+        if not self.banked:
+            return None
+
+        def cost(block, batch, rows):
+            ticks, words, _ = bank_window(first_block + block, batch, rows)
+            self.cal.bytes["conv2_halo_gather"] += words * WORD
+            return ticks
+
+        return cost
 
     def acquire(self):
         slot = self.next_slot % BUFFERS
@@ -139,7 +183,7 @@ def trace_contract(source):
                 extra_argument_bytes=PanelPreparation.extra_argument_bytes)
 
 
-def run(dma, tails):
+def run(dma, tails, banked):
     documents = {p: p.read_bytes() for p in (CONTROL, DEPENDENCY, ARCHIVE)}
     recorded = json.loads(documents[CONTROL])
     dependency = json.loads(documents[DEPENDENCY])
@@ -164,7 +208,7 @@ def run(dma, tails):
     for mode in MODES:
         for index, row in enumerate(case["calendars"]):
             result = realize(row, calendar_type=StreamCalendar,
-                             prepare_panel=lambda cal: PanelPreparation(cal, mode))
+                             prepare_panel=lambda cal: PanelPreparation(cal, mode, banked))
             if result is None:
                 continue
             assert result["bytes"]["output_store"] == 2 * 1024 * 256 * 2
@@ -173,6 +217,7 @@ def run(dma, tails):
             new_dma = sum(v for k, v in result["bytes"].items()
                           if k.startswith(("first_input_", "low_input_", "high_input_")) and k.endswith("_source"))
             assert new_dma == 4 * HALO * HALO_BACKING_COLUMNS * PANEL * 2
+            assert bool(result["bytes"].get("conv2_halo_gather", 0)) == banked
             options.append(dict(mode=mode, prior_index=index, source_bytes=new_dma, **result))
     by_mode = {}
     for mode in MODES:
@@ -184,7 +229,7 @@ def run(dma, tails):
     print(dma, tails, "static", (control["finish"], control["first_full_row"]),
           {mode: {k: (r["finish"], r["first_full_row"]) if r else None for k, r in item.items()}
            for mode, item in by_mode.items()}, flush=True)
-    return dict(dma=dma, tails=tails, graph=graph, control=control, best=by_mode, options=options,
+    return dict(dma=dma, tails=tails, banked=banked, graph=graph, control=control, best=by_mode, options=options,
                 inputs={p.name: sha256(value).hexdigest() for p, value in documents.items()})
 
 
@@ -192,9 +237,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dma", type=int, choices=(32, 256), required=True)
     parser.add_argument("--tails", type=int, choices=(2, 4), required=True)
+    parser.add_argument("--banked", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.dma, args.tails), separators=(",", ":")))
+    args.output.write_text(json.dumps(run(args.dma, args.tails, args.banked), separators=(",", ":")))
 
 
 if __name__ == "__main__":

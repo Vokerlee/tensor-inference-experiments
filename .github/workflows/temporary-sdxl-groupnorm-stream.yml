@@ -28,7 +28,7 @@ jobs:
               run: |
                   ulimit -v 786432
                   ulimit -t 225
-                  timeout 240s python3 scripts/sdxl_groupnorm_stream.py --dma ${{ matrix.dma }} --tails ${{ matrix.tails }} --output /tmp/result.json
+                  timeout 240s python3 scripts/sdxl_groupnorm_stream.py --dma ${{ matrix.dma }} --tails ${{ matrix.tails }} --banked --output /tmp/result.json
             - uses: actions/upload-artifact@v4
               with:
                   name: sdxl-stream-${{ matrix.dma }}-${{ matrix.tails }}

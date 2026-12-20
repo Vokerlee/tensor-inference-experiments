@@ -132,7 +132,8 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             source = cal.join(first[tile], guard) if guard is not None else first[tile]
             if credit and tile == 1 and not any(spilled):
                 source = cal.add("vector", 0, "second_result_credit", source, neighbor_release, ticks=0)
-            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile])
+            gather = prep.gather_cost(0) if prep is not None else None
+            checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile], lhs_extra=gather)
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -170,11 +171,14 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         if existing is not None and spilled[tile]:
             existing = restore(cal, existing, gate)
         used = prefix if existing is not None else 0
+        gather0 = prep.gather_cost(used) if prep is not None else None
+        gather1 = prep.gather_cost(0) if prep is not None else None
         output0 = array.contract((len(ready) - used) * PANEL, PANEL, TILE, gate,
                                  block_ready=ready[used:], resume=existing, prepare_after=out_slot,
-                                 compact_output=compact)
+                                 compact_output=compact, lhs_extra=gather0)
         output1 = array.contract(len(ready) * PANEL, PANEL, TILE, gate,
-                                 block_ready=ready, prepare_after=out_slot, compact_output=compact)
+                                 block_ready=ready, prepare_after=out_slot, compact_output=compact,
+                                 lhs_extra=gather1)
         if shortcut is None:
             shortcut = array.contract(SOURCE_CHANNELS, CONV_CHANNELS, TILE, skip, shortcut=True,
                                       compact_output=compact)
