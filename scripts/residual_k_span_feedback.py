@@ -44,7 +44,8 @@ def subtiles(total, width, context):
     return full * ceil_div(width, context) + ceil_div(tail, context)
 
 
-def cohort_plans(shape, context, profile):
+def cohort_plans(shape, context, profile, *, result_capacity=RESULT_CAPACITY,
+                 stored_word=FP32_WORD, traffic_word=FP32_WORD):
     """Row-cohort plans cover full K and the intermediate K-span choices."""
     span_count = shape.k_blocks
     panels = shape.panels
@@ -55,7 +56,7 @@ def cohort_plans(shape, context, profile):
         lhs_width, rhs_buffers = staging_width(span, profile)
         complete = span == span_count
         spill_bytes = 0 if complete else (
-            2 * (ceil_div(span_count, span) - 1) * shape.rows * panels * FP32_WORD
+            2 * (ceil_div(span_count, span) - 1) * shape.rows * panels * traffic_word
         )
         for pin in range(max_pinned + 1):
             # Unpinned weights can be redelivered per near-core row subgroup,
@@ -73,9 +74,9 @@ def cohort_plans(shape, context, profile):
                         scratch = min(rows, context) * FP32_WORD
                         result_bytes = rows * (panels - 1) * BANK_WORD + scratch
                     else:
-                        result_bytes = rows * panels * FP32_WORD
+                        result_bytes = rows * panels * max(BANK_WORD, stored_word)
                     result_bytes += VECTOR_STAGING
-                    if result_bytes > RESULT_CAPACITY:
+                    if result_bytes > result_capacity:
                         break
                     chunks = subtiles(shape.rows, rows, context)
                     cohorts = ceil_div(shape.rows, rows)
@@ -114,7 +115,7 @@ def panel_control(shape, context, profile):
         )
 
 
-def audit_feedback(shape, context, plan):
+def audit_feedback(shape, context, plan, *, traffic_word=FP32_WORD):
     """Enumerate K ranges, all flush/reload events and RHS programming moments."""
     spans = groups(shape.k_blocks, plan.span)
     words_written = 0
@@ -133,7 +134,7 @@ def audit_feedback(shape, context, plan):
                         loaded_blocks += stop_k - start_k
     if words_written != words_read:
         raise ValueError("unbalanced feedback")
-    if (words_written + words_read) * FP32_WORD != plan.feedback_bytes:
+    if (words_written + words_read) * traffic_word != plan.feedback_bytes:
         raise ValueError("incorrect feedback accounting")
     if loaded_blocks * RHS_BLOCK != plan.rhs_program_bytes:
         raise ValueError("incorrect context-programming accounting")
