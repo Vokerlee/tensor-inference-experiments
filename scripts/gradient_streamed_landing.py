@@ -1,0 +1,260 @@
+"""Pay the early FC2 schedule when exact gradient packets retire two rows at a time."""
+
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from gradient_reversible_retention import (
+    ALIGNMENT, ARENA, LANE_RATE, PANEL, PORT, RAW_BYTES, ROOT, ROWS,
+    align, exact_source, independent_source, make_slab, packets, ticks,
+)
+from residual_k_service_calendar import Calendar, PRIORITIES
+
+
+PARENT = ROOT / "reports/statistics/2026-12-20-gradient-reversible-retention/result.json"
+ROWS_PER_PACKET = 2
+SLAB_ROWS = 8
+RHS_BYTES = 32 * 1024
+RESULT_RATE = 256
+ARGUMENT_RATE = 256
+PARTIAL_WORD = PANEL * 4
+BACKING_RATES = (4, 8, 16, 32)
+
+
+def prepare(source):
+    raw = packets(source, ROWS_PER_PACKET, PANEL)
+    by_slab = defaultdict(list)
+    for packet in raw:
+        pane, = packet.panels
+        by_slab[pane, packet.start // SLAB_ROWS].append(packet)
+    lengths = {}
+    transferred = {}
+    final = {}
+    for key, items in by_slab.items():
+        total, sizes, _ = make_slab(items)
+        offset = 0
+        for i, (packet, size) in enumerate(zip(items, sizes, strict=True)):
+            end = offset + size + 2
+            completed = end // ALIGNMENT * ALIGNMENT if i + 1 < len(items) else total
+            identity = packet.panels[0], packet.start
+            lengths[identity] = size
+            transferred[identity] = completed - offset // ALIGNMENT * ALIGNMENT
+            offset = end
+        final[key] = total
+        assert sum(transferred[p.panels[0], p.start] for p in items) == total
+    return raw, by_slab, lengths, transferred, final
+
+
+def backing_layout(order, slots, placement):
+    count = len(order)
+    for retained in range(min(count, ARENA // RAW_BYTES), -1, -1):
+        spills = count - retained
+        if placement == "prefix":
+            selected = range(spills)
+        elif placement == "suffix":
+            selected = range(retained, count)
+        else:
+            selected = ((i * count) // spills for i in range(spills))
+        spilled = {order[i] for i in selected}
+        before = 0
+        peak = 0
+        for index, identity in enumerate(order):
+            peak = max(peak, (before + min(slots, count - index)) * RAW_BYTES)
+            before += identity not in spilled
+        if peak <= ARENA:
+            return dict(peak=peak, settled=retained * RAW_BYTES, spill_count=spills,
+                        spilled=spilled, descriptor=0)
+    raise ValueError("the activation arena cannot even hold the ingress slots")
+
+
+def storage(order, lengths, committed, final, packed, slots, placement):
+    if not packed:
+        return backing_layout(order, slots, placement)
+    descriptor = align(4 * len(final))
+    closed = 0
+    peak = descriptor
+    active = {}
+    tails = 0
+    for pane, row in order:
+        key = pane, row // SLAB_ROWS
+        prior = active.get(key, 0)
+        # One raw packet, one reserved tail per open slab and the physical
+        # transactions just appended coexist until this packet retires.
+        activated = prior == 0
+        tails += int(activated)
+        appending = committed[pane, row]
+        peak = max(peak, descriptor + closed + tails * ALIGNMENT + slots * RAW_BYTES + appending)
+        closed += appending
+        size = prior + lengths[pane, row] + 2
+        if row % SLAB_ROWS == SLAB_ROWS - ROWS_PER_PACKET:
+            assert final[key] == align(size)
+            active.pop(key, None)
+            tails -= 1
+        else:
+            active[key] = size
+    assert not active and tails == 0 and closed == sum(final.values())
+    settled = descriptor + closed
+    return dict(peak=max(peak, settled + 2 * RAW_BYTES), settled=settled, spill_count=0,
+                spilled=set(), descriptor=descriptor)
+
+
+def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement):
+    raw, slabs, lengths, committed, final = prepared
+    identities = [(packet.panels[0], packet.start) for packet in raw]
+    order = sorted(identities) if traversal == "K-major" else identities
+    assert set(order) == set(lengths) and len(order) == len(lengths)
+    layout = storage(order, lengths, committed, final, packed, slots, placement)
+    spilled = layout.pop("spilled")
+    cal = Calendar(backing_rate, RESULT_RATE, ARGUMENT_RATE)
+    cal.rates["local"] = PORT
+    cal.rates["argument"] = ARGUMENT_RATE
+    prog = release = after_rhs = None
+    fc2_state = {}
+    landed = {}
+    forward_slabs = {}
+    stats_ready = cal.add("vector", 0, "grn_root_available", ticks=0)
+    descriptors = cal.add("local", layout["descriptor"], "directory_write", stats_ready)
+    prior_pane = None
+    last_panel = len(source[0]) // PANEL - 1
+    retired_prefix = []
+    previous_landing = None
+    for i, (pane, row) in enumerate(order):
+        frontier = retired_prefix[i - slots] if i >= slots else None
+        raw_ready = cal.add("local", RAW_BYTES, "raw_landing", frontier, stats_ready, previous_landing)
+        previous_landing = raw_ready
+        normalized = cal.add("vector", 0, "grn_epilogue", raw_ready, ticks=2 * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
+        argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized)
+        if pane != prior_pane:
+            # The weights are already in operand SRAM. The array still has
+            # to load its physical tile. Row-major revisits every K block.
+            rhs = cal.add("argument", RHS_BYTES, "fc2_rhs_stage", after_rhs, stats_ready)
+            prog = cal.add("matrix", RHS_BYTES, "fc2_program", rhs, prog)
+            after_rhs = prog
+        partial = fc2_state.get(row)
+        if pane and traversal == "K-major":
+            partial = cal.add("result", ROWS_PER_PACKET * PARTIAL_WORD, "partial_read", partial)
+        prog = cal.add("matrix", RAW_BYTES, "fc2_issue", prog, argument, partial, ticks=ROWS_PER_PACKET)
+        last_k = pane == last_panel
+        if last_k or traversal == "K-major":
+            kind = "fc2_result" if last_k else "partial_write"
+            partial = cal.add("result", ROWS_PER_PACKET * PARTIAL_WORD, kind, prog)
+        else:
+            # Two FP32 rows stay in the local array context across K
+            # reprogramming. This is the optimistic row-major control.
+            partial = prog
+        fc2_state[row] = partial
+        if packed:
+            size = lengths[pane, row]
+            reread = cal.add("local", RAW_BYTES, "retention_encoder_read", prog)
+            encode_passes = 2 if size < RAW_BYTES else 1
+            handled = cal.add("vector", 0, "encode_or_raw", reread,
+                              ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
+            release = cal.add("local", committed[pane, row], "slab_append", handled, descriptors)
+            forward_slabs[pane, row // SLAB_ROWS] = release
+        elif (pane, row) in spilled:
+            local = cal.add("local", RAW_BYTES, "raw_spill_read", prog)
+            release = cal.add("dma", RAW_BYTES, "raw_spill", local)
+        else:
+            release = prog
+        previous_retirement = retired_prefix[-1] if retired_prefix else None
+        retired_prefix.append(cal.join(previous_retirement, release))
+        landed[pane, row] = release
+        prior_pane = pane
+
+    # A possible future gradient is not available before the exact
+    # forward cut. The horizon between phases is excluded for all paths.
+    late_ready = cal.join(retired_prefix[-1], *fc2_state.values())
+    index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
+    gradient_weights = cal.add("argument", RHS_BYTES, "gradient_rhs_stage", index_ready)
+    prog = cal.add("matrix", RHS_BYTES, "gradient_program", gradient_weights, prog)
+    stage_free = decode_free = None
+    for pane in range(last_panel + 1):
+        staged = []
+        if packed:
+            for slab in range(ROWS // SLAB_ROWS):
+                key = pane, slab
+                offset = 0
+                for packet in slabs[key]:
+                    size = lengths[pane, packet.start]
+                    end = offset + size + 2
+                    # Fetch each 32-byte line once. Keep one encoded record
+                    # and one decoded record in scratch, serializing their
+                    # reuse through consumption by the gradient assembler.
+                    physical = align(end) - align(offset)
+                    offset = end
+                    ready = cal.add("local", physical, "slab_read", stage_free, index_ready,
+                                    forward_slabs[key], decode_free)
+                    if size < RAW_BYTES:
+                        ready = cal.add("vector", 0, "decode_packet", ready,
+                                        ticks=ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
+                    decode_free = cal.add("argument", RAW_BYTES, "gradient_operand_stage", ready)
+                    staged.append(decode_free)
+                assert align(offset) == final[key]
+        else:
+            for row in range(0, ROWS, ROWS_PER_PACKET):
+                key = pane, row
+                resource = "dma" if key in spilled else "local"
+                resident = cal.add(resource, RAW_BYTES, "raw_gradient_operand",
+                                   landed[key], stage_free, late_ready)
+                staged.append(cal.add("argument", RAW_BYTES, "gradient_operand_stage", resident))
+        padding = cal.add("argument", (PANEL - ROWS) * PANEL * 2, "gradient_padding", stage_free)
+        prog = cal.add("matrix", RHS_BYTES, "gradient_issue", prog, padding, *staged, ticks=PANEL)
+        returned = cal.add("result", PANEL * PARTIAL_WORD, "gradient_return", prog)
+        stage_free = prog
+        cal.add("vector", 0, "row_ready", returned, ticks=0)
+
+    scores = [cal.simulate(p) for p in PRIORITIES]
+    best = min(scores, key=lambda score: (score["finish"], score["policy"]))
+    expected = len(source[0]) // PANEL
+    assert cal.bytes["fc2_issue"] == expected * ROWS * PANEL * 2
+    assert cal.bytes["fc2_program"] == RHS_BYTES * (expected if traversal == "K-major" else len(order))
+    if traversal == "K-major":
+        assert cal.bytes["partial_read"] == (expected - 1) * ROWS * PARTIAL_WORD
+        assert cal.bytes["partial_write"] == cal.bytes["partial_read"]
+    assert RHS_BYTES * (expected + 1) + RHS_BYTES + RAW_BYTES <= 2 * 1024**2
+    assert ROWS * PARTIAL_WORD + expected * PANEL * PARTIAL_WORD <= 2 * 1024**2
+    return dict(traversal=traversal, packed=packed, backing_rate=backing_rate,
+                slots=slots, placement=placement, **layout,
+                bytes=dict(cal.bytes), **best)
+
+
+def compare(source):
+    prepared = prepare(source)
+    return [
+        make_calendar(source, prepared, traversal, rate, packed, slots, placement)
+        for traversal in ("K-major", "row-major")
+        for rate in BACKING_RATES
+        for slots in (1, 2)
+        for packed, placement in ((True, "slab"), (False, "prefix"),
+                                  (False, "suffix"), (False, "interleaved"))
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    prior = PARENT.read_bytes()
+    offsets = [c["offset"] for c in json.loads(prior)["results"]]
+    inputs, capture = exact_source(offsets)
+    other, independent = independent_source()
+    cohorts = [dict(offset=offset, cases=compare(source))
+               for offset, source in zip(offsets, inputs, strict=True)]
+    output = dict(status="complete", capture=capture, independent=independent, arena=ARENA,
+                  parent_sha256=sha256(prior).hexdigest(), cohorts=cohorts, transfer=compare(other))
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    for item in [*cohorts, dict(offset="transfer", cases=output["transfer"])]:
+        best = [
+            min((r for r in item["cases"] if r["packed"] == packed and r["backing_rate"] == rate
+                 and r["peak"] <= ARENA), key=lambda r: (r["finish"], r["peak"]))
+            for rate in BACKING_RATES for packed in (True, False)
+        ]
+        print(item["offset"], [(r["packed"], r["backing_rate"], r["slots"], r["placement"], r["peak"], r["finish"])
+                               for r in best])
+
+
+if __name__ == "__main__":
+    main()
