@@ -90,8 +90,45 @@ def independent_controls():
     assert exclude(10, 4, windows, 0) == (10, 2)
 
 
+def isolated_blocking(plan, control):
+    """Bound a single grant at the start of each coupled transfer."""
+    limits = {name: tick - (name == "final") for name, tick in control.items()}
+    deficits = {name: plan.base[name] - deadline for name, deadline in limits.items()
+                if plan.base[name] > deadline}
+    if deficits:
+        return {"already_late_by": deficits, "transfers": {}}
+    sensitivities = defaultdict(list)
+    for position, i in enumerate(plan.result):
+        if not plan.cal.exclusive_accesses.get(i):
+            continue
+        ready = plan.result_starts[position]
+        candidates = [
+            (deadline - ready - tail - (plan.suffix if name == "final" else 0), name)
+            for name, deadline in limits.items()
+            if (tail := plan.tails[name][i]) is not None
+        ]
+        if candidates:
+            length, metric = min(candidates)
+            assert length >= 0
+            sensitivities[plan.cal.tasks[i][2]].append((length, metric, position))
+    transfers = {}
+    for kind, values in sorted(sensitivities.items()):
+        minimum, metric, position = min(values)
+        ready = plan.result_starts[position]
+        hits = plan.projection(position, ready, minimum)
+        misses = plan.projection(position, ready, minimum + 1)
+        assert all(hits[name] <= limit for name, limit in limits.items())
+        assert misses[metric] == limits[metric] + 1
+        plan.verify(hits)
+        plan.verify(misses)
+        transfers[kind] = dict(minimum=minimum, maximum=max(v[0] for v in values),
+                               count=len(values), limiting_endpoint=metric)
+    return {"already_late_by": {}, "transfers": transfers}
+
+
 def evaluate(plans, fallback):
     native = {mode: plan.base for mode, plan in plans.items()}
+    isolated = isolated_blocking(plans["result"], native[fallback])
     period = native[fallback]["final"] // BURSTS
     max_packet = max(plan.duration[i] for plan in plans.values() for i in plan.result)
     # Under request priority, at most one already issued native operation
@@ -147,7 +184,8 @@ def evaluate(plans, fallback):
         best_resident = min((row for row in eligible if row["route"] == "result"), key=ranking, default=None)
         cases.append(dict(share=share, duration=duration, histories=histories, candidates=candidates,
                           winner=winner, best_fixed_other=best_fixed_other, best_resident=best_resident))
-    return dict(native=native, period=period, waiting=waiting, phases=phases, share_divisor=SHARE_DIVISOR,
+    return dict(native=native, isolated=isolated, period=period, waiting=waiting, phases=phases,
+                share_divisor=SHARE_DIVISOR,
                 cases=cases)
 
 
