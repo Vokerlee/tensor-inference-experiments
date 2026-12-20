@@ -47,8 +47,9 @@ def tail_panel(cal, array, incoming_free, result_free, tag):
     return producer, stats, backed
 
 
-def early_checkpoint(cal, array, source, prefix, spill, *, lhs_extra=None):
-    partial = array.contract(prefix * PANEL, PANEL, TILE, source, open_result=True, lhs_extra=lhs_extra)
+def early_checkpoint(cal, array, source, prefix, spill, *, lhs_extra=None, return_sink=None):
+    partial = array.contract(prefix * PANEL, PANEL, TILE, source, open_result=True, lhs_extra=lhs_extra,
+                             return_sink=return_sink)
     visible = cal.add("vector", 0, "early_contraction_complete", partial, ticks=0)
     if not spill:
         return visible
