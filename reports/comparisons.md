@@ -237,6 +237,12 @@ by reordering alone.
 restores feasibility at 4 KiB with sufficient lead. Both the fixed
 and robust schedules get the existing prefetch path. Only the pair
 with a shared first preparation keeps its deadline on refusal.
+[A mandatory exact second reader](statistics/2026-12-20-attention-late-reader/README.md)
+changes what can retire after the first packet. Pinning both probability
+rows makes the 4 KiB layout infeasible under both fixed routes and a
+free observer. A 64 B addition restores the protected shared-prefix
+case. The extra bytes can be unified or placed in a slower separate
+region, with different complete-calendar costs.
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
