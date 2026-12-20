@@ -875,6 +875,13 @@ shift one equal-size request against fixed native orders. The
 ConvNeXt placement can switch near its crossover, but a reserved
 grant leaves no useful early arrival-bit gain. Backing stays
 strongest on SANA at every tested phase.
+[Held gradient port choice](statistics/2026-12-20-graph-choice-port-transfer/README.md)
+transfers the original exclusive-port orders to a 64 B/tick
+result profile and preserves both the forward and first-gradient
+deadlines. Exact packing matches the strongest freshly scheduled
+static control on both blocks. The traffic-only rule chooses
+the coupled bridge and misses both early deadlines.
+
 
 The [matched service comparison](statistics/2026-12-20-bridge-dma-tradeoff/README.md)
 gives the existing DMA the 16 B/tick increment instead. Against the
