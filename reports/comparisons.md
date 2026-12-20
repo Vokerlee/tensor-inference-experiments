@@ -782,6 +782,13 @@ one grant or two. In the intake window the finer grant restores
 one input portion of Winograd capacity at both native deadlines.
 Direct and final-receiver controls gain no capacity. The Winograd
 witness tolerates up to eight setup ticks per 24 payload ticks.
+[Wan gathering with matched grants](statistics/2026-12-20-wan-gather-grants/README.md)
+places both mechanisms on the same writer and bank groups. The
+queue retains a capacity advantage on continuous Winograd and paced
+direct without splitting the grant. With writes overlapping native
+arithmetic, resumability does not improve the tested deadlines or
+capacity outcomes.
+
 [Wan capacity mechanisms and phase notice](statistics/2026-12-20-wan-intake-information/README.md)
 separates unavoidable intake failures from one extra launch
 word in the seven unresolved cases. A shared phase-independent
