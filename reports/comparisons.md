@@ -246,6 +246,12 @@ replaces the full-conflict model with four striped single-port groups.
 A paid two-beat gather queue recovers the independent-read Winograd
 finish while requiring 14.25 KiB instead of the independent path's
 14 KiB. One beat suffices for direct at the same finish.
+[LTX decoder bank transfer](statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
+checks the gather premise on all layers of the fixed encoded decoder.
+Full-width ingress leaves no idle single-port groups. The actual
+spatial 1,024-channel patch needs 88 KiB evacuated or four groups of
+arbitrated concurrent read service before overwrite. Residual-block
+weight, issue and vector inventories delimit the application.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
