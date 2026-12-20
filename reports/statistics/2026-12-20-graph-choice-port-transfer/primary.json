@@ -1,0 +1,594 @@
+{
+  "cohort": "primary",
+  "target_rate": 64,
+  "cases": [
+    {
+      "bridge": 8,
+      "forecasts": {
+        "incumbent": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "compiled": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "bytes_only": {
+          "identity": [
+            "addressed",
+            "captured",
+            "K-major",
+            2,
+            "prefix",
+            256,
+            "fifo"
+          ],
+          "peak": {
+            "activation": 58368,
+            "argument": 263168,
+            "result": 457728
+          },
+          "outputs": {
+            "final": 14808,
+            "forward": 6354,
+            "first_gradient": 9170
+          },
+          "quality_tick": 0,
+          "bytes": 1310720
+        },
+        "first_gradient_only": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        }
+      },
+      "replayed": {
+        "incumbent": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "compiled": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "bytes_only": {
+          "identity": [
+            "addressed",
+            "captured",
+            "K-major",
+            2,
+            "prefix",
+            256,
+            "fifo"
+          ],
+          "peak": {
+            "activation": 58368,
+            "argument": 263168,
+            "result": 457728
+          },
+          "outputs": {
+            "final": 14808,
+            "forward": 6354,
+            "first_gradient": 9170
+          },
+          "quality_tick": 0,
+          "bytes": 1310720
+        },
+        "first_gradient_only": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        }
+      },
+      "incumbent": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "chosen": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "best_static": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "verified": 372
+    },
+    {
+      "bridge": 16,
+      "forecasts": {
+        "incumbent": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "compiled": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "bytes_only": {
+          "identity": [
+            "addressed",
+            "captured",
+            "K-major",
+            2,
+            "prefix",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 58368,
+            "argument": 263168,
+            "result": 457728
+          },
+          "outputs": {
+            "final": 12946,
+            "forward": 5452,
+            "first_gradient": 7500
+          },
+          "quality_tick": 0,
+          "bytes": 1310720
+        },
+        "first_gradient_only": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        }
+      },
+      "replayed": {
+        "incumbent": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "compiled": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        },
+        "bytes_only": {
+          "identity": [
+            "addressed",
+            "captured",
+            "K-major",
+            2,
+            "prefix",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 58368,
+            "argument": 263168,
+            "result": 457728
+          },
+          "outputs": {
+            "final": 12946,
+            "forward": 5452,
+            "first_gradient": 7500
+          },
+          "quality_tick": 0,
+          "bytes": 1310720
+        },
+        "first_gradient_only": {
+          "identity": [
+            "packed",
+            "relayed",
+            "K-major",
+            2,
+            "slab",
+            256,
+            "critical"
+          ],
+          "peak": {
+            "activation": 57664,
+            "argument": 263680,
+            "result": 442368
+          },
+          "outputs": {
+            "final": 11841,
+            "forward": 5052,
+            "first_gradient": 6721
+          },
+          "quality_tick": 0,
+          "bytes": 1497664
+        }
+      },
+      "incumbent": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "chosen": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "best_static": {
+        "identity": [
+          "packed",
+          "relayed",
+          "K-major",
+          2,
+          "slab",
+          "critical"
+        ],
+        "peak": {
+          "activation": 57664,
+          "argument": 263680,
+          "result": 442368
+        },
+        "outputs": {
+          "final": 11841,
+          "forward": 5052,
+          "first_gradient": 6721
+        },
+        "quality_tick": 0,
+        "bytes": 1497664
+      },
+      "verified": 372
+    }
+  ],
+  "calibration": {
+    "control": {
+      "identity": [
+        "static"
+      ],
+      "peak": {
+        "main": 4052,
+        "tail": 64
+      },
+      "outputs": {
+        "final": 739,
+        "refusal": 739
+      },
+      "quality_tick": 0,
+      "bytes": 0
+    },
+    "eligible": {
+      "identity": [
+        "divergent_prefetch"
+      ],
+      "peak": {
+        "main": 4052,
+        "tail": 64
+      },
+      "outputs": {
+        "final": 734,
+        "refusal": 739
+      },
+      "quality_tick": 130,
+      "bytes": 0
+    },
+    "late_refusal": {
+      "identity": [
+        "common_prefetch"
+      ],
+      "peak": {
+        "main": 4052,
+        "tail": 64
+      },
+      "outputs": {
+        "final": 700,
+        "refusal": 833
+      },
+      "quality_tick": 130,
+      "bytes": 0
+    },
+    "late_disclosure": {
+      "identity": [
+        "divergent_prefetch"
+      ],
+      "peak": {
+        "main": 4052,
+        "tail": 64
+      },
+      "outputs": {
+        "final": 734,
+        "refusal": 739
+      },
+      "quality_tick": 162,
+      "bytes": 0
+    },
+    "contract": {
+      "capacities": {
+        "main": 4096,
+        "tail": 64
+      },
+      "deadlines": {
+        "refusal": 739
+      },
+      "quality_deadline": 161
+    }
+  }
+}

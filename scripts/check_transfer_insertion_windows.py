@@ -51,11 +51,14 @@ class OverlapTrace(RecordSchedules, Calendar):
     pass
 
 
-def service_order(tasks, starts):
+def service_order(tasks, starts, exclusive=None):
+    if exclusive is None:
+        exclusive = {}
     lanes = defaultdict(list)
     for i, (lane, duration, _, _) in enumerate(tasks):
         if duration:
-            lanes[lane].append(i)
+            for port in {lane, *exclusive.get(i, ())}:
+                lanes[port].append(i)
     return {lane: sorted(ids, key=starts.__getitem__) for lane, ids in lanes.items()}
 
 

@@ -125,7 +125,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
-                  lhs_slots=None, handoff="issued"):
+                  lhs_slots=None, handoff="issued", policies=PRIORITIES):
     assert handoff in ("issued", "captured", "relayed-issued", "relayed")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
@@ -292,8 +292,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         stage_free = prog
         cal.add("vector", 0, "row_ready", returned, ticks=0)
 
-    scores = [cal.simulate(p) for p in PRIORITIES]
-    best = min(scores, key=lambda score: (score["finish"], score["policy"]))
+    scores = [cal.simulate(p) for p in policies]
+    best = min(scores, key=lambda score: (score["finish"], score["policy"]), default={})
     expected = len(source[0]) // PANEL
     assert cal.bytes["fc2_issue"] == expected * ROWS * PANEL * 2
     assert cal.bytes["fc2_program"] == RHS_BYTES * (expected if traversal == "K-major" else len(order))
