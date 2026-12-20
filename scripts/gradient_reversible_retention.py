@@ -238,7 +238,7 @@ def modelled_or_none(name, ticks_total):
     return None if name == "field_oracle" else ticks_total
 
 
-def make_slab(items):
+def make_slab(items, line_bytes=ALIGNMENT):
     body = bytearray()
     compact = 0
     lengths = []
@@ -251,7 +251,7 @@ def make_slab(items):
         body.extend(struct.pack("<H", len(record)))
         body.extend(record)
         lengths.append(len(record))
-    body.extend(bytes(align(len(body)) - len(body)))
+    body.extend(bytes(align(len(body), line_bytes) - len(body)))
     offset = 0
     for item in items:
         size, = struct.unpack_from("<H", body, offset)
@@ -260,7 +260,7 @@ def make_slab(items):
         offset += size
         reconstructed = WORDS.unpack(record) if size == RAW_BYTES else decode(record)
         assert reconstructed == item.words
-    assert offset + (-offset % ALIGNMENT) == len(body)
+    assert offset + (-offset % line_bytes) == len(body)
     return len(body), lengths, compact
 
 
