@@ -918,6 +918,13 @@ transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
 available with a measured late peak. No plan reduces the ideal
 store-plus-read traffic.
+[Signed LTX skip-prefix interval](statistics/2026-12-20-ltx-skip-prefix-interval/README.md)
+uses an already-computed accumulator and a scalar bound on
+the unread suffix. At half K it recovers the future-aware
+choice under the full-row budget, but a fixed mask matches
+all admitted rows and post-prefix conversion increases bytes
+on the single-reader path.
+
 
 ## Does panel order change how long data must stay live?
 
