@@ -496,6 +496,12 @@ single and paired placement changes miss a faster three-frame
 plan at 16 KiB. A graph combining common readers and simultaneous
 intake residency nominates that group before the constrained
 schedule and address checks.
+[Wan observation deadlines](statistics/2026-12-20-wan-frame-observation-deadline/README.md)
+compare a single placement with optimal per-span retiming against
+two compiled recipes chosen from the first frame. The rule reaches
+the faster exact finish on the held spans at 16 KiB. A suffix
+change with identical initial observation defeats the rule, while
+a different shared early state leaves both logical finishes reachable.
 [Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
 checks the previously missing late-sized records. A one-byte
 carry repairs exact gradient assembly, while total live payload
