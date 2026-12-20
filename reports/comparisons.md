@@ -490,6 +490,12 @@ readers. One continuous stream with a shared line-assembly tail
 fits two ingress slots at 58,368 B even with 512 B transactions.
 With separate assembly storage the same arena only fits one
 ingress slot, whose replay loses to raw backing at 4 B/tick.
+[Wan joint frame placement](statistics/2026-12-20-wan-joint-frame-window/README.md)
+keeps exact sources and a serial intake calendar. The best
+single and paired placement changes miss a faster three-frame
+plan at 16 KiB. A graph combining common readers and simultaneous
+intake residency nominates that group before the constrained
+schedule and address checks.
 [Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
 checks the previously missing late-sized records. A one-byte
 carry repairs exact gradient assembly, while total live payload
