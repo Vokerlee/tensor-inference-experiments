@@ -756,6 +756,13 @@ makes the old completion impossible at the retained-data
 floor. Frozen replay and necessary tests resolve the broad
 static choice, with seven tight queries requiring exact search.
 
+[Wan capacity mechanisms and phase notice](statistics/2026-12-20-wan-intake-information/README.md)
+separates unavoidable intake failures from one extra launch
+word in the seven unresolved cases. A shared phase-independent
+schedule meets the common deadline. A signal at the competing
+job's start suffices for individual phase deadlines, with no
+advantage from the tested earlier announcements at this budget.
+
 [Compulsory graph-cut screening](statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses the same exclusive-port test to rule out SANA deadline candidates
 and to bound the capacity of direct and Winograd Wan plans from the
