@@ -280,6 +280,12 @@ matches that hint's capacity and service on the captured cohorts by
 placing exact feature stripes after the early reader. The frozen
 single-cohort fit still fails held queries. This distinguishes the
 layout menu from information disclosed by a late command.
+[Receiver-family certificates](statistics/2026-12-20-gradient-receiver-certificate/README.md)
+check arbitrary supported gradients and all scalar mixtures of the two
+tested loss templates. The template certificate retains the previous
+stripe layout. Arbitrary unknown support and values force all bands
+exact in the tested format menu. Timely disclosure of a sparse-only
+support permits discarding the groups without a late reader.
 The [finite panel comparison](statistics/2026-12-19-panel-hint-receiver/README.md)
 replaces the fixed activation placements above with unrestricted state
 encoding on a shared matrix stream. Switching from ReLU to centered
