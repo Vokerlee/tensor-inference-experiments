@@ -62,7 +62,7 @@ def service_order(tasks, starts, exclusive=None):
     return {lane: sorted(ids, key=starts.__getitem__) for lane, ids in lanes.items()}
 
 
-def build_graph(tasks, lanes, *, free=()):
+def build_graph(tasks, lanes, *, free=(), not_before=None):
     parents = [set(task[3]) for task in tasks]
     for lane in lanes.values():
         for left, right in zip(lane, lane[1:]):
@@ -75,6 +75,9 @@ def build_graph(tasks, lanes, *, free=()):
     ready = deque(i for i, d in enumerate(degree) if d == 0)
     order = []
     end = [0] * len(tasks)
+    if not_before is not None:
+        for task, ready_tick in not_before.items():
+            end[task] = ready_tick
     ticks = [0 if i in free else task[1] for i, task in enumerate(tasks)]
     while ready:
         i = ready.popleft()
