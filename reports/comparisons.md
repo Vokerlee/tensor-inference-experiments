@@ -163,6 +163,11 @@ shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform
 equal per-tile quotas. The extra shortcut reader still ties, and
 an additional serialized global bridge can erase the storage benefit.
+[The SDXL shared DMA window](statistics/2026-12-20-sdxl-shared-bridge-window/README.md)
+prices the retained shortcut's global write and restore. With a
+static burst scheduler on the same DMA, both map-sized cuts choose
+zero persistent storage. Individual tiles still change completion
+time when the same reload is delayed to Conv2 completion.
 [GroupNorm-to-K dependencies](statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
 connect the archived SDXL normalization groups to two fixed im2col orders.
 After the first producer panel, the larger cut admits either nine K128
