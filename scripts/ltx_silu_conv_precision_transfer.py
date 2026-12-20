@@ -185,7 +185,8 @@ def select_precision(study, include_conv):
     allowed = [(key, r) for key, r in study["outcomes"].items()
                if r["fitting"] == study["rows"] and r["silu_fail"] == 0
                and (not include_conv or r["conv_fail"] == 0)]
-    return min(allowed, key=lambda candidate: (candidate[1]["ticks"], candidate[1]["peak"], candidate[0]))[0]
+    winner = min(allowed, key=lambda candidate: (candidate[1]["ticks"], candidate[1]["peak"], candidate[0]), default=None)
+    return winner[0] if winner else None
 
 
 def main():
