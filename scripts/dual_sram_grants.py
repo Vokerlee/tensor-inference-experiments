@@ -132,10 +132,12 @@ def audit(plan, port_map, replay, releases, duration, allowances):
 
 def calendars(releases, duration, allowances):
     """Offer fixed local offsets and an interval intersection reservation."""
-    local = dict(early={p: 0 for p in PORTS},
-                 half={p: allowances[p] // 2 for p in PORTS},
-                 late={p: allowances[p] for p in PORTS},
-                 split={PORTS[0]: 0, PORTS[1]: allowances[PORTS[1]]})
+    def positions(port):
+        wait = allowances[port]
+        return {"early": 0, "half": wait // 2, "late": wait}
+
+    local = {f"{left}/{right}": {PORTS[0]: x, PORTS[1]: y}
+             for (left, x), (right, y) in product(*(positions(port).items() for port in PORTS))}
 
     def intervals(offsets):
         return {p: [(r + offsets[p], r + offsets[p] + duration) for r in releases[p]] for p in PORTS}
@@ -206,11 +208,23 @@ def evaluate(plans, fallback):
                 native={key: plan.base for key, plan in plans.items()}, cases=out)
 
 
+def controls():
+    releases = {"result": [0], "argument": [4]}
+    fixed = calendars(releases, 4, {"result": 4, "argument": 4})
+    assert fixed["early/early"] == {"result": [(0, 4)], "argument": [(4, 8)]}
+    assert fixed["paired"] == {"result": [(4, 8)], "argument": [(4, 8)]}
+    independent = merged_intervals(fixed["early/early"]["result"] + fixed["early/early"]["argument"])
+    paired = merged_intervals(fixed["paired"]["result"] + fixed["paired"]["argument"])
+    assert exclude(0, 4, independent, 0)[0] == 8
+    assert exclude(0, 4, paired, 0)[0] == 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cohort", choices=("gradient", "sana"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    controls()
     plans, _ = gradient(16) if args.cohort == "gradient" else sana()
     fallback = "packed" if args.cohort == "gradient" else "dma"
     args.output.write_text(json.dumps(evaluate(plans, fallback), separators=(",", ":")) + "\n")
