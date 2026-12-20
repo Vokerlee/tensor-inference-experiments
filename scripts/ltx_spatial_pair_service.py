@@ -187,8 +187,10 @@ def issue(available, blocks, order, credit, cold, result_rate):
                 metadata_feedback_bytes=spilled, rhs_blocks=len(requests))
 
 
-def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
-    schedule = source_schedule(mode, k_groups())
+def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
+          *, schedule=None):
+    if schedule is None:
+        schedule = source_schedule(mode, k_groups())
     # Reserve both raw bank capacity and the complete encoded patch batch.
     # Its maximum can precede the last bank read, so this is provisioned
     # storage rather than an alleged exact peak of a sharing allocation.
@@ -214,7 +216,8 @@ def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inv
                 order=best, schedules=menus)
 
 
-def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
+def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes,
+          *, schedule=None):
     result_per_patch = (planes + 16) * CHANNELS * FP32_BYTES
     limit = min(patches, (ARENA - residual_bytes) // result_per_patch)
     candidates = []
@@ -225,7 +228,7 @@ def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, res
         for width in widths:
             if width not in cache:
                 cache[width] = batch(call, width, patches, mode, cold, planes, transform_ticks, inverse_ticks,
-                                     residual_bytes)
+                                     residual_bytes, schedule=schedule)
             plan.append(cache[width])
         candidates.append(dict(finish=sum(row["finish"] for row in plan),
                                minimum_arg=max(row["minimum_arg"] for row in plan), widths=widths, batches=plan))
