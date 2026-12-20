@@ -156,16 +156,16 @@ class AddressedBridge(LeaseAudit, Calendar):
         for group, issue in zip(stage_groups, issues, strict=True):
             assert len(group) == self.packets_per_panel
             assert all(finished[j] <= started[issue] for j in group)
+        actual_writes = {stage: move for move, stage in self.staged.items()}
         for prev, group in zip(issues, stage_groups[1:]):
-            actual_writes = {stage: move for move, stage in self.staged.items()}
             assert all(finished[prev] <= started[actual_writes.get(j, j)] for j in group)
         assert GRADIENT_ARGUMENT + self.packets_per_panel * RAW_BYTES <= RELAY_ARGUMENT
         assert RELAY_ARGUMENT + RAW_BYTES <= CAPACITY
         # Native result traffic and the moved packets occupy distinct
         # regions. All the named accesses span all eight word banks, so
         # the exclusive result grant enforces their bank conflicts.
-        assert all((kind in self.spills or kind in self.reloads) == (base >= self.spill_base)
-                   for kind, (base, _, _) in self.addresses.items())
+        assert all((job in self.spills or job in self.reloads) == (base >= self.spill_base)
+                   for job, (base, _, _) in self.addresses.items())
         assert len(set(self.spills.values())) == len(self.spills)
         assert self.spill_base + len(self.spills) * RAW_BYTES <= CAPACITY
 
@@ -246,7 +246,8 @@ def main():
     for rate in (32, 256):
         block = next(b for b in archived["studies"] if b["cohort"] == args.cohort
                      and b["result_rate"] == rate and b["dma"] == 4 and b["lhs_slots"] == 2)
-        for bridge in (4, 8, 16, 64):
+        widths = (4, 8, 16, 64) if rate == 32 else (4, *range(8, 17), 64)
+        for bridge in widths:
             profiles.append(run_case(source, block, rate, bridge))
     args.output.write_text(json.dumps(dict(parent_sha256=sha256(parent).hexdigest(),
                                           cohort=args.cohort, profiles=profiles),
