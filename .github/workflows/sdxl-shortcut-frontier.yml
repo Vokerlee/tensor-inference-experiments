@@ -1,0 +1,43 @@
+name: SDXL shortcut retention
+run-name: SDXL shortcut retention
+
+on:
+    push:
+        branches:
+            - ci/sdxl-shortcut-frontier-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/sdxl-shortcut-frontier.yml
+                      /scripts/sdxl_shortcut_retention_frontier.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Audit graph and price retained representations
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/sdxl_shortcut_retention_frontier.py --output results/sdxl-shortcut-frontier/result.json
+            - name: Preserve the full frontier
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/sdxl-shortcut-frontier ]]; then
+                      python scripts/research_log_capsule.py results/sdxl-shortcut-frontier
+                  fi
