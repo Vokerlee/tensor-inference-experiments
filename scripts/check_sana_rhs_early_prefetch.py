@@ -20,6 +20,7 @@ class Load:
     address: int
     release: int
     due: int
+    last_read: int
     immediate_predecessor_due: int
     ticks: int
     setup: int
@@ -44,7 +45,7 @@ def inventory(cal):
         previous_at[address] = max(end for _, end in readers_here)
         transfer = size // BANK_WORD
         assert end - start == transfer + 1
-        loads.append(Load(job, address, release, due, start, transfer, 1))
+        loads.append(Load(job, address, release, due, previous_at[address], start, transfer, 1))
     return qkv_start, loads, spans
 
 
@@ -94,7 +95,7 @@ def fixed_commands(loads, gaps):
     return dict(feasible=True, final_write=cursor)
 
 
-def preemptible(loads, gaps, startup=None):
+def preemptible(loads, gaps, startup=None, starts=None):
     """EDF across all available ticks, with free beat-level switching."""
     options = sorted((load.release if startup is None else startup, load.due, load.job, load.ticks)
                      for load in loads)
@@ -118,6 +119,8 @@ def preemptible(loads, gaps, startup=None):
             if tick >= due:
                 return dict(feasible=False, witness=job, due=due, unissued_ticks=work, completed=done)
             next_release = options[next_load][0] if next_load < len(options) else right
+            if starts is not None:
+                starts.setdefault(job, tick)
             duration = min(work, right - tick, next_release - tick, due - tick)
             assert duration > 0
             tick += duration
@@ -138,12 +141,37 @@ def shortage_at(loads, available, due):
     return dict(due=due, demand_ticks=demand, service_ticks=service, deficit_ticks=demand - service)
 
 
-def upstream_seeds(loads, available):
+def shortage_after_release(loads, available, due):
+    witnesses = []
+    for left in {load.release for load in loads if load.due <= due}:
+        demand = sum(load.ticks for load in loads if load.release >= left and load.due <= due)
+        service = sum(max(0, min(due, b) - max(left, a)) for a, b in available)
+        if demand > service:
+            witnesses.append(dict(start=left, end=due, demand_ticks=demand,
+                                  service_ticks=service, deficit_ticks=demand - service))
+    assert witnesses
+    return max(witnesses, key=lambda row: row["deficit_ticks"])
+
+
+def slot_reservation(seeds, rest, starts, boundary):
+    ranges = [(boundary, load.last_read) for load in seeds]
+    ranges.extend((starts[load.job], load.last_read) for load in rest)
+    active = []
+    peak = 0
+    for start, finish in sorted(ranges):
+        while active and active[0] <= start:
+            heapq.heappop(active)
+        heapq.heappush(active, finish)
+        peak = max(peak, len(active))
+    return peak * RHS_BLOCK
+
+
+def upstream_seeds(loads, available, boundary):
     # Only the first instance at each physical address can survive into QKV.
     seen = set()
     for i, load in enumerate(loads):
         if load.address in seen:
-            return dict(feasible=False, tested_max=i)
+            break
         seen.add(load.address)
         tail = loads[i + 1:]
         scheduled = preemptible(tail, available)
@@ -151,7 +179,15 @@ def upstream_seeds(loads, available):
             whole = fixed_commands(tail, available)
             return dict(feasible=True, seed_blocks=i + 1, bytes=(i + 1) * RHS_BLOCK,
                         fixed_order_after_seed=whole["feasible"], remaining=scheduled)
-    return dict(feasible=False, tested_max=len(seen))
+    failure = shortage_after_release(tail, available, scheduled["due"])
+    starts = {}
+    relocated = preemptible(tail, available, startup=boundary, starts=starts)
+    if relocated["feasible"]:
+        relocated["reserved_rhs_bytes"] = slot_reservation(loads[:i], tail, starts, boundary)
+    else:
+        relocated["shortfall"] = shortage_at(tail, available, relocated["due"])
+    return dict(feasible=False, tested_max=i, first_reuse_shortfall=failure,
+                relocated_after_seeds=relocated)
 
 
 def audit(cal, topology):
@@ -172,7 +208,7 @@ def audit(cal, topology):
             witness = shortage_at(loads, available, no_retain["due"])
             assert witness["deficit_ticks"] > 0
             cases[mode]["first_window_shortfall"] = witness
-            cases[mode]["upstream_seed_control"] = upstream_seeds(loads, available)
+            cases[mode]["upstream_seed_control"] = upstream_seeds(loads, available, start)
     assert cases["independent"]["fixed_order"]["feasible"]
     if topology == "unified":
         assert cases["merged"]["fixed_order"]["feasible"]
