@@ -40,6 +40,20 @@ class MigrationCalendar(RangeCalendar):
             self.markers[name] = (started[first], finished[final])
 
 
+class NeighborCalendar(RangeCalendar):
+    def audit(self, started, finished, work):
+        super().audit(started, finished, work)
+        stores = [i for i, (_, _, name, _) in enumerate(self.tasks) if name == "neighbor_vector_store"]
+        half = TILE // (2 * BATCH)
+        assert len(stores) == 2 * half
+        self.markers["first_neighbor_half_store"] = finished[stores[half - 1]]
+
+
+@dataclass(frozen=True)
+class ObservedRange(RangeCredit):
+    calendar = NeighborCalendar
+
+
 @dataclass(frozen=True)
 class FragmentCredit:
     ready_at: tuple[int, int]
@@ -167,8 +181,12 @@ def evaluate(ports, tails):
         # Freeze the placement, scratch mode and queue priority on the
         # simultaneous fixture. Only the absent entry descriptor triggers
         # relocation on the held late fixture; its time is never predicted.
-        guarded = None
+        guarded = ready_first = None
         if fixture[0] > 0:
+            baseline = archive["optimum"]
+            partial = baseline["spilled"] == [False, False] and baseline["finish"] == archive["partial"]["finish"]
+            ready_first = run(contract, ports, tails, signature(baseline), priorities=(baseline["policy"],),
+                              credit=ObservedRange(fixture, 1, partial))
             guarded = run(contract, ports, tails, signature(calibration), priorities=(calibration["policy"],),
                           credit=FragmentCredit(fixture, 1, calibration["separate"], observe_entry=True))
         print(ports, tails, key, archive["full"]["finish"], archive["partial"]["finish"],
@@ -178,7 +196,7 @@ def evaluate(ports, tails):
                            whole=archive["full"], range=archive["partial"], full_spill=full_spill,
                            original_best=archive["optimum"],
                            migrations=rows, shared_scratch=choices[False], extra_scratch=choices[True],
-                           best=best, guarded=guarded))
+                           best=best, guarded=guarded, ready_first=ready_first))
     return dict(dma=ports, tails=tails, addresses=address, overlap=overlap,
                 report_sha256=sha256(report).hexdigest(), records=output)
 
