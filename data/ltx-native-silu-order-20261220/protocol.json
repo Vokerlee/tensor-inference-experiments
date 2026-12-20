@@ -1,0 +1,12 @@
+{
+  "profiles": [[32, 32, 32, 1536], [32, 32, 32, 2048], [256, 32, 32, 2048]],
+  "calls": [
+    {"name": "matrix_to_silu", "sources": [0], "receiver": 1, "block": 0},
+    {"name": "residual_to_silu", "sources": [0, 2], "receiver": 3, "block": 1}
+  ],
+  "capacities_include_observer": true,
+  "max_native_receiver_rms": 0.001953125,
+  "max_candidate_rms": 0.03125,
+  "pass_rule": "Each receiver cut must show at least one row admitted by the unchanged four-pass suffix-aware decision at 1536 bytes, absent from the exhaustive exact menu, and below the measured BF16 receiver tolerance. Any undercertification invalidates a claim of a reliable transferred policy.",
+  "maximum_checkpoint_payload_bytes": 41943040
+}
