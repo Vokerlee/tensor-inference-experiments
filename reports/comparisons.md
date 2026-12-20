@@ -251,6 +251,12 @@ With gaps between portions, paid partial dispatch reduces the minimum
 arena for both routes. A continuous input burst gives no such
 opportunity on the serial service. The Winograd sibling dependency
 still prevents completion at 12 KiB.
+[Wan contiguous source addresses](statistics/2026-12-20-wan-subframe-addresses/README.md)
+checks cyclic placement, compile-assigned free slots and a shared
+raw/result arena. A ring matches arbitrary raw slot selection in
+both lowerings. Sharing the raw and result pools saves 512 B in
+Winograd at unchanged completion.
+
 [Wan port readiness](statistics/2026-12-20-wan-port-readiness/README.md)
 separates input bank access from arithmetic and result service.
 On continuous writes, portions reduce finish time only when the
