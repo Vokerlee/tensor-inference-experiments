@@ -184,6 +184,12 @@ With gaps between portions, paid partial dispatch reduces the minimum
 arena for both routes. A continuous input burst gives no such
 opportunity on the serial service. The Winograd sibling dependency
 still prevents completion at 12 KiB.
+[Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
+uses already recorded partial-contraction boundaries to test narrow
+feedback. Covered suffix bounds never authorize it. The oracle
+can save at most one tick in the fixed calendar and leaves the peak
+reservation unchanged.
+
 [Last-reader arbitration](statistics/2026-12-20-ready-release-arbitration/README.md)
 checks whether observing completion changes which matrix job should run.
 A finite handoff fixture separates visible and hidden notifications.
