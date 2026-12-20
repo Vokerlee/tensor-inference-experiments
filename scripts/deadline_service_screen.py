@@ -2,6 +2,7 @@
 
 from bisect import bisect_right
 from collections import defaultdict
+from itertools import groupby
 
 
 def anchors(values, count):
@@ -36,6 +37,80 @@ def contained_windows(ports):
                     work += p
                     if work > d - a:
                         return dict(kind="contained", port=port, window=[a, d], demand=work)
+    return None
+
+
+class ReleaseScores:
+    """Track release + contained work while sweeping ascending deadlines."""
+
+    def __init__(self, releases):
+        self.releases = releases
+        self.length = 1 << (len(releases) - 1).bit_length()
+        self.scores = [float("-inf")] * (2 * self.length)
+        self.lazy = [0] * (2 * self.length)
+        self.active = 0
+
+    def add(self, node, work):
+        self.scores[node] += work
+        self.lazy[node] += work
+
+    def push(self, node):
+        if self.lazy[node]:
+            self.add(2 * node, self.lazy[node])
+            self.add(2 * node + 1, self.lazy[node])
+            self.lazy[node] = 0
+
+    def pull(self, node):
+        self.scores[node] = max(self.scores[2 * node:2 * node + 2])
+
+    def activate_before(self, deadline):
+        while self.active < len(self.releases) and self.releases[self.active] < deadline:
+            # Previously inserted work is never released at an inactive
+            # coordinate. It cannot contribute to this new leaf.
+            node = self.length + self.active
+            assert not self.lazy[node]
+            self.scores[node] = self.releases[self.active]
+            while node > 1:
+                node //= 2
+                self.pull(node)
+            self.active += 1
+
+    def contribute(self, stop, work, node=1, first=0, width=None):
+        width = self.length if width is None else width
+        if first + width <= stop:
+            self.add(node, work)
+            return
+        assert first < stop
+        self.push(node)
+        half = width // 2
+        self.contribute(stop, work, 2 * node, first, half)
+        if stop > first + half:
+            self.contribute(stop, work, 2 * node + 1, first + half, half)
+        self.pull(node)
+
+    def winner(self):
+        value = self.scores[1]
+        node = 1
+        while node < self.length:
+            self.push(node)
+            node *= 2
+            node += self.scores[node] < self.scores[node + 1]
+        return self.releases[node - self.length], value
+
+
+def all_contained_windows(ports):
+    """Test every start/end pair that can capture additional complete jobs."""
+    for port, jobs in ports.items():
+        starts = sorted({r for _, r, _, _ in jobs})
+        indices = {r: i + 1 for i, r in enumerate(starts)}
+        scores = ReleaseScores(starts)
+        for deadline, arrivals in groupby(sorted(jobs, key=lambda x: x[2]), key=lambda x: x[2]):
+            scores.activate_before(deadline)
+            for _, released, _, work in arrivals:
+                scores.contribute(indices[released], work)
+            if scores.scores[1] > deadline:
+                first, score = scores.winner()
+                return dict(kind="contained", port=port, window=[first, deadline], demand=score - first)
     return None
 
 
@@ -100,7 +175,7 @@ def compulsory_cores(ports, task_ports, earliest, latest, tasks):
     return None
 
 
-def screen(tasks, exclusive, targets, finish):
+def screen(tasks, exclusive, targets, finish, *, complete_contained=False):
     earliest, latest = bounds(tasks, targets, finish)
     ports = defaultdict(list)
     task_ports = []
@@ -117,7 +192,8 @@ def screen(tasks, exclusive, targets, finish):
         return None
     # Retain the contained-work reference. Try contiguous occupancy and
     # simultaneous-port exclusion only on unresolved candidates.
-    reason = contained_windows(ports)
+    contained = all_contained_windows if complete_contained else contained_windows
+    reason = contained(ports)
     if reason is None:
         reason = clipped_windows(ports, [0, finish, *targets.values()])
     if reason is None:
