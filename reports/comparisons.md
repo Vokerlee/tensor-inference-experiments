@@ -211,6 +211,12 @@ the conflicting half of a neighboring output has been read.
 ConvNeXt independently benefits from retiring a captured
 raw half under a one-ingress-slot constraint. Both recipes
 charge staging and preserve the original numerical inputs.
+[LTX in-place format handoff](statistics/2026-12-20-ltx-inplace-format-handoff/README.md)
+keeps the validated E4M3 codes and compares aligned
+address lifetimes. An ingress maximum permits both
+in-place and disjoint placement at 1,536 B at the tested
+24- and 32-tick gaps. A late exact reader distinguishes
+raw rows with identical codes and exact RMS statistic.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
