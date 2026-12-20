@@ -1,0 +1,35 @@
+name: SDXL partial checkpoint backing
+on:
+    push:
+        branches: [verify/sdxl-checkpoint-matched-ports-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                tails: [2, 4]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/statistics/2026-12-20-range-ownership-handoff/sdxl.json.gz
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/result.json
+                      /reports/statistics/2026-12-20-sdxl-neighbor-range-migration/result.json.gz
+                      /scripts/
+            - name: Replay capacity credit with exact copied source ranges
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/sdxl_checkpoint_range_spill.py --reserve --tails ${{ matrix.tails }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sdxl-checkpoint-range-spill-${{ matrix.tails }}
+                  path: /tmp/result.json
