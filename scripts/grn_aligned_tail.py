@@ -80,6 +80,9 @@ class AlignedTail(FixedFormatReplay):
             del self.retained_records[row]
         super().finish_vector(tick)
 
+    def pending_projection_wait(self, tick):
+        return max(0, self.port_ready - tick)
+
     def start_receiver(self, tick):
         # Admission uses the fixed recipe's upper storage cost, rather
         # than the record's future acceptance decision.
@@ -96,7 +99,7 @@ class AlignedTail(FixedFormatReplay):
             exported = 2 * HEAD_BYTES + WIDE_PAIR
             if not wide:
                 exported += WIDE_PAIR + rounded(PAYLOAD[kind])
-            port = (exported // LINE + max(0, self.port_ready - tick)) if self.charge else 0
+            port = (exported // LINE + self.pending_projection_wait(tick)) if self.charge else 0
             if tick + work + port > self.scalar_ready:
                 self.limit = self.prepared
                 self.rejected_by_service |= int(tick + work <= self.scalar_ready)
