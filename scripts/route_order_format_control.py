@@ -1,13 +1,14 @@
 """Transfer the shared order across a validated feedback format change."""
 
 import argparse
+from copy import copy
 from dataclasses import replace
 import gzip
 import json
 from pathlib import Path
 
 from check_transfer_insertion_windows import RecordSchedules, build_graph
-from route_order_repair import objective, schedule_repair, scores
+from route_order_repair import objective, repair, schedule_repair, scores
 from route_order_transfer import identities, port_order, sana_endpoints
 from sana_feedback_format_service import (
     ARCHIVE, CUTOFF, GEOMETRY, GROUP, LINE, QUOTA, RATES, SECTOR, PackedCalendar, PackedProjection, Shape, actor,
@@ -90,6 +91,12 @@ def main():
             else:
                 finish = schedule_repair(new, preserved, lanes, ())
                 case["transfer"] = scores(finish, target, suffix)
+                if objective(case["transfer"], deadlines)[0]:
+                    inherited = copy(new)
+                    starts = [end - task[1] for end, task in zip(finish, new.tasks, strict=True)]
+                    inherited.traces = {"transferred": (starts, finish)}
+                    same_readers = {name: (ids, ids) for name, ids in target.items()}
+                    case["repair"] = repair(inherited, new, same_readers, suffix, deadlines)
         cases.append(case)
     output = dict(numerical_source=str(PARENT.relative_to(ROOT)), checked_rows=64, pattern=anchor["pattern"],
                   source=scores_old[policy], source_reservation=raw_price["reservation"],
