@@ -23,6 +23,7 @@ class Calendar:
         self.rates = {"dma": dma, "result": result, "matrix": rhs, "vector": 128}
         self.tasks = []
         self.bytes = Counter()
+        self.exclusive_accesses = {}
 
     def add(self, resource, amount, kind, *dependencies, ticks=None):
         earlier = sorted({d for d in dependencies if d is not None})
@@ -44,6 +45,12 @@ class Calendar:
             work[resource] += ticks
             for pred in predecessors:
                 dependents[pred].append(i)
+        locks = [frozenset((task[0], *self.exclusive_accesses.get(i, ())))
+                 for i, task in enumerate(self.tasks)]
+        for i, (resource, ticks, _, _) in enumerate(self.tasks):
+            for other in locks[i] - {resource}:
+                work[other] += ticks
+
         critical = [0] * size
         for i in reversed(range(size)):
             critical[i] = self.tasks[i][1] + max((critical[j] for j in dependents[i]), default=0)
@@ -56,7 +63,7 @@ class Calendar:
                 return kind not in ("row_read", "output_store", "fp32_write"), -critical[job], job
             return -critical[job], job
 
-        queues = {resource: [] for resource in self.rates}
+        queues = {frozenset((resource,)): [] for resource in self.rates}
         active = []
         busy = set()
         started = [None] * size
@@ -68,7 +75,7 @@ class Calendar:
                 heapq.heappush(active, (now, i))
                 started[i] = now
             else:
-                heapq.heappush(queues[resource], (rank(i), i))
+                heapq.heappush(queues.setdefault(locks[i], []), (rank(i), i))
 
         now = 0
         for i, count in enumerate(remaining):
@@ -80,18 +87,22 @@ class Calendar:
                 _, i = heapq.heappop(active)
                 resource, ticks, _, _ = self.tasks[i]
                 if ticks:
-                    busy.remove(resource)
+                    busy.difference_update(locks[i])
                 finished[i] = now
                 done += 1
                 for other in dependents[i]:
                     remaining[other] -= 1
                     if remaining[other] == 0:
                         ready(other)
-            for resource, queue in queues.items():
-                if queue and resource not in busy:
+            available = [(ports, queue) for ports, queue in queues.items()
+                         if queue and ports.isdisjoint(busy)]
+            if self.exclusive_accesses:
+                available.sort(key=lambda item: item[1][0])
+            for ports, queue in available:
+                if ports.isdisjoint(busy):
                     _, job = heapq.heappop(queue)
                     started[job] = now
-                    busy.add(resource)
+                    busy.update(ports)
                     heapq.heappush(active, (now + self.tasks[job][1], job))
             if active:
                 now = active[0][0]
@@ -112,7 +123,9 @@ class Calendar:
             if finished[i] - started[i] != ticks or any(finished[j] > started[i] for j in predecessors):
                 raise ValueError("duration or predecessor violation")
             if ticks:
-                intervals[resource].append((started[i], finished[i]))
+                ports = {resource, *self.exclusive_accesses.get(i, ())}
+                for port in ports:
+                    intervals[port].append((started[i], finished[i]))
         for spans in intervals.values():
             spans.sort()
             if any(end > other_start for (_, end), (other_start, _) in zip(spans, spans[1:])):
