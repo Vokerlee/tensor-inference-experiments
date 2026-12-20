@@ -1,0 +1,45 @@
+name: Temporary SANA QKV lease reuse
+on:
+    push:
+        branches: [verify/sana-qkv-boundary-exchange-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                ports: [narrow, wide]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /reports/statistics/2026-12-20-gradient-result-port/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-sana-retained-qkv/result.json
+                      /scripts/research_log_capsule.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_layer_placement.py
+                      /scripts/result_sram_route_certificate.py
+                      /scripts/sana_native_receiver.py
+                      /scripts/sana_ordered_consumer.py
+                      /scripts/sana_qkv_lease_reuse.py
+                      /scripts/sana_qkv_boundary_exchange.py
+                      /reports/statistics/2026-12-20-sana-qkv-lease-reuse/result.json.gz
+                      /scripts/sana_retained_qkv.py
+            - name: Replay QKV on the same matmul and memory budget
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/sana_qkv_boundary_exchange.py --ports ${{ matrix.ports }} --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sana-qkv-boundary-exchange-${{ matrix.ports }}
+                  path: /tmp/result.json

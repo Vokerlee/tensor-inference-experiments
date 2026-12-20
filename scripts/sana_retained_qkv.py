@@ -177,7 +177,7 @@ def inventory_check(cal, shape, comparison, retained, group_width):
 
 
 def build_calendar(shape, plan, comparison, profile, tail, quota, keep,
-                   calendar_type=ConsumerCalendar, *, qkv_route=None, group_limit=None):
+                   calendar_type=ConsumerCalendar, *, qkv_route=None, group_limit=None, qkv_builder=qkv_calendar):
     cal = calendar_type(
         profile["dma_B_per_tick"], profile["result_B_per_tick"], profile["rhs_B_per_tick"], quota,
     )
@@ -194,7 +194,7 @@ def build_calendar(shape, plan, comparison, profile, tail, quota, keep,
     projection = RetainingBridge(shape, plan, cal, retained)
     projection.build()
     phase = cal.join(*range(len(cal.tasks)))
-    qkv_calendar(cal, shape, retained, phase, TILE, group_width, **route)
+    qkv_builder(cal, shape, retained, phase, TILE, group_width, **route)
     inventory_check(cal, shape, comparison, retained, group_width)
     suffix_ticks = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
     return cal, phase, suffix_ticks, retained, max(consumed_result, downstream_result), argument
