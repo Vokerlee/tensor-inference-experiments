@@ -84,7 +84,8 @@ def main():
         blob = payloads[f"{spec['weights']}/layer{layer:03d}-weights.npz"]
         raw, unit = wan_weights(blob, OUTPUTS)
         coded, _ = fp8_weights(raw, unit)
-        chosen_residual = (np.array(raw, dtype=np.int64) << 16) != np.array(coded, dtype=np.int64)
+        chosen_residual = ((np.array(raw, dtype=np.int64) << 16)
+                           != np.array(coded, dtype=np.int64)).transpose(0, 2, 1)
         _, code_bytes = read_npz(blob, "codes")
         signed = np.frombuffer(code_bytes, dtype=np.int8).reshape(PANELS, 2, HALF, 256)
         magnitude = np.abs(signed[..., :OUTPUTS].astype(np.int16))
