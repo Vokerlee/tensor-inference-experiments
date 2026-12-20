@@ -776,6 +776,12 @@ makes the old completion impossible at the retained-data
 floor. Frozen replay and necessary tests resolve the broad
 static choice, with seven tight queries requiring exact search.
 
+[Bounded Wan port grants](statistics/2026-12-20-wan-bounded-grants/README.md)
+let a compiler retime an equally sized competing transfer as
+one grant or two. In the intake window the finer grant restores
+one input portion of Winograd capacity at both native deadlines.
+Direct and final-receiver controls gain no capacity. The Winograd
+witness tolerates up to eight setup ticks per 24 payload ticks.
 [Wan capacity mechanisms and phase notice](statistics/2026-12-20-wan-intake-information/README.md)
 separates unavoidable intake failures from one extra launch
 word in the seven unresolved cases. A shared phase-independent
