@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 import json
 
-from result_port_arrival_phase import gradient, sana
+from result_port_arrival_phase import GradientControl, gradient, sana
 
 
 BURSTS = 8
@@ -71,6 +71,8 @@ def audit(plan, started, finished, grants, releases, waiting, duration):
         if ticks:
             for port in {resource, *plan.cal.exclusive_accesses.get(i, ())}:
                 work[port] += ticks
+    if isinstance(plan.cal, GradientControl):
+        plan.cal.trace_native_chain = not grants
     plan.cal.audit(started, finished, work)
     windows = sorted([*grants, *((started[i], finished[i]) for i in plan.result)])
     assert all(older[1] <= newer[0] for older, newer in zip(windows, windows[1:]))
