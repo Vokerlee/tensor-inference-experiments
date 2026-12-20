@@ -71,7 +71,7 @@ class CoupledCalendar(ObservedCalendar):
             return job
         job = super().add(resource, amount, kind, *dependencies, ticks=ticks)
         if kind == "qkv_program":
-            weights = [d for d in dependencies if d is not None and self.tasks[d][2] == 'qkv_rhs']
+            weights = [d for d in dependencies if d is not None and self.tasks[d][2] == "qkv_rhs"]
             assert len(weights) == 1
             self.exclusive_accesses[job] = ("argument",)
             self.weight_reads[job] = weights[0]
@@ -85,7 +85,7 @@ class CoupledCalendar(ObservedCalendar):
             copies = []
             if first < split:
                 amount = (split - first) * self.row_bytes
-                job = super(CoupledCalendar, self).add(
+                job = self.add(
                     "move", amount, "retained_norm_load", release,
                     ticks=self.port_ticks(amount, "move", "result", "argument"))
                 self.exclusive_accesses[job] = ("result", "argument")
@@ -94,7 +94,7 @@ class CoupledCalendar(ObservedCalendar):
                 copies.append(job)
             if split < last:
                 amount = (last - split) * self.row_bytes
-                job = super(CoupledCalendar, self).add(
+                job = self.add(
                     "dma", amount, "qkv_lhs", release, ticks=self.port_ticks(amount, "dma", "argument"))
                 self.exclusive_accesses[job] = ("argument",)
                 self.argument_addresses[job] = (split - first) * self.row_bytes, amount
@@ -134,10 +134,11 @@ class CoupledCalendar(ObservedCalendar):
                    for offset, amount in self.argument_addresses.values())
         assert PORT == 8 * BANK_WORD_BYTES and self.rhs_stop <= ARGUMENT_CAPACITY
         self.skip_ready = max(finished[i] for i in self.raw_exports)
+        self.norm_fence = finished[self.phase_task]
 
     def simulate(self, policy, capture_rows=False):
         result = super().simulate(policy, capture_rows)
-        return dict(**result, raw_export=self.skip_ready)
+        return dict(**result, raw_export=self.skip_ready, norm_fence=self.norm_fence)
 
 
 def coupled_schedule(cal, shape, retained, start, tile, width, **route):
@@ -210,6 +211,7 @@ def run(ports, bridge):
         cal, phase, suffix, placed, base, argument = build_calendar(
             *args, calendar_type=calendar, qkv_route=observed, qkv_builder=coupled_schedule)
         cal.result_base = base
+        cal.phase_task = phase
         cal.raw_exports = [i for i, (_, _, name, _) in enumerate(cal.tasks)
                            if name == ("row_ready" if order == "panel_backing" else "bridge_raw_store")]
         assert len(cal.raw_exports) == shape.rows
@@ -232,7 +234,16 @@ def run(ports, bridge):
     fastest = min(local, key=key)
     protected = min((row for row in local if row["tile_zero"] <= backed["tile_zero"]
                      and row["raw_export"] <= backed["raw_export"]), key=key, default=None)
+    intervals = {}
+    for route in ("dma", "result"):
+        menu = [r for r in candidates if bool(r["retained"]) == (route == "result")]
+        intervals[route] = {
+            "row_zero": [min(r["lower"]["first"]["bound"] for r in menu), min(r["tile_zero"] for r in menu)],
+            "export": [min(r["lower"]["full"]["bound"] + r["export"] - r["finish"] for r in menu),
+                       min(r["export"] for r in menu)],
+        }
     return dict(ports=ports, bridge=bridge, best_dma=backed, best_retained=fastest, protected=protected,
+                coupled_intervals=intervals,
                 archived_serial_bounds=mandatory["choices"]["causal_lower"],
                 candidates=candidates, inputs={p.parent.name: sha256(value).hexdigest() for p, value in data.items()})
 
