@@ -75,7 +75,7 @@ def queue_arrival(cal, dependency, traffic):
 
 def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before, early_shortcut,
            compact=False, *, probe=None, priorities=PRIORITIES, credit=None, calendar_type=None,
-           prepare_panel=None, checkpoint_tail_rows=0):
+           prepare_panel=None, checkpoint_tail_rows=0, bind_tail=None):
     """Emit two output tiles after one common spatial barrier."""
     assert len(set(admissions)) == len(admissions) <= OUTPUTS
     prefix = contract["issuable_prefix_by_producer_panels"][0]
@@ -103,7 +103,20 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     if checkpoint_tail_rows:
         assert credit and spilled == (False, False) and compact and not early_shortcut
         assert checkpoint_tail_rows % CHUNK == 0 and 0 < checkpoint_tail_rows < TILE
+    assert bind_tail in (None, "resident", "spill")
+    assert bind_tail is None or checkpoint_tail_rows
     first_backed_batch = (TILE - checkpoint_tail_rows) // CHUNK
+    observed_tail = None
+
+    def before_return(index, issued):
+        nonlocal observed_tail
+        if index < first_backed_batch:
+            return None
+        if observed_tail is None:
+            observed_tail = cal.add("vector", 0, "tail_destination_guard", issued, ticks=16)
+        if bind_tail == "resident":
+            return cal.add("vector", 0, "tail_resident_write", observed_tail, neighbor_release, ticks=0)
+        return observed_tail
 
     def checkpoint_sink(index, batch, returned):
         if index < first_backed_batch:
@@ -148,9 +161,10 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             if credit and tile == 1 and not any(spilled) and not checkpoint_tail_rows:
                 source = cal.add("vector", 0, "second_result_credit", source, neighbor_release, ticks=0)
             gather = prep.gather_cost(0) if prep is not None else None
-            sink = checkpoint_sink if tile == 1 and checkpoint_tail_rows else None
+            sink = checkpoint_sink if tile == 1 and checkpoint_tail_rows and bind_tail != "resident" else None
+            bind = before_return if tile == 1 and bind_tail is not None else None
             checkpoint = early_checkpoint(cal, array, source, prefix, spilled[tile],
-                                          lhs_extra=gather, return_sink=sink)
+                                          lhs_extra=gather, return_sink=sink, before_return=bind)
             checkpoints.append(checkpoint)
             if spilled[tile]:
                 result_free = cal.join(result_free, checkpoint)
@@ -187,7 +201,7 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         existing = checkpoints[tile] if tile < len(checkpoints) else None
         if existing is not None and spilled[tile]:
             existing = restore(cal, existing, gate)
-        if tile == 1 and checkpoint_tail_rows:
+        if tile == 1 and checkpoint_tail_rows and bind_tail != "resident":
             live = [existing] * len(steps(TILE))
             for index, (amount, stored) in buffered_batches.items():
                 fetched = cal.add("dma", amount, "split_checkpoint_reload", gate, array.retired, stored)
@@ -226,7 +240,7 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
         argument_peak += prep.extra_argument_bytes
     if argument_peak > ARGUMENT_CAPACITY:
         return None
-    split_backing = checkpoint_tail_rows * PARTIAL_WORD
+    split_backing = checkpoint_tail_rows * PARTIAL_WORD if bind_tail != "resident" else 0
     parked = sum(not move for move in spilled) * PARTIAL_BYTES - split_backing
     restore_pad = PARTIAL_BYTES if any(spilled) else 0
     shortcut_bytes = TILE * CONV_CHANNELS * 2 if early_shortcut else 0
@@ -242,8 +256,12 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
     assert not (spilled and len(spilled) == 2 and spilled == (True, False))
     result_peak = max(producer_peak, output_peak, TILE * CONV_CHANNELS * 2 + restore_pad)
     assert result_peak <= RESULT_CAPACITY
-    if checkpoint_tail_rows and result_peak > credit.base_capacity:
+    if checkpoint_tail_rows and bind_tail != "resident" and result_peak > credit.base_capacity:
         return None
+    if bind_tail == "resident":
+        # Before the conflicting returns, the common branch reserves
+        # only the nonoverlapping part of the second checkpoint.
+        assert result_peak - checkpoint_tail_rows * PARTIAL_WORD <= credit.base_capacity
     if credit:
         peak_while_leased = output_peak if parked <= PARTIAL_BYTES else output_peak - PARTIAL_BYTES + TILE * PACKED_WORD
         producer_while_leased = producer_peak - PARTIAL_BYTES if parked > PARTIAL_BYTES else producer_peak
@@ -251,7 +269,7 @@ def replay(contract, dma, tails, admissions, spilled, prepared, shortcut_before,
             return None
 
     assert cal.bytes["checkpoint_spill"] == cal.bytes["checkpoint_reload"] == sum(spilled) * PARTIAL_BYTES
-    if checkpoint_tail_rows:
+    if checkpoint_tail_rows and bind_tail != "resident":
         assert sum(amount for amount, _ in buffered_batches.values()) == split_backing
         assert all(cal.bytes[key] == split_backing for key in
                    ("split_checkpoint_read", "split_checkpoint_spill", "split_checkpoint_reload", "split_checkpoint_restore"))
