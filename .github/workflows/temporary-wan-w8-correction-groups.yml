@@ -1,0 +1,45 @@
+name: Wan W8 correction groups
+on:
+    push:
+        branches: [verify/wan-w8-correction-groups-20261221]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0063.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0064.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0097.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0098.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer017-weights.npz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer018-weights.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Audit exact weight representation and dense issue groups
+              run: |
+                  python3 -m pip install numpy==2.5.4
+                  ulimit -v 1048576
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_wan_w8_correction_groups.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: wan-w8-correction-groups
+                  path: /tmp/result.json
