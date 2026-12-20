@@ -677,6 +677,15 @@ than the fixed menu, but unavoidable service alone cannot
 rank those families. Removing only the raw-skip deadline leaves
 the winners unchanged.
 
+The [resource-order transfer](statistics/2026-12-20-route-order-transfer/README.md)
+keeps the existing order on each port while recompiling matched
+dependencies. It recovers 45,466 of the 80,282 SANA model ticks
+and identifies DMA order as sufficient to recover the remaining
+gap in the explicit trace. On independent SDXL tiles, delaying
+the shortcut reload makes all inherited early port orders
+cyclic. Relaxing the dependency retains a legal incumbent and
+protects four layouts from a heuristic scheduling regression.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
