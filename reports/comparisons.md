@@ -1170,6 +1170,10 @@ share one late upstream gradient and one matrix context. The
 addressed bridge keeps its advantage at the wide result port.
 Changing backward order moves the first-input-gradient deadline
 and pays a repeated weight-gradient program when it switches back.
+[Two live ConvNeXt cohorts](statistics/2026-12-20-convnext-overlapping-retention/README.md)
+force backing even for the packed representations. The preferred
+use of the result bridge changes with backward order at narrow
+result service. At faster backing, raw DMA wins both tested profiles.
 [Result-port request phases](statistics/2026-12-20-result-port-arrival-phase/README.md)
 shift one equal-size request against fixed native orders. The
 ConvNeXt placement can switch near its crossover, but a reserved
