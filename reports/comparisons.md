@@ -286,6 +286,11 @@ tested loss templates. The template certificate retains the previous
 stripe layout. Arbitrary unknown support and values force all bands
 exact in the tested format menu. Timely disclosure of a sparse-only
 support permits discarding the groups without a late reader.
+[Reversible gradient retention](statistics/2026-12-20-gradient-reversible-retention/README.md)
+keeps the original BF16 operands available to the arbitrary late
+receiver. Slabs recover the packet alignment overhead, but the
+next raw group's coexistence with its packed destination exceeds
+the arena even with the fused gather assumption.
 The [finite panel comparison](statistics/2026-12-19-panel-hint-receiver/README.md)
 replaces the fixed activation placements above with unrestricted state
 encoding on a shared matrix stream. Switching from ReLU to centered
