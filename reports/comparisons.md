@@ -185,6 +185,14 @@ allow every layout to exchange backing traffic for result-port service
 during the same timed QKV mapping. Complete K moves several passes'
 worth of bytes off DMA. At 32 B/tick its best remaining inventory bound
 still exceeds a feasible K-window calendar after both get the option.
+[LayerNorm-state rematerialization](statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
+uses the same graph with two readers. The live raw residual and eight
+bytes of FP32 statistics per row suffice to reconstruct the declared
+normalized QKV operand exactly. Charging shared vector service makes
+even fused reconstruction slower than the matched static family at
+every tested peak result capacity. Skipping reconstruction service in
+the optimistic control improves both DMA profiles and isolates the
+budget that would have to change.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
