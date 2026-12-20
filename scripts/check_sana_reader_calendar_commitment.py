@@ -1,13 +1,17 @@
 """Compare a common reserved calendar with causal branch schedules at a SANA residual."""
 
 import argparse
+import gzip
 from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
 
 from check_sana_reusable_address_pool import BUDGETS, DEADLINE, SOURCE
-from sana_residual_bank_last_read import WORD, bank_map, calendars
+from sana_residual_bank_last_read import ROOT, WORD, bank_map, calendars
+
+
+PARENT = ROOT / "reports/statistics/2026-12-20-sana-reusable-address-pool/result.json.gz"
 
 
 def mappings(budget):
@@ -60,7 +64,7 @@ def causal_prefix(plan, panel, releases, slack, latency):
 
 
 def audit_case(panel, releases, budget, slack):
-    results = dict(fixed={}, free_credit={}, registered_credit={}, oracle={})
+    results = dict(fixed={}, free_credit={}, registered_credit={}, oracle={}, before_placement=[{}, {}])
     for mapping, plan in mappings(budget):
         common = fixed_reservation(plan, panel, releases, slack)
         if common and mapping not in results["fixed"]:
@@ -72,15 +76,34 @@ def audit_case(panel, releases, budget, slack):
             if candidates:
                 results[kind][mapping] = dict(plan=plan, shared_states=len(candidates),
                                               example_state=min(candidates))
-        if mapping not in results["oracle"]:
-            rows = [calendars(**plan, optional_skip_read=(panel, release),
-                              late_deadline=release + slack) for release in releases]
-            if all(row["feasible"] for row in rows):
-                results["oracle"][mapping] = dict(plan=plan, finish=[row["ticks"] for row in rows])
+        rows = [calendars(**plan, optional_skip_read=(panel, release),
+                          late_deadline=release + slack) for release in releases]
+        for i, row in enumerate(rows):
+            if row["feasible"] and mapping not in results["before_placement"][i]:
+                results["before_placement"][i][mapping] = dict(plan=plan, finish=row["ticks"])
+        if mapping not in results["oracle"] and all(row["feasible"] for row in rows):
+            results["oracle"][mapping] = dict(plan=plan, finish=[row["ticks"] for row in rows])
     assert results["oracle"].keys() >= results["fixed"].keys()
     assert results["oracle"].keys() >= results["free_credit"].keys()
     assert results["free_credit"].keys() >= results["registered_credit"].keys()
     return results
+
+
+def check_parent(results, parent):
+    references = {(case["panel"], case["release"]): case for case in parent["cases"]}
+    checks = 0
+    for case in results:
+        for i, release in enumerate(case["releases"]):
+            observed = case["before_placement"][i]
+            ref = references[case["panel"], release]["prompt"][str(release + case["slack"])]
+            menu = ref["menus"][str(case["budget"])]
+            expected = dict(own=menu["original"].get("delay"), pool=menu["pool"],
+                            previous=menu["previous"], copy=menu["original"].get("copy"),
+                            fanout=menu["original"].get("fanout"))
+            assert observed.keys() == {name for name, row in expected.items()
+                                       if row and row["ticks"] <= DEADLINE}
+            checks += len(expected)
+    return checks
 
 
 def main():
@@ -95,7 +118,11 @@ def main():
     results = [dict(panel=panel, releases=sorted(times), budget=budget, slack=slack,
                     **audit_case(panel, sorted(times), budget, slack))
                for (panel, times), budget, slack in product(sorted(requests.items()), BUDGETS, (0, 1))]
+    parent = PARENT.read_bytes()
+    checks = check_parent(results, json.loads(gzip.decompress(parent)))
     args.output.write_text(json.dumps(dict(source_sha256=sha256(archive).hexdigest(),
+                                           parent_sha256=sha256(parent).hexdigest(),
+                                           replayed_placement_checks=checks,
                                            deadline=DEADLINE, cases=results),
                                      sort_keys=True, separators=(",", ":")) + "\n")
 
