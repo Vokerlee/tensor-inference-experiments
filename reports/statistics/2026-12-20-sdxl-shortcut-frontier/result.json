@@ -1,0 +1,2778 @@
+{
+  "archive_sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+  "tile": 1024,
+  "cuts": [
+    {
+      "name": "decoder.up_blocks.2.resnets.0.conv_shortcut",
+      "events": [
+        103,
+        110,
+        111
+      ],
+      "source_storage": 160,
+      "output_storage": 177,
+      "rows": 262144,
+      "k": 512,
+      "n": 256,
+      "source_bytes": 268435456,
+      "projected_bytes": 134217728,
+      "globally_resident_rows_upper_bound": 131072,
+      "cases": [
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 640,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 10240,
+                "array": 6144,
+                "argument": 10240,
+                "backing_bytes": 327680
+              },
+              {
+                "dma": 22528,
+                "array": 4096,
+                "argument": 4096,
+                "backing_bytes": 720896
+              }
+            ]
+          },
+          "late": {
+            "ticks": 36864,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 32768,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 16384,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 640,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 10240,
+                "array": 6144,
+                "argument": 10240,
+                "backing_bytes": 327680
+              },
+              {
+                "dma": 22528,
+                "array": 4096,
+                "argument": 4096,
+                "backing_bytes": 720896
+              }
+            ]
+          },
+          "late": {
+            "ticks": 36864,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 32768,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 16384,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 131072,
+          "slack": 0,
+          "static_split": {
+            "ticks": 25600,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          },
+          "late": {
+            "ticks": 32768,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 28672,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 25600,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 131072,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 25600,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          },
+          "late": {
+            "ticks": 32768,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 28672,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 25600,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 524288,
+          "slack": 0,
+          "static_split": {
+            "ticks": 14336,
+            "writes_and_reads": 65536,
+            "resident_bytes": 524288,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 8192,
+                "argument": 12288,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2048,
+                "argument": 2048,
+                "backing_bytes": 65536
+              }
+            ]
+          },
+          "late": {
+            "ticks": 20480,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 15360,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 524288,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 14336,
+            "writes_and_reads": 65536,
+            "resident_bytes": 524288,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 8192,
+                "argument": 12288,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2048,
+                "argument": 2048,
+                "backing_bytes": 65536
+              }
+            ]
+          },
+          "late": {
+            "ticks": 20480,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 15360,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 17408,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 4096,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 17408,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 4096,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 131072,
+          "slack": 0,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 7168,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 7168,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3072,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 3072,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 131072,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 7168,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 7168,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3072,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 3072,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 524288,
+          "slack": 0,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 15360,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 524288,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 13312,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "late": {
+            "ticks": 13312,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 15360,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 13312,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 320,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 5120,
+                "array": 3584,
+                "argument": 5120,
+                "backing_bytes": 163840
+              },
+              {
+                "dma": 27648,
+                "array": 6656,
+                "argument": 6656,
+                "backing_bytes": 884736
+              }
+            ]
+          },
+          "late": {
+            "ticks": 36864,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 32768,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 16384,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 320,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 5120,
+                "array": 3584,
+                "argument": 5120,
+                "backing_bytes": 163840
+              },
+              {
+                "dma": 27648,
+                "array": 6656,
+                "argument": 6656,
+                "backing_bytes": 884736
+              }
+            ]
+          },
+          "late": {
+            "ticks": 36864,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 32768,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 1048576
+              }
+            ]
+          },
+          "early": {
+            "ticks": 32768,
+            "writes_and_reads": 1048576,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 524288
+              },
+              {
+                "dma": 16384,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 524288
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 131072,
+          "slack": 0,
+          "static_split": {
+            "ticks": 24576,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 640,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 6144,
+                "argument": 5120,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 18432,
+                "array": 4096,
+                "argument": 4096,
+                "backing_bytes": 589824
+              }
+            ]
+          },
+          "late": {
+            "ticks": 32768,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 28672,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 24576,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 131072,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 24576,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 640,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 6144,
+                "argument": 5120,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 18432,
+                "array": 4096,
+                "argument": 4096,
+                "backing_bytes": 589824
+              }
+            ]
+          },
+          "late": {
+            "ticks": 32768,
+            "writes_and_reads": 917504,
+            "resident_bytes": 131072,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 28672,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 917504
+              }
+            ]
+          },
+          "early": {
+            "ticks": 24576,
+            "writes_and_reads": 786432,
+            "resident_bytes": 131072,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 12288,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 393216
+              },
+              {
+                "dma": 12288,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 393216
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 524288,
+          "slack": 0,
+          "static_split": {
+            "ticks": 10240,
+            "writes_and_reads": 65536,
+            "resident_bytes": 524288,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 8192,
+                "argument": 7168,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2048,
+                "argument": 2048,
+                "backing_bytes": 65536
+              }
+            ]
+          },
+          "late": {
+            "ticks": 20480,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 11264,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 524288,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 10240,
+            "writes_and_reads": 65536,
+            "resident_bytes": 524288,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 8192,
+                "argument": 7168,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2048,
+                "argument": 2048,
+                "backing_bytes": 65536
+              }
+            ]
+          },
+          "late": {
+            "ticks": 20480,
+            "writes_and_reads": 524288,
+            "resident_bytes": 524288,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 9216,
+                "argument": 9216,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 11264,
+            "writes_and_reads": 0,
+            "resident_bytes": 524288,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 9216,
+                "argument": 8192,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "decoder.up_blocks.3.resnets.0.conv_shortcut",
+      "events": [
+        133,
+        140,
+        141
+      ],
+      "source_storage": 215,
+      "output_storage": 232,
+      "rows": 1048576,
+      "k": 256,
+      "n": 128,
+      "source_bytes": 536870912,
+      "projected_bytes": 268435456,
+      "globally_resident_rows_upper_bound": 262144,
+      "cases": [
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 384,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3072,
+                "array": 1024,
+                "argument": 3072,
+                "backing_bytes": 98304
+              },
+              {
+                "dma": 13312,
+                "array": 1536,
+                "argument": 1536,
+                "backing_bytes": 425984
+              }
+            ]
+          },
+          "late": {
+            "ticks": 18432,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 8192,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 384,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3072,
+                "array": 1024,
+                "argument": 3072,
+                "backing_bytes": 98304
+              },
+              {
+                "dma": 13312,
+                "array": 1536,
+                "argument": 1536,
+                "backing_bytes": 425984
+              }
+            ]
+          },
+          "late": {
+            "ticks": 18432,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 8192,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 65536,
+          "slack": 0,
+          "static_split": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 726,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3760,
+                "array": 1708,
+                "argument": 3756,
+                "backing_bytes": 120320
+              },
+              {
+                "dma": 8528,
+                "array": 852,
+                "argument": 852,
+                "backing_bytes": 272896
+              }
+            ]
+          },
+          "late": {
+            "ticks": 16384,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 14336,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 6144,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 65536,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 726,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 3760,
+                "array": 1708,
+                "argument": 3756,
+                "backing_bytes": 120320
+              },
+              {
+                "dma": 8528,
+                "array": 852,
+                "argument": 852,
+                "backing_bytes": 272896
+              }
+            ]
+          },
+          "late": {
+            "ticks": 16384,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 14336,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 6144,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 262144,
+          "slack": 0,
+          "static_split": {
+            "ticks": 5120,
+            "writes_and_reads": 32768,
+            "resident_bytes": 262144,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2048,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 1024,
+                "array": 512,
+                "argument": 512,
+                "backing_bytes": 32768
+              }
+            ]
+          },
+          "late": {
+            "ticks": 10240,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5376,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 262144,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 5120,
+            "writes_and_reads": 32768,
+            "resident_bytes": 262144,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2048,
+                "argument": 4096,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 1024,
+                "array": 512,
+                "argument": 512,
+                "backing_bytes": 32768
+              }
+            ]
+          },
+          "late": {
+            "ticks": 10240,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5376,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 6144,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "late": {
+            "ticks": 6144,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 6400,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 2048,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 6144,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "late": {
+            "ticks": 6144,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 4096,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 6400,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 2048,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 65536,
+          "slack": 0,
+          "static_split": {
+            "ticks": 5632,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 3584,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "late": {
+            "ticks": 5632,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 3584,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5888,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 1536,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 1536,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 65536,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 5632,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 3584,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "late": {
+            "ticks": 5632,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 3584,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5888,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 1536,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 1536,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 262144,
+          "slack": 0,
+          "static_split": {
+            "ticks": 4352,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "late": {
+            "ticks": 4352,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5376,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 128,
+            "vector": 256,
+            "argument": 256,
+            "dedicated": 0
+          },
+          "retained_bytes": 262144,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 4352,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "late": {
+            "ticks": 4352,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 2048,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5376,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 4352,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 0,
+          "slack": 0,
+          "static_split": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 288,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2304,
+                "array": 832,
+                "argument": 2304,
+                "backing_bytes": 73728
+              },
+              {
+                "dma": 14080,
+                "array": 1728,
+                "argument": 1728,
+                "backing_bytes": 450560
+              }
+            ]
+          },
+          "late": {
+            "ticks": 18432,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 8192,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 0,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 288,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2304,
+                "array": 832,
+                "argument": 2304,
+                "backing_bytes": 73728
+              },
+              {
+                "dma": 14080,
+                "array": 1728,
+                "argument": 1728,
+                "backing_bytes": 450560
+              }
+            ]
+          },
+          "late": {
+            "ticks": 18432,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 16384,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 524288
+              }
+            ]
+          },
+          "early": {
+            "ticks": 16384,
+            "writes_and_reads": 524288,
+            "resident_bytes": 0,
+            "early": 1024,
+            "projected_resident": 0,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              },
+              {
+                "dma": 8192,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 262144
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 65536,
+          "slack": 0,
+          "static_split": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 544,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2304,
+                "array": 1344,
+                "argument": 2304,
+                "backing_bytes": 73728
+              },
+              {
+                "dma": 9984,
+                "array": 1216,
+                "argument": 1216,
+                "backing_bytes": 319488
+              }
+            ]
+          },
+          "late": {
+            "ticks": 16384,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 14336,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 6144,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 65536,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 544,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 2304,
+                "array": 1344,
+                "argument": 2304,
+                "backing_bytes": 73728
+              },
+              {
+                "dma": 9984,
+                "array": 1216,
+                "argument": 1216,
+                "backing_bytes": 319488
+              }
+            ]
+          },
+          "late": {
+            "ticks": 16384,
+            "writes_and_reads": 458752,
+            "resident_bytes": 65536,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 128,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 14336,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 458752
+              }
+            ]
+          },
+          "early": {
+            "ticks": 12288,
+            "writes_and_reads": 393216,
+            "resident_bytes": 65536,
+            "early": 1024,
+            "projected_resident": 256,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 6144,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 196608
+              },
+              {
+                "dma": 6144,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 196608
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 262144,
+          "slack": 0,
+          "static_split": {
+            "ticks": 4608,
+            "writes_and_reads": 32768,
+            "resident_bytes": 262144,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2048,
+                "argument": 2304,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 1024,
+                "array": 512,
+                "argument": 512,
+                "backing_bytes": 32768
+              }
+            ]
+          },
+          "late": {
+            "ticks": 10240,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5120,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        },
+        {
+          "ports": {
+            "dma": 32,
+            "vector": 128,
+            "argument": 256,
+            "dedicated": 256
+          },
+          "retained_bytes": 262144,
+          "slack": 2048,
+          "static_split": {
+            "ticks": 4608,
+            "writes_and_reads": 32768,
+            "resident_bytes": 262144,
+            "early": 896,
+            "projected_resident": 896,
+            "raw_resident": 64,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2048,
+                "argument": 2304,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 1024,
+                "array": 512,
+                "argument": 512,
+                "backing_bytes": 32768
+              }
+            ]
+          },
+          "late": {
+            "ticks": 10240,
+            "writes_and_reads": 262144,
+            "resident_bytes": 262144,
+            "early": 0,
+            "projected_resident": 0,
+            "raw_resident": 512,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 2048,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 8192,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 262144
+              }
+            ]
+          },
+          "early": {
+            "ticks": 5120,
+            "writes_and_reads": 0,
+            "resident_bytes": 262144,
+            "early": 1024,
+            "projected_resident": 1024,
+            "raw_resident": 0,
+            "phases": [
+              {
+                "dma": 0,
+                "array": 2304,
+                "argument": 2304,
+                "backing_bytes": 0
+              },
+              {
+                "dma": 0,
+                "array": 0,
+                "argument": 0,
+                "backing_bytes": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
