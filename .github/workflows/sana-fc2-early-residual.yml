@@ -1,0 +1,40 @@
+name: SANA early residual state
+on:
+    push:
+        branches:
+            - ci/sana-fc2-early-residual-*
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/sana-fc2-early-residual.yml
+                      /scripts/
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call*-block00.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call*-block14.npz
+                      /reports/statistics/2026-12-20-sana-cohort-qkv-release/result.json
+                      /reports/statistics/2026-12-20-sana-fc2-feedback-precision/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-exception-budget/result.json
+                      /reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/result.json
+            - run: python3 -m pip install numpy==2.5.4
+            - name: Replay bounded native weights and compare priced schedules
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  python3 scripts/sana_fc2_early_residual.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: sana-fc2-early-residual
+                  path: result.json
+                  retention-days: 7
