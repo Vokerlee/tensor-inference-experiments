@@ -461,6 +461,12 @@ reuses the reversible packet format and changes the early FC2 traversal.
 Two-row ingress and separate FP32 feedback make the exact no-backing
 variant feasible. A finite calendar charges array reprogramming and
 two-slot overlap in the same static raw-with-backing comparison.
+[Whole-line gradient retention](statistics/2026-12-20-gradient-line-ownership/README.md)
+transfers the ownership rule to exact early FC2 and late gradient
+readers. One continuous stream with a shared line-assembly tail
+fits two ingress slots at 58,368 B even with 512 B transactions.
+With separate assembly storage the same arena only fits one
+ingress slot, whose replay loses to raw backing at 4 B/tick.
 [Result-port capacity reassignment](statistics/2026-12-20-gradient-result-port/README.md)
 keeps the same live graph and assigns 15 KiB of spare result SRAM
 to raw activation packets. This beats exact packing at 64–256 B/tick
