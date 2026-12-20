@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from attention_common_path_guard import PROTOCOL, error_bounds, observations, profile
-from attention_packet_operands import matched
+from attention_packet_operands import e4_encode, matched
 from attention_value_certificate import CAPTURE, PROTOCOL as CAPTURE_SPEC, array
 from compare_attention_joint_decision import solve
 from compare_attention_late_reader import INGRESS, PROFILES
@@ -42,6 +42,17 @@ def classify(packets, decision, full_scale, original_grouped, budget):
     return "accept"
 
 
+def realized_error(path, p, v):
+    """Measure just the replacement error with the same matched V as the bound."""
+    terms = []
+    for lo, hi, mode in path:
+        if mode == "direct":
+            part = p[lo:hi]
+            terms.extend((q - original, value) for q, original, value in
+                         zip(e4_encode(part), part, v[lo:hi], strict=True))
+    return max(abs(sum(delta * values[j] for delta, values in terms)) for j in range(len(v[0])))
+
+
 def numerical(case):
     paths = audited_paths(case)
     settings = json.loads(PROTOCOL.read_bytes())
@@ -70,7 +81,9 @@ def numerical(case):
         recipe = FROZEN_RECIPE[0]
         packets = row_packets({**case, "pair": (row, row)}, 0, row, recipe, p, coarse, ep, vmax)
         final = finish_row(packets)
-        records.append(dict(row=row, budget=budget, original_grouped=all_bounds[recipe],
+        measured = realized_error(paths[recipe], p[row], v)
+        assert measured <= all_bounds[recipe]
+        records.append(dict(row=row, budget=budget, original_grouped=all_bounds[recipe], realized=measured,
                             finalizer_budget=packets["budget"], finalizer=final,
                             moment=moments[recipe],
                             label=classify(packets, final, moments[recipe], all_bounds[recipe], budget),
@@ -88,7 +101,7 @@ def compare(paths, records, name, lead, cap, source):
         else:
             refused.append((left, right))
     result = dict(name=name, accepted=accepted, refused=refused, protected=[])
-    if not accepted or not refused:
+    if not accepted:
         return result
 
     def admissible(pairs):
@@ -98,6 +111,8 @@ def compare(paths, records, name, lead, cap, source):
     common = static_search(paths, admissible(all_pairs), TICKS, cap, lead, source)
     deadline = common["best"]["outcome"][0]
     result.update(deadline=deadline, best_static=common["best"])
+    if not refused:
+        return result
     fixed_refused = static_search(paths, admissible(refused), TICKS, cap - RESERVE, lead, source)
     if fixed_refused["best"]["outcome"][0] > deadline:
         return result
