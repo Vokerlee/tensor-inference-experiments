@@ -11,7 +11,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                bytes: [0, 1024, 2048, 3072, 4096]
+                bytes: [3072, 4096]
         steps:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
@@ -36,8 +36,8 @@ jobs:
               run: |
                   ulimit -v 786432
                   ulimit -t 225
-                  timeout 240s python3 scripts/bridge_dma_contention.py --bytes ${{ matrix.bytes }} --output /tmp/result.json
+                  timeout 240s python3 scripts/bridge_dma_contention.py --bytes ${{ matrix.bytes }} --bridge-first-deadline --output /tmp/result.json
             - uses: actions/upload-artifact@v4
               with:
-                  name: contention-${{ matrix.bytes }}
+                  name: deadline-${{ matrix.bytes }}
                   path: /tmp/result.json

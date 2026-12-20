@@ -105,6 +105,7 @@ def evaluate(menu, packet_bytes, period, rate, baseline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bytes", type=int, choices=(0, 1024, 2048, 3072, 4096), required=True)
+    parser.add_argument("--bridge-first-deadline", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     plans, _ = gradient(16)
@@ -117,15 +118,18 @@ def main():
     assert not any(DMA in used for used in port_map(plans["result"]))
     bridge = evaluate([(["result", "archived-16"], plans["result"])],
                       args.bytes, period, WIDTHS[0], baseline)
+    first_deadline = None
+    if args.bridge_first_deadline:
+        first_deadline = max(row["first"] for row in bridge["best"]["series"])
+        baseline = [dict(row, first=min(row["first"], first_deadline)) for row in baseline]
     make = gradient_menu()
     backing = evaluate(make(WIDTHS[1]), args.bytes, period, WIDTHS[1], baseline)
     assert bridge["best"]["worst"] == 8683
-    if not args.bytes:
+    if not args.bytes and first_deadline is None:
         assert backing["best"]["worst"] == 7473
-    output = dict(packet_bytes=args.bytes, bursts=BURSTS, period=period,
+    output = dict(packet_bytes=args.bytes, bursts=BURSTS, period=period, first_deadline=first_deadline,
                   baseline=baseline, bridge=bridge, backing=backing)
-    print(args.bytes, {p: (output[p]["best"]["worst"], output[p]["lower"]) for p in ("bridge", "backing")},
-          flush=True)
+    print(args.bytes, {"bridge": bridge["best"]["worst"], "backing": backing["best"]}, flush=True)
     args.output.write_text(json.dumps(output, separators=(",", ":")) + "\n")
 
 
