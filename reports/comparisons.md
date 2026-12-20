@@ -321,6 +321,13 @@ needs more than a scalar bound on descriptor error.
 checks pairwise score dependence within the same unit-vector cap.
 It certifies more INT8 votes without changing the perturbation radius.
 
+[SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
+keeps the first matrix-path reader exact and tests narrowing for the
+remaining rounded skip-add. The unconstrained finite continuation
+blocks narrowing in the tested menu. Early range contracts can
+help conditionally, and reversible storage trades extra traffic
+for a smaller live representation.
+
 ## Does panel order change how long data must stay live?
 
 [Finite SANA intervals](statistics/2026-12-18-sana-finite-gate-intervals/README.md)
