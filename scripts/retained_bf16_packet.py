@@ -52,14 +52,14 @@ def predictors(shift):
     return tuple(nearest(grid, value << max(shift, 0)) for value in E4M3FN.codes)
 
 
-def prefix_predictions(prefix):
+def prefix_predictions(prefix, lanes=LANES):
     _, shift = struct.unpack_from("<Bh", prefix)
     grid = predictors(shift)
-    return [grid[code & 127] | ((code & 128) << 8) for code in prefix[3:PREFIX_BYTES]]
+    return [grid[code & 127] | ((code & 128) << 8) for code in prefix[3:3 + lanes]]
 
 
 def raw_record(words):
-    return bytes([RAW]) + WORDS.pack(*words)
+    return bytes([RAW]) + struct.pack(f"<{len(words)}H", *words)
 
 
 def patch_layout(values, base, width):
@@ -83,14 +83,16 @@ def exception_tail(words, indices):
 
 def encode_prefix(words):
     prefix = e4m3_prefix(words)
-    predicted = prefix_predictions(prefix)
+    lanes = len(words)
+    bitmap_bytes = (lanes + 7) // 8
+    predicted = prefix_predictions(prefix, lanes)
     # Predictor uses the same sign as the original, including signed zeros.
     residuals = [int(word & 32767) - int(guess & 32767)
                  for word, guess in zip(words, predicted, strict=True)]
     best = raw_record(words)
     for width in range(15):
         deltas, escapes, mask = patch_layout(residuals, -((1 << width) // 2), width)
-        mask_bytes = BITMAP_BYTES if escapes else 0
+        mask_bytes = bitmap_bytes if escapes else 0
         size = len(prefix) + 1 + mask_bytes + (len(deltas) * width + 7) // 8 + 2 * len(escapes)
         if size < len(best):
             best = (prefix + bytes([width | (128 if escapes else 0)])
@@ -100,6 +102,8 @@ def encode_prefix(words):
 
 
 def encode_exponent(words):
+    lanes = len(words)
+    bitmap_bytes = (lanes + 7) // 8
     exponents = [(word >> 7) & 255 for word in words]
     counts = sorted(Counter(exponents).items())
     best = raw_record(words)
@@ -107,46 +111,48 @@ def encode_exponent(words):
         limit = 1 << width
         for base, _ in counts:
             n = sum(count for exponent, count in counts if base <= exponent < base + limit)
-            size = 3 + n + (n * width + 7) // 8 + (BITMAP_BYTES if n < LANES else 0) + 2 * (LANES - n)
+            size = 3 + n + (n * width + 7) // 8 + (bitmap_bytes if n < lanes else 0) + 2 * (lanes - n)
             if size >= len(best):
                 continue
             deltas, escapes, mask = patch_layout(exponents, base, width)
             fractions = bytes((word & 127) | ((word >> 8) & 128)
                               for index, word in enumerate(words) if not ((mask >> index) & 1))
             tag = EXCEPTIONS if escapes else EXPONENT
-            best = (bytes([tag, width, base]) + mask.to_bytes(BITMAP_BYTES if escapes else 0, "little")
+            best = (bytes([tag, width, base]) + mask.to_bytes(bitmap_bytes if escapes else 0, "little")
                     + fractions + pack(deltas, width) + exception_tail(words, escapes))
     return best
 
 
-def decode(record):
+def decode(record, *, lanes=LANES):
     tag = record[0]
+    prefix_bytes = 3 + lanes
+    bitmap_bytes = (lanes + 7) // 8
     if tag == RAW:
-        return WORDS.unpack(record[1:])
+        return struct.unpack(f"<{lanes}H", record[1:])
     if tag == PREFIX:
-        header = PREFIX_BYTES + 1
-        flags = record[PREFIX_BYTES]
+        header = prefix_bytes + 1
+        flags = record[prefix_bytes]
         width = flags & 127
         bitmap = bool(flags & 128)
         base = -((1 << width) // 2)
-        predictor = prefix_predictions(record)
+        predictor = prefix_predictions(record, lanes)
     elif tag in (EXPONENT, EXCEPTIONS):
         header = 3
         width, base = record[1:header]
         bitmap = tag == EXCEPTIONS
     else:
         raise ValueError(f"Unknown packet tag {tag}")
-    offset = header + (BITMAP_BYTES if bitmap else 0)
+    offset = header + (bitmap_bytes if bitmap else 0)
     mask = int.from_bytes(record[header:offset], "little")
-    n = LANES - mask.bit_count()
+    n = lanes - mask.bit_count()
     if tag != PREFIX:
         fractions = iter(record[offset:offset + n])
         offset += n
     end = offset + (n * width + 7) // 8
     deltas = iter(unpack(record[offset:end], n, width))
-    escaped = iter(struct.unpack(f"<{LANES - n}H", record[end:]))
+    escaped = iter(struct.unpack(f"<{lanes - n}H", record[end:]))
     words = []
-    for index in range(LANES):
+    for index in range(lanes):
         if (mask >> index) & 1:
             word = next(escaped)
         else:

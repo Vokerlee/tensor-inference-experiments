@@ -192,6 +192,12 @@ saves the necessary old word on an existing SANA skip read or FC2
 argument stream. It recovers 32 ticks at 5,632 B in four controlled
 SANA cases. The ConvNeXt fanout saves 96 model ticks with wide
 result service and ties the fast static control at narrow service.
+[Residual-conditioned retention](statistics/2026-12-20-residual-conditioned-retention/README.md)
+uses the new residual as side information for the exact old skip.
+It saves bytes relative to the standalone reversible baseline,
+but none of the tested three-panel records fits the fixed SANA
+staging prefix. Subtraction helps only when the exact addend is
+already live without paying to retain it.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform
