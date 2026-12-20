@@ -326,6 +326,11 @@ uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the
 absolute-time conditions miss a movable, mandatory co-residency at the
 start of a matrix task. A task-relative memory check catches those misses.
+[Compulsory intake cuts](statistics/2026-12-20-ingress-release-screen/README.md)
+use the reader graph and serial service to bound live bytes before the
+next fixed intake. The 12,800 B Winograd bound meets the existing
+feasible peak and excludes the 12 KiB layout. An independent fork
+requires checking whether fitting prefixes extend across cuts.
 [Protected convolution vector join](statistics/2026-12-20-conv-protected-vector-join/README.md)
 prices the decision prefix, input rereads and persistent vector
 accumulator. A common one-tile exact prefix makes signed bounds useful
