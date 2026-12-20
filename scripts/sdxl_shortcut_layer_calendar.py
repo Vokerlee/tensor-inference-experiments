@@ -61,7 +61,7 @@ class Projection:
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
                  resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
                  return_sink=None, lhs_transform=None, input_start=0, completed_parts=None,
-                 tile_formats=None):
+                 tile_formats=None, before_return=None):
         if not rows:
             return available
         formats = ("bf16",) * (k // PANEL) if tile_formats is None else tile_formats
@@ -108,7 +108,8 @@ class Projection:
                     self.core = self.cal.add("matrix", batch * PACKED_WORD, op + "_issue",
                                              self.core, lhs, parts[index], ticks=batch)
                     self.lhs_slot[slot] = self.core
-                    result = self.cal.add("result", batch * PARTIAL_WORD, op + "_return", self.core)
+                    destination = before_return(index, self.core) if before_return and block + 1 == len(formats) else None
+                    result = self.cal.add("result", batch * PARTIAL_WORD, op + "_return", self.core, destination)
                     if block + 1 < len(formats):
                         # Keep at most one FP32 output panel over the tile.
                         parts[index] = self.cal.add("result", batch * PARTIAL_WORD,
