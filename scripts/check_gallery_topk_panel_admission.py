@@ -84,6 +84,34 @@ def simulate(groups, wide_scores, norms, prefixes, cut, chunks, seeds, expected,
     return dict(issues=issue_count, skipped=skipped, tested=tested)
 
 
+def compact_last_issue(order, scores, norms, prefixes, cut, chunks, expected, *, oracle):
+    """Use one full seed panel, then pack surviving 16-column strips."""
+    seed = order[:WIDE]
+    seeded = reference(scores, seed)
+    threshold = scores[expected[-1]] if oracle else scores[seeded[-1]]
+    remaining_groups = panels(order[WIDE:], 16)
+    kept = []
+    for ids in remaining_groups:
+        upper = prefixes[cut][ids].max() + norms[cut][ids].max() + 1e-12
+        if np.float32(upper) >= threshold:
+            kept.extend(ids)
+        else:
+            assert scores[ids].max() < threshold
+    assert reference(scores, [*seeded, *kept]) == expected
+    last_width = len(scores) - len(seed)
+    dense_remaining = -(-last_width // WIDE)
+    compact_remaining = -(-len(kept) // WIDE)
+    kept_strips = -(-len(kept) // 16)
+    result = dict(final_dense=dense_remaining, final_compact=compact_remaining,
+                  kept_strips=kept_strips, skipped_strips=len(remaining_groups) - kept_strips)
+    result["saved_issue_ticks"] = (dense_remaining - compact_remaining) * ISSUE_TICKS
+    # FP32 partials must remain addressable until their final issue.
+    result["partial_bytes"] = last_width * 4
+    result["priced_scan_ticks"] = -(-last_width // SCAN) + cut // SCAN
+    result["dense_issues"] = chunks * (1 + dense_remaining)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -115,7 +143,7 @@ def main():
                                       bound="panel", oracle=False)
                     # Serialize one scan of each tested panel and the query norm pass.
                     # Common exact ranking and output delivery are outside the price.
-                    charged = (causal["issues"] * ISSUE_TICKS + dimension // SCAN
+                    charged = (causal["issues"] * ISSUE_TICKS - (-dimension // SCAN)
                                + causal["tested"] * (WIDE // SCAN))
                     trial[f"{name}/{cut}/{seed}"] = dict(**causal, paid_ticks=charged)
                 oracle = simulate(groups, scores, norms, prefixes, cut, chunks, 0, expected,
@@ -123,8 +151,14 @@ def main():
                 trial[f"{name}/{cut}/oracle"] = dict(**oracle, identity_bound=identity_bound)
         fine = simulate(panels(orders["native"], 16), scores, norms, prefixes,
                         cuts[-1], chunks, 0, expected, bound="lane", oracle=True)
-        results.append(dict(dense_issues=dense, dense_ticks=dense * ISSUE_TICKS,
-                            trials=trial, diagnostic_n16_skips=fine["skipped"]))
+        compact = {
+            name: {mode: compact_last_issue(order, scores, norms, prefixes, cuts[-1],
+                                            chunks, expected, oracle=use_oracle)
+                   for mode, use_oracle in (("causal", False), ("oracle", True))}
+            for name, order in orders.items()
+        }
+        results.append(dict(dense_issues=dense, dense_ticks=dense * ISSUE_TICKS, trials=trial,
+                            diagnostic_n16_skips=fine["skipped"], compact=compact))
     args.output.write_text(json.dumps(dict(manifest_sha256=digest, shape=[count, dimension],
                                            cuts=cuts, results=results),
                                      sort_keys=True, separators=(",", ":")) + "\n")
