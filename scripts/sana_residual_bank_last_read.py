@@ -29,7 +29,7 @@ def bank_map(banks, striping):
     return (0,) * count
 
 
-def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit):
+def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *, live_limit=None):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -67,6 +67,8 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit)
         for state in layer:
             read, write, drain = state
             if arrived - read > queue_limit:
+                continue
+            if live_limit is not None and count - sum(drain) + arrived - read > live_limit:
                 continue
             ready_read = arrived > read
             # Writes retire from the old queue before this tick's read enters.
