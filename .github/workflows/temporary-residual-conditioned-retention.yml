@@ -1,0 +1,50 @@
+name: Residual conditioned retention
+on:
+    push:
+        branches: [verify/residual-conditioned-retention-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        strategy:
+            fail-fast: false
+            matrix:
+                case: [sana, ltx]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/ltx-rms-prefix-20261216/protocol.json
+                      /reports/statistics/2026-12-20-sana-residual-bank-last-read/result.json
+                      /reports/statistics/2026-12-20-normalization-state-words/result-ltx.json
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call000-block00.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call007-block07.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call014-block14.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call021-block21.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call028-block00.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call035-block07.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call042-block14.npz
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/call049-block21.npz
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native*-20261202/call00[02].npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Decode exact residual-dependent records and screen their live footprint
+              run: |
+                  python -m pip install numpy==2.5.4
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/residual_conditioned_retention.py --case "${{ matrix.case }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: residual-retention-${{ matrix.case }}
+                  path: /tmp/result.json
