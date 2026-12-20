@@ -1,0 +1,34 @@
+name: Freeze graph placement decision
+on:
+    push:
+        branches: [verify/graph-choice-port-forecast-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /data/learned-column-observer-20261216/protocol.json
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/receiver.npz
+                      /reports/statistics/2026-12-04-spatial-cohort-capacity/results/full-row-native-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.1.blocks.1.mlp.grn.npz
+                      /reports/statistics/2026-12-20-gradient-argument-handoff/result.json.gz
+                      /reports/statistics/2026-12-20-gradient-streamed-landing/result.json
+            - name: Replay physically coupled transfers and original controls
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/gradient_port_choice_transfer.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: port-choice-forecast
+                  path: /tmp/result.json
