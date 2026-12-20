@@ -53,7 +53,7 @@ def tail(cal, array, incoming_free, result_free, tag):
     return producer, stats, backed
 
 
-def joined_batches(cal, main, shortcut, rows, *, previous):
+def joined_batches(cal, main, shortcut, rows, *, previous, output_roots=None):
     assert len(main) == len(shortcut) == 2
     for index, batch in enumerate(steps(rows)):
         amount = batch * 2 * PACKED_WORD
@@ -64,10 +64,13 @@ def joined_batches(cal, main, shortcut, rows, *, previous):
         add = cal.add("vector", amount, "residual_add_scale", main_read, skip_read, ticks=batch * 4)
         previous = cal.add("dma", amount, "output_store", add)
         cal.add("vector", 0, "row_ready", previous, ticks=0)
+        if output_roots is not None:
+            output_roots.append(previous)
     return previous
 
 
-def replay(contract, dma, cap, emit, early, placement, backing, prepare, shortcut_first, early_shortcut):
+def replay(contract, dma, cap, emit, early, placement, backing, prepare, shortcut_first, early_shortcut,
+           *, receiver=None, calendar_type=CohortCalendar):
     # The first N128 producer panel is spatially complete before this
     # cut. Preserve the channel-outer order for every comparison.
     prefix = contract["issuable_prefix_by_producer_panels"][0]
@@ -91,10 +94,12 @@ def replay(contract, dma, cap, emit, early, placement, backing, prepare, shortcu
         before = max(active_prefix, before + (0 if backing else parked))
     after = emit * (4 * PACKED_WORD + PARTIAL_WORD) + 2 * CHUNK * PARTIAL_WORD
     result_peak = max(before, after)
+    if receiver is not None:
+        arg_peak, result_peak = receiver.reservation(arg_peak, result_peak)
     if arg_peak > ARGUMENT_CAPACITY or result_peak > cap:
         return None
 
-    cal = configure(dma, reader=0, calendar_type=CohortCalendar)
+    cal = configure(dma, reader=0, calendar_type=calendar_type)
     array = Projection(cal, reader=0)
     load_panel = PanelPreparation(cal, "fused", banked=True)
     stats0 = cal.add("vector", 0, "first_stats", ticks=0)
@@ -163,9 +168,15 @@ def replay(contract, dma, cap, emit, early, placement, backing, prepare, shortcu
         if not shortcut_first and not already_projected:
             array.contract(SOURCE_CHANNELS, 2 * PANEL, emit, cal.join(root, raw), shortcut=True,
                            lhs_extra=gather(cal, first_row=origin, shortcut=True), completed_parts=shortcut)
-        previous = joined_batches(cal, main, shortcut, emit, previous=previous)
+        roots = [] if receiver is not None else None
+        previous = joined_batches(cal, main, shortcut, emit, previous=previous, output_roots=roots)
+        if receiver is not None:
+            receiver.release(cal, array, roots)
+    if receiver is not None:
+        receiver.finish(cal, array)
     expected = TAILS * (9 * SOURCE_CHANNELS // PANEL) + len(ready) * 2 + SOURCE_CHANNELS // PANEL * 2
-    assert cal.bytes["main_issue"] + cal.bytes["shortcut_issue"] == expected * TILE * PACKED_WORD
+    receiver_issue = receiver.matrix_issue if receiver is not None else 0
+    assert cal.bytes["main_issue"] + cal.bytes["shortcut_issue"] == expected * TILE * PACKED_WORD + receiver_issue
     assert cal.bytes["checkpoint_spill"] == cal.bytes["checkpoint_reload"] == (parked if backing else 0)
     outcomes = [cal.simulate(p) for p in PRIORITIES]
     for result in outcomes:
