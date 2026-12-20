@@ -1,0 +1,33 @@
+name: Attention scale envelope verification
+on:
+    push:
+        branches: [verify/attention-scale-envelope-20261220]
+permissions:
+    contents: read
+jobs:
+    validate:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-attention-static-guards/result.json.gz
+                      /reports/statistics/2026-12-20-attention-ingress-deadline/unified.json
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /data/attention-common-path-guard-20261216/protocol.json
+                      /reports/statistics/2026-12-16-attention-common-path-guard/evidence.zip
+                      /reports/statistics/2026-12-16-attention-common-path-guard/index.json
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
+            - name: Find a protected ingress decision deadline
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/verify_attention_scale_envelope.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: scale-envelope
+                  path: /tmp/result.json
