@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "reports/statistics/2026-12-20-ltx-native-silu-order/result.json"
 LIMIT = 40 * 1024**2
 ROW_LIMIT = 1 / 32
+RELATIVE_LIMIT = 1 / 256
 OUTPUT_START = {0: 0, 1: 896}
 
 
@@ -104,6 +105,9 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
     plans = [fixed_lifetimes(panels, profile, return_peak=True) for panels, _ in menus]
     peak, ticks = (np.stack(rows).max(axis=0) for rows in zip(*plans, strict=True))
     reference = round_bf16(wide).astype(np.float64)
+    reference_rms = np.sqrt(np.mean(reference**2, axis=-1))
+    limits = {"absolute": np.full(len(source), ROW_LIMIT),
+              "relative": RELATIVE_LIMIT * reference_rms}
     local_square = np.zeros((len(MASKS), len(source)), dtype=np.float64)
     increments = []
     input_abs = float(np.max(np.abs(native)))
@@ -123,7 +127,7 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
         increments.append(np.stack(changes))
 
     local = np.all(local_square <= CHANNELS * ROW_LIMIT**2, axis=1)
-    connected = np.zeros_like(local)
+    connected = {name: np.zeros_like(local) for name in limits}
     ambiguous = 0
     count = kernel.shape[0]
     scale = input_abs * np.abs(kernel).sum(axis=0) + np.abs(bias)
@@ -142,15 +146,23 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
         high = round_bf16(approximated + guard).astype(np.float64) - reference
         lower = np.maximum(0, np.maximum(low, -high))
         upper = np.maximum(np.abs(low), np.abs(high))
-        yes = np.all(np.mean(upper**2, axis=-1) <= ROW_LIMIT**2, axis=-1)
-        no = np.any(np.mean(lower**2, axis=-1) > ROW_LIMIT**2, axis=-1)
-        assert not np.any(yes & no)
-        connected[indices] = yes
-        for index in indices[~(yes | no)]:
+        upper_square = np.mean(upper**2, axis=-1)
+        lower_square = np.mean(lower**2, axis=-1)
+        uncertain = {}
+        for name, limit in limits.items():
+            yes = np.all(upper_square <= limit**2, axis=-1)
+            no = np.any(lower_square > limit**2, axis=-1)
+            assert not np.any(yes & no)
+            connected[name][indices] = yes
+            for index in indices[~(yes | no)]:
+                uncertain.setdefault(index, []).append(name)
+        for index, contracts in uncertain.items():
             ambiguous += 1
             candidate, _ = evaluate_modes(MASKS[index], menus, source, inverses, gain, shift, profile, native.shape)
             direct = round_bf16(windows(candidate) @ kernel + bias)
-            connected[index] = bool(np.all(row_error(direct, reference) <= ROW_LIMIT))
+            error = row_error(direct, reference)
+            for name in contracts:
+                connected[name][index] = bool(np.all(error <= limits[name]))
 
     def best(safe, cap=None):
         indices = np.flatnonzero(safe if cap is None else safe & (peak <= cap))
@@ -161,15 +173,21 @@ def exhaustive_calibration(menus, source, inverses, gain, shift, native, kernel,
         index = indices[order[0]]
         candidate, _ = evaluate_modes(MASKS[index], menus, source, inverses, gain, shift, profile, native.shape)
         checked = row_error(round_bf16(windows(candidate) @ kernel + bias), reference)
-        assert bool(np.all(checked <= ROW_LIMIT)) == bool(connected[index])
+        failures = {}
+        for name, limit in limits.items():
+            failures[name] = int(np.count_nonzero(checked > limit))
+            assert (failures[name] == 0) == bool(connected[name][index])
         return dict(mask=MASKS[index].tolist(), ticks=int(ticks[index]), peak=int(peak[index]),
-                    conv_max=float(max(checked)), conv_fail=int(np.count_nonzero(checked > ROW_LIMIT)))
+                    conv_max=float(max(checked)), conv_fail=failures)
 
-    return dict(masks=len(MASKS), ambiguous=ambiguous,
-                local_at_budget=int(np.count_nonzero(local & (peak <= budget))),
-                connected_at_budget=int(np.count_nonzero(connected & (peak <= budget))),
-                local_choice=best(local, budget), connected_choice=best(connected, budget),
-                min_connected=best(connected))
+    summary = dict(masks=len(MASKS), ambiguous=ambiguous,
+                   local_at_budget=int(np.count_nonzero(local & (peak <= budget))), local_choice=best(local, budget))
+    for name in limits:
+        valid = connected[name]
+        summary[name + "_at_budget"] = int(np.count_nonzero(valid & (peak <= budget)))
+        summary[name + "_choice"] = best(valid, budget)
+        summary[name + "_min_capacity"] = best(valid)
+    return summary
 
 
 def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *, held_masks=None):
@@ -236,6 +254,7 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *,
         conv_output = round_bf16(conv).reshape(measured.shape)
         silu_error = row_error(candidate, native).reshape(-1)
         conv_error = row_error(conv_output, wide_output).reshape(-1)
+        conv_scale = np.sqrt(np.mean(wide_output.astype(np.float64)**2, axis=-1)).reshape(-1)
         observed = row_error(conv_output, measured).reshape(-1)
         if key == "wide":
             assert np.array_equal(candidate.view(np.uint32), native.view(np.uint32))
@@ -244,6 +263,8 @@ def study(resolution, cut, archived, gain, shift, weight, grid_bits, profile, *,
             assert inventory["fitting"] == len(source) and inventory["ticks"] == fixed["fixed_oracle"]["mean_ticks"]
         outcomes[key] = dict(mask=mask, **inventory, silu_max=float(max(silu_error)),
                              conv_max=float(max(conv_error)), conv_to_native_max=float(max(observed)),
+                             conv_rel_max=float(max(conv_error / conv_scale)),
+                             conv_rel_fail=int(np.count_nonzero(conv_error > RELATIVE_LIMIT * conv_scale)),
                              conv_to_native_fail=int(np.count_nonzero(observed > ROW_LIMIT)),
                              silu_fail=int(np.count_nonzero(silu_error > ROW_LIMIT)),
                              conv_fail=int(np.count_nonzero(conv_error > ROW_LIMIT)),
@@ -292,8 +313,8 @@ def main():
         holdout = study(256, *common, held_masks=frozen)
         studies.append(dict(training=low, holdout=holdout))
     assert len(manifest["ranges"]) == n + 4
-    args.output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT, checkpoint=manifest,
-                                          studies=studies), separators=(",", ":")) + "\n")
+    args.output.write_text(json.dumps(dict(parent=digest(PARENT), tolerance=ROW_LIMIT,
+                                          relative_tolerance=RELATIVE_LIMIT, checkpoint=manifest, studies=studies), separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
