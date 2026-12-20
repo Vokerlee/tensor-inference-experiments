@@ -482,6 +482,12 @@ matches the previous protected acceptance on case 21 with a fixed
 certified recipe. In the other same-head pair, a full paid scan
 saves 39 ticks on acceptance and needs a 94-tick refusal relaxation
 relative to the fastest shared static plan.
+[P/V prefetch before disclosure](statistics/2026-12-20-attention-common-panel-prefetch/README.md)
+permits one early value-only transfer and gives every static recipe the
+same action. A later panel useful to both routes still leaves a 94-tick
+refusal penalty. Fetching the incumbent refusal's next panel instead
+preserves the static trace and permits a five-tick accepted gain in
+both layouts, even though acceptance discards the prefetched panel.
 [Exact sibling contracts](statistics/2026-12-20-attention-receiver-contract/README.md)
 connect the same signed P/V allowance to late shared-link traffic.
 An exact mass or early fixed support preserves some packet savings.
