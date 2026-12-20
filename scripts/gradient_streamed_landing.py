@@ -63,9 +63,9 @@ def slab_records(slabs, lengths, line_bytes):
     return frame
 
 
-def backing_layout(order, slots, placement):
+def backing_layout(order, slots, placement, capacity=ARENA):
     count = len(order)
-    for retained in range(min(count, ARENA // RAW_BYTES), -1, -1):
+    for retained in range(min(count, capacity // RAW_BYTES), -1, -1):
         spills = count - retained
         if placement == "prefix":
             selected = range(spills)
@@ -79,16 +79,16 @@ def backing_layout(order, slots, placement):
         for index, identity in enumerate(order):
             peak = max(peak, (before + min(slots, count - index)) * RAW_BYTES)
             before += identity not in spilled
-        if peak <= ARENA:
+        if peak <= capacity:
             return dict(peak=peak, settled=retained * RAW_BYTES, spill_count=spills,
                         spilled=spilled, descriptor=0)
     raise ValueError("the activation arena cannot even hold the ingress slots")
 
 
 def storage(order, lengths, committed, final, packed, slots, placement, *,
-            frames, line_bytes=ALIGNMENT, ordered_lines=False, directory=True):
+            frames, line_bytes=ALIGNMENT, ordered_lines=False, directory=True, retention_capacity=ARENA):
     if not packed:
-        return backing_layout(order, slots, placement)
+        return backing_layout(order, slots, placement, retention_capacity)
     descriptor = align(4 * len(final), line_bytes) if directory else 0
     directory_scratch = descriptor if ordered_lines else 0
     closed = 0
@@ -126,7 +126,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
                   lhs_slots=None, handoff="issued", policies=PRIORITIES,
-                  second_gradient=None, second_gradient_order=None):
+                  second_gradient=None, second_gradient_order=None, retention_capacity=ARENA):
     assert handoff in ("issued", "captured", "relayed-issued", "relayed", "fanned", "fanned-pipeline")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
@@ -142,7 +142,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     assert not carry_byte or ordered_lines and not directory and line_bytes == RAW_BYTES
     frames = slab_records(slabs, lengths, line_bytes)
     layout = storage(order, lengths, committed, final, packed, slots, placement,
-                     frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory)
+                     frames=frames, line_bytes=line_bytes, ordered_lines=ordered_lines, directory=directory,
+                     retention_capacity=retention_capacity)
     spilled = layout.pop("spilled")
     cal = calendar_type(backing_rate, result_rate, ARGUMENT_RATE)
     cal.rates["local"] = PORT
@@ -269,6 +270,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     # A possible future gradient is not available before the exact
     # forward cut. The horizon between phases is excluded for all paths.
     late_ready = cal.join(retired_prefix[-1], *fc2_state.values())
+    cal.gradient_fence = late_ready
     if packed and ordered_lines:
         late_ready = cal.add("local", layout["descriptor"], "directory_write", late_ready)
     index_ready = cal.add("local", layout["descriptor"], "directory_read", late_ready)
