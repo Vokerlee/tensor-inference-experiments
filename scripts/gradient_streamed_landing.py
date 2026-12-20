@@ -124,7 +124,11 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
 def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
-                  carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None):
+                  carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
+                  lhs_slots=None, handoff="issued"):
+    assert handoff in ("issued", "captured", "relayed")
+    assert lhs_slots is None or lhs_slots > 0 and not early_reuse
+    assert handoff == "issued" or lhs_slots is not None
     raw, slabs, lengths, committed, final = prepared
     assert early_reuse in (None, "whole", "halves")
     assert not early_reuse or packed and ordered_lines and not directory
@@ -164,6 +168,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     retired_prefix = []
     previous_landing = capture_free = None
     copied = []
+    lhs_release = []
     half = RAW_BYTES // 2
     for i, (pane, row) in enumerate(order):
         frontier = retired_prefix[i - slots] if i >= slots else None
@@ -177,7 +182,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             raw_ready = cal.add("local", RAW_BYTES, "raw_landing", frontier, stats_ready, previous_landing)
         previous_landing = raw_ready
         normalized = cal.add("vector", 0, "grn_epilogue", raw_ready, ticks=2 * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
-        argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized)
+        reuse_argument = lhs_release[i - lhs_slots] if lhs_slots is not None and i >= lhs_slots else None
+        argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized, reuse_argument)
         if pane != prior_pane:
             # The weights are already in operand SRAM. The array still has
             # to load its physical tile. Row-major revisits every K block.
@@ -197,6 +203,15 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             # reprogramming. This is the optimistic row-major control.
             partial = prog
         fc2_state[row] = partial
+        previous_retirement = retired_prefix[-1] if retired_prefix else None
+        earlier_commit = previous_retirement if lhs_slots is not None else None
+        source_reader = prog if handoff == "issued" else argument
+        argument_reader = None
+        relay = None
+        if handoff == "relayed" and (packed or (pane, row) in spilled):
+            argument_reader = cal.add("argument", RAW_BYTES, "retention_capture_read",
+                                      argument, capture_free, earlier_commit)
+            relay = cal.add("argument", RAW_BYTES, "retention_capture_store", argument_reader)
         if packed:
             size = lengths[pane, row]
             key, _, _, live_assembly = frames[pane, row]
@@ -212,7 +227,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                 copied.append((copied0, copied1))
                 reread = cal.add("argument", RAW_BYTES, "encoder_stage_read", copied0, copied1)
             else:
-                reread = cal.add("local", RAW_BYTES, "retention_encoder_read", prog)
+                reread = (relay if relay is not None else
+                          cal.add("local", RAW_BYTES, "retention_encoder_read", source_reader, earlier_commit))
             encode_passes = 2 if size < RAW_BYTES else 1
             handled = cal.add("vector", 0, "encode_or_raw", reread, owner,
                               ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE)
@@ -224,11 +240,15 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                 release = cal.add("vector", 0, "tail_carry_byte", release, ticks=1)
             forward_slabs[key] = release
         elif (pane, row) in spilled:
-            local = cal.add("local", RAW_BYTES, "raw_spill_read", prog)
+            local = (relay if relay is not None else
+                     cal.add("local", RAW_BYTES, "raw_spill_read", source_reader, earlier_commit))
             release = cal.add(spill_port, RAW_BYTES, "raw_spill", local)
         else:
-            release = prog
-        previous_retirement = retired_prefix[-1] if retired_prefix else None
+            release = source_reader
+        if relay is not None:
+            capture_free = release
+        if lhs_slots is not None:
+            lhs_release.append(cal.add("vector", 0, "fc2_argument_release", prog, argument_reader, ticks=0))
         retired_prefix.append(cal.join(previous_retirement, release))
         landed[pane, row] = release
         prior_pane = pane
