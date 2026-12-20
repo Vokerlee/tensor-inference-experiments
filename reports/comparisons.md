@@ -259,6 +259,12 @@ changes the receiving error even at equal write counts.
 FP16 is the strongest tested narrow representation under the
 declared contracts.
 
+[Feedback lane metadata frontier](statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
+enumerates mixed formats at both GRN/FC2 feedback boundaries.
+The strongest static pairs differ by block at the stricter contract
+and already use one beat per save. Storing the active lanes makes
+adaptive tags fit that beat, with no remaining oracle service gain.
+
 [Last-reader arbitration](statistics/2026-12-20-ready-release-arbitration/README.md)
 checks whether observing completion changes which matrix job should run.
 A finite handoff fixture separates visible and hidden notifications.
