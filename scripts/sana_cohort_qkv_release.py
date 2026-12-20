@@ -164,6 +164,11 @@ def replay(shape, raw, label, narrow, quota, retain, early, tail, *, recycle=Fal
     fit = make_fit(shape, raw, quota, narrow)
     if fit is None:
         return None
+    return realize_fit(shape, fit, label, narrow, quota, retain, early, tail,
+                       ChainedCalendar(quota, narrow), ChainedProjection, recycle=recycle)
+
+
+def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *, recycle=False):
     plan, limit, spill = fit
     group = tail["panel_group"]
     arg, downstream = projection_reservation(TILE, group, shape.panels)
@@ -192,8 +197,7 @@ def replay(shape, raw, label, narrow, quota, retain, early, tail, *, recycle=Fal
         assert sum(row < plan.rows for row in local_rows) <= retained
         assert sum(row >= TILE for row in local_rows) <= retained
 
-    cal = ChainedCalendar(quota, narrow)
-    projection = ChainedProjection(shape, asdict(plan), cal, local_rows, limit, early_group)
+    projection = projector(shape, asdict(plan), cal, local_rows, limit, early_group)
     projection.build()
     cal.first_norm = projection.prepared[0]
     phase = cal.join(*range(len(cal.tasks)))
