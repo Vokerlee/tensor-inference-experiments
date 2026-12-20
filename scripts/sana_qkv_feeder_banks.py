@@ -130,7 +130,7 @@ class BankCalendar(FeederCalendar):
         self.bank_service = {f"{kind}.{mode}": amount for (kind, mode), amount in sorted(written.items())}
 
 
-def serviced(cal, policy, topology, shape, width):
+def serviced(cal, policy, topology, shape):
     """Schedule exclusive shared engines and named banks in the same event loop."""
     bank_resources = cal.regions(topology)
     children = [[] for _ in cal.tasks]
@@ -197,6 +197,15 @@ def serviced(cal, policy, topology, shape, width):
         elif done < len(counts):
             raise ValueError("blocked bank calendar")
     cal.audit(started, finished, work)
+    joint = defaultdict(list)
+    for job, (resource, ticks, _, _) in enumerate(cal.tasks):
+        if ticks:
+            for lane in (resource, *cal.aux_resources.get(job, ())):
+                joint[lane].append((started[job], finished[job]))
+    for lane, intervals in joint.items():
+        intervals.sort()
+        assert all(end <= later for (_, end), (later, _) in zip(intervals, intervals[1:]))
+        assert sum(end - start for start, end in intervals) == work[lane]
     cal.audit_banks(started, finished, bank_resources, shape)
     return dict(finish=tick, policy=policy, raw_export=cal.raw_export, tile_zero=cal.tile_zero,
                 bank_bytes=cal.bank_service, service_by_resource=dict(work))
@@ -234,6 +243,8 @@ def physical_chunks(cal, shape, retained, rematerialize, shared_rebuild):
                     state = cal.add("result", external * STATS_BYTES, "normalization_state_load",
                                     *free, ticks=div_up(external * STATS_BYTES, GROUP))
                     parameters = scratch + CHUNK * row_bytes
+                    assert scratch + amount <= parameters
+                    assert parameters + external * STATS_BYTES <= scratch + slot_bytes
                     cal.access(state, parameters, external * STATS_BYTES, "write")
                     if cal.route == "streaming":
                         prime = cal.add("argument", external * STATS_BYTES, "coefficient_prime", state)
@@ -317,7 +328,7 @@ def run(ports, topology):
                     cal, suffix, config = built
                     cal.assign_matrix_addresses(shape, width)
                     for policy in PRIORITIES:
-                        record = serviced(cal, policy, topology, shape, width)
+                        record = serviced(cal, policy, topology, shape)
                         outcomes.append(dict(**config, **record, mode=name, export=record["finish"] + suffix))
         static = min((r for r in outcomes if r["mode"] == "storage"), key=score)
         by_mode = {}
