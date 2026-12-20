@@ -1,0 +1,57 @@
+name: SANA late denominator
+run-name: SANA late denominator
+
+on:
+    push:
+        branches:
+            - ci/sana-late-denominator-*
+
+permissions:
+    contents: read
+
+jobs:
+    sana-late-denominator:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/sana-late-denominator.yml
+                      /scripts/sana_late_denominator_calendar.py
+                      /scripts/sana_late_denominator_quality.py
+                      /scripts/centered_attention_values.py
+                      /scripts/sana_linear_head_quality.py
+                      /scripts/sana_linear_head_calendar.py
+                      /scripts/attention_value_certificate.py
+                      /scripts/whole_receiver_bounds.py
+                      /scripts/whole_receiver_data.py
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_layer_placement.py
+                      /scripts/research_log_capsule.py
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /models/sana-sprint-06b/geometry-2026-11-23.json
+                      /reports/statistics/2026-12-20-sana-centered-score/result.json
+                      /reports/statistics/2026-12-20-sana-projection-bias/result.json
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-256.npz
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Test late admission and repair cost
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  /usr/bin/time -v timeout 240s python scripts/sana_late_denominator_calendar.py --output results/sana-late-denominator/result.json
+            - name: Preserve complete evidence in the job log
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/sana-late-denominator ]]; then
+                      python scripts/research_log_capsule.py results/sana-late-denominator
+                  fi
