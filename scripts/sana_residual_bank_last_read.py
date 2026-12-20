@@ -30,7 +30,7 @@ def bank_map(banks, striping):
 
 
 def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *,
-              live_limit=None, optional_skip_read=None):
+              live_limit=None, optional_skip_read=None, skip_capture=None, capture_slot=False):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -49,11 +49,14 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                          drains=drains, stages=staging, queue_limit=queue_limit)
     arrivals = tuple(i * interval for i in range(count))
     first = optional_skip_read is None
+    assert skip_capture in (None, "fanout", "copy")
+    assert skip_capture is None or not first
+    assert not capture_slot or skip_capture is not None
     if optional_skip_read is not None:
         panel, earliest = optional_skip_read
         assert 0 <= panel < count and earliest >= 0
-    start = (0, 0, (0,) * ROWS, first)
-    end = (count, count, (PANELS if drains else 0,) * ROWS, True)
+    start = (0, 0, (0,) * ROWS, first, False)
+    end = (count, count, (PANELS if drains else 0,) * ROWS, True, False)
     layers = [{start: None}]
     for tick in range(count * 4 * interval + 1 + (0 if first else earliest)):
         layer = layers[-1]
@@ -70,7 +73,7 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
         arrived = bisect_right(arrivals, tick)
         next_layer = {}
         for state in layer:
-            read, write, drain, extra_done = state
+            read, write, drain, extra_done, held = state
             if arrived - read > queue_limit:
                 continue
             if live_limit is not None and count - sum(drain) + arrived - read > live_limit:
@@ -79,7 +82,7 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
             # Writes retire from the old queue before this tick's read enters.
             options = []
             for do_write in range(1 + (write < read)):
-                if do_write and alias and not extra_done and write == panel:
+                if do_write and alias and not extra_done and not held and write == panel:
                     continue
                 for do_read in range(1 + ready_read):
                     if read + do_read - write - do_write > staging:
@@ -108,13 +111,28 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                         options.append((do_read, do_write, tuple(after),
                                         actions + [("drain", index)]))
             for do_read, do_write, after, actions in options:
-                target = (read + do_read, write + do_write, after, extra_done)
-                next_layer.setdefault(target, (state, actions))
-                if not extra_done and tick >= earliest:
-                    occupied = {bank[i] if op == "read" else output[i] for op, i in actions}
-                    if bank[panel] not in occupied:
-                        assert not alias or write <= panel
-                        next_layer.setdefault((*target[:3], True), (state, actions + [("late_skip", panel)]))
+                prefix = (read + do_read, write + do_write, after)
+                pending = prefix[0] - prefix[1]
+                fanout = skip_capture == "fanout" and not held and not extra_done and do_read and read == panel
+                keep = held or fanout
+                captured = actions + [("capture_fanout", panel)] if fanout else actions
+                if pending + (keep and not capture_slot) <= staging:
+                    next_layer.setdefault((*prefix, extra_done, keep), (state, captured))
+                if extra_done:
+                    continue
+                occupied = {bank[i] if op == "read" else output[i] for op, i in actions}
+                unoverwritten = not alias or prefix[1] <= panel
+                bank_ready = unoverwritten and bank[panel] not in occupied
+                if skip_capture == "copy" and not held and bank_ready:
+                    if pending + (not capture_slot) <= staging:
+                        next_layer.setdefault((*prefix, False, True), (state, actions + [("capture_read", panel)]))
+                if tick >= earliest:
+                    if held and not do_write:
+                        # The late register read and residual write use
+                        # the same staging output selector.
+                        next_layer.setdefault((*prefix, True, False), (state, actions + [("late_saved", panel)]))
+                    elif not keep and bank_ready:
+                        next_layer.setdefault((*prefix, True, False), (state, actions + [("late_skip", panel)]))
         layers.append(next_layer)
     else:
         raise ValueError("modeled cohort failed to finish within the bound")
