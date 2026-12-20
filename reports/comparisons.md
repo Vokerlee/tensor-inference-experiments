@@ -257,6 +257,11 @@ prices raw evacuation, cold RHS and intervening vector work on
 two adjacent full encoded convolutions. A static pause at a tap
 boundary makes the first K256 ready sooner than a fully accepted
 burst with four-group concurrent reads, and wins the modeled pair.
+[LTX bank-window choice](statistics/2026-12-20-ltx-bank-window-choice/README.md)
+uses the first required K256 operand and the overwrite deadlines to
+select a shorter static pause. One operand alone fits in 72 slots.
+The next overwrite raises the compulsory load to 73 before another
+slot opens. A 144-tick pause matches the best full-pair finish.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
