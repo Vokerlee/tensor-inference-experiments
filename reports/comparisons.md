@@ -364,6 +364,11 @@ At wide DMA the matched static storage route remains faster.
 prices named SRAM banks and the write-to-read dependency of every RHS
 record. At narrow DMA the advantage survives only when the DMA stream
 bypasses raw SRAM staging before it reaches the vector path.
+[Coupled SANA endpoint reservations](statistics/2026-12-20-sana-qkv-coupled-transfer/README.md)
+transfer the exact BF16 bridge to QKV with a separate raw skip
+deadline. With wide DMA the backing route beats retaining normalized
+rows. With narrow DMA and a fast bridge, keeping both reader deadlines
+shrinks the retained route's final-time advantage to 3,393 ticks.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
