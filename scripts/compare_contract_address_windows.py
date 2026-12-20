@@ -187,8 +187,9 @@ def release_floor(path, count, row, gate, source, limit):
 
 def prefix_screen(fast, slow, ticks, cap, gate, source, fallback, resident, *, coupled):
     limit = fast[0][-1][1]
-    if source.live_bytes(State(recycled=(limit, limit)), gate, limit, INGRESS) > cap:
-        return "raw"
+    minimum_live = source.live_bytes(State(recycled=(limit, limit)), gate, limit, INGRESS)
+    if minimum_live > cap:
+        return dict(reason="raw", gate=gate, minimum_live=minimum_live, capacity=cap)
     def feasible(family, counts):
         if not all(release_floor(path, n, row, gate, source, limit)
                    for row, (path, n) in enumerate(zip(family, counts, strict=True))):
@@ -217,13 +218,17 @@ def prefix_screen(fast, slow, ticks, cap, gate, source, fallback, resident, *, c
     sequences = [tuple((a, b) for a in range(len(family[0]) + 1) for b in range(len(family[1]) + 1)
                        if feasible(family, (a, b))) for family in (fast, slow)]
     if not all(sequences):
-        return "independent_window"
+        return dict(reason="independent_window", gate=gate, narrow=sequences[0], wide=sequences[1])
     if not coupled:
         return None
     other = set(sequences[1])
     common = any(counts in other and all(left[:n] == right[:n]
                  for left, right, n in zip(fast, slow, counts, strict=True)) for counts in sequences[0])
-    return None if common else "shared_prefix"
+    if common:
+        return None
+    return dict(reason="shared_prefix", gate=gate, capacity=cap, deadline=fallback,
+                narrow_counts=sequences[0], wide_counts=sequences[1],
+                narrow_first=[row[0] for row in fast], wide_first=[row[0] for row in slow])
 
 
 def attention():
