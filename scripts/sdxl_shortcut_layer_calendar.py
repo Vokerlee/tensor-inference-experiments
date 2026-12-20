@@ -56,7 +56,7 @@ class Projection:
         self.retired = None
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
-                 resume=None, open_result=False, prepare_after=None):
+                 resume=None, open_result=False, prepare_after=None, compact_output=False):
         if not rows:
             return available
         assert block_ready is None or len(block_ready) == k // PANEL
@@ -68,6 +68,7 @@ class Projection:
         preparation = available if prepare_after is None else prepare_after
         lhs_path = "reader" if shortcut and self.reader else "argument"
         for _ in range(n // PANEL):
+            compacted = None
             parts = [completion] * len(batches)
             if resume is not None:
                 parts = [self.cal.add("result", batch * PARTIAL_WORD, op + "_partial_read", completion, resume)
@@ -95,7 +96,10 @@ class Projection:
                         parts[index] = result
                     else:
                         cast = self.cal.add("vector", batch * PACKED_WORD, op + "_bf16", result)
-                        parts[index] = self.cal.add("result", batch * PACKED_WORD, op + "_output_local", cast)
+                        parts[index] = self.cal.add("result", batch * PACKED_WORD, op + "_output_local",
+                                                    cast, compacted)
+                        if compact_output:
+                            compacted = parts[index]
             completion = self.cal.join(*parts)
         self.weight_slot = rhs_stage
         self.retired = completion

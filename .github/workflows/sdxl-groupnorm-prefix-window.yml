@@ -1,0 +1,54 @@
+name: SDXL shared prefix window
+run-name: SDXL shared prefix window
+
+on:
+    push:
+        branches:
+            - ci/sdxl-groupnorm-prefix-window-*
+
+permissions:
+    contents: read
+
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/sdxl-groupnorm-prefix-window.yml
+                      /scripts/sdxl_shortcut_retention_frontier.py
+                      /scripts/sdxl_shortcut_layer_calendar.py
+                      /scripts/sdxl_groupnorm_prefix_calendar.py
+                      /scripts/sdxl_groupnorm_prefix_window.py
+                      /reports/statistics/2026-12-20-sdxl-barrier-allocation/result.json
+                      /reports/statistics/2026-12-20-grn-shared-producer/result.json
+                      /reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/result.json
+                      /reports/statistics/2026-12-20-sdxl-barrier-allocation/result.json
+                      /reports/statistics/2026-12-20-sdxl-shortcut-layer-calendar/result.json
+                      /scripts/residual_k_service_calendar.py
+                      /scripts/residual_layer_placement.py
+                      /reports/statistics/2026-12-20-sdxl-shortcut-frontier/result.json
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Audit graph and price retained representations
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/sdxl_groupnorm_prefix_window.py --output results/sdxl-groupnorm-prefix-window/result.json
+            - name: Preserve the full frontier
+              if: always()
+              run: |
+                  git rev-parse HEAD
+                  if [[ -d results/sdxl-groupnorm-prefix-window ]]; then
+                      python scripts/research_log_capsule.py results/sdxl-groupnorm-prefix-window
+                  fi
