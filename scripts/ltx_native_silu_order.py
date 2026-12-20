@@ -25,7 +25,7 @@ FILENAME = "vae/diffusion_pytorch_model.safetensors"
 CHANNELS = 8 * PANEL
 
 
-def load_modulation(checkpoint, blocks, limit):
+def checkpoint_slices(checkpoint, limit):
     repo, rev = checkpoint["repository"], checkpoint["revision"]
     host = f"https://huggingface.co/{repo}"
     with urlopen(f"https://huggingface.co/api/models/{repo}/tree/{rev}/vae", timeout=30) as response:
@@ -45,17 +45,19 @@ def load_modulation(checkpoint, blocks, limit):
     entries = json.loads(header)
     records = []
 
-    def load(name, shape, rows=None):
+    def load(name, shape, rows=None, *, first_row=0):
         info = entries[name]
         assert info["shape"] == list(shape)
         dtype = {"BF16": "<u2", "F32": "<f4", "F16": "<f2"}[info["dtype"]]
         step = np.dtype(dtype).itemsize
         lower, upper = info["data_offsets"]
         assert upper - lower == int(np.prod(shape)) * step
-        selected = (rows or shape[0], *shape[1:])
+        count_rows = shape[0] if rows is None else rows
+        assert first_row >= 0 and count_rows > 0 and first_row + count_rows <= shape[0]
+        selected = (count_rows, *shape[1:])
         count = int(np.prod(selected)) * step
         assert sum(r["bytes"] for r in records) + count <= limit
-        start = 8 + length + lower
+        start = 8 + length + lower + first_row * (upper - lower) // shape[0]
         data = acquire(start, count, limit)
         records.append(dict(name=name, slice=[start, start + count - 1], bytes=count, sha256=sha256(data).hexdigest()))
         array = np.frombuffer(data, dtype=dtype).reshape(selected)
@@ -63,6 +65,11 @@ def load_modulation(checkpoint, blocks, limit):
             array = (array.astype(np.uint32) << 16).view(np.float32)
         return round_bf16(array.astype(np.float32))
 
+    return load, dict(repository=repo, revision=rev, lfs_oid=entry["lfs"]["oid"],
+                      header_sha256=sha256(header).hexdigest(), ranges=records)
+
+
+def modulation_from_slices(load, blocks):
     emb = "decoder.mid_block.time_embedder.timestep_embedder."
     width = 4 * CHANNELS
     amp = 2 * CHANNELS
@@ -78,8 +85,12 @@ def load_modulation(checkpoint, blocks, limit):
         table = load(f"decoder.mid_block.resnets.{block}.scale_shift_table", (4, CHANNELS), rows=2)
         shift, scale = round_bf16(time.reshape(2, CHANNELS) + table)
         modulation[block] = (round_bf16(1 + scale), shift)
-    return modulation, dict(repository=repo, revision=rev, lfs_oid=entry["lfs"]["oid"],
-                            header_sha256=sha256(header).hexdigest(), ranges=records)
+    return modulation
+
+
+def load_modulation(checkpoint, blocks, limit):
+    load, source = checkpoint_slices(checkpoint, limit)
+    return modulation_from_slices(load, blocks), source
 
 
 def silu(x):
@@ -146,7 +157,7 @@ def rms(x, y):
 MASKS = np.array(list(product(range(4), repeat=7)), dtype=np.int8)
 
 
-def fixed_lifetimes(panels, profile):
+def fixed_lifetimes(panels, profile, *, return_peak=False):
     """Vectorize the shared advance/finish calendar over all compile-time masks."""
     alignment, gap, lanes, capacity = profile
     ports = np.array([[port_bytes(panel, mode, alignment) for mode in range(4)] for panel in panels])
@@ -178,7 +189,7 @@ def fixed_lifetimes(panels, profile):
         assert bool(peak[index] <= capacity) == bool(checked)
         if checked:
             assert checked["ticks"] == ticks[index] and checked["peak"] == peak[index]
-    return peak <= capacity, ticks
+    return (peak if return_peak else peak <= capacity), ticks
 
 
 def fixed_case(panels, reconstructions, row, native, inverse, gain, shift, profile):

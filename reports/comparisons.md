@@ -565,6 +565,12 @@ checks the same adaptive rule after a convolution and a residual sum under
 real timestep-zero modulation. Exhaustive static masks reverse the
 comparison with exact formats and transfer across the two resolutions.
 
+[Native SiLU-to-convolution precision transfer](statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md)
+checks the same narrowing through the next real N128 convolution
+receiver. The 256 holdout has no static mask at 1,536 B under the
+relative convolution limit. The complete mask menu recovers
+feasible fixed plans at 1,600 and 1,632 B.
+
 [SANA in-order feedback packets](statistics/2026-12-20-sana-feedback-fifo/README.md)
 preserve producer and consumer order and pay for a finite DMA staging queue.
 The queue recovers a benefit over exact for distributed exceptions, while
