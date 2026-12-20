@@ -189,6 +189,11 @@ checks whether two exact continuations can share the result arena and
 improve on the one-prefix schedule. Ordered BF16 compaction makes
 the resident pair fit. A single prefix wins at 32 B/tick, while a
 resident pair wins at 128 and 256 B/tick in the tested windows.
+[SDXL group-ready halo stream](statistics/2026-12-20-sdxl-groupnorm-stream/README.md)
+checks exact source identity and gives the chunked storage control
+the same physical K128 gather service as the fused route. At narrow
+DMA fusion mainly advances the first output, with unchanged backing
+reads and almost unchanged final time.
 [Observed DMA demand at the SDXL spatial fence](statistics/2026-12-20-sdxl-prefix-queue-observation/README.md)
 changes predicted completion but leaves the winning placement and
 dispatch priority fixed on each port profile. A priced fork after
