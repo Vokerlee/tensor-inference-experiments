@@ -51,6 +51,7 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
     turn = 0
     row_stop = shape.rows if row_stop is None else row_stop
     tile_writes = {}
+    observe_tiles = track_tiles or hasattr(cal, "qkv_tile_writes")
     leases = {}
     assert lhs_reuse in (0, 1, 2)
     if lhs_reuse:
@@ -140,14 +141,15 @@ def qkv_calendar(cal, shape, retained, start, tile, panel_group, *, input_loader
                 last_pull = cal.add("result", rows * FP32_WORD, "qkv_return", last_matrix)
                 cast = cal.add("vector", rows * BANK_WORD, "qkv_cast", last_pull, ticks=rows)
                 output_release[slot] = cal.add("dma", rows * BANK_WORD, "qkv_store", cast)
-                if track_tiles:
+                if observe_tiles:
                     tile_writes.setdefault(first, []).append(output_release[slot])
                 turn += 1
             argument_release = last_matrix
     if hasattr(cal, "qkv_tile_writes"):
         cal.qkv_tile_writes.update(tile_writes)
-    if track_tiles:
+    if observe_tiles:
         assert all(len(tasks) == rhs_panels for tasks in tile_writes.values())
+    if track_tiles:
         return {first: cal.join(*tasks) for first, tasks in tile_writes.items()}
     return {}
 
