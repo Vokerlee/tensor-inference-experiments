@@ -901,6 +901,13 @@ compares independent screens with dependency propagation and a shared
 prefix for accepted and fallback routes. Only the latter adds exclusions,
 on one archived P/V case. SANA and SDXL retain the same exclusions.
 
+[Address and port preflight](statistics/2026-12-20-lease-port-preflight/README.md)
+checks the LTX capacity threshold and a held SDXL port profile. Sweeping
+all contained intervals rejects none of these SDXL candidates. A second
+fixed issue priority recovers four witnessed schedules missed by the
+critical priority. Omitting last-read edges produces invalid
+writes even though it relaxes the timing graph.
+
 [Attention mass-reader calendar](statistics/2026-12-20-attention-mass-calendar/README.md)
 prices QK, normalization, lifetime, transport and PV for the archived
 two-reader task. The result eliminates most apparent online savings by
