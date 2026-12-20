@@ -175,6 +175,12 @@ A held controlled family benefits from this change. The independent
 captured P/V control does not improve, and even a forwarded
 six-byte guard with fused restoration loses to the best shared
 BF16 calendar across the declared ports.
+[SANA projection-bias folding](statistics/2026-12-20-sana-projection-bias/README.md)
+checks where the centered quotient's correction lands in the next matrix
+operator. A resident weight prepass avoids backing reloads at narrow DMA,
+but the guarded two-cut schedule still loses to BF16. Controlled finite
+replays distinguish a common projected bias from the row-dependent
+epsilon remainder and from the cast before the output projection.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
