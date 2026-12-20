@@ -20,6 +20,11 @@ jobs:
                   sparse-checkout: |
                       /scripts/
                       /reports/statistics/2026-12-20-attention-static-guards/result.json.gz
+                      /data/attention-value-certificate-20261216/protocol.json
+                      /data/attention-common-path-guard-20261216/protocol.json
+                      /reports/statistics/2026-12-16-attention-common-path-guard/evidence.zip
+                      /reports/statistics/2026-12-16-attention-common-path-guard/index.json
+                      /reports/statistics/2026-12-04-attention-mass-transfer/results/attention-mass-transfer-v2-20261204/resolution-512.npz
             - name: Find a protected ingress decision deadline
               run: |
                   ulimit -v 786432

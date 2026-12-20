@@ -8,9 +8,14 @@ import json
 from math import ceil
 from pathlib import Path
 
+from io import BytesIO
+from zipfile import ZipFile
+
+from attention_common_path_guard import PROTOCOL, e4_encode, error_bounds, matched, profile, reduce_error
+from attention_value_certificate import CAPTURE, PROTOCOL as CAPTURE_SPEC, array
 from compare_attention_joint_decision import State, arrival, continuation_search, solve
 from compare_attention_late_reader import INGRESS, PROFILES
-from compare_attention_protected_path import ROOT, TIMING
+from compare_attention_protected_path import ROOT, TIMING, archive
 from compare_attention_static_guards import preparation
 
 
@@ -29,6 +34,66 @@ def ready(family, scope, lanes=None):
     for release in moments:
         service = max(service, release * lanes) + 1
     return ceil(service / lanes)
+
+
+def after_scale(family, lanes):
+    """Price a second pass whose packet starts only after its scale is known."""
+    releases = sorted((arrival(end - 1, row, INGRESS), end - start)
+                      for row, path in enumerate(family) for start, end, mode in path if mode == "direct")
+    service = 0
+    for gate, words in releases:
+        service = max(service, gate * lanes) + words
+    return ceil(service / lanes)
+
+
+def prove_moment(recipe):
+    """Replay the concrete archived numerical certificate on the surviving recipe."""
+    saved = archive("attention-common-path-guard")["cases"]
+    case_ids = (18, 21)
+    head = saved[case_ids[0]]["head"]
+    assert head == saved[case_ids[1]]["head"]
+    resolution, call, head_number = head
+    spec = json.loads(CAPTURE_SPEC.read_bytes())
+    payload = (CAPTURE / f"resolution-{resolution}.npz").read_bytes()
+    assert sha256(payload).hexdigest() == spec["captures"][str(resolution)]
+    with ZipFile(BytesIO(payload)) as data:
+        raw_p, ep = array(data, f"call{call}-head{head_number}-p")
+        raw_v, ev = array(data, f"call{call}-head{head_number}-v")
+    p, v = matched(raw_p, raw_v, ep, ev)
+    settings = json.loads(PROTOCOL.read_bytes())
+    scale = settings["coefficient_scale"]
+    metadata, _ = profile(v, 128, scale, settings["group_width"])
+    head_max = max(abs(x) for row in raw_v for x in row)
+    minimum_normal = 1 << max(0, -126 - ep)
+    evidence = []
+    for case_id in case_ids:
+        case = saved[case_id]
+        rows = []
+        for pos, index in enumerate(case["pair"]):
+            route = tuple(tuple(packet) for packet in case["paths"][recipe[pos]][0])
+            stats = {}
+            spread_bits = mass_bits = 0
+            for packet in route:
+                start, end, mode = packet
+                if mode != "direct":
+                    continue
+                probabilities = p[index][start:end]
+                errors = [x - y for x, y in zip(e4_encode(probabilities), probabilities, strict=True)]
+                stats[packet] = [reduce_error(errors, metadata[2][packet])]
+                residual_mass = sum(errors)
+                mass_bits = max(mass_bits, abs(residual_mass).bit_length() + 1)
+                spread_bits = max(spread_bits, sum(value * value for value in errors).bit_length())
+            limit = sum(raw_p[index]) * head_max // 128
+            assert limit == case["limits"][pos] // (128 // case["k"])
+            conservative = sum((x * 255) // 256 for x in p[index] if x >= minimum_normal)
+            weaker_limit = conservative * head_max // 128
+            assert weaker_limit <= limit
+            moment = error_bounds(route, stats, metadata, scale)[1]
+            assert moment == case["paths"][recipe[pos]][1][pos][1]
+            rows.append(dict(moment=moment, archive_limit=limit, ingress_limit=weaker_limit,
+                             accepts=moment <= weaker_limit, mass_bits=mass_bits, squares_bits=spread_bits))
+        evidence.append(dict(case=case_id, rows=rows, accepts=all(r["accepts"] for r in rows)))
+    return evidence
 
 
 def candidates(record, cap, lead, source, full):
@@ -100,7 +165,8 @@ def compare(record, cap, lead, source, reserve, full):
             cases[scope] = {width: test(entry, release) for width, release in rates.items() if release <= cutoff}
             assert all(value is not None for value in cases[scope].values())
         results.append(dict(accept=accept, reject=reject, panel=panel, cutoff=cutoff, timing=timing,
-                            boundary=test(entry, cutoff), cases=cases))
+                            boundary=test(entry, cutoff), cases=cases,
+                            scale_then_residual={str(n): after_scale(fast, n) for n in LANES}))
     highest = max((row["cutoff"] for row in results), default=None)
     counts = {scope: {width: sum(width in row["cases"][scope] for row in results)
                       for width in ("wire", *map(str, LANES))} for scope in ("direct", "all")}
@@ -121,7 +187,9 @@ def main():
         row = compare(record, cap, lead, source, reserve, full)
         values.append(row)
         print(args.layout, reserve, full, row["latest"], row["counts"], flush=True)
-    args.output.write_text(json.dumps(dict(parent_sha256=sha256(saved).hexdigest(), results=values),
+    survivors = sorted({tuple(row["accept"]) for result in values for row in result["candidates"]})
+    proof = {",".join(map(str, recipe)): prove_moment(recipe) for recipe in survivors}
+    args.output.write_text(json.dumps(dict(parent_sha256=sha256(saved).hexdigest(), results=values, proof=proof),
                                       separators=(",", ":")) + "\n")
 
 
