@@ -437,6 +437,12 @@ A compact moment certificate distinguishes the archived pair, while
 a reduction that waits for the packet scale already misses the
 deadline at the native ingress throughput.
 
+[One-pass P/V scale envelope](statistics/2026-12-20-attention-scale-envelope/README.md)
+uses one conservative probability cap and signed moments before
+the actual packet scale is known. A 30 B rounded counter state
+preserves the archived accept/refuse pair. Final pipeline service
+and transfer of the accepted result remain open.
+
 [Certified static P/V fallback](statistics/2026-12-20-attention-static-guards/README.md)
 matches the previous protected acceptance on case 21 with a fixed
 certified recipe. In the other same-head pair, a full paid scan
