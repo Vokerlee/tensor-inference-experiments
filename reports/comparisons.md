@@ -370,6 +370,12 @@ each batch. At full rate, seven patches already require 737,280 B
 of queue with the 288-row ring. Smaller batches still narrowly
 beat the deadline-ordered concurrent copy control, but lose the
 original 256-pixel capacity and deadline result.
+[LTX boundary RHS prefetch](statistics/2026-12-20-ltx-bridge-rhs-prefetch/README.md)
+prices whole weight blocks across a paid normalization bridge.
+Neither earlier launch reduces the pair time. At 256 pixels with
+slow RHS, the declared 1,543,040-byte argument threshold permits
+two batches and saves an entire cold-weight pass per layer.
+
 [Consumer group forwarding](statistics/2026-12-20-consumer-group-forwarding/README.md)
 sends each LTX stripe straight to its one transform group. Seven
 patches still need more than the argument cap even with free capture
