@@ -235,6 +235,12 @@ With gaps between portions, paid partial dispatch reduces the minimum
 arena for both routes. A continuous input burst gives no such
 opportunity on the serial service. The Winograd sibling dependency
 still prevents completion at 12 KiB.
+[Wan port readiness](statistics/2026-12-20-wan-port-readiness/README.md)
+separates input bank access from arithmetic and result service.
+On continuous writes, portions reduce finish time only when the
+source reads can overlap the writes. This changes Winograd's minimum
+raw arena from 15.5 to 14 KiB. Paced programs already use the available
+gaps and see no further advantage from an independent read port.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle

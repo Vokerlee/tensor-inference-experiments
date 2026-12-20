@@ -73,11 +73,13 @@ class Model:
                       if done[i] and any(not done[j] for j in self.children[i]))
         return SCRATCH + raw + written
 
-    def choices(self, state, time):
+    def choices(self, state, time, *, dispatch_only=False):
         admitted, done = state
         live = self.live(admitted, done)
         deadline = self.arrivals[admitted] if admitted < len(self.arrivals) else float("inf")
-        if admitted < len(self.arrivals):
+        if dispatch_only:
+            deadline = float("inf")
+        elif admitted < len(self.arrivals):
             end, peak = self.intake(admitted, done, live)
             next_intake = self.arrivals[admitted + 1] if admitted + 1 < len(self.arrivals) else float("inf")
             if peak <= self.scenario.capacity and end <= next_intake:
