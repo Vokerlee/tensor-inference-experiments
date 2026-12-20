@@ -304,6 +304,13 @@ release before an intake without reducing the 12.5 KiB requirement.
 On continuous writes, the stripe feed at 14.25 KiB meets the final
 target and misses the first output by one tick. Charging a full
 operand burst leaves no feasible calendar at either original cap.
+[Bank-local reassignment at the SANA residual](statistics/2026-12-20-sana-reusable-address-pool/README.md)
+keeps the original skip for a late reader and writes the new
+residual to a different free word on the same bank. At
+5,632 B it retains 32 ticks for the last panel, including
+one case with a one-tick reader deadline. Earlier panels
+benefit from the existing fanout instead.
+
 
 
 [Wan port readiness](statistics/2026-12-20-wan-port-readiness/README.md)
