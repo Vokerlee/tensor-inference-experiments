@@ -431,6 +431,12 @@ rows makes the 4 KiB layout infeasible under both fixed routes and a
 free observer. A 64 B addition restores the protected shared-prefix
 case. The extra bytes can be unified or placed in a slower separate
 region, with different complete-calendar costs.
+[P/V ingress decision deadline](statistics/2026-12-20-attention-ingress-deadline/README.md)
+finds tick 36 with exact late BF16 readers and strongest static refusal.
+A compact moment certificate distinguishes the archived pair, while
+a reduction that waits for the packet scale already misses the
+deadline at the native ingress throughput.
+
 [Certified static P/V fallback](statistics/2026-12-20-attention-static-guards/README.md)
 matches the previous protected acceptance on case 21 with a fixed
 certified recipe. In the other same-head pair, a full paid scan
