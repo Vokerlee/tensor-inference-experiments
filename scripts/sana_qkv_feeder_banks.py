@@ -29,6 +29,7 @@ class BankCalendar(FeederCalendar):
         super().__init__(profile, quota, lanes, offload)
         self.accesses = {}
         self.internal_moves = {}
+        self.aux_resources = {}
         self.weights = []
         self.weight_loads = {}
         self.operand_reads = {}
@@ -138,6 +139,8 @@ def serviced(cal, policy, topology, shape, width):
     for i, (resource, ticks, kind, deps) in enumerate(cal.tasks):
         counts.append(len(deps))
         work[resource] += ticks
+        for extra in cal.aux_resources.get(i, ()):
+            work[extra] += ticks
         for d in deps:
             children[d].append(i)
     critical = [0] * len(cal.tasks)
@@ -156,7 +159,8 @@ def serviced(cal, policy, topology, shape, width):
     busy = set()
     started = [None] * len(cal.tasks)
     finished = [None] * len(cal.tasks)
-    locks = [frozenset({task[0], *bank_resources.get(i, ())}) for i, task in enumerate(cal.tasks)]
+    locks = [frozenset({task[0], *bank_resources.get(i, ()), *cal.aux_resources.get(i, ())})
+             for i, task in enumerate(cal.tasks)]
     tick = done = 0
 
     def ready(job):
@@ -227,25 +231,34 @@ def physical_chunks(cal, shape, retained, rematerialize, shared_rebuild):
                 offset = tile + local_rows * row_bytes
                 if rematerialize:
                     free = (argument_release, slot_free[slot])
-                    raw = cal.add("dma", amount, "raw_skip_reload_for_qkv", *free)
                     state = cal.add("result", external * STATS_BYTES, "normalization_state_load",
                                     *free, ticks=div_up(external * STATS_BYTES, GROUP))
-                    cal.access(raw, scratch, amount, "write")
                     parameters = scratch + CHUNK * row_bytes
                     cal.access(state, parameters, external * STATS_BYTES, "write")
-                    # One stripe register: read source, apply every rounded
-                    # operation, then write the destination before reading
-                    # the next stripe. Coefficients are read once per chunk.
-                    stripe_ticks = div_up(BANK_WORD // 2, cal.rates["feeder"]) + PIPELINE - 1
-                    stripes = amount // BANK_WORD
-                    extra = 1 if cal.forward else 3
-                    ticks = stripes * (1 + stripe_ticks + extra) + 1
-                    job = cal.add("vector", amount, "qkv_feeder_write", raw, state, ticks=ticks)
-                    cal.access(job, offset, amount, "write")
-                    internal = [(scratch, amount, "read"), (parameters, external * STATS_BYTES, "read")]
-                    if not cal.forward:
-                        internal.extend(((scratch, amount, "write"), (scratch, amount, "read")))
-                    cal.internal_moves[job] = tuple(internal)
+                    if cal.route == "streaming":
+                        prime = cal.add("argument", external * STATS_BYTES, "coefficient_prime", state)
+                        cal.access(prime, parameters, external * STATS_BYTES, "read")
+                        rate = min(cal.rates["dma"], 2 * cal.rates["feeder"], BANK_WORD)
+                        service = div_up(amount, rate) + PIPELINE
+                        job = cal.add("dma", amount, "raw_skip_reload_for_qkv", prime, ticks=service)
+                        cal.access(job, offset, amount, "write")
+                        cal.aux_resources[job] = ("vector",)
+                        cal.bytes["qkv_feeder_write"] += amount
+                    else:
+                        raw = cal.add("dma", amount, "raw_skip_reload_for_qkv", *free)
+                        cal.access(raw, scratch, amount, "write")
+                        # Serialize read, rounded work, and writes for each
+                        # stripe. A staged route pays a second copy.
+                        stripe_ticks = div_up(BANK_WORD // 2, cal.rates["feeder"]) + PIPELINE - 1
+                        stripes = amount // BANK_WORD
+                        extra = 1 if cal.route == "forwarded" else 3
+                        ticks = stripes * (1 + stripe_ticks + extra) + 1
+                        job = cal.add("vector", amount, "qkv_feeder_write", raw, state, ticks=ticks)
+                        cal.access(job, offset, amount, "write")
+                        internal = [(scratch, amount, "read"), (parameters, external * STATS_BYTES, "read")]
+                        if cal.route == "staged":
+                            internal.extend(((scratch, amount, "write"), (scratch, amount, "read")))
+                        cal.internal_moves[job] = tuple(internal)
                     cal.pending.append((cal.join(*free), job))
                     slot_free[slot] = job
                     tasks.append(job)
@@ -275,15 +288,15 @@ def run(ports, topology):
     plans = {p["order"]: p for p in timed["plans"]}
     matches = {r["order"]: r for r in profile["comparison"]}
 
-    def built_case(order, quota, keep, cap, remat, forward):
+    def built_case(order, quota, keep, cap, route):
         def calendar(*args):
             cal = BankCalendar(*args)
             cal.argument_bytes = TILE * shape.panels * BANK_WORD + width * shape.panels * RHS_BLOCK
-            cal.forward = forward
+            cal.route = route
             return cal
 
         return build_feeder(shape, plans[order], matches[order], profile, tail, quota,
-                            keep, cap, 128, remat, False, shared_rebuild=True,
+                            keep, cap, 128, route != "storage", False, shared_rebuild=True,
                             calendar_type=calendar, loader_type=physical_chunks)
 
     results = []
@@ -297,9 +310,8 @@ def run(ports, topology):
         outcomes = []
         for order, quota in case["layouts"]:
             for keep in (False, True):
-                for name, remat, forward in (("storage", False, False), ("staged", True, False),
-                                             ("forwarded", True, True)):
-                    built = built_case(order, quota, keep, cap, remat, forward)
+                for name in ("storage", "staged", "forwarded", "streaming"):
+                    built = built_case(order, quota, keep, cap, name)
                     if built is None:
                         continue
                     cal, suffix, config = built
@@ -309,7 +321,7 @@ def run(ports, topology):
                         outcomes.append(dict(**config, **record, mode=name, export=record["finish"] + suffix))
         static = min((r for r in outcomes if r["mode"] == "storage"), key=score)
         by_mode = {}
-        for mode in ("staged", "forwarded"):
+        for mode in ("staged", "forwarded", "streaming"):
             rows = [r for r in outcomes if r["mode"] == mode]
             allowed = [r for r in rows if r["tile_zero"] <= static["tile_zero"]
                        and r["raw_export"] <= static["raw_export"]]
