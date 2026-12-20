@@ -353,6 +353,12 @@ two-write layout used in the SANA cohort study. FP16 and BF16 pass the
 stricter 1/256 local residual and centered-normalization controls
 on the sampled rows.
 
+[SANA FP16/INT8 panel menu](statistics/2026-12-20-sana-feedback-format-menu/README.md)
+exhausts the static K8/K16 panel assignments and tests the chosen
+layout on later archived rows. One fixed eight-panel INT8 layout
+passes both receivers and reduces modeled Q/K export time.
+A row oracle saves more feedback bytes but loses that timing
+comparison with paid selection.
 [SANA feedback exception budget](statistics/2026-12-20-sana-feedback-exception-budget/README.md)
 charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
