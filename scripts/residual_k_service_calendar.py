@@ -22,6 +22,7 @@ class Calendar:
     def __init__(self, dma, result, rhs):
         self.rates = {"dma": dma, "result": result, "matrix": rhs, "vector": 128}
         self.tasks = []
+        self.task_bytes = []
         self.bytes = Counter()
         self.exclusive_accesses = {}
 
@@ -30,6 +31,7 @@ class Calendar:
         duration = ticks if ticks is not None else ceil_div(amount, self.rates[resource])
         self.bytes[kind] += amount
         self.tasks.append((resource, duration, kind, earlier))
+        self.task_bytes.append(amount)
         return len(self.tasks) - 1
 
     def join(self, *dependencies):
