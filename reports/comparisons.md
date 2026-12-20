@@ -426,6 +426,11 @@ through their downstream QKV receiver. An early tile and a
 reusable normalized-row buffer expose a crossover between
 first-tile and final-export deadlines.
 
+[QKV argument lease reuse](statistics/2026-12-20-sana-qkv-lease-reuse/README.md)
+preserves an exact row tile across neighboring weight groups.
+Reversing the traversal with one tile saves four reads without
+shrinking the RHS group. A second tile causes an extra RHS group
+and misses the matched row-zero deadline.
 [First-K QKV prefix issue](statistics/2026-12-20-sana-qkv-prefix-issue/README.md)
 preserves each group's activation reuse while admitting
 matrix setup on the necessary weight block instead of the
