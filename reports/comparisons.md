@@ -168,6 +168,12 @@ prices the retained shortcut's global write and restore. With a
 static burst scheduler on the same DMA, both map-sized cuts choose
 zero persistent storage. Individual tiles still change completion
 time when the same reload is delayed to Conv2 completion.
+[Transfer insertion windows](statistics/2026-12-20-transfer-insertion-windows/README.md)
+test a longest-path rule against exact local reordering on
+ConvNeXt and SDXL. Retiming hides both transfers for the first
+ConvNeXt packet, where frozen timestamps reject every gap.
+A barrier-free control distinguishes sequential insertion from
+pairwise optimization.
 [GroupNorm-to-K dependencies](statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
 connect the archived SDXL normalization groups to two fixed im2col orders.
 After the first producer panel, the larger cut admits either nine K128

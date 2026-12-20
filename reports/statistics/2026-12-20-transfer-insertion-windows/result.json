@@ -1,0 +1,837 @@
+{
+  "radius": 3,
+  "gradient": {
+    "sha256": "bc89975653cd242dbb7ae823eeeaf43f6effd0ac35895956a570c8faf6ddf32f",
+    "cases": [
+      {
+        "label": "primary",
+        "identity": {
+          "capture": "stages.1.blocks.0.mlp.fc2",
+          "sha256": "6b378b8769edf45e89eb848562d3f73bde134cc041dcded91914a9361c51df51"
+        },
+        "tested": [
+          {
+            "packet": 0,
+            "pair": [
+              10,
+              1093
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8094,
+            "best_exact": 8094,
+            "exact_gaps": [
+              1,
+              324
+            ],
+            "baseline_gaps": [
+              4,
+              324
+            ],
+            "tested": 49,
+            "invalid": 37,
+            "keep_horizon": 12,
+            "keep_free_horizon": 12,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                4,
+                324
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            },
+            "load_first": {
+              "gaps": [
+                4,
+                324
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            }
+          },
+          {
+            "packet": 15,
+            "pair": [
+              145,
+              1138
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8062,
+            "best_exact": 8094,
+            "exact_gaps": [
+              55,
+              354
+            ],
+            "baseline_gaps": [
+              56,
+              354
+            ],
+            "tested": 49,
+            "invalid": 37,
+            "keep_horizon": 4,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                56,
+                354
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            },
+            "load_first": {
+              "gaps": [
+                56,
+                354
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            }
+          },
+          {
+            "packet": 29,
+            "pair": [
+              279,
+              1184
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8044,
+            "best_exact": 8094,
+            "exact_gaps": [
+              117,
+              383
+            ],
+            "baseline_gaps": [
+              117,
+              383
+            ],
+            "tested": 49,
+            "invalid": 45,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                117,
+                383
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 9
+            },
+            "load_first": {
+              "gaps": [
+                117,
+                383
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 9
+            }
+          }
+        ],
+        "original": 8094,
+        "staging_bytes": 1024
+      },
+      {
+        "label": "independent",
+        "identity": {
+          "capture": "stages.1.blocks.1.mlp.grn",
+          "sha256": "cf0438c300ea86ea4f1e4fc40b7f8eada0c311c8fb7d64e8fca0c2dc4cd7f33e",
+          "kind": "derived GRN output cast to BF16"
+        },
+        "tested": [
+          {
+            "packet": 0,
+            "pair": [
+              10,
+              1093
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8094,
+            "best_exact": 8094,
+            "exact_gaps": [
+              1,
+              324
+            ],
+            "baseline_gaps": [
+              4,
+              324
+            ],
+            "tested": 49,
+            "invalid": 37,
+            "keep_horizon": 12,
+            "keep_free_horizon": 12,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                4,
+                324
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            },
+            "load_first": {
+              "gaps": [
+                4,
+                324
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            }
+          },
+          {
+            "packet": 15,
+            "pair": [
+              145,
+              1138
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8062,
+            "best_exact": 8094,
+            "exact_gaps": [
+              55,
+              354
+            ],
+            "baseline_gaps": [
+              56,
+              354
+            ],
+            "tested": 49,
+            "invalid": 37,
+            "keep_horizon": 4,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                56,
+                354
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            },
+            "load_first": {
+              "gaps": [
+                56,
+                354
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 7
+            }
+          },
+          {
+            "packet": 29,
+            "pair": [
+              279,
+              1184
+            ],
+            "names": [
+              "direct_store_transfer",
+              "direct_load_transfer"
+            ],
+            "lane": "result",
+            "service": [
+              32,
+              32
+            ],
+            "original": 8094,
+            "free_fixed_order": 8044,
+            "best_exact": 8094,
+            "exact_gaps": [
+              117,
+              383
+            ],
+            "baseline_gaps": [
+              117,
+              383
+            ],
+            "tested": 49,
+            "invalid": 45,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                117,
+                383
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 9
+            },
+            "load_first": {
+              "gaps": [
+                117,
+                383
+              ],
+              "finish": 8094,
+              "predictions": 14,
+              "cycles": 9
+            }
+          }
+        ],
+        "original": 8094,
+        "staging_bytes": 1024
+      }
+    ]
+  },
+  "shortcut": {
+    "sha256": "775ee1be22fd7e73c8afcc5e4b1c429337f9985c537cc03200df431f3780b014",
+    "cases": [
+      {
+        "k": 512,
+        "tested": [
+          {
+            "packet": 0,
+            "pair": [
+              2929,
+              4282
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 662368,
+            "free_fixed_order": 661392,
+            "best_exact": 662368,
+            "exact_gaps": [
+              76,
+              213
+            ],
+            "baseline_gaps": [
+              76,
+              213
+            ],
+            "tested": 49,
+            "invalid": 45,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                76,
+                213
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 9
+            },
+            "load_first": {
+              "gaps": [
+                76,
+                213
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 9
+            }
+          },
+          {
+            "packet": 8,
+            "pair": [
+              2945,
+              4298
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 662368,
+            "free_fixed_order": 661392,
+            "best_exact": 662368,
+            "exact_gaps": [
+              84,
+              221
+            ],
+            "baseline_gaps": [
+              84,
+              221
+            ],
+            "tested": 49,
+            "invalid": 48,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                84,
+                221
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 12
+            },
+            "load_first": {
+              "gaps": [
+                84,
+                221
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 12
+            }
+          },
+          {
+            "packet": 15,
+            "pair": [
+              2959,
+              4312
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 662368,
+            "free_fixed_order": 661344,
+            "best_exact": 662368,
+            "exact_gaps": [
+              176,
+              264
+            ],
+            "baseline_gaps": [
+              179,
+              264
+            ],
+            "tested": 49,
+            "invalid": 45,
+            "keep_horizon": 4,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                179,
+                264
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 9
+            },
+            "load_first": {
+              "gaps": [
+                179,
+                264
+              ],
+              "finish": 662368,
+              "predictions": 14,
+              "cycles": 9
+            }
+          }
+        ],
+        "original": 662368,
+        "staging_bytes": 32768
+      },
+      {
+        "k": 256,
+        "tested": [
+          {
+            "packet": 0,
+            "pair": [
+              769,
+              1135
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 214576,
+            "free_fixed_order": 213576,
+            "best_exact": 214576,
+            "exact_gaps": [
+              36,
+              86
+            ],
+            "baseline_gaps": [
+              36,
+              86
+            ],
+            "tested": 49,
+            "invalid": 45,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                36,
+                86
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 9
+            },
+            "load_first": {
+              "gaps": [
+                36,
+                86
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 9
+            }
+          },
+          {
+            "packet": 4,
+            "pair": [
+              777,
+              1143
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 214576,
+            "free_fixed_order": 213576,
+            "best_exact": 214576,
+            "exact_gaps": [
+              40,
+              90
+            ],
+            "baseline_gaps": [
+              40,
+              90
+            ],
+            "tested": 49,
+            "invalid": 48,
+            "keep_horizon": 1,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                40,
+                90
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 12
+            },
+            "load_first": {
+              "gaps": [
+                40,
+                90
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 12
+            }
+          },
+          {
+            "packet": 7,
+            "pair": [
+              783,
+              1149
+            ],
+            "names": [
+              "bridge_retained_projected",
+              "bridge_retained_projected_read"
+            ],
+            "lane": "dma",
+            "service": [
+              1024,
+              1024
+            ],
+            "original": 214576,
+            "free_fixed_order": 213552,
+            "best_exact": 214576,
+            "exact_gaps": [
+              66,
+              94
+            ],
+            "baseline_gaps": [
+              69,
+              94
+            ],
+            "tested": 49,
+            "invalid": 29,
+            "keep_horizon": 16,
+            "keep_free_horizon": 0,
+            "frozen_free_horizon": 0,
+            "store_first": {
+              "gaps": [
+                69,
+                94
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 5
+            },
+            "load_first": {
+              "gaps": [
+                69,
+                94
+              ],
+              "finish": 214576,
+              "predictions": 14,
+              "cycles": 5
+            }
+          }
+        ],
+        "original": 214576,
+        "staging_bytes": 32768
+      }
+    ]
+  },
+  "overlap": {
+    "trial": 0,
+    "tasks": [
+      [
+        "matrix",
+        2,
+        "producer",
+        []
+      ],
+      [
+        "vector",
+        9,
+        "late_receiver_cue",
+        []
+      ],
+      [
+        "dma",
+        2,
+        "refill_a",
+        [
+          1
+        ]
+      ],
+      [
+        "dma",
+        5,
+        "store_exact",
+        [
+          0
+        ]
+      ],
+      [
+        "vector",
+        7,
+        "branch_compute",
+        [
+          2
+        ]
+      ],
+      [
+        "dma",
+        9,
+        "refill_b",
+        [
+          0
+        ]
+      ],
+      [
+        "matrix",
+        5,
+        "other_product",
+        [
+          5
+        ]
+      ],
+      [
+        "dma",
+        4,
+        "refill_c",
+        [
+          6
+        ]
+      ],
+      [
+        "dma",
+        6,
+        "load_exact",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "matrix",
+        1,
+        "late_reader",
+        [
+          8
+        ]
+      ],
+      [
+        "vector",
+        3,
+        "other_consumer",
+        [
+          7
+        ]
+      ],
+      [
+        "vector",
+        9,
+        "residual_join",
+        [
+          4,
+          9,
+          10
+        ]
+      ],
+      [
+        "vector",
+        0,
+        "row_ready",
+        [
+          11
+        ]
+      ]
+    ],
+    "start": [
+      0,
+      0,
+      16,
+      2,
+      18,
+      7,
+      16,
+      24,
+      18,
+      24,
+      28,
+      31,
+      40
+    ],
+    "end": [
+      2,
+      9,
+      18,
+      7,
+      25,
+      16,
+      21,
+      28,
+      24,
+      25,
+      31,
+      40,
+      40
+    ],
+    "result": {
+      "pair": [
+        3,
+        8
+      ],
+      "names": [
+        "store_exact",
+        "load_exact"
+      ],
+      "lane": "dma",
+      "service": [
+        5,
+        6
+      ],
+      "original": 40,
+      "free_fixed_order": 32,
+      "best_exact": 38,
+      "exact_gaps": [
+        1,
+        3
+      ],
+      "baseline_gaps": [
+        0,
+        2
+      ],
+      "tested": 5,
+      "invalid": 0,
+      "keep_horizon": 3,
+      "keep_free_horizon": 0,
+      "frozen_free_horizon": 0,
+      "store_first": {
+        "gaps": [
+          0,
+          2
+        ],
+        "finish": 40,
+        "predictions": 5,
+        "cycles": 0
+      },
+      "load_first": {
+        "gaps": [
+          0,
+          2
+        ],
+        "finish": 40,
+        "predictions": 5,
+        "cycles": 0
+      }
+    }
+  }
+}
