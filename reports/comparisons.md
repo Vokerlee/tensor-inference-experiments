@@ -395,6 +395,13 @@ in 127 B. Recentering after choosing the escapes passes all held
 rows at the looser threshold. The two early guards authorize no
 narrow feedback. The full-width Wan replay does not inherit the
 half-slot result.
+[Rank selection at a packet service](statistics/2026-12-20-topk-packet-service/README.md)
+prices output pacing, selection state writes, exact compares, and the
+chosen late request. Deferred ranking often finishes earlier with a
+stallable fast producer. It cannot keep the fastest nonstalling source
+in either the classifier or gallery replay. The stronger eager packet
+control usually wins or ties in the paced profile.
+
 [Exact top-k from the shared score stream](statistics/2026-12-20-topk-feedback/README.md)
 compares deferred tie refinement with ordinary and code-first streaming
 heaps. A capacity check and exact fallback preserve the ordering even
