@@ -95,7 +95,9 @@ def sweep(cal, time, rows, input_address, state_address, read, target, result_ho
         last = max(last, done)
         cal.work["issues"] += 1
         if result_hook is not None:
-            result_hook(row, done)
+            horizon = result_hook(row, done)
+            if horizon is not None:
+                last = max(last, horizon)
     cal.drain(last)
     return last
 
@@ -140,7 +142,7 @@ def source_load(cal, time, top, rows, base):
     return end
 
 
-def simulate(mode, arg_banks, res_banks, color):
+def simulate(mode, arg_banks, res_banks, color, receiver_factory=None):
     cal = Calendar(arg_banks, res_banks)
     keep = mode != "recompute"
     pinned_count = 18 if keep else 32
@@ -156,6 +158,10 @@ def simulate(mode, arg_banks, res_banks, color):
     rhs_base = gate + 11 * WIDTH + (114 + color) + (2 if keep else 0)
     expansion = 0
     output = SOURCE_ROWS * 2 + color
+    arg_lines = rhs_base + (pinned_count + 1) * 128
+    receiver = receiver_factory(cal, arg_lines, 11 * WIDTH) if receiver_factory else None
+    if receiver is not None:
+        time = receiver.time
 
     def setup(context, tick):
         allowed = context[0] == "expand" and context[1] * CHANNEL_TILES + context[2] < pinned_count
@@ -223,8 +229,13 @@ def simulate(mode, arg_banks, res_banks, color):
                     return output + 2 * ((row - pixels.start) * OUTPUT_PANELS + panel)
 
                 def committed(row, tick):
-                    if pair_index == K_GROUPS - 1 and panel == OUTPUT_PANELS - 1:
+                    if pair_index != K_GROUPS - 1:
+                        return None
+                    if panel == OUTPUT_PANELS - 1:
                         ready[row] = tick
+                    if receiver is not None:
+                        return receiver.arrive(row - pixels.start, panel, output_address(row), tick)
+                    return None
 
                 time = sweep(cal, time, pixels, lambda row: gate + row - pixels.start,
                              output_address, pair_index > 0,
@@ -232,25 +243,31 @@ def simulate(mode, arg_banks, res_banks, color):
         # Read the first and all final vectors through the same RES bank service
         # after the final projection panel closes. No unstated downstream port.
         assert len(ready) == len(pixels)
-        for row in pixels:
-            for panel in range(OUTPUT_PANELS):
-                address = output + 2 * ((row - pixels.start) * OUTPUT_PANELS + panel)
-                time = cal.xfer("res", pair(address), max(time, ready[row]), "next_reader")
-            if first is None:
-                first = time
+        if receiver is None:
+            for row in pixels:
+                for panel in range(OUTPUT_PANELS):
+                    address = output + 2 * ((row - pixels.start) * OUTPUT_PANELS + panel)
+                    time = cal.xfer("res", pair(address), max(time, ready[row]), "next_reader")
+                if first is None:
+                    first = time
+        else:
+            time = receiver.drain(time, len(pixels))
+            first = receiver.first
         cal.drain(time)
         last_stripe.append(time)
     assert not halo.live
     # Audit the concrete reservations, including the two-vector result queue.
-    arg_lines = rhs_base + (pinned_count + 1) * 128
+    if receiver is not None:
+        arg_lines += receiver.lines
     res_lines = output + 11 * WIDTH * OUTPUT_PANELS * 2 + RESULT_QUEUE * 2
     assert max(arg_lines, res_lines) * BEAT <= 2 * 1024**2
     return dict(first=first, final=time, stripe_done=last_stripe,
                 peak_halo_bytes=halo.peak * WIDTH * 2 * BEAT, counters=dict(cal.work),
-                arg_layout_bytes=arg_lines * BEAT, res_layout_bytes=res_lines * BEAT)
+                arg_layout_bytes=arg_lines * BEAT, res_layout_bytes=res_lines * BEAT,
+                **({} if receiver is None else receiver.metrics()))
 
 
-def materialized_reference(arg_banks, res_banks, parent):
+def materialized_reference(arg_banks, res_banks, parent, receiver_factory=None, cache_bytes=None):
     # Strong context-order control: retain the archive's finite bytes,
     # grant all source and inter-stage transfers fully overlapped, and
     # issue against a free argument staging view of the cache.
@@ -259,6 +276,11 @@ def materialized_reference(arg_banks, res_banks, parent):
     cal_end = 0
     first = None
     rhs_lane = len(rows)
+    # The cache budget excludes ordinary input/destination staging. Charge
+    # epilogue state in that same ARG arena before leasing the rest to cache.
+    receiver = receiver_factory(cal, rhs_lane + 128, len(rows), materialized=True) if receiver_factory else None
+    if receiver is not None:
+        cal_end = receiver.time
     for group in range(GROUPS):
         for k in range(CHANNEL_TILES):
             cal_end = program(cal, cal_end, rhs_lane, load=True)
@@ -276,21 +298,27 @@ def materialized_reference(arg_banks, res_banks, parent):
                 nonlocal first
                 if row == 0 and k == K_GROUPS - 1 and panel == OUTPUT_PANELS - 1:
                     first = tick
+                if receiver is not None and k == K_GROUPS - 1:
+                    return receiver.arrive(row, panel, 2 * row, tick)
+                return None
 
             cal_end = sweep(cal, cal_end, rows, lambda row: row, lambda row: 2 * row, k > 0,
                             lambda row: ("res", 2 * row, "output_partial_write"), returned)
+    if receiver is not None:
+        cal_end = receiver.drain(cal_end, len(rows))
+        first = receiver.first
     assert cal.work["issues"] == parent["materialized"]["vectors"]
     rhs_beats = cal.work["rhs_write"]
-    raw_other = parent["materialized"]["general"] - rhs_beats * BEAT
+    raw_other = (parent["materialized"]["general"] - rhs_beats * BEAT
+                 if cache_bytes is None else cache_bytes)
     assert raw_other >= 0
-    # The envelope excludes vector work and grants free output delivery,
-    # including the global row join. The serial companion charges the
-    # archived non-RHS bytes, but does not model exact cache-bank timing.
-    dma_ticks = (parent["materialized"]["general"] + 127) // 128
+    # The envelope grants overlap of the named intermediate-cache DMA bytes.
+    # The optional receiver charges its own reads, writes, and arithmetic.
+    dma_ticks = (raw_other + rhs_beats * BEAT + 127) // 128
     return dict(first_at_last_panel=first, core=cal_end,
                 optimistic=max(cal_end, dma_ticks),
                 with_serial_cache_transfers=cal_end + (raw_other + 127) // 128,
-                counters=dict(cal.work))
+                counters=dict(cal.work), **({} if receiver is None else receiver.metrics()))
 
 
 def main():

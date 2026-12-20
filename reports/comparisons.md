@@ -409,6 +409,13 @@ when all scores quantize into one cell. The delayed policy reduces
 FP32 comparisons in both archived cohorts. The streaming exact heaps
 already meet the same single-slot budget.
 
+[Halo and the first normalized row](statistics/2026-12-20-glu-normalized-receiver/README.md)
+checks the SANA residual followed by a row-statistics barrier. Early
+residual work makes its first panel ready sooner and the first useful
+normalized row later. Priority for the first complete row controls
+that deadline. The independent SDXL GroupNorm control needs a full
+spatial group before its first ordered matrix prefix can issue.
+
 [Halo at the result port](statistics/2026-12-20-glu-halo-ports/README.md)
 checks direct placement on the ARG and RES banks. It removes the
 intermediate RES copy and preserves useful early delivery on three
