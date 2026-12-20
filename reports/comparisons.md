@@ -755,6 +755,11 @@ same action. A later panel useful to both routes still leaves a 94-tick
 refusal penalty. Fetching the incumbent refusal's next panel instead
 preserves the static trace and permits a five-tick accepted gain in
 both layouts, even though acceptance discards the prefetched panel.
+[P/V fallback prefetch on held heads](statistics/2026-12-20-attention-fallback-prefetch-transfer/README.md)
+freezes the incumbent-first prefix at the same modeled observation
+cost. The calibration recipe fails certification on all six held pairs.
+With locally certified choices granted as an oracle, three held pairs
+improve at the exact static refusal deadline in both layouts.
 [Exact sibling contracts](statistics/2026-12-20-attention-receiver-contract/README.md)
 connect the same signed P/V allowance to late shared-link traffic.
 An exact mass or early fixed support preserves some packet savings.
