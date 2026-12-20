@@ -32,7 +32,7 @@ def padding_mask(y, x, height, width, channels):
     )
 
 
-def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencies):
+def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencies, result_relocation=0, fixed_geometry=False):
     _, channels, frames, height, width = call["output_shape"]
     assert call["input_shape"] == [1, channels, frames + 2, height, width]
     assert call["module_padding"] == [0, 1, 1] and call["tile"] == [2, 4, 4]
@@ -50,7 +50,10 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
     assert not remainder and planes > 0
     inverse_ticks = div_up(2 * inverse_terms * channels, VECTOR_LANES)
     inverse_ticks += div_up(inverse_terms * channels * FP32_BYTES, WIDTH)
-    limit = min(count, (ARENA - residual) // ((planes + 16) * channels * FP32_BYTES))
+    assert 0 <= result_relocation <= residual and result_relocation % WIDTH == 0
+    retained = residual - result_relocation + (WIDTH if result_relocation else 0)
+    result_per_patch = (planes + 16) * channels * FP32_BYTES
+    limit = min(count, (ARENA - retained) // result_per_patch)
 
     @lru_cache(maxsize=None)
     def calendar(size):
@@ -65,7 +68,7 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
     def packed(pattern, delay):
         _, writes, _, _ = calendar(len(pattern))
         sizes = tuple(stripe for tile in pattern for stripe in tile)
-        return transfer(sizes, writes, (delay, delay), aligned=True)
+        return transfer(sizes, writes, (delay, delay), aligned=True, fixed_geometry=fixed_geometry)
 
     @lru_cache(maxsize=None)
     def route(size, credit):
@@ -103,6 +106,7 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
                 trace = dict(width=size, credit=credit, raw_fifo=raw, fifo=fifo,
                              minimum_argument=fixed + fifo + 2 * RHS,
                              reserved_argument=fixed + fifo + credit * RHS,
+                             result_reserved=retained + size * result_per_patch,
                              finish=finish, trace_sha256=digest)
                 if packing is not None:
                     trace["packing"] = packing
@@ -130,7 +134,8 @@ def compare(call, archive, transform_ticks, inverse_terms, capacity, *, latencie
             assert not np.any(raster[mask])
             checked.append((time + start, y, x))
     return dict(layer=call["layer"], attachment=call["arrays_sha256"], capacity=capacity,
-                positions=count, checked_positions=checked, residual=residual, output=output, plans=plans)
+                positions=count, checked_positions=checked, residual=residual, output=output,
+                result_relocation=result_relocation, plans=plans)
 
 
 def run():
