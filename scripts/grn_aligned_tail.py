@@ -8,8 +8,9 @@ from itertools import product
 import json
 from pathlib import Path
 
+from audit_grn_reciprocal_retention import storage
 from grn_fixed_format_tail import (
-    ARENA, HEAD_BYTES, ISSUE, PICKS, RAW, RETURN, ROOT, WIDE_PAIR, FixedFormatReplay,
+    ARENA, FORMATS, HEAD, HEAD_BYTES, ISSUE, PICKS, RAW, RETURN, ROOT, WIDE_PAIR, FixedFormatReplay,
     simulate,
 )
 from grn_shared_producer_service import MAX_COMPACT, TAIL_BYTES
@@ -18,8 +19,12 @@ from grn_shared_producer_service import MAX_COMPACT, TAIL_BYTES
 ARCHIVE = ROOT / "reports/statistics/2026-12-20-grn-fixed-format-tail/result.json.gz"
 LINE = 256
 COMPACT = "bf16+int8"
-UNIFORM = ((), (COMPACT,), (COMPACT, COMPACT), ("wide",), ("wide", "wide"))
-PLANS = (*UNIFORM, (COMPACT, "wide"), ("wide", COMPACT))
+UNIFORM = ((), *(tuple([kind] * n) for kind in (*FORMATS, "all") for n in (1, 2)))
+MIXED = tuple(plan for plan in product(FORMATS, repeat=2) if plan[0] != plan[1])
+SHORT_WINDOW = ((), (COMPACT,), ("wide",), ("wide", "wide"))
+PAYLOAD = {kind: sum(storage(name, 128) for name in kind.split("+"))
+           for kind in FORMATS if kind != "wide"}
+PAYLOAD["all"] = MAX_COMPACT
 
 
 def rounded(size):
@@ -83,13 +88,14 @@ class AlignedTail(FixedFormatReplay):
         final = self.ready
         head = self.head[final] if final is not None else 0
         if self.pre is None and self.prepared < limit and self.scalar_ready is not None and tick < self.scalar_ready:
-            wide = self.plan[self.prepared] == "wide"
+            kind = self.plan[self.prepared]
+            wide = kind == "wide"
             switch = self.switch if self.last_matrix == "producer" else 0
-            encode = 0 if wide else 6
-            work = 2 + 4 * ISSUE + switch + encode
+            encode = 0 if wide else (self.encoding_work(self.prepared) + self.lanes - 1) // self.lanes
+            work = HEAD // self.lanes + 4 * ISSUE + switch + encode
             exported = 2 * HEAD_BYTES + WIDE_PAIR
             if not wide:
-                exported += WIDE_PAIR + rounded(MAX_COMPACT)
+                exported += WIDE_PAIR + rounded(PAYLOAD[kind])
             port = (exported // LINE + max(0, self.port_ready - tick)) if self.charge else 0
             if tick + work + port > self.scalar_ready:
                 self.limit = self.prepared
@@ -144,7 +150,7 @@ def compare(block):
         if cap != ARENA:
             continue
         records = block["records"]
-        for plan in PLANS:
+        for plan in (*UNIFORM, *MIXED) if roots == 2 else SHORT_WINDOW:
             original = next(row for row in field["rows"] if tuple(row["plan"]) == plan)
             measured = simulate(records, plan, original["static"], switch, roots, ARENA)
             assert dict(measured, plan=list(plan)) == original
@@ -155,7 +161,8 @@ def compare(block):
                 if not charge:
                     assert all(outcome.get(key) == original.get(key) for key in
                                ("finish", "first_full", "peak", "scalar_ready", "encoded_rows", "committed"))
-                rows.append(dict(switch=switch, roots=roots, charge=charge, copied=copied, plan=plan, **outcome))
+                rows.append(dict(switch=switch, roots=roots, charge=charge, copied=copied,
+                                 static=plan in UNIFORM, plan=plan, **outcome))
     return dict(block=block["block"], cases=rows)
 
 
