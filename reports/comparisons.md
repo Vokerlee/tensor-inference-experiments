@@ -327,6 +327,13 @@ needs more than a scalar bound on descriptor error.
 checks pairwise score dependence within the same unit-vector cap.
 It certifies more INT8 votes without changing the perturbation radius.
 
+[Feedback resource sensitivity](statistics/2026-12-20-sana-feedback-resource-sensitivity/README.md)
+separates retained bytes from feedback-port service. The storage
+use can change row-cohort size even when paid conversion cancels
+the service saving. At one quota, exact FP32 overflow crosses
+the 341-to-342-row boundary with only nine backed contexts per
+full cohort.
+
 [SANA skip continuation budget](statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first matrix-path reader exact and tests narrowing for the
 remaining rounded skip-add. The unconstrained finite continuation

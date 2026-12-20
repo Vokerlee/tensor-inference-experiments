@@ -122,7 +122,8 @@ class Calendar:
 class Projection:
     """One matrix lane, one shared DMA, one result bank and one vector lane."""
 
-    def __init__(self, shape, plan, calendar):
+    def __init__(self, shape, plan, calendar, *, reuse_singleton=False):
+        self.reuse_singleton = reuse_singleton
         self.shape = shape
         self.plan = plan
         self.cal = calendar
@@ -152,7 +153,7 @@ class Projection:
         self.rhs_epoch += 1
         return load, slot
 
-    def chunk(self, panel, first, last, start_k, stop_k, lhs, backing, rhs_load):
+    def chunk(self, panel, first, last, start_k, stop_k, lhs, backing, rhs_load, *, reuse_weights=False):
         rows = last - first
         head, body, _ = lhs
         if start_k:
@@ -161,11 +162,15 @@ class Projection:
         final_predecessor = self.core
         for k in range(start_k, stop_k):
             local_rhs = rhs_load
-            if local_rhs is None:
-                local_rhs, slot = self.staged_rhs(1)
-            setup = self.cal.add("matrix", RHS_BLOCK, "rhs_program", local_rhs, self.core)
-            if rhs_load is None:
-                self.rhs_stage[slot] = setup
+            if reuse_weights:
+                assert stop_k == start_k + 1 and self.core is not None
+                setup = self.core
+            else:
+                if local_rhs is None:
+                    local_rhs, slot = self.staged_rhs(1)
+                setup = self.cal.add("matrix", RHS_BLOCK, "rhs_program", local_rhs, self.core)
+                if rhs_load is None:
+                    self.rhs_stage[slot] = setup
             final_predecessor = setup
             self.core = self.cal.add("matrix", rows * BANK_WORD, "issue", setup,
                                      head if k == start_k else body, ticks=rows)
@@ -228,8 +233,9 @@ class Projection:
                         if rhs is None and plan["rhs_stage"] == "span":
                             rhs, slot = self.staged_rhs(width)
                         for a, b in groups(last - first, CONTEXT_ROWS):
+                            reuse = self.reuse_singleton and width == 1 and a > 0
                             end, last_setup = self.chunk(panel, first + a, first + b, start_k,
-                                                         stop_k, lhs, False, rhs)
+                                                         stop_k, lhs, False, rhs, reuse_weights=reuse)
                         if slot is not None:
                             self.rhs_stage[slot] = last_setup
                     self.lhs_head[lhs[2]] = self.lhs_body = end
