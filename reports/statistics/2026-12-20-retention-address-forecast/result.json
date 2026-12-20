@@ -1,0 +1,255 @@
+{
+  "sana": {
+    "deadlines": {
+      "first": 900000,
+      "raw": 1324536
+    },
+    "cases": [
+      {
+        "slots": 127,
+        "capacity": 971008,
+        "cases": [
+          {
+            "placement": "early_recycled",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 127,
+              "late_rows": 127,
+              "bridge_norm_store": 1774080,
+              "qkv_lhs": 8870400
+            },
+            "measured": {
+              "bridge_norm_store": 1774080,
+              "qkv_lhs": 8870400
+            },
+            "best": {
+              "policy": "critical",
+              "first": 823328,
+              "raw": 1328072,
+              "final": 2861099
+            },
+            "feasible": false
+          },
+          {
+            "placement": "early_fixed",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 127,
+              "late_rows": 0,
+              "bridge_norm_store": 2066688,
+              "qkv_lhs": 10333440
+            },
+            "measured": {
+              "bridge_norm_store": 2066688,
+              "qkv_lhs": 10333440
+            },
+            "best": {
+              "policy": "critical",
+              "first": 823328,
+              "raw": 1335032,
+              "final": 2907144
+            },
+            "feasible": false
+          },
+          {
+            "placement": "deferred",
+            "forecast": {
+              "early_read_groups": 0,
+              "late_read_groups": 5,
+              "early_rows": 0,
+              "late_rows": 127,
+              "bridge_norm_store": 2066688,
+              "qkv_lhs": 10333440
+            },
+            "measured": {
+              "bridge_norm_store": 2066688,
+              "qkv_lhs": 10333440
+            },
+            "best": {
+              "policy": "critical",
+              "first": 2027947,
+              "raw": 1019571,
+              "final": 2659883
+            },
+            "feasible": false
+          }
+        ],
+        "winner": null
+      },
+      {
+        "slots": 128,
+        "capacity": 973312,
+        "cases": [
+          {
+            "placement": "early_recycled",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 128,
+              "late_rows": 128,
+              "bridge_norm_store": 1769472,
+              "qkv_lhs": 8847360
+            },
+            "measured": {
+              "bridge_norm_store": 1769472,
+              "qkv_lhs": 8847360
+            },
+            "best": {
+              "policy": "critical",
+              "first": 822520,
+              "raw": 1326816,
+              "final": 2859888
+            },
+            "feasible": false
+          },
+          {
+            "placement": "early_fixed",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 128,
+              "late_rows": 0,
+              "bridge_norm_store": 2064384,
+              "qkv_lhs": 10321920
+            },
+            "measured": {
+              "bridge_norm_store": 2064384,
+              "qkv_lhs": 10321920
+            },
+            "best": {
+              "policy": "critical",
+              "first": 822520,
+              "raw": 1334224,
+              "final": 2906336
+            },
+            "feasible": false
+          },
+          {
+            "placement": "deferred",
+            "forecast": {
+              "early_read_groups": 0,
+              "late_read_groups": 5,
+              "early_rows": 0,
+              "late_rows": 128,
+              "bridge_norm_store": 2064384,
+              "qkv_lhs": 10321920
+            },
+            "measured": {
+              "bridge_norm_store": 2064384,
+              "qkv_lhs": 10321920
+            },
+            "best": {
+              "policy": "critical",
+              "first": 2027139,
+              "raw": 1019123,
+              "final": 2659075
+            },
+            "feasible": false
+          }
+        ],
+        "winner": null
+      },
+      {
+        "slots": 129,
+        "capacity": 975616,
+        "cases": [
+          {
+            "placement": "early_recycled",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 128,
+              "late_rows": 129,
+              "bridge_norm_store": 1767168,
+              "qkv_lhs": 8835840
+            },
+            "measured": {
+              "bridge_norm_store": 1767168,
+              "qkv_lhs": 8835840
+            },
+            "best": {
+              "policy": "critical",
+              "first": 822824,
+              "raw": 1327120,
+              "final": 2859832
+            },
+            "feasible": false
+          },
+          {
+            "placement": "early_fixed",
+            "forecast": {
+              "early_read_groups": 5,
+              "late_read_groups": 5,
+              "early_rows": 128,
+              "late_rows": 1,
+              "bridge_norm_store": 2062080,
+              "qkv_lhs": 10310400
+            },
+            "measured": {
+              "bridge_norm_store": 2062080,
+              "qkv_lhs": 10310400
+            },
+            "best": {
+              "policy": "critical",
+              "first": 822824,
+              "raw": 1334528,
+              "final": 2906280
+            },
+            "feasible": false
+          },
+          {
+            "placement": "deferred",
+            "forecast": {
+              "early_read_groups": 0,
+              "late_read_groups": 5,
+              "early_rows": 0,
+              "late_rows": 129,
+              "bridge_norm_store": 2062080,
+              "qkv_lhs": 10310400
+            },
+            "measured": {
+              "bridge_norm_store": 2062080,
+              "qkv_lhs": 10310400
+            },
+            "best": {
+              "policy": "critical",
+              "first": 2027083,
+              "raw": 1019427,
+              "final": 2659019
+            },
+            "feasible": false
+          }
+        ],
+        "winner": null
+      }
+    ]
+  },
+  "sdxl": [
+    {
+      "cut": "decoder.up_blocks.2.resnets.0.conv_shortcut",
+      "matched_pairs": 64,
+      "net_dma_forecast": 0,
+      "same_order_tick_delta": [
+        -5072,
+        14560
+      ],
+      "resident_ticks": 168595456,
+      "bridged_ticks": 168931328,
+      "bridged_retained": 33554432
+    },
+    {
+      "cut": "decoder.up_blocks.3.resnets.0.conv_shortcut",
+      "matched_pairs": 80,
+      "net_dma_forecast": 0,
+      "same_order_tick_delta": [
+        -2536,
+        7960
+      ],
+      "resident_ticks": 218808320,
+      "bridged_ticks": 219111424,
+      "bridged_retained": 33554432
+    }
+  ]
+}

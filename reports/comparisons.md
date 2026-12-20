@@ -696,6 +696,14 @@ when the freed result capacity holds 220 additional rows. The
 inherited and selectively repaired orders both miss the raw-skip
 deadline after the format change.
 
+The [retention address forecast](statistics/2026-12-20-retention-address-forecast/README.md)
+counts which backing trips a result slot replaces on either side of
+the first SANA QKV wave. The forecast matches the nine new calendars,
+which all miss at least one deadline. Across the two archived SDXL
+shortcut shapes the same accounting predicts no net DMA reduction
+when the persistent placement requires a paid write and restore.
+Matched port volume still allows latency to move in either direction.
+
 [LTX skip precursor bound](statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 transfers the early-addend contract to fixed-W8 residual projections.
 A row norm or K-group norms give almost none of the capacity savings
