@@ -417,6 +417,11 @@ success saves 14 model ticks, and rejection preserves both raw
 deadlines. At 24 ticks an observed rejection would miss both by a
 tick. The stronger admission uses one fixed recipe and an
 already known port reservation.
+[GRN and a late exact reader](statistics/2026-12-20-grn-late-reader/README.md)
+checks an independent user of the original BF16 head. Keeping it
+resident changes both accepted storage and the rejected final
+deadline. Early capture to backing restores both protected paths
+at the original local cap and pays for the side read.
 
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to

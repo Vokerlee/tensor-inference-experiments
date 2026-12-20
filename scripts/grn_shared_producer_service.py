@@ -140,6 +140,7 @@ class ProducerReplay(Service):
 
     def execute(self):
         for tick in range(1 + 128 * self.rows):
+            self.tick = tick
             if self.output_bytes and self.merge is None and tick == self.link_end:
                 self.output_bytes = 0
                 self.done += 1
