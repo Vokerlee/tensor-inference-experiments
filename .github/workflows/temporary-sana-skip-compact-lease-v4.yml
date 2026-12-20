@@ -1,0 +1,34 @@
+name: SANA exact skip lease
+on:
+    push:
+        branches: [verify/sana-skip-compact-lease-v4-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /requirements.txt
+                      /reports/statistics/2026-12-20-sana-residual-bank-last-read/result.json
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/
+            - name: Run exact skip capacity replay
+              run: |
+                  awk '/^numpy==/' requirements.txt > "$RUNNER_TEMP/sana-requirements.txt"
+                  python3 -m pip install -r "$RUNNER_TEMP/sana-requirements.txt"
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sana_skip_compact_lease.py --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: sana-skip-compact-lease
+                  path: /tmp/result.json

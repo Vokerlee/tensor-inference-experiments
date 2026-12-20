@@ -65,7 +65,7 @@ class ReusableAddresses:
 
 def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit, *,
               live_limit=None, optional_skip_read=None, skip_capture=None, capture_slot=False,
-              address_plan=None, deadline=None, late_deadline=None):
+              address_plan=None, deadline=None, late_deadline=None, bank_capacity=None):
     """Enumerate every ordered read/write and unordered row-drain choice.
 
     A read consumes a ready projection and one original skip word. An ordered
@@ -160,6 +160,8 @@ def calendars(banks, stripe_pair, alias, interval, drains, staging, queue_limit,
                                         actions + [("drain", index)]))
             for do_read, do_write, after, actions in options:
                 prefix = (read + do_read, write + do_write, after)
+                if bank_capacity is not None and not bank_capacity(write, *prefix):
+                    continue
                 pending = prefix[0] - prefix[1]
                 fanout = skip_capture == "fanout" and not held and not extra_done and do_read and read == panel
                 keep = held or fanout
