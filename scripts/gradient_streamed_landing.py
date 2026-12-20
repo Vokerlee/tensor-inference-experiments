@@ -124,8 +124,10 @@ def storage(order, lengths, committed, final, packed, slots, placement, *,
 def make_calendar(source, prepared, traversal, backing_rate, packed, slots, placement, *,
                   result_rate=RESULT_RATE, spill_port="dma", calendar_type=Calendar,
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
-                  carry_byte=False):
+                  carry_byte=False, early_reuse=None):
     raw, slabs, lengths, committed, final = prepared
+    assert early_reuse in (None, "whole", "halves")
+    assert not early_reuse or packed and ordered_lines and not directory
     identities = [(packet.panels[0], packet.start) for packet in raw]
     order = sorted(identities) if traversal == "K-major" else identities
     assert set(order) == set(lengths) and len(order) == len(lengths)
@@ -149,10 +151,19 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     prior_pane = None
     last_panel = len(source[0]) // PANEL - 1
     retired_prefix = []
-    previous_landing = None
+    previous_landing = capture_free = None
+    copied = []
+    half = RAW_BYTES // 2
     for i, (pane, row) in enumerate(order):
         frontier = retired_prefix[i - slots] if i >= slots else None
-        raw_ready = cal.add("local", RAW_BYTES, "raw_landing", frontier, stats_ready, previous_landing)
+        if early_reuse:
+            ownership = copied[i - slots] if i >= slots else (None, None)
+            if early_reuse == "whole":
+                ownership = (cal.join(*ownership),) * 2
+            left = cal.add("local", half, "raw_land_first", ownership[0], stats_ready, previous_landing)
+            raw_ready = cal.add("local", half, "raw_land_second", ownership[1], left)
+        else:
+            raw_ready = cal.add("local", RAW_BYTES, "raw_landing", frontier, stats_ready, previous_landing)
         previous_landing = raw_ready
         normalized = cal.add("vector", 0, "grn_epilogue", raw_ready, ticks=2 * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
         argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized)
@@ -181,11 +192,20 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             owner = None
             if ordered_lines:
                 owner = release if traversal == "K-major" else forward_slabs.get(key)
-            reread = cal.add("local", RAW_BYTES, "retention_encoder_read", prog)
+            if early_reuse:
+                first = cal.add("local", half, "capture_first", prog, capture_free)
+                copied0 = cal.add("argument", half, "copy_first", first)
+                second = cal.add("local", half, "capture_second", first)
+                copied1 = cal.add("argument", half, "copy_second", second)
+                copied.append((copied0, copied1))
+                reread = cal.add("argument", RAW_BYTES, "encoder_stage_read", copied0, copied1)
+            else:
+                reread = cal.add("local", RAW_BYTES, "retention_encoder_read", prog)
             encode_passes = 2 if size < RAW_BYTES else 1
             handled = cal.add("vector", 0, "encode_or_raw", reread, owner,
                               ticks=encode_passes * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE)
                               + control_ticks)
+            capture_free = handled
             release = cal.add("local", committed[pane, row], "slab_append", handled, descriptors)
             if carry_byte and live_assembly > 2 * line_bytes:
                 assert live_assembly == 2 * line_bytes + 1
@@ -248,11 +268,13 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     if traversal == "K-major":
         assert cal.bytes["partial_read"] == (expected - 1) * ROWS * PARTIAL_WORD
         assert cal.bytes["partial_write"] == cal.bytes["partial_read"]
-    assert RHS_BYTES * (expected + 1) + RHS_BYTES + RAW_BYTES <= 2 * 1024**2
+    capture_bytes = RAW_BYTES if early_reuse else 0
+    assert RHS_BYTES * (expected + 1) + RHS_BYTES + RAW_BYTES + capture_bytes <= 2 * 1024**2
     assert ROWS * PARTIAL_WORD + expected * PANEL * PARTIAL_WORD <= 2 * 1024**2
+    extra = dict(early_reuse=early_reuse, capture_bytes=capture_bytes) if early_reuse else {}
     return dict(traversal=traversal, packed=packed, backing_rate=backing_rate,
                 slots=slots, placement=placement, **layout,
-                bytes=dict(cal.bytes), **best)
+                bytes=dict(cal.bytes), **extra, **best)
 
 
 def compare(source):
