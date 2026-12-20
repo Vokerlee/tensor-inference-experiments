@@ -1,6 +1,7 @@
 """Recover one placed prefix for two exact Wan frame-placement continuations."""
 
 import argparse
+from functools import lru_cache
 from gzip import decompress
 from hashlib import sha256
 from heapq import heappop, heappush
@@ -9,7 +10,7 @@ import json
 
 from wan_frame_observation_deadline import INITIAL, PARENT, decode, latest_arrival, make_model, placements
 from wan_joint_frame_window import Lifetime, action_subject, physical_trace, place_intervals
-from wan_window_reader_calendar import FRAMES, SCRATCH
+from wan_window_reader_calendar import FRAMES, RAW_FRAME, SCRATCH
 
 
 BOUND = PARENT.parent.parent / "2026-12-20-wan-prefix-work-bound/result.json.gz"
@@ -94,13 +95,16 @@ def labelled(left, right, boundary):
     return merged, conflicts, common
 
 
-def first_fit(trace, capacity):
+def first_fit(trace, capacity, *, opposed=False):
     """A fixed online allocator using only births and releases so far."""
     placed = {}
     for value in sorted(trace, key=lambda obj: (obj.start, obj.label)):
         live = [(other, address) for other, address in placed.values() if other.end > value.start]
-        for offset in range((SCRATCH + value.step - 1) // value.step * value.step,
-                            capacity - value.size + 1, value.step):
+        offsets = range((SCRATCH + value.step - 1) // value.step * value.step,
+                        capacity - value.size + 1, value.step)
+        if opposed and value.size < RAW_FRAME:
+            offsets = reversed(offsets)
+        for offset in offsets:
             if all(other.size + address <= offset or offset + value.size <= address for other, address in live):
                 placed[value.label] = value, offset
                 break
@@ -109,17 +113,27 @@ def first_fit(trace, capacity):
     return dict(status="feasible", addresses={key: offset for key, (_, offset) in placed.items()})
 
 
+@lru_cache(maxsize=24)
+def mode_table(pitch, capacity, port, sizes, deadline):
+    profile = dict(pitch=pitch, capacity=capacity, read_port=port)
+    return placements(make_model(profile, sizes=sizes), deadline)[0]
+
+
 def fixed_modes(case, archive):
     worlds = [archive["original"], archive["replaced"]]
     target = archive["optimum"]
     controls = [make_model(case, sizes=sizes, placement=("arrive-backed",) * FRAMES).solve() for sizes in worlds]
     assert all(row["feasible"] for row in controls)
     upper = max(row["finish"] - tick for row, tick in zip(controls, target, strict=True))
-    signatures = []
-    for sizes, tick in zip(worlds, target, strict=True):
-        rows, _ = placements(make_model(case, sizes=sizes), tick + upper)
-        signatures.append(rows)
-    common = set(signatures[0]) & set(signatures[1])
+    excess = 0
+    while True:
+        signatures = [mode_table(case["pitch"], case["capacity"], case["read_port"], tuple(sizes), tick + excess)
+                      for sizes, tick in zip(worlds, target, strict=True)]
+        common = set(signatures[0]) & set(signatures[1])
+        if common:
+            break
+        assert excess < upper
+        excess = min(upper, max(1, 2 * excess))
     assert all(min(rows.values()) == tick for rows, tick in zip(signatures, target, strict=True))
     def score(code):
         ticks = [rows[code] for rows in signatures]
@@ -152,11 +166,13 @@ def compare(case, parent):
         independent = [place_intervals(trace, case["capacity"]) for trace in traces]
         joined, edges, common = labelled(*traces, 2 * len(prefix))
         together = place_intervals(joined, case["capacity"], conflicts=edges)
-        standard = [first_fit(trace, case["capacity"]) for trace in traces]
-        if all(r["status"] == "feasible" for r in standard):
-            first, second = [r["addresses"] for r in standard]
-            assert all(first[label] == second[label] for label in common)
-            assert together["status"] != "infeasible"
+        standard = {name: [first_fit(trace, case["capacity"], opposed=opposed) for trace in traces]
+                    for name, opposed in (("upward", False), ("opposed", True))}
+        for policies in standard.values():
+            if all(r["status"] == "feasible" for r in policies):
+                first, second = [r["addresses"] for r in policies]
+                assert all(first[label] == second[label] for label in common)
+                assert together["status"] != "infeasible"
         if together["status"] == "feasible":
             assert all(r["status"] != "infeasible" for r in independent)
         output.append(dict(state=state, prefix=prefix, suffixes=tails, independent=independent,
@@ -173,7 +189,11 @@ def run(port):
     inputs = json.loads(decompress(source))["cases"]
     case = next(row for row in inputs if row["read_port"] == port and row["triple_changed"])
     parent = json.loads(decompress(archived))["profiles"][str(port)]
-    outcomes = [compare(case, row) for row in parent]
+    outcomes = []
+    for row in parent:
+        outcomes.append(compare(case, row))
+        result = outcomes[-1]
+        print(port, result["preserved"], len(result["tested"]), result["fixed_modes"]["maximum_regret"], flush=True)
     return dict(input_sha256=sha256(source).hexdigest(), bound_sha256=sha256(archived).hexdigest(),
                 port=port, outcomes=outcomes)
 
