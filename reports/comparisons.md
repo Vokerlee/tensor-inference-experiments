@@ -268,6 +268,14 @@ replaces the full-conflict model with four striped single-port groups.
 A paid two-beat gather queue recovers the independent-read Winograd
 finish while requiring 14.25 KiB instead of the independent path's
 14 KiB. One beat suffices for direct at the same finish.
+[Wan bank conflict placement](statistics/2026-12-20-wan-conflict-placement/README.md)
+checks whether fixed independent-read calendars can be assigned to
+single-port groups without changing any burst. The continuous fast
+calendars contain a triangle within one frame. Three domains achieve
+the 3,394-tick Winograd finish at 14.5 KiB with separate workspace,
+against 14.25 KiB for four word-striped groups with paid gathering.
+Paced Winograd already ties its best single-domain schedule.
+
 [LTX decoder bank transfer](statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
 checks the gather premise on all layers of the fixed encoded decoder.
 Full-width ingress leaves no idle single-port groups. The actual
