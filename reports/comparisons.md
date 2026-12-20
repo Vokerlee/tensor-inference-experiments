@@ -335,6 +335,11 @@ even fused reconstruction slower than the matched static family at
 every tested peak result capacity. Skipping reconstruction service in
 the optimistic control improves both DMA profiles and isolates the
 budget that would have to change.
+[Finite SANA LayerNorm-to-QKV feeder](statistics/2026-12-20-sana-qkv-feeder-threshold/README.md)
+prices two staging slots, argument writes and the same optional pointwise
+resource for storage and exact reconstruction. Reconstruction wins at
+narrow DMA, including when arithmetic stays on the shared vector pipe.
+At wide DMA the matched static storage route remains faster.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
