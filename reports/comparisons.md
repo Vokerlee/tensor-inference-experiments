@@ -519,6 +519,13 @@ bin preserves exact winners and keeps the declared producer pace on
 cutoff early changes just two of 400 timings in the free control.
 The existing bounded selector keeps pace for all 300 classifier rows.
 
+[Gallery top-five panel admission](statistics/2026-12-21-gallery-topk-panel-admission/README.md)
+moves the exact rank contract into the score producer. Class ordering
+and a causal cutoff drop 105 of 4,800 N128 issues for free, but no
+case improves with serialized observation. Even ideal column-strip
+compaction and the final cutoff save at most 56 modeled ticks per
+query against at least 59 ticks of partial-score scanning.
+
 [Format granularity at the SDXL fence](statistics/2026-12-20-sdxl-format-granularity/README.md)
 checks BF16 K128, FP8 K256 and an aligned or padded seam at equal
 ordered arithmetic on a common operand alphabet. Wider packets can
