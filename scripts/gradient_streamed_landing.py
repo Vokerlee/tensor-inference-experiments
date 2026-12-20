@@ -126,7 +126,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
                   line_bytes=ALIGNMENT, ordered_lines=False, control_ticks=0, directory=True,
                   carry_byte=False, early_reuse=None, owner_before_capture=False, rhs_chunk=None,
                   lhs_slots=None, handoff="issued", policies=PRIORITIES):
-    assert handoff in ("issued", "captured", "relayed-issued", "relayed")
+    assert handoff in ("issued", "captured", "relayed-issued", "relayed", "fanned", "fanned-pipeline")
     assert lhs_slots is None or lhs_slots > 0 and not early_reuse
     assert handoff == "issued" or lhs_slots is not None
     raw, slabs, lengths, committed, final = prepared
@@ -166,7 +166,7 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     prior_pane = None
     last_panel = len(source[0]) // PANEL - 1
     retired_prefix = []
-    previous_landing = capture_free = None
+    previous_landing = capture_free = latch_free = None
     copied = []
     lhs_release = []
     half = RAW_BYTES // 2
@@ -183,7 +183,11 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         previous_landing = raw_ready
         normalized = cal.add("vector", 0, "grn_epilogue", raw_ready, ticks=2 * ticks(PANEL * ROWS_PER_PACKET, LANE_RATE))
         reuse_argument = lhs_release[i - lhs_slots] if lhs_slots is not None and i >= lhs_slots else None
-        argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized, reuse_argument)
+        fanned = handoff.startswith("fanned") and (packed or (pane, row) in spilled)
+        pipeline = handoff == "fanned-pipeline"
+        free = latch_free if pipeline else capture_free
+        argument = cal.add("argument", RAW_BYTES, "fc2_argument", normalized, reuse_argument,
+                           free if fanned else None)
         if pane != prior_pane:
             # The weights are already in operand SRAM. The array still has
             # to load its physical tile. Row-major revisits every K block.
@@ -212,6 +216,13 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
             argument_reader = cal.add("argument", RAW_BYTES, "retention_capture_read",
                                       argument, source_reader, capture_free, earlier_commit)
             relay = cal.add("argument", RAW_BYTES, "retention_capture_store", argument_reader)
+        elif fanned:
+            # Tap the existing argument write stream into one live latch.
+            # The normal retention destination still needs a serial write.
+            relay = cal.add("argument", RAW_BYTES, "retention_capture_store", argument, earlier_commit,
+                            capture_free if pipeline else None)
+            if pipeline:
+                latch_free = cal.add("vector", 0, "retention_latch_release", relay, ticks=0)
         if packed:
             size = lengths[pane, row]
             key, _, _, live_assembly = frames[pane, row]
@@ -246,7 +257,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
         else:
             release = source_reader
         if relay is not None:
-            capture_free = release
+            capture_free = (cal.add("vector", 0, "retention_fanout_release", release, ticks=0)
+                            if fanned else release)
         if lhs_slots is not None:
             lhs_release.append(cal.add("vector", 0, "fc2_argument_release", prog, argument_reader, ticks=0))
         retired_prefix.append(cal.join(previous_retirement, release))
@@ -304,6 +316,8 @@ def make_calendar(source, prepared, traversal, backing_rate, packed, slots, plac
     lhs_bytes = RAW_BYTES * (lhs_slots or 1)
     if handoff.startswith("relayed"):
         lhs_bytes += RAW_BYTES
+    if handoff.startswith("fanned"):
+        lhs_bytes += 2 * RAW_BYTES
     assert RHS_BYTES * (expected + 1) + RHS_BYTES + lhs_bytes + capture_bytes <= 2 * 1024**2
     assert ROWS * PARTIAL_WORD + expected * PANEL * PARTIAL_WORD <= 2 * 1024**2
     extra = dict(early_reuse=early_reuse, capture_bytes=capture_bytes) if early_reuse else {}

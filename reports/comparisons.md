@@ -187,6 +187,11 @@ A 32 B runtime record fits the P/V buffer but misses the fixed
 prefix deadline on its occupied link. Replaying a SANA alias with
 an added late reader distinguishes a reusable address from its
 overwritten value.
+[Shared original capture](statistics/2026-12-20-shared-original-capture/README.md)
+saves the necessary old word on an existing SANA skip read or FC2
+argument stream. It recovers 32 ticks at 5,632 B in four controlled
+SANA cases. The ConvNeXt fanout saves 96 model ticks with wide
+result service and ties the fast static control at narrow service.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform
