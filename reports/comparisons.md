@@ -858,6 +858,12 @@ release. Hoisting common producer preparation protects the common
 prefix's useful work. The legal late choice saves at most 240 ticks
 at 128 B/tick against per-fixture static plans under the strict
 neighbor deadline and loses when it must use backing.
+[Dedicated SDXL last-reader credit](statistics/2026-12-20-sdxl-reader-credit-delivery/README.md)
+compares a registered result-port bit with ideal and vector-port
+delivery. Early credit avoids backing, including after both fixed
+addresses enter the static control. A late release still loses even
+with ideal delivery, so the common static plan has lower worst regret.
+
 [SDXL checkpoint slice reuse](statistics/2026-12-20-sdxl-checkpoint-slice-reuse/README.md)
 gives the two 64 KiB returns separate exact last-read dependencies. The
 first can be written before the second range is ready. This removes one
