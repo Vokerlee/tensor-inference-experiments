@@ -526,6 +526,12 @@ decodes. At wide DMA dynamic fallback loses to retimed raw
 retention, while a fixed mixed format and placement can use
 additional arena space to improve the same cut.
 
+
+[Exact storage with shared argument-port service](statistics/2026-12-20-sana-coupled-codec/README.md)
+preserves both external deadlines at narrow DMA after raising the
+producer queue quota. At wide DMA the apparent gain comes before
+the normalization fence and the QKV phase itself does not improve.
+
 [LayerNorm-state rematerialization](statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
 uses the same graph with two readers. The live raw residual and eight
 bytes of FP32 statistics per row suffice to reconstruct the declared
