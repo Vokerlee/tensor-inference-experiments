@@ -81,7 +81,10 @@ def replay(source, w, pattern, mode):
     state = np.zeros((len(source), SHAPE[0]), dtype=np.float32)
     history = []
     first = 0
-    for end in (*[k * WINDOW for k in pattern], SHAPE[1]):
+    if isinstance(mode, str):
+        mode = (mode,) * len(pattern)
+    assert len(mode) == len(pattern)
+    for checkpoint, end in enumerate((*[k * WINDOW for k in pattern], SHAPE[1])):
         state = dot_segment(source, w, first, end, state)
         first = end
         if end == SHAPE[1]:
@@ -91,7 +94,7 @@ def replay(source, w, pattern, mode):
             fallbacks = 0
             for index in range(0, SHAPE[0], WINDOW):
                 region = row[index:index + WINDOW]
-                packed = convert(region, mode)
+                packed = convert(region, mode[checkpoint])
                 if packed is None:
                     fallbacks += 1
                 else:
