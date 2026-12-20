@@ -85,7 +85,7 @@ class ChainedProjection(RetainingBridge):
         before = self.cal.join(*range(len(self.cal.tasks)))
         self.cal.tiles.update(qkv_calendar(self.cal, self.shape, self.retained, before,
                                            TILE, self.early_group, input_loader=self.load_tile,
-                                           row_stop=TILE, track_tiles=True))
+                                           row_stop=TILE, track_tiles=True, **getattr(self.cal, "qkv_route", {})))
         boundary = self.cal.join(*range(len(self.cal.tasks)))
         self.core = self.lhs_body = boundary
         self.lhs_head[:] = [boundary, boundary]
@@ -168,9 +168,10 @@ def replay(shape, raw, label, narrow, quota, retain, early, tail, *, recycle=Fal
                        ChainedCalendar(quota, narrow), ChainedProjection, recycle=recycle)
 
 
-def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *, recycle=False, capacity=CAPACITY):
+def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, projector, *,
+                recycle=False, capacity=CAPACITY, group_limit=None):
     plan, limit, spill = fit
-    group = tail["panel_group"]
+    group = tail["panel_group"] if group_limit is None else min(tail["panel_group"], group_limit)
     arg, downstream = projection_reservation(TILE, group, shape.panels)
     assert arg <= ARGUMENT_CAPACITY
     row_size = shape.panels * BANK_WORD
@@ -182,6 +183,8 @@ def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, proj
         early_group = (ARGUMENT_CAPACITY - pin - TILE * row_size) // (shape.panels * RHS_BLOCK)
         if plan.order == "panel_backing" or early_group < 1:
             return None
+        if group_limit is not None:
+            early_group = min(early_group, group)
         assert early_group <= group
     else:
         early_group = 0
@@ -202,7 +205,7 @@ def realize_fit(shape, fit, label, narrow, quota, retain, early, tail, cal, proj
     cal.first_norm = projection.prepared[0]
     phase = cal.join(*range(len(cal.tasks)))
     cal.tiles.update(qkv_calendar(cal, shape, retained, phase, TILE, group, input_loader=projection.load_tile,
-                                  row_start=TILE if early else 0, track_tiles=True))
+                                  row_start=TILE if early else 0, track_tiles=True, **getattr(cal, "qkv_route", {})))
     checks(cal, shape, plan, local_rows, group, early_group, spill)
     suffix = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
     cases = [cal.simulate(p) for p in PRIORITIES]
