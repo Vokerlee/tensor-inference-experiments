@@ -1,0 +1,5952 @@
+{
+  "status": "complete",
+  "resolution": 256,
+  "threshold_sha256": "4d3fbfe41208ff9e24c668bda442e93fa9be7a83fec810be525d93804a3f44f8",
+  "target": {
+    "bridge": 422728,
+    "final": 841360
+  },
+  "stallable_small_cap": {
+    "identity": [
+      "bank-window"
+    ],
+    "peak": {
+      "argument": 1289792,
+      "result": 770048
+    },
+    "outputs": {
+      "bridge": 426956,
+      "final": 849816
+    },
+    "quality_tick": 0,
+    "bytes": 14155776
+  },
+  "full_rate_floors": {
+    "288/1": {
+      "fifo_bytes": 73728,
+      "argument_bytes": 376224
+    },
+    "288/2": {
+      "fifo_bytes": 184320,
+      "argument_bytes": 630336
+    },
+    "288/3": {
+      "fifo_bytes": 294912,
+      "argument_bytes": 884448
+    },
+    "288/4": {
+      "fifo_bytes": 405504,
+      "argument_bytes": 1138560
+    },
+    "288/5": {
+      "fifo_bytes": 516096,
+      "argument_bytes": 1392672
+    },
+    "288/6": {
+      "fifo_bytes": 626688,
+      "argument_bytes": 1646784
+    },
+    "288/7": {
+      "fifo_bytes": 737280,
+      "argument_bytes": 1900896
+    },
+    "288/8": {
+      "fifo_bytes": 847872,
+      "argument_bytes": 2155008
+    },
+    "512/1": {
+      "fifo_bytes": 45056,
+      "argument_bytes": 404896
+    },
+    "512/2": {
+      "fifo_bytes": 155648,
+      "argument_bytes": 659008
+    },
+    "512/3": {
+      "fifo_bytes": 266240,
+      "argument_bytes": 913120
+    },
+    "512/4": {
+      "fifo_bytes": 376832,
+      "argument_bytes": 1167232
+    },
+    "512/5": {
+      "fifo_bytes": 487424,
+      "argument_bytes": 1421344
+    },
+    "512/6": {
+      "fifo_bytes": 598016,
+      "argument_bytes": 1675456
+    },
+    "512/7": {
+      "fifo_bytes": 708608,
+      "argument_bytes": 1929568
+    },
+    "512/8": {
+      "fifo_bytes": 819200,
+      "argument_bytes": 2183680
+    }
+  },
+  "profiles": {
+    "1/1310720": {
+      "direct-288": {
+        "first": 426572,
+        "final": 849048,
+        "argument_bytes": 814144,
+        "reserved_argument_bytes": 1280064,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            }
+          ]
+        ]
+      },
+      "direct-512": {
+        "first": 426572,
+        "final": 849048,
+        "argument_bytes": 814144,
+        "reserved_argument_bytes": 1280064,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            }
+          ]
+        ]
+      },
+      "deep-73728": null,
+      "deep-221184": {
+        "first": 429404,
+        "final": 854712,
+        "argument_bytes": 1017408,
+        "reserved_argument_bytes": 1283648,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ]
+        ]
+      },
+      "deep-1769472": {
+        "first": 429620,
+        "final": 855144,
+        "argument_bytes": 1220160,
+        "reserved_argument_bytes": 1286720,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ]
+        ]
+      },
+      "paused-73728": null,
+      "paused-221184": {
+        "first": 429852,
+        "final": 855608,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ]
+        ]
+      },
+      "paused-1769472": {
+        "first": 430068,
+        "final": 856040,
+        "argument_bytes": 1130048,
+        "reserved_argument_bytes": 1296448,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ]
+        ]
+      },
+      "tap-paused-73728": null,
+      "tap-paused-221184": {
+        "first": 426992,
+        "final": 849888,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "tap-paused-1769472": {
+        "first": 427208,
+        "final": 850320,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 1278016,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "striped-73728": null,
+      "striped-221184": {
+        "first": 427812,
+        "final": 851528,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ]
+        ]
+      },
+      "striped-1769472": {
+        "first": 427920,
+        "final": 851744,
+        "argument_bytes": 1019712,
+        "reserved_argument_bytes": 1285952,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ]
+        ]
+      },
+      "bank-window-73728": null,
+      "bank-window-221184": {
+        "first": 426992,
+        "final": 849888,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "bank-window-1769472": {
+        "first": 427208,
+        "final": 850320,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 1278016,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-73728": null,
+      "deadline-read-352-221184": {
+        "first": 426692,
+        "final": 849288,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-1769472": {
+        "first": 426800,
+        "final": 849504,
+        "argument_bytes": 1039936,
+        "reserved_argument_bytes": 1306176,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-73728": null,
+      "deadline-read-431-221184": {
+        "first": 426692,
+        "final": 849288,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-1769472": {
+        "first": 426800,
+        "final": 849504,
+        "argument_bytes": 1019712,
+        "reserved_argument_bytes": 1285952,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      }
+    },
+    "1/2097152": {
+      "direct-288": {
+        "first": 425708,
+        "final": 847320,
+        "argument_bytes": 814144,
+        "reserved_argument_bytes": 2078784,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 368128,
+              "fifo_floor_bytes": 184320,
+              "capture_bytes": 18432,
+              "ingress_commit": 53741,
+              "raw_ring": 73728,
+              "last_k_ready": 67362
+            }
+          ]
+        ]
+      },
+      "direct-512": {
+        "first": 425708,
+        "final": 847320,
+        "argument_bytes": 814144,
+        "reserved_argument_bytes": 2078784,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            },
+            {
+              "fifo_bytes": 310784,
+              "fifo_floor_bytes": 155648,
+              "capture_bytes": 18432,
+              "ingress_commit": 53517,
+              "raw_ring": 131072,
+              "last_k_ready": 67362
+            }
+          ]
+        ]
+      },
+      "deep-73728": null,
+      "deep-221184": {
+        "first": 428540,
+        "final": 852984,
+        "argument_bytes": 1017408,
+        "reserved_argument_bytes": 2082368,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ]
+        ]
+      },
+      "deep-1769472": {
+        "first": 428756,
+        "final": 853416,
+        "argument_bytes": 1220160,
+        "reserved_argument_bytes": 2085440,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2592,
+              "raw_ring": 221184,
+              "last_k_ready": 68016
+            }
+          ]
+        ]
+      },
+      "paused-73728": null,
+      "paused-221184": {
+        "first": 428988,
+        "final": 853880,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31451,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ]
+        ]
+      },
+      "paused-1769472": {
+        "first": 429204,
+        "final": 854312,
+        "argument_bytes": 1130048,
+        "reserved_argument_bytes": 2095168,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 68155
+            }
+          ]
+        ]
+      },
+      "tap-paused-73728": null,
+      "tap-paused-221184": {
+        "first": 426128,
+        "final": 848160,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30960,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "tap-paused-1769472": {
+        "first": 426344,
+        "final": 848592,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 2076736,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 3168,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "striped-73728": null,
+      "striped-221184": {
+        "first": 426948,
+        "final": 849800,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31020,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ]
+        ]
+      },
+      "striped-1769472": {
+        "first": 427056,
+        "final": 850016,
+        "argument_bytes": 1019712,
+        "reserved_argument_bytes": 2084672,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67645
+            }
+          ]
+        ]
+      },
+      "bank-window-73728": null,
+      "bank-window-221184": {
+        "first": 426128,
+        "final": 848160,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30736,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "bank-window-1769472": {
+        "first": 426344,
+        "final": 848592,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 2076736,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 2944,
+              "raw_ring": 131072,
+              "last_k_ready": 67440
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-73728": null,
+      "deadline-read-352-221184": {
+        "first": 425828,
+        "final": 847560,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30661,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-1769472": {
+        "first": 425972,
+        "final": 847848,
+        "argument_bytes": 1039936,
+        "reserved_argument_bytes": 2071616,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2240,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-73728": null,
+      "deadline-read-431-221184": {
+        "first": 425828,
+        "final": 847560,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30740,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-1769472": {
+        "first": 425936,
+        "final": 847776,
+        "argument_bytes": 1019712,
+        "reserved_argument_bytes": 2084672,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 423936,
+              "ingress_commit": 2161,
+              "raw_ring": 131072,
+              "last_k_ready": 67365
+            }
+          ]
+        ]
+      }
+    },
+    "2/1310720": {
+      "direct-288": {
+        "first": 427696,
+        "final": 851296,
+        "argument_bytes": 813632,
+        "reserved_argument_bytes": 1279552,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            }
+          ]
+        ]
+      },
+      "direct-512": {
+        "first": 427696,
+        "final": 851296,
+        "argument_bytes": 813632,
+        "reserved_argument_bytes": 1279552,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            }
+          ]
+        ]
+      },
+      "deep-73728": null,
+      "deep-221184": {
+        "first": 433144,
+        "final": 862192,
+        "argument_bytes": 1017408,
+        "reserved_argument_bytes": 1283648,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ]
+        ]
+      },
+      "deep-1769472": {
+        "first": 433324,
+        "final": 862552,
+        "argument_bytes": 1201728,
+        "reserved_argument_bytes": 1301568,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ]
+        ]
+      },
+      "paused-73728": null,
+      "paused-221184": {
+        "first": 434148,
+        "final": 864200,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ]
+        ]
+      },
+      "paused-1769472": {
+        "first": 434364,
+        "final": 864632,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 1278016,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ]
+        ]
+      },
+      "tap-paused-73728": null,
+      "tap-paused-221184": {
+        "first": 428428,
+        "final": 852760,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "tap-paused-1769472": {
+        "first": 428608,
+        "final": 853120,
+        "argument_bytes": 1093184,
+        "reserved_argument_bytes": 1292864,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "striped-73728": null,
+      "striped-221184": {
+        "first": 430068,
+        "final": 856040,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ]
+        ]
+      },
+      "striped-1769472": {
+        "first": 430140,
+        "final": 856184,
+        "argument_bytes": 1001280,
+        "reserved_argument_bytes": 1300800,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ]
+        ]
+      },
+      "bank-window-73728": null,
+      "bank-window-221184": {
+        "first": 428428,
+        "final": 852760,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "bank-window-1769472": {
+        "first": 428608,
+        "final": 853120,
+        "argument_bytes": 1093184,
+        "reserved_argument_bytes": 1292864,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-73728": null,
+      "deadline-read-352-221184": {
+        "first": 427828,
+        "final": 851560,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-1769472": {
+        "first": 427936,
+        "final": 851776,
+        "argument_bytes": 1021504,
+        "reserved_argument_bytes": 1287744,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-73728": null,
+      "deadline-read-431-221184": {
+        "first": 427828,
+        "final": 851560,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 1293376,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-1769472": {
+        "first": 427900,
+        "final": 851704,
+        "argument_bytes": 1001280,
+        "reserved_argument_bytes": 1300800,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      }
+    },
+    "2/2097152": {
+      "direct-288": {
+        "first": 426832,
+        "final": 849568,
+        "argument_bytes": 813632,
+        "reserved_argument_bytes": 2078272,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 367616,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 54022,
+              "raw_ring": 73728,
+              "last_k_ready": 67643
+            }
+          ]
+        ]
+      },
+      "direct-512": {
+        "first": 426832,
+        "final": 849568,
+        "argument_bytes": 813632,
+        "reserved_argument_bytes": 2078272,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            },
+            {
+              "fifo_bytes": 310272,
+              "fifo_floor_bytes": 0,
+              "capture_bytes": 18432,
+              "ingress_commit": 53798,
+              "raw_ring": 131072,
+              "last_k_ready": 67643
+            }
+          ]
+        ]
+      },
+      "deep-73728": null,
+      "deep-221184": {
+        "first": 432280,
+        "final": 860464,
+        "argument_bytes": 1017408,
+        "reserved_argument_bytes": 2082368,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ]
+        ]
+      },
+      "deep-1769472": {
+        "first": 432496,
+        "final": 860896,
+        "argument_bytes": 1201728,
+        "reserved_argument_bytes": 2067008,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5182,
+              "raw_ring": 221184,
+              "last_k_ready": 68951
+            }
+          ]
+        ]
+      },
+      "paused-73728": null,
+      "paused-221184": {
+        "first": 433284,
+        "final": 862472,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 32084,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ]
+        ]
+      },
+      "paused-1769472": {
+        "first": 433500,
+        "final": 862904,
+        "argument_bytes": 1111616,
+        "reserved_argument_bytes": 2076736,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 69229
+            }
+          ]
+        ]
+      },
+      "tap-paused-73728": null,
+      "tap-paused-221184": {
+        "first": 427564,
+        "final": 851032,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31102,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "tap-paused-1769472": {
+        "first": 427744,
+        "final": 851392,
+        "argument_bytes": 1093184,
+        "reserved_argument_bytes": 2091584,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 6334,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "striped-73728": null,
+      "striped-221184": {
+        "first": 429204,
+        "final": 854312,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 31222,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ]
+        ]
+      },
+      "striped-1769472": {
+        "first": 429312,
+        "final": 854528,
+        "argument_bytes": 1001280,
+        "reserved_argument_bytes": 2066240,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 68209
+            }
+          ]
+        ]
+      },
+      "bank-window-73728": null,
+      "bank-window-221184": {
+        "first": 427564,
+        "final": 851032,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30654,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "bank-window-1769472": {
+        "first": 427744,
+        "final": 851392,
+        "argument_bytes": 1093184,
+        "reserved_argument_bytes": 2091584,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 387072,
+              "ingress_commit": 5886,
+              "raw_ring": 131072,
+              "last_k_ready": 67799
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-73728": null,
+      "deadline-read-352-221184": {
+        "first": 426964,
+        "final": 849832,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30504,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-352-1769472": {
+        "first": 427072,
+        "final": 850048,
+        "argument_bytes": 1021504,
+        "reserved_argument_bytes": 2086464,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 131072,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4478,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-73728": null,
+      "deadline-read-431-221184": {
+        "first": 426964,
+        "final": 849832,
+        "argument_bytes": 927296,
+        "reserved_argument_bytes": 2092096,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 221184,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 221184,
+              "ingress_commit": 30662,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      },
+      "deadline-read-431-1769472": {
+        "first": 427072,
+        "final": 850048,
+        "argument_bytes": 1001280,
+        "reserved_argument_bytes": 2066240,
+        "result_bytes": 770048,
+        "widths": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "batches": [
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ],
+          [
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            },
+            {
+              "fifo_bytes": 110848,
+              "fifo_floor_bytes": null,
+              "capture_bytes": 405504,
+              "ingress_commit": 4320,
+              "raw_ring": 131072,
+              "last_k_ready": 67649
+            }
+          ]
+        ]
+      }
+    }
+  }
+}

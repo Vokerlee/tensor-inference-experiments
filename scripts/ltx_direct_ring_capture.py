@@ -18,7 +18,7 @@ TAP_DEPTH = STRIPES // TAPS
 ARGUMENT_CAPS = (ARENA, ARENA - 256 * 1024)
 
 
-def direct_capture(patches, groups, transform_ticks, planes, *, depth):
+def direct_capture(patches, groups, transform_ticks, planes, *, depth, arrival_period=0, writes=None):
     total = patches * STRIPES
     write = [None] * total
     read = [None] * total
@@ -36,6 +36,10 @@ def direct_capture(patches, groups, transform_ticks, planes, *, depth):
                 slot = next_row % depth
                 if slot in resident:
                     break
+                arrival = next_row * arrival_period
+                if arrival > time and next_row > last and arrival >= prepare_ready:
+                    break
+                time = max(time, arrival)
                 resident[slot] = next_row
                 write[next_row] = time
                 next_row += 1
@@ -55,6 +59,8 @@ def direct_capture(patches, groups, transform_ticks, planes, *, depth):
     assert len(set(read + write)) == 2 * total
     assert all(w < r < (write[i + depth] if i + depth < total else time)
                for i, (w, r) in enumerate(zip(write, read, strict=True)))
+    if writes is not None:
+        writes.extend(write)
     return (available, max(map(len, groups)) * WIDTH, depth * WIDTH, time, dict(
         occupied_ring_bytes=peak * WIDTH,
         last_write=write[-1] + 1,
