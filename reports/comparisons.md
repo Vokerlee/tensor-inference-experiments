@@ -252,6 +252,11 @@ Full-width ingress leaves no idle single-port groups. The actual
 spatial 1,024-channel patch needs 88 KiB evacuated or four groups of
 arbitrated concurrent read service before overwrite. Residual-block
 weight, issue and vector inventories delimit the application.
+[LTX spatial pair service](statistics/2026-12-20-ltx-spatial-pair-service/README.md)
+prices raw evacuation, cold RHS and intervening vector work on
+two adjacent full encoded convolutions. A static pause at a tap
+boundary makes the first K256 ready sooner than a fully accepted
+burst with four-group concurrent reads, and wins the modeled pair.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
