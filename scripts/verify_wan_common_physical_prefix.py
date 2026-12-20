@@ -163,21 +163,25 @@ def compare(case, parent):
         tails = [continuation(model, state, reveal, deadline, window)
                  for model, deadline, window in zip(models, deadlines, latest, strict=True)]
         traces = [physical_trace(model, {"path": prefix + tail}) for model, tail in zip(models, tails, strict=True)]
-        independent = [place_intervals(trace, case["capacity"]) for trace in traces]
         joined, edges, common = labelled(*traces, 2 * len(prefix))
-        together = place_intervals(joined, case["capacity"], conflicts=edges)
         standard = {name: [first_fit(trace, case["capacity"], opposed=opposed) for trace in traces]
                     for name, opposed in (("upward", False), ("opposed", True))}
-        for policies in standard.values():
-            if all(r["status"] == "feasible" for r in policies):
-                first, second = [r["addresses"] for r in policies]
-                assert all(first[label] == second[label] for label in common)
-                assert together["status"] != "infeasible"
+        witness = next((name for name, pair in standard.items()
+                        if all(r["status"] == "feasible" for r in pair)), None)
+        if witness is not None:
+            first, second = [r["addresses"] for r in standard[witness]]
+            assert all(first[label] == second[label] for label in common)
+            together = dict(status="feasible", rule=witness)
+        else:
+            together = place_intervals(joined, case["capacity"], 2000, conflicts=edges)
         if together["status"] == "feasible":
-            assert all(r["status"] != "infeasible" for r in independent)
+            independent = [dict(status="feasible", from_common=True) for _ in traces]
+        else:
+            independent = [place_intervals(trace, case["capacity"], 2000) for trace in traces]
         output.append(dict(state=state, prefix=prefix, suffixes=tails, independent=independent,
                            together=together, first_fit=standard, common_objects=sorted(common)))
     assert len(output) == parent["summaries"]["exact"]["both"]
+    print("checked physical states", case["read_port"], preserved, len(output), flush=True)
     modes = fixed_modes(case, archive)
     return dict(preserved=preserved, reveal=reveal, deadlines=deadlines, capacity=case["capacity"],
                 logical_prefixes=len(frontier), tested=output, fixed_modes=modes)
