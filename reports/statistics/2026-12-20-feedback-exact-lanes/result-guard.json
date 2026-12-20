@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "controls_sha256": "d1d565757b23297680fac13f36c329ec13988935ee3a4d470585d085da2c5c66",
+  "ready_lhs_assumption": "grant 64-lane absolute maxima without observation service",
+  "results": [
+    {
+      "block": 0,
+      "rows": 64,
+      "decisions": {
+        "128": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        },
+        "256": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "rows": 64,
+      "decisions": {
+        "128": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        },
+        "256": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "rows": 64,
+      "decisions": {
+        "128": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        },
+        "256": {
+          "scalar_max": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          },
+          "scalar_l2": {
+            "first": 0,
+            "second": 0,
+            "both": 0,
+            "held_both": 0,
+            "max_actual": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
