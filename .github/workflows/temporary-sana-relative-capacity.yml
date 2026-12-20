@@ -1,0 +1,31 @@
+name: SANA residual live capacity verification
+on:
+    push:
+        branches: [verify/sana-relative-capacity-20261220]
+permissions:
+    contents: read
+jobs:
+    validate:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-residual-bank-last-read/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Price logical occupancy separately from fixed addresses
+              run: |
+                  python3 -m pip install numpy==2.2.6
+                  ulimit -v 786432
+                  ulimit -t 125
+                  OPENBLAS_NUM_THREADS=1 timeout 150s python3 scripts/verify_sana_relative_capacity.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sana-relative-capacity
+                  path: /tmp/result.json
