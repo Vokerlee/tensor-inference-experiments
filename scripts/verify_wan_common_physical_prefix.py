@@ -1,0 +1,188 @@
+"""Recover one placed prefix for two exact Wan frame-placement continuations."""
+
+import argparse
+from gzip import decompress
+from hashlib import sha256
+from heapq import heappop, heappush
+from pathlib import Path
+import json
+
+from wan_frame_observation_deadline import INITIAL, PARENT, decode, latest_arrival, make_model, placements
+from wan_joint_frame_window import Lifetime, action_subject, physical_trace, place_intervals
+from wan_window_reader_calendar import FRAMES, SCRATCH
+
+
+BOUND = PARENT.parent.parent / "2026-12-20-wan-prefix-work-bound/result.json.gz"
+
+
+def event(model, before, after, start, finish, name, peak, backing):
+    frame = action_subject(before, after, name)
+    time = model.pitch * frame if name.startswith("arrive") else start
+    return dict(name=name, frame=frame, start=time, finish=finish, peak=peak, backing=backing)
+
+
+def reached_prefix(model, count, reveal):
+    best = {INITIAL: 0}
+    parent = {}
+    pending = [(0, INITIAL)]
+    while pending:
+        time, state = heappop(pending)
+        if time != best[state]:
+            continue
+        for after, finish, name, peak, backing in model.transitions(state, time):
+            if after[0] > count or finish > reveal or finish >= best.get(after, reveal + 1):
+                continue
+            best[after] = finish
+            parent[after] = state, event(model, state, after, time, finish, name, peak, backing)
+            heappush(pending, (finish, after))
+    return {state: time for state, time in best.items() if state[0] == count}, parent
+
+
+def path_before(parent, state):
+    path = []
+    while state != INITIAL:
+        state, action = parent[state]
+        path.append(action)
+    return list(reversed(path))
+
+
+def continuation(model, state, start, deadline, limit):
+    assert limit(state) >= start
+    path = []
+    time = start
+    while state[:2] != (FRAMES, model.complete):
+        legal = [(after, finish, name, peak, backing)
+                 for after, finish, name, peak, backing in model.transitions(state, time)
+                 if finish <= deadline and limit(after) >= finish]
+        assert legal
+        after, finish, name, peak, backing = min(legal, key=lambda row: (row[1], row[2], row[0]))
+        path.append(event(model, state, after, time, finish, name, peak, backing))
+        state, time = after, finish
+    assert time == deadline
+    return path
+
+
+def temporal_overlap(a, b):
+    return a.start < b.end and b.start < a.end
+
+
+def labelled(left, right, boundary):
+    """Treat all objects allocated before divergence as the same variables."""
+    inputs = []
+    for world, trace in enumerate((left, right)):
+        inputs.append({item.label if item.start < boundary else f"{world}/{item.label}": item
+                       for item in trace})
+    common = set.intersection(*(set(trace) for trace in inputs))
+    assert common == {key for key, value in inputs[0].items() if value.start < boundary}
+    for key in common:
+        a, b = [trace[key] for trace in inputs]
+        assert (a.start, a.step, a.size) == (b.start, b.step, b.size)
+        assert a.end == b.end or min(a.end, b.end) >= boundary
+    keys = sorted(set.union(*(set(trace) for trace in inputs)))
+    positions = {key: i for i, key in enumerate(keys)}
+    conflicts = set()
+    for trace in inputs:
+        for i, a in enumerate(trace):
+            for b in list(trace)[:i]:
+                if temporal_overlap(trace[a], trace[b]):
+                    conflicts.add(tuple(sorted((positions[a], positions[b]))))
+    merged = []
+    for key in keys:
+        samples = [trace[key] for trace in inputs if key in trace]
+        a = samples[0]
+        merged.append(Lifetime(key, a.start, max(value.end for value in samples), a.size, a.step))
+    return merged, conflicts, common
+
+
+def first_fit(trace, capacity):
+    """A fixed online allocator using only births and releases so far."""
+    placed = {}
+    for value in sorted(trace, key=lambda obj: (obj.start, obj.label)):
+        live = [(other, address) for other, address in placed.values() if other.end > value.start]
+        for offset in range((SCRATCH + value.step - 1) // value.step * value.step,
+                            capacity - value.size + 1, value.step):
+            if all(other.size + address <= offset or offset + value.size <= address for other, address in live):
+                placed[value.label] = value, offset
+                break
+        else:
+            return dict(status="infeasible", first_miss=value.label, alloc_event=value.start)
+    return dict(status="feasible", addresses={key: offset for key, (_, offset) in placed.items()})
+
+
+def fixed_modes(case, archive):
+    signatures = []
+    for sizes in (archive["original"], archive["replaced"]):
+        control = make_model(case, sizes=sizes, placement=("arrive-backed",) * FRAMES).solve()
+        assert control["feasible"]
+        rows, _ = placements(make_model(case, sizes=sizes), control["finish"])
+        signatures.append(rows)
+    common = set(signatures[0]) & set(signatures[1])
+    target = archive["optimum"]
+    assert all(min(rows.values()) == tick for rows, tick in zip(signatures, target, strict=True))
+    def score(code):
+        ticks = [rows[code] for rows in signatures]
+        excess = [tick - base for tick, base in zip(ticks, target, strict=True)]
+        return max(excess), sum(excess), code
+    best = min(common, key=score)
+    ticks = [rows[best] for rows in signatures]
+    return dict(modes=decode(best), times=ticks, common_signatures=len(common), maximum_regret=score(best)[0])
+
+
+def compare(case, parent):
+    preserved, reveal, deadlines = (parent[k] for k in ("preserved", "reveal", "deadlines"))
+    archive = parent["archive"]
+    models = [make_model(case, sizes=archive[k]) for k in ("original", "replaced")]
+    frontier, predecessors = reached_prefix(models[0], preserved, reveal)
+    assert reached_prefix(models[1], preserved, reveal)[0] == frontier
+    latest = [latest_arrival(model, end) for model, end in zip(models, deadlines, strict=True)]
+    assert set(frontier) == {tuple(row["state"]) for row in parent["rows"]}
+    output = []
+    for row in parent["rows"]:
+        state = tuple(row["state"])
+        exact = [window(state) >= reveal for window in latest]
+        assert exact == row["exact"]
+        if not all(exact):
+            continue
+        prefix = path_before(predecessors, state)
+        tails = [continuation(model, state, reveal, deadline, window)
+                 for model, deadline, window in zip(models, deadlines, latest, strict=True)]
+        traces = [physical_trace(model, {"path": prefix + tail}) for model, tail in zip(models, tails, strict=True)]
+        independent = [place_intervals(trace, case["capacity"]) for trace in traces]
+        joined, edges, common = labelled(*traces, 2 * len(prefix))
+        together = place_intervals(joined, case["capacity"], conflicts=edges)
+        standard = [first_fit(trace, case["capacity"]) for trace in traces]
+        if all(r["status"] == "feasible" for r in standard):
+            first, second = [r["addresses"] for r in standard]
+            assert all(first[label] == second[label] for label in common)
+            assert together["status"] != "infeasible"
+        if together["status"] == "feasible":
+            assert all(r["status"] != "infeasible" for r in independent)
+        output.append(dict(state=state, prefix=prefix, suffixes=tails, independent=independent,
+                           together=together, first_fit=standard, common_objects=sorted(common)))
+    assert len(output) == parent["summaries"]["exact"]["both"]
+    modes = fixed_modes(case, archive)
+    return dict(preserved=preserved, reveal=reveal, deadlines=deadlines, capacity=case["capacity"],
+                logical_prefixes=len(frontier), tested=output, fixed_modes=modes)
+
+
+def run(port):
+    source = PARENT.read_bytes()
+    archived = BOUND.read_bytes()
+    inputs = json.loads(decompress(source))["cases"]
+    case = next(row for row in inputs if row["read_port"] == port and row["triple_changed"])
+    parent = json.loads(decompress(archived))["profiles"][str(port)]
+    outcomes = [compare(case, row) for row in parent]
+    return dict(input_sha256=sha256(source).hexdigest(), bound_sha256=sha256(archived).hexdigest(),
+                port=port, outcomes=outcomes)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--read-port", type=int, choices=(32, 128), required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(run(args.read_port), separators=(",", ":")) + "\n")
+
+
+if __name__ == "__main__":
+    main()

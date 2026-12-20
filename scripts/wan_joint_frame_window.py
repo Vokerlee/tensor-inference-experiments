@@ -158,7 +158,7 @@ def physical_trace(model, outcome, intake_parts=None):
     return objects
 
 
-def place_intervals(trace, capacity, limit=120_000, *, fixed=None):
+def place_intervals(trace, capacity, limit=120_000, *, fixed=None, conflicts=None):
     fixed = {} if fixed is None else fixed
     overlaps = [set() for _ in trace]
     domains = []
@@ -173,7 +173,8 @@ def place_intervals(trace, capacity, limit=120_000, *, fixed=None):
         else:
             domains.append(tuple(legal))
         for j, b in enumerate(trace[:i]):
-            if a.start < b.end and b.start < a.end:
+            clash = a.start < b.end and b.start < a.end if conflicts is None else (j, i) in conflicts
+            if clash:
                 overlaps[i].add(j)
                 overlaps[j].add(i)
     visited = 0
