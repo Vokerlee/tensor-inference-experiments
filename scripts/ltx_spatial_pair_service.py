@@ -187,7 +187,7 @@ def issue(available, blocks, order, credit, cold, result_rate):
                 metadata_feedback_bytes=spilled, rhs_blocks=len(requests))
 
 
-def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
+def batch(call, patches, total_patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
     schedule = source_schedule(mode, k_groups())
     # Reserve both raw bank capacity and the complete encoded patch batch.
     # Its maximum can precede the last bank read, so this is provisioned
@@ -202,7 +202,7 @@ def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, res
     assert result_space <= ARENA
     menus = {order: issue(available, planes, order, credit, cold, WIDTH)
              for order in ("plane-major", "K-major")}
-    assert all(r["issue_count"] == call["dense_issue_ticks"] for r in menus.values())
+    assert all(r["issue_count"] * total_patches == call["dense_issue_ticks"] * patches for r in menus.values())
     assert all(r["rhs_blocks"] * RHS == call["cold_rhs_bytes"] for r in menus.values())
     best = min(menus, key=lambda mode: menus[mode]["finish"])
     return dict(finish=menus[best]["finish"] + patches * inverse_ticks,
@@ -212,6 +212,27 @@ def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, res
                 copy_peak=copies, encoded=encoded, arg_reserved=input_space + credit * RHS,
                 minimum_arg=input_space + 2 * RHS, credit=credit, result_reserved=result_space,
                 order=best, schedules=menus)
+
+
+def layer(call, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual_bytes):
+    result_per_patch = (planes + 16) * CHANNELS * FP32_BYTES
+    limit = min(patches, (ARENA - residual_bytes) // result_per_patch)
+    candidates = []
+    cache = {}
+    for size in range(1, limit + 1):
+        widths = [min(size, patches - i) for i in range(0, patches, size)]
+        plan = []
+        for width in widths:
+            if width not in cache:
+                cache[width] = batch(call, width, patches, mode, cold, planes, transform_ticks, inverse_ticks,
+                                     residual_bytes)
+            plan.append(cache[width])
+        candidates.append(dict(finish=sum(row["finish"] for row in plan),
+                               minimum_arg=max(row["minimum_arg"] for row in plan), widths=widths, batches=plan))
+    best = min(candidates, key=lambda row: (row["finish"], row["minimum_arg"]))
+    best["candidate_finishes"] = [{key: value for key, value in row.items() if key != "batches"}
+                                  for row in candidates]
+    return best
 
 
 def run():
@@ -249,7 +270,7 @@ def run():
                 b = layer(second, patches, mode, cold, planes, transform_ticks, inverse_ticks, residual)
                 finish = a["finish"] + bridge + b["finish"] + join
                 print(case["resolution"], cold, mode, finish, a["minimum_arg"],
-                      a["first_k_ready"], a["last_k_ready"], flush=True)
+                      a["widths"], a["batches"][0]["first_k_ready"], flush=True)
                 rows.append(dict(resolution=case["resolution"], cold=cold, mode=mode,
                                  finish=finish, bridge=bridge, join=join, first=a, second=b))
     return dict(prior_sha256=sha256(data).hexdigest(), source_terms=source_terms, inverse_terms=inverse_terms,
