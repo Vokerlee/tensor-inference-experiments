@@ -358,6 +358,11 @@ charges range checks, packed tags and exact FP32 exceptions on the same
 QKV deadline. Equal global byte counts produce different calendars when
 wide dependencies are clustered instead of spread across subgroups.
 
+[Value of observation at a Wan graph site](statistics/2026-12-20-wan-observer-value/README.md)
+compares the best shared suffix with per-input decisions on two calls at
+each known site. The paid oracle retains most of the modeled margin,
+while the measured certificates fail to improve on site specialization.
+
 [Native LTX SiLU ordering holdout](statistics/2026-12-20-ltx-native-silu-order/README.md)
 checks the same adaptive rule after a convolution and a residual sum under
 real timestep-zero modulation. Exhaustive static masks reverse the
