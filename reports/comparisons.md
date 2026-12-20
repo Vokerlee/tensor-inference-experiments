@@ -566,6 +566,13 @@ authenticates two bounded native weight slices and checks the same
 two-write layout used in the SANA cohort study. FP16 and BF16 pass the
 stricter 1/256 local residual and centered-normalization controls
 on the sampled rows.
+[SDXL split FP32 checkpoint](statistics/2026-12-20-sdxl-checkpoint-range-spill/README.md)
+keeps the neighbor in place and backs only the conflicting 128 KiB.
+That makes the second checkpoint fit in the same 2 MiB arena. At
+the archived ready-half deadline the split saves 4,528 model ticks
+against the matched paid migration control. At the tighter deadline
+migration leads by 864 ticks when both plans get identical port reservation.
+
 
 [SANA FP16/INT8 panel menu](statistics/2026-12-20-sana-feedback-format-menu/README.md)
 exhausts the static K8/K16 panel assignments and tests the chosen
