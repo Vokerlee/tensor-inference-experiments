@@ -241,6 +241,11 @@ On continuous writes, portions reduce finish time only when the
 source reads can overlap the writes. This changes Winograd's minimum
 raw arena from 15.5 to 14 KiB. Paced programs already use the available
 gaps and see no further advantage from an independent read port.
+[Wan striped ingress](statistics/2026-12-20-wan-striped-ingress/README.md)
+replaces the full-conflict model with four striped single-port groups.
+A paid two-beat gather queue recovers the independent-read Winograd
+finish while requiring 14.25 KiB instead of the independent path's
+14 KiB. One beat suffices for direct at the same finish.
 [Wan feedback readout bound](statistics/2026-12-20-wan-feedback-readout-bound/README.md)
 uses already recorded partial-contraction boundaries to test narrow
 feedback. Covered suffix bounds never authorize it. The oracle
