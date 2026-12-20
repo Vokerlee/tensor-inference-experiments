@@ -115,7 +115,10 @@ class Model:
                 yield (admitted + 1, done, packed, backed), end, "arrive", live + RAW_FRAME, 0
             if self.can_back:
                 yield (admitted + 1, done, packed, backed | bit), end, "arrive-backed", live, RAW_FRAME
+        yield from self.dispatches(state, time, deadline, live)
 
+    def dispatches(self, state, time, deadline, live):
+        admitted, done, packed, backed = state
         for i, job in enumerate(self.jobs):
             bit = 1 << i
             if done & bit or admitted < job.released or self.parents[i] & ~done:

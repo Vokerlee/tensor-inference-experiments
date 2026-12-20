@@ -610,6 +610,10 @@ two-frame prefix that still hides a consequential suffix.
 tests the same compiler decision before two possible frame continuations.
 Separate intake windows add no exclusions. Mandatory backing on the next
 intake rules out additional shared prefix states at both tested capacities.
+[Wan fourth-frame staged admission](statistics/2026-12-20-wan-staged-admission/README.md)
+prices progressive allocation and full reservation with the same paced
+producer. It reduces early occupancy, but the best shared layout retains
+its finish and backing traffic. The 16 KiB continuous control stays faster.
 [Bounded wide reserve](statistics/2026-12-20-bounded-wide-reserve/README.md)
 checks the previously missing late-sized records. A one-byte
 carry repairs exact gradient assembly, while total live payload

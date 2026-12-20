@@ -99,7 +99,7 @@ class Lifetime:
     step: int
 
 
-def physical_trace(model, outcome):
+def physical_trace(model, outcome, intake_parts=None):
     """Replay last readers and local aliasing before contiguous assignment."""
 
     objects = []
@@ -123,7 +123,7 @@ def physical_trace(model, outcome):
             retire(("raw", frame), stop)
         elif name == "spill":
             retire(("raw", frame), stop)
-        elif name != "arrive-backed":
+        elif name not in ("arrive-backed", "part", "part-backed"):
             index = model.job_index[name]
             job = model.jobs[index]
             done |= 1 << index
@@ -144,6 +144,17 @@ def physical_trace(model, outcome):
                     if key in active:
                         retire(key, stop)
     assert not active and all(x.end is not None for x in objects)
+    if intake_parts:
+        for frame, parts in intake_parts.items():
+            label = str(("raw", frame))
+            allocation = next((entry for entry in objects if entry.label == label), None)
+            if allocation is None:
+                continue
+            assert sum(size for _, size in parts) == allocation.size
+            assert all(event <= allocation.start < allocation.end for event, _ in parts)
+            objects.remove(allocation)
+            objects.extend(Lifetime(str(("raw", frame, part)), start, allocation.end, size, allocation.step)
+                           for part, (start, size) in enumerate(parts))
     return objects
 
 
