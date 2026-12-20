@@ -1,0 +1,36 @@
+name: Wan bounded shared port grants
+on:
+    push:
+        branches: [verify/wan-bounded-grants-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                phase: [intake, return]
+                route: [direct, winograd]
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-subframe-last-read/result.json
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Compare predictions with exact dispatch
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_wan_bounded_grants.py --route "${{ matrix.route }}" --phase "${{ matrix.phase }}" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: wan-${{ matrix.route }}-${{ matrix.phase }}
+                  path: /tmp/result.json
