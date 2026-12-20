@@ -48,8 +48,8 @@ recomputation or splitting an arithmetic recurrence between contexts.
 
 The 16 KiB Winograd check reproduces the 3,458-tick shared-bank finish.
 At the smaller cap, both shared-bank searches stop at the initial
-state. All eligible first contractions read at least one portion of
-the third frame. Its first portion is ready at tick 1,328, but the
+state. The earliest possible first contraction needs the first
+portion of the third frame. It is ready at tick 1,328, but the
 shared bank remains occupied by mandatory writes until tick 1,424.
 There is no intervening free beat to resume from. By then nine 1,536 B
 portions are reserved. With 1,024 B of scratch and 512 B of first-plane
