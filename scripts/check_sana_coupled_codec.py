@@ -85,7 +85,8 @@ class CodecCalendar(CoupledCalendar):
                         assert stop <= self.result_reserved <= CAPACITY
 
 
-def model(shape, plan, comparison, profile, tail, quota, packed, period, limit, descriptor, grouped, codec_ticks):
+def model(shape, plan, comparison, profile, tail, quota, packed, period, limit, descriptor, grouped, codec_ticks,
+          *, before_dispatch=None):
     width = tail["panel_group"]
     rates = (profile[k] for k in ("dma_B_per_tick", "result_B_per_tick", "rhs_B_per_tick"))
     raw = shape.panels * BANK_WORD
@@ -123,6 +124,7 @@ def model(shape, plan, comparison, profile, tail, quota, packed, period, limit, 
         assert cal.bytes[name] == amount, name
     suffix = tail["phases"]["qk_dma"] + tail["phases"]["qk_vector"]
     bounds = {"first": deadline_bound(cal, phase, cal.qkv_tile_writes[0]), "final": deadline_bound(cal, phase)}
+    screen = before_dispatch(cal, suffix) if before_dispatch else None
     schedules = [cal.simulate(p) for p in PRIORITIES]
     for schedule in schedules:
         schedule["export"] = schedule["finish"] + suffix
@@ -155,7 +157,7 @@ def raw_replay(shape, plan, comparison, profile, tail, expected):
     assert actual["tile_zero"] == expected["tile_zero"] and actual["finish"] + suffix == expected["export"]
 
 
-def run(ports):
+def run(ports, *, before_dispatch=None):
     native, timed, source = (get(p) for p in (PARENT, TIMED, INPUT))
     profile = next(p for p in timed["results"] if p["ports"] == ports)
     shape = Shape(**next(row["shape"] for row in source["results"]["sana"]
@@ -186,7 +188,7 @@ def run(ports):
         for descriptor, grouped in ((0, True), (1, False)):
             for ticks in (0, shape.panels):
                 row = model(shape, plans[order], priced[order], profile, tail, slots, codec["size"],
-                            period, None, descriptor, grouped, ticks)
+                            period, None, descriptor, grouped, ticks, before_dispatch=before_dispatch)
                 settings.append(row)
             retained = next(r["retained"] for r in settings if r["quota"] == slots and r["descriptor"] == descriptor and r["codec_ticks"])
             raw_bytes = shape.panels * BANK_WORD
