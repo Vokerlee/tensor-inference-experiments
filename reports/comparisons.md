@@ -808,6 +808,12 @@ time/capacity frontier. A zero flag cannot shrink the packed V peak.
 Late projection can omit whole panels at the same local limit, while
 an exact sibling restores both the projection and retention obligation.
 
+[Exact V reuse across query cohorts](statistics/2026-12-20-attention-cohort-value-reuse/README.md)
+checks all ordered splits of the four sampled queries. The first
+cohort mask can lose an exact later read. Bounded retention can
+prevent duplicate projection in the sparse first block, while dense
+later blocks repeat work even with the late support revealed.
+
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
