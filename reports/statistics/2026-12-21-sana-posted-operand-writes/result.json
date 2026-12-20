@@ -1,0 +1,427 @@
+{
+  "archive_sha256": "3d052e1d65d2f3c6ed6f458320377e2eae3a102da3795f3b5f3523a2080b1a44",
+  "cases": [
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        480
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 4064,
+      "endpoints": {
+        "export": 3451063,
+        "raw_export": 1850264,
+        "tile_zero": 2818587
+      },
+      "fixed_bundle_failures": {
+        "1": 63,
+        "2": 63,
+        "4": 63,
+        "8": 63
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 4064,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1224
+    },
+    {
+      "argument_headroom": 14272,
+      "bank_queue_bytes": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        480
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 4064,
+      "endpoints": {
+        "export": 3432535,
+        "raw_export": 1791224,
+        "tile_zero": 2786728
+      },
+      "fixed_bundle_failures": {
+        "1": 63,
+        "2": 63,
+        "4": 63,
+        "8": 63
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 4064,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "streaming",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1229
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        480
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 4064,
+      "endpoints": {
+        "export": 2843085,
+        "raw_export": 1227859,
+        "tile_zero": 2211050
+      },
+      "fixed_bundle_failures": {
+        "1": 63,
+        "2": 63,
+        "4": 63,
+        "8": 63
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 4064,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1289
+    },
+    {
+      "argument_headroom": 14272,
+      "bank_queue_bytes": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        480
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 4064,
+      "endpoints": {
+        "export": 2825334,
+        "raw_export": 1162377,
+        "tile_zero": 2176227
+      },
+      "fixed_bundle_failures": {
+        "1": 63,
+        "2": 63,
+        "4": 63,
+        "8": 63
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 4064,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "streaming",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1305
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 3455543,
+        "raw_export": 1850264,
+        "tile_zero": 2823067
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1224
+    },
+    {
+      "argument_headroom": 14272,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 3437015,
+        "raw_export": 1791224,
+        "tile_zero": 2791208
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "streaming",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1229
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 2847565,
+        "raw_export": 1227859,
+        "tile_zero": 2215530
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1289
+    },
+    {
+      "argument_headroom": 14272,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 2829814,
+        "raw_export": 1162377,
+        "tile_zero": 2180707
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "narrow",
+      "posted_deadline_failures": {},
+      "route": "streaming",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1305
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 32512,
+      "endpoints": {
+        "export": 1220963,
+        "raw_export": 495324,
+        "tile_zero": 1024483
+      },
+      "fixed_bundle_failures": {
+        "1": 202,
+        "2": 202,
+        "4": 202,
+        "8": 202
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": false,
+      "peak_posted_bytes": 32512,
+      "ports": "wide",
+      "posted_deadline_failures": {
+        "qkv_rhs": 202
+      },
+      "route": "storage",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 5991424,
+      "worst": {
+        "busy_bank_ticks": 1016,
+        "end": 496944,
+        "peak_posted_bytes": 32512,
+        "start": 496816,
+        "task": "qkv_rhs",
+        "transfer_bytes": 32768,
+        "unwritten_bytes": 32512
+      },
+      "writers": 1395
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064,
+        4064
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 32512,
+      "endpoints": {
+        "export": 1220963,
+        "raw_export": 495324,
+        "tile_zero": 1024483
+      },
+      "fixed_bundle_failures": {
+        "1": 202,
+        "2": 202,
+        "4": 202,
+        "8": 202
+      },
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": false,
+      "peak_posted_bytes": 32512,
+      "ports": "wide",
+      "posted_deadline_failures": {
+        "qkv_rhs": 202
+      },
+      "route": "storage",
+      "topology": "separate_rhs",
+      "unwritten_bytes": 5991424,
+      "worst": {
+        "busy_bank_ticks": 1016,
+        "end": 496944,
+        "peak_posted_bytes": 32512,
+        "start": 496816,
+        "task": "qkv_rhs",
+        "transfer_bytes": 32768,
+        "unwritten_bytes": 32512
+      },
+      "writers": 1395
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 631808,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 1243549,
+        "raw_export": 495324,
+        "tile_zero": 1047069
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "wide",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1395
+    },
+    {
+      "argument_headroom": 32768,
+      "bank_queue_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": 2097152,
+      "dedicated_queue_bytes": 0,
+      "endpoints": {
+        "export": 1243549,
+        "raw_export": 495324,
+        "tile_zero": 1047069
+      },
+      "fixed_bundle_failures": {},
+      "immutable_bank_conflicts": {},
+      "legal_with_dedicated_payload": true,
+      "peak_posted_bytes": 0,
+      "ports": "wide",
+      "posted_deadline_failures": {},
+      "route": "storage",
+      "topology": "unified",
+      "unwritten_bytes": 0,
+      "worst": null,
+      "writers": 1395
+    }
+  ]
+}
