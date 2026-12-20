@@ -1,0 +1,32 @@
+name: GRN guarded port window
+on:
+    push:
+        branches: [verify/grn-guarded-port-window-20261220]
+permissions:
+    contents: read
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-grn-aligned-tail/result.json.gz
+                      /reports/statistics/2026-12-20-grn-fixed-format-tail/result.json.gz
+            - run: python3 -m pip install numpy==2.5.4
+            - run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  timeout 300s python3 scripts/grn_guarded_port_window.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: grn-guarded-port-window
+                  path: result.json
+                  retention-days: 7
