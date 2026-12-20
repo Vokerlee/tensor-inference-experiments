@@ -1,0 +1,72 @@
+name: LTX skip precursor bound
+run-name: LTX skip precursor bound at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/ltx-skip-precursor-bound-*
+
+permissions:
+    contents: read
+
+jobs:
+    audit:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/ltx_skip_precursor_bound.py
+                      /scripts/sana_skip_continuation_budget.py
+                      /scripts/sana_residual_bank_last_read.py
+                      /scripts/array_evidence_audit.py
+                      /scripts/experiment_evidence.py
+                      /scripts/retained_bf16_packet.py
+                      /scripts/conv_lattice_promotion.py
+                      /scripts/bf16_common_lattice.py
+                      /scripts/lowbit_convolution_vector_contract.py
+                      /scripts/dyadic_activation_codebook.py
+                      /scripts/research_log_capsule.py
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0018-step00-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0020-step49-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0093-step00-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0094-step24-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0163-step24-block27-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0164-step49-block27-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0255-step00-block42-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/call0257-step49-block42-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/report.json.gz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/weight006-metadata.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/weight031-metadata.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/weight054-metadata.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-main-projection-risk-probe-20261202/weight085-metadata.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0006-step00-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0031-step00-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0085-step00-block42-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0127-step24-block15-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0150-step24-block27-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0198-step49-block03-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0246-step49-block27-self_attention_out.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/call0277-step49-block42-ffn_last.npz
+                      /reports/statistics/2026-12-02-ltx-causal-projection-risk/ltx-native-main-projections-20261202/report.json.gz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Install the pinned numerical dependency
+              run: python -m pip install numpy==2.5.4
+            - name: Verify early norm proofs and late rounded contracts
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python scripts/ltx_skip_precursor_bound.py --output results/ltx-skip-precursor-bound/result.json
+            - name: Preserve result in job log
+              run: |
+                  git rev-parse HEAD
+                  python scripts/research_log_capsule.py results/ltx-skip-precursor-bound

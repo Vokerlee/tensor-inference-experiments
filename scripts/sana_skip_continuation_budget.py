@@ -43,13 +43,13 @@ def rounded_gap(left, right, future):
                - round_bf16(right + future).astype(np.float64))
 
 
-def continued_bound(skip, quantized, continuations):
+def continued_bound(skip, quantized, continuations, caps=ADDEND_CAPS):
     before = (skip.view(np.uint32) >> 16).astype(np.uint32)
     after = quantized.view(np.uint32) >> 16
     unique, inverse = np.unique((before << 16) | after, return_inverse=True)
     changes = unique[(unique >> 16) != (unique & 65535)]
     absolute = abs(continuations)
-    ends = [np.searchsorted(absolute, cap, side="right") for cap in ADDEND_CAPS]
+    ends = [np.searchsorted(absolute, cap, side="right") for cap in caps]
     assert 0 < ends[0] < ends[-1] < len(continuations)
     edge = [0, *ends]
     maxima = [{} for _ in range(len(ends) + 1)]
