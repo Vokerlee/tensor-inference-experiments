@@ -142,7 +142,7 @@ def conditioned(case, pair, witness, recipes, exponent):
             prefix = relaxed["trace"][:len(witness["prefix"])]
             fixed = {value.label: recipes[branch][value.label]
                      for value in physical_trace(model, {"path": prefix}, complete=False)}
-            assigned = place_intervals(physical_trace(model, relaxed), model.capacity, 2000, fixed=fixed)
+            assigned = place_intervals(physical_trace(model, {"path": relaxed["trace"]}), model.capacity, 2000, fixed=fixed)
             recompiled = dict(finish=relaxed["finish"], address_status=assigned["status"], allocation=assigned)
         records.append(dict(kind="observed_bound_corner", branch=branch, sizes=sizes,
                             finish=trace.get("finish"), failure=trace.get("failure"),
