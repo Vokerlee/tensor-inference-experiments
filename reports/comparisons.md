@@ -181,6 +181,11 @@ operator. A resident weight prepass avoids backing reloads at narrow DMA,
 but the guarded two-cut schedule still loses to BF16. Controlled finite
 replays distinguish a common projected bias from the row-dependent
 epsilon remainder and from the cast before the output projection.
+[Late attention admission](statistics/2026-12-20-sana-late-denominator/README.md)
+separates the evidence added by the returned denominator from the cost of
+retaining exact inputs for BF16 repair. A fresh backing shadow rules out
+a win on the narrow DMA profile. In the archived P/V control, the
+denominator can already be computed during encoding.
 The [two-matrix join control](statistics/2026-12-19-two-matrix-join-plans/README.md)
 then tests signed error composition and storage under an exact finite
 oracle. It distinguishes a graph-dependent static choice from a
