@@ -205,6 +205,12 @@ certify a ready SDXL read but reject the earlier root and
 most sampled ConvNeXt slot retirements at their deadlines.
 The contention control distinguishes a promised release
 from a shorter overall schedule.
+[Address-range handoff](statistics/2026-12-20-range-ownership-handoff/README.md)
+permits SDXL to keep a second exact checkpoint when only
+the conflicting half of a neighboring output has been read.
+ConvNeXt independently benefits from retiring a captured
+raw half under a one-ingress-slot constraint. Both recipes
+charge staging and preserve the original numerical inputs.
 [Wan subframe last read](statistics/2026-12-20-wan-subframe-last-read/README.md)
 splits physical intake while preserving each lowering's K order.
 With gaps between portions, paid partial dispatch reduces the minimum
