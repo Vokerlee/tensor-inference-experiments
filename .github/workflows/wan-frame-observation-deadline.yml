@@ -1,0 +1,38 @@
+name: Wan frame observation deadline
+run-name: Wan frame observation deadline
+on:
+    push:
+        branches:
+            - ci/wan-frame-observation-deadline-*
+permissions:
+    contents: read
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        strategy:
+            matrix:
+                read_port: [32, 128]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-wan-joint-frame-window/result.json.gz
+            - run: python3 -m pip install numpy==2.5.4
+            - name: Compare exact frame placement choices and check physical lifetimes
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  timeout 300s python3 scripts/wan_frame_observation_deadline.py --read-port ${{ matrix.read_port }} --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: wan-frame-observation-deadline-${{ matrix.read_port }}
+                  path: result.json
+                  retention-days: 7
