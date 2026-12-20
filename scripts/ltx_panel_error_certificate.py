@@ -69,9 +69,9 @@ def compare(resolution, cut, menus, source, inverses, gain, shift, native, kerne
                  pre_round_only=0, bf16_only=0)
     diagonal_index = np.arange(len(weights))
     accepted = []
-    cast_unit = 2**-8 + 2**-24 + 2**-32
-    offset = (lengths(wide - target) + (1 + cast_unit) * lengths(field.guard)
-              + cast_unit * lengths(wide) + np.sqrt(PANEL) * 2**-125)
+    column_norms = np.sqrt(np.sum(weights**2, axis=1)) * (1 + 1e-10)
+    float32_unit = 2**-24
+    baseline_rounding = lengths(wide - target)
     for start in range(0, len(ids), BATCH):
         index = ids[start:start + BATCH]
         modes = MASKS[index].T
@@ -108,11 +108,22 @@ def compare(resolution, cut, menus, source, inverses, gain, shift, native, kerne
         signed_pairs = sum(lengths(signed[list(group)].sum(axis=0)) for group in groups)
         for bound in (independent, paired, full, signed_panels, signed_pairs):
             assert np.all(exact_norm <= bound * (1 + 1e-10) + 1e-12)
-        # This is an optimistic rounding guard with archived wide output.
-        # It costs no GEMM in this measurement but is unavailable before
-        # the real receiver has run. Handle the float32 step in round_bf16.
+        # Archived wide output supplies an optimistic rounding guard. The
+        # exponents come from the largest possible magnitude per coordinate,
+        # including the float32 cast before BF16 nearest-even conversion.
+        extent = (x @ column_norms) * (1 + 1e-12)
         def certified(bound):
-            return ((1 + cast_unit) * bound + offset <= limit).all(axis=-1)
+            radius = np.minimum(extent, bound[..., None] * (1 + 1e-12))
+            radius += field.guard
+            magnitude = np.abs(wide) + radius
+            fp32_round = magnitude * float32_unit + 2**-150
+            exponent = np.frexp(magnitude + fp32_round)[1]
+            bf16_round = np.ldexp(1.0, np.maximum(exponent - 9, -134))
+            norm_bound = bound + lengths(field.guard) + lengths(fp32_round + bf16_round) + baseline_rounding
+            low = round_bf16(wide - radius).astype(np.float64) - target
+            high = round_bf16(wide + radius).astype(np.float64) - target
+            interval_bound = lengths(np.maximum(np.abs(low), np.abs(high)))
+            return (np.minimum(norm_bound, interval_bound) <= limit).all(axis=-1)
 
         tests = dict(eligible=np.ones(len(index), dtype=bool), bf16=joint_valid,
                      exact_pre=pre.all(axis=-1), panel_responses_pre=(signed_panels <= limit).all(axis=-1),
