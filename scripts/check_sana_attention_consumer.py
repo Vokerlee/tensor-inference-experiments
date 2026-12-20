@@ -40,7 +40,7 @@ class AttentionCalendar(ReclaimedCalendar):
         self.trace = started, finished
 
 
-def add_attention(cal, shape, geometry, mode, post_order):
+def add_attention(cal, shape, geometry, mode, post_order, *, single_context=False):
     overlap = mode != "fenced"
     tiles = shape.rows // TILE
     channels, heads = geometry["head_dim"], geometry["heads"]
@@ -66,6 +66,8 @@ def add_attention(cal, shape, geometry, mode, post_order):
         assert all(cal.argument_addresses[i][0] + RHS_BLOCK <= arg_first for i in final_rhs_ids)
     score_ready = last_group if overlap else qkv_end
     norm_ready = cal.phase_task if overlap else qkv_end
+    if single_context:
+        score_ready = cal.join(score_ready, *(i for i in qkv_tasks if cal.tasks[i][0] == "matrix"))
     if mode == "protected":
         first_qkv = cal.join(*was_qkv[0])
         score_ready = cal.join(score_ready, first_qkv)
@@ -125,10 +127,16 @@ def add_attention(cal, shape, geometry, mode, post_order):
                              "stage_kv_head", pack)
                 cal.consumer_reservations.append((staged, score_ready, "argument", arg_first,
                                                   arg_first + arg_scratch))
-                program = add("matrix", RHS_BLOCK, "program_v", staged, also=("argument",))
+                if not single_context:
+                    program = add("matrix", RHS_BLOCK, "program_v", staged, also=("argument",))
                 reload = (add("result", score_head_bytes, "reload_score", state) if state is not None else None)
-                work = add("matrix", TILE * channels * BF16, "issue_score", program, reload,
-                           ticks=channels, also=("argument",))
+                if single_context:
+                    work = add("matrix", TILE * channels * BF16, "issue_score", staged, reload,
+                               ticks=ceil_div(RHS_BLOCK, cal.rates["matrix"]) + channels, also=("argument",))
+                    cal.bytes["program_v"] += RHS_BLOCK
+                else:
+                    work = add("matrix", TILE * channels * BF16, "issue_score", program, reload,
+                               ticks=channels, also=("argument",))
                 state = add("result", score_head_bytes, "return_score", work)
                 previous = state
             scores.append(state)
@@ -139,7 +147,7 @@ def add_attention(cal, shape, geometry, mode, post_order):
                    ticks=ceil_div(TILE * PHYSICAL_N + len(group_heads) * channels * (channels + 1), PORT // BF16))
         staged = add("argument", RHS_BLOCK, "stage_score_heads", pack)
         cal.consumer_reservations.append((staged, score_ready, "argument", arg_first, arg_first + arg_scratch))
-        previous = add("matrix", RHS_BLOCK, "program_score_heads", staged, also=("argument",))
+        previous = staged if single_context else add("matrix", RHS_BLOCK, "program_score_heads", staged, also=("argument",))
         for row in range(0, shape.rows, QUERY_TILE):
             ntile = row // TILE
             read = add("dma", QUERY_TILE * len(group_heads) * channels * FP32,
@@ -147,8 +155,11 @@ def add_attention(cal, shape, geometry, mode, post_order):
             pack = add("vector", 0, "pack_query_heads", read, ticks=QUERY_TILE)
             staged = add("argument", QUERY_TILE * TILE * BF16, "stage_query_heads", pack)
             cal.consumer_reservations.append((staged, score_ready, "argument", arg_first, arg_first + arg_scratch))
+            ticks = QUERY_TILE + (ceil_div(RHS_BLOCK, cal.rates["matrix"]) if single_context else 0)
             issue = add("matrix", QUERY_TILE * TILE * BF16, "issue_attention", staged,
-                        ticks=QUERY_TILE, also=("argument",))
+                        ticks=ticks, also=("argument",))
+            if single_context:
+                cal.bytes["program_score_heads"] += RHS_BLOCK
             returned = add("result", QUERY_TILE * PHYSICAL_N * FP32, "return_quotient_input", issue)
             divided = add("vector", 0, "divide_attention", returned,
                           ticks=QUERY_TILE * ceil_div(len(group_heads) * channels, 32))
@@ -159,7 +170,9 @@ def add_attention(cal, shape, geometry, mode, post_order):
     assert cal.bytes["publish_attention_heads"] == shape.rows * shape.n * BF16
     return dict(qkv_end=qkv_end, first_qkv=was_qkv[0], subset=outputs[0, 0],
                 first=[outputs[group, 0] for group in range(len(layout[1]))],
-                full=list(outputs.values()), score_boundaries=score_boundaries, score_ready=score_ready,
+                full=list(outputs.values()), head_outputs=outputs, score_boundaries=score_boundaries,
+                score_ready=score_ready, argument_live=(arg_first, arg_first + arg_scratch),
+                result_live=(min(norm_bank, result_first), max(norm_bank + norm_scratch, result_stop)),
                 result_peak=max(norm_bank + norm_scratch, result_stop), argument_peak=arg_first + arg_scratch)
 
 
