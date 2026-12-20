@@ -1,0 +1,32 @@
+name: SANA posted operand writes
+on:
+    push:
+        branches: [verify/sana-posted-operand-writes-20261221]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sana-qkv-feeder-threshold/result.json.gz
+                      /reports/statistics/2026-12-20-sana-qkv-feeder-banks/result.json.gz
+                      /reports/statistics/2026-12-20-sana-native-receiver/result.json
+                      /reports/statistics/2026-12-20-residual-k-span-feedback/result.json
+                      /reports/statistics/2026-12-20-residual-k-service-calendar/result.json
+            - name: Replay addressed banks with matched reader deadlines
+              run: |
+                  ulimit -v 786432
+                  ulimit -t 225
+                  timeout 240s python3 scripts/check_sana_posted_operand_writes.py --output /tmp/result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: sana-posted-operand-writes
+                  path: /tmp/result.json
