@@ -615,6 +615,10 @@ extends that menu. At wide DMA, a converter holding the result port through
 conversion and transfer meets all deadlines at 177 KiB. Alternating exact
 spill meets the same deadlines at 176.5 KiB and adds 2 MiB of DMA traffic.
 The narrow-DMA exact fenced control remains best.
+[Cross-attention Q weight prefetch](statistics/2026-12-20-sana-cross-q-prefetch/README.md)
+fits five K128 requests in the same DMA and argument gaps on both wide-DMA
+routes, with unchanged original completion times. A single nonpreemptive
+request with the same bytes does not fit either frozen order.
 [SANA linear-attention head packing](statistics/2026-12-20-sana-linear-heads/README.md)
 separates K/N packet occupancy from quotient service and accuracy.
 Eleven BF16 packets replace twelve triples in the split layout,
