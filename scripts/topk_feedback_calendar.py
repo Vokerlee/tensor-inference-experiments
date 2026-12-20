@@ -43,14 +43,14 @@ def active(case):
     return [[(item.score, item.index, item.code) for item in heap] for heap in exact.heaps]
 
 
-def stream_trace(scores, codes, *, guarded):
-    case = BoundedStream(2) if guarded else ExactStream(2, use_code=True)
+def stream_trace(scores, codes, *, guarded, partitions=2):
+    case = BoundedStream(partitions) if guarded else ExactStream(partitions, use_code=True)
     packets = []
-    exact = [0, 0]
+    exact = [0] * partitions
     rebuild = 0
     writes = 0
     for i, (score, code) in enumerate(zip(scores, codes, strict=True)):
-        group = i % 2
+        group = i % partitions
         old_work = case.work.exact_comparisons
         old_count = case.state()
         case.feed(group, int(code), float(score), i)
@@ -69,21 +69,21 @@ def stream_trace(scores, codes, *, guarded):
             writes += any(item.index == i for item in heaps[group])
         if (i + 1) % PACKET == 0 or i + 1 == len(scores):
             packets.append(dict(size=i % PACKET + 1, exact=exact, rebuild=rebuild, state=writes))
-            exact, rebuild, writes = [0, 0], 0, 0
+            exact, rebuild, writes = [0] * partitions, 0, 0
     return packets, active(case)
 
 
-def packet_trace(scores, codes):
+def packet_trace(scores, codes, *, partitions=2):
     # The current input packet is already in the common staging reservation.
     # Choose the exact top-five per support locally before committing its winners.
-    groups = [[], []]
+    groups = [[] for _ in range(partitions)]
     packets = []
     for start in range(0, len(scores), PACKET):
         stop = min(start + PACKET, len(scores))
         counts = []
         writes = 0
-        for group in range(2):
-            incoming = [(float(scores[i]), i, int(codes[i])) for i in range(start + group, stop, 2)]
+        for group in range(partitions):
+            incoming = [(float(scores[i]), i, int(codes[i])) for i in range(start + group, stop, partitions)]
             old = {index for _, index, _ in groups[group]}
             work = Work()
             candidates = groups[group] + incoming
@@ -101,14 +101,14 @@ def complete(packets, tail, profile, *, overlap, two_lanes):
     cadence, code_lanes, state_rate, shared = profile
     start, ready, unstalled, blocking = 0, 0, True, 0
     for p in packets:
-        code = ceildiv(p["size"], code_lanes)
+        code = ceildiv(p.get("code_ops", p["size"]), code_lanes)
         exact = (max(p["exact"]) if two_lanes else sum(p["exact"])) + p["rebuild"]
         state = ceildiv(p["state"], state_rate)
         port = 1 + state if shared else max(1, state)
         # One 256 B narrow write per producer packet, state transfers separate
         # only in the split profile. Compare optimistic within-packet overlap
         # to a service model that serializes code, comparisons and bank activity.
-        duration = max(code, exact, port) if overlap else code + exact + port
+        duration = p.get("pre_scan", 0) + (max(code, exact, port) if overlap else code + exact + port)
         unstalled &= duration <= cadence
         blocking += max(0, duration - cadence)
         ready = start + duration
@@ -195,7 +195,7 @@ def smoke():
         result_tick=13, arrival_tick=8, no_backpressure=False, stall_ticks=6)
 
 
-def gallery_rows():
+def gallery_rows(trace=checked_trace):
     from compare_attention_task_receiver import DATA, normalized, queries, vote
 
     manifest_path = DATA / "task-evidence.json"
@@ -217,7 +217,7 @@ def gallery_rows():
         # The cosine-score interval is known before arrival. Use a fixed
         # power-of-two Q7 scale and check that native ordering survives FP32.
         codes = np.clip(np.rint(scores.astype(np.float64) * 128), -128, 127).astype(np.int8)
-        records.append(checked_trace(scores, codes))
+        records.append(trace(scores, codes))
     assert len(records) == manifest["queries"]
     return sha256(manifest_path.read_bytes()).hexdigest(), records
 
