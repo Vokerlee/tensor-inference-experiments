@@ -560,6 +560,11 @@ compares the best shared suffix with per-input decisions on two calls at
 each known site. The paid oracle retains most of the modeled margin,
 while the measured certificates fail to improve on site specialization.
 
+[Available Wan wide accumulators](statistics/2026-12-20-wan-causal-prefix/README.md)
+checks signed prefixes of the convolution against the same paid menu
+without their values. No receiver choice changes. Later exports
+reduce the oracle margin by taking suffix packets past commitment.
+
 [Native LTX SiLU ordering holdout](statistics/2026-12-20-ltx-native-silu-order/README.md)
 checks the same adaptive rule after a convolution and a residual sum under
 real timestep-zero modulation. Exhaustive static masks reverse the
