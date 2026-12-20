@@ -1,0 +1,35 @@
+name: SDXL bridge DMA limit
+run-name: SDXL bridge DMA limit
+on:
+    push:
+        branches:
+            - verify/sdxl-bridge-dma-limit-20261220
+permissions:
+    contents: read
+jobs:
+    compare:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 8
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/
+                      /reports/statistics/2026-12-20-sdxl-barrier-allocation/result.json
+                      /reports/statistics/2026-12-20-sdxl-shortcut-frontier/result.json
+            - name: Price retention on the shared DMA
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 290
+                  timeout 300s python3 scripts/sdxl_bridge_dma_limit.py --output result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: sdxl-bridge-dma-limit
+                  path: result.json
+                  retention-days: 7
