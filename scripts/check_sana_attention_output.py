@@ -32,7 +32,7 @@ FULL_PANEL_WEIGHTS = 9 * RHS_BLOCK
 
 
 def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reuse=False,
-               codec_ticks=0, early_panels=None):
+               codec_ticks=0, early_panels=None, port_codec=False, backed_panels=()):
     assert shape.n == shape.k == 1152 and shape.rows == 1024
     heads = attention["head_outputs"]
     rows = tuple(range(0, shape.rows, QUERY_TILE))
@@ -46,6 +46,9 @@ def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reus
     assert codec_ticks >= 0 and (feedback_bytes != PARTIAL_N or codec_ticks == 0)
     early = shape.panels if split and early_panels is None else (early_panels or 0)
     assert (0 < early <= shape.panels) if split else early == 0
+    assert not port_codec or (split and feedback_bytes < PARTIAL_N and codec_ticks)
+    assert not backed_panels or (split and feedback_bytes == PARTIAL_N and reuse)
+    assert set(backed_panels) <= set(range(early))
     ready = attention["qkv_end"] if overlap else attention_done
     raw_ready = cal.join(*cal.raw_exports)
     outputs = {}
@@ -80,7 +83,19 @@ def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reus
         reserve(read, ready if overlapping else attention_done, "argument", *allocation, overlapping)
         return read
 
-    def contract(p, k_order, row, lhs, rhs, previous, resume, *, returning=PARTIAL_N):
+    def feedback_access(amount, kind, before, backed):
+        # The packet stays on the result path. Spilled FP32 needs the DMA
+        # and result endpoint together. The local converter holds the
+        # result port through its serial conversion and compact transfer.
+        if backed:
+            rate = min(cal.rates["result"], cal.rates["dma"])
+            return add("result", amount, kind, before, ticks=ceil_div(amount, rate), also=("dma",))
+        if port_codec and amount < PARTIAL_N:
+            ticks = ceil_div(amount, cal.rates["result"]) + codec_ticks * QUERY_TILE
+            return add("result", amount, kind, before, ticks=ticks)
+        return add("result", amount, kind, before)
+
+    def contract(p, k_order, row, lhs, rhs, previous, resume, *, returning=PARTIAL_N, backed=False):
         # Program and consume each K block without yielding the matrix
         # context. A full contraction retains its accumulator throughout.
         blocks = len(k_order)
@@ -89,10 +104,10 @@ def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reus
                     ticks=ticks, also=("argument",))
         cal.bytes["out_program"] += blocks * RHS_BLOCK
         inv.setdefault((row, p), []).extend(k_order)
-        if returning != PARTIAL_N and codec_ticks:
+        if returning != PARTIAL_N and codec_ticks and not port_codec:
             issue = add("vector", 0, "out_encode_feedback", issue, ticks=codec_ticks * QUERY_TILE)
         kind = "out_fp32_return" if returning == PARTIAL_N else "out_narrow_partial_store"
-        return add("result", returning, kind, issue)
+        return feedback_access(returning, kind, issue, backed)
 
     def finish(p, row, previous, bias):
         raw = add("dma", QUERY_TILE * N * BF16, "out_residual_read", raw_ready, previous)
@@ -105,15 +120,18 @@ def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reus
         # choose the larger contiguous range outside active attention.
         result_ranges = [(0, attention["result_live"][0]), (attention["result_live"][1], CAPACITY)]
         a_result, stop = max(result_ranges, key=lambda a: a[1] - a[0])
-        feedback_region = early * feedback_bytes
+        local_panels = tuple(p for p in range(early) if p not in backed_panels)
+        addresses = {p: i * feedback_bytes for i, p in enumerate(reversed(local_panels))}
+        feedback_region = len(local_panels) * feedback_bytes
         # The first full return can grow past its old half-slot into the
         # extra space at the end. Remaining full returns use that same
         # address after its previous result has drained.
-        final_address = feedback_region - feedback_bytes if reuse else feedback_region
-        result_size = final_address + PARTIAL_N + QUERY_TILE * N * BF16
+        final_address = addresses[0] if reuse and 0 in addresses else feedback_region
+        scratch = (2 * N * FP32 if port_codec else N * FP32 if backed_panels else 0)
+        result_size = final_address + PARTIAL_N + QUERY_TILE * N * BF16 + scratch
         split_lease = result_size
         assert a_result + result_size <= stop
-        arg_size = max(FULL_PANEL_WEIGHTS, early * RHS_BLOCK) + BLOCK_LHS
+        arg_size = FULL_PANEL_WEIGHTS + BLOCK_LHS
         assert arg_size <= attention["argument_live"][0]
         previous = ready
         if variant == "first_full_tile":
@@ -128,25 +146,30 @@ def add_output(cal, shape, attention, variant, *, feedback_bytes=PARTIAL_N, reus
             for p in range(early):
                 # Allocate panel 0 at the high end, where a full result
                 # can reuse its slot without touching the other panels.
+                backed = p in backed_panels
                 if k:
-                    resume = add("result", feedback_bytes, "out_reload_fp32", state.pop(p))
-                    del live[p]
-                    if codec_ticks:
+                    resume = feedback_access(feedback_bytes, "out_reload_fp32", state.pop(p), backed)
+                    if not backed:
+                        del live[p]
+                    if codec_ticks and not port_codec:
                         resume = add("vector", 0, "out_decode_feedback", resume, ticks=codec_ticks * QUERY_TILE)
                 else:
                     resume = None
                 final = k == n_k - 1
                 width = PARTIAL_N if final else feedback_bytes
-                start = final_address if final else (early - 1 - p) * feedback_bytes
-                assert all(start + width <= lo or start >= hi for lo, hi in live.values())
-                returned = contract(p, (k,), 0, lhs, (w[p],), previous, resume, returning=width)
+                start = final_address if final else addresses.get(p)
+                if start is not None:
+                    assert all(start + width <= lo or start >= hi for lo, hi in live.values())
+                returned = contract(p, (k,), 0, lhs, (w[p],), previous, resume,
+                                    returning=width, backed=backed and not final)
                 reserve(returned, ready, "result", a_result, result_size, True)
                 previous = returned
                 if final:
                     previous = finish(p, 0, previous, biases[p])
                 else:
                     state[p] = returned
-                    live[p] = start, start + width
+                    if start is not None:
+                        live[p] = start, start + width
         assert not state and not live
         tail = cal.join(previous, attention_done)
         trailing = rows[1:] if early == shape.panels else rows
