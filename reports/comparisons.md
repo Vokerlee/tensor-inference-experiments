@@ -164,6 +164,12 @@ schedules both 3×3 convolutions and the 1×1 shortcut on a shared matrix
 array. The dedicated reader reduces argument service while both narrow-DMA
 completion times tie the best static shared-port schedules. The spatial
 normalization barrier caps how many cohorts can retain their result at once.
+[SDXL GroupNorm shared source](statistics/2026-12-20-sdxl-groupnorm-shared-source/README.md)
+checks which raw address is shared with the shortcut and reconstructs
+GroupNorm1 at the matrix input. Against the underlying in-place
+shortcut control, the paid gain depends on simultaneous vector
+and argument service, and coupling the ports reverses the choice
+at the smaller persistent quota.
 [SDXL barrier allocation](statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 shares one persistent budget across the map-sized set of replicated
 interior calendars. A fixed heterogeneous assignment can outperform

@@ -57,7 +57,7 @@ class Projection:
 
     def contract(self, k, n, rows, available, *, shortcut=False, block_ready=None,
                  resume=None, open_result=False, prepare_after=None, compact_output=False, lhs_extra=None,
-                 return_sink=None):
+                 return_sink=None, lhs_transform=None):
         if not rows:
             return available
         assert block_ready is None or len(block_ready) == k // PANEL
@@ -87,6 +87,8 @@ class Projection:
                     load_ticks = None if lhs_extra is None else batch + lhs_extra(block, index, batch)
                     lhs = self.cal.add(lhs_path, batch * PACKED_WORD, op + "_lhs",
                                        preparation, ready, self.lhs_slot[slot], ticks=load_ticks)
+                    if lhs_transform is not None:
+                        lhs = lhs_transform(block, index, batch, lhs)
                     self.core = self.cal.add("matrix", batch * PACKED_WORD, op + "_issue",
                                              self.core, lhs, parts[index], ticks=batch)
                     self.lhs_slot[slot] = self.core
