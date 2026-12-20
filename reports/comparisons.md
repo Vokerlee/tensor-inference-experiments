@@ -796,6 +796,12 @@ while ideal eager dense consumption uses less capacity at 512.
 A separately ranked operator gets genuine dynamic support but
 generally changes the dense output.
 
+[Shared-matrix exact V retirement](statistics/2026-12-20-attention-shared-zero-release/README.md)
+prices the eager route, QK barrier, switch and identical argument slots.
+Early exact-zero support saves value capacity when paced landing blocks
+reads. Elastic landing or a support signal after the peak removes the
+capacity advantage, even when skipping zero products still saves time.
+
 The [online numerator test](statistics/2026-12-20-online-softmax-numerator/README.md)
 changes the problem to selection before the denominator is final.
 It checks which causal precision decisions remain safe after
