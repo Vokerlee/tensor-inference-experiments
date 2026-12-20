@@ -1,0 +1,44 @@
+name: Exact top-k receiver feedback
+on:
+    push:
+        branches: [verify/topk-feedback-bounded-20261220]
+permissions:
+    contents: read
+jobs:
+    replay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        strategy:
+            fail-fast: false
+            matrix:
+                case: [100, 200]
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/topk_feedback_contract.py
+                      /reports/statistics/2026-12-04-spatial-odd-model-controls/results/spatial-direct-odd200-20261204/native.npz
+                      /reports/statistics/2026-12-04-spatial-precision/results/spatial-pot100-20261204/native.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Replay archived FP32 class scores with exact rank checks
+              run: |
+                  python -m pip install numpy==2.5.4
+                  if [ "${{ matrix.case }}" = "100" ]; then
+                      capture=reports/statistics/2026-12-04-spatial-precision/results/spatial-pot100-20261204/native.npz
+                  else
+                      capture=reports/statistics/2026-12-04-spatial-odd-model-controls/results/spatial-direct-odd200-20261204/native.npz
+                  fi
+                  ulimit -v 524288
+                  ulimit -t 225
+                  timeout 240s python3 scripts/topk_feedback_contract.py --capture "$capture" --output /tmp/result.json
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+              with:
+                  name: topk-feedback-${{ matrix.case }}
+                  path: /tmp/result.json
