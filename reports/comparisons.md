@@ -139,6 +139,11 @@ schedules both 3×3 convolutions and the 1×1 shortcut on a shared matrix
 array. The dedicated reader reduces argument service while both narrow-DMA
 completion times tie the best static shared-port schedules. The spatial
 normalization barrier caps how many cohorts can retain their result at once.
+[Last-reader arbitration](statistics/2026-12-20-ready-release-arbitration/README.md)
+checks whether observing completion changes which matrix job should run.
+A finite handoff fixture separates visible and hidden notifications.
+Across the delayed Wan readouts the fixed bypass priority already
+matches the exact oracle at the minimum shared buffer size.
 [Whole-layer residual placement](statistics/2026-12-20-residual-layer-placement/README.md)
 adds backing assembly, weight residency and the FP32 partial footprint.
 At 2 MiB in SANA, both resident skip layouts tie in backing traffic.
