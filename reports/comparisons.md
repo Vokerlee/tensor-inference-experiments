@@ -744,6 +744,12 @@ uses precedence, compulsory storage and finite port windows before building
 a schedule. Exhaustive search of a separate fork fixture shows why the
 absolute-time conditions miss a movable, mandatory co-residency at the
 start of a matrix task. A task-relative memory check catches those misses.
+[GRN task-relative capacity](statistics/2026-12-20-grn-relative-capacity/README.md)
+checks the same filter against guarded execution on a shared
+reciprocal and first-matrix lease. The relative 49,152 B floor
+still excludes raw placement as slack weakens the absolute
+windows. A previously verified projection plan fits a lower budget.
+
 [Compulsory intake cuts](statistics/2026-12-20-ingress-release-screen/README.md)
 use the reader graph and serial service to bound live bytes before the
 next fixed intake. The 12,800 B Winograd bound meets the existing
