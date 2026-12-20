@@ -431,6 +431,11 @@ preserves an exact row tile across neighboring weight groups.
 Reversing the traversal with one tile saves four reads without
 shrinking the RHS group. A second tile causes an extra RHS group
 and misses the matched row-zero deadline.
+[SDXL neighbor range migration](statistics/2026-12-20-sdxl-neighbor-range-migration/README.md)
+copies the 128 KiB conflict instead of spilling the 512 KiB
+checkpoint. A frozen entry rule saves 9,296 ticks at 128 B/tick.
+Prioritizing the ready neighbor advances its output at a
+profile-dependent cost to completion of the cut.
 [QKV boundary range exchange](statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
 retains two exact tiles briefly at the same six-panel RHS width.
 K128 weight records exchange addresses with activation stripes
