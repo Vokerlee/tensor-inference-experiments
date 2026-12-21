@@ -184,6 +184,12 @@ across records fits 40 KiB where individually aligned packets do
 not. An early decode uses 768 B to recover six model ticks. Exact
 raw backing still yields the earlier first output.
 
+[Selective exact GRN packing](statistics/2026-12-21-grn-selective-packing/README.md)
+keeps the first rows raw, reuses the normalized-row lease and
+charges a bounded backing fallback. The stronger split raw
+backing control still reaches the first output before the
+optimistic codec bound.
+
 [The SDXL shortcut frontier](statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 checks a residual reader with a channel-reducing 1×1 projection. Writing
 and rereading the half-width result consumes the same traffic as a late
