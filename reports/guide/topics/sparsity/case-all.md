@@ -9,6 +9,7 @@
 | P2 | case | [2026-12-20-topk-global-cutoff](../../../statistics/2026-12-20-topk-global-cutoff/README.md) | Causal cutoff information in a global exact top-five selector | comparison |
 | P2 | case | [2026-12-20-topk-packet-service](../../../statistics/2026-12-20-topk-packet-service/README.md) | Exact rank selection at a bounded packet service | comparison |
 | P2 | case | [2026-12-21-gallery-topk-panel-admission](../../../statistics/2026-12-21-gallery-topk-panel-admission/README.md) | Can the native top-five reader cancel a dense gallery issue? | comparison |
+| P2 | case | [2026-12-21-grn-packet-masks](../../../statistics/2026-12-21-grn-packet-masks/README.md) | Even an exact joint packet mask and precision oracle cannot beat precision alone on these frozen GRN projections. | reviewed |
 | P3 | case | [2026-12-06-sparse-sign-extension.md](../../../2026-12-06-sparse-sign-extension.md) | Signless sparse extension preserves A9/S8 with a single product path | title |
 | P3 | case | [2026-12-07-sparse-high-receivers](../../../statistics/2026-12-07-sparse-high-receivers/README.md) | Sparse HIGH receiver evidence — 2026-12-07 | title |
 | P3 | case | [2026-12-07-sparse-high-receivers.md](../../../2026-12-07-sparse-high-receivers.md) | Executed sparse HIGH receivers with exact network outputs | title |
