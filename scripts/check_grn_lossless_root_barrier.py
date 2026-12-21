@@ -3,7 +3,7 @@
 import argparse
 import gzip
 from hashlib import sha256
-from itertools import product
+from itertools import accumulate, product
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -62,25 +62,43 @@ class LosslessReplay(ProducerReplay):
         self.coded = coded
         self.active_sizes = sizes if mode != "raw" else [HEAD_BYTES] * samples + [TAIL_BYTES] * samples
         self.mode_name = mode
+        self.dense = mode.startswith("dense")
+        self.prefetch = mode in ("early", "dense-early")
+        self.offsets = (tuple(accumulate(self.active_sizes[:samples], initial=0)),
+                        tuple(accumulate(self.active_sizes[samples:], initial=0)))
         self.charge = charge
         self.decoded_first = False
         self.early_buffer = 0
         self.directory = len(sizes) * RECORD if mode != "raw" else 0
         self.highest_stored = 0
 
+    def storage(self, seen):
+        if not self.dense:
+            future = self.active_sizes[self.seen] if self.seen < seen else 0
+            return self.used + future
+        retired = self.stats["final_issues"] // 3
+        live = 0
+        for phase, offsets in enumerate(self.offsets):
+            received = max(0, min(self.rows, seen - phase * self.rows))
+            if received > retired:
+                first, last = offsets[retired], offsets[received]
+                live += align(last, 32) - (first // 32) * 32
+        return live
+
     def observe_arena(self):
         super().observe_arena()
         pending_output = 512 if self.matrix and self.matrix[1].startswith("final-") else 0
-        live = self.used + self.normalize_bytes + self.output_bytes + pending_output + self.directory
+        retained = self.storage(self.seen) + self.directory
+        staging = 64 if self.dense else 0
+        live = (self.storage(self.seen + (self.source == "activation")) + self.directory + staging
+                + self.normalize_bytes + self.output_bytes + pending_output)
         if self.source:
             live += 6 * self.source_width()
-        if self.source == "activation":
-            live += self.active_sizes[self.seen]
         live += self.early_buffer
         if self.mode_name == "separate" and self.vector and self.vector[1] == "normal":
             live += ROW_BYTES
         self.arena_peak = max(live, self.arena_peak)
-        self.highest_stored = max(self.highest_stored, self.used + self.directory)
+        self.highest_stored = max(self.highest_stored, retained)
 
     def source_gelu(self, tick):
         if self.source != "activation-ready" or self.vector is not None:
@@ -90,7 +108,7 @@ class LosslessReplay(ProducerReplay):
         end, action, row = self.vector
         encode = -(-width // ENCODER_LANES) if self.mode_name != "raw" else 0
         write = -(-self.active_sizes[self.seen] // PORT)
-        extra = (encode + write) if self.charge else 0
+        extra = (encode + write + self.dense) if self.charge else 0
         self.stats["encoded_wait_ticks"] += extra
         self.stats["vector_ticks"] += extra
         self.vector = end + extra, action, row
@@ -108,7 +126,12 @@ class LosslessReplay(ProducerReplay):
     def decode_cycles(self, row):
         if not self.charge:
             return 0
-        cycles = -(-self.active_sizes[row] // PORT) - (-self.active_sizes[row + self.rows] // PORT)
+        cycles = 0
+        for phase, offsets in enumerate(self.offsets):
+            size = self.active_sizes[row + phase * self.rows]
+            if self.dense:
+                size = align(offsets[row + 1], 32) - (offsets[row] // 32) * 32
+            cycles += -(-size // PORT)
         if self.mode_name != "raw":
             if self.coded[row]:
                 cycles += -(-HEAD // ENCODER_LANES)
@@ -119,7 +142,7 @@ class LosslessReplay(ProducerReplay):
         return cycles
 
     def start_receiver(self, tick):
-        if (self.mode_name == "early" and self.scalar_ready and not self.decoded_first
+        if (self.prefetch and self.scalar_ready and not self.decoded_first
                 and self.vector is None and tick < self.scalar_ready):
             work = max(1, self.decode_cycles(0))
             if tick + work <= self.scalar_ready:
@@ -153,14 +176,15 @@ def main():
     args = parser.parse_args()
     archive = json.loads(PRIOR.read_bytes())
     traces = []
-    for block, alignment in product(range(3), (32, 256)):
+    for block, alignment in product(range(3), (1, 32, 256)):
         sizes, coded, digest = records(block, alignment)
         name = f"stages.0.blocks.{block}.mlp.grn.npz"
         path = (CAPTURE / name).relative_to(ROOT).as_posix()
         assert digest == archive["numerical"][block]["hashes"][path]
         options = {}
-        for mode, roots, charge in product(("raw", "packed", "separate", "early"), (2, 8), (False, True)):
-            if not charge and mode in ("separate", "early"):
+        modes = ("raw", "packed", "separate", "early") if alignment != 1 else ("dense", "dense-early")
+        for mode, roots, charge in product(modes, (2, 8), (False, True)):
+            if not charge and mode in ("separate", "early", "dense-early"):
                 continue
             model = LosslessReplay(sizes, coded, mode, 8, roots, charge)
             run = model.execute()
