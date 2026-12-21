@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | P2 | foundation | [2026-12-07-affine9-state-control.md](../../../2026-12-07-affine9-state-control.md) | Strong input precision with plain FP16 state is a necessary joint control | limits |
 | P2 | foundation | [2026-12-21-shared-dyadic-rounding](../../../statistics/2026-12-21-shared-dyadic-rounding/README.md) | Exact bit-state bounds preserve dependence between dyadic rounders of one source. | reviewed |
+| P2 | foundation | [2026-12-21-float-scale-witness](../../../statistics/2026-12-21-float-scale-witness/README.md) | The minimum coarse scale can force a BF16 witness onto a finer exact grid. The binary16 control retains both error extrema. | reviewed |
 | P3 | foundation | [2026-12-06-microscale-generative-sources.md](../../../2026-12-06-microscale-generative-sources.md) | Integer microfactors are useful in some source roles, not universal | title |
 | P3 | foundation | [2026-12-06-propagated-headroom.md](../../../2026-12-06-propagated-headroom.md) | Complete-decoder headroom controls: useful h1, but no universal winner | title |
 | P3 | foundation | [2026-12-06-refinement-error-components](../../../statistics/2026-12-06-refinement-error-components/README.md) | Four selected refinement regressions: finite error components | title |

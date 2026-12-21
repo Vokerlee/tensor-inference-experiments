@@ -1510,6 +1510,11 @@ checks exact simultaneous branch error from a single source word.
 Independent rounding intervals overestimate some finite cases,
 while the one-rounder bound is attained.
 
+[BF16 and FP16 scale witnesses](statistics/2026-12-21-float-scale-witness/README.md)
+condition a fine-grid rounding branch on a minimum covering scale.
+A required large BF16 value can be exactly on the fine grid,
+while FP16 retains both signs of the largest error.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
