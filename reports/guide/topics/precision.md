@@ -18,7 +18,7 @@ Choose the role first. The most useful entry points are marked P1. Historical la
 | application | [formats](precision/application-formats.md) | P1 |
 | application | [ltx](precision/application-ltx.md) | P1, P2, P3 |
 | application | [convnext](precision/application-convnext.md) | P2, P3 |
-| application | [grn](precision/application-grn.md) | P2, P3 |
+| application | [grn](precision/application-grn.md) | P1, P2, P3 |
 | application | [sana](precision/application-sana.md) | P2, P3 |
 | application | [sdxl](precision/application-sdxl.md) | P2 |
 | application | [dino](precision/application-dino.md) | P3 |
