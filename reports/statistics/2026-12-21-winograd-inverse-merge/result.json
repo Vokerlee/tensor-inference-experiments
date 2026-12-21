@@ -1,0 +1,99 @@
+{
+  "baseline": {
+    "period": 13,
+    "issues": 11,
+    "input_slots": 22,
+    "output_slots": 16,
+    "issue_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "output_ready_relative_ticks": [
+      7,
+      12,
+      14,
+      14
+    ],
+    "update_bank_peak": 1,
+    "egress_buffer_peak": 2,
+    "carried_lhs_half_slots": 0,
+    "return_delay": 3,
+    "prefetch_required": false
+  },
+  "merged_ready": [
+    7,
+    13,
+    15,
+    15
+  ],
+  "reachable_plane_witnesses": 9,
+  "minimum_first_corner_returns": 5,
+  "first_corner_write_ticks": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "conflicts": [
+    {
+      "tick": 7,
+      "bank": 0,
+      "updates": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "tick": 7,
+      "bank": 1,
+      "updates": [
+        [
+          1,
+          -1,
+          3
+        ],
+        [
+          1,
+          -1,
+          4
+        ]
+      ]
+    }
+  ],
+  "common_vector_adds": 1,
+  "output_slots": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "egress_buffer_peak": 2,
+  "reference_tiles": 8
+}
