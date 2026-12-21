@@ -1,0 +1,646 @@
+{
+  "cases": 56,
+  "rows": 896,
+  "active_half_blocks": 80640,
+  "known_zero_parents": 0,
+  "unresolved_zero_halves": 0,
+  "ambiguous_exponents": 2465,
+  "global_e4m3_envelope": [
+    -14,
+    -4
+  ],
+  "shared_context_shift_interval": [
+    -131,
+    113
+  ],
+  "half_block_tests": {
+    "16": {
+      "certified": 80640
+    },
+    "32": {
+      "certified": 80640
+    },
+    "64": {
+      "certified": 80640
+    }
+  },
+  "row_tests": {
+    "16": {
+      "certified": 896
+    },
+    "32": {
+      "certified": 896
+    },
+    "64": {
+      "certified": 896
+    }
+  },
+  "half_block_interval_histogram": [
+    [
+      -14,
+      -14,
+      135
+    ],
+    [
+      -14,
+      -13,
+      32
+    ],
+    [
+      -13,
+      -13,
+      4075
+    ],
+    [
+      -13,
+      -12,
+      349
+    ],
+    [
+      -12,
+      -12,
+      11671
+    ],
+    [
+      -12,
+      -11,
+      438
+    ],
+    [
+      -11,
+      -11,
+      15665
+    ],
+    [
+      -11,
+      -10,
+      558
+    ],
+    [
+      -10,
+      -10,
+      18521
+    ],
+    [
+      -10,
+      -9,
+      592
+    ],
+    [
+      -9,
+      -9,
+      16091
+    ],
+    [
+      -9,
+      -8,
+      328
+    ],
+    [
+      -8,
+      -8,
+      7933
+    ],
+    [
+      -8,
+      -7,
+      127
+    ],
+    [
+      -7,
+      -7,
+      3003
+    ],
+    [
+      -7,
+      -6,
+      31
+    ],
+    [
+      -6,
+      -6,
+      884
+    ],
+    [
+      -6,
+      -5,
+      10
+    ],
+    [
+      -5,
+      -5,
+      185
+    ],
+    [
+      -4,
+      -4,
+      12
+    ]
+  ],
+  "per_case": [
+    {
+      "case": "call000-block00",
+      "global_envelope": [
+        -14,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call001-block01",
+      "global_envelope": [
+        -14,
+        -9
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call002-block02",
+      "global_envelope": [
+        -14,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call003-block03",
+      "global_envelope": [
+        -14,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call004-block04",
+      "global_envelope": [
+        -14,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call005-block05",
+      "global_envelope": [
+        -13,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call006-block06",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call007-block07",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call008-block08",
+      "global_envelope": [
+        -13,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call009-block09",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call010-block10",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call011-block11",
+      "global_envelope": [
+        -12,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call012-block12",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call013-block13",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call014-block14",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call015-block15",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call016-block16",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call017-block17",
+      "global_envelope": [
+        -12,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call018-block18",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call019-block19",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call020-block20",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call021-block21",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call022-block22",
+      "global_envelope": [
+        -11,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call023-block23",
+      "global_envelope": [
+        -11,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call024-block24",
+      "global_envelope": [
+        -10,
+        -4
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call025-block25",
+      "global_envelope": [
+        -9,
+        -4
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call026-block26",
+      "global_envelope": [
+        -10,
+        -4
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call027-block27",
+      "global_envelope": [
+        -11,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call028-block00",
+      "global_envelope": [
+        -14,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call029-block01",
+      "global_envelope": [
+        -14,
+        -10
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call030-block02",
+      "global_envelope": [
+        -14,
+        -9
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call031-block03",
+      "global_envelope": [
+        -14,
+        -9
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call032-block04",
+      "global_envelope": [
+        -14,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call033-block05",
+      "global_envelope": [
+        -14,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call034-block06",
+      "global_envelope": [
+        -13,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call035-block07",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call036-block08",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call037-block09",
+      "global_envelope": [
+        -13,
+        -8
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call038-block10",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call039-block11",
+      "global_envelope": [
+        -13,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call040-block12",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call041-block13",
+      "global_envelope": [
+        -13,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call042-block14",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call043-block15",
+      "global_envelope": [
+        -12,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call044-block16",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call045-block17",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call046-block18",
+      "global_envelope": [
+        -12,
+        -7
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call047-block19",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call048-block20",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call049-block21",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call050-block22",
+      "global_envelope": [
+        -11,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call051-block23",
+      "global_envelope": [
+        -11,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call052-block24",
+      "global_envelope": [
+        -11,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call053-block25",
+      "global_envelope": [
+        -10,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call054-block26",
+      "global_envelope": [
+        -10,
+        -5
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    },
+    {
+      "case": "call055-block27",
+      "global_envelope": [
+        -12,
+        -6
+      ],
+      "known_zero_parents": 0,
+      "possible_zero_halves": 0
+    }
+  ]
+}
