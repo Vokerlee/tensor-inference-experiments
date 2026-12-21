@@ -539,6 +539,10 @@ at the original local cap and pays for the side read.
 reuses the late-reader calendar and delays capture to certificate completion.
 Ordinary staging exceeds the local cap on accept, and late capture or a
 resident fallback misses the raw deadline on reject.
+[GRN forwarding on existing reads](statistics/2026-12-21-grn-read-forwarding/README.md)
+prices an exact-data fork and its FIFO without moving the original
+port calendar. Producer forwarding removes two port beats. Forwarding
+at a late shared-port read needs more local staging.
 
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to
