@@ -75,7 +75,7 @@ class LosslessReplay(ProducerReplay):
             self.active_sizes[index] = 0
             self.coded[index] = False
         self.dense = mode.startswith("dense")
-        self.prefetch = mode in ("early", "dense-early", "selective-early")
+        self.prefetch = mode in ("early", "dense-early", "selective-early", "selective-inplace")
         self.selective = mode.startswith("selective")
         self.dense |= self.selective
         packed = [size if present or not self.selective else 0
@@ -183,6 +183,9 @@ class LosslessReplay(ProducerReplay):
         super().start_receiver(tick)
 
     def vector_start(self, tick, action, row, work):
+        if action == "normal" and self.decoded_first and row == 0 and self.mode_name == "selective-inplace":
+            assert self.normalize_bytes == self.early_buffer == ROW_BYTES
+            self.early_buffer = 0
         if action == "normal" and not (self.decoded_first and row == 0):
             cycles = self.decode_cycles(row)
             self.stats["decode_ticks"] += cycles

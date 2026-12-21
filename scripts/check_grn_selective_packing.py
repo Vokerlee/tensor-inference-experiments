@@ -29,7 +29,7 @@ def packing_bound(sizes, raw, target):
 def suffix_menu(sizes, raw):
     """Select fixed suffix lengths without deciding which actual rows are favorable."""
     rows = len(sizes) // 2
-    for head, tail in product(range(rows + 1), repeat=2):
+    for head, tail in product(range(rows - 1), repeat=2):
         mask = [i >= rows - length for length in (head, tail) for i in range(rows)]
         usage = 0
         for phase in (0, 1):
@@ -45,27 +45,40 @@ def suffix_menu(sizes, raw):
 
 
 def budget_spill(sizes, raw, mask):
-    """Reserve each arriving record, spilling if its local reservation cannot fit."""
+    """Admit each arrived record without borrowing capacity from later inputs."""
     rows = len(sizes) // 2
-    # Cover source scratch, normalized row, one output, an early-decode row
-    # and both possible end-line losses. Nothing downstream is needed to admit.
-    spare = 6 * 256 + ROW_BYTES * 2 + 512 + 64 + 64 + 2 * len(raw)
-    remaining = BUDGET - spare
+    assert not any(mask[i] for i in (0, 1, rows, rows + 1))
+    fixed = 64 + 2 * len(raw)
+    packed = [0, 0]
+    raw_live = 0
     spills = []
     for i, (narrow, wide, selected) in enumerate(zip(sizes, raw, mask, strict=True)):
-        cost = narrow if selected else wide
-        if cost <= remaining:
-            remaining -= cost
+        phase, row = divmod(i, rows)
+        # Keep the first two whole rows local after the barrier. Their 1,536 B
+        # pay for both outstanding output leases as they are retired.
+        due_raw = 2 * TAIL_BYTES if phase == 0 else max(0, 1 - row) * TAIL_BYTES
+        workspace = 6 * 256 if phase == 0 else ROW_BYTES
+        compact = selected and narrow < wide
+        payload = narrow if compact else wide
+        next_packed = packed.copy()
+        next_packed[phase] += payload if compact else 0
+        next_raw = raw_live + (0 if compact else payload)
+        live = next_raw + sum(align(end, 32) for end in next_packed)
+        if fixed + live + due_raw + workspace <= BUDGET:
+            raw_live = next_raw
+            packed = next_packed
         else:
+            assert row >= 2
             spills.append(i)
-    assert rows * 2 == len(raw)
     return spills
 
 
 def execute(sizes, raw, mask, mode, *, spills=(), root=2):
-    run = LosslessReplay(sizes, [s < w for s, w in zip(sizes, raw, strict=True)],
-                         mode, 8, root, True, mask=mask, spill_indices=spills).execute()
-    return dict(run, spill_bytes=2 * sum(raw[i] for i in spills), spill_count=len(spills))
+    model = LosslessReplay(sizes, [s < w for s, w in zip(sizes, raw, strict=True)],
+                           mode, 8, root, True, mask=mask, spill_indices=spills)
+    run = model.execute()
+    return dict(run, spill_bytes=2 * sum(raw[i] for i in spills), spill_count=len(spills),
+                early_decode=model.decoded_first)
 
 
 def main():
@@ -81,18 +94,23 @@ def main():
     results = []
     for source in sources:
         sizes = source["sizes"]
-        paid_raw = 2572
-        # Preserve normal service and grant zero decode overhead or port stalls.
+        assert all(align(size, 256) == wide for size, wide in zip(sizes, raw, strict=True))
+        packed_ref = source["traces"]["dense-early/2/1"]
+        parent = LosslessReplay(sizes, [True] * len(sizes), "dense-early", 8, 2, True).execute()
+        assert all(parent[key] == packed_ref[key] for key in ("first_full", "finish", "peak"))
+        paid_raw = execute(raw, raw, [False] * len(sizes), "raw")
+        # Give away the first row's three destination reads as well as decode.
+        free_first_read = ROW_BYTES // 256
         serial = packing_bound(sizes, raw, target)
         guard = budget_spill(sizes, raw, choice[-1])
         trials = {mode: execute(sizes, raw, choice[-1], mode)
-                  for mode in ("selective", "selective-early")}
-        fallback = execute(sizes, raw, choice[-1], "selective", spills=guard)
+                  for mode in ("selective", "selective-early", "selective-inplace")}
+        fallback = execute(sizes, raw, choice[-1], "selective-inplace", spills=guard)
         stress = budget_spill(raw, raw, choice[-1])
-        stress_fallback = execute(raw, raw, choice[-1], "selective", spills=stress)
+        stress_fallback = execute(raw, raw, choice[-1], "selective-inplace", spills=stress)
         assert fallback["peak"] <= BUDGET and stress_fallback["peak"] <= BUDGET
         results.append(dict(block=source["block"], minimum_encoder_ticks=serial,
-                            optimistic_first_output=paid_raw + serial,
+                            optimistic_first_output=paid_raw["first_full"] + serial - free_first_read,
                             frozen=trials, fallback=fallback, raw_size_stress=stress_fallback))
     args.output.write_text(json.dumps(dict(archive_sha256=sha256(blob).hexdigest(),
                                            cap=BUDGET, training_choice=choice[:4],
