@@ -1,0 +1,1052 @@
+{
+  "rows": 36,
+  "layers": [
+    {
+      "block": 0,
+      "comparisons": {
+        "64": {
+          "archive_precision": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              2,
+              3
+            ]
+          },
+          "tuned_precision": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              2,
+              3
+            ]
+          },
+          "implicit_zero": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              2,
+              3
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              2,
+              3
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "128": {
+          "archive_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "tuned_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "implicit_zero": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "256": {
+          "archive_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "tuned_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "implicit_zero": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "comparisons": {
+        "64": {
+          "archive_precision": {
+            "issues": 24,
+            "rhs_groups": 6,
+            "row_costs": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "tuned_precision": {
+            "issues": 24,
+            "rhs_groups": 6,
+            "row_costs": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "implicit_zero": {
+            "issues": 24,
+            "rhs_groups": 6,
+            "row_costs": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 24,
+            "rhs_groups": 6,
+            "row_costs": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "fixed_joint": {
+            "issues": 24
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "128": {
+          "archive_precision": {
+            "issues": 28,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "tuned_precision": {
+            "issues": 28,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "implicit_zero": {
+            "issues": 28,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 28,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "256": {
+          "archive_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "tuned_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "implicit_zero": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "comparisons": {
+        "64": {
+          "archive_precision": {
+            "issues": 26,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "tuned_precision": {
+            "issues": 26,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "implicit_zero": {
+            "issues": 26,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 26,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "128": {
+          "archive_precision": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2
+            ]
+          },
+          "tuned_precision": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2
+            ]
+          },
+          "implicit_zero": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 30,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        },
+        "256": {
+          "archive_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "tuned_precision": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "implicit_zero": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "mask_only": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "joint": {
+            "issues": 36,
+            "rhs_groups": 6,
+            "row_costs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "fixed_joint": {
+            "issues": 36
+          },
+          "joint_bound_exact_ref": {
+            "issues": 36
+          },
+          "joint_bound_causal": {
+            "issues": 36
+          },
+          "rows_improved_vs_tuned_precision": 0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "64": {
+      "archive_precision": {
+        "issues": 80,
+        "rhs_groups": 18
+      },
+      "tuned_precision": {
+        "issues": 80,
+        "rhs_groups": 18
+      },
+      "implicit_zero": {
+        "issues": 80,
+        "rhs_groups": 18
+      },
+      "mask_only": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "joint": {
+        "issues": 80,
+        "rhs_groups": 18
+      },
+      "fixed_joint": {
+        "issues": 96
+      },
+      "joint_bound_exact_ref": {
+        "issues": 108
+      },
+      "joint_bound_causal": {
+        "issues": 108
+      },
+      "rows_improved_vs_tuned_precision": 0
+    },
+    "128": {
+      "archive_precision": {
+        "issues": 94,
+        "rhs_groups": 18
+      },
+      "tuned_precision": {
+        "issues": 94,
+        "rhs_groups": 18
+      },
+      "implicit_zero": {
+        "issues": 94,
+        "rhs_groups": 18
+      },
+      "mask_only": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "joint": {
+        "issues": 94,
+        "rhs_groups": 18
+      },
+      "fixed_joint": {
+        "issues": 108
+      },
+      "joint_bound_exact_ref": {
+        "issues": 108
+      },
+      "joint_bound_causal": {
+        "issues": 108
+      },
+      "rows_improved_vs_tuned_precision": 0
+    },
+    "256": {
+      "archive_precision": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "tuned_precision": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "implicit_zero": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "mask_only": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "joint": {
+        "issues": 108,
+        "rhs_groups": 18
+      },
+      "fixed_joint": {
+        "issues": 108
+      },
+      "joint_bound_exact_ref": {
+        "issues": 108
+      },
+      "joint_bound_causal": {
+        "issues": 108
+      },
+      "rows_improved_vs_tuned_precision": 0
+    }
+  },
+  "input_sha256": {
+    "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b",
+    "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c",
+    "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250",
+    "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6",
+    "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024",
+    "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853",
+    "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7",
+    "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd"
+  },
+  "minimum_mask_relative_squared_error": [
+    347171079781684261615932491243227252024831941,
+    14538799870564326073184715493343945121319514053
+  ],
+  "reference_issue_count": 108,
+  "reference_prepared_rhs_groups": 18
+}
