@@ -1529,6 +1529,11 @@ restore separate rounding with two phase bits in one exact FP32
 integer. The existing update calendar only matches if phase
 decoding fits its service or all returns are delayed together.
 
+[Shared phase in integer Winograd](statistics/2026-12-21-winograd-joint-phase/README.md)
+uses the actual scaled integer transform constraints. The paired
+returns and one bit recover separate rounding through a correction
+at at most one spatial corner per lane.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements

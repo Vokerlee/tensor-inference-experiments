@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | P2 | foundation | [2026-12-21-winograd-inverse-guards](../../../statistics/2026-12-21-winograd-inverse-guards/README.md) | Enumerate exact inverse guard states and phase information missing from fused output forms. | reviewed |
 | P2 | foundation | [2026-12-21-winograd-phase-return](../../../statistics/2026-12-21-winograd-phase-return/README.md) | Two rounding phase bits fit in the integer binary32 return, subject to tap and inverse service. | reviewed |
+| P2 | foundation | [2026-12-21-winograd-joint-phase](../../../statistics/2026-12-21-winograd-joint-phase/README.md) | Raw integer Winograd transforms constrain phases so that one necessary bit restores separate rounding. | reviewed |
 | P3 | foundation | [2026-12-16-conv-aligned-capacity](../../../statistics/2026-12-16-conv-aligned-capacity/README.md) | Finite buffer sizing for hardware convolution | title |
 | P3 | foundation | [2026-12-16-conv-credit-cycle-bound](../../../statistics/2026-12-16-conv-credit-cycle-bound/README.md) | Hardware throughput bounds for implicit im2col and Winograd | title |
 | P3 | foundation | [2026-12-16-conv-finite-format](../../../statistics/2026-12-16-conv-finite-format/README.md) | Finite-precision hardware paths for convolution | title |
