@@ -1515,6 +1515,11 @@ condition a fine-grid rounding branch on a minimum covering scale.
 A required large BF16 value can be exactly on the fine grid,
 while FP16 retains both signs of the largest error.
 
+[GRN alignment counts](statistics/2026-12-21-grn-alignment-counts/README.md)
+compare one witness, cheap exponent counts and exact position masks
+on archived FC2 weights. Counting alone recovers little of the
+possible improvement in the linear receiver bound.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
