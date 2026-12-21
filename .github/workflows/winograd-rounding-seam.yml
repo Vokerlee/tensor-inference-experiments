@@ -1,0 +1,41 @@
+name: Winograd K seam rounding checks
+run-name: Winograd K seam rounding checks at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/winograd-rounding-seam-*
+
+permissions:
+    contents: read
+
+jobs:
+    rounding-seam:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/winograd-rounding-seam.yml
+                      /scripts/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Check seam rounding, local egress and fallback
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  mkdir -p results/winograd-rounding-seam
+                  /usr/bin/time -v timeout 120s python -B scripts/check_winograd_rounding_seam.py \
+                      --output results/winograd-rounding-seam/result.json
+            - name: Preserve the evidence
+              run: |
+                  git rev-parse HEAD
+                  sha256sum scripts/check_winograd_rounding_seam.py results/winograd-rounding-seam/result.json
+                  python -B scripts/research_log_capsule.py results/winograd-rounding-seam
