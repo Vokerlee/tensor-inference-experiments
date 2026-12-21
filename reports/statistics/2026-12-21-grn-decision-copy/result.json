@@ -1,0 +1,3237 @@
+{
+  "arena": 49408,
+  "rows": [
+    {
+      "block": 0,
+      "switch": 0,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2361,
+        "finish": 4221,
+        "decision": 75,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "switch": 0,
+      "recipe": "int8+int8",
+      "accepted": true,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2361,
+        "finish": 4221,
+        "decision": 75,
+        "physical_peak": 49408,
+        "committed": [
+          "int8+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "switch": 8,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2369,
+        "finish": 4229,
+        "decision": 83,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "switch": 8,
+      "recipe": "int8+int8",
+      "accepted": true,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2369,
+        "finish": 4229,
+        "decision": 83,
+        "physical_peak": 49408,
+        "committed": [
+          "int8+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "int8+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "switch": 0,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2361,
+        "finish": 4221,
+        "decision": 75,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "switch": 0,
+      "recipe": "int8+int8",
+      "accepted": false,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": 73,
+        "physical_peak": 49408,
+        "committed": [
+          "raw-bf16"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2379,
+          "finish": 4239,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2375,
+          "finish": 4238,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": null,
+          "backing_bytes": 0,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 0,
+            "finish": 3
+          },
+          "delta_from_raw": {
+            "first_full": 0,
+            "finish": 3
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2379,
+          "finish": 4239,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "switch": 8,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2369,
+        "finish": 4229,
+        "decision": 83,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "switch": 8,
+      "recipe": "int8+int8",
+      "accepted": false,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": 81,
+        "physical_peak": 49408,
+        "committed": [
+          "raw-bf16"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2387,
+          "finish": 4247,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2383,
+          "finish": 4246,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": null,
+          "backing_bytes": 0,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 0,
+            "finish": 3
+          },
+          "delta_from_raw": {
+            "first_full": 0,
+            "finish": 3
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2387,
+          "finish": 4247,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "switch": 0,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2361,
+        "finish": 4221,
+        "decision": 75,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2365,
+          "finish": 4225,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2345,
+              2347,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "switch": 0,
+      "recipe": "int8+int8",
+      "accepted": false,
+      "reader": [
+        2403,
+        2405
+      ],
+      "early": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": 73,
+        "physical_peak": 49408,
+        "committed": [
+          "raw-bf16"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "raw": {
+        "first_full": 2375,
+        "finish": 4235,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2405
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2379,
+          "finish": 4239,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2375,
+          "finish": 4238,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": null,
+          "backing_bytes": 0,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 0,
+            "finish": 3
+          },
+          "delta_from_raw": {
+            "first_full": 0,
+            "finish": 3
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2379,
+          "finish": 4239,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2341,
+          "capture": [
+            2341,
+            2345
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2331,
+              2335,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2341,
+              2345,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "switch": 8,
+      "recipe": "bf16+int8",
+      "accepted": true,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2369,
+        "finish": 4229,
+        "decision": 83,
+        "physical_peak": 49408,
+        "committed": [
+          "bf16+int8"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "record-write": 2,
+          "final-tail-read": 63,
+          "merge-read": 2,
+          "final-head-read": 124
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49664,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0,
+            "capture_staging": 256
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2373,
+          "finish": 4233,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "bf16+int8"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "record-write": 2,
+            "final-tail-read": 63,
+            "merge-read": 2,
+            "final-head-read": 124
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ],
+            [
+              2353,
+              2355,
+              2,
+              "record-write",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": -10,
+            "finish": -10
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "switch": 8,
+      "recipe": "int8+int8",
+      "accepted": false,
+      "reader": [
+        2411,
+        2413
+      ],
+      "early": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": 81,
+        "physical_peak": 49408,
+        "committed": [
+          "raw-bf16"
+        ],
+        "port_lines": {
+          "late-head-capture": 4,
+          "projection-read": 4,
+          "projection-write": 4,
+          "certificate-read": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 0,
+          "projected_pair": 1024,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": 2268,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "raw": {
+        "first_full": 2383,
+        "finish": 4243,
+        "decision": null,
+        "physical_peak": 49152,
+        "committed": [],
+        "port_lines": {
+          "late-head-capture": 4,
+          "final-tail-read": 63,
+          "final-head-read": 126
+        },
+        "peak_detail": {
+          "records": 48384,
+          "normalization": 768,
+          "projected_pair": 0,
+          "output": 0,
+          "pending_return": 0,
+          "source_scratch": 0,
+          "pending_copy": 0,
+          "pending_merge": 0
+        },
+        "first_attempt": null,
+        "backing_reservation": 512,
+        "capture": [
+          24,
+          28
+        ],
+        "reader_complete": 2413
+      },
+      "outcomes": {
+        "decision-local": {
+          "first_full": 2387,
+          "finish": 4247,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        },
+        "accept-only-local": {
+          "first_full": 2383,
+          "finish": 4246,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": null,
+          "backing_bytes": 0,
+          "dedicated_staging_bytes": 0,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 0,
+            "finish": 3
+          },
+          "delta_from_raw": {
+            "first_full": 0,
+            "finish": 3
+          }
+        },
+        "decision-dedicated": {
+          "first_full": 2387,
+          "finish": 4247,
+          "physical_peak": 49408,
+          "peak_detail": {
+            "records": 48384,
+            "normalization": 0,
+            "projected_pair": 1024,
+            "output": 0,
+            "pending_return": 0,
+            "source_scratch": 0,
+            "pending_copy": 0,
+            "pending_merge": 0
+          },
+          "committed": [
+            "raw-bf16"
+          ],
+          "port_lines": {
+            "projection-read": 4,
+            "projection-write": 4,
+            "certificate-read": 4,
+            "late-head-capture": 4,
+            "final-tail-read": 63,
+            "final-head-read": 126
+          },
+          "source_done": 2268,
+          "scalar_ready": 2341,
+          "numeric_ready": 2349,
+          "capture": [
+            2349,
+            2353
+          ],
+          "backing_bytes": 512,
+          "dedicated_staging_bytes": 256,
+          "relevant_transfers": [
+            [
+              2339,
+              2343,
+              4,
+              "certificate-read",
+              0
+            ],
+            [
+              2349,
+              2353,
+              4,
+              "late-head-capture",
+              0
+            ]
+          ],
+          "delta_from_early": {
+            "first_full": 4,
+            "finish": 4
+          },
+          "delta_from_raw": {
+            "first_full": 4,
+            "finish": 4
+          }
+        }
+      }
+    }
+  ],
+  "input_sha256": [
+    "a5c394b5b7f10f420912076af85dd22c19927a264419e89b27ae83557fe5ac57",
+    "dcb81c7fc812a0973a7e75891d31c9ec92f85fedb4c862608c045d4e6fee8a26"
+  ]
+}

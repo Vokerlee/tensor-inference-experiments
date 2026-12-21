@@ -535,6 +535,10 @@ checks an independent user of the original BF16 head. Keeping it
 resident changes both accepted storage and the rejected final
 deadline. Early capture to backing restores both protected paths
 at the original local cap and pays for the side read.
+[Conditional GRN head capture](statistics/2026-12-21-grn-decision-copy/README.md)
+reuses the late-reader calendar and delays capture to certificate completion.
+Ordinary staging exceeds the local cap on accept, and late capture or a
+resident fallback misses the raw deadline on reject.
 
 [Repeated feedback precision](statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
 uses ordered archived ConvNeXt FC2 and long-K Wan operands to
