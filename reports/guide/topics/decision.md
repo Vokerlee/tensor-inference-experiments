@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** The identity and arrival time of a hint matter. Changing the receiver changed the best bit in a finite example. Late reader disclosure also changed feasible storage in LTX.
+
+**Limit.** Both examples specify when the hint arrives. A runtime advantage needs a timely source and a paid delivery path.
+
+**Evidence.** [panel hint receiver](../../statistics/2026-12-19-panel-hint-receiver/README.md) · [ltx disclosed reader frontier](../../statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

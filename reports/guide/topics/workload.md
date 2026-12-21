@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** A reusable address depends on the last physical capture. Overlapping Wan windows keep words live after the first capture, limiting transfer of a direct LTX release rule.
+
+**Limit.** Identify every later reader before transferring an overwrite rule between workloads.
+
+**Evidence.** [ltx direct ring capture](../../statistics/2026-12-20-ltx-direct-ring-capture/README.md) · [wan last capture release](../../statistics/2026-12-20-wan-last-capture-release/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |
