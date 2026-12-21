@@ -1,5 +1,7 @@
 # Tensor Inference Experiments
 
+[Find a result by topic, role and reading priority](reports/guide/README.md) · [Add evidence](reports/README.md#adding-a-report)
+
 Reproducible inference experiments: model adapters, data pipelines, evaluation,
 and automated report generation.
 

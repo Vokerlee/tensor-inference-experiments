@@ -4,6 +4,8 @@ on:
         paths:
             - "reports/**"
             - "scripts/report_catalogue.py"
+            - "scripts/find_reports.py"
+            - "tests/test_find_reports.py"
             - ".github/workflows/report-catalogue.yml"
 permissions:
     contents: read
@@ -14,8 +16,20 @@ jobs:
             - uses: actions/checkout@v4
               with:
                   persist-credentials: false
+                  fetch-depth: 2
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /scripts/report_catalogue.py
+                      /scripts/find_reports.py
+                      /tests/test_find_reports.py
                       /reports/**/*.md
+            - run: python3 -m unittest discover -s tests -p test_find_reports.py
             - run: python3 scripts/report_catalogue.py --check
+            - name: Require reviewed entries on subsequent changes
+              env:
+                  BASE: ${{ github.event.pull_request.base.sha }}
+              run: |
+                  git cat-file -e "$BASE^{commit}"
+                  if git cat-file -e "$BASE:reports/guide/README.md" 2>/dev/null; then
+                      python3 scripts/find_reports.py --review-since "$BASE"
+                  fi

@@ -1,6 +1,6 @@
 # How the experiments connect
 
-[All records by date](catalogue/README.md) · [Earlier negative results](limitations-and-negative-results.md)
+[Five-result queries](guide/README.md#small-queries) · [All records by date](catalogue/README.md) · [Earlier negative results](limitations-and-negative-results.md)
 
 Start with the question the comparison answers. Each row says what the next
 test keeps or changes. A shared capture can isolate a change but contributes
