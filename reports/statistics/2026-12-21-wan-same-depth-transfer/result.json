@@ -1,0 +1,227 @@
+{
+  "captures": [
+    "reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201",
+    "reports/statistics/2026-12-01-wan-temporal-controls/wan-real-video-capture-20261201"
+  ],
+  "frame_sha256": [
+    "3a342b92103d4bd1758c93b3af01ede7734e4e251c316576206e95766cebfce1",
+    "fe476ecef732208e7f6574a46d547f38e7c22f80233044b81956b9837ab75e52"
+  ],
+  "weight_sha256": "9eb2fdf16e53fc3ce834f21c9f9bafb58061585ce2ff1ebee2520e08ccd4969f",
+  "prior_case_sha256": "bdfa777460e1fbfb429150b91a1ab008a9d340e003b699a43454ee8e34f98f3c",
+  "menu_size": 8,
+  "verified_original_cases": 2,
+  "results": [
+    {
+      "call": 60,
+      "layer": 14,
+      "temporal_pair": 0,
+      "position": 0,
+      "cache_depth": 1,
+      "address_input_sha256": [
+        "3da6897bb56b22474df7a9355fb1b42522194bbbf680d6f9b934f4ecc2ff6e10",
+        "366e2f05553d6f9e46da2c73295627cad00760022d43efdbc97ddf23415f1929"
+      ],
+      "comparisons": [
+        {
+          "contract": "local",
+          "divisor": 256,
+          "target": 121,
+          "fixed": {
+            "mask": "",
+            "finish": 121,
+            "deadline": 121,
+            "bytes": 27648,
+            "peak": 14336,
+            "allowed": true
+          },
+          "paid_oracle": [
+            {
+              "mask": "45,46,47,48,49,50,51,52,53",
+              "finish": 112,
+              "deadline": 121,
+              "bytes": 25344,
+              "peak": 14336,
+              "allowed": true
+            },
+            {
+              "mask": "",
+              "finish": 121,
+              "deadline": 121,
+              "bytes": 27648,
+              "peak": 14336,
+              "allowed": true
+            }
+          ],
+          "raw": 121,
+          "per_input_static_support": [
+            [
+              "",
+              "45,46,47,48,49,50,51,52,53",
+              "46,47,48,49,50,51,52,53",
+              "49,50,51,52,53",
+              "52,53",
+              "53"
+            ],
+            [
+              ""
+            ]
+          ],
+          "common_static_support": [
+            ""
+          ]
+        },
+        {
+          "contract": "all",
+          "divisor": 32,
+          "target": 117,
+          "fixed": {
+            "mask": "50,51,52,53",
+            "finish": 117,
+            "deadline": 121,
+            "bytes": 26624,
+            "peak": 14336,
+            "allowed": true
+          },
+          "paid_oracle": [
+            {
+              "mask": "50,51,52,53",
+              "finish": 117,
+              "deadline": 121,
+              "bytes": 26624,
+              "peak": 14336,
+              "allowed": true
+            },
+            {
+              "mask": "42,43,44,45,46,47,48,49,50,51,52,53",
+              "finish": 109,
+              "deadline": 121,
+              "bytes": 24576,
+              "peak": 14336,
+              "allowed": true
+            }
+          ],
+          "raw": 121,
+          "per_input_static_support": [
+            [
+              "50,51,52,53"
+            ],
+            [
+              "42,43,44,45,46,47,48,49,50,51,52,53",
+              "45,46,47,48,49,50,51,52,53",
+              "46,47,48,49,50,51,52,53",
+              "49,50,51,52,53",
+              "50,51,52,53"
+            ]
+          ],
+          "common_static_support": [
+            "50,51,52,53"
+          ]
+        }
+      ]
+    },
+    {
+      "call": 94,
+      "layer": 14,
+      "temporal_pair": 0,
+      "position": 0,
+      "cache_depth": 2,
+      "address_input_sha256": [
+        "df3d7e183352488252fd8bacd76d66b13937d0aea33395746f58e66442f925a2",
+        "843ecaa178e36eb89467f13656ccf8089696615c5d4e4b4d7f1f71cb21f9aff6"
+      ],
+      "comparisons": [
+        {
+          "contract": "local",
+          "divisor": 256,
+          "target": 121,
+          "fixed": {
+            "mask": "",
+            "finish": 121,
+            "deadline": 121,
+            "bytes": 27648,
+            "peak": 14336,
+            "allowed": true
+          },
+          "paid_oracle": [
+            {
+              "mask": "50,51,52,53",
+              "finish": 117,
+              "deadline": 121,
+              "bytes": 26624,
+              "peak": 14336,
+              "allowed": true
+            },
+            {
+              "mask": "",
+              "finish": 121,
+              "deadline": 121,
+              "bytes": 27648,
+              "peak": 14336,
+              "allowed": true
+            }
+          ],
+          "raw": 121,
+          "per_input_static_support": [
+            [
+              "",
+              "50,51,52,53",
+              "52,53",
+              "53"
+            ],
+            [
+              ""
+            ]
+          ],
+          "common_static_support": [
+            ""
+          ]
+        },
+        {
+          "contract": "all",
+          "divisor": 32,
+          "target": 121,
+          "fixed": {
+            "mask": "",
+            "finish": 121,
+            "deadline": 121,
+            "bytes": 27648,
+            "peak": 14336,
+            "allowed": true
+          },
+          "paid_oracle": [
+            {
+              "mask": "53",
+              "finish": 120,
+              "deadline": 121,
+              "bytes": 27392,
+              "peak": 14336,
+              "allowed": true
+            },
+            {
+              "mask": "",
+              "finish": 121,
+              "deadline": 121,
+              "bytes": 27648,
+              "peak": 14336,
+              "allowed": true
+            }
+          ],
+          "raw": 121,
+          "per_input_static_support": [
+            [
+              "",
+              "53"
+            ],
+            [
+              ""
+            ]
+          ],
+          "common_static_support": [
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}
