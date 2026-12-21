@@ -90,6 +90,12 @@ dense correction, all 162 K128 halves require service even with arbitrary
 scales per half-column. The hybrid needs 81 issue units per layer against
 54 for wide execution, before adding scaling or transfers.
 
+[Independent same-depth Wan inputs](statistics/2026-12-21-wan-same-depth-transfer/README.md)
+repeat the original conflict site on a second clip at each
+of two unchanged depth descriptors. Every tested common
+deadline still has a fixed mask at paid oracle worst time.
+Separate per-input deadlines retain a smaller opportunity.
+
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
 the same RMSNorm cut. Whole-source waiting preserves some summed-tick gains

@@ -16,6 +16,7 @@
 | P2 | application | [2026-12-20-wan-prefix-work-bound](../../../statistics/2026-12-20-wan-prefix-work-bound/README.md) | Screening common Wan prefixes by compulsory work | comparison |
 | P2 | application | [2026-12-20-wan-second-frame-guard](../../../statistics/2026-12-20-wan-second-frame-guard/README.md) | Placing the observer before the packing deadline | comparison |
 | P2 | application | [2026-12-20-wan-staged-admission](../../../statistics/2026-12-20-wan-staged-admission/README.md) | Staged allocation at one Wan intake | comparison |
+| P2 | application | [2026-12-21-wan-same-depth-transfer](../../../statistics/2026-12-21-wan-same-depth-transfer/README.md) | Independent clips with the same early metadata share a fixed mask at every tested common target. | reviewed |
 | P3 | application | [2026-12-01-wan-bear-bounded-correction](../../../statistics/2026-12-01-wan-bear-bounded-correction/README.md) | Weak capped transform-correction screen: bear | title |
 | P3 | application | [2026-12-01-wan-bear-encoded-frame-history](../../../statistics/2026-12-01-wan-bear-encoded-frame-history/README.md) | Complete encoded causal history: bear | title |
 | P3 | application | [2026-12-01-wan-bear-header-source.md](../../../2026-12-01-wan-bear-header-source.md) | Header-only precision controller: bear | title |
