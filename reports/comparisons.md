@@ -7,6 +7,12 @@ test keeps or changes. A shared capture can isolate a change but contributes
 only one source of inputs. Use the linked report for commands, data identity
 and the exact baseline.
 
+## Can a lower precision pay for its correction?
+
+| Comparison | What it isolates |
+|---|---|
+| [GRN gain placement](statistics/2026-12-04-grn-gain-placement/README.md) · [Correction budget](statistics/2026-12-22-grn-precision-crossover/README.md) | At matched INT8 output error, contrast the cost of retaining two factors before and after the same narrowing projection. Even freely chosen BF16 rows cannot rescue most input placements. |
+
 ## Can better information save matrix issues or waiting time?
 
 | Comparison | What it isolates |
