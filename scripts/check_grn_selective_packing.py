@@ -81,6 +81,22 @@ def execute(sizes, raw, mask, mode, *, spills=(), root=2):
                 early_decode=model.decoded_first)
 
 
+def raw_backing_controls(raw, rate):
+    rows = len(raw) // 2
+    excess = sum(raw) + ROW_BYTES - BUDGET
+    choices = []
+    for heads in range(excess // HEAD_BYTES + 1):
+        tails = -(-(excess - heads * HEAD_BYTES) // TAIL_BYTES)
+        indices = [*range(rows - heads, rows), *range(2 * rows - tails, 2 * rows)]
+        model = LosslessReplay(raw, [False] * len(raw), "raw", 8, 2, True,
+                               backing=rate, spill_indices=indices, prefetch_raw=True)
+        run = model.execute()
+        assert run["peak"] <= BUDGET
+        choices.append(dict(run, heads_spilled=heads, tails_spilled=tails,
+                            spill_bytes=2 * sum(raw[i] for i in indices)))
+    return min(choices, key=lambda row: (row["first_full"], row["finish"], row["spill_bytes"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -114,7 +130,8 @@ def main():
                             frozen=trials, fallback=fallback, raw_size_stress=stress_fallback))
     args.output.write_text(json.dumps(dict(archive_sha256=sha256(blob).hexdigest(),
                                            cap=BUDGET, training_choice=choice[:4],
-                                           minimum_savings_bytes=target, cases=results),
+                                           minimum_savings_bytes=target, cases=results, raw_backing={rate: raw_backing_controls(raw, rate)
+                                                                     for rate in (32, 256)}),
                                      sort_keys=True, indent=2) + "\n")
 
 

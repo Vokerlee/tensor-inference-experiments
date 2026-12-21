@@ -55,7 +55,7 @@ class LosslessReplay(ProducerReplay):
     """Reuse the submitted arithmetic schedule and change only exact source storage."""
 
     def __init__(self, sizes, coded, mode, switch, roots, charge, spill=0, backing=32,
-                 mask=None, spill_indices=None):
+                 mask=None, spill_indices=None, prefetch_raw=False):
         samples = len(sizes) // 2
         super().__init__([(HEAD_BYTES, "raw-bf16")] * samples, True, switch, "producer", 0,
                          "tail", roots, False)
@@ -75,7 +75,8 @@ class LosslessReplay(ProducerReplay):
             self.active_sizes[index] = 0
             self.coded[index] = False
         self.dense = mode.startswith("dense")
-        self.prefetch = mode in ("early", "dense-early", "selective-early", "selective-inplace")
+        self.prefetch = prefetch_raw or mode in ("early", "dense-early", "selective-early", "selective-inplace")
+        self.prefill_alias = prefetch_raw or mode == "selective-inplace"
         self.selective = mode.startswith("selective")
         self.dense |= self.selective
         packed = [size if present or not self.selective else 0
@@ -183,7 +184,7 @@ class LosslessReplay(ProducerReplay):
         super().start_receiver(tick)
 
     def vector_start(self, tick, action, row, work):
-        if action == "normal" and self.decoded_first and row == 0 and self.mode_name == "selective-inplace":
+        if action == "normal" and self.decoded_first and row == 0 and self.prefill_alias:
             assert self.normalize_bytes == self.early_buffer == ROW_BYTES
             self.early_buffer = 0
         if action == "normal" and not (self.decoded_first and row == 0):
