@@ -54,24 +54,38 @@ def records(block, alignment):
 class LosslessReplay(ProducerReplay):
     """Reuse the submitted arithmetic schedule and change only exact source storage."""
 
-    def __init__(self, sizes, coded, mode, switch, roots, charge, spill=0, backing=32):
+    def __init__(self, sizes, coded, mode, switch, roots, charge, spill=0, backing=32,
+                 mask=None, spill_indices=None):
         samples = len(sizes) // 2
         super().__init__([(HEAD_BYTES, "raw-bf16")] * samples, True, switch, "producer", 0,
                          "tail", roots, False)
-        self.sizes = sizes
-        self.coded = coded
-        self.active_sizes = sizes if mode != "raw" else [HEAD_BYTES] * samples + [TAIL_BYTES] * samples
+        raw_sizes = [HEAD_BYTES] * samples + [TAIL_BYTES] * samples
+        self.encode = list(mask) if mask is not None else [mode != "raw"] * len(sizes)
+        self.coded = [present and selected for present, selected in zip(coded, self.encode, strict=True)]
+        self.active_sizes = [size if present else raw for size, present, raw in
+                             zip(sizes, self.coded, raw_sizes, strict=True)]
         self.mode_name = mode
         self.backing = backing
         self.spill = spill
         self.backed = {phase * samples + row for phase in (0, 1)
                        for row in range(samples - spill, samples)}
+        if spill_indices is not None:
+            self.backed = set(spill_indices)
         for index in self.backed:
             self.active_sizes[index] = 0
+            self.coded[index] = False
         self.dense = mode.startswith("dense")
-        self.prefetch = mode in ("early", "dense-early")
-        self.offsets = (tuple(accumulate(self.active_sizes[:samples], initial=0)),
-                        tuple(accumulate(self.active_sizes[samples:], initial=0)))
+        self.prefetch = mode in ("early", "dense-early", "selective-early")
+        self.selective = mode.startswith("selective")
+        self.dense |= self.selective
+        packed = [size if present or not self.selective else 0
+                  for size, present in zip(self.active_sizes, self.coded, strict=True)]
+        raw = [size if self.selective and not present else 0
+               for size, present in zip(self.active_sizes, self.coded, strict=True)]
+        self.offsets = (tuple(accumulate(packed[:samples], initial=0)),
+                        tuple(accumulate(packed[samples:], initial=0)))
+        self.raw_offsets = (tuple(accumulate(raw[:samples], initial=0)),
+                            tuple(accumulate(raw[samples:], initial=0)))
         self.charge = charge
         self.decoded_first = False
         self.early_buffer = 0
@@ -88,7 +102,9 @@ class LosslessReplay(ProducerReplay):
             received = max(0, min(self.rows, seen - phase * self.rows))
             if received > retired:
                 first, last = offsets[retired], offsets[received]
-                live += align(last, 32) - (first // 32) * 32
+                if last > first:
+                    live += align(last, 32) - (first // 32) * 32
+                live += self.raw_offsets[phase][received] - self.raw_offsets[phase][retired]
         return live
 
     def observe_arena(self):
@@ -112,12 +128,13 @@ class LosslessReplay(ProducerReplay):
         width = self.source_width()
         super().source_gelu(tick)
         end, action, row = self.vector
-        encode = -(-width // ENCODER_LANES) if self.mode_name != "raw" else 0
+        encode = -(-width // ENCODER_LANES) if self.encode[self.seen] else 0
         if self.seen in self.backed:
             write = -(-(2 * width) // self.backing)
         else:
             write = -(-self.active_sizes[self.seen] // PORT)
-        extra = (encode + write + self.dense) if self.charge else 0
+        append = self.dense and (not self.selective or self.coded[self.seen])
+        extra = (encode + write + append) if self.charge else 0
         self.stats["encoded_wait_ticks"] += extra
         self.stats["vector_ticks"] += extra
         self.vector = end + extra, action, row
@@ -142,7 +159,7 @@ class LosslessReplay(ProducerReplay):
                 size = HEAD_BYTES if phase == 0 else TAIL_BYTES
                 cycles += -(-size // self.backing)
                 continue
-            if self.dense:
+            if self.dense and (not self.selective or self.coded[row + phase * self.rows]):
                 size = align(offsets[row + 1], 32) - (offsets[row] // 32) * 32
             cycles += -(-size // PORT)
         if self.mode_name != "raw":
