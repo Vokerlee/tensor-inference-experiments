@@ -1524,6 +1524,11 @@ possible improvement in the linear receiver bound.
 separate full four-output profiles, fixed-threshold streaming decisions
 and the flags or phase that are hidden by exact paired issue results.
 
+[Phase-carrying Winograd returns](statistics/2026-12-21-winograd-phase-return/README.md)
+restore separate rounding with two phase bits in one exact FP32
+integer. The existing update calendar only matches if phase
+decoding fits its service or all returns are delayed together.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
