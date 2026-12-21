@@ -1,0 +1,41 @@
+name: Winograd shared phase checks
+run-name: Winograd shared phase checks at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/winograd-joint-phase-*
+
+permissions:
+    contents: read
+
+jobs:
+    joint-phase:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/winograd-joint-phase.yml
+                      /scripts/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Check structurally reachable phases and a fixed-weight collision
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  mkdir -p results/winograd-joint-phase
+                  /usr/bin/time -v timeout 120s python -B scripts/check_winograd_joint_phase.py \
+                      --output results/winograd-joint-phase/result.json
+            - name: Preserve the evidence
+              run: |
+                  git rev-parse HEAD
+                  sha256sum scripts/check_winograd_joint_phase.py results/winograd-joint-phase/result.json
+                  python -B scripts/research_log_capsule.py results/winograd-joint-phase
