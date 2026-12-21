@@ -1520,6 +1520,10 @@ compare one witness, cheap exponent counts and exact position masks
 on archived FC2 weights. Counting alone recovers little of the
 possible improvement in the linear receiver bound.
 
+[Winograd inverse guard states](statistics/2026-12-21-winograd-inverse-guards/README.md)
+separate full four-output profiles, fixed-threshold streaming decisions
+and the flags or phase that are hidden by exact paired issue results.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
