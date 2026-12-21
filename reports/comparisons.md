@@ -101,6 +101,10 @@ reuse both clips and test exact early spatial scale buckets from
 horizontal summaries. Finer cohorts recover more individual
 plane scales, but the complete nonzero corner coverage stays
 60 of 480. Conservative scales need a different quality check.
+[Exact scale recoding on Wan](statistics/2026-12-21-wan-scale-recoding/README.md)
+checks the same nine-plane corner under four hypothetical
+exponent-gap budgets. All nonzero byte-code blocks have
+a singleton exact scale interval, so recoding adds no support.
 
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
