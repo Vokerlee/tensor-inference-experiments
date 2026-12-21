@@ -1,4 +1,4 @@
-# Schedule · case · service · 2026-12-17 to 2026-12-20 (2)
+# Schedule · case · service · 2026-12-17 to 2026-12-21 (2)
 
 [Scheduling, ports and data movement](../schedule.md) · [Reading order](../../README.md#reading-order) · [Day links](../../../catalogue/README.md)
 
@@ -17,6 +17,7 @@
 | P2 | case | [2026-12-20-route-order-repair](../../../statistics/2026-12-20-route-order-repair/README.md) | Selective repair of inherited tensor schedules | comparison |
 | P2 | case | [2026-12-20-route-order-transfer](../../../statistics/2026-12-20-route-order-transfer/README.md) | Reusing a port order after tensor readiness changes | comparison |
 | P2 | case | [2026-12-20-transfer-insertion-windows](../../../statistics/2026-12-20-transfer-insertion-windows/README.md) | Transfer insertion on a shared service | comparison |
+| P2 | case | [2026-12-21-paired-winograd-tile](../../../statistics/2026-12-21-paired-winograd-tile/README.md) | Eleven exact paired products and a 13-tick warm link schedule verified on a constructed C128/N128 tile. | reviewed |
 | P3 | case | [2026-12-17-operand-link-reservation](../../../statistics/2026-12-17-operand-link-reservation/README.md) | Packed operand placement with exact wide deadlines | title |
 | P3 | case | [2026-12-17-protected-cohort-schedule](../../../statistics/2026-12-17-protected-cohort-schedule/README.md) | Operand readiness for guarded GEMM at one tick per issue | title |
 | P3 | case | [2026-12-17-streamed-scale-bank](../../../statistics/2026-12-17-streamed-scale-bank/README.md) | Streaming exponent proposals and safe subset selection | title |

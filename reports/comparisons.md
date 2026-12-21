@@ -184,6 +184,12 @@ and reserved addresses. Reusing the preceding panel's skip slot
 preserves the 32-tick schedule at 6,144 B even when the result
 requires a different address from its own source.
 
+[Finite paired Winograd tile](statistics/2026-12-21-paired-winograd-tile/README.md)
+checks exact direct, ordinary transformed and paired integer convolution
+at C128/N128. It verifies two warm 13-tick link calendars under
+explicit port assumptions, including one with no half-vector carried
+across tiles. Operand preparation and native model accuracy remain open.
+
 [Exact packed storage at the GRN barrier](statistics/2026-12-21-grn-lossless-root-barrier/README.md)
 changes capacity without narrowing the original words. Packing
 across records fits 40 KiB where individually aligned packets do
