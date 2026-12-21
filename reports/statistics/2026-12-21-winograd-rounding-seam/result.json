@@ -1,0 +1,19 @@
+{
+  "signed_pairs": 8214,
+  "signed_mixed_triples": 85184,
+  "tile_scenarios": {
+    "constant": 5,
+    "integer-seed-19": 5,
+    "integer-seed-47": 5,
+    "integer-seed-169": 5
+  },
+  "fixed_total_tie": {
+    "step": 4,
+    "total": 6,
+    "rounded_results": [
+      8,
+      4
+    ]
+  },
+  "branch_recovery": "Residue modulo twice the step recovers both tie parity and discarded error."
+}
