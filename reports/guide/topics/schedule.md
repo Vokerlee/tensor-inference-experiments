@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** Separate time windows missed four infeasible configurations in a fork fixture. Compulsory intake also requires histories compatible across time. Test joint occupancy at issue.
+
+**Limit.** Passing a lower bound leaves feasibility open until a single schedule meets all deadlines.
+
+**Evidence.** [graph deadline screen](../../statistics/2026-12-20-graph-deadline-screen/README.md) · [ingress release screen](../../statistics/2026-12-20-ingress-release-screen/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

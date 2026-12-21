@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** Which distinction survives depends on the receiver. A centering step can change the best hint. Pairwise precision tests can all pass while a joint test fails.
+
+**Limit.** These are finite constructions. They refute universal shortcuts without estimating how often failures occur.
+
+**Evidence.** [panel hint receiver](../../statistics/2026-12-19-panel-hint-receiver/README.md) · [nested precision dominance](../../2026-12-14-nested-precision-dominance.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

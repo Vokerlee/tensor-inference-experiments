@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** A feasible route for one execution does not authorize another. Binding the evidence to the source and epoch exposed an extra delivery cost for runtime messages.
+
+**Limit.** The check strengthens validity. It showed no further speedup over the verified witnesses.
+
+**Evidence.** [graph route screen](../../statistics/2026-12-20-graph-route-screen/README.md) · [route evidence binding](../../statistics/2026-12-20-route-evidence-binding/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

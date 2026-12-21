@@ -87,14 +87,29 @@ def validate(files, rows):
     return len(seen)
 
 
+def synthesis(topic):
+    path = GUIDE / 'topics' / f'{topic}.md'
+    text = path.read_text(encoding='utf-8').split('| Read |', 1)[0]
+    lines = [line for line in text.splitlines() if line.startswith('**')]
+    for line, label in zip(lines, ('Finding', 'Limit', 'Evidence'), strict=True):
+        if not line.startswith(f'**{label}.** ') or len(line) > 500:
+            raise ValueError(f'Check {label} in {path}')
+    return lines
+
+
 def check(files):
     tracked = set(subprocess.check_output(
         ['git', 'ls-files', '--', 'reports/guide'], cwd=ROOT, text=True
     ).splitlines())
     landing = (GUIDE / 'README.md').read_text(encoding='utf-8')
+    tracked_reports = {path for members in files.values() for path in members}
     for topic in TOPICS:
         if f'reports/guide/topics/{topic}.md' not in tracked or f'](topics/{topic}.md)' not in landing:
             raise SystemExit(f'Stage and link the {topic} index')
+        evidence = synthesis(topic)[-1]
+        links = set(re.findall(r'\]\(\.\./\.\./([^)]+)\)', evidence))
+        if len(links) < 2 or any('reports/' + link not in tracked_reports for link in links):
+            raise SystemExit(f'Check the evidence links for {topic}')
     try:
         count = validate(files, entries())
     except ValueError as error:
@@ -123,10 +138,16 @@ def main():
     parser.add_argument('--priority', choices=('P1', 'P2', 'P3', 'P4'))
     parser.add_argument('--basis', choices=REASONS)
     parser.add_argument('--counts', action='store_true')
+    parser.add_argument('--summary', action='store_true', help='Read one topic conclusion without its table')
     parser.add_argument('--review-since', metavar='COMMIT', help='Require reviewed additions since a base commit')
     parser.add_argument('--limit', type=int, default=5)
     parser.add_argument('--offset', type=int, default=0)
     args = parser.parse_args()
+    if args.summary:
+        if not args.topic:
+            parser.error('--summary needs --topic')
+        print(*synthesis(args.topic), sep='\n')
+        return
     if args.review_since:
         if not re.fullmatch(r'[0-9a-f]{40}', args.review_since):
             parser.error('Use the full base commit ID')

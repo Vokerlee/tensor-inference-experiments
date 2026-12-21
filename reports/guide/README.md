@@ -4,6 +4,15 @@ Read one row, then the report behind it. The [day catalogue](../catalogue/README
 connects inputs and follow-ups. A file, a report and a replay can describe one
 experiment. Count independent captures only after checking their provenance.
 
+## What survives across cases?
+
+- **Quality.** The next operation determines which errors matter. Test a shared input against every required reader before discarding it. [Precision](topics/precision.md) · [Receiver](topics/receiver.md) · [Decision](topics/decision.md)
+- **Resources.** A cheaper kernel can move the bottleneck to observation, transfers or vector work. Verify the whole schedule. [Matrix](topics/matrix.md) · [Convolution](topics/convolution.md) · [Sparsity](topics/sparsity.md) · [Schedule](topics/schedule.md)
+- **Transfer.** A bound that depends on one layout or reader order may vanish when either changes. Identify the common constraint before proposing hardware. [Memory](topics/memory.md) · [Attention](topics/attention.md) · [Workload](topics/workload.md) · [Methods](topics/method.md)
+
+These are implications of the linked comparisons. Each topic begins with
+a bounded conclusion, its limit and two records. Read those before the table.
+
 | Question | Where to start | What to check before reuse |
 |---|---|---|
 | Can an observation change a decision in time? | [Decision](topics/decision.md) · [Methods](topics/method.md) | When the answer arrives and which execution it covers |
@@ -33,6 +42,7 @@ From the repository root, results default to five. Use terms together,
 then follow the matching path. Each query reads the topic tables only.
 
 ```sh
+python3 scripts/find_reports.py --topic memory --summary
 python3 scripts/find_reports.py --topic memory --priority P1
 python3 scripts/find_reports.py winograd --role application --limit 3
 python3 scripts/find_reports.py --basis limits --offset 5
@@ -53,3 +63,13 @@ python3 scripts/find_reports.py --counts
    stage its output and run again with `--check`. The check rejects missing,
    duplicate and misdirected entries. Peer review verifies the scientific judgment.
    Search for the changed item and confirm that the next reader can reach the evidence.
+
+
+## Revising a finding
+
+When a result changes the evidence, check the topic finding, its limit
+and the cross-topic implication above in that order. Change only affected
+claims. Cite the case that changed the conclusion and preserve the earlier
+control. If both agree, retain the existing synthesis. Record any untested
+assumption that prevents applying the result elsewhere. The first three
+paragraphs should answer the question even when the table grows.

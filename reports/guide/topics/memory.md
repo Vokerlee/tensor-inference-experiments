@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** Simultaneous readers determine the useful storage bound. A raw GRN schedule needs 49,152 B while an alternative fits at 48,960 B. Exact packing can remove traffic yet delay the first output.
+
+**Limit.** The capacity example uses slower ingress. Compare identical deadlines, recovery and arithmetic before ruling out a device.
+
+**Evidence.** [grn relative capacity](../../statistics/2026-12-20-grn-relative-capacity/README.md) · [grn selective packing](../../statistics/2026-12-21-grn-selective-packing/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

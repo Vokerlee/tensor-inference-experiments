@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** A product baseline isolates the kernel. Segmented arithmetic adds planning work even where the sampled predictions survive. Charge preparation before comparing execution.
+
+**Limit.** The measurements concern particular CUDA implementations. Accelerator timing requires a separate schedule.
+
+**Evidence.** [gemm baseline](../../2026-11-15-gemm-baseline.md) · [primitive accumulation](../../2026-11-23-primitive-accumulation.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

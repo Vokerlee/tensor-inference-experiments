@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** An activation format that passes a local test can fail at the next convolution. Freeze the choice and test the receiving computation on held inputs.
+
+**Limit.** The LTX tolerance was imposed. It does not establish an acceptable end-to-end video error.
+
+**Evidence.** [activation representations](../../2026-11-22-activation-representations.md) · [ltx silu conv precision transfer](../../statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

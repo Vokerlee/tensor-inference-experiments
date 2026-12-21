@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** Skipping work can fail at two different tests. Forced 2:4 masks lost classifier quality. An exact sparse Winograd correction removed matrix work but increased vector work.
+
+**Limit.** The failures apply to the tested masks and service costs. Check the downstream result and the new bottleneck separately.
+
+**Evidence.** [activation representations](../../2026-11-22-activation-representations.md) · [sparse high winograd](../../2026-12-05-sparse-high-winograd.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |

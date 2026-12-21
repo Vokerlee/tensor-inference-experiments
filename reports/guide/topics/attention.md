@@ -2,6 +2,12 @@
 
 [Key and first reads](../README.md) · [Cross-references by day](../../catalogue/README.md)
 
+**Finding.** Keeping SANA normalized rows for QKV can save repeated work. One wide-DMA comparison saved 448 modeled ticks while increasing reserved result storage from 333,312 to 2,095,872 B.
+
+**Limit.** The retained prefix stays reserved throughout QKV. Compare alternative ways to regenerate the same inputs before reserving it.
+
+**Evidence.** [sana retained qkv](../../statistics/2026-12-20-sana-retained-qkv/README.md) · [sana qkv stat rematerialization](../../statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
+
 Read P1 first. Historical descriptions marked title, comparison or limits use report headings. Check the linked study before drawing conclusions.
 
 | Read | Role | Report | Finding or title | Basis |
