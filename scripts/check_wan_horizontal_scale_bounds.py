@@ -62,6 +62,8 @@ def record_window(frame, counters):
         raise ValueError("Expected a complete archived spatial 3x3 with C256")
     for offset in range(0, 2 * GROUP, GROUP):
         horizontal = horizontal_rows(frame, offset)
+        source_is_zero = not any(word & 0x7FFF for row in frame
+                                 for word in row[offset:offset + GROUP])
         certified = Counter()
         for (ia, sa), (ib, sb) in ROW_TERMS:
             for column in range(3):
@@ -85,7 +87,9 @@ def record_window(frame, counters):
         for name in METHODS:
             counts = counters[name]
             counts["corners"] += 1
+            counts["source_zero_corners"] += source_is_zero
             counts["full_corner_certified"] += certified[name] == 9
+            counts["nonzero_full_corner_certified"] += certified[name] == 9 and not source_is_zero
             counts[f"certified_planes_in_corner_{certified[name]}"] += 1
 
 
@@ -116,6 +120,10 @@ def run():
             assert windows == 64
             assert counts["signed-1"]["same_bucket"] == 1152
             assert counts["signed-1"]["full_corner_certified"] == 128
+            for name in METHODS:
+                assert counts[name]["source_zero_corners"] <= counts[name]["full_corner_certified"]
+                assert (counts[name]["nonzero_full_corner_certified"]
+                        + counts[name]["source_zero_corners"]) == counts[name]["full_corner_certified"]
             rows.append(dict(capture=directory, call=call, cache_depth=meta["cache_shape"][2],
                              arrays_sha256=meta["arrays_sha256"], windows=windows, counts=counts))
     return dict(unit=UNIT, symmetric_code_limit=LIMIT, scale_group=GROUP, methods=METHODS,
