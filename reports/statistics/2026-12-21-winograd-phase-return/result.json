@@ -1,0 +1,97 @@
+{
+  "bounds": {
+    "max_paired_dot": 4129024,
+    "max_tagged_integer": 16516099,
+    "maximum_inverse_even": 18580608,
+    "exact_binary32_integer_limit": 16777216
+  },
+  "tested_triples": 6859,
+  "tiles": [
+    "constant",
+    "integer-seed-19",
+    "integer-seed-47",
+    "integer-seed-169"
+  ],
+  "calendar": {
+    "period": 13,
+    "issues": 11,
+    "input_slots": 22,
+    "output_slots": 16,
+    "issue_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "output_ready_relative_ticks": [
+      7,
+      12,
+      14,
+      14
+    ],
+    "update_bank_peak": 1,
+    "egress_buffer_peak": 2,
+    "carried_lhs_half_slots": 0,
+    "return_delay": 3,
+    "prefetch_required": false
+  },
+  "immediate_consume": {
+    "corner_ready": 7,
+    "bank_peak": 1,
+    "collision_slots": []
+  },
+  "one_tick_only_tagged": {
+    "corner_ready": 7,
+    "bank_peak": 2,
+    "collision_slots": [
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ]
+    ]
+  },
+  "one_tick_uniform": {
+    "corner_ready": 8,
+    "bank_peak": 1,
+    "collision_slots": []
+  },
+  "phase_residency": {
+    "positive_only_return_intervals": [
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        9,
+        13
+      ]
+    ],
+    "peak_cross_return_tags": 5,
+    "cross_return_bytes": 160,
+    "both_return_tags": 10,
+    "positive_only_return_tags": 5
+  }
+}
