@@ -1534,6 +1534,12 @@ uses the actual scaled integer transform constraints. The paired
 returns and one bit recover separate rounding through a correction
 at at most one spatial corner per lane.
 
+[Step-four Winograd phases](statistics/2026-12-21-winograd-phase-step-four/README.md)
+keep the same transforms and paired integer returns while changing the
+separate rounding step. One fixed-filter construction has 64 possible
+rounded output tiles at the same returns, and six distributed tag
+bits recover them in the original word widths.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
