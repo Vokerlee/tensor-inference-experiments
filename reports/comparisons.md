@@ -96,6 +96,12 @@ of two unchanged depth descriptors. Every tested common
 deadline still has a fixed mask at paid oracle worst time.
 Separate per-input deadlines retain a smaller opportunity.
 
+[Horizontal Wan scale intervals](statistics/2026-12-21-wan-horizontal-scale-bounds/README.md)
+reuse both clips and test exact early spatial scale buckets from
+horizontal summaries. Finer cohorts recover more individual
+plane scales, but the complete nonzero corner coverage stays
+60 of 480. Conservative scales need a different quality check.
+
 [LTX region route frontier](statistics/2026-12-20-ltx-region-route-frontier/README.md)
 joins errors and the fastest tested streamed, barrier, and direct service at
 the same RMSNorm cut. Whole-source waiting preserves some summed-tick gains
