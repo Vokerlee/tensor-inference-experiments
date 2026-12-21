@@ -54,7 +54,7 @@ def records(block, alignment):
 class LosslessReplay(ProducerReplay):
     """Reuse the submitted arithmetic schedule and change only exact source storage."""
 
-    def __init__(self, sizes, coded, mode, switch, roots, charge):
+    def __init__(self, sizes, coded, mode, switch, roots, charge, spill=0, backing=32):
         samples = len(sizes) // 2
         super().__init__([(HEAD_BYTES, "raw-bf16")] * samples, True, switch, "producer", 0,
                          "tail", roots, False)
@@ -62,6 +62,12 @@ class LosslessReplay(ProducerReplay):
         self.coded = coded
         self.active_sizes = sizes if mode != "raw" else [HEAD_BYTES] * samples + [TAIL_BYTES] * samples
         self.mode_name = mode
+        self.backing = backing
+        self.spill = spill
+        self.backed = {phase * samples + row for phase in (0, 1)
+                       for row in range(samples - spill, samples)}
+        for index in self.backed:
+            self.active_sizes[index] = 0
         self.dense = mode.startswith("dense")
         self.prefetch = mode in ("early", "dense-early")
         self.offsets = (tuple(accumulate(self.active_sizes[:samples], initial=0)),
@@ -107,7 +113,10 @@ class LosslessReplay(ProducerReplay):
         super().source_gelu(tick)
         end, action, row = self.vector
         encode = -(-width // ENCODER_LANES) if self.mode_name != "raw" else 0
-        write = -(-self.active_sizes[self.seen] // PORT)
+        if self.seen in self.backed:
+            write = -(-(2 * width) // self.backing)
+        else:
+            write = -(-self.active_sizes[self.seen] // PORT)
         extra = (encode + write + self.dense) if self.charge else 0
         self.stats["encoded_wait_ticks"] += extra
         self.stats["vector_ticks"] += extra
@@ -129,6 +138,10 @@ class LosslessReplay(ProducerReplay):
         cycles = 0
         for phase, offsets in enumerate(self.offsets):
             size = self.active_sizes[row + phase * self.rows]
+            if row + phase * self.rows in self.backed:
+                size = HEAD_BYTES if phase == 0 else TAIL_BYTES
+                cycles += -(-size // self.backing)
+                continue
             if self.dense:
                 size = align(offsets[row + 1], 32) - (offsets[row] // 32) * 32
             cycles += -(-size // PORT)
@@ -198,8 +211,15 @@ def main():
             options[f"{mode}/{roots}/{int(charge)}"] = dict(**run, retained_peak=model.highest_stored,
                                                           caps=[cap for cap in CAPS if run["peak"] <= cap],
                                                           early_decode=model.decoded_first)
+        spill_controls = []
+        if alignment == 32:
+            for roots, count, rate in product((2, 8), (4, 8, 10, 12, 16), (32, 256)):
+                model = LosslessReplay(sizes, coded, "raw", 8, roots, True, spill=count, backing=rate)
+                run = model.execute()
+                spill_controls.append(dict(roots=roots, rows_spilled=count, bytes_round_trip=2 * count * ROW_BYTES,
+                                           backing_B_per_tick=rate, **run))
         traces.append(dict(block=block, alignment=alignment, capture_sha256=digest, sizes=sizes,
-                           encoded=sum(coded), traces=options))
+                           encoded=sum(coded), traces=options, spill_controls=spill_controls))
     args.output.write_text(json.dumps(dict(cases=traces), sort_keys=True, indent=2) + "\n")
 
 
