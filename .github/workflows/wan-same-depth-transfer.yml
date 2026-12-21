@@ -1,0 +1,50 @@
+name: Wan same-depth transfer
+run-name: Wan same-depth transfer at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/wan-same-depth-transfer-*
+
+permissions:
+    contents: read
+
+jobs:
+    same-depth-transfer:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/wan-same-depth-transfer.yml
+                      /scripts/
+                      /data/learned-wan-receiver-admission-20261217/protocol.json
+                      /reports/statistics/2026-12-20-wan-cache-phase-formats/result.json.gz
+                      /reports/statistics/2026-12-02-wan-vtest-affine-bank-execution/wan-vtest-affine-bank-execution-20261202/layer014-weights.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-heldout-baselines/wan-heldout-vtest-capture-20261201/samples/call-0094.npz
+                      /reports/statistics/2026-12-01-wan-temporal-controls/wan-real-video-capture-20261201/report.json.gz
+                      /reports/statistics/2026-12-01-wan-temporal-controls/wan-real-video-capture-20261201/samples/call-0060.npz
+                      /reports/statistics/2026-12-01-wan-temporal-controls/wan-real-video-capture-20261201/samples/call-0094.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Compare exact receiver metrics and paid actions
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 360
+                  mkdir -p results/wan-same-depth-transfer
+                  /usr/bin/time -v timeout 420s python -B scripts/check_wan_same_depth_transfer.py \
+                      --output results/wan-same-depth-transfer/result.json
+            - name: Preserve the evidence
+              run: |
+                  git rev-parse HEAD
+                  sha256sum scripts/check_wan_same_depth_transfer.py results/wan-same-depth-transfer/result.json
+                  python -B scripts/research_log_capsule.py results/wan-same-depth-transfer
