@@ -1,0 +1,41 @@
+name: Winograd inverse merge checks
+run-name: Winograd inverse merge checks at ${{ github.sha }}
+
+on:
+    push:
+        branches:
+            - ci/winograd-inverse-merge-*
+
+permissions:
+    contents: read
+
+jobs:
+    inverse-merge:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /.github/workflows/winograd-inverse-merge.yml
+                      /scripts/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+              with:
+                  python-version: "3.12.16"
+            - name: Check first-corner bound and same-address merge
+              run: |
+                  ulimit -v 524288
+                  ulimit -t 90
+                  mkdir -p results/winograd-inverse-merge
+                  /usr/bin/time -v timeout 120s python -B scripts/check_winograd_inverse_merge.py \
+                      --output results/winograd-inverse-merge/result.json
+            - name: Preserve the evidence
+              run: |
+                  git rev-parse HEAD
+                  sha256sum scripts/check_winograd_inverse_merge.py results/winograd-inverse-merge/result.json
+                  python -B scripts/research_log_capsule.py results/winograd-inverse-merge
