@@ -24,3 +24,23 @@ class ReportIndexTest(unittest.TestCase):
                      [replace(self.row, role='artifact')]):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 validate(self.files, rows)
+
+
+class TreeTest(unittest.TestCase):
+    def test_collection_size_and_role(self):
+        import tempfile
+        from pathlib import Path
+        from scripts.find_reports import entries
+
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            topic = folder / 'topics' / 'memory'
+            topic.mkdir(parents=True)
+            page = topic / 'case-test.md'
+            line = '| P3 | case | [r](../../../r) | Test description | reviewed |\n'
+            page.write_text(line * 30)
+            self.assertEqual(len(list(entries(folder, ['memory']))), 30)
+            for invalid in (line * 31, line.replace('case', 'application')):
+                page.write_text(invalid)
+                with self.assertRaises(ValueError):
+                    list(entries(folder, ['memory']))
