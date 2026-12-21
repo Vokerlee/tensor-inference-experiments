@@ -1540,6 +1540,11 @@ separate rounding step. One fixed-filter construction has 64 possible
 rounded output tiles at the same returns, and six distributed tag
 bits recover them in the original word widths.
 
+[Winograd rounding at the K seam](statistics/2026-12-21-winograd-rounding-seam/README.md)
+compares rounding inside the accumulator to rounding at egress.
+The arithmetic controls hold the separate-plane reference fixed
+and expose the different state needed for an exact raw fallback.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
