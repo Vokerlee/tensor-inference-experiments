@@ -1505,6 +1505,11 @@ extends that selector to four branches. Direct decoding confirms when
 within-group differences suffice and shows how restricting the prefixes
 can eliminate a comparison predicted from the tails alone.
 
+[Shared dyadic rounding](statistics/2026-12-21-shared-dyadic-rounding/README.md)
+checks exact simultaneous branch error from a single source word.
+Independent rounding intervals overestimate some finite cases,
+while the one-rounder bound is attained.
+
 ## Which failures require a different comparison?
 
 These are parallel diagnostics with different objectives. Their measurements
