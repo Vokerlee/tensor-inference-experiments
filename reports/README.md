@@ -1,6 +1,6 @@
 # Experiment reports
 
-[Follow a scientific question](comparisons.md) ·
+[Browse by topic and priority](guide/README.md) · [Follow a scientific question](comparisons.md) ·
 [Catalogue by date and incoming or outgoing links](catalogue/README.md) ·
 [Limitations and negative results](limitations-and-negative-results.md)
 
@@ -17,7 +17,8 @@ to a question or introduces an independent line of evidence. Record a negative
 result with its scope in the report and link material reversals in the register.
 Keep the report and its evidence reachable when a claim changes.
 
-Stage the new records first. Run `python3 scripts/report_catalogue.py` from
+Add [one topic row per catalogue entry](guide/README.md#adding-a-record).
+Stage the new records and their index rows first. Run `python3 scripts/report_catalogue.py` from
 the repository root and include the changed pages in the same commit.
 `python3 scripts/report_catalogue.py --check` verifies the generated pages
 and checks relative links to dated records against the Git index. Use a

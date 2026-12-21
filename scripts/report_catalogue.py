@@ -109,7 +109,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    pages = dict(catalogue(records()))
+    from find_reports import check
+
+    files = records()
+    check(files)
+    pages = dict(catalogue(files))
     stale = {p.name for p in OUT.glob("*.md")} - pages.keys()
     if stale:
         raise SystemExit(f"Review obsolete pages before removal: {sorted(stale)}")
