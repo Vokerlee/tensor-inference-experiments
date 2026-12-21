@@ -1,0 +1,106 @@
+{
+  "geometry": {
+    "channels": 128,
+    "outputs": 128,
+    "spatial_tile": [
+      2,
+      2
+    ]
+  },
+  "inverse_basis_cases": 16,
+  "exact_integer_tiles": [
+    "constant",
+    "integer-seed-19",
+    "integer-seed-47",
+    "integer-seed-169"
+  ],
+  "paired_forms": 11,
+  "plane_operand_uses": 21,
+  "first_corner_forms": 5,
+  "scale_check": {
+    "passing_exponents": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "refused_exponents": [
+      0,
+      2
+    ]
+  },
+  "calendars": {
+    "with_half_carry": {
+      "period": 13,
+      "issues": 11,
+      "input_slots": 22,
+      "output_slots": 16,
+      "issue_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "output_ready_relative_ticks": [
+        7,
+        12,
+        14,
+        14
+      ],
+      "update_bank_peak": 1,
+      "egress_buffer_peak": 2,
+      "carried_lhs_half_slots": 1,
+      "return_delay": 3,
+      "prefetch_required": true
+    },
+    "without_half_carry": {
+      "period": 13,
+      "issues": 11,
+      "input_slots": 22,
+      "output_slots": 16,
+      "issue_ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "output_ready_relative_ticks": [
+        7,
+        12,
+        14,
+        14
+      ],
+      "update_bank_peak": 1,
+      "egress_buffer_peak": 2,
+      "carried_lhs_half_slots": 0,
+      "return_delay": 3,
+      "prefetch_required": false
+    }
+  }
+}
