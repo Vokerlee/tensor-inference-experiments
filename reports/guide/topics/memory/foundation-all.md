@@ -1,0 +1,22 @@
+# Memory · foundation · Storage, reuse and compression
+
+[Storage, reuse and compression](../memory.md) · [Reading order](../../README.md#reading-order) · [Day links](../../../catalogue/README.md)
+
+| Read | Role | Report | Finding or title | Basis |
+|---|---|---|---|---|
+| P1 | foundation | [2026-12-20-ingress-release-screen](../../../statistics/2026-12-20-ingress-release-screen/README.md) | Compulsory input and delayed release bound the Winograd peak. Test that separate cuts admit one history. | reviewed |
+| P3 | foundation | [2026-12-05-finite-window-feeder.md](../../../2026-12-05-finite-window-feeder.md) | Finite source feeder: stronger reuse removes a large apparent F2 advantage | title |
+| P3 | foundation | [2026-12-05-scale-cohort-reader](../../../statistics/2026-12-05-scale-cohort-reader/README.md) | Finite concurrent scale-packet reader evidence | title |
+| P3 | foundation | [2026-12-05-scale-reader-lookahead.md](../../../2026-12-05-scale-reader-lookahead.md) | Finite packet lookahead in a once-through source reader | title |
+| P3 | foundation | [2026-12-08-axis-scale-sharing](../../../statistics/2026-12-08-axis-scale-sharing/README.md) | Current inverse-axis scaling and prepared-bound controls | title |
+| P3 | foundation | [2026-12-08-axis-scale-sharing.md](../../../2026-12-08-axis-scale-sharing.md) | Current inverse-axis scale sharing: numerical gain, prepared-bound counterexample | title |
+| P3 | foundation | [2026-12-08-packet-batch-dominance](../../../statistics/2026-12-08-packet-batch-dominance/README.md) | Weight-stationary counterexample to packet-batch reload savings | title |
+| P3 | foundation | [2026-12-10-coupled-codec](../../../statistics/2026-12-10-coupled-codec/README.md) | Finite coupling and paired-codec evidence | title |
+| P3 | foundation | [2026-12-10-coupled-codec.md](../../../2026-12-10-coupled-codec.md) | Finite rounding coupling against a strong paired-code container | title |
+| P3 | foundation | [2026-12-11-support-algebra.md](../../../2026-12-11-support-algebra.md) | Finite support algebra passes independent hosted replay | title |
+| P3 | foundation | [2026-12-12-finite-dual-correction.md](../../../2026-12-12-finite-dual-correction.md) | Fixed-direction correction retains modest gains with a finite FP32 epilogue | title |
+| P3 | foundation | [2026-12-13-finite-source-composition.md](../../../2026-12-13-finite-source-composition.md) | Finite source spacing can change the worst optimal packet count | title |
+| P3 | foundation | [2026-12-13-packet-grouping](../../../statistics/2026-12-13-packet-grouping/README.md) | Complete finite packet-grouping evidence | title |
+| P3 | foundation | [2026-12-14-finite-native-cache](../../../statistics/2026-12-14-finite-native-cache/README.md) | Finite native queries with sparse power exceptions | title |
+| P3 | foundation | [2026-12-15-range-menu-carrier.md](../../../2026-12-15-range-menu-carrier.md) | Finite current-range precision menu: complete packed verification | title |
+| P3 | foundation | [2026-12-16-operand-retention-contract](../../../statistics/2026-12-16-operand-retention-contract/README.md) | Operand traffic under finite source and result retention | title |

@@ -453,3 +453,13 @@ FP16 and full-task/physical comparisons before selecting a runtime controller.
 | Fewer carrier bits treated as physical bandwidth savings | [Matched retention study](2026-12-07-compact-query-retention.md) | Joint10 round trips exactly, but matched selective storage savings are0.39–10.35% by source role and independently aligned row transfers stay equal. | A bank/port/allocation schedule with paid headers, staging and final-format costs that improves actual service. |
 
 | Exact INT16 sparse-result reuse with degree-based bypass | [Narrow carry cache](2026-12-07-narrow-carry-cache.md) | Miss fills still increase total payload transfers on the frozen SANA/LTX endpoint samples; narrower results and more capacity do not establish an energy gain. | A paid memory-service advantage or larger contiguous-token evidence, with direct/resident-weight controls and all miss/tag costs. |
+
+## Superseded interpretations
+
+Keep the scope and the state of the earlier evidence. A valid measurement can
+remain useful after its generalization fails.
+
+| Claim to avoid | Why its scope changed | Return only if |
+|---|---|---|
+| Every GRN implementation needs the same simultaneous allocation. | The [raw barrier and early projection comparison](statistics/2026-12-20-grn-relative-capacity/README.md) ties the extra destination storage to an issue dependency. [Earlier group report](https://github.com/Vokerlee/tensor-inference-experiments/blob/d6fdebfbdeb8329b3fe83e5f043d1dc1007863c7/reports/guide/topics/memory.md). | The competing implementations have matched deadlines and precision, and the proposed bound accounts for recomputation and bypasses. |
+| Eliminating backing traffic automatically advances the first output. | [Selective packing](statistics/2026-12-21-grn-selective-packing/README.md) misses the stronger raw first-output target in the priced service model. | A different codec cost, parallel service or consumer deadline changes the prediction. |

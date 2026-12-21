@@ -1,0 +1,11 @@
+# Convolution · foundation · Convolution, im2col and Winograd
+
+[Convolution, im2col and Winograd](../convolution.md) · [Reading order](../../README.md#reading-order) · [Day links](../../../catalogue/README.md)
+
+| Read | Role | Report | Finding or title | Basis |
+|---|---|---|---|---|
+| P3 | foundation | [2026-12-16-conv-aligned-capacity](../../../statistics/2026-12-16-conv-aligned-capacity/README.md) | Finite buffer sizing for hardware convolution | title |
+| P3 | foundation | [2026-12-16-conv-credit-cycle-bound](../../../statistics/2026-12-16-conv-credit-cycle-bound/README.md) | Hardware throughput bounds for implicit im2col and Winograd | title |
+| P3 | foundation | [2026-12-16-conv-finite-format](../../../statistics/2026-12-16-conv-finite-format/README.md) | Finite-precision hardware paths for convolution | title |
+| P3 | foundation | [2026-12-16-conv-tile-overlap](../../../statistics/2026-12-16-conv-tile-overlap/README.md) | Finite convolution tile overlap under shared service | title |
+| P3 | foundation | [2026-12-16-conv-weight-contexts](../../../statistics/2026-12-16-conv-weight-contexts/README.md) | Weight-context traffic in finite convolution scheduling | title |

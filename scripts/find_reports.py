@@ -21,9 +21,14 @@ TOPICS = {
     'workload': 'Model profiles, tasks and input data',
     'method': 'Baselines, controls and experimental methods',
 }
+BRANCHES = {
+    'quality': ('decision', 'precision', 'receiver'),
+    'resources': ('matrix', 'convolution', 'sparsity', 'schedule', 'memory'),
+    'transfer': ('workload', 'attention', 'method'),
+}
 ROLES = ('foundation', 'application', 'case', 'artifact')
 REASONS = ('reviewed', 'comparison', 'limits', 'title', 'files')
-ROW = re.compile(r'^\| (P[1-4]) \| (\w+) \| \[([^\]]+)\]\(\.\./\.\./([^)]+)\) \| ([^|]+) \| (\w+) \|$')
+ROW = re.compile(r'^\| (P[1-4]) \| (\w+) \| \[([^\]]+)\]\(\.\./\.\./\.\./([^)]+)\) \| ([^|]+) \| (\w+) \|$')
 
 
 @dataclass(frozen=True)
@@ -45,29 +50,34 @@ class Record:
         return all(word.casefold() in text for word in words)
 
 
-def entries(folder=GUIDE):
-    for topic in TOPICS:
-        page = folder / 'topics' / f'{topic}.md'
-        for line_no, line in enumerate(page.read_text(encoding='utf-8').splitlines(), 1):
-            if not line.startswith('|') or line.startswith(('|---', '| Read ')):
-                continue
-            match = ROW.fullmatch(line)
-            if not match:
-                raise ValueError(f'Invalid index row at {page}:{line_no}')
-            yield Record(topic, *match.groups())
+def entries(folder=GUIDE, topics=TOPICS):
+    for topic in topics:
+        for page in sorted((folder / 'topics' / topic).glob('*.md')):
+            count = 0
+            priority = ''
+            for line_no, line in enumerate(page.read_text(encoding='utf-8').splitlines(), 1):
+                if not line.startswith('|') or line.startswith(('|---', '| Read ')):
+                    continue
+                match = ROW.fullmatch(line)
+                if not match:
+                    raise ValueError(f'Invalid index row at {page}:{line_no}')
+                row = Record(topic, *match.groups())
+                if not page.name.startswith(row.role + '-') or row.priority < priority:
+                    raise ValueError(f'Check role and priority order in {page}:{line_no}')
+                count += 1
+                priority = row.priority
+                yield row
+            if not 1 <= count <= 30:
+                raise ValueError(f'Expected 1–30 rows in {page}. Split by workload or mechanism.')
 
 
 def validate(files, rows):
     seen = set()
-    last_priority = {}
     for row in rows:
         key = row.key
         if key in seen or key not in files:
             raise ValueError(f'Duplicate or unknown report: {key}')
         seen.add(key)
-        if row.priority < last_priority.get(row.topic, ''):
-            raise ValueError(f'Keep priority order within each topic: {key}')
-        last_priority[row.topic] = row.priority
         expected = key if key in files[key] else key + '/README.md'
         if expected not in files[key]:
             expected = key + '/'
@@ -103,9 +113,21 @@ def check(files):
     ).splitlines())
     landing = (GUIDE / 'README.md').read_text(encoding='utf-8')
     tracked_reports = {path for members in files.values() for path in members}
+    for branch, topics in BRANCHES.items():
+        page = GUIDE / f'{branch}.md'
+        if f']({branch}.md)' not in landing or str(page.relative_to(ROOT)) not in tracked:
+            raise SystemExit(f'Unlinked branch: {branch}')
+        text = page.read_text(encoding='utf-8')
+        for topic in topics:
+            path = GUIDE / 'topics' / f'{topic}.md'
+            if f'](topics/{topic}.md)' not in text or synthesis(topic)[0].split('** ')[1] not in text:
+                raise SystemExit(f'Reconcile {topic} finding in {page}')
+            links = path.read_text(encoding='utf-8')
+            pages = set((path.with_suffix('')).glob('*.md'))
+            listed = {path.parent / s for s in re.findall(r'\]\((' + topic + r'/[^()]+\.md)\)', links)}
+            if not pages or pages != listed or any(str(p.relative_to(ROOT)) not in tracked for p in pages | {path}):
+                raise SystemExit(f'Check staged collection pages and their links in {path}')
     for topic in TOPICS:
-        if f'reports/guide/topics/{topic}.md' not in tracked or f'](topics/{topic}.md)' not in landing:
-            raise SystemExit(f'Stage and link the {topic} index')
         evidence = synthesis(topic)[-1]
         links = set(re.findall(r'\]\(\.\./\.\./([^)]+)\)', evidence))
         if len(links) < 2 or any('reports/' + link not in tracked_reports for link in links):
@@ -123,8 +145,11 @@ def review_additions(base):
         ['git', 'diff', '--unified=0', base, '--', 'reports/guide/topics'],
         cwd=ROOT, text=True,
     )
+    previous = {line[1:].replace('](../../', '](../../../', 1)
+                if '](../../../' not in line else line[1:]
+                for line in diff.splitlines() if line.startswith('-| P')}
     for change in diff.splitlines():
-        if change.startswith('+| P'):
+        if change.startswith('+| P') and change[1:] not in previous:
             match = ROW.fullmatch(change[1:])
             if not match or match[6] != 'reviewed':
                 raise SystemExit(f'Add a reviewed description to {change[1:100]}')
@@ -133,7 +158,9 @@ def review_additions(base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('words', nargs='*', help='All terms must occur in the path, topic or description')
-    parser.add_argument('--topic', choices=TOPICS)
+    route = parser.add_mutually_exclusive_group()
+    route.add_argument('--topic', choices=TOPICS)
+    route.add_argument('--branch', choices=BRANCHES)
     parser.add_argument('--role', choices=ROLES)
     parser.add_argument('--priority', choices=('P1', 'P2', 'P3', 'P4'))
     parser.add_argument('--basis', choices=REASONS)
@@ -143,6 +170,9 @@ def main():
     parser.add_argument('--limit', type=int, default=5)
     parser.add_argument('--offset', type=int, default=0)
     args = parser.parse_args()
+    if args.summary and args.branch:
+        print((GUIDE / f'{args.branch}.md').read_text(encoding='utf-8').split('| Topic |')[0].strip())
+        return
     if args.summary:
         if not args.topic:
             parser.error('--summary needs --topic')
@@ -156,14 +186,15 @@ def main():
     if not 1 <= args.limit <= 20 or args.offset < 0:
         parser.error('Use 1–20 results and a nonnegative offset')
     filters = ('topic', 'role', 'priority', 'basis')
-    rows = [r for r in entries() if r.matches(args.words) and all(
+    topics = (args.topic,) if args.topic else BRANCHES.get(args.branch, TOPICS)
+    rows = [r for r in entries(topics=topics) if r.matches(args.words) and all(
         getattr(args, k) in (None, getattr(r, k)) for k in filters)]
     rows.sort(key=lambda r: r.name, reverse=True)
     rows.sort(key=lambda r: r.priority)
     if args.counts:
         counts = Counter((r.topic, r.priority) for r in rows)
         print('topic P1 P2 P3 P4')
-        for topic in TOPICS:
+        for topic in topics:
             print(topic, *(counts[topic, f'P{i}'] for i in range(1, 5)))
     else:
         for r in rows[args.offset:args.offset + args.limit]:
