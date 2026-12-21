@@ -178,6 +178,12 @@ and reserved addresses. Reusing the preceding panel's skip slot
 preserves the 32-tick schedule at 6,144 B even when the result
 requires a different address from its own source.
 
+[Exact packed storage at the GRN barrier](statistics/2026-12-21-grn-lossless-root-barrier/README.md)
+changes capacity without narrowing the original words. Packing
+across records fits 40 KiB where individually aligned packets do
+not. An early decode uses 768 B to recover six model ticks. Exact
+raw backing still yields the earlier first output.
+
 [The SDXL shortcut frontier](statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 checks a residual reader with a channel-reducing 1×1 projection. Writing
 and rereading the half-width result consumes the same traffic as a late
