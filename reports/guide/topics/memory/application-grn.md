@@ -11,6 +11,7 @@
 | P2 | application | [2026-12-20-grn-shared-producer](../../../statistics/2026-12-20-grn-shared-producer/README.md) | GRN/FC2 admission once producer service is charged | comparison |
 | P2 | application | [2026-12-21-grn-lossless-root-barrier](../../../statistics/2026-12-21-grn-lossless-root-barrier/README.md) | Exact packed storage across the GRN reciprocal barrier | comparison |
 | P2 | application | [2026-12-21-grn-decision-copy](../../../statistics/2026-12-21-grn-decision-copy/README.md) | Capture at format decision on a shared port exceeds capacity on accept or misses timing on reject. | reviewed |
+| P2 | application | [2026-12-21-grn-read-forwarding](../../../statistics/2026-12-21-grn-read-forwarding/README.md) | Early producer forwarding fits at matched endpoints. Late forwarding exhausts local FIFO space without a separate write port. | reviewed |
 | P3 | application | [2026-12-04-grn-gain-placement](../../../statistics/2026-12-04-grn-gain-placement/README.md) | Actual integer GRN gain placement and strong post-normalization controls | title |
 | P3 | application | [2026-12-04-grn-gain-placement.md](../../../2026-12-04-grn-gain-placement.md) | Current channel-gain placement across an integer receiving operator | title |
 | P3 | application | [2026-12-04-grn-retention](../../../statistics/2026-12-04-grn-retention/README.md) | GRN source-retention numerical controls | title |
