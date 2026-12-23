@@ -2,11 +2,11 @@
 
 [Resources](../resources.md) · [Reading order](../README.md#reading-order) · [Cross-references by day](../../catalogue/README.md)
 
-**Finding.** Simultaneous readers determine the useful storage bound. A raw GRN schedule needs 49,152 B while an alternative fits at 48,960 B. Exact packing can remove traffic yet delay the first output.
+**Finding.** Simultaneous readers determine the useful storage bound. A raw GRN schedule needs 49,152 B while an alternative fits at 48,960 B. An ordinary staged move can match direct operand deadlines with two early reads and two banks.
 
 **Limit.** The capacity example uses slower ingress. Compare identical deadlines, recovery and arithmetic before ruling out a device.
 
-**Evidence.** [grn relative capacity](../../statistics/2026-12-20-grn-relative-capacity/README.md) · [grn selective packing](../../statistics/2026-12-21-grn-selective-packing/README.md)
+**Evidence.** [Staged operands](../../statistics/2026-12-23-staged-operands/README.md) · [grn relative capacity](../../statistics/2026-12-20-grn-relative-capacity/README.md) · [grn selective packing](../../statistics/2026-12-21-grn-selective-packing/README.md)
 
 ## Records
 
