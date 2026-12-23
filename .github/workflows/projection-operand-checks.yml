@@ -1,0 +1,38 @@
+name: Projection storage and staged operand checks
+on:
+    push:
+        branches: ["ci/projection-operand-*"]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/glu_residency.py
+                      /scripts/projection_frontier.py
+                      /scripts/staged_operands.py
+                      /data/staged-operands-20261223/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Enumerate individual issues and verify line ownership
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 150
+                  timeout 180s python scripts/staged_operands.py --out /tmp/checked/result.json
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: checked-bounds
+                  path: /tmp/checked/
+                  retention-days: 2
