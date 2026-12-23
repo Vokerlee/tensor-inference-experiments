@@ -1264,6 +1264,8 @@ on the single-reader path.
 
 ## Does panel order change how long data must stay live?
 
+[Staged operands](statistics/2026-12-23-staged-operands/README.md) reuses the [SANA line layout](2026-12-09-glu-storage-residency.md). Two early reads and bank-aware writes preserve every direct operand deadline under the declared interface. Late availability can prevent the move.
+
 [Finite SANA intervals](statistics/2026-12-18-sana-finite-gate-intervals/README.md)
 define the gate-and-add test. [Coordinated order](statistics/2026-12-18-sana-finite-order/README.md)
 changes when panels contribute. [Early contributions](statistics/2026-12-18-sana-early-credit-sources/README.md)

@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-23-staged-operands](../../../statistics/2026-12-23-staged-operands/README.md) | Two early reads and two ARG banks preserve direct operand deadlines. Late data breaks the substitution. | reviewed |
 | P2 | application | [2026-12-20-sana-coupled-codec](../../../statistics/2026-12-20-sana-coupled-codec/README.md) | Exact SANA storage with shared argument-port service | comparison |
 | P2 | application | [2026-12-20-sana-feedback-capacity-choice](../../../statistics/2026-12-20-sana-feedback-capacity-choice/README.md) | Packed SANA feedback under a smaller result SRAM budget | comparison |
 | P2 | application | [2026-12-20-sana-late-reader-prefix](../../../statistics/2026-12-20-sana-late-reader-prefix/README.md) | A shared prefix for an undisclosed exact SANA reader | comparison |

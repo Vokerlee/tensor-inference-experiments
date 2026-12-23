@@ -1,0 +1,151 @@
+{
+  "late_can_stage": false,
+  "projection": {
+    "budgets": 367,
+    "fixed_scratch": null,
+    "infeasible": 111,
+    "mismatches": [],
+    "projection": 379,
+    "shapes": [
+      {
+        "size": [
+          2,
+          2,
+          2
+        ],
+        "states": 95
+      },
+      {
+        "size": [
+          2,
+          2,
+          3
+        ],
+        "states": 347
+      },
+      {
+        "size": [
+          2,
+          2,
+          4
+        ],
+        "states": 919
+      },
+      {
+        "size": [
+          2,
+          3,
+          2
+        ],
+        "states": 1240
+      },
+      {
+        "size": [
+          2,
+          3,
+          3
+        ],
+        "states": 8134
+      },
+      {
+        "size": [
+          2,
+          3,
+          4
+        ],
+        "states": 33898
+      },
+      {
+        "size": [
+          3,
+          2,
+          2
+        ],
+        "states": 435
+      },
+      {
+        "size": [
+          3,
+          2,
+          3
+        ],
+        "states": 2711
+      },
+      {
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "states": 11079
+      },
+      {
+        "size": [
+          3,
+          3,
+          2
+        ],
+        "states": 15082
+      },
+      {
+        "size": [
+          4,
+          2,
+          2
+        ],
+        "states": 1475
+      },
+      {
+        "size": [
+          4,
+          2,
+          3
+        ],
+        "states": 15065
+      },
+      {
+        "size": [
+          4,
+          2,
+          4
+        ],
+        "states": 92959
+      }
+    ],
+    "states": 183439
+  },
+  "relaxed_positive": true,
+  "sana": [
+    {
+      "additional_slots": 0,
+      "codes_in_result": 4874,
+      "epochs": 612,
+      "general_lines": 22436,
+      "operand_requests": 521640,
+      "peak_live": 2,
+      "routed_epochs": 180,
+      "routed_requests": 100836,
+      "source_in_result": 1266,
+      "staging_reads": 100836,
+      "staging_writes": 100836
+    },
+    {
+      "additional_slots": 4,
+      "codes_in_result": 4870,
+      "epochs": 612,
+      "general_lines": 22444,
+      "operand_requests": 521640,
+      "peak_live": 2,
+      "routed_epochs": 180,
+      "routed_requests": 100980,
+      "source_in_result": 1270,
+      "staging_reads": 100980,
+      "staging_writes": 100980
+    }
+  ],
+  "saturation_can_stage": false,
+  "synthetic": {
+    "peak_records": 2,
+    "word_color_pairs": 174762
+  }
+}
