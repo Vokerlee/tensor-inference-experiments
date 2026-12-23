@@ -1,0 +1,43 @@
+name: SANA protected group prediction
+on:
+    push:
+        branches: ["ci/protect-gate-*"]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 7
+        env:
+            PYTHONDONTWRITEBYTECODE: "1"
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /requirements.txt
+                      /scripts/*.py
+                      /data/protect-gate-20261223/
+                      /reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  grep '^numpy==' requirements.txt > "$RUNNER_TEMP/numpy.txt"
+                  python -m pip install --no-deps --only-binary=:all: -r "$RUNNER_TEMP/numpy.txt"
+            - name: Replay captured inputs with verified weights
+              run: |
+                  ulimit -v 1048576
+                  ulimit -t 150
+                  timeout 180s python scripts/protected_gate.py --out /tmp/checked/result.json
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: gate-prediction
+                  path: /tmp/checked/
+                  retention-days: 2
