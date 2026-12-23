@@ -1,0 +1,1804 @@
+{
+  "checkpoint": {
+    "repository": "Lightricks/LTX-Video-0.9.7-dev",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "lfs_oid": "3419989c7059923ee4134b858e0511d0b294a7c88b7745169763b37ebc4db7f0",
+    "header_sha256": "8d324d83e4a686ca72ad474eddd77e54b18d37d2feb6d3cf19e97ec0c0ab78f3",
+    "ranges": [
+      {
+        "name": "decoder.mid_block.resnets.0.conv1.conv.weight",
+        "slice": [
+          7441912,
+          14519799
+        ],
+        "bytes": 7077888,
+        "sha256": "1ff7e85773c90ed3292ea6a686afed033ef24dff3ffea809e6733c1de2b7cb65"
+      },
+      {
+        "name": "decoder.mid_block.resnets.0.conv1.conv.bias",
+        "slice": [
+          7439864,
+          7440119
+        ],
+        "bytes": 256,
+        "sha256": "b7a1a07dc97552af73cd9e3de667a99214047e07d6c736645404a60838734b68"
+      },
+      {
+        "name": "decoder.mid_block.resnets.1.conv1.conv.weight",
+        "slice": [
+          170245624,
+          177323511
+        ],
+        "bytes": 7077888,
+        "sha256": "1e9dce019b5471403cd0d86325cbe1fe0051131b9788dcebffa4ed5ae4545713"
+      },
+      {
+        "name": "decoder.mid_block.resnets.1.conv1.conv.bias",
+        "slice": [
+          120700152,
+          120700407
+        ],
+        "bytes": 256,
+        "sha256": "11070f7515abeb3ae0a84505cf6a48563d8d57fdb655212c139aa0f668dee7e2"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rows": 64,
+      "first_max": [
+        5.09375,
+        5.09375,
+        5.09375,
+        4.78125,
+        5.90625,
+        5.90625,
+        5.90625,
+        5.28125,
+        5.21875,
+        5.21875,
+        5.21875,
+        4.78125,
+        5.90625,
+        5.90625,
+        5.90625,
+        5.28125,
+        5.21875,
+        5.21875,
+        5.21875,
+        4.78125,
+        4.375,
+        4.84375,
+        4.84375,
+        4.84375,
+        5.21875,
+        5.21875,
+        5.21875,
+        4.34375,
+        4.65625,
+        5.28125,
+        5.78125,
+        5.78125,
+        4.125,
+        4.4375,
+        5.78125,
+        5.78125,
+        5.78125,
+        5.28125,
+        6.0,
+        6.0,
+        4.5,
+        5.28125,
+        5.78125,
+        5.78125,
+        5.78125,
+        5.28125,
+        6.0,
+        6.0,
+        4.5,
+        5.28125,
+        5.78125,
+        5.78125,
+        5.78125,
+        5.15625,
+        6.0,
+        6.0,
+        4.5,
+        5.28125,
+        5.28125,
+        5.28125,
+        5.21875,
+        5.15625,
+        5.15625,
+        5.15625
+      ],
+      "second_max": [
+        4.5625,
+        4.6875,
+        4.6875,
+        4.6875,
+        4.40625,
+        5.46875,
+        5.46875,
+        5.46875,
+        4.5625,
+        4.6875,
+        4.6875,
+        4.6875,
+        4.40625,
+        5.46875,
+        5.46875,
+        5.46875,
+        4.5625,
+        4.6875,
+        4.6875,
+        4.6875,
+        4.3125,
+        4.1875,
+        4.59375,
+        4.59375,
+        3.65625,
+        4.0625,
+        4.3125,
+        4.3125,
+        4.625,
+        4.84375,
+        5.46875,
+        5.46875,
+        3.28125,
+        3.609375,
+        3.609375,
+        3.65625,
+        4.625,
+        4.84375,
+        5.84375,
+        5.84375,
+        3.609375,
+        3.75,
+        3.75,
+        3.75,
+        4.625,
+        5.53125,
+        5.84375,
+        5.84375,
+        3.609375,
+        3.75,
+        3.75,
+        3.75,
+        4.4375,
+        5.53125,
+        5.84375,
+        5.84375,
+        3.609375,
+        3.75,
+        3.75,
+        3.75,
+        4.4375,
+        5.53125,
+        5.53125,
+        5.53125
+      ],
+      "early_step": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "final_step": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "flags": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "counts": {
+        "fine": 64,
+        "coarse": 0,
+        "fallback": 0,
+        "zero": 0
+      },
+      "delta_nonzeros": 227960,
+      "weight_column_l1_max": [
+        377509,
+        381184,
+        383061
+      ],
+      "output_values": 16384,
+      "maximum_integer_difference": 0,
+      "native_relative_l2": 0.0019954726964788298,
+      "output_sha256": "78c82ac4e29c3e7388a433b8e94ef93a9d34a033a0cec764c049d8c5a1301128",
+      "resolution": 256,
+      "receiver": 1,
+      "first_output": 0,
+      "capture_sha256": "381e11d5526548f202b248dc0b6fc86bcc4c5660ca0b68f674c8b467c0c62edd",
+      "service": {
+        "gap": 2048,
+        "reserved": {
+          "arguments": {
+            "raw_frames": 262144,
+            "input_stages": 32768,
+            "streamed_weights": 32768,
+            "step_mask_and_address_lists": 16384
+          },
+          "results": {
+            "scratch": 65536,
+            "parked": 114688,
+            "projections": 131072,
+            "output": 65536,
+            "weight_scales_and_bias": 1024
+          }
+        },
+        "each": {
+          "ordinary_oracle": {
+            "early": 23296,
+            "remaining": 70848,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 71,
+              "mode": "fine"
+            },
+            "finish": 94144
+          },
+          "augmented_oracle": {
+            "early": 23296,
+            "remaining": 70848,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 71,
+              "mode": "fine"
+            },
+            "finish": 94144
+          },
+          "wait": {
+            "early": 640,
+            "remaining": 93440,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 95488
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 1856,
+            "remaining": 92288,
+            "first": {
+              "panels": 4,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 94336
+          },
+          "coarse": {
+            "early": 1856,
+            "remaining": 93440,
+            "first": {
+              "panels": 4,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 95488
+          },
+          "serial": {
+            "early": 2048,
+            "remaining": 93056,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 1,
+              "mode": "serial"
+            },
+            "finish": 95104
+          },
+          "paired": {
+            "early": 2016,
+            "remaining": 92768,
+            "first": {
+              "panels": 3,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 94816
+          }
+        },
+        "local": {
+          "ordinary_oracle": {
+            "early": 9984,
+            "remaining": 25280,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "augmented_oracle": {
+            "early": 9984,
+            "remaining": 25280,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "wait": {
+            "early": 640,
+            "remaining": 34368,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 36416
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 2048,
+            "remaining": 33216,
+            "first": {
+              "panels": 10,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "coarse": {
+            "early": 2048,
+            "remaining": 34368,
+            "first": {
+              "panels": 10,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 36416
+          },
+          "serial": {
+            "early": 2016,
+            "remaining": 33888,
+            "first": {
+              "panels": 6,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35936
+          },
+          "paired": {
+            "early": 2016,
+            "remaining": 33504,
+            "first": {
+              "panels": 9,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35552
+          }
+        }
+      }
+    },
+    {
+      "rows": 16,
+      "first_max": [
+        5.34375,
+        5.34375,
+        6.125,
+        6.125,
+        5.34375,
+        5.34375,
+        6.1875,
+        6.1875,
+        5.03125,
+        5.03125,
+        6.1875,
+        6.1875,
+        4.96875,
+        4.96875,
+        6.1875,
+        6.1875
+      ],
+      "second_max": [
+        5.4375,
+        5.4375,
+        6.3125,
+        6.3125,
+        5.4375,
+        5.4375,
+        6.3125,
+        6.3125,
+        5.34375,
+        5.34375,
+        6.75,
+        6.75,
+        5.34375,
+        5.34375,
+        6.75,
+        6.75
+      ],
+      "early_step": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "final_step": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "flags": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "counts": {
+        "fine": 16,
+        "coarse": 0,
+        "fallback": 0,
+        "zero": 0
+      },
+      "delta_nonzeros": 47112,
+      "weight_column_l1_max": [
+        377509,
+        381184,
+        383061
+      ],
+      "output_values": 4096,
+      "maximum_integer_difference": 0,
+      "native_relative_l2": 0.001945334617988018,
+      "output_sha256": "521e13f08523f125173436fb0f957b2ebad6de75b8fe076892cc826c526782cd",
+      "resolution": 128,
+      "receiver": 1,
+      "first_output": 0,
+      "capture_sha256": "fbb7110414af211386541c8d08e5b4d597fab8a7ec252ffefbeaa694da3fad33",
+      "service": {
+        "gap": 512,
+        "reserved": {
+          "arguments": {
+            "raw_frames": 65536,
+            "input_stages": 8192,
+            "streamed_weights": 32768,
+            "step_mask_and_address_lists": 16384
+          },
+          "results": {
+            "scratch": 16384,
+            "parked": 28672,
+            "projections": 32768,
+            "output": 16384,
+            "weight_scales_and_bias": 1024
+          }
+        },
+        "each": {
+          "ordinary_oracle": {
+            "early": 6000,
+            "remaining": 17728,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23728
+          },
+          "augmented_oracle": {
+            "early": 6000,
+            "remaining": 17728,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23728
+          },
+          "wait": {
+            "early": 208,
+            "remaining": 23456,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23968
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 480,
+            "remaining": 23248,
+            "first": {
+              "panels": 3,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23760
+          },
+          "coarse": {
+            "early": 480,
+            "remaining": 23456,
+            "first": {
+              "panels": 3,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23968
+          },
+          "serial": {
+            "early": 504,
+            "remaining": 23368,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23880
+          },
+          "paired": {
+            "early": 472,
+            "remaining": 23368,
+            "first": {
+              "panels": 2,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23880
+          }
+        },
+        "local": {
+          "ordinary_oracle": {
+            "early": 6000,
+            "remaining": 13184,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19184
+          },
+          "augmented_oracle": {
+            "early": 6000,
+            "remaining": 13184,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19184
+          },
+          "wait": {
+            "early": 208,
+            "remaining": 18912,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19424
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 480,
+            "remaining": 18704,
+            "first": {
+              "panels": 3,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19216
+          },
+          "coarse": {
+            "early": 480,
+            "remaining": 18912,
+            "first": {
+              "panels": 3,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19424
+          },
+          "serial": {
+            "early": 456,
+            "remaining": 18824,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19336
+          },
+          "paired": {
+            "early": 504,
+            "remaining": 18744,
+            "first": {
+              "panels": 3,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19256
+          }
+        }
+      }
+    },
+    {
+      "rows": 64,
+      "first_max": [
+        2.609375,
+        2.609375,
+        3.734375,
+        3.734375,
+        3.734375,
+        2.859375,
+        3.140625,
+        3.140625,
+        2.609375,
+        2.609375,
+        3.734375,
+        3.734375,
+        3.734375,
+        2.859375,
+        3.140625,
+        3.140625,
+        2.28125,
+        2.28125,
+        2.359375,
+        2.359375,
+        2.828125,
+        2.828125,
+        2.84375,
+        2.84375,
+        2.28125,
+        2.28125,
+        2.328125,
+        2.53125,
+        3.390625,
+        3.390625,
+        3.390625,
+        2.71875,
+        2.171875,
+        2.171875,
+        2.171875,
+        3.515625,
+        3.515625,
+        3.515625,
+        3.390625,
+        2.890625,
+        2.171875,
+        2.171875,
+        2.171875,
+        3.515625,
+        3.515625,
+        3.515625,
+        3.390625,
+        2.890625,
+        2.234375,
+        2.234375,
+        2.28125,
+        3.515625,
+        3.515625,
+        3.515625,
+        3.3125,
+        2.890625,
+        2.234375,
+        2.234375,
+        2.28125,
+        2.28125,
+        3.3125,
+        3.3125,
+        3.3125,
+        2.109375
+      ],
+      "second_max": [
+        2.734375,
+        2.734375,
+        3.75,
+        3.75,
+        3.75,
+        2.9375,
+        3.09375,
+        3.09375,
+        2.875,
+        2.875,
+        3.75,
+        3.75,
+        3.75,
+        2.9375,
+        3.09375,
+        3.09375,
+        2.875,
+        2.875,
+        2.875,
+        2.578125,
+        2.578125,
+        2.5,
+        2.703125,
+        2.703125,
+        2.875,
+        2.875,
+        2.875,
+        2.4375,
+        3.296875,
+        3.296875,
+        3.296875,
+        2.765625,
+        2.03125,
+        2.1875,
+        2.28125,
+        3.078125,
+        3.296875,
+        3.296875,
+        3.296875,
+        2.765625,
+        2.046875,
+        2.375,
+        2.875,
+        3.078125,
+        3.296875,
+        3.296875,
+        3.296875,
+        2.765625,
+        2.359375,
+        2.375,
+        2.875,
+        3.078125,
+        3.078125,
+        3.078125,
+        2.515625,
+        2.515625,
+        2.359375,
+        2.375,
+        2.875,
+        2.875,
+        2.875,
+        2.515625,
+        2.515625,
+        2.515625
+      ],
+      "early_step": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "final_step": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "flags": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "counts": {
+        "fine": 64,
+        "coarse": 0,
+        "fallback": 0,
+        "zero": 0
+      },
+      "delta_nonzeros": 241006,
+      "weight_column_l1_max": [
+        556209,
+        564361,
+        560527
+      ],
+      "output_values": 16384,
+      "maximum_integer_difference": 0,
+      "native_relative_l2": 0.001684447387207384,
+      "output_sha256": "187d5f6a1dfb046a8278524aa0895fda3858c38789cf21677dab53d203f7c082",
+      "resolution": 256,
+      "receiver": 3,
+      "first_output": 896,
+      "capture_sha256": "f882481185ae2681b2b7ca77852a83adabdcbfb8d4721b13d7a88ee1dce879e0",
+      "service": {
+        "gap": 2048,
+        "reserved": {
+          "arguments": {
+            "raw_frames": 262144,
+            "input_stages": 32768,
+            "streamed_weights": 32768,
+            "step_mask_and_address_lists": 16384
+          },
+          "results": {
+            "scratch": 65536,
+            "parked": 114688,
+            "projections": 131072,
+            "output": 65536,
+            "weight_scales_and_bias": 1024
+          }
+        },
+        "each": {
+          "ordinary_oracle": {
+            "early": 23296,
+            "remaining": 70848,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 71,
+              "mode": "fine"
+            },
+            "finish": 94144
+          },
+          "augmented_oracle": {
+            "early": 23296,
+            "remaining": 70848,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 71,
+              "mode": "fine"
+            },
+            "finish": 94144
+          },
+          "wait": {
+            "early": 640,
+            "remaining": 93440,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 95488
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 1856,
+            "remaining": 92288,
+            "first": {
+              "panels": 4,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 94336
+          },
+          "coarse": {
+            "early": 1856,
+            "remaining": 93440,
+            "first": {
+              "panels": 4,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 95488
+          },
+          "serial": {
+            "early": 2048,
+            "remaining": 93056,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 1,
+              "mode": "serial"
+            },
+            "finish": 95104
+          },
+          "paired": {
+            "early": 2016,
+            "remaining": 92768,
+            "first": {
+              "panels": 3,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 94816
+          }
+        },
+        "local": {
+          "ordinary_oracle": {
+            "early": 9984,
+            "remaining": 25280,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "augmented_oracle": {
+            "early": 9984,
+            "remaining": 25280,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "wait": {
+            "early": 640,
+            "remaining": 34368,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 36416
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 2048,
+            "remaining": 33216,
+            "first": {
+              "panels": 10,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35264
+          },
+          "coarse": {
+            "early": 2048,
+            "remaining": 34368,
+            "first": {
+              "panels": 10,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 36416
+          },
+          "serial": {
+            "early": 2016,
+            "remaining": 33888,
+            "first": {
+              "panels": 6,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35936
+          },
+          "paired": {
+            "early": 2016,
+            "remaining": 33504,
+            "first": {
+              "panels": 9,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 35552
+          }
+        }
+      }
+    },
+    {
+      "rows": 16,
+      "first_max": [
+        2.828125,
+        2.828125,
+        2.828125,
+        2.296875,
+        2.828125,
+        2.828125,
+        2.828125,
+        2.296875,
+        2.34375,
+        2.359375,
+        2.46875,
+        2.46875,
+        2.34375,
+        2.359375,
+        2.46875,
+        2.46875
+      ],
+      "second_max": [
+        3.0625,
+        3.0625,
+        3.0625,
+        2.1875,
+        3.0625,
+        3.0625,
+        3.0625,
+        2.203125,
+        2.40625,
+        2.828125,
+        3.21875,
+        3.21875,
+        2.40625,
+        2.828125,
+        3.21875,
+        3.21875
+      ],
+      "early_step": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "final_step": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "flags": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "counts": {
+        "fine": 16,
+        "coarse": 0,
+        "fallback": 0,
+        "zero": 0
+      },
+      "delta_nonzeros": 49260,
+      "weight_column_l1_max": [
+        556209,
+        564361,
+        560527
+      ],
+      "output_values": 4096,
+      "maximum_integer_difference": 0,
+      "native_relative_l2": 0.0017619626009455316,
+      "output_sha256": "152a6ba555c23269954b46282356e54d7b3e70d5f652297bf48b95ed36d310d2",
+      "resolution": 128,
+      "receiver": 3,
+      "first_output": 896,
+      "capture_sha256": "18011a2ecd2e3acb9a1838f53613f7f0cc8acf68ad9b044b964de81a26f724f1",
+      "service": {
+        "gap": 512,
+        "reserved": {
+          "arguments": {
+            "raw_frames": 65536,
+            "input_stages": 8192,
+            "streamed_weights": 32768,
+            "step_mask_and_address_lists": 16384
+          },
+          "results": {
+            "scratch": 16384,
+            "parked": 28672,
+            "projections": 32768,
+            "output": 16384,
+            "weight_scales_and_bias": 1024
+          }
+        },
+        "each": {
+          "ordinary_oracle": {
+            "early": 6000,
+            "remaining": 17728,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23728
+          },
+          "augmented_oracle": {
+            "early": 6000,
+            "remaining": 17728,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23728
+          },
+          "wait": {
+            "early": 208,
+            "remaining": 23456,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23968
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 480,
+            "remaining": 23248,
+            "first": {
+              "panels": 3,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23760
+          },
+          "coarse": {
+            "early": 480,
+            "remaining": 23456,
+            "first": {
+              "panels": 3,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23968
+          },
+          "serial": {
+            "early": 504,
+            "remaining": 23368,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23880
+          },
+          "paired": {
+            "early": 472,
+            "remaining": 23368,
+            "first": {
+              "panels": 2,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 23880
+          }
+        },
+        "local": {
+          "ordinary_oracle": {
+            "early": 6000,
+            "remaining": 13184,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19184
+          },
+          "augmented_oracle": {
+            "early": 6000,
+            "remaining": 13184,
+            "first": {
+              "panels": 72,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19184
+          },
+          "wait": {
+            "early": 208,
+            "remaining": 18912,
+            "first": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19424
+          },
+          "advantage_intervals": [],
+          "fine": {
+            "early": 480,
+            "remaining": 18704,
+            "first": {
+              "panels": 3,
+              "mode": "fine"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19216
+          },
+          "coarse": {
+            "early": 480,
+            "remaining": 18912,
+            "first": {
+              "panels": 3,
+              "mode": "coarse"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19424
+          },
+          "serial": {
+            "early": 456,
+            "remaining": 18824,
+            "first": {
+              "panels": 2,
+              "mode": "serial"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19336
+          },
+          "paired": {
+            "early": 504,
+            "remaining": 18744,
+            "first": {
+              "panels": 3,
+              "mode": "paired"
+            },
+            "middle": {
+              "panels": 0,
+              "mode": "wait"
+            },
+            "finish": 19256
+          }
+        }
+      }
+    }
+  ]
+}

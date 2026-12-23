@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Concurrent correction on a two-frame cut | [Temporal admission](statistics/2026-12-23-ltx-temporal-admission/README.md) | The first frame supplies the final dyadic step everywhere in these samples. Faster correction loses to a single fine projection. | Actual step changes must expose replay after partial admission and local retention. |
 | INT4 plus dense factors and BF16 rows | [GRN crossover](statistics/2026-12-22-grn-precision-crossover/README.md) | Matching local INT8 error while saving bits is excluded at 16 input and 13 output placements on one image. | Change the residual representation, receiver, or shared-basis cost. |
 | Forced2:4 activation sparsity | [Representation report](2026-11-22-activation-representations.md) | Accuracy fell on the evaluated ViT/Swin controls. A sparse mask alone does not establish useful array skipping. | A different live mask/codec with matched-quality evidence and a realizable shared-mask schedule. |
 | Full receiving-geometry versus diagonal selectors | [Representation report](2026-11-22-activation-representations.md) | Some local/diffusion fidelity gains did not consistently improve classification. | Demonstrable end-task improvement sufficient to repay added statistics/state. |
