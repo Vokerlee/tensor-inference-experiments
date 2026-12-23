@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Protecting one group](statistics/2026-12-23-protected-gate/README.md) · [G64 storage](2026-12-09-glu-storage-residency.md) | The same group minimizes the gate-based certificate and the full bound. Only one of four calls beats both fixed policies under the rounded decision rule. |
 | [Temporal admission](statistics/2026-12-23-ltx-temporal-admission/README.md) · [Earlier SiLU transfer](statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md) | Separate the price of moving intermediate sums from the value of the second possible scale. An ordinary fine prediction matches every observed decision. |
 | [GRN gain placement](statistics/2026-12-04-grn-gain-placement/README.md) · [Correction budget](statistics/2026-12-22-grn-precision-crossover/README.md) | At matched INT8 output error, contrast the cost of retaining two factors before and after the same narrowing projection. Even freely chosen BF16 rows cannot rescue most input placements. |
 

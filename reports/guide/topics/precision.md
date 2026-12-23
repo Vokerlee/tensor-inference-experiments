@@ -6,7 +6,7 @@
 
 **Limit.** The LTX tolerance was imposed. It does not establish an acceptable end-to-end video error.
 
-**Evidence.** [activation representations](../../2026-11-22-activation-representations.md) · [ltx silu conv precision transfer](../../statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md)
+**Evidence.** [Protecting one group](../../statistics/2026-12-23-protected-gate/README.md) · [activation representations](../../2026-11-22-activation-representations.md) · [ltx silu conv precision transfer](../../statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md)
 
 ## Records
 
