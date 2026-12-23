@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-23-ltx-temporal-admission](../../../statistics/2026-12-23-ltx-temporal-admission/README.md) | Local partial sums win in the model. All 160 windows keep their early scale, removing the need for concurrent correction. | reviewed |
 | P2 | application | [2026-12-20-ltx-direct-ring-capture](../../../statistics/2026-12-20-ltx-direct-ring-capture/README.md) | Direct ring capture in a connected LTX decoder pair | comparison |
 | P2 | application | [2026-12-20-ltx-ingress-geometry-transfer](../../../statistics/2026-12-20-ltx-ingress-geometry-transfer/README.md) | Geometry-only LTX ingress storage on a second stencil shape | comparison |
 | P2 | application | [2026-12-20-ltx-late-panel-repair](../../../statistics/2026-12-20-ltx-late-panel-repair/README.md) | Late exact panel repair for a frozen LTX stencil table | comparison |
