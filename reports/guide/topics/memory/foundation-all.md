@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-request-capacity](../../../statistics/2026-12-24-request-capacity/README.md) | A grouped response attains the largest residual support on all 96 independent-field cases. A broadcast changes the optimal message order. | reviewed |
 | P1 | foundation | [2026-12-24-causal-store-roles](../../../statistics/2026-12-24-causal-store-roles/README.md) | Six bounds recover feasible states on a tree. Late decisions require enough movement to cover gaps between whole-sector changes. | reviewed |
 | P1 | foundation | [2026-12-24-temporal-store-roles](../../../statistics/2026-12-24-temporal-store-roles/README.md) | Five cuts predict the admissible physical splits including switch contention. | reviewed |
 | P1 | foundation | [2026-12-24-two-cut-roles](../../../statistics/2026-12-24-two-cut-roles/README.md) | A pair of instants predicts which records move across a shared dependency, including reverse transfers. | reviewed |
