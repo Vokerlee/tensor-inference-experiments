@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Static weight certification](statistics/2026-12-24-ltx-static-return/README.md) and [activation lengths](statistics/2026-12-24-folded-volume/README.md) | The same filters make all short-alphabet returns safe. Activation range still changes issue count and the inverse can become limiting. |
 | [Result slots and advance information](statistics/2026-12-24-result-credit-information/README.md) · [Panel interleaving](statistics/2026-12-24-interleaved-volume-return/README.md) | A change of depth can remove a need for advance eligibility. The comparison uses a fixed order and explicit ring reservations. |
 | [LTX static returns](statistics/2026-12-24-ltx-static-return/README.md) · [Volume schedule](statistics/2026-12-24-volume-return-layout/README.md) | The trained filter bank passes the norm bound. A dynamic split cannot save protective issues in the chosen upsampler. |
 | [Interleaved panels](statistics/2026-12-24-interleaved-volume-return/README.md) · [Contiguous control](statistics/2026-12-24-volume-return-layout/README.md) | The same issue interval needs only 36 or 48 KiB pending payload with two contexts, depending on the source policy. |
