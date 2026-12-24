@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Relying on adjacent E8M0 scales in every record | [Exact E2M1 records](statistics/2026-12-25-e2m1-record/README.md) | Both layouts need extensions, including over 8,000 inevitable cases each on the original input envelopes. | Joint storage across records or a different format contract. |
 | Dropping the selected scale from the cost | [Window scale](statistics/2026-12-24-window-scale/README.md) | The sign packet fails with a hidden independent mode per lane. One shared mode per lane pair fits. | A known receiver scale, different tolerance or another source relation changes the count. |
 | Sizing a path by the bit count of a side consumer | [Window labels](statistics/2026-12-24-window-consumers/README.md) | A sign flag fits in one packet with the sums. An outer-magnitude flag needs two. | Different legal supports, side information or tolerances change which outputs can share a code. |
 | Assuming a request must come first | [Broadcast table](statistics/2026-12-24-request-capacity/README.md) | A four-by-four binary broadcast needs five bits with a request first and four with an orientation first. | Check whether a tag is already known to both parties and what it costs to produce. |
