@@ -8,7 +8,7 @@ Links in either direction come from relative Markdown links in the records, incl
 
 | Date | Entries | With links to other entries |
 |---|---:|---:|
-| [2026-12-24](2026-12-24.md) | 1 | 1 |
+| [2026-12-24](2026-12-24.md) | 2 | 2 |
 | [2026-12-23](2026-12-23.md) | 3 | 3 |
 | [2026-12-22](2026-12-22.md) | 1 | 1 |
 | [2026-12-21](2026-12-21.md) | 26 | 26 |
