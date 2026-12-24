@@ -1,0 +1,29 @@
+name: Check masked fanout
+on:
+    push:
+        branches:
+            - ci/masked-fanout-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/inverse_fanout.py
+                      /scripts/check_masked_fanout.py
+            - run: python3 -B scripts/check_masked_fanout.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: masked-results
+                  path: result.json
+                  if-no-files-found: error
