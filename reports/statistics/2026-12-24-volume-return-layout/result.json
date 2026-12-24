@@ -1,0 +1,45 @@
+{
+  "prep": 98496,
+  "one": {
+    "last_issue": 106112,
+    "last_update": 106500,
+    "finished": 114706,
+    "blocked": 24192,
+    "updates": 110592
+  },
+  "two": {
+    "last_issue": 81920,
+    "last_update": 82308,
+    "finished": 90514,
+    "blocked": 0,
+    "updates": 110592
+  },
+  "cases": [
+    {
+      "outputs": 2,
+      "peak_reserved": 28835840,
+      "one": 327908,
+      "two": 279524,
+      "direct_free": 212064,
+      "direct_cold": 218976
+    },
+    {
+      "outputs": 8,
+      "peak_reserved": 66584576,
+      "one": 1016144,
+      "two": 822608,
+      "direct_free": 848256,
+      "direct_cold": 875904
+    }
+  ],
+  "ordinary": {
+    "slots_including_current": 257,
+    "queue_bytes": 131072
+  },
+  "raw_encoded_peaks": [
+    3567476736,
+    7134953472,
+    47225712,
+    15087144
+  ]
+}
