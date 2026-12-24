@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Complete grids versus conditional masks | [Window-dependent codes](statistics/2026-12-24-window-code-transform/README.md) | One of 32 INT8 groups has mixed scales. Replay costs 67 issues against eight saved wide products. | Reopen for a derived range or issue guarantee at equal numerical outputs. |
 | Testing only extreme loads | [Causal assignments](statistics/2026-12-24-causal-store-roles/README.md) | In 1222 small cases an initial placement covers both endpoints but no placement covers the entire range. | Prove that reachable demands exclude the intervening gaps or bound the smaller transfers. |
 | Lossless middle panel | [Overlap packets](statistics/2026-12-24-grn-overlap-packets/README.md) | The chosen order still needs 1, 10 and 13 sectors. A different static order misses on one call. | Change the guarantee on inputs or the service available before the last safe decision. |
 | Inferring that switch and copy capacity can be pooled | [Physical slots](statistics/2026-12-24-temporal-store-roles/README.md) | A shared lane can eliminate all placements admitted by independent lanes. | A different command width, real port calendar or proof of nonoverlap. |
