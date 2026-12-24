@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Local greedy transfers with finite credits | [Credit and information](statistics/2026-12-24-result-credit-information/README.md) | An online controller can lose even with a known number of eligible jobs. | Check lookahead, reorder rights and slot release before requiring an additional credit. |
 | Opportunistic protection of high digits | [LTX static audit](statistics/2026-12-24-ltx-static-return/README.md) | Zero of 8192 central columns require a split, even over all legal input codes. | Change the numerical contract only for a separately justified hardware need. |
 | Contiguous return queue as a compiler bound | [Panel interleaving](statistics/2026-12-24-interleaved-volume-return/README.md) | A 128 KiB queue overstates the requirement if both panels may issue. A third weight slot costs more payload than the smaller queue. | Price physical routes or change the hold and address readiness. |
 | One fixed fast inverse | [Window layout](statistics/2026-12-24-window-layout-menu/README.md) | Four destinations and 216 updates cannot both hold with a static layout for all partitions. | Restrict legal labels, allow a backlog or change the transform. |
