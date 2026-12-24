@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-window-layout-menu](../../../statistics/2026-12-24-window-layout-menu/README.md) | A four-bit choice keeps both the total and peak update counts for every window partition. | reviewed |
 | P1 | foundation | [2026-12-24-volume-return-layout](../../../statistics/2026-12-24-volume-return-layout/README.md) | An integer basis keeps at most four destinations. A spatial queue trades storage for the same issue rate. | reviewed |
 | P1 | foundation | [2026-12-24-narrow-filtering](../../../statistics/2026-12-24-narrow-filtering/README.md) | Exact eight-bit issues favor three axes over two. Cold weights and vector work leave only a conditional wide-weight opportunity. | reviewed |
 | P1 | foundation | [2026-12-24-window-code-transform](../../../statistics/2026-12-24-window-code-transform/README.md) | Conditional rank matches a shared transform grid. Vector width changes the comparison with direct convolution. | reviewed |
