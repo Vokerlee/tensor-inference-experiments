@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-window-consumers](../../../statistics/2026-12-24-window-consumers/README.md) | Across 15882 finite cases, contiguous label classes minimize the response count. A change of reader can cross a packet boundary. | reviewed |
 | P1 | foundation | [2026-12-24-interleaved-volume-return](../../../statistics/2026-12-24-interleaved-volume-return/README.md) | Two weight contexts suffice for a 36 or 48 KiB queue. Three contexts permit a single delayed vector under independent sources. | reviewed |
 | P1 | foundation | [2026-12-24-window-layout-menu](../../../statistics/2026-12-24-window-layout-menu/README.md) | A four-bit choice keeps both the total and peak update counts for every window partition. | reviewed |
 | P1 | foundation | [2026-12-24-volume-return-layout](../../../statistics/2026-12-24-volume-return-layout/README.md) | An integer basis keeps at most four destinations. A spatial queue trades storage for the same issue rate. | reviewed |
