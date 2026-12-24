@@ -1,0 +1,1382 @@
+{
+  "summary": {
+    "channel_stream": {
+      "packages": 56,
+      "capacity_per_package": 4200,
+      "always_fit": 56,
+      "never_fit": 0,
+      "fit_on_reconstruction": 56,
+      "fit_static_best": 56,
+      "fit_seven": 51,
+      "max_scale_bits": 3468,
+      "min_scale_bits": 3052,
+      "max_reconstructed": 3445,
+      "max_backlog": 5,
+      "max_end_on_reconstruction": 0,
+      "sum_of_overflow_bits": 0,
+      "total_scale_bits": 181373
+    },
+    "sample_stream": {
+      "packages": 56,
+      "capacity_per_package": 4200,
+      "always_fit": 56,
+      "never_fit": 0,
+      "fit_on_reconstruction": 56,
+      "fit_static_best": 56,
+      "fit_seven": 51,
+      "max_scale_bits": 3495,
+      "min_scale_bits": 3067,
+      "max_reconstructed": 3459,
+      "max_backlog": 30,
+      "max_end_on_reconstruction": 6,
+      "sum_of_overflow_bits": 0,
+      "total_scale_bits": 183432
+    }
+  },
+  "packages": {
+    "call000-block00": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3271,
+        "envelope_min_bits": 3253,
+        "envelope_max_bits": 3297,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3286,
+        "outside_best_seven": 1
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3284,
+        "envelope_min_bits": 3269,
+        "envelope_max_bits": 3314,
+        "reconstructed_peak": 0,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3286,
+        "outside_best_seven": 1
+      }
+    },
+    "call001-block01": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3275,
+        "envelope_min_bits": 3250,
+        "envelope_max_bits": 3297,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3248,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3260,
+        "envelope_min_bits": 3243,
+        "envelope_max_bits": 3290,
+        "reconstructed_peak": 6,
+        "envelope_peak": 9,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3248,
+        "outside_best_seven": 0
+      }
+    },
+    "call002-block02": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3207,
+        "envelope_min_bits": 3188,
+        "envelope_max_bits": 3219,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3180,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3279,
+        "envelope_min_bits": 3246,
+        "envelope_max_bits": 3292,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3180,
+        "outside_best_seven": 0
+      }
+    },
+    "call003-block03": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3239,
+        "envelope_min_bits": 3232,
+        "envelope_max_bits": 3260,
+        "reconstructed_peak": 2,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3219,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3251,
+        "envelope_min_bits": 3242,
+        "envelope_max_bits": 3268,
+        "reconstructed_peak": 4,
+        "envelope_peak": 4,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3219,
+        "outside_best_seven": 0
+      }
+    },
+    "call004-block04": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3325,
+        "envelope_min_bits": 3312,
+        "envelope_max_bits": 3358,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3349,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3330,
+        "envelope_min_bits": 3303,
+        "envelope_max_bits": 3355,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3349,
+        "outside_best_seven": 0
+      }
+    },
+    "call005-block05": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3273,
+        "envelope_min_bits": 3257,
+        "envelope_max_bits": 3302,
+        "reconstructed_peak": 4,
+        "envelope_peak": 4,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3198,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3276,
+        "envelope_min_bits": 3258,
+        "envelope_max_bits": 3304,
+        "reconstructed_peak": 0,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3198,
+        "outside_best_seven": 0
+      }
+    },
+    "call006-block06": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3295,
+        "envelope_min_bits": 3286,
+        "envelope_max_bits": 3309,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3246,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3345,
+        "envelope_min_bits": 3333,
+        "envelope_max_bits": 3363,
+        "reconstructed_peak": 9,
+        "envelope_peak": 9,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3246,
+        "outside_best_seven": 0
+      }
+    },
+    "call007-block07": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3265,
+        "envelope_min_bits": 3251,
+        "envelope_max_bits": 3286,
+        "reconstructed_peak": 0,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3255,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3293,
+        "envelope_min_bits": 3270,
+        "envelope_max_bits": 3321,
+        "reconstructed_peak": 3,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3255,
+        "outside_best_seven": 0
+      }
+    },
+    "call008-block08": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3319,
+        "envelope_min_bits": 3308,
+        "envelope_max_bits": 3338,
+        "reconstructed_peak": 5,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3290,
+        "outside_best_seven": 1
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3322,
+        "envelope_min_bits": 3303,
+        "envelope_max_bits": 3370,
+        "reconstructed_peak": 0,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3290,
+        "outside_best_seven": 1
+      }
+    },
+    "call009-block09": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3288,
+        "envelope_min_bits": 3271,
+        "envelope_max_bits": 3327,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3295,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3365,
+        "envelope_min_bits": 3338,
+        "envelope_max_bits": 3389,
+        "reconstructed_peak": 10,
+        "envelope_peak": 10,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3295,
+        "outside_best_seven": 0
+      }
+    },
+    "call010-block10": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3219,
+        "envelope_min_bits": 3203,
+        "envelope_max_bits": 3229,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3202,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3268,
+        "envelope_min_bits": 3250,
+        "envelope_max_bits": 3306,
+        "reconstructed_peak": 6,
+        "envelope_peak": 6,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3202,
+        "outside_best_seven": 0
+      }
+    },
+    "call011-block11": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3183,
+        "envelope_min_bits": 3172,
+        "envelope_max_bits": 3206,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3153,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3217,
+        "envelope_min_bits": 3204,
+        "envelope_max_bits": 3235,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3153,
+        "outside_best_seven": 0
+      }
+    },
+    "call012-block12": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3189,
+        "envelope_min_bits": 3177,
+        "envelope_max_bits": 3204,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3170,
+        "outside_best_seven": 1
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3222,
+        "envelope_min_bits": 3214,
+        "envelope_max_bits": 3240,
+        "reconstructed_peak": 1,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3170,
+        "outside_best_seven": 1
+      }
+    },
+    "call013-block13": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3246,
+        "envelope_min_bits": 3238,
+        "envelope_max_bits": 3263,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3270,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3291,
+        "envelope_min_bits": 3276,
+        "envelope_max_bits": 3308,
+        "reconstructed_peak": 10,
+        "envelope_peak": 11,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3270,
+        "outside_best_seven": 0
+      }
+    },
+    "call014-block14": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3259,
+        "envelope_min_bits": 3243,
+        "envelope_max_bits": 3276,
+        "reconstructed_peak": 2,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3326,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3354,
+        "envelope_min_bits": 3331,
+        "envelope_max_bits": 3370,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3326,
+        "outside_best_seven": 0
+      }
+    },
+    "call015-block15": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3276,
+        "envelope_min_bits": 3249,
+        "envelope_max_bits": 3306,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3246,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3278,
+        "envelope_min_bits": 3264,
+        "envelope_max_bits": 3322,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3246,
+        "outside_best_seven": 0
+      }
+    },
+    "call016-block16": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3237,
+        "envelope_min_bits": 3230,
+        "envelope_max_bits": 3263,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3236,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3297,
+        "envelope_min_bits": 3287,
+        "envelope_max_bits": 3327,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3236,
+        "outside_best_seven": 0
+      }
+    },
+    "call017-block17": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3243,
+        "envelope_min_bits": 3228,
+        "envelope_max_bits": 3269,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3199,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3261,
+        "envelope_min_bits": 3247,
+        "envelope_max_bits": 3281,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3199,
+        "outside_best_seven": 0
+      }
+    },
+    "call018-block18": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3211,
+        "envelope_min_bits": 3205,
+        "envelope_max_bits": 3236,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3162,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3212,
+        "envelope_min_bits": 3208,
+        "envelope_max_bits": 3254,
+        "reconstructed_peak": 0,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3162,
+        "outside_best_seven": 0
+      }
+    },
+    "call019-block19": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3207,
+        "envelope_min_bits": 3195,
+        "envelope_max_bits": 3222,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3177,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3261,
+        "envelope_min_bits": 3252,
+        "envelope_max_bits": 3285,
+        "reconstructed_peak": 3,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3177,
+        "outside_best_seven": 0
+      }
+    },
+    "call020-block20": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3177,
+        "envelope_min_bits": 3164,
+        "envelope_max_bits": 3205,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3176,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3233,
+        "envelope_min_bits": 3214,
+        "envelope_max_bits": 3265,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3176,
+        "outside_best_seven": 0
+      }
+    },
+    "call021-block21": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3194,
+        "envelope_min_bits": 3174,
+        "envelope_max_bits": 3215,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3244,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3269,
+        "envelope_min_bits": 3249,
+        "envelope_max_bits": 3285,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3244,
+        "outside_best_seven": 0
+      }
+    },
+    "call022-block22": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3219,
+        "envelope_min_bits": 3200,
+        "envelope_max_bits": 3239,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3182,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3256,
+        "envelope_min_bits": 3230,
+        "envelope_max_bits": 3277,
+        "reconstructed_peak": 0,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3182,
+        "outside_best_seven": 0
+      }
+    },
+    "call023-block23": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3213,
+        "envelope_min_bits": 3198,
+        "envelope_max_bits": 3236,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3194,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3251,
+        "envelope_min_bits": 3230,
+        "envelope_max_bits": 3278,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3194,
+        "outside_best_seven": 0
+      }
+    },
+    "call024-block24": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3299,
+        "envelope_min_bits": 3286,
+        "envelope_max_bits": 3321,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3297,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3314,
+        "envelope_min_bits": 3305,
+        "envelope_max_bits": 3348,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3297,
+        "outside_best_seven": 0
+      }
+    },
+    "call025-block25": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3324,
+        "envelope_min_bits": 3313,
+        "envelope_max_bits": 3352,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3307,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3365,
+        "envelope_min_bits": 3349,
+        "envelope_max_bits": 3396,
+        "reconstructed_peak": 6,
+        "envelope_peak": 6,
+        "reconstructed_end_backlog": 6,
+        "static_best_bits": 3307,
+        "outside_best_seven": 0
+      }
+    },
+    "call026-block26": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3377,
+        "envelope_min_bits": 3354,
+        "envelope_max_bits": 3399,
+        "reconstructed_peak": 1,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3388,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3424,
+        "envelope_min_bits": 3393,
+        "envelope_max_bits": 3462,
+        "reconstructed_peak": 6,
+        "envelope_peak": 6,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3388,
+        "outside_best_seven": 0
+      }
+    },
+    "call027-block27": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3371,
+        "envelope_min_bits": 3347,
+        "envelope_max_bits": 3399,
+        "reconstructed_peak": 4,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3354,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3433,
+        "envelope_min_bits": 3412,
+        "envelope_max_bits": 3459,
+        "reconstructed_peak": 26,
+        "envelope_peak": 30,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3354,
+        "outside_best_seven": 0
+      }
+    },
+    "call028-block00": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3065,
+        "envelope_min_bits": 3056,
+        "envelope_max_bits": 3075,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3049,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3085,
+        "envelope_min_bits": 3067,
+        "envelope_max_bits": 3104,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3049,
+        "outside_best_seven": 0
+      }
+    },
+    "call029-block01": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3061,
+        "envelope_min_bits": 3052,
+        "envelope_max_bits": 3073,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3048,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3094,
+        "envelope_min_bits": 3081,
+        "envelope_max_bits": 3106,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3048,
+        "outside_best_seven": 0
+      }
+    },
+    "call030-block02": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3111,
+        "envelope_min_bits": 3107,
+        "envelope_max_bits": 3121,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3087,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3135,
+        "envelope_min_bits": 3118,
+        "envelope_max_bits": 3161,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3087,
+        "outside_best_seven": 0
+      }
+    },
+    "call031-block03": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3155,
+        "envelope_min_bits": 3138,
+        "envelope_max_bits": 3173,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3156,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3189,
+        "envelope_min_bits": 3174,
+        "envelope_max_bits": 3208,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3156,
+        "outside_best_seven": 0
+      }
+    },
+    "call032-block04": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3245,
+        "envelope_min_bits": 3233,
+        "envelope_max_bits": 3258,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3291,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3287,
+        "envelope_min_bits": 3271,
+        "envelope_max_bits": 3300,
+        "reconstructed_peak": 3,
+        "envelope_peak": 4,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3291,
+        "outside_best_seven": 0
+      }
+    },
+    "call033-block05": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3240,
+        "envelope_min_bits": 3230,
+        "envelope_max_bits": 3255,
+        "reconstructed_peak": 3,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3210,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3302,
+        "envelope_min_bits": 3292,
+        "envelope_max_bits": 3328,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3210,
+        "outside_best_seven": 0
+      }
+    },
+    "call034-block06": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3213,
+        "envelope_min_bits": 3204,
+        "envelope_max_bits": 3236,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3172,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3222,
+        "envelope_min_bits": 3213,
+        "envelope_max_bits": 3249,
+        "reconstructed_peak": 1,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3172,
+        "outside_best_seven": 0
+      }
+    },
+    "call035-block07": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3243,
+        "envelope_min_bits": 3236,
+        "envelope_max_bits": 3264,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3223,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3239,
+        "envelope_min_bits": 3223,
+        "envelope_max_bits": 3258,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3223,
+        "outside_best_seven": 0
+      }
+    },
+    "call036-block08": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3345,
+        "envelope_min_bits": 3322,
+        "envelope_max_bits": 3363,
+        "reconstructed_peak": 5,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3316,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3336,
+        "envelope_min_bits": 3314,
+        "envelope_max_bits": 3354,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3316,
+        "outside_best_seven": 0
+      }
+    },
+    "call037-block09": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3284,
+        "envelope_min_bits": 3270,
+        "envelope_max_bits": 3302,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3295,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3305,
+        "envelope_min_bits": 3290,
+        "envelope_max_bits": 3323,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3295,
+        "outside_best_seven": 0
+      }
+    },
+    "call038-block10": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3249,
+        "envelope_min_bits": 3238,
+        "envelope_max_bits": 3281,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3307,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3339,
+        "envelope_min_bits": 3329,
+        "envelope_max_bits": 3373,
+        "reconstructed_peak": 5,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3307,
+        "outside_best_seven": 0
+      }
+    },
+    "call039-block11": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3232,
+        "envelope_min_bits": 3221,
+        "envelope_max_bits": 3255,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3255,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3327,
+        "envelope_min_bits": 3319,
+        "envelope_max_bits": 3347,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3255,
+        "outside_best_seven": 0
+      }
+    },
+    "call040-block12": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3224,
+        "envelope_min_bits": 3210,
+        "envelope_max_bits": 3253,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3242,
+        "outside_best_seven": 1
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3316,
+        "envelope_min_bits": 3298,
+        "envelope_max_bits": 3350,
+        "reconstructed_peak": 3,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3242,
+        "outside_best_seven": 1
+      }
+    },
+    "call041-block13": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3247,
+        "envelope_min_bits": 3234,
+        "envelope_max_bits": 3268,
+        "reconstructed_peak": 4,
+        "envelope_peak": 4,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3227,
+        "outside_best_seven": 1
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3263,
+        "envelope_min_bits": 3253,
+        "envelope_max_bits": 3302,
+        "reconstructed_peak": 4,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3227,
+        "outside_best_seven": 1
+      }
+    },
+    "call042-block14": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3234,
+        "envelope_min_bits": 3217,
+        "envelope_max_bits": 3252,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3249,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3277,
+        "envelope_min_bits": 3268,
+        "envelope_max_bits": 3301,
+        "reconstructed_peak": 8,
+        "envelope_peak": 8,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3249,
+        "outside_best_seven": 0
+      }
+    },
+    "call043-block15": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3236,
+        "envelope_min_bits": 3223,
+        "envelope_max_bits": 3260,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3291,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3325,
+        "envelope_min_bits": 3305,
+        "envelope_max_bits": 3344,
+        "reconstructed_peak": 5,
+        "envelope_peak": 5,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3291,
+        "outside_best_seven": 0
+      }
+    },
+    "call044-block16": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3253,
+        "envelope_min_bits": 3237,
+        "envelope_max_bits": 3274,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3275,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3307,
+        "envelope_min_bits": 3294,
+        "envelope_max_bits": 3337,
+        "reconstructed_peak": 9,
+        "envelope_peak": 9,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3275,
+        "outside_best_seven": 0
+      }
+    },
+    "call045-block17": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3194,
+        "envelope_min_bits": 3182,
+        "envelope_max_bits": 3208,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3206,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3273,
+        "envelope_min_bits": 3262,
+        "envelope_max_bits": 3298,
+        "reconstructed_peak": 10,
+        "envelope_peak": 10,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3206,
+        "outside_best_seven": 0
+      }
+    },
+    "call046-block18": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3203,
+        "envelope_min_bits": 3190,
+        "envelope_max_bits": 3221,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3195,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3237,
+        "envelope_min_bits": 3228,
+        "envelope_max_bits": 3269,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3195,
+        "outside_best_seven": 0
+      }
+    },
+    "call047-block19": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3143,
+        "envelope_min_bits": 3135,
+        "envelope_max_bits": 3158,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3134,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3149,
+        "envelope_min_bits": 3141,
+        "envelope_max_bits": 3166,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3134,
+        "outside_best_seven": 0
+      }
+    },
+    "call048-block20": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3164,
+        "envelope_min_bits": 3146,
+        "envelope_max_bits": 3185,
+        "reconstructed_peak": 3,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3136,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3158,
+        "envelope_min_bits": 3150,
+        "envelope_max_bits": 3185,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3136,
+        "outside_best_seven": 0
+      }
+    },
+    "call049-block21": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3202,
+        "envelope_min_bits": 3176,
+        "envelope_max_bits": 3210,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3183,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3213,
+        "envelope_min_bits": 3194,
+        "envelope_max_bits": 3220,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3183,
+        "outside_best_seven": 0
+      }
+    },
+    "call050-block22": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3251,
+        "envelope_min_bits": 3227,
+        "envelope_max_bits": 3272,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3309,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3294,
+        "envelope_min_bits": 3268,
+        "envelope_max_bits": 3315,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3309,
+        "outside_best_seven": 0
+      }
+    },
+    "call051-block23": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3210,
+        "envelope_min_bits": 3201,
+        "envelope_max_bits": 3223,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3224,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3308,
+        "envelope_min_bits": 3300,
+        "envelope_max_bits": 3323,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3224,
+        "outside_best_seven": 0
+      }
+    },
+    "call052-block24": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3204,
+        "envelope_min_bits": 3192,
+        "envelope_max_bits": 3220,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3195,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3235,
+        "envelope_min_bits": 3227,
+        "envelope_max_bits": 3273,
+        "reconstructed_peak": 1,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3195,
+        "outside_best_seven": 0
+      }
+    },
+    "call053-block25": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3229,
+        "envelope_min_bits": 3219,
+        "envelope_max_bits": 3245,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3194,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3238,
+        "envelope_min_bits": 3220,
+        "envelope_max_bits": 3269,
+        "reconstructed_peak": 0,
+        "envelope_peak": 0,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3194,
+        "outside_best_seven": 0
+      }
+    },
+    "call054-block26": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3290,
+        "envelope_min_bits": 3277,
+        "envelope_max_bits": 3314,
+        "reconstructed_peak": 2,
+        "envelope_peak": 3,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3233,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3309,
+        "envelope_min_bits": 3287,
+        "envelope_max_bits": 3330,
+        "reconstructed_peak": 0,
+        "envelope_peak": 1,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3233,
+        "outside_best_seven": 0
+      }
+    },
+    "call055-block27": {
+      "channel_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3445,
+        "envelope_min_bits": 3428,
+        "envelope_max_bits": 3468,
+        "reconstructed_peak": 2,
+        "envelope_peak": 2,
+        "reconstructed_end_backlog": 0,
+        "static_best_bits": 3429,
+        "outside_best_seven": 0
+      },
+      "sample_stream": {
+        "scale_capacity_bits": 4200,
+        "reconstructed_scale_bits": 3459,
+        "envelope_min_bits": 3441,
+        "envelope_max_bits": 3495,
+        "reconstructed_peak": 26,
+        "envelope_peak": 27,
+        "reconstructed_end_backlog": 5,
+        "static_best_bits": 3429,
+        "outside_best_seven": 0
+      }
+    }
+  }
+}
