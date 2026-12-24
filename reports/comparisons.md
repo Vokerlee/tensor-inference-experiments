@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Trained projection](statistics/2026-12-25-trained-rgb/README.md) and [designed selector](statistics/2026-12-25-late-group-replay/README.md) | The trained filter preserves a storage bound without supplying a common group request or the earlier parity schedule. |
 | [Decoder suffix](statistics/2026-12-25-late-group-replay/README.md) and [request capacity](statistics/2026-12-24-request-capacity/README.md) | The remaining activations choose the response through normalization. A full record read exposes all groups simultaneously. |
 | [Equal window weights](statistics/2026-12-24-window-consumers/README.md) and [two scale states](statistics/2026-12-24-window-scale/README.md) | Keep the legal four-level inputs but perturb one endpoint. Compare arbitrary codes with explicit BF16 reconstructions and charge an unknown mode. |
 | [Late protocol](statistics/2026-12-24-request-capacity/README.md) and [overlapping windows](statistics/2026-12-24-window-consumers/README.md) | The first changes which fields a query requests. The second derives the distinguishable codes directly from two sums and an activation label. |

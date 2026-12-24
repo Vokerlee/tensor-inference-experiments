@@ -1,0 +1,32 @@
+{
+  "balanced": {
+    "pairs": 132,
+    "symbols": 4503599627370496,
+    "lower_bits": 27103440,
+    "smallest_gap_above_test": 0.0004025184054212156
+  },
+  "opposite": {
+    "pairs": 99,
+    "symbols": 52776558133248,
+    "lower_bits": 23454900,
+    "smallest_gap_above_test": 1.822757941832786e-05
+  },
+  "serial": {
+    "pairs": 117,
+    "symbols": 562949953421312,
+    "lower_bits": 25539780,
+    "smallest_gap_above_test": 0.0001295529547348239
+  },
+  "byte": {
+    "pairs": 64,
+    "symbols": 412316860416,
+    "lower_bits": 19806360,
+    "smallest_gap_above_test": 0.0004111739523781263
+  },
+  "fixed_background": {
+    "pairs": 0,
+    "symbols": 1,
+    "lower_bits": 0,
+    "smallest_gap_above_test": null
+  }
+}
