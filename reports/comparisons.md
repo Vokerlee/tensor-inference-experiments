@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Interleaved panels](statistics/2026-12-24-interleaved-volume-return/README.md) · [Contiguous control](statistics/2026-12-24-volume-return-layout/README.md) | The same issue interval needs only 36 or 48 KiB pending payload with two contexts, depending on the source policy. |
 | [Layout selection](statistics/2026-12-24-window-layout-menu/README.md) · [Uniform return](statistics/2026-12-24-volume-return-layout/README.md) | Split labels can keep both update limits with 14 layouts. Layout selection is separate from the scale and product routing. |
 | [Finite return path](statistics/2026-12-24-volume-return-layout/README.md) · [Narrow filtering](statistics/2026-12-24-narrow-filtering/README.md) | Two weight contexts and eight output groups amortize preparation in the model. The same issue rate is possible with a paid spatial queue. |
 | [Exact narrow products](statistics/2026-12-24-narrow-filtering/README.md) · [Window codes](statistics/2026-12-24-window-code-transform/README.md) | Price both integer operands, prepared panels and inverse work. A three-axis product advantage can disappear once the panel changes are charged. |
