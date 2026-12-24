@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-24-panel-release](../../../statistics/2026-12-24-panel-release/README.md) | Extra result space avoids weight changes, but a readable raw suffix can tie the minimum. | reviewed |
 | P1 | application | [2026-12-20-grn-relative-capacity](../../../statistics/2026-12-20-grn-relative-capacity/README.md) | GRN needs 49,152 B on the raw route. Compare early projection before extending this requirement to the graph. | reviewed |
 | P1 | application | [2026-12-21-grn-selective-packing](../../../statistics/2026-12-21-grn-selective-packing/README.md) | Selective GRN packing removes traffic but misses the first-output deadline of the strengthened raw alternative. | reviewed |
 | P2 | application | [2026-12-19-grn-common-arena](../../../statistics/2026-12-19-grn-common-arena/README.md) | A common live arena for archived GRN/FC2 | comparison |
