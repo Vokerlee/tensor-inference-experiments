@@ -1,0 +1,18 @@
+{
+  "fixed": {
+    "startup": 15,
+    "reads": 3319,
+    "peak_raw_lines": 17,
+    "elapsed_slots": 3327
+  },
+  "sequential": {
+    "startup": 17,
+    "reads": 3240,
+    "peak_decoded_groups": 72,
+    "elapsed_slots": 3329
+  },
+  "packages": 56,
+  "issue_vectors_per_pass": 368,
+  "passes": 9,
+  "fixed_no_retention_lower": 71
+}

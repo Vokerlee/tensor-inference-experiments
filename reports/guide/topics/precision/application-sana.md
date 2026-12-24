@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-25-projection-feed](../../../statistics/2026-12-25-projection-feed/README.md) | Seven retained lines reverse the modeled timing comparison for identical FP4 projection inputs. | reviewed |
 | P1 | application | [2026-12-25-e2m1-stream](../../../statistics/2026-12-25-e2m1-stream/README.md) | Causal scale pooling fits all 56 regions under the archived exponent uncertainty. The static oracle also fits the reconstructions. | reviewed |
 | P1 | application | [2026-12-25-e2m1-record](../../../statistics/2026-12-25-e2m1-record/README.md) | Exact joint storage reaches 512 bits on adjacent scales but both complete streams require extensions. | reviewed |
 | P1 | application | [2026-12-23-protected-gate](../../../statistics/2026-12-23-protected-gate/README.md) | A gate selects the exact affine bound optimum in four calls. Only one passes both rounded receiver controls. | reviewed |

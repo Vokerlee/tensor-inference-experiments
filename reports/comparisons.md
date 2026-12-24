@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Same post-GLU projection](statistics/2026-12-25-projection-feed/README.md) | Compare a dense fixed stream with protected lines against a sequential scale layout at the same logical requests. |
 | [Sharing E2M1 scale space](statistics/2026-12-25-e2m1-stream/README.md) | Hold digits and scales fixed. Replace independent addressing with a sequential region, including startup, queue and static controls. |
 | [Exact E2M1 records](statistics/2026-12-25-e2m1-record/README.md) | Charge four scales, allow canonical zero, and distinguish guaranteed from reconstructed exceptions under two layouts. |
 | [Regeneration at normalization barriers](statistics/2026-12-25-barrier-regeneration/README.md) | Compare a previous residual output with the latest vector, removed skips and an exact half-width offer. |
