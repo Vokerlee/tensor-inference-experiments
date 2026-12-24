@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-window-scale](../../../statistics/2026-12-24-window-scale/README.md) | At the first tested positive radius the sign contract needs 76 codes. A hidden mode changes whether five groups fit 32 bits per lane. | reviewed |
 | P2 | foundation | [2026-12-07-affine9-state-control.md](../../../2026-12-07-affine9-state-control.md) | Strong input precision with plain FP16 state is a necessary joint control | limits |
 | P2 | foundation | [2026-12-21-shared-dyadic-rounding](../../../statistics/2026-12-21-shared-dyadic-rounding/README.md) | Exact bit-state bounds preserve dependence between dyadic rounders of one source. | reviewed |
 | P2 | foundation | [2026-12-21-float-scale-witness](../../../statistics/2026-12-21-float-scale-witness/README.md) | The minimum coarse scale can force a BF16 witness onto a finer exact grid. The binary16 control retains both error extrema. | reviewed |

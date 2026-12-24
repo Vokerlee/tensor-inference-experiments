@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Equal window weights](statistics/2026-12-24-window-consumers/README.md) and [two scale states](statistics/2026-12-24-window-scale/README.md) | Keep the legal four-level inputs but perturb one endpoint. Compare arbitrary codes with explicit BF16 reconstructions and charge an unknown mode. |
 | [Late protocol](statistics/2026-12-24-request-capacity/README.md) and [overlapping windows](statistics/2026-12-24-window-consumers/README.md) | The first changes which fields a query requests. The second derives the distinguishable codes directly from two sums and an activation label. |
 | [Result slots](statistics/2026-12-24-result-credit-information/README.md) and [request capacity](statistics/2026-12-24-request-capacity/README.md) | The first tests late opportunities on a fixed calendar. The second permits arbitrary dialogue after a transfer and changes the legal source support. |
 | [Static weight certification](statistics/2026-12-24-ltx-static-return/README.md) and [activation lengths](statistics/2026-12-24-folded-volume/README.md) | The same filters make all short-alphabet returns safe. Activation range still changes issue count and the inverse can become limiting. |
