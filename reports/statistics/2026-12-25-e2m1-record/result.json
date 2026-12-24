@@ -1,0 +1,1386 @@
+{
+  "capacities": {
+    "node_bounds": [
+      2562890625,
+      95589729,
+      34047225,
+      1081600,
+      1117249
+    ],
+    "root_states": 3844,
+    "adjacent_headers": 3811,
+    "exception_headers": 33,
+    "arbitrary_optimum": 533,
+    "adjacent_optimum": 512
+  },
+  "layout_totals": {
+    "channel_stream": {
+      "packets": 20160,
+      "reconstructed_spill": 9253,
+      "certain_fit": 10462,
+      "unresolved": 726,
+      "certain_spill": 8972,
+      "adaptive_bits": 10571751,
+      "fixed_bits": 10745280,
+      "ordinary_bits": 10967040,
+      "packages_needing_side_data": 56
+    },
+    "sample_stream": {
+      "packets": 20160,
+      "reconstructed_spill": 8478,
+      "certain_spill": 8163,
+      "certain_fit": 11227,
+      "unresolved": 770,
+      "adaptive_bits": 10550826,
+      "fixed_bits": 10745280,
+      "ordinary_bits": 10967040,
+      "packages_needing_side_data": 56
+    }
+  },
+  "per_package": {
+    "call000-block00": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 160,
+        "certain_fit": 191,
+        "unresolved": 19,
+        "certain_spill": 150,
+        "adaptive_bits": 188640,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 138,
+        "certain_spill": 131,
+        "certain_fit": 208,
+        "unresolved": 21,
+        "adaptive_bits": 188046,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call001-block01": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 176,
+        "certain_fit": 176,
+        "certain_spill": 172,
+        "unresolved": 12,
+        "adaptive_bits": 189072,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 122,
+        "certain_fit": 228,
+        "unresolved": 15,
+        "certain_spill": 117,
+        "adaptive_bits": 187614,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call002-block02": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_fit": 204,
+        "certain_spill": 141,
+        "unresolved": 15,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 130,
+        "certain_spill": 125,
+        "certain_fit": 225,
+        "unresolved": 10,
+        "adaptive_bits": 187830,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call003-block03": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 164,
+        "certain_fit": 191,
+        "certain_spill": 162,
+        "unresolved": 7,
+        "adaptive_bits": 188748,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 130,
+        "certain_spill": 126,
+        "certain_fit": 222,
+        "unresolved": 12,
+        "adaptive_bits": 187830,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call004-block04": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 185,
+        "unresolved": 12,
+        "certain_spill": 181,
+        "certain_fit": 167,
+        "adaptive_bits": 189315,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 145,
+        "certain_spill": 139,
+        "certain_fit": 204,
+        "unresolved": 17,
+        "adaptive_bits": 188235,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call005-block05": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 170,
+        "certain_fit": 186,
+        "certain_spill": 163,
+        "unresolved": 11,
+        "adaptive_bits": 188910,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_fit": 206,
+        "certain_spill": 135,
+        "unresolved": 19,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call006-block06": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 200,
+        "certain_spill": 196,
+        "certain_fit": 153,
+        "unresolved": 11,
+        "adaptive_bits": 189720,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 139,
+        "certain_fit": 217,
+        "certain_spill": 135,
+        "unresolved": 8,
+        "adaptive_bits": 188073,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call007-block07": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 182,
+        "certain_fit": 171,
+        "certain_spill": 174,
+        "unresolved": 15,
+        "adaptive_bits": 189234,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 145,
+        "certain_fit": 207,
+        "certain_spill": 137,
+        "unresolved": 16,
+        "adaptive_bits": 188235,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call008-block08": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 162,
+        "certain_spill": 162,
+        "certain_fit": 190,
+        "unresolved": 8,
+        "adaptive_bits": 188694,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 153,
+        "certain_fit": 201,
+        "certain_spill": 149,
+        "unresolved": 10,
+        "adaptive_bits": 188451,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call009-block09": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 184,
+        "certain_fit": 167,
+        "certain_spill": 179,
+        "unresolved": 14,
+        "adaptive_bits": 189288,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 160,
+        "certain_spill": 151,
+        "certain_fit": 188,
+        "unresolved": 21,
+        "adaptive_bits": 188640,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call010-block10": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 174,
+        "certain_spill": 167,
+        "certain_fit": 180,
+        "unresolved": 13,
+        "adaptive_bits": 189018,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 140,
+        "certain_fit": 211,
+        "certain_spill": 136,
+        "unresolved": 13,
+        "adaptive_bits": 188100,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call011-block11": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 170,
+        "unresolved": 17,
+        "certain_fit": 179,
+        "certain_spill": 164,
+        "adaptive_bits": 188910,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_fit": 209,
+        "certain_spill": 137,
+        "unresolved": 14,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call012-block12": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 154,
+        "certain_fit": 199,
+        "unresolved": 9,
+        "certain_spill": 152,
+        "adaptive_bits": 188478,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 149,
+        "certain_spill": 145,
+        "certain_fit": 208,
+        "unresolved": 7,
+        "adaptive_bits": 188343,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call013-block13": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 172,
+        "certain_fit": 183,
+        "certain_spill": 168,
+        "unresolved": 9,
+        "adaptive_bits": 188964,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 157,
+        "certain_fit": 191,
+        "certain_spill": 151,
+        "unresolved": 18,
+        "adaptive_bits": 188559,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call014-block14": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 165,
+        "certain_spill": 157,
+        "certain_fit": 185,
+        "unresolved": 18,
+        "adaptive_bits": 188775,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 166,
+        "certain_spill": 159,
+        "certain_fit": 186,
+        "unresolved": 15,
+        "adaptive_bits": 188802,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call015-block15": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 171,
+        "certain_spill": 163,
+        "unresolved": 15,
+        "certain_fit": 182,
+        "adaptive_bits": 188937,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 143,
+        "unresolved": 16,
+        "certain_fit": 213,
+        "certain_spill": 131,
+        "adaptive_bits": 188181,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call016-block16": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 172,
+        "certain_spill": 167,
+        "certain_fit": 180,
+        "unresolved": 13,
+        "adaptive_bits": 188964,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 156,
+        "certain_spill": 153,
+        "certain_fit": 199,
+        "unresolved": 8,
+        "adaptive_bits": 188532,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call017-block17": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 162,
+        "certain_fit": 190,
+        "certain_spill": 156,
+        "unresolved": 14,
+        "adaptive_bits": 188694,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 169,
+        "certain_fit": 185,
+        "certain_spill": 163,
+        "unresolved": 12,
+        "adaptive_bits": 188883,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call018-block18": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 158,
+        "certain_spill": 155,
+        "certain_fit": 186,
+        "unresolved": 19,
+        "adaptive_bits": 188586,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 140,
+        "certain_spill": 136,
+        "certain_fit": 206,
+        "unresolved": 18,
+        "adaptive_bits": 188100,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call019-block19": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 154,
+        "certain_fit": 195,
+        "certain_spill": 150,
+        "unresolved": 15,
+        "adaptive_bits": 188478,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 131,
+        "certain_fit": 218,
+        "unresolved": 14,
+        "certain_spill": 128,
+        "adaptive_bits": 187857,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call020-block20": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 146,
+        "certain_fit": 204,
+        "certain_spill": 141,
+        "unresolved": 15,
+        "adaptive_bits": 188262,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 142,
+        "certain_spill": 137,
+        "certain_fit": 209,
+        "unresolved": 14,
+        "adaptive_bits": 188154,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call021-block21": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 145,
+        "certain_spill": 139,
+        "certain_fit": 209,
+        "unresolved": 12,
+        "adaptive_bits": 188235,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 145,
+        "certain_spill": 137,
+        "certain_fit": 210,
+        "unresolved": 13,
+        "adaptive_bits": 188235,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call022-block22": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_spill": 137,
+        "certain_fit": 211,
+        "unresolved": 12,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 125,
+        "certain_fit": 230,
+        "unresolved": 12,
+        "certain_spill": 118,
+        "adaptive_bits": 187695,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call023-block23": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 169,
+        "certain_spill": 160,
+        "certain_fit": 182,
+        "unresolved": 18,
+        "adaptive_bits": 188883,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 150,
+        "certain_fit": 205,
+        "certain_spill": 142,
+        "unresolved": 13,
+        "adaptive_bits": 188370,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call024-block24": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 179,
+        "certain_spill": 176,
+        "certain_fit": 175,
+        "unresolved": 9,
+        "adaptive_bits": 189153,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 161,
+        "certain_fit": 192,
+        "certain_spill": 155,
+        "unresolved": 13,
+        "adaptive_bits": 188667,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call025-block25": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 209,
+        "certain_fit": 139,
+        "certain_spill": 205,
+        "unresolved": 16,
+        "adaptive_bits": 189963,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 182,
+        "certain_fit": 166,
+        "unresolved": 16,
+        "certain_spill": 178,
+        "adaptive_bits": 189234,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call026-block26": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 214,
+        "certain_fit": 139,
+        "certain_spill": 208,
+        "unresolved": 13,
+        "adaptive_bits": 190098,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 181,
+        "certain_fit": 163,
+        "certain_spill": 175,
+        "unresolved": 22,
+        "adaptive_bits": 189207,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call027-block27": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 221,
+        "certain_spill": 217,
+        "certain_fit": 132,
+        "unresolved": 11,
+        "adaptive_bits": 190287,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 139,
+        "certain_spill": 135,
+        "certain_fit": 211,
+        "unresolved": 14,
+        "adaptive_bits": 188073,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call028-block00": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 107,
+        "certain_spill": 98,
+        "certain_fit": 247,
+        "unresolved": 15,
+        "adaptive_bits": 187209,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 85,
+        "certain_spill": 80,
+        "certain_fit": 269,
+        "unresolved": 11,
+        "adaptive_bits": 186615,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call029-block01": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 116,
+        "certain_fit": 238,
+        "certain_spill": 110,
+        "unresolved": 12,
+        "adaptive_bits": 187452,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 106,
+        "certain_fit": 251,
+        "certain_spill": 100,
+        "unresolved": 9,
+        "adaptive_bits": 187182,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call030-block02": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 131,
+        "certain_fit": 221,
+        "certain_spill": 129,
+        "unresolved": 10,
+        "adaptive_bits": 187857,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 121,
+        "certain_spill": 117,
+        "certain_fit": 232,
+        "unresolved": 11,
+        "adaptive_bits": 187587,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call031-block03": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_spill": 134,
+        "certain_fit": 200,
+        "unresolved": 26,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 113,
+        "certain_spill": 108,
+        "certain_fit": 239,
+        "unresolved": 13,
+        "adaptive_bits": 187371,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call032-block04": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 143,
+        "unresolved": 7,
+        "certain_fit": 213,
+        "certain_spill": 140,
+        "adaptive_bits": 188181,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 151,
+        "certain_fit": 206,
+        "certain_spill": 149,
+        "unresolved": 5,
+        "adaptive_bits": 188397,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call033-block05": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 172,
+        "certain_fit": 184,
+        "certain_spill": 168,
+        "unresolved": 8,
+        "adaptive_bits": 188964,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 155,
+        "certain_fit": 196,
+        "certain_spill": 151,
+        "unresolved": 13,
+        "adaptive_bits": 188505,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call034-block06": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 161,
+        "certain_spill": 160,
+        "certain_fit": 191,
+        "unresolved": 9,
+        "adaptive_bits": 188667,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 150,
+        "certain_fit": 202,
+        "certain_spill": 145,
+        "unresolved": 13,
+        "adaptive_bits": 188370,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call035-block07": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 182,
+        "unresolved": 13,
+        "certain_spill": 176,
+        "certain_fit": 171,
+        "adaptive_bits": 189234,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 166,
+        "certain_fit": 186,
+        "certain_spill": 164,
+        "unresolved": 10,
+        "adaptive_bits": 188802,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call036-block08": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 188,
+        "certain_spill": 181,
+        "certain_fit": 160,
+        "unresolved": 19,
+        "adaptive_bits": 189396,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 170,
+        "certain_spill": 161,
+        "certain_fit": 183,
+        "unresolved": 16,
+        "adaptive_bits": 188910,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call037-block09": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 160,
+        "certain_fit": 189,
+        "certain_spill": 158,
+        "unresolved": 13,
+        "adaptive_bits": 188640,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 171,
+        "certain_fit": 183,
+        "unresolved": 12,
+        "certain_spill": 165,
+        "adaptive_bits": 188937,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call038-block10": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 172,
+        "certain_spill": 170,
+        "certain_fit": 178,
+        "unresolved": 12,
+        "adaptive_bits": 188964,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 176,
+        "unresolved": 10,
+        "certain_fit": 180,
+        "certain_spill": 170,
+        "adaptive_bits": 189072,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call039-block11": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 158,
+        "certain_fit": 196,
+        "certain_spill": 155,
+        "unresolved": 9,
+        "adaptive_bits": 188586,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 178,
+        "certain_fit": 174,
+        "certain_spill": 171,
+        "unresolved": 15,
+        "adaptive_bits": 189126,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call040-block12": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 166,
+        "certain_spill": 160,
+        "certain_fit": 188,
+        "unresolved": 12,
+        "adaptive_bits": 188802,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 186,
+        "certain_spill": 178,
+        "certain_fit": 162,
+        "unresolved": 20,
+        "adaptive_bits": 189342,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call041-block13": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 160,
+        "certain_spill": 158,
+        "certain_fit": 188,
+        "unresolved": 14,
+        "adaptive_bits": 188640,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 152,
+        "certain_spill": 150,
+        "certain_fit": 199,
+        "unresolved": 11,
+        "adaptive_bits": 188424,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call042-block14": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 176,
+        "certain_spill": 169,
+        "certain_fit": 178,
+        "unresolved": 13,
+        "adaptive_bits": 189072,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 175,
+        "certain_fit": 170,
+        "certain_spill": 171,
+        "unresolved": 19,
+        "adaptive_bits": 189045,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call043-block15": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 160,
+        "certain_fit": 191,
+        "certain_spill": 156,
+        "unresolved": 13,
+        "adaptive_bits": 188640,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 159,
+        "certain_spill": 155,
+        "certain_fit": 193,
+        "unresolved": 12,
+        "adaptive_bits": 188613,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call044-block16": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 162,
+        "certain_spill": 155,
+        "certain_fit": 191,
+        "unresolved": 14,
+        "adaptive_bits": 188694,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 138,
+        "certain_spill": 132,
+        "certain_fit": 214,
+        "unresolved": 14,
+        "adaptive_bits": 188046,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call045-block17": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 156,
+        "certain_spill": 150,
+        "certain_fit": 195,
+        "unresolved": 15,
+        "adaptive_bits": 188532,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 150,
+        "certain_fit": 205,
+        "certain_spill": 146,
+        "unresolved": 9,
+        "adaptive_bits": 188370,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call046-block18": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 166,
+        "certain_spill": 158,
+        "certain_fit": 187,
+        "unresolved": 15,
+        "adaptive_bits": 188802,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 172,
+        "unresolved": 15,
+        "certain_spill": 166,
+        "certain_fit": 179,
+        "adaptive_bits": 188964,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call047-block19": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 142,
+        "certain_spill": 138,
+        "certain_fit": 211,
+        "unresolved": 11,
+        "adaptive_bits": 188154,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 165,
+        "certain_spill": 158,
+        "certain_fit": 186,
+        "unresolved": 16,
+        "adaptive_bits": 188775,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call048-block20": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 144,
+        "certain_spill": 139,
+        "certain_fit": 204,
+        "unresolved": 17,
+        "adaptive_bits": 188208,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 147,
+        "certain_spill": 143,
+        "certain_fit": 199,
+        "unresolved": 18,
+        "adaptive_bits": 188289,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call049-block21": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 145,
+        "certain_spill": 139,
+        "certain_fit": 212,
+        "unresolved": 9,
+        "adaptive_bits": 188235,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 149,
+        "certain_fit": 209,
+        "certain_spill": 140,
+        "unresolved": 11,
+        "adaptive_bits": 188343,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call050-block22": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 138,
+        "certain_spill": 131,
+        "certain_fit": 216,
+        "unresolved": 13,
+        "adaptive_bits": 188046,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 179,
+        "certain_fit": 169,
+        "certain_spill": 164,
+        "unresolved": 27,
+        "adaptive_bits": 189153,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call051-block23": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 147,
+        "certain_fit": 204,
+        "certain_spill": 141,
+        "unresolved": 15,
+        "adaptive_bits": 188289,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 181,
+        "certain_fit": 174,
+        "certain_spill": 178,
+        "unresolved": 8,
+        "adaptive_bits": 189207,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call052-block24": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 176,
+        "certain_spill": 173,
+        "certain_fit": 176,
+        "unresolved": 11,
+        "adaptive_bits": 189072,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 164,
+        "certain_spill": 163,
+        "certain_fit": 191,
+        "unresolved": 6,
+        "adaptive_bits": 188748,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call053-block25": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 169,
+        "unresolved": 13,
+        "certain_spill": 164,
+        "certain_fit": 183,
+        "adaptive_bits": 188883,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 177,
+        "certain_fit": 176,
+        "certain_spill": 174,
+        "unresolved": 10,
+        "adaptive_bits": 189099,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call054-block26": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 179,
+        "certain_fit": 176,
+        "certain_spill": 175,
+        "unresolved": 9,
+        "adaptive_bits": 189153,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 181,
+        "certain_spill": 173,
+        "certain_fit": 168,
+        "unresolved": 19,
+        "adaptive_bits": 189207,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    },
+    "call055-block27": {
+      "channel_stream": {
+        "packets": 360,
+        "reconstructed_spill": 227,
+        "certain_spill": 225,
+        "certain_fit": 128,
+        "unresolved": 7,
+        "adaptive_bits": 190449,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      },
+      "sample_stream": {
+        "packets": 360,
+        "reconstructed_spill": 135,
+        "certain_fit": 214,
+        "certain_spill": 130,
+        "unresolved": 16,
+        "adaptive_bits": 187965,
+        "fixed_bits": 191880,
+        "ordinary_bits": 195840,
+        "packages_needing_side_data": 1
+      }
+    }
+  }
+}

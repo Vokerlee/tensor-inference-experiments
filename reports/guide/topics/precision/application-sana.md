@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-25-e2m1-record](../../../statistics/2026-12-25-e2m1-record/README.md) | Exact joint storage reaches 512 bits on adjacent scales but both complete streams require extensions. | reviewed |
 | P1 | application | [2026-12-23-protected-gate](../../../statistics/2026-12-23-protected-gate/README.md) | A gate selects the exact affine bound optimum in four calls. Only one passes both rounded receiver controls. | reviewed |
 | P2 | application | [2026-12-20-sana-fc2-feedback-precision](../../../statistics/2026-12-20-sana-fc2-feedback-precision/README.md) | Narrow feedback on the captured SANA FC2 branch | comparison |
 | P2 | application | [2026-12-20-sana-feedback-exception-budget](../../../statistics/2026-12-20-sana-feedback-exception-budget/README.md) | How many wide feedback exceptions fit in the SANA cohort? | comparison |

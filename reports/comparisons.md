@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Exact E2M1 records](statistics/2026-12-25-e2m1-record/README.md) | Charge four scales, allow canonical zero, and distinguish guaranteed from reconstructed exceptions under two layouts. |
 | [Regeneration at normalization barriers](statistics/2026-12-25-barrier-regeneration/README.md) | Compare a previous residual output with the latest vector, removed skips and an exact half-width offer. |
 | [Trained projection](statistics/2026-12-25-trained-rgb/README.md) and [designed selector](statistics/2026-12-25-late-group-replay/README.md) | The trained filter preserves a storage bound without supplying a common group request or the earlier parity schedule. |
 | [Decoder suffix](statistics/2026-12-25-late-group-replay/README.md) and [request capacity](statistics/2026-12-24-request-capacity/README.md) | The remaining activations choose the response through normalization. A full record read exposes all groups simultaneously. |
