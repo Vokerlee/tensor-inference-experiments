@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Counting full-range products only | [Narrow filtering](statistics/2026-12-24-narrow-filtering/README.md) | At the proposed cold price the narrow three-axis decomposition beats direct in none of 90 shape instances. | Derive a legal path for the wide-weight cases or change the panel service contract. |
 | Complete grids versus conditional masks | [Window-dependent codes](statistics/2026-12-24-window-code-transform/README.md) | One of 32 INT8 groups has mixed scales. Replay costs 67 issues against eight saved wide products. | Reopen for a derived range or issue guarantee at equal numerical outputs. |
 | Testing only extreme loads | [Causal assignments](statistics/2026-12-24-causal-store-roles/README.md) | In 1222 small cases an initial placement covers both endpoints but no placement covers the entire range. | Prove that reachable demands exclude the intervening gaps or bound the smaller transfers. |
 | Lossless middle panel | [Overlap packets](statistics/2026-12-24-grn-overlap-packets/README.md) | The chosen order still needs 1, 10 and 13 sectors. A different static order misses on one call. | Change the guarantee on inputs or the service available before the last safe decision. |
