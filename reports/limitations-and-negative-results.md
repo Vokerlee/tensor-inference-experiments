@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Sizing a transfer path from simultaneous demand | [Two-cut assignment](statistics/2026-12-24-two-cut-roles/README.md) | Equal peaks conceal different required transfers. Moving before the final birth can also avoid a reverse copy. | Price the actual service windows and the last readers. |
 | Inferring switchable storage from a wide partial sum | [Panel release](statistics/2026-12-24-panel-release/README.md) | A fixed split or an ordinary raw suffix placement attains the service floor. Free weight changes erase the difference. | An earlier or concurrent operator that prevents both placements, including the cost of the missing route. |
 | Using the strongest gate coordinate to choose one group | [SANA group protection](statistics/2026-12-23-protected-gate/README.md) | The affine guarantee improves but the rounded deployment rule fails. The decision stays fixed inside each block. | An actual coordinate guarantee or a causal signal that changes a justified receiver decision. |
 | Direct return for a known operand stream | [Staged operands](statistics/2026-12-23-staged-operands/README.md) | With two early reads and two banks the staged route matches every deadline, while adding local traffic. | A required deadline with late data, occupied banks or restricted copies. |
