@@ -1,0 +1,57 @@
+{
+  "trace": {
+    "path": "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz",
+    "sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+    "nodes": [
+      161,
+      162,
+      163
+    ],
+    "weights": "constructed"
+  },
+  "bf16": {
+    "neutral": "421/256",
+    "active": [
+      "25/128",
+      "257/512"
+    ],
+    "prefix_final_levels": [
+      "-83/256",
+      "-9/512"
+    ],
+    "gap": "157/512",
+    "tail_rgb": [
+      "-71/1024",
+      "143/32",
+      "0"
+    ],
+    "exact_product_denominator": 1024,
+    "scaled_sum_bound": 3427840
+  },
+  "oracle": {
+    "largest_cell": 8,
+    "code_bits": 1,
+    "nonempty_sets": 65535
+  },
+  "layout": {
+    "banks": 31,
+    "bits_per_bank": 524288,
+    "retained_bits": 16252928,
+    "replay_sites": 16384,
+    "encode_reads": 8126464,
+    "encode_writes": 16252928,
+    "decode_reads": 507904
+  },
+  "traffic_bits": {
+    "balanced_spill": 17842176,
+    "optimum_by_read_width": {
+      "512": 8388608,
+      "1024": 16777216,
+      "1088": 17825792,
+      "1089": 17842176,
+      "1090": 17842176,
+      "1536": 17842176,
+      "2048": 17842176
+    }
+  }
+}
