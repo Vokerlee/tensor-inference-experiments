@@ -21,9 +21,13 @@ jobs:
                   sparse-checkout: |
                       /scripts/inverse_fanout.py
                       /scripts/check_masked_fanout.py
+                      /scripts/check_layout_codebook.py
             - run: python3 -B scripts/check_masked_fanout.py --output result.json
+            - run: python3 -B scripts/check_layout_codebook.py --output layouts.json
             - uses: actions/upload-artifact@v4
               with:
                   name: masked-results
-                  path: result.json
+                  path: |
+                      result.json
+                      layouts.json
                   if-no-files-found: error

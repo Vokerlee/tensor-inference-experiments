@@ -21,7 +21,7 @@ def support(row):
     return sum(1 << i for i, x in enumerate(row) if x)
 
 
-def solve(sites, cap):
+def layouts(sites, cap):
     cols = inverse_columns()
     candidates = []
     for word, row in zip(CODES, tensor_rows(CODES), strict=True):
@@ -44,10 +44,15 @@ def solve(sites, cap):
             for suffix in search(depth + 1, i + 1, next_levels):
                 yield (i,) + suffix
 
+    return candidates, search(0, 0, (0,) * cap)
+
+
+def solve(sites, cap):
+    candidates, eligible = layouts(sites, cap)
     seen = 0
     feasible = 0
     best = None
-    for indices in search(0, 0, (0,) * cap):
+    for indices in eligible:
         seen += 1
         matrix = [candidates[i][1] for i in indices]
         det = determinant(matrix)
@@ -68,7 +73,7 @@ def solve(sites, cap):
         matrix = [[row[i] for i in sites] for row in tensor_rows(words)]
         divisor, decoder = inverse_scaled(matrix)
         assert divisor == scale
-        for col in cols:
+        for col in inverse_columns():
             part = [col[i] for i in sites]
             updates = matvec(matrix, part)
             assert sum(x != 0 for x in updates) <= cap
