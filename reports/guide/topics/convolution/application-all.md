@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-24-folded-volume](../../../statistics/2026-12-24-folded-volume/README.md) | On 32 retained tiles 1810 of 2048 positions fit one issue. Two temporary banks sustain even the all-short stream. | reviewed |
 | P1 | application | [2026-12-24-ltx-static-return](../../../statistics/2026-12-24-ltx-static-return/README.md) | The norm-only compiler control excludes dynamic high-digit protection on the 1024-output LTX upsampler. | reviewed |
 | P1 | application | [2026-12-04-winograd-reduction-and-output-cost.md](../../../2026-12-04-winograd-reduction-and-output-cost.md) | Changing reduction width changes the useful transform axes. Include partial sums and inverse transforms. | reviewed |
 | P2 | application | [2026-12-20-wan-launch-liveness](../../../statistics/2026-12-20-wan-launch-liveness/README.md) | A retained-value separator explains the Winograd capacity gap | comparison |
