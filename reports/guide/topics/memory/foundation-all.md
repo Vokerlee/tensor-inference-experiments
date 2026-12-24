@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-25-barrier-regeneration](../../../statistics/2026-12-25-barrier-regeneration/README.md) | Residual bypass changes the optimal persistent layer under whole-site replay. | reviewed |
 | P1 | foundation | [2026-12-25-trained-rgb](../../../statistics/2026-12-25-trained-rgb/README.md) | With trained SDXL suffix coefficients an arbitrary early state needs more than 48 bits per site on the constructed domain. The same test does not settle displayed bytes. | reviewed |
 | P1 | foundation | [2026-12-25-late-group-replay](../../../statistics/2026-12-25-late-group-replay/README.md) | The end of a constructed BF16 decoder exposes 64 early bits per site across alternative continuations. Parity and a full-vector reread fit 1984 KiB. | reviewed |
 | P1 | foundation | [2026-12-24-request-capacity](../../../statistics/2026-12-24-request-capacity/README.md) | A grouped response attains the largest residual support on all 96 independent-field cases. A broadcast changes the optimal message order. | reviewed |

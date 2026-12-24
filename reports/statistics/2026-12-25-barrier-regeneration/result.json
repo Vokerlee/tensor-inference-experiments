@@ -1,0 +1,302 @@
+{
+  "input": {
+    "trace": "reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz",
+    "sha256": "8a638ce524edf288c1494230688097bbae12d2c68c1d58c3bc14afa265491cd6",
+    "latent_shape": [
+      1,
+      4,
+      128,
+      128
+    ],
+    "source": 234,
+    "source_bytes": 268435456,
+    "stages": [
+      {
+        "norm": 143,
+        "conv": 145,
+        "output": 241,
+        "skip": null
+      },
+      {
+        "norm": 146,
+        "conv": 149,
+        "output": 250,
+        "skip": 234
+      },
+      {
+        "norm": 152,
+        "conv": 154,
+        "output": 257,
+        "skip": null
+      },
+      {
+        "norm": 155,
+        "conv": 158,
+        "output": 266,
+        "skip": 250
+      },
+      {
+        "norm": 161,
+        "conv": 163,
+        "output": 273,
+        "skip": null
+      }
+    ]
+  },
+  "checkpoint_bytes": 67108864,
+  "residual": {
+    "intermediate_sites": 12328944,
+    "intermediate_mac_slots": 1817976766464,
+    "extra_intermediate_sites": 8134640,
+    "final_sites": 1048576,
+    "source_reads": 4202472,
+    "source_bytes": 1075832832,
+    "rounds": [
+      {
+        "retained_layer": 0,
+        "source": 786432,
+        "conv_sites": [
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 1,
+        "source": 1048576,
+        "conv_sites": [
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 2,
+        "source": 788476,
+        "conv_sites": [
+          787455,
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 2,
+        "source": 788476,
+        "conv_sites": [
+          787455,
+          786432,
+          1048576,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 4,
+        "source": 790512,
+        "conv_sites": [
+          789495,
+          788476,
+          787455,
+          786432,
+          1048576
+        ]
+      }
+    ]
+  },
+  "latest_only": {
+    "intermediate_sites": 12590065,
+    "intermediate_mac_slots": 1856480624640,
+    "extra_intermediate_sites": 8395761,
+    "final_sites": 1048576,
+    "source_reads": 4462572,
+    "source_bytes": 1142418432,
+    "rounds": [
+      {
+        "retained_layer": 0,
+        "source": 786432,
+        "conv_sites": [
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 1,
+        "source": 1048576,
+        "conv_sites": [
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 2,
+        "source": 788476,
+        "conv_sites": [
+          787455,
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 3,
+        "source": 1048576,
+        "conv_sites": [
+          1048576,
+          1048576,
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 4,
+        "source": 790512,
+        "conv_sites": [
+          789495,
+          788476,
+          787455,
+          786432,
+          1048576
+        ]
+      }
+    ]
+  },
+  "without_shortcuts": {
+    "intermediate_sites": 12068844,
+    "intermediate_mac_slots": 1779623460864,
+    "extra_intermediate_sites": 7874540,
+    "final_sites": 1048576,
+    "source_reads": 3942370,
+    "source_bytes": 1009246720,
+    "rounds": [
+      {
+        "retained_layer": 0,
+        "source": 786432,
+        "conv_sites": [
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 1,
+        "source": 787455,
+        "conv_sites": [
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 2,
+        "source": 788476,
+        "conv_sites": [
+          787455,
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 3,
+        "source": 789495,
+        "conv_sites": [
+          788476,
+          787455,
+          786432,
+          1048576
+        ]
+      },
+      {
+        "retained_layer": 4,
+        "source": 790512,
+        "conv_sites": [
+          789495,
+          788476,
+          787455,
+          786432,
+          1048576
+        ]
+      }
+    ]
+  },
+  "conditional_width": {
+    "raw": [
+      788476,
+      787455,
+      786432,
+      1048576,
+      1048576
+    ],
+    "half_width": [
+      1048576,
+      1048576,
+      1048576,
+      524288,
+      1048576
+    ],
+    "saved_sites": 1023,
+    "extra_source_reads": 260100
+  },
+  "exhaustive": [
+    {
+      "last": 1,
+      "residual": false,
+      "placements": 1820,
+      "min_work": 16,
+      "min_work_plus_source": 28
+    },
+    {
+      "last": 1,
+      "residual": true,
+      "placements": 1820,
+      "min_work": 16,
+      "min_work_plus_source": 28
+    },
+    {
+      "last": 2,
+      "residual": false,
+      "placements": 35960,
+      "min_work": 28,
+      "min_work_plus_source": 43
+    },
+    {
+      "last": 2,
+      "residual": true,
+      "placements": 35960,
+      "min_work": 28,
+      "min_work_plus_source": 44
+    },
+    {
+      "last": 3,
+      "residual": false,
+      "placements": 194580,
+      "min_work": 43,
+      "min_work_plus_source": 59
+    },
+    {
+      "last": 3,
+      "residual": true,
+      "placements": 194580,
+      "min_work": 43,
+      "min_work_plus_source": 59
+    },
+    {
+      "last": 4,
+      "residual": false,
+      "placements": 635376,
+      "min_work": 59,
+      "min_work_plus_source": 75
+    },
+    {
+      "last": 4,
+      "residual": true,
+      "placements": 635376,
+      "min_work": 59,
+      "min_work_plus_source": 75
+    },
+    {
+      "last": 5,
+      "residual": false,
+      "placements": 1581580,
+      "min_work": 75,
+      "min_work_plus_source": 91
+    },
+    {
+      "last": 5,
+      "residual": true,
+      "placements": 1581580,
+      "min_work": 75,
+      "min_work_plus_source": 91
+    }
+  ]
+}
