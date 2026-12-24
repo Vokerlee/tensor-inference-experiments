@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Result slots and advance information](statistics/2026-12-24-result-credit-information/README.md) · [Panel interleaving](statistics/2026-12-24-interleaved-volume-return/README.md) | A change of depth can remove a need for advance eligibility. The comparison uses a fixed order and explicit ring reservations. |
 | [LTX static returns](statistics/2026-12-24-ltx-static-return/README.md) · [Volume schedule](statistics/2026-12-24-volume-return-layout/README.md) | The trained filter bank passes the norm bound. A dynamic split cannot save protective issues in the chosen upsampler. |
 | [Interleaved panels](statistics/2026-12-24-interleaved-volume-return/README.md) · [Contiguous control](statistics/2026-12-24-volume-return-layout/README.md) | The same issue interval needs only 36 or 48 KiB pending payload with two contexts, depending on the source policy. |
 | [Layout selection](statistics/2026-12-24-window-layout-menu/README.md) · [Uniform return](statistics/2026-12-24-volume-return-layout/README.md) | Split labels can keep both update limits with 14 layouts. Layout selection is separate from the scale and product routing. |
