@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-causal-store-roles](../../../statistics/2026-12-24-causal-store-roles/README.md) | Six bounds recover feasible states on a tree. Late decisions require enough movement to cover gaps between whole-sector changes. | reviewed |
 | P1 | foundation | [2026-12-24-temporal-store-roles](../../../statistics/2026-12-24-temporal-store-roles/README.md) | Five cuts predict the admissible physical splits including switch contention. | reviewed |
 | P1 | foundation | [2026-12-24-two-cut-roles](../../../statistics/2026-12-24-two-cut-roles/README.md) | A pair of instants predicts which records move across a shared dependency, including reverse transfers. | reviewed |
 | P1 | foundation | [2026-12-20-ingress-release-screen](../../../statistics/2026-12-20-ingress-release-screen/README.md) | Compulsory input and delayed release bound the Winograd peak. Test that separate cuts admit one history. | reviewed |

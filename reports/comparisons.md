@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Causal decisions](statistics/2026-12-24-causal-store-roles/README.md) · [Full calendar](statistics/2026-12-24-temporal-store-roles/README.md) | Compare a common physical placement before each observation with separate schedules after disclosure. Whole-sector switches can miss intermediate demands. |
 | [Overlap packing](statistics/2026-12-24-grn-overlap-packets/README.md) · [Panel schedules](statistics/2026-12-24-panel-release/README.md) | Packing the panel shared by two cuts preserves the downstream codes but still misses the fixed budget on three calls. |
 | [Physical slots](statistics/2026-12-24-temporal-store-roles/README.md) · [Single event](statistics/2026-12-24-two-cut-roles/README.md) | Five cuts predict the feasible hardware region across transfer windows. Direct placement checks addresses and common designs. |
 | [Two instants](statistics/2026-12-24-two-cut-roles/README.md) · [Panel schedules](statistics/2026-12-24-panel-release/README.md) | All assignments on small jobs check the predicted transfer count. On the full geometry, a resident return reduces movement at an unchanged peak. |
