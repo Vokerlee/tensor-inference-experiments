@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-24-narrow-filtering](../../../statistics/2026-12-24-narrow-filtering/README.md) | Exact eight-bit issues favor three axes over two. Cold weights and vector work leave only a conditional wide-weight opportunity. | reviewed |
 | P1 | foundation | [2026-12-24-window-code-transform](../../../statistics/2026-12-24-window-code-transform/README.md) | Conditional rank matches a shared transform grid. Vector width changes the comparison with direct convolution. | reviewed |
 | P2 | foundation | [2026-12-21-winograd-inverse-guards](../../../statistics/2026-12-21-winograd-inverse-guards/README.md) | Enumerate exact inverse guard states and phase information missing from fused output forms. | reviewed |
 | P2 | foundation | [2026-12-21-winograd-phase-return](../../../statistics/2026-12-21-winograd-phase-return/README.md) | Two rounding phase bits fit in the integer binary32 return, subject to tap and inverse service. | reviewed |
