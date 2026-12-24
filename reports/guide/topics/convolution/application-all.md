@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-24-ltx-static-return](../../../statistics/2026-12-24-ltx-static-return/README.md) | The norm-only compiler control excludes dynamic high-digit protection on the 1024-output LTX upsampler. | reviewed |
 | P1 | application | [2026-12-04-winograd-reduction-and-output-cost.md](../../../2026-12-04-winograd-reduction-and-output-cost.md) | Changing reduction width changes the useful transform axes. Include partial sums and inverse transforms. | reviewed |
 | P2 | application | [2026-12-20-wan-launch-liveness](../../../statistics/2026-12-20-wan-launch-liveness/README.md) | A retained-value separator explains the Winograd capacity gap | comparison |
 | P2 | application | [2026-12-20-wan-subframe-addresses](../../../statistics/2026-12-20-wan-subframe-addresses/README.md) | Last-reader address reuse in direct and Winograd convolution | comparison |

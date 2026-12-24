@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Opportunistic protection of high digits | [LTX static audit](statistics/2026-12-24-ltx-static-return/README.md) | Zero of 8192 central columns require a split, even over all legal input codes. | Change the numerical contract only for a separately justified hardware need. |
 | Contiguous return queue as a compiler bound | [Panel interleaving](statistics/2026-12-24-interleaved-volume-return/README.md) | A 128 KiB queue overstates the requirement if both panels may issue. A third weight slot costs more payload than the smaller queue. | Price physical routes or change the hold and address readiness. |
 | One fixed fast inverse | [Window layout](statistics/2026-12-24-window-layout-menu/README.md) | Four destinations and 216 updates cannot both hold with a static layout for all partitions. | Restrict legal labels, allow a backlog or change the transform. |
 | Hardware from aggregate work | [Volume return](statistics/2026-12-24-volume-return-layout/README.md) | Ten two-group instances miss the direct budget. A 128 KiB queue matches the sustained rate of the alternate basis. | A different residency limit, activation reuse distance or schedule must alter the comparison. |
