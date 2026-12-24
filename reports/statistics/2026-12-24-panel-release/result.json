@@ -1,0 +1,745 @@
+{
+  "source_sha256": "76d61c13c94d83c7031dab64a67c2adf28307b9bae8ed1f7c41a8b7f0fcdc609",
+  "shapes": [
+    [
+      3136,
+      384,
+      96
+    ],
+    [
+      784,
+      768,
+      192
+    ],
+    [
+      196,
+      1536,
+      384
+    ],
+    [
+      49,
+      3072,
+      768
+    ]
+  ],
+  "event_oracle": {
+    "matched_feasible": 1746,
+    "matched_impossible": 279
+  },
+  "projection_stage_0": [
+    {
+      "banks": 37,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 37,
+      "program": 128,
+      "idle": 128,
+      "runs_zero_based": [
+        [
+          0,
+          192
+        ],
+        [
+          1,
+          192
+        ],
+        [
+          0,
+          448
+        ],
+        [
+          1,
+          448
+        ],
+        [
+          2,
+          640
+        ],
+        [
+          0,
+          2496
+        ],
+        [
+          1,
+          2496
+        ],
+        [
+          2,
+          2496
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10432,
+      "peak_result": 9472,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 38,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 38,
+      "program": 128,
+      "idle": 256,
+      "runs_zero_based": [
+        [
+          0,
+          576
+        ],
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          2560
+        ],
+        [
+          1,
+          2560
+        ],
+        [
+          2,
+          2560
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10304,
+      "peak_result": 9728,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 39,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 39,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          576
+        ],
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          2560
+        ],
+        [
+          1,
+          2560
+        ],
+        [
+          2,
+          2560
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10048,
+      "peak_result": 9984,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 40,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 40,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          832
+        ],
+        [
+          1,
+          832
+        ],
+        [
+          2,
+          832
+        ],
+        [
+          0,
+          2304
+        ],
+        [
+          1,
+          2304
+        ],
+        [
+          2,
+          2304
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10048,
+      "peak_result": 10240,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 41,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 41,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1088
+        ],
+        [
+          1,
+          1088
+        ],
+        [
+          2,
+          1088
+        ],
+        [
+          0,
+          2048
+        ],
+        [
+          1,
+          2048
+        ],
+        [
+          2,
+          2048
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10048,
+      "peak_result": 10496,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 42,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 42,
+      "program": 128,
+      "idle": 96,
+      "runs_zero_based": [
+        [
+          0,
+          1440
+        ],
+        [
+          1,
+          1440
+        ],
+        [
+          0,
+          1696
+        ],
+        [
+          1,
+          1696
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 10016,
+      "peak_result": 10752,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 43,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 43,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1600
+        ],
+        [
+          1,
+          1600
+        ],
+        [
+          0,
+          1536
+        ],
+        [
+          1,
+          1536
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 11008,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 44,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 44,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1856
+        ],
+        [
+          1,
+          1856
+        ],
+        [
+          0,
+          1280
+        ],
+        [
+          1,
+          1280
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 11264,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 45,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 45,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          2112
+        ],
+        [
+          1,
+          2112
+        ],
+        [
+          0,
+          1024
+        ],
+        [
+          1,
+          1024
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 11520,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 46,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 46,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          2368
+        ],
+        [
+          1,
+          2368
+        ],
+        [
+          0,
+          768
+        ],
+        [
+          1,
+          768
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 11776,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 47,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 47,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          2624
+        ],
+        [
+          1,
+          2624
+        ],
+        [
+          0,
+          512
+        ],
+        [
+          1,
+          512
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 12032,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 48,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 48,
+      "program": 128,
+      "idle": 256,
+      "runs_zero_based": [
+        [
+          0,
+          3136
+        ],
+        [
+          1,
+          3136
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9920,
+      "peak_result": 12288,
+      "peak_fifo": 512
+    },
+    {
+      "banks": 49,
+      "program": 0,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "repetitions": 3136,
+      "frames": 9408,
+      "peak_result": 9409,
+      "peak_fifo": 0
+    },
+    {
+      "banks": 49,
+      "program": 128,
+      "idle": 0,
+      "runs_zero_based": [
+        [
+          0,
+          3136
+        ],
+        [
+          1,
+          3136
+        ],
+        [
+          2,
+          3136
+        ]
+      ],
+      "repetitions": 1,
+      "frames": 9664,
+      "peak_result": 12544,
+      "peak_fifo": 256
+    }
+  ]
+}
