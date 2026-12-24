@@ -1,0 +1,268 @@
+{
+  "numpy": "2.5.4",
+  "sources": "7c25b2d00eba4dd2540c1dc95b37c40d74a129a41d43a96cd17c72775371e5ab",
+  "weights": "0484446ec3cc2a4268674f0058e0c8cdab3f8a1d5542568f90a07bb37c223a4d",
+  "free": 278528,
+  "baseline": {
+    "packed": 407680,
+    "prefix": 391040,
+    "sectors": 55,
+    "minimum_bytes_at_55_extra": 105362,
+    "fits_no_copies": false,
+    "fixed_at_floor": false
+  },
+  "cases": [
+    {
+      "layer": "stages.0.blocks.0.mlp.grn",
+      "panels": [
+        {
+          "panel": 1,
+          "modes": [
+            0,
+            25,
+            87,
+            1575,
+            1449,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stream": "22e606c1594de38edb9bfc54949867a1eb57f23797cfbbed7ee39614128798a6",
+          "control": {
+            "packed": 286422,
+            "prefix": 274498,
+            "sectors": 0,
+            "minimum_bytes_at_55_extra": 0,
+            "fits_no_copies": false,
+            "fixed_at_floor": true
+          }
+        },
+        {
+          "panel": 2,
+          "modes": [
+            0,
+            13,
+            68,
+            1638,
+            1417,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stream": "1f6eaed85dea8a83584bc7783c878658168c87ae2165e4c90b4ef94d05045118",
+          "control": {
+            "packed": 292258,
+            "prefix": 280208,
+            "sectors": 1,
+            "minimum_bytes_at_55_extra": 0,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        },
+        {
+          "panel": 3,
+          "modes": [
+            0,
+            11,
+            35,
+            1103,
+            1812,
+            175,
+            0,
+            0,
+            0
+          ],
+          "stream": "d0fb4d77778ba041c6c1aa899aeb33ff9dfaefc4768071d6e36d113fe1482d88",
+          "control": {
+            "packed": 284804,
+            "prefix": 272984,
+            "sectors": 0,
+            "minimum_bytes_at_55_extra": 0,
+            "fits_no_copies": false,
+            "fixed_at_floor": true
+          }
+        }
+      ],
+      "dense_receiver": "db22b0e20cc39a69b3c1aac62dfa97febc5cad237e7db540a70f9fb200f0725d",
+      "relative_to_bf16_input": 0.03769863769412041,
+      "main": {
+        "packed": 292258,
+        "prefix": 280208,
+        "sectors": 1,
+        "minimum_bytes_at_55_extra": 0,
+        "fits_no_copies": false,
+        "fixed_at_floor": false
+      }
+    },
+    {
+      "layer": "stages.0.blocks.1.mlp.grn",
+      "panels": [
+        {
+          "panel": 1,
+          "modes": [
+            0,
+            0,
+            0,
+            2,
+            1643,
+            1488,
+            3,
+            0,
+            0
+          ],
+          "stream": "f6cd7841e0a518cdbbe2181440f02630536ae4eb79f7106b791cfa34a1b67fc4",
+          "control": {
+            "packed": 312286,
+            "prefix": 299570,
+            "sectors": 11,
+            "minimum_bytes_at_55_extra": 9968,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        },
+        {
+          "panel": 2,
+          "modes": [
+            0,
+            0,
+            0,
+            14,
+            2112,
+            1010,
+            0,
+            0,
+            0
+          ],
+          "stream": "e43890f5b8c07ba8372cfa6037c23e32a7b7b9f90e6875d98aab507d020cf5a8",
+          "control": {
+            "packed": 311090,
+            "prefix": 298374,
+            "sectors": 10,
+            "minimum_bytes_at_55_extra": 8772,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        },
+        {
+          "panel": 3,
+          "modes": [
+            0,
+            0,
+            0,
+            16,
+            1711,
+            1393,
+            16,
+            0,
+            0
+          ],
+          "stream": "05d6ebc9702e564af36c60f2a7b01c60ed859afe4574777bc205c0aa28ae1164",
+          "control": {
+            "packed": 313428,
+            "prefix": 301170,
+            "sectors": 12,
+            "minimum_bytes_at_55_extra": 11110,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        }
+      ],
+      "dense_receiver": "f2c1fbf57d79fbdda6b772d60c80f141b7edbf7419db912fb2975fcccd586b1c",
+      "relative_to_bf16_input": 0.03142919763922691,
+      "main": {
+        "packed": 311090,
+        "prefix": 298374,
+        "sectors": 10,
+        "minimum_bytes_at_55_extra": 8772,
+        "fits_no_copies": false,
+        "fixed_at_floor": false
+      }
+    },
+    {
+      "layer": "stages.0.blocks.2.mlp.grn",
+      "panels": [
+        {
+          "panel": 1,
+          "modes": [
+            0,
+            0,
+            0,
+            0,
+            1632,
+            1485,
+            19,
+            0,
+            0
+          ],
+          "stream": "09fc41d5617a6fd440ef45e5807df3a2a38fe208a9467300be7ab793e939b96b",
+          "control": {
+            "packed": 303654,
+            "prefix": 290622,
+            "sectors": 6,
+            "minimum_bytes_at_55_extra": 1336,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        },
+        {
+          "panel": 2,
+          "modes": [
+            0,
+            0,
+            0,
+            2,
+            803,
+            2260,
+            71,
+            0,
+            0
+          ],
+          "stream": "e5a35f683adb13bce206f6a6423176f4f39d9c20bdbeefaccc5382c515acc93c",
+          "control": {
+            "packed": 317818,
+            "prefix": 304732,
+            "sectors": 13,
+            "minimum_bytes_at_55_extra": 15500,
+            "fits_no_copies": false,
+            "fixed_at_floor": false
+          }
+        },
+        {
+          "panel": 3,
+          "modes": [
+            0,
+            0,
+            1,
+            4,
+            2702,
+            427,
+            2,
+            0,
+            0
+          ],
+          "stream": "79aa2d07ddcc2fcfee148f0ec5026741be7128ae1d1647c115751691f5fd02e6",
+          "control": {
+            "packed": 289680,
+            "prefix": 277778,
+            "sectors": 0,
+            "minimum_bytes_at_55_extra": 0,
+            "fits_no_copies": false,
+            "fixed_at_floor": true
+          }
+        }
+      ],
+      "dense_receiver": "57dbf262e4f98a0c21dda47cb90c449c853a939455250c6a2ffdf1d7deb09c72",
+      "relative_to_bf16_input": 0.030143054202198982,
+      "main": {
+        "packed": 317818,
+        "prefix": 304732,
+        "sectors": 13,
+        "minimum_bytes_at_55_extra": 15500,
+        "fits_no_copies": false,
+        "fixed_at_floor": false
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Lossless middle panel | [Overlap packets](statistics/2026-12-24-grn-overlap-packets/README.md) | The chosen order still needs 1, 10 and 13 sectors. A different static order misses on one call. | Change the guarantee on inputs or the service available before the last safe decision. |
 | Inferring that switch and copy capacity can be pooled | [Physical slots](statistics/2026-12-24-temporal-store-roles/README.md) | A shared lane can eliminate all placements admitted by independent lanes. | A different command width, real port calendar or proof of nonoverlap. |
 | Sizing a transfer path from simultaneous demand | [Two-cut assignment](statistics/2026-12-24-two-cut-roles/README.md) | Equal peaks conceal different required transfers. Moving before the final birth can also avoid a reverse copy. | Price the actual service windows and the last readers. |
 | Inferring switchable storage from a wide partial sum | [Panel release](statistics/2026-12-24-panel-release/README.md) | A fixed split or an ordinary raw suffix placement attains the service floor. Free weight changes erase the difference. | An earlier or concurrent operator that prevents both placements, including the cost of the missing route. |
