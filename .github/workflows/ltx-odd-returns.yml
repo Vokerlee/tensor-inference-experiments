@@ -1,0 +1,30 @@
+name: Check LTX odd returns
+on:
+    push:
+        branches:
+            - ci/ltx-odd-returns-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/ltx_return_weights.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/owned-parent/report.json
+                      /scripts/check_ltx_odd_returns.py
+            - run: python3 -B scripts/check_ltx_odd_returns.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: odd-results
+                  path: result.json
+                  if-no-files-found: error
