@@ -1,0 +1,44 @@
+name: Check folded volume calendar
+on:
+    push:
+        branches:
+            - ci/folded-volume-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        env:
+            OPENBLAS_NUM_THREADS: "1"
+            OMP_NUM_THREADS: "1"
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /requirements.txt
+                      /scripts/ltx_return_weights.py
+                      /scripts/narrow_filtering.py
+                      /scripts/inverse_fanout.py
+                      /scripts/folded_volume_calendar.py
+                      /scripts/check_folded_volume.py
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/owned-parent/report.json
+                      /reports/statistics/2026-12-02-ltx-native-convolution-captures/ltx-bitchecked-native256-20261202/call033.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: |
+                  grep '^numpy==' requirements.txt > "$RUNNER_TEMP/numpy.txt"
+                  python -m pip install --no-deps --only-binary=:all: -r "$RUNNER_TEMP/numpy.txt"
+            - run: python -B scripts/check_folded_volume.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: folded-results
+                  path: result.json
+                  if-no-files-found: error
