@@ -1,0 +1,550 @@
+{
+  "source": {
+    "layer": "up_blocks.2.upsamplers.0.conv.conv",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "bf16_as_fp32_sha256": "826c322006d4c9037c69539b566ac29a1234d3a7c3694079b1ecca3d59076d83",
+    "tensor_bytes": 14155776,
+    "tensor_start": 1091501562,
+    "dtype": "BF16"
+  },
+  "audit": {
+    "vulnerable_planes": 0,
+    "vulnerable_columns": 0,
+    "norm_flags": 0,
+    "maximum_digit_bound": 1973088,
+    "maximum_odd": 1973087,
+    "maximum_coefficient": 1476,
+    "direct_filter_checks": 2048,
+    "int8_sha256": "bbd740571cf6c7af038aff415fecde49f4b34b98ba1f6f5f8e3b528ec00f9219",
+    "groups": [
+      [
+        {
+          "plane": 0,
+          "largest_norm": 24318,
+          "largest_odd": 778175,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 843
+        },
+        {
+          "plane": 1,
+          "largest_norm": 27054,
+          "largest_odd": 865727,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 417
+        },
+        {
+          "plane": 2,
+          "largest_norm": 25502,
+          "largest_odd": 816063,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 563
+        },
+        {
+          "plane": 3,
+          "largest_norm": 27430,
+          "largest_odd": 877759,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 423
+        },
+        {
+          "plane": 4,
+          "largest_norm": 19058,
+          "largest_odd": 609855,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 393
+        },
+        {
+          "plane": 5,
+          "largest_norm": 17026,
+          "largest_odd": 544831,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 351
+        },
+        {
+          "plane": 6,
+          "largest_norm": 15960,
+          "largest_odd": 510719,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 248
+        },
+        {
+          "plane": 7,
+          "largest_norm": 15398,
+          "largest_odd": 492735,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 279
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 55796,
+          "largest_odd": 1785471,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 1131
+        },
+        {
+          "plane": 1,
+          "largest_norm": 31314,
+          "largest_odd": 1002043,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 635
+        },
+        {
+          "plane": 2,
+          "largest_norm": 36744,
+          "largest_odd": 1175805,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 633
+        },
+        {
+          "plane": 3,
+          "largest_norm": 26792,
+          "largest_odd": 857343,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 582
+        },
+        {
+          "plane": 4,
+          "largest_norm": 25366,
+          "largest_odd": 811711,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 360
+        },
+        {
+          "plane": 5,
+          "largest_norm": 19764,
+          "largest_odd": 632447,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 355
+        },
+        {
+          "plane": 6,
+          "largest_norm": 18930,
+          "largest_odd": 605759,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 383
+        },
+        {
+          "plane": 7,
+          "largest_norm": 15446,
+          "largest_odd": 494271,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 337
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 43696,
+          "largest_odd": 1398271,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 778
+        },
+        {
+          "plane": 1,
+          "largest_norm": 28536,
+          "largest_odd": 913151,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 497
+        },
+        {
+          "plane": 2,
+          "largest_norm": 28414,
+          "largest_odd": 909247,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 443
+        },
+        {
+          "plane": 3,
+          "largest_norm": 22316,
+          "largest_odd": 714111,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 374
+        },
+        {
+          "plane": 4,
+          "largest_norm": 23090,
+          "largest_odd": 738879,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 305
+        },
+        {
+          "plane": 5,
+          "largest_norm": 17272,
+          "largest_odd": 552703,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 296
+        },
+        {
+          "plane": 6,
+          "largest_norm": 16310,
+          "largest_odd": 521919,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 262
+        },
+        {
+          "plane": 7,
+          "largest_norm": 12942,
+          "largest_odd": 414143,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 210
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 56515,
+          "largest_odd": 1808475,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 1476
+        },
+        {
+          "plane": 1,
+          "largest_norm": 38477,
+          "largest_odd": 1231263,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 696
+        },
+        {
+          "plane": 2,
+          "largest_norm": 41009,
+          "largest_odd": 1312285,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 776
+        },
+        {
+          "plane": 3,
+          "largest_norm": 31092,
+          "largest_odd": 994943,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 529
+        },
+        {
+          "plane": 4,
+          "largest_norm": 32437,
+          "largest_odd": 1037983,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 533
+        },
+        {
+          "plane": 5,
+          "largest_norm": 24191,
+          "largest_odd": 774111,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 432
+        },
+        {
+          "plane": 6,
+          "largest_norm": 22771,
+          "largest_odd": 728671,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 497
+        },
+        {
+          "plane": 7,
+          "largest_norm": 17471,
+          "largest_odd": 559071,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 331
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 21205,
+          "largest_odd": 678559,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 983
+        },
+        {
+          "plane": 1,
+          "largest_norm": 22195,
+          "largest_odd": 710239,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 319
+        },
+        {
+          "plane": 2,
+          "largest_norm": 21227,
+          "largest_odd": 679261,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 327
+        },
+        {
+          "plane": 3,
+          "largest_norm": 18753,
+          "largest_odd": 600095,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 303
+        },
+        {
+          "plane": 4,
+          "largest_norm": 15481,
+          "largest_odd": 495391,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 272
+        },
+        {
+          "plane": 5,
+          "largest_norm": 13607,
+          "largest_odd": 435423,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 210
+        },
+        {
+          "plane": 6,
+          "largest_norm": 13901,
+          "largest_odd": 444831,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 264
+        },
+        {
+          "plane": 7,
+          "largest_norm": 11935,
+          "largest_odd": 381919,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 217
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 61659,
+          "largest_odd": 1973087,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 1270
+        },
+        {
+          "plane": 1,
+          "largest_norm": 43182,
+          "largest_odd": 1381821,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 750
+        },
+        {
+          "plane": 2,
+          "largest_norm": 43867,
+          "largest_odd": 1403741,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 841
+        },
+        {
+          "plane": 3,
+          "largest_norm": 34132,
+          "largest_odd": 1092221,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 550
+        },
+        {
+          "plane": 4,
+          "largest_norm": 30189,
+          "largest_odd": 966047,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 592
+        },
+        {
+          "plane": 5,
+          "largest_norm": 22251,
+          "largest_odd": 712031,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 490
+        },
+        {
+          "plane": 6,
+          "largest_norm": 22793,
+          "largest_odd": 729375,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 430
+        },
+        {
+          "plane": 7,
+          "largest_norm": 19019,
+          "largest_odd": 608605,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 376
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 32685,
+          "largest_odd": 1045915,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 1433
+        },
+        {
+          "plane": 1,
+          "largest_norm": 25291,
+          "largest_odd": 809307,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 585
+        },
+        {
+          "plane": 2,
+          "largest_norm": 26227,
+          "largest_odd": 839263,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 486
+        },
+        {
+          "plane": 3,
+          "largest_norm": 25249,
+          "largest_odd": 807967,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 592
+        },
+        {
+          "plane": 4,
+          "largest_norm": 22229,
+          "largest_odd": 711325,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 354
+        },
+        {
+          "plane": 5,
+          "largest_norm": 16563,
+          "largest_odd": 530015,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 252
+        },
+        {
+          "plane": 6,
+          "largest_norm": 17199,
+          "largest_odd": 550367,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 277
+        },
+        {
+          "plane": 7,
+          "largest_norm": 16063,
+          "largest_odd": 514015,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 260
+        }
+      ],
+      [
+        {
+          "plane": 0,
+          "largest_norm": 39454,
+          "largest_odd": 1262525,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 1281
+        },
+        {
+          "plane": 1,
+          "largest_norm": 39150,
+          "largest_odd": 1252797,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 665
+        },
+        {
+          "plane": 2,
+          "largest_norm": 34614,
+          "largest_odd": 1107647,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 627
+        },
+        {
+          "plane": 3,
+          "largest_norm": 33556,
+          "largest_odd": 1073791,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 781
+        },
+        {
+          "plane": 4,
+          "largest_norm": 28744,
+          "largest_odd": 919807,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 514
+        },
+        {
+          "plane": 5,
+          "largest_norm": 22078,
+          "largest_odd": 706495,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 354
+        },
+        {
+          "plane": 6,
+          "largest_norm": 23228,
+          "largest_odd": 743295,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 387
+        },
+        {
+          "plane": 7,
+          "largest_norm": 18306,
+          "largest_odd": 585791,
+          "norm_flags": 0,
+          "vulnerable": [],
+          "peak_abs_weight": 318
+        }
+      ]
+    ]
+  }
+}
