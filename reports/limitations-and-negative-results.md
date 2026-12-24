@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Contiguous return queue as a compiler bound | [Panel interleaving](statistics/2026-12-24-interleaved-volume-return/README.md) | A 128 KiB queue overstates the requirement if both panels may issue. A third weight slot costs more payload than the smaller queue. | Price physical routes or change the hold and address readiness. |
 | One fixed fast inverse | [Window layout](statistics/2026-12-24-window-layout-menu/README.md) | Four destinations and 216 updates cannot both hold with a static layout for all partitions. | Restrict legal labels, allow a backlog or change the transform. |
 | Hardware from aggregate work | [Volume return](statistics/2026-12-24-volume-return-layout/README.md) | Ten two-group instances miss the direct budget. A 128 KiB queue matches the sustained rate of the alternate basis. | A different residency limit, activation reuse distance or schedule must alter the comparison. |
 | Counting full-range products only | [Narrow filtering](statistics/2026-12-24-narrow-filtering/README.md) | At the proposed cold price the narrow three-axis decomposition beats direct in none of 90 shape instances. | Derive a legal path for the wide-weight cases or change the panel service contract. |

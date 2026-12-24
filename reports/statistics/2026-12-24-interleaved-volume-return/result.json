@@ -1,0 +1,38 @@
+[
+  {
+    "contexts": 2,
+    "distinct_sources": true,
+    "issues": 32768,
+    "programs": 64,
+    "frames": 81920,
+    "writes": 110592,
+    "two_source_frames": 4928,
+    "shortest_hold": 384,
+    "pending_updates": 576,
+    "unfinished_vectors": 72
+  },
+  {
+    "contexts": 2,
+    "distinct_sources": false,
+    "issues": 32768,
+    "programs": 64,
+    "frames": 81920,
+    "writes": 110592,
+    "two_source_frames": 0,
+    "shortest_hold": 384,
+    "pending_updates": 768,
+    "unfinished_vectors": 96
+  },
+  {
+    "contexts": 3,
+    "distinct_sources": true,
+    "issues": 32768,
+    "programs": 64,
+    "frames": 81920,
+    "writes": 110592,
+    "two_source_frames": 6144,
+    "shortest_hold": 512,
+    "pending_updates": 5,
+    "unfinished_vectors": 1
+  }
+]
