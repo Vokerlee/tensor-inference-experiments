@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Layout selection](statistics/2026-12-24-window-layout-menu/README.md) · [Uniform return](statistics/2026-12-24-volume-return-layout/README.md) | Split labels can keep both update limits with 14 layouts. Layout selection is separate from the scale and product routing. |
 | [Finite return path](statistics/2026-12-24-volume-return-layout/README.md) · [Narrow filtering](statistics/2026-12-24-narrow-filtering/README.md) | Two weight contexts and eight output groups amortize preparation in the model. The same issue rate is possible with a paid spatial queue. |
 | [Exact narrow products](statistics/2026-12-24-narrow-filtering/README.md) · [Window codes](statistics/2026-12-24-window-code-transform/README.md) | Price both integer operands, prepared panels and inverse work. A three-axis product advantage can disappear once the panel changes are charged. |
 | [Window-dependent codes](statistics/2026-12-24-window-code-transform/README.md) · [Earlier scale placements](statistics/2026-12-17-conv-scale-window/README.md) | Fix the exact direct integer receiver first. Distinct window codes require different subsets of one filter grid. Check range expansion and the simpler shared-scale control. |

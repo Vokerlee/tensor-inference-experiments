@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| One fixed fast inverse | [Window layout](statistics/2026-12-24-window-layout-menu/README.md) | Four destinations and 216 updates cannot both hold with a static layout for all partitions. | Restrict legal labels, allow a backlog or change the transform. |
 | Hardware from aggregate work | [Volume return](statistics/2026-12-24-volume-return-layout/README.md) | Ten two-group instances miss the direct budget. A 128 KiB queue matches the sustained rate of the alternate basis. | A different residency limit, activation reuse distance or schedule must alter the comparison. |
 | Counting full-range products only | [Narrow filtering](statistics/2026-12-24-narrow-filtering/README.md) | At the proposed cold price the narrow three-axis decomposition beats direct in none of 90 shape instances. | Derive a legal path for the wide-weight cases or change the panel service contract. |
 | Complete grids versus conditional masks | [Window-dependent codes](statistics/2026-12-24-window-code-transform/README.md) | One of 32 INT8 groups has mixed scales. Replay costs 67 issues against eight saved wide products. | Reopen for a derived range or issue guarantee at equal numerical outputs. |
