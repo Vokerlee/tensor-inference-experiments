@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Sizing a path by the bit count of a side consumer | [Window labels](statistics/2026-12-24-window-consumers/README.md) | A sign flag fits in one packet with the sums. An outer-magnitude flag needs two. | Different legal supports, side information or tolerances change which outputs can share a code. |
 | Assuming a request must come first | [Broadcast table](statistics/2026-12-24-request-capacity/README.md) | A four-by-four binary broadcast needs five bits with a request first and four with an orientation first. | Check whether a tag is already known to both parties and what it costs to produce. |
 | Inferring full-layer service from a window sample | [Folded inverse](statistics/2026-12-24-folded-volume/README.md) | Repeated lengths stress the schedule. Per-window scales need not agree across overlaps. | A whole-layer claim needs common-code coverage, preparation and drain. |
 | Local greedy transfers with finite credits | [Credit and information](statistics/2026-12-24-result-credit-information/README.md) | An online controller can lose even with a known number of eligible jobs. | Check lookahead, reorder rights and slot release before requiring an additional credit. |
