@@ -1,0 +1,169 @@
+{
+  "exhaustive": {
+    "traces": 40536,
+    "physical_pairs": 243216,
+    "admitted": 121842,
+    "static_possible": 28134,
+    "impossible": 9722,
+    "require_flexible": 2680,
+    "interior_dominates": 94
+  },
+  "seeded": {
+    "traces": 10059,
+    "physical_pairs": 125725,
+    "admitted": 67879,
+    "static_possible": 7288,
+    "impossible": 2056,
+    "require_flexible": 715,
+    "interior_dominates": 29,
+    "sharing_excludes_all": 115
+  },
+  "menus": {
+    "tested": 400,
+    "impossible": 47
+  },
+  "examples": {
+    "interior": {
+      "trace": {
+        "inputs": [
+          1,
+          0,
+          0
+        ],
+        "partials": [
+          0,
+          1,
+          0
+        ],
+        "intervals": [
+          [
+            0,
+            2
+          ]
+        ],
+        "windows": [
+          [
+            0,
+            0,
+            1,
+            false
+          ],
+          [
+            0,
+            0,
+            0,
+            false
+          ]
+        ]
+      },
+      "capacity": 2,
+      "region": [
+        1,
+        1,
+        1
+      ]
+    },
+    "port": [
+      {
+        "trace": {
+          "inputs": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "partials": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "intervals": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "windows": [
+            [
+              1,
+              2,
+              0,
+              true
+            ],
+            [
+              2,
+              1,
+              2,
+              false
+            ],
+            [
+              0,
+              2,
+              2,
+              false
+            ]
+          ]
+        },
+        "capacity": 3,
+        "region": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "trace": {
+          "inputs": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "partials": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "intervals": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "windows": [
+            [
+              1,
+              2,
+              0,
+              true
+            ],
+            [
+              2,
+              1,
+              2,
+              true
+            ],
+            [
+              0,
+              2,
+              2,
+              true
+            ]
+          ]
+        },
+        "capacity": 3,
+        "region": null
+      }
+    ]
+  }
+}

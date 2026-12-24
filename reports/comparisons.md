@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Physical slots](statistics/2026-12-24-temporal-store-roles/README.md) · [Single event](statistics/2026-12-24-two-cut-roles/README.md) | Five cuts predict the feasible hardware region across transfer windows. Direct placement checks addresses and common designs. |
 | [Two instants](statistics/2026-12-24-two-cut-roles/README.md) · [Panel schedules](statistics/2026-12-24-panel-release/README.md) | All assignments on small jobs check the predicted transfer count. On the full geometry, a resident return reduces movement at an unchanged peak. |
 | [Late projection](statistics/2026-12-24-panel-release/README.md) · [GRN shapes](statistics/2026-12-22-grn-precision-crossover/README.md) | Finite panel service for the first shape. Compare the full result sweep with row order and a vector-readable raw suffix. |
 | [Protecting one group](statistics/2026-12-23-protected-gate/README.md) · [G64 storage](2026-12-09-glu-storage-residency.md) | The same group minimizes the gate-based certificate and the full bound. Only one of four calls beats both fixed policies under the rounded decision rule. |
