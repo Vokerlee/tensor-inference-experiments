@@ -1,0 +1,230 @@
+[
+  {
+    "block": 0,
+    "counts": {
+      "independent_compatible": 2880,
+      "independent_shift": 380,
+      "shift_changed_scale": 2756,
+      "shift_late_range_exceeded": 0,
+      "shift_max_factor": 4,
+      "integer_changed_scale": 259,
+      "integer_late_range_exceeded": 0,
+      "integer_max_factor": 18
+    },
+    "rows": 3136,
+    "hashes": {
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.0.mlp.grn.npz": "2f800d85860daf142c638873e248819eeae1223979d128675075f7dcdade682b",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.0.mlp.grn.npz": "ce51df807a8a52e243ef03a4201f3cf789afd3fc3704c40a12c548f3f4ba5d2c",
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    "policies": {
+      "cover4": {
+        "sse_over_common": 1.053984047886379,
+        "sse_over_cover": 1.0,
+        "input_sse_over_common": 1.0739680458625949,
+        "relative_l2": 0.2578790864015315,
+        "wins_vs_common": 1162,
+        "losses_vs_common": 1806,
+        "lower_source_higher_output": 0
+      },
+      "common": {
+        "sse_over_common": 1.0,
+        "sse_over_cover": 0.9487809630566643,
+        "input_sse_over_common": 1.0,
+        "relative_l2": 0.25118812493357945,
+        "wins_vs_common": 0,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      },
+      "independent": {
+        "sse_over_common": 0.9138154874619662,
+        "sse_over_cover": 0.8670107382502594,
+        "input_sse_over_common": 0.8993416071549957,
+        "relative_l2": 0.24012001463502325,
+        "wins_vs_common": 2109,
+        "losses_vs_common": 1014,
+        "lower_source_higher_output": 883
+      },
+      "shift": {
+        "sse_over_common": 0.9835313005934138,
+        "sse_over_cover": 0.9331557745733926,
+        "input_sse_over_common": 1.0092774867725822,
+        "relative_l2": 0.2491111673744327,
+        "wins_vs_common": 1606,
+        "losses_vs_common": 1487,
+        "lower_source_higher_output": 338
+      },
+      "integer": {
+        "sse_over_common": 0.917005427946601,
+        "sse_over_cover": 0.8700372930553647,
+        "input_sse_over_common": 0.9041209164701585,
+        "relative_l2": 0.24053875412410575,
+        "wins_vs_common": 2105,
+        "losses_vs_common": 1018,
+        "lower_source_higher_output": 886
+      },
+      "cover8": {
+        "sse_over_common": 0.00497834946306912,
+        "sse_over_cover": 0.004723363198003348,
+        "input_sse_over_common": 0.005236845569006373,
+        "relative_l2": 0.017723185933852262,
+        "wins_vs_common": 3136,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      }
+    }
+  },
+  {
+    "block": 1,
+    "counts": {
+      "independent_compatible": 2852,
+      "independent_shift": 435,
+      "shift_changed_scale": 2701,
+      "shift_late_range_exceeded": 0,
+      "shift_max_factor": 4,
+      "integer_changed_scale": 295,
+      "integer_late_range_exceeded": 0,
+      "integer_max_factor": 18
+    },
+    "rows": 3136,
+    "hashes": {
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.1.mlp.grn.npz": "9b1c80c20fc2e2f7bde91ce086991caa7dd63869b0105219f902cc274cff7024",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.1.mlp.grn.npz": "073c9c95c23398a5c25278cf240793dd6597bd94d07bd02c53559adcb127e853",
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    "policies": {
+      "cover4": {
+        "sse_over_common": 1.5204997595265013,
+        "sse_over_cover": 1.0,
+        "input_sse_over_common": 1.4119620112852753,
+        "relative_l2": 0.3041290423658697,
+        "wins_vs_common": 238,
+        "losses_vs_common": 2898,
+        "lower_source_higher_output": 0
+      },
+      "common": {
+        "sse_over_common": 1.0,
+        "sse_over_cover": 0.6576784992793487,
+        "input_sse_over_common": 1.0,
+        "relative_l2": 0.2466406842389379,
+        "wins_vs_common": 0,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      },
+      "independent": {
+        "sse_over_common": 0.8192457830562121,
+        "sse_over_cover": 0.5388003371413446,
+        "input_sse_over_common": 0.846713211048484,
+        "relative_l2": 0.22323990233832464,
+        "wins_vs_common": 2286,
+        "losses_vs_common": 822,
+        "lower_source_higher_output": 653
+      },
+      "shift": {
+        "sse_over_common": 0.8959683885069725,
+        "sse_over_cover": 0.5892591451550021,
+        "input_sse_over_common": 0.9347435684679872,
+        "relative_l2": 0.23345923610476904,
+        "wins_vs_common": 1722,
+        "losses_vs_common": 1341,
+        "lower_source_higher_output": 379
+      },
+      "integer": {
+        "sse_over_common": 0.8212730069484253,
+        "sse_over_cover": 0.5401335987084785,
+        "input_sse_over_common": 0.8487096354627136,
+        "relative_l2": 0.22351593527963132,
+        "wins_vs_common": 2280,
+        "losses_vs_common": 828,
+        "lower_source_higher_output": 658
+      },
+      "cover8": {
+        "sse_over_common": 0.00392504566697587,
+        "sse_over_cover": 0.0025814181438596007,
+        "input_sse_over_common": 0.004108848248257792,
+        "relative_l2": 0.015452084469407839,
+        "wins_vs_common": 3136,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      }
+    }
+  },
+  {
+    "block": 2,
+    "counts": {
+      "independent_compatible": 2946,
+      "independent_shift": 382,
+      "shift_changed_scale": 2754,
+      "shift_late_range_exceeded": 0,
+      "shift_max_factor": 4,
+      "integer_changed_scale": 201,
+      "integer_late_range_exceeded": 0,
+      "integer_max_factor": 18
+    },
+    "rows": 3136,
+    "hashes": {
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.2.mlp.grn.npz": "e8930fc3f326d494e8bef60f2249b62be410720bf90971149b4169ab9d8248f7",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.2.mlp.grn.npz": "ce0b986937dda057d95db992f290f15045a785552edc7a6773263370fb30cfdd",
+      "reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz": "3d88838ee6523eb44c2e0414d32b8ca13b17cbdb186d172ed8c5aa9f0045a250",
+      "reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz": "580379c76e17c52a71046b38d6dc925b356a7fd6457402e017901ef323a1adf6"
+    },
+    "policies": {
+      "cover4": {
+        "sse_over_common": 1.5312680807189094,
+        "sse_over_cover": 1.0,
+        "input_sse_over_common": 1.4371504925153413,
+        "relative_l2": 0.2547076784530105,
+        "wins_vs_common": 426,
+        "losses_vs_common": 2705,
+        "lower_source_higher_output": 0
+      },
+      "common": {
+        "sse_over_common": 1.0,
+        "sse_over_cover": 0.6530535133537908,
+        "input_sse_over_common": 1.0,
+        "relative_l2": 0.20583367238551376,
+        "wins_vs_common": 0,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      },
+      "independent": {
+        "sse_over_common": 0.8676196616957926,
+        "sse_over_cover": 0.5666020683252648,
+        "input_sse_over_common": 0.8589190705918452,
+        "relative_l2": 0.19172604573600482,
+        "wins_vs_common": 1981,
+        "losses_vs_common": 1123,
+        "lower_source_higher_output": 975
+      },
+      "shift": {
+        "sse_over_common": 0.963986182424353,
+        "sse_over_cover": 0.6295345632567321,
+        "input_sse_over_common": 0.9444075311725689,
+        "relative_l2": 0.20209325878614515,
+        "wins_vs_common": 1512,
+        "losses_vs_common": 1511,
+        "lower_source_higher_output": 532
+      },
+      "integer": {
+        "sse_over_common": 0.8729693385255305,
+        "sse_over_cover": 0.5700956935742325,
+        "input_sse_over_common": 0.8604777291721485,
+        "relative_l2": 0.19231622149555547,
+        "wins_vs_common": 1974,
+        "losses_vs_common": 1130,
+        "lower_source_higher_output": 982
+      },
+      "cover8": {
+        "sse_over_common": 0.004272149069121968,
+        "sse_over_cover": 0.0027899419591612285,
+        "input_sse_over_common": 0.004226154753167345,
+        "relative_l2": 0.013453634402049577,
+        "wins_vs_common": 3136,
+        "losses_vs_common": 0,
+        "lower_source_higher_output": 0
+      }
+    }
+  }
+]

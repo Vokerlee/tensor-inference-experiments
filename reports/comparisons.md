@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [One integer dot, two activation scales](statistics/2026-12-25-activation-lift/README.md) | Match clipping effort, test scale compatibility, and bound what a later shared anchor must retain even at a peak ratio below three. |
 | [Scale fit or new activation codes](statistics/2026-12-25-activation-beats/README.md) | Compare a continuous fit at fixed codes with a split under the same metadata budget, then challenge the result with a full BF16 scale sweep. |
 | [Prefix state for two activation scales](statistics/2026-12-25-activation-cut/README.md) | Compare input and matrix error on identical A4 codes and a finite BF16 domain. A mixed Gram block exposes the discarded prefix. |
 | [Activation decisions after W8](statistics/2026-12-25-activation-transfer/README.md) | Cross weight and activation changes at identical positions and separate mask transfer from the response of the full network. |
