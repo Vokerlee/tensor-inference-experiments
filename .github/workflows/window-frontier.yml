@@ -26,6 +26,7 @@ jobs:
                       /scripts/audit_window_cuts.py
                       /scripts/window_stripe.py
                       /scripts/check_window_stripe.py
+                      /scripts/check_window_storage.py
                       /reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
@@ -34,6 +35,7 @@ jobs:
             - run: python -B scripts/audit_window_frontier.py --certificate certificate.json --output arithmetic.json
             - run: python -B scripts/audit_window_cuts.py --output geometry.json
             - run: python -B scripts/check_window_stripe.py --output stripe.json
+            - run: python -B scripts/check_window_storage.py --output storage.json
             - uses: actions/upload-artifact@v4
               with:
                   name: window-frontier-results
@@ -42,5 +44,6 @@ jobs:
                       arithmetic.json
                       geometry.json
                       stripe.json
+                      storage.json
                   if-no-files-found: error
                   retention-days: 7
