@@ -21,12 +21,16 @@ jobs:
                   sparse-checkout: |
                       /scripts/activation_replay.py
                       /scripts/check_activation_replay.py
+                      /scripts/check_activation_prefix_storage.py
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/check_activation_replay.py --output result.json
+            - run: python -B scripts/check_activation_prefix_storage.py --output prefixes.json
             - uses: actions/upload-artifact@v4
               with:
                   name: activation-replay-results
-                  path: result.json
+                  path: |
+                      result.json
+                      prefixes.json
                   if-no-files-found: error
