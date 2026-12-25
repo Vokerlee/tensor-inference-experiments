@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Request-dependent reads](statistics/2026-12-25-activation-replay/README.md) | Compare a slot condition with arbitrary one-bit encoders and adaptive decoders under exact quantized outputs. |
 | [Approximate late responses](statistics/2026-12-25-activation-profile/README.md) | Compare a lower bound for arbitrary early records with two concrete decoders under the same 520-bit constraint. |
 | [One integer dot, two activation scales](statistics/2026-12-25-activation-lift/README.md) | Match clipping effort, test scale compatibility, and bound what a later shared anchor must retain even at a peak ratio below three. |
 | [Scale fit or new activation codes](statistics/2026-12-25-activation-beats/README.md) | Compare a continuous fit at fixed codes with a split under the same metadata budget, then challenge the result with a full BF16 scale sweep. |
