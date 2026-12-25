@@ -1,0 +1,37 @@
+name: Certify the W8 activation scale decision
+on:
+    push:
+        branches:
+            - ci/activation-cut-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/check_activation_cut.py
+                      /scripts/archived_grn_fc2_credit.py
+                      /scripts/partial_gram_contrast.py
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-spatial-grn-transport/spatial-grn-native224-20261204/stages.0.blocks.*.mlp.grn.npz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-grn-gain-placement/grn-gain-placement-20261204/stages.0.blocks.*.mlp.grn.npz
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/check_activation_cut.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: activation-cut-results
+                  path: result.json
+                  if-no-files-found: error
