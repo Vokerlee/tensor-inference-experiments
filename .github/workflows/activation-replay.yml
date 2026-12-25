@@ -1,0 +1,32 @@
+name: Check activation retention and request-dependent replay
+on:
+    push:
+        branches:
+            - ci/activation-replay-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/activation_replay.py
+                      /scripts/check_activation_replay.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/check_activation_replay.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: activation-replay-results
+                  path: result.json
+                  if-no-files-found: error
