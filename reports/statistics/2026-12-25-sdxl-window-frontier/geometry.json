@@ -1,0 +1,39 @@
+{
+  "cuts": [
+    {
+      "cuts": 9560,
+      "least_score": 4,
+      "lower": 2,
+      "n": 5
+    },
+    {
+      "cuts": 4993320,
+      "least_score": 8,
+      "lower": 4,
+      "n": 6
+    }
+  ],
+  "line_states": 25,
+  "loss_13": {
+    "bits": 1209632,
+    "bytes": 151204,
+    "bytes_above_budget": 20132
+  },
+  "loss_8": {
+    "bits": 1212604,
+    "bytes": 151576,
+    "bytes_above_budget": 20504
+  },
+  "optimum": [
+    {
+      "minimum_peak": 3,
+      "n": 3,
+      "subsets": 512
+    },
+    {
+      "minimum_peak": 6,
+      "n": 4,
+      "subsets": 65536
+    }
+  ]
+}

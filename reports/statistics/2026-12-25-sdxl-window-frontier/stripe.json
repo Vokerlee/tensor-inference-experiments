@@ -1,0 +1,104 @@
+{
+  "arithmetic": {
+    "comparisons": 1616812,
+    "different_lane_labels": 29,
+    "words": 65280
+  },
+  "charges": {
+    "all_orders_floor": 276,
+    "budget": 131072,
+    "full_packed": 166131,
+    "full_raw": 525056,
+    "kept_rows": 269,
+    "packed_peak_with_scratch": 131023,
+    "packet": 81,
+    "plain_extra": 2048,
+    "raw_extra": 8192,
+    "raw_pitch": 207,
+    "raw_saved_rows": 39,
+    "raw_stripe_bytes": 106752,
+    "raw_stripes": 5,
+    "retained_extra": 1510,
+    "retained_extra_bytes": 386560,
+    "saved_bytes": 43578,
+    "scratch_allowance": 4096,
+    "side": 1024,
+    "site_ceiling": 1764,
+    "split_floor": 1304,
+    "stripe_ring": 83349
+  },
+  "schedules": [
+    {
+      "height": 1,
+      "keep": 0,
+      "outputs": 1,
+      "source_visits": 1,
+      "split": null,
+      "tap_lanes": 1152,
+      "width": 1
+    },
+    {
+      "height": 1,
+      "keep": 1,
+      "outputs": 2,
+      "source_visits": 2,
+      "split": 1,
+      "tap_lanes": 2304,
+      "width": 2
+    },
+    {
+      "height": 2,
+      "keep": 0,
+      "outputs": 6,
+      "source_visits": 10,
+      "split": 1,
+      "tap_lanes": 6912,
+      "width": 3
+    },
+    {
+      "height": 3,
+      "keep": 2,
+      "outputs": 15,
+      "source_visits": 17,
+      "split": 4,
+      "tap_lanes": 17280,
+      "width": 5
+    },
+    {
+      "height": 9,
+      "keep": 0,
+      "outputs": 108,
+      "source_visits": 108,
+      "split": null,
+      "tap_lanes": 124416,
+      "width": 12
+    },
+    {
+      "height": 9,
+      "keep": 0,
+      "outputs": 108,
+      "source_visits": 126,
+      "split": 6,
+      "tap_lanes": 124416,
+      "width": 12
+    },
+    {
+      "height": 9,
+      "keep": 3,
+      "outputs": 108,
+      "source_visits": 120,
+      "split": 6,
+      "tap_lanes": 124416,
+      "width": 12
+    },
+    {
+      "height": 9,
+      "keep": 9,
+      "outputs": 108,
+      "source_visits": 108,
+      "split": 6,
+      "tap_lanes": 124416,
+      "width": 12
+    }
+  ]
+}
