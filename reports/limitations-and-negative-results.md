@@ -7,6 +7,7 @@ would justify another experiment rather than repeating the same measurement.
 
 | Variant / observation | Evidence | What was learned | Condition for revisiting |
 |---|---|---|---|
+| Assuming equal final size implies equal lifetimes | [Two banks](statistics/2026-12-25-activation-prefix-storage/README.md) | Two orders need two cells at the end but differ after the second input. | Compare the production calendar with the release of the competing live branch. |
 | Treating two names as two different requests | [Adaptive replay](statistics/2026-12-25-activation-replay/README.md) | Two identical views can omit the same record despite a slot deficit. | Check response classes at one common input before applying the obstruction. |
 | Relying on adjacent E8M0 scales in every record | [Exact E2M1 records](statistics/2026-12-25-e2m1-record/README.md) | Both layouts need extensions, including over 8,000 inevitable cases each on the original input envelopes. | Joint storage across records or a different format contract. |
 | Dropping the selected scale from the cost | [Window scale](statistics/2026-12-24-window-scale/README.md) | The sign packet fails with a hidden independent mode per lane. One shared mode per lane pair fits. | A known receiver scale, different tolerance or another source relation changes the count. |
