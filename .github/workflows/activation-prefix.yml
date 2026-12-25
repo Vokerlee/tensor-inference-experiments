@@ -1,0 +1,36 @@
+name: Check finite prefix costs under joint clipping
+on:
+    push:
+        branches:
+            - ci/activation-prefix-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/check_activation_prefix.py
+                      /scripts/archived_grn_fc2_credit.py
+                      /scripts/partial_gram_contrast.py
+                      /scripts/check_activation_beats.py
+                      /scripts/check_activation_lift.py
+                      /scripts/check_activation_anchor.py
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/check_activation_prefix.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: activation-prefix-results
+                  path: result.json
+                  if-no-files-found: error
