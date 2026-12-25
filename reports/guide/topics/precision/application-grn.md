@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | application | [2026-12-25-activation-beats](../../../statistics/2026-12-25-activation-beats/README.md) | Splitting beats the fixed-code floor in aggregate. Recoding with clipping reverses the simple comparison on the common grid. | reviewed |
 | P1 | application | [2026-12-22-grn-precision-crossover](../../../statistics/2026-12-22-grn-precision-crossover/README.md) | Even ideal low-rank INT4 corrections plus BF16 rows fail to match INT8 under its bit budget at 16 of 18 input sites. | reviewed |
 | P2 | application | [2026-12-20-grn-fc2-feedback-precision](../../../statistics/2026-12-20-grn-fc2-feedback-precision/README.md) | Repeated rounding of FC2 feedback records | comparison |
 | P2 | application | [2026-12-20-grn-fixed-format-tail](../../../statistics/2026-12-20-grn-fixed-format-tail/README.md) | Fixed and adaptive format choice inside the paid GRN tail | comparison |
