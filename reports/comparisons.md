@@ -11,6 +11,7 @@ and the exact baseline.
 
 | Comparison | What it isolates |
 |---|---|
+| [Activation decisions after W8](statistics/2026-12-25-activation-transfer/README.md) | Cross weight and activation changes at identical positions and separate mask transfer from the response of the full network. |
 | [Same post-GLU projection](statistics/2026-12-25-projection-feed/README.md) | Compare a dense fixed stream with protected lines against a sequential scale layout at the same logical requests. |
 | [Sharing E2M1 scale space](statistics/2026-12-25-e2m1-stream/README.md) | Hold digits and scales fixed. Replace independent addressing with a sequential region, including startup, queue and static controls. |
 | [Exact E2M1 records](statistics/2026-12-25-e2m1-record/README.md) | Charge four scales, allow canonical zero, and distinguish guaranteed from reconstructed exceptions under two layouts. |
