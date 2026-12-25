@@ -1,0 +1,36 @@
+name: Cross activation and weight interventions
+on:
+    push:
+        branches:
+            - ci/activation-transfer-*
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 4
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  fetch-depth: 1
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /scripts/check_activation_transfer.py
+                      /reports/statistics/2026-12-04-code-budget-vision/cpu-codebudget-convnextv2-controls100-20261204/
+                      /reports/statistics/2026-12-04-code-budget-vision/cpu-codebudget-convnextv2-phase100-20261204/
+                      /reports/statistics/2026-12-04-code-budget-vision/cpu-codebudget-convnextv2-guarded100-20261204/
+                      /reports/statistics/2026-12-04-code-budget-fixed-weights/cpu-codebudget-convnextv2-w8-100-r1-20261204/report.json.gz
+                      /reports/statistics/2026-12-04-code-budget-fixed-weights/cpu-codebudget-convnextv2-w8-100-20261204/
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - run: python -B scripts/check_activation_transfer.py --output result.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: activation-transfer-results
+                  path: result.json
+                  if-no-files-found: error
