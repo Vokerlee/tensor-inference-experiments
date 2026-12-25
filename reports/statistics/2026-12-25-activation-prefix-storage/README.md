@@ -77,6 +77,49 @@ only the interleaved order fits these two schedules, provided one
 cell is free after the third and two after the fifth. Compare an
 alternative producer layout before attributing this to extra memory.
 
+## Packed execution of the 17-row case
+
+The [byte interface](../../../scripts/activation_link.py) runs the
+compiled plan on 17 rows of 128 unsigned bytes. Offset r is one
+of 0 through 16. The reference per lane is floor((x + r) / 17).
+An early group identifier is r modulo the number of groups.
+The full offset becomes available for conversion at replay.
+Slot j may read only row j or j + 1. Both implementations deliver
+16 immediately converted rows and then the missing row, in the
+order known from the program.
+
+The remote decoder starts with one 64-byte record. Each of the 16
+replies contains 64 bytes of packed values. A row marked for another
+offset also carries 16 bytes of correction flags. Each lane changes by
+at most one in a direction known from the offsets. Alternatively the
+source updates its record as it reads. This requires a final link slot
+for the recovered row, with no additional read.
+
+| Early bits | Arrivals with no free cell | Addresses selectable late | Largest remote payload, bytes |
+|---:|---:|---:|---:|
+| 0 | 0 | 16 | 1,280 |
+| 1 | 8 | 8 | 1,152 |
+| 2 | 12 | 4 | 1,088 |
+| 3 | 14 | 2 | 1,056 |
+| 4 | 15 | 1 | 1,040 |
+| 5 | 16 | 0 | 1,024 |
+
+The [integration test](../../../tests/test_activation_link.py) counts
+the replies and verifies the output position and every nibble against
+independent scalar division. Two complementary input patterns cover
+all byte levels in each row for each of the 17 offsets. Each program
+also rejects one extra blocked arrival and, where possible, one
+fewer address selectable late. The local variant always sends 1,088
+bytes including its last transmission. The remote payload excludes
+its initial record. Both require the original 2,176 bytes to survive.
+Their link traffic alone cannot rank the complete designs.
+
+[Hosted check](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/51835097554)
+with Python 3.12.16 and the standard library. Reproduce with
+`python3 -B tests/test_activation_link.py`. These are functional
+checks of a particular constructed schedule. They establish neither
+optimality over other programs nor a speedup.
+
 ## Reproduction
 
 Use Python 3.12.16 with the standard library from the
