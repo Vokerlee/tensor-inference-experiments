@@ -4,6 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
+| P1 | foundation | [2026-12-25-activation-cut](../../../statistics/2026-12-25-activation-cut/README.md) | Zero A4 prefix codes still need 768 bits for the exact choice of a scale on a W8 projection. Small margins limit the implication for approximate answers. | reviewed |
 | P1 | foundation | [2026-12-25-barrier-regeneration](../../../statistics/2026-12-25-barrier-regeneration/README.md) | Residual bypass changes the optimal persistent layer under whole-site replay. | reviewed |
 | P1 | foundation | [2026-12-25-trained-rgb](../../../statistics/2026-12-25-trained-rgb/README.md) | With trained SDXL suffix coefficients an arbitrary early state needs more than 48 bits per site on the constructed domain. The same test does not settle displayed bytes. | reviewed |
 | P1 | foundation | [2026-12-25-late-group-replay](../../../statistics/2026-12-25-late-group-replay/README.md) | The end of a constructed BF16 decoder exposes 64 early bits per site across alternative continuations. Parity and a full-vector reread fit 1984 KiB. | reviewed |
