@@ -1,0 +1,33 @@
+{
+  "binary_encoders": {
+    "2_packets_2_views": {
+      "attained": 1,
+      "excluded": 2
+    },
+    "2_packets_3_views": {
+      "excluded": 3
+    },
+    "3_packets_2_views": {
+      "attained": 25,
+      "excluded": 21
+    },
+    "3_packets_3_views": {
+      "attained": 13,
+      "excluded": 33
+    }
+  },
+  "requantization": {
+    "joint_labels": 256,
+    "levels_per_view": 16,
+    "raw_levels": 256,
+    "requests_per_vector": 17,
+    "single_edge_failures": 32,
+    "streamed_vectors": 256,
+    "views": 17
+  },
+  "schedules": {
+    "calendars": 12650,
+    "legal_assignments": 133025,
+    "nonzero_storage": 12650
+  }
+}
