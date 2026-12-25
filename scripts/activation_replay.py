@@ -162,3 +162,68 @@ def feedback_plan(n: int, slots: Slots, modes: int) -> FeedbackPlan:
     edges = Counter((i % n, j // modes) for i, j in copies.place.items())
     programs = _color(n, len(slots), modes, edges)
     return FeedbackPlan(rank, programs, ())
+
+@dataclass(frozen=True)
+class StreamPlan:
+    """One read program per request plus the pre-request accumulation schedule.
+
+    groups[j][r] is the packet contributing its request-r label to cell j.
+    cells[p] counts occupied cells after p inputs. Failure has no occupancy
+    profile and reports the packet subset obstructing minimum storage.
+    """
+
+    reads: tuple[tuple[int | None, ...], ...]
+    groups: tuple[tuple[int, ...], ...]
+    cells: tuple[int, ...]
+    obstructed: tuple[int, ...]
+
+
+def stream_plan(order: Sequence[int], slots: Slots, modes: int) -> StreamPlan:
+    """Minimize the whole-cell prefix profile at the early final state count.
+
+    The caller must certify the response classes and a common section of
+    packet values. Each slot reads at most one original packet after the
+    request. There are no earlier accesses to the stored originals.
+    """
+    n = len(order)
+    if sorted(order) != list(range(n)):
+        raise ValueError("Production order must cover every packet once")
+    validate(n, slots)
+    # feedback_plan offers the optional final packet copies in numerical
+    # order. Rename packets so its preserved acceptances favor early births.
+    position = {i: p for p, i in enumerate(order)}
+    renamed = [tuple(position[i] for i in slot) for slot in slots]
+    assignment = feedback_plan(n, renamed, modes)
+    if assignment.obstructed:
+        blocked = tuple(sorted(order[p] for p in assignment.obstructed))
+        return StreamPlan((), (), (), blocked)
+
+    # Discard the arbitrary first coloring but preserve its edges. A fresh
+    # color per request at a dummy slot pairs the omissions *by birth*.
+    edges = Counter(
+        (order[p], j)
+        for reads in assignment.reads
+        for j, p in enumerate(reads)
+        if p is not None
+    )
+    degree = Counter()
+    for (i, _), multiplicity in edges.items():
+        degree[i] += multiplicity
+    occupied = [0]
+    omissions = 0
+    for i in order:
+        if degree[i] == modes - 1:
+            edges[i, len(slots) + omissions // modes] += 1
+            omissions += 1
+        occupied.append((omissions + modes - 1) // modes)
+
+    width = n - assignment.rank
+    expanded = _color(n, len(slots) + width, modes, edges)
+    reads = tuple(row[:len(slots)] for row in expanded)
+    groups = []
+    for j in range(len(slots), len(slots) + width):
+        group = tuple(row[j] for row in expanded)
+        if None in group:
+            raise AssertionError("A parity cell must have one contributor per request")
+        groups.append(group)
+    return StreamPlan(reads, tuple(groups), tuple(occupied), ())
