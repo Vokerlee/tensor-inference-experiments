@@ -1,0 +1,101 @@
+{
+  "intervals": {
+    "4_packets_2_slots_2_views": {
+      "attained": 10,
+      "different_prefix_costs": 10,
+      "impossible": 41,
+      "rank_too_small": 4,
+      "read_sets_and_pairings": 48
+    },
+    "5_packets_3_slots_2_views": {
+      "attained": 203,
+      "different_prefix_costs": 203,
+      "impossible": 386,
+      "rank_too_small": 91,
+      "read_sets_and_pairings": 2764
+    },
+    "6_packets_3_slots_2_views": {
+      "attained": 235,
+      "different_prefix_costs": 235,
+      "impossible": 1390,
+      "rank_too_small": 146,
+      "read_sets_and_pairings": 9132
+    },
+    "6_packets_4_slots_2_views": {
+      "attained": 3888,
+      "different_prefix_costs": 3888,
+      "impossible": 4851,
+      "rank_too_small": 1887,
+      "read_sets_and_pairings": 127684
+    },
+    "6_packets_4_slots_3_views": {
+      "attained": 1156,
+      "different_prefix_costs": 1156,
+      "impossible": 7583,
+      "rank_too_small": 1887,
+      "read_sets_and_pairings": 50580
+    }
+  },
+  "two_paths": {
+    "cells": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "groups": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "inputs": 729,
+    "interleaved_cells": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+    ],
+    "interleaved_order": [
+      0,
+      3,
+      4,
+      1,
+      2,
+      5
+    ],
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reads": [
+      [
+        0,
+        1,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        5
+      ]
+    ],
+    "requests": 2
+  }
+}
