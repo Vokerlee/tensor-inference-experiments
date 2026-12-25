@@ -22,14 +22,21 @@ jobs:
                       /scripts/check_late_group_replay.py
                       /scripts/check_trained_rgb.py
                       /scripts/check_window_frontier.py
+                      /scripts/audit_window_frontier.py
+                      /scripts/audit_window_cuts.py
                       /reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
             - run: python -B scripts/check_window_frontier.py --output certificate.json
+            - run: python -B scripts/audit_window_frontier.py --certificate certificate.json --output arithmetic.json
+            - run: python -B scripts/audit_window_cuts.py --output geometry.json
             - uses: actions/upload-artifact@v4
               with:
                   name: window-frontier-results
-                  path: certificate.json
+                  path: |
+                      certificate.json
+                      arithmetic.json
+                      geometry.json
                   if-no-files-found: error
                   retention-days: 7
