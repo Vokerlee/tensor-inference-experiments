@@ -76,17 +76,18 @@ def ready(at, size):
         yield at
 
 
-def rows(height, width, read, *, split=None, keep=0):
+def rows(height, width, read, *, split=None, keep=0, spill=None):
     """Emit (row, column, exponent, taps) for one or two output stripes.
 
     read(y, x) returns a sequence of 128 BF16 words after SiLU.
     The second sweep reverses row order. Its first keep rows reuse both
-    seam columns. Only the remaining halo needs a replayable producer.
+    seam columns. For the remaining halo either replay the producer
+    or pass an explicit push_pair/pop store to keep a one-visit source.
     """
     if min(height, width) < 1 or not 0 <= keep <= height:
         raise ValueError("invalid shape or retention depth")
     if split is None:
-        if keep:
+        if keep or spill is not None:
             raise ValueError("no second stripe")
         passes = [(0, width)]
     elif 1 <= split < width:
@@ -109,15 +110,23 @@ def rows(height, width, read, *, split=None, keep=0):
         for t in range(height):
             y = height - 1 - t if reverse else t
             for x in range(start, stop):
-                save = keep and y >= height - keep and x in (split - 1, split)
+                edge = split is not None and x in (split - 1, split)
+                save = edge and y >= height - keep
                 if save:
                     slot = 2 * (height - 1 - y) + x - split + 1
                 if reverse and save:
                     rec = seam[slot]
+                elif reverse and edge and spill is not None:
+                    rec = spill.pop()
                 else:
                     rec = pack(read(y, x))
                     if save:
                         seam[slot] = rec
+                    elif edge and spill is not None:
+                        if x == split - 1:
+                            first = rec
+                        else:
+                            spill.push_pair(first, rec)
                 ring[(t * pitch + x - start) % capacity] = rec
                 for r in ready(t, height):
                     for c in ready(x, width):

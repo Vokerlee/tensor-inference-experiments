@@ -181,3 +181,69 @@ done
 and [software control](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/51844830885)
 identify the hosted executions. The final execution reproduces
 the previous three JSON records byte for byte.
+
+## One-shot producer and auxiliary memory
+
+This follow-up is a deduction after the prediction. Keep the same
+weights, input alphabet and output contract. Now the producer issues
+each site only once. The receiver accepts tagged coordinates in either
+output order. Compare auxiliary transfers at two different source orders,
+charging all input-dependent state. The [layout check](storage.json)
+uses the pinned arithmetic premise above. It performs no inference.
+
+**Raster lower bound.** The fast store holds at most 1,048,576 bits.
+Only a write changes the auxiliary store. Allow 2,048 data bits plus
+64 bits of addressing and control per write, no timing channel.
+Reads cannot modify the store. Initially fix the history before a
+band of two rows, leaving at least one later row. Vary all but the
+rightmost site of each band row. Each is a lower-right exposure in
+the earlier argument. The number of distinct joint states required is
+at least `25^(128 × 2046)`. With at most w writes there are at most
+`2^1048576 × (1 + 2^2112 + ... + 2^(2112w))` states. Comparing exact
+integers forces at least 80 writes on some continuation. The hard band
+can be selected after any history of early words. Concatenating 511
+such bands gives at least 40,880 writes on one input, even before reads.
+
+**A program under the same resource limits.** Use 512 local lines
+of 256 bytes. Reserve 16 lines for staging. Three 81-byte records fit
+per data line. A full raster ring fits in 684 lines by extending its
+period to 2,052 records. Thus 188 auxiliary lines (48,128 bytes) suffice
+for a raster implementation. This is a feasibility control, not a
+claim that the raster write bound is attained.
+
+For the other order deliver columns 0 through 512 top to bottom,
+then 513 through 1023 bottom to top. The second stripe also needs
+columns 511 and 512. The 1,029-record ring uses 343 lines, leaving
+153 local lines for 229 seam pairs. Push the first 795 pairs to
+the auxiliary stack, right record before left. Transfer three records
+per line. Popping in reverse order restores left before right.
+One line for packing and a pair fit the serial workspace. The
+[reference](../../../scripts/check_window_storage.py) checks all
+stack addresses, 530 writes, 530 reads and zero repeated source
+visits. Five small direct comparisons check the actual stream,
+including tap order, end drains and odd packing boundaries.
+
+The split requires at least 96,886 bytes of auxiliary state by the
+3,068-site cut. The stack uses 135,680. With this amount available to
+**both** programs the difference is at least 39,820 transactions
+in the worst-case comparison, counting only auxiliary traffic. With
+48,128 bytes the raster fits and that split is excluded. These differ
+from the byte-packed replay case above because both the access contract
+and line layout have changed.
+
+A result store used for revisable partial sums is an auxiliary store
+under the same charging rule. An already live, readable source, a
+reordering buffer, reorder-sensitive outputs, larger messages or hidden
+metadata change the problem. Include any extra asymmetry in the producer
+and consumer costs before using this difference. The bound grants no
+latency or energy ratio. At 256 bytes per site the common input alone
+is 256 MiB.
+
+[Hosted check](https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/51846504356)
+uses the existing certificate as a premise, with a separate standard
+library job for the new storage argument.
+
+```sh
+python3 -B scripts/check_window_storage.py --output storage.json
+cmp storage.json reports/statistics/2026-12-25-sdxl-window-frontier/storage.json
+```

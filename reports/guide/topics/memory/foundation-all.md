@@ -4,7 +4,7 @@
 
 | Read | Role | Report | Finding or title | Basis |
 |---|---|---|---|---|
-| P1 | foundation | [2026-12-25-sdxl-window-frontier](../../../statistics/2026-12-25-sdxl-window-frontier/README.md) | Rounded W8A4 windows force at least 151,576 bytes in one pass. Two opposed software stripes fit 128 KiB with 1,510 extra visits. | reviewed |
+| P1 | foundation | [2026-12-25-sdxl-window-frontier](../../../statistics/2026-12-25-sdxl-window-frontier/README.md) | Rounded W8A4 windows force at least 151,576 bytes in one pass. Ordered delivery trades auxiliary capacity for fewer transfers. A replayable source gives another program. | reviewed |
 | P1 | foundation | [2026-12-25-activation-prefix-storage](../../../statistics/2026-12-25-activation-prefix-storage/README.md) | One grouping attains every prefix minimum in 5,492 feasible cases. Changing producer order can defer the first occupied cell. | reviewed |
 | P1 | foundation | [2026-12-25-activation-replay](../../../statistics/2026-12-25-activation-replay/README.md) | Adaptive decoder search agrees with the late control criterion in 98 cases. Duplicate response partitions defeat its necessity. | reviewed |
 | P1 | foundation | [2026-12-25-activation-profile](../../../statistics/2026-12-25-activation-profile/README.md) | Mean and median programs achieve explicit error bounds on the delayed response family with 65 bytes of state. | reviewed |

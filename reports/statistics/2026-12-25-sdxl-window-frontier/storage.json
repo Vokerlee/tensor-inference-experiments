@@ -1,0 +1,90 @@
+{
+  "budgets": {
+    "kept_rows": 229,
+    "line": 256,
+    "local": 131072,
+    "ring_lines": 343,
+    "scratch": 4096,
+    "side": 1024,
+    "slots": 3
+  },
+  "extra_transactions": 1060,
+  "lower": {
+    "bands": 511,
+    "message_bits": 2112,
+    "raster_writes": 40880,
+    "sites_per_band": 2046,
+    "split_minimum_auxiliary_bytes": 96886,
+    "writes_per_band": 80
+  },
+  "raster_sufficient_auxiliary_bytes": 48128,
+  "schedules": [
+    {
+      "inputs": 2,
+      "keep": 0,
+      "outputs": 2,
+      "reads": 0,
+      "shape": [
+        1,
+        2
+      ],
+      "split": 1,
+      "writes": 0
+    },
+    {
+      "inputs": 15,
+      "keep": 1,
+      "outputs": 15,
+      "reads": 1,
+      "shape": [
+        3,
+        5
+      ],
+      "split": 1,
+      "writes": 1
+    },
+    {
+      "inputs": 48,
+      "keep": 3,
+      "outputs": 48,
+      "reads": 2,
+      "shape": [
+        6,
+        8
+      ],
+      "split": 4,
+      "writes": 2
+    },
+    {
+      "inputs": 90,
+      "keep": 4,
+      "outputs": 90,
+      "reads": 4,
+      "shape": [
+        10,
+        9
+      ],
+      "split": 4,
+      "writes": 4
+    },
+    {
+      "inputs": 56,
+      "keep": 7,
+      "outputs": 56,
+      "reads": 0,
+      "shape": [
+        7,
+        8
+      ],
+      "split": 7,
+      "writes": 0
+    }
+  ],
+  "stack": {
+    "peak_bytes": 135680,
+    "reads": 530,
+    "rows": 795,
+    "writes": 530
+  },
+  "transaction_gap": 39820
+}
